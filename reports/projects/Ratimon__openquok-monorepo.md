@@ -6,8 +6,8 @@ The scan reported no problems. 383 of the 4,850 checks stayed open.
 |---|---|
 | Project | [Ratimon/openquok-monorepo](https://github.com/Ratimon/openquok-monorepo), "All-in-one Content OS: social scheduling and directory launch in one workspace. Calendar, kanban, and product profiles. Extension autofill for directory listings; you approve every post and submit. Ag" |
 | Commit | [`674efee`](https://github.com/Ratimon/openquok-monorepo/tree/674efee450e7dffd459b5eb724eaf3b1ce05b18e) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 3,281 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 383 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 365 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 18 | It is added in a way that the source does not show completely. |
 | **Total** | **383** | |
 
 To see all 383 open checks, filter [Ratimon__openquok-monorepo.csv.gz](Ratimon__openquok-monorepo.csv.gz) by the outcome `Open`.
@@ -208,7 +209,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Ratimon/openquok-monorepo.git

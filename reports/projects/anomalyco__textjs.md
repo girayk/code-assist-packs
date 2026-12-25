@@ -6,8 +6,8 @@ The scan reported no problems. 58 of the 809 checks stayed open.
 |---|---|
 | Project | [anomalyco/textjs](https://github.com/anomalyco/textjs) |
 | Commit | [`5c967da`](https://github.com/anomalyco/textjs/tree/5c967da4962c181d169c3ae0c1d6be110c84a560) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 971 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 58 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 49 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 9 | It is added in a way that the source does not show completely. |
 | **Total** | **58** | |
 
 <details>
@@ -40,13 +41,13 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `REACT-001` | [apps/web/src/pages/home/Kit.tsx:43](https://github.com/anomalyco/textjs/blob/5c967da4962c181d169c3ae0c1d6be110c84a560/apps/web/src/pages/home/Kit.tsx#L43) | Unresolved argument of react#createElement |
-| 2 | `REACT-001` | [packages/app/src/client.tsx:114](https://github.com/anomalyco/textjs/blob/5c967da4962c181d169c3ae0c1d6be110c84a560/packages/app/src/client.tsx#L114) | Unresolved argument of react#createElement |
+| 1 | `REACT-001` | [apps/web/src/pages/home/Kit.tsx:43](https://github.com/anomalyco/textjs/blob/5c967da4962c181d169c3ae0c1d6be110c84a560/apps/web/src/pages/home/Kit.tsx#L43) | A condition decides whether react#createElement runs |
+| 2 | `REACT-001` | [packages/app/src/client.tsx:114](https://github.com/anomalyco/textjs/blob/5c967da4962c181d169c3ae0c1d6be110c84a560/packages/app/src/client.tsx#L114) | A condition decides whether react#createElement runs |
 | 3 | `REACT-005` | [apps/terminal-shop/lib/store.ts:885](https://github.com/anomalyco/textjs/blob/5c967da4962c181d169c3ae0c1d6be110c84a560/apps/terminal-shop/lib/store.ts#L885) | Unresolved argument of react#useContext |
-| 4 | `REACT-005` | [packages/app/src/server/server-components.ts:204](https://github.com/anomalyco/textjs/blob/5c967da4962c181d169c3ae0c1d6be110c84a560/packages/app/src/server/server-components.ts#L204) | Unresolved argument of react#useContext |
-| 5 | `REACT-005` | [packages/app/src/server/server-components.ts:205](https://github.com/anomalyco/textjs/blob/5c967da4962c181d169c3ae0c1d6be110c84a560/packages/app/src/server/server-components.ts#L205) | Unresolved argument of react#useContext |
-| 6 | `REACT-006` | [packages/app/src/server/server-components.ts:207](https://github.com/anomalyco/textjs/blob/5c967da4962c181d169c3ae0c1d6be110c84a560/packages/app/src/server/server-components.ts#L207) | Unresolved argument of react#use |
-| 7 | `REACT-007` | [packages/app/src/router.tsx:71](https://github.com/anomalyco/textjs/blob/5c967da4962c181d169c3ae0c1d6be110c84a560/packages/app/src/router.tsx#L71) | Unresolved argument of react#lazy |
+| 4 | `REACT-005` | [packages/app/src/server/server-components.ts:204](https://github.com/anomalyco/textjs/blob/5c967da4962c181d169c3ae0c1d6be110c84a560/packages/app/src/server/server-components.ts#L204) | A condition decides whether react#useContext runs |
+| 5 | `REACT-005` | [packages/app/src/server/server-components.ts:205](https://github.com/anomalyco/textjs/blob/5c967da4962c181d169c3ae0c1d6be110c84a560/packages/app/src/server/server-components.ts#L205) | A condition decides whether react#useContext runs |
+| 6 | `REACT-006` | [packages/app/src/server/server-components.ts:207](https://github.com/anomalyco/textjs/blob/5c967da4962c181d169c3ae0c1d6be110c84a560/packages/app/src/server/server-components.ts#L207) | A condition decides whether react#use runs |
+| 7 | `REACT-007` | [packages/app/src/router.tsx:71](https://github.com/anomalyco/textjs/blob/5c967da4962c181d169c3ae0c1d6be110c84a560/packages/app/src/router.tsx#L71) | A condition decides whether react#lazy runs |
 | 8 | `REACT-013` | [apps/opencode-console/lib/store.ts:1311](https://github.com/anomalyco/textjs/blob/5c967da4962c181d169c3ae0c1d6be110c84a560/apps/opencode-console/lib/store.ts#L1311) | Unresolved argument of react#useSyncExternalStore |
 | 9 | `REACT-013` | [apps/terminal-shop/lib/store.ts:890](https://github.com/anomalyco/textjs/blob/5c967da4962c181d169c3ae0c1d6be110c84a560/apps/terminal-shop/lib/store.ts#L890) | Unresolved argument of react#useSyncExternalStore |
 | 10 | `REACT-013` | [apps/web/src/console-companion/useSite.ts:6](https://github.com/anomalyco/textjs/blob/5c967da4962c181d169c3ae0c1d6be110c84a560/apps/web/src/console-companion/useSite.ts#L6) | Unresolved argument of react#useSyncExternalStore |
@@ -95,9 +96,9 @@ The following table groups the open checks by the reason that Code Assist record
 | 53 | `REACT-014` | [packages/react/src/hooks/environment.ts:160](https://github.com/anomalyco/textjs/blob/5c967da4962c181d169c3ae0c1d6be110c84a560/packages/react/src/hooks/environment.ts#L160) | Unresolved argument of react#useSyncExternalStore |
 | 54 | `REACT-014` | [packages/react/src/keymap.ts:132](https://github.com/anomalyco/textjs/blob/5c967da4962c181d169c3ae0c1d6be110c84a560/packages/react/src/keymap.ts#L132) | Unresolved argument of react#useSyncExternalStore |
 | 55 | `REACT-014` | [packages/react/src/root.tsx:113](https://github.com/anomalyco/textjs/blob/5c967da4962c181d169c3ae0c1d6be110c84a560/packages/react/src/root.tsx#L113) | Unresolved argument of react#useSyncExternalStore |
-| 56 | `REACT-DOM-001` | [apps/web/src/main.tsx:170](https://github.com/anomalyco/textjs/blob/5c967da4962c181d169c3ae0c1d6be110c84a560/apps/web/src/main.tsx#L170) | Unresolved argument of react-dom/client#createRoot |
-| 57 | `REACT-DOM-001` | [packages/app/src/client.tsx:113](https://github.com/anomalyco/textjs/blob/5c967da4962c181d169c3ae0c1d6be110c84a560/packages/app/src/client.tsx#L113) | Unresolved argument of react-dom/client#createRoot |
-| 58 | `REACT-DOM-002` | [apps/web/src/main.tsx:167](https://github.com/anomalyco/textjs/blob/5c967da4962c181d169c3ae0c1d6be110c84a560/apps/web/src/main.tsx#L167) | Unresolved argument of react-dom/client#hydrateRoot |
+| 56 | `REACT-DOM-001` | [apps/web/src/main.tsx:170](https://github.com/anomalyco/textjs/blob/5c967da4962c181d169c3ae0c1d6be110c84a560/apps/web/src/main.tsx#L170) | A condition decides whether react-dom/client#createRoot runs |
+| 57 | `REACT-DOM-001` | [packages/app/src/client.tsx:113](https://github.com/anomalyco/textjs/blob/5c967da4962c181d169c3ae0c1d6be110c84a560/packages/app/src/client.tsx#L113) | A condition decides whether react-dom/client#createRoot runs |
+| 58 | `REACT-DOM-002` | [apps/web/src/main.tsx:167](https://github.com/anomalyco/textjs/blob/5c967da4962c181d169c3ae0c1d6be110c84a560/apps/web/src/main.tsx#L167) | A condition decides whether react-dom/client#hydrateRoot runs |
 
 </details>
 
@@ -166,7 +167,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/anomalyco/textjs.git

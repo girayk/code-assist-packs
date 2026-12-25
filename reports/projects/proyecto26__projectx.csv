@@ -2,7 +2,7 @@ library,rule,outcome,file,line,reason
 @aws-sdk/client-s3,AWS-S3-004,Open,apps/embeddings/test/embed-assets.integration.spec.ts,421,Cannot verify @aws-sdk/client-s3#DeleteObjectCommand Bucket
 @aws-sdk/client-s3,AWS-S3-004,Open,apps/embeddings/test/embed-assets.integration.spec.ts,452,Cannot verify @aws-sdk/client-s3#HeadObjectCommand Bucket
 @aws-sdk/client-s3,AWS-S3-004,Open,apps/embeddings/test/embed-assets.integration.spec.ts,458,Cannot verify @aws-sdk/client-s3#PutObjectCommand Bucket
-@aws-sdk/client-s3,AWS-S3-004,Open,apps/embeddings/test/embed-assets.integration.spec.ts,476,Cannot verify @aws-sdk/client-s3#DeleteObjectCommand Bucket
+@aws-sdk/client-s3,AWS-S3-004,Open,apps/embeddings/test/embed-assets.integration.spec.ts,476,A condition decides whether @aws-sdk/client-s3#DeleteObjectCommand runs
 @aws-sdk/client-s3,AWS-S3-004,Open,apps/embeddings/test/embed-assets.integration.spec.ts,494,Cannot verify @aws-sdk/client-s3#PutObjectCommand Bucket
 @aws-sdk/client-s3,AWS-S3-004,Open,packages/embeddings/src/lib/blob-reader.ts,81,Cannot verify @aws-sdk/client-s3#GetObjectCommand Bucket
 @aws-sdk/client-s3,AWS-S3-004,Open,packages/embeddings/src/lib/staging-store.ts,24,Cannot verify @aws-sdk/client-s3#PutObjectCommand Bucket
@@ -11,7 +11,7 @@ library,rule,outcome,file,line,reason
 @aws-sdk/client-s3,AWS-S3-005,Passed,apps/embeddings/test/embed-assets.integration.spec.ts,421,
 @aws-sdk/client-s3,AWS-S3-005,Open,apps/embeddings/test/embed-assets.integration.spec.ts,452,Cannot verify @aws-sdk/client-s3#HeadObjectCommand Key
 @aws-sdk/client-s3,AWS-S3-005,Open,apps/embeddings/test/embed-assets.integration.spec.ts,458,Cannot verify @aws-sdk/client-s3#PutObjectCommand Key
-@aws-sdk/client-s3,AWS-S3-005,Open,apps/embeddings/test/embed-assets.integration.spec.ts,476,Cannot verify @aws-sdk/client-s3#DeleteObjectCommand Key
+@aws-sdk/client-s3,AWS-S3-005,Open,apps/embeddings/test/embed-assets.integration.spec.ts,476,A condition decides whether @aws-sdk/client-s3#DeleteObjectCommand runs
 @aws-sdk/client-s3,AWS-S3-005,Passed,apps/embeddings/test/embed-assets.integration.spec.ts,494,
 @aws-sdk/client-s3,AWS-S3-005,Open,packages/embeddings/src/lib/blob-reader.ts,81,Cannot verify @aws-sdk/client-s3#GetObjectCommand Key
 @aws-sdk/client-s3,AWS-S3-005,Passed,packages/embeddings/src/lib/staging-store.ts,24,
@@ -29,12 +29,12 @@ library,rule,outcome,file,line,reason
 @aws-sdk/client-s3,AWS-S3-007,Open,apps/embeddings/test/embed-assets.integration.spec.ts,376,"Cannot verify @aws-sdk/client-s3#S3Client s3ForcePathStyle, s3BucketEndpoint, s3UseArnRegion, maxRetries, signatureVersion, httpOptions, computeChecksums, sslEnabled, convertResponseTypes, correctClockSkew, hostPrefixEnabled, endpointDiscoveryEnabled"
 @aws-sdk/client-s3,AWS-S3-007,Open,apps/embeddings/test/embed-assets.integration.spec.ts,428,"Cannot verify @aws-sdk/client-s3#S3Client s3ForcePathStyle, s3BucketEndpoint, s3UseArnRegion, maxRetries, signatureVersion, httpOptions, computeChecksums, sslEnabled, convertResponseTypes, correctClockSkew, hostPrefixEnabled, endpointDiscoveryEnabled"
 @aws-sdk/client-s3,AWS-S3-007,Passed,apps/embeddings/test/embed-assets.integration.spec.ts,482,
-@aws-sdk/client-s3,AWS-S3-007,Open,packages/embeddings/src/lib/blob-reader.ts,57,"Cannot verify @aws-sdk/client-s3#S3Client s3ForcePathStyle, s3BucketEndpoint, s3UseArnRegion, maxRetries, signatureVersion, httpOptions, computeChecksums, sslEnabled, convertResponseTypes, correctClockSkew, hostPrefixEnabled, endpointDiscoveryEnabled"
+@aws-sdk/client-s3,AWS-S3-007,Open,packages/embeddings/src/lib/blob-reader.ts,57,A condition decides whether @aws-sdk/client-s3#S3Client runs
 @aws-sdk/client-s3,AWS-S3-007,Passed,packages/embeddings/test/staging-store.test.ts,9,
 @aws-sdk/client-s3,AWS-S3-008,Open,apps/embeddings/test/embed-assets.integration.spec.ts,376,"Cannot verify @aws-sdk/client-s3#S3Client maxAttempts, retryMode"
 @aws-sdk/client-s3,AWS-S3-008,Open,apps/embeddings/test/embed-assets.integration.spec.ts,428,"Cannot verify @aws-sdk/client-s3#S3Client maxAttempts, retryMode"
 @aws-sdk/client-s3,AWS-S3-008,Not applicable,apps/embeddings/test/embed-assets.integration.spec.ts,482,
-@aws-sdk/client-s3,AWS-S3-008,Open,packages/embeddings/src/lib/blob-reader.ts,57,"Cannot verify @aws-sdk/client-s3#S3Client maxAttempts, retryMode"
+@aws-sdk/client-s3,AWS-S3-008,Open,packages/embeddings/src/lib/blob-reader.ts,57,A condition decides whether @aws-sdk/client-s3#S3Client runs
 @aws-sdk/client-s3,AWS-S3-008,Not applicable,packages/embeddings/test/staging-store.test.ts,9,
 axios,AXIOS-003,Passed,apps/web/src/hooks/useCategories.ts,10,
 axios,AXIOS-003,Passed,apps/web/src/hooks/useProduct.ts,11,
@@ -72,8 +72,8 @@ axios,AXIOS-006,Passed,apps/web/src/services/admin-orders.ts,124,
 axios,AXIOS-006,Passed,apps/web/src/services/admin-orders.ts,146,
 axios,AXIOS-006,Passed,apps/web/src/services/admin-orders.ts,161,
 axios,AXIOS-006,Passed,apps/web/src/services/admin-orders.ts,177,
-axios,AXIOS-007,Open,apps/web/src/routes/login.tsx,27,"Cannot verify axios#default.post baseUrl, withXsrfToken"
-axios,AXIOS-007,Open,apps/web/src/routes/login.tsx,41,"Cannot verify axios#default.post baseUrl, withXsrfToken"
+axios,AXIOS-007,Open,apps/web/src/routes/login.tsx,27,A condition decides whether axios#default.post runs
+axios,AXIOS-007,Open,apps/web/src/routes/login.tsx,41,A condition decides whether axios#default.post runs
 axios,AXIOS-007,Passed,apps/web/src/services/admin-orders.ts,88,
 axios,AXIOS-007,Passed,apps/web/src/services/admin-orders.ts,104,
 axios,AXIOS-007,Passed,apps/web/src/services/admin-orders.ts,194,
@@ -93,8 +93,8 @@ axios,AXIOS-009,Passed,apps/web/src/services/admin-orders.ts,124,
 axios,AXIOS-009,Passed,apps/web/src/services/admin-orders.ts,146,
 axios,AXIOS-009,Passed,apps/web/src/services/admin-orders.ts,161,
 axios,AXIOS-009,Passed,apps/web/src/services/admin-orders.ts,177,
-axios,AXIOS-010,Open,apps/web/src/routes/login.tsx,27,"Cannot verify axios#default.post transitional.silentJSONParsing, transitional.forcedJSONParsing, transitional.clarifyTimeoutError, transitional.legacyInterceptorReqResOrdering, transitional.advertiseZstdAcceptEncoding, transitional.validateStatusUndefinedResolves, transitional.encodeBasicAuthUsername"
-axios,AXIOS-010,Open,apps/web/src/routes/login.tsx,41,"Cannot verify axios#default.post transitional.silentJSONParsing, transitional.forcedJSONParsing, transitional.clarifyTimeoutError, transitional.legacyInterceptorReqResOrdering, transitional.advertiseZstdAcceptEncoding, transitional.validateStatusUndefinedResolves, transitional.encodeBasicAuthUsername"
+axios,AXIOS-010,Open,apps/web/src/routes/login.tsx,27,A condition decides whether axios#default.post runs
+axios,AXIOS-010,Open,apps/web/src/routes/login.tsx,41,A condition decides whether axios#default.post runs
 axios,AXIOS-010,Passed,apps/web/src/services/admin-orders.ts,88,
 axios,AXIOS-010,Passed,apps/web/src/services/admin-orders.ts,104,
 axios,AXIOS-010,Passed,apps/web/src/services/admin-orders.ts,194,
@@ -114,8 +114,8 @@ axios,AXIOS-012,Not applicable,apps/web/src/services/admin-orders.ts,124,
 axios,AXIOS-012,Not applicable,apps/web/src/services/admin-orders.ts,146,
 axios,AXIOS-012,Not applicable,apps/web/src/services/admin-orders.ts,161,
 axios,AXIOS-012,Not applicable,apps/web/src/services/admin-orders.ts,177,
-axios,AXIOS-013,Open,apps/web/src/routes/login.tsx,27,Cannot verify axios#default.post validateStatus
-axios,AXIOS-013,Open,apps/web/src/routes/login.tsx,41,Cannot verify axios#default.post validateStatus
+axios,AXIOS-013,Open,apps/web/src/routes/login.tsx,27,A condition decides whether axios#default.post runs
+axios,AXIOS-013,Open,apps/web/src/routes/login.tsx,41,A condition decides whether axios#default.post runs
 axios,AXIOS-013,Not applicable,apps/web/src/services/admin-orders.ts,88,
 axios,AXIOS-013,Not applicable,apps/web/src/services/admin-orders.ts,104,
 axios,AXIOS-013,Not applicable,apps/web/src/services/admin-orders.ts,194,
@@ -293,6 +293,8 @@ pg,PG-004,Passed,packages/db/test/search.integration.test.ts,2403,
 pg,PG-004,Passed,packages/db/test/search.integration.test.ts,2404,
 pg,PG-004,Passed,packages/db/test/search.integration.test.ts,2410,
 pg,PG-005,Open,packages/db/test/search.integration.test.ts,60,Unresolved argument of pg#Pool
+pg,PG-006,Open,apps/embeddings/test/embed-assets.integration.spec.ts,88,Unresolved argument of pg#Client
+pg,PG-006,Open,apps/embeddings/test/embed-assets.integration.spec.ts,89,Unresolved argument of pg#Client
 pg,PG-006,Open,packages/db/test/catalog.integration.test.ts,59,Unresolved argument of pg#Client
 pg,PG-006,Passed,packages/db/test/catalog.integration.test.ts,371,
 pg,PG-006,Passed,packages/db/test/catalog.integration.test.ts,372,
@@ -303,6 +305,8 @@ pg,PG-006,Passed,packages/db/test/catalog.integration.test.ts,383,
 pg,PG-006,Passed,packages/db/test/catalog.integration.test.ts,387,
 pg,PG-006,Passed,packages/db/test/catalog.integration.test.ts,392,
 pg,PG-006,Open,packages/db/test/search.integration.test.ts,60,Unresolved argument of pg#Pool
+pg,PG-006,Open,packages/db/test/search.integration.test.ts,192,Unresolved argument of pg#Client
+pg,PG-006,Open,packages/db/test/search.integration.test.ts,193,Unresolved argument of pg#Client
 pg,PG-006,Passed,packages/db/test/search.integration.test.ts,1830,
 pg,PG-006,Passed,packages/db/test/search.integration.test.ts,1831,
 pg,PG-006,Passed,packages/db/test/search.integration.test.ts,1837,
@@ -661,7 +665,7 @@ react-router,REACT-ROUTER-005,Passed,packages/ui/src/lib/navigation/MobileNaviga
 react-router,REACT-ROUTER-005,Passed,packages/ui/src/lib/providers/router.tsx,16,
 react-router,REACT-ROUTER-008,Passed,apps/web/src/cookies/auth.server.ts,60,
 react-router,REACT-ROUTER-008,Passed,apps/web/src/routes/home.tsx,7,
-react-router,REACT-ROUTER-008,Open,apps/web/src/routes/login.tsx,52,Unresolved argument of react-router#redirect
+react-router,REACT-ROUTER-008,Open,apps/web/src/routes/login.tsx,52,A condition decides whether react-router#redirect runs
 react-router,REACT-ROUTER-009,Passed,apps/web/src/root.tsx,59,
 react-router,REACT-ROUTER-009,Passed,apps/web/src/routes/$.tsx,12,
 react-router,REACT-ROUTER-009,Passed,apps/web/src/routes/email.tsx,14,
@@ -953,7 +957,3 @@ zustand,ZUSTAND-003,Passed,.agents/skills/temporal-playground/ui/src/store/workf
 zustand,ZUSTAND-004,Passed,.agents/skills/temporal-playground/ui/src/store/chat-store.ts,11,
 zustand,ZUSTAND-004,Passed,.agents/skills/temporal-playground/ui/src/store/ui-store.ts,12,
 zustand,ZUSTAND-004,Passed,.agents/skills/temporal-playground/ui/src/store/workflow-store.ts,42,
-pg,PG-006,Failed,,,location withheld
-pg,PG-006,Failed,,,location withheld
-pg,PG-006,Failed,,,location withheld
-pg,PG-006,Failed,,,location withheld

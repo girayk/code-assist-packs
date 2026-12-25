@@ -1392,14 +1392,14 @@ ioredis,IOREDIS-019,Passed,src/redis/redis.provider.ts,15,
 @nestjs/bullmq,NEST-QUEUE-001,Passed,src/mail/mail.processor.ts,17,
 @nestjs/bullmq,NEST-QUEUE-001,Open,src/pdf/processors/pdf-generator.processor.ts,17,Unresolved participant shape
 @nestjs/bullmq,NEST-QUEUE-001,Passed,src/webhooks/processors/webhooks.processor.ts,9,
-@nestjs/bullmq,NEST-QUEUE-004,Open,src/exports/exports.service.ts,22,"Unproven registration of ""exports-queue"" in ExportsService"
+@nestjs/bullmq,NEST-QUEUE-004,Passed,src/exports/exports.service.ts,22,
 @nestjs/bullmq,NEST-QUEUE-004,Passed,src/files/files.service.ts,46,
 @nestjs/bullmq,NEST-QUEUE-004,Passed,src/health/telemetry.service.ts,25,
-@nestjs/bullmq,NEST-QUEUE-004,Open,src/health/telemetry.service.ts,26,"Unproven registration of ""logs-queue"" in TelemetryService"
-@nestjs/bullmq,NEST-QUEUE-004,Open,src/logs/logs.service.ts,44,"Unproven registration of ""logs-queue"" in LogsService"
-@nestjs/bullmq,NEST-QUEUE-004,Open,src/mail/mail.service.ts,15,"Unproven registration of ""mail-queue"" in MailService"
+@nestjs/bullmq,NEST-QUEUE-004,Passed,src/health/telemetry.service.ts,26,
+@nestjs/bullmq,NEST-QUEUE-004,Passed,src/logs/logs.service.ts,44,
+@nestjs/bullmq,NEST-QUEUE-004,Passed,src/mail/mail.service.ts,15,
 @nestjs/bullmq,NEST-QUEUE-004,Passed,src/pdf/controllers/pdf.controller.ts,30,
-@nestjs/bullmq,NEST-QUEUE-004,Open,src/webhooks/webhooks.service.ts,25,"Unproven registration of ""webhooks-queue"" in WebhooksService"
+@nestjs/bullmq,NEST-QUEUE-004,Passed,src/webhooks/webhooks.service.ts,25,
 @nestjs/bullmq,NEST-QUEUE-005,Passed,src/exports/exports.module.ts,22,
 @nestjs/bullmq,NEST-QUEUE-005,Passed,src/files/files.module.ts,22,
 @nestjs/bullmq,NEST-QUEUE-005,Passed,src/health/health.module.ts,19,
@@ -1586,20 +1586,20 @@ ioredis,IOREDIS-019,Passed,src/redis/redis.provider.ts,15,
 @nestjs/websockets,NEST-WS-006,Passed,src/websockets/gateways/events.gateway.ts,125,
 @nestjs/websockets,NEST-WS-006,Passed,src/websockets/gateways/events.gateway.ts,138,
 @nestjs/websockets,NEST-WS-006,Passed,src/websockets/gateways/events.gateway.ts,154,
-nodemailer,NODEMAILER-002,Open,src/mail/mail.processor.ts,62,Unresolved argument of nodemailer#createTransport
-nodemailer,NODEMAILER-002,Open,src/mail/mail.processor.ts,91,Unresolved argument of nodemailer#createTransport
-nodemailer,NODEMAILER-003,Open,src/mail/mail.processor.ts,62,Cannot verify nodemailer#createTransport SES.ses
-nodemailer,NODEMAILER-003,Open,src/mail/mail.processor.ts,91,Cannot verify nodemailer#createTransport SES.ses
-nodemailer,NODEMAILER-004,Open,src/mail/mail.processor.ts,62,Cannot verify nodemailer#createTransport SES.sesClient
-nodemailer,NODEMAILER-004,Open,src/mail/mail.processor.ts,91,Cannot verify nodemailer#createTransport SES.sesClient
-nodemailer,NODEMAILER-007,Open,src/mail/mail.processor.ts,62,Cannot verify nodemailer#createTransport pool
-nodemailer,NODEMAILER-007,Open,src/mail/mail.processor.ts,91,Cannot verify nodemailer#createTransport pool
-nodemailer,NODEMAILER-008,Open,src/mail/mail.processor.ts,62,"Cannot verify nodemailer#createTransport sendmail, streamTransport, jsonTransport, SES"
-nodemailer,NODEMAILER-008,Open,src/mail/mail.processor.ts,91,"Cannot verify nodemailer#createTransport sendmail, streamTransport, jsonTransport, SES"
-nodemailer,NODEMAILER-009,Open,src/mail/mail.processor.ts,62,Cannot verify nodemailer#createTransport secure
-nodemailer,NODEMAILER-009,Open,src/mail/mail.processor.ts,91,Cannot verify nodemailer#createTransport secure
-nodemailer,NODEMAILER-010,Open,src/mail/mail.processor.ts,62,Cannot verify nodemailer#createTransport tls
-nodemailer,NODEMAILER-010,Open,src/mail/mail.processor.ts,91,Cannot verify nodemailer#createTransport tls
+nodemailer,NODEMAILER-002,Open,src/mail/mail.processor.ts,62,A condition decides whether nodemailer#createTransport runs
+nodemailer,NODEMAILER-002,Open,src/mail/mail.processor.ts,91,A condition decides whether nodemailer#createTransport runs
+nodemailer,NODEMAILER-003,Open,src/mail/mail.processor.ts,62,A condition decides whether nodemailer#createTransport runs
+nodemailer,NODEMAILER-003,Open,src/mail/mail.processor.ts,91,A condition decides whether nodemailer#createTransport runs
+nodemailer,NODEMAILER-004,Open,src/mail/mail.processor.ts,62,A condition decides whether nodemailer#createTransport runs
+nodemailer,NODEMAILER-004,Open,src/mail/mail.processor.ts,91,A condition decides whether nodemailer#createTransport runs
+nodemailer,NODEMAILER-007,Open,src/mail/mail.processor.ts,62,A condition decides whether nodemailer#createTransport runs
+nodemailer,NODEMAILER-007,Open,src/mail/mail.processor.ts,91,A condition decides whether nodemailer#createTransport runs
+nodemailer,NODEMAILER-008,Open,src/mail/mail.processor.ts,62,A condition decides whether nodemailer#createTransport runs
+nodemailer,NODEMAILER-008,Open,src/mail/mail.processor.ts,91,A condition decides whether nodemailer#createTransport runs
+nodemailer,NODEMAILER-009,Open,src/mail/mail.processor.ts,62,A condition decides whether nodemailer#createTransport runs
+nodemailer,NODEMAILER-009,Open,src/mail/mail.processor.ts,91,A condition decides whether nodemailer#createTransport runs
+nodemailer,NODEMAILER-010,Open,src/mail/mail.processor.ts,62,A condition decides whether nodemailer#createTransport runs
+nodemailer,NODEMAILER-010,Open,src/mail/mail.processor.ts,91,A condition decides whether nodemailer#createTransport runs
 pg,PG-018,Passed,prisma/seeds/main.seed.ts,126,
 pg,PG-018,Passed,scripts/inspect-and-fix-2fa.ts,159,
 pg,PG-018,Passed,scripts/reset-2fa.ts,70,

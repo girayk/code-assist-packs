@@ -6,8 +6,8 @@ The scan reported no problems. 20 of the 550 checks stayed open.
 |---|---|
 | Project | [brown2020/ragie-api-demo](https://github.com/brown2020/ragie-api-demo) |
 | Commit | [`7f8c995`](https://github.com/brown2020/ragie-api-demo/tree/7f8c9954bd5ea25c30b875515adb2818b1ff306d) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 90 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,10 +32,10 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 11 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 10 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | An export or result cannot be read | 4 | Another function builds it. |
 | The call cannot be followed | 4 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
-| A module or registration cannot be read | 1 | It is added in a way that the source does not show completely. |
+| A module or registration cannot be read | 2 | It is added in a way that the source does not show completely. |
 | **Total** | **20** | |
 
 <details>
@@ -58,7 +58,7 @@ The following table groups the open checks by the reason that Code Assist record
 | 13 | `NEXT-ISR-001` | [src/app/api/stripe/webhook/route.ts:19](https://github.com/brown2020/ragie-api-demo/blob/7f8c9954bd5ea25c30b875515adb2818b1ff306d/src/app/api/stripe/webhook/route.ts#L19) | Unresolved invocation target |
 | 14 | `OPENAI-008` | [src/lib/openai-search.ts:529](https://github.com/brown2020/ragie-api-demo/blob/7f8c9954bd5ea25c30b875515adb2818b1ff306d/src/lib/openai-search.ts#L529) | Unresolved argument of openai#default |
 | 15 | `OPENAI-011` | [src/lib/openai-search.ts:557](https://github.com/brown2020/ragie-api-demo/blob/7f8c9954bd5ea25c30b875515adb2818b1ff306d/src/lib/openai-search.ts#L557) | Cannot verify openai#default include, include_obfuscation, starting_after, stream, betas, after, before, limit, order |
-| 16 | `PLAYWRIGHT-005` | [scripts/preview-smoke-ui.mjs:65](https://github.com/brown2020/ragie-api-demo/blob/7f8c9954bd5ea25c30b875515adb2818b1ff306d/scripts/preview-smoke-ui.mjs#L65) | Cannot verify playwright#chromium.launch.newContext.newPage waitUntil |
+| 16 | `PLAYWRIGHT-005` | [scripts/preview-smoke-ui.mjs:65](https://github.com/brown2020/ragie-api-demo/blob/7f8c9954bd5ea25c30b875515adb2818b1ff306d/scripts/preview-smoke-ui.mjs#L65) | A condition decides whether playwright#chromium.launch.newContext.newPage runs |
 | 17 | `STRIPE-002` | [src/lib/payments.ts:34](https://github.com/brown2020/ragie-api-demo/blob/7f8c9954bd5ea25c30b875515adb2818b1ff306d/src/lib/payments.ts#L34) | Unresolved argument of stripe#default |
 | 18 | `STRIPE-011` | [src/app/api/stripe/webhook/route.ts:36](https://github.com/brown2020/ragie-api-demo/blob/7f8c9954bd5ea25c30b875515adb2818b1ff306d/src/app/api/stripe/webhook/route.ts#L36) | Unresolved argument of stripe#default |
 | 19 | `STRIPE-012` | [src/app/api/stripe/webhook/route.ts:36](https://github.com/brown2020/ragie-api-demo/blob/7f8c9954bd5ea25c30b875515adb2818b1ff306d/src/app/api/stripe/webhook/route.ts#L36) | Unresolved argument of stripe#default |
@@ -161,7 +161,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/brown2020/ragie-api-demo.git

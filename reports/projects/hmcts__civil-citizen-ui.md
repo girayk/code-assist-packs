@@ -1,13 +1,13 @@
 # hmcts/civil-citizen-ui
 
-The scan reported 4 warnings. Nobody has reviewed the warnings yet.
+The scan reported no problems. 41 of the 2,977 checks stayed open.
 
 | | |
 |---|---|
 | Project | [hmcts/civil-citizen-ui](https://github.com/hmcts/civil-citizen-ui) |
 | Commit | [`5df7ea1`](https://github.com/hmcts/civil-citizen-ui/tree/5df7ea1f0e0a5025c7ac13692ee5ec9601b7f58e) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 3,120 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -16,8 +16,8 @@ Code Assist made 2,977 checks. A check is one rule applied to one place in the c
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 4 | Code Assist found that the code breaks the rule |
-| Passed | 2,851 | The code follows the rule |
+| Failed | 0 | Code Assist found that the code breaks the rule |
+| Passed | 2,855 | The code follows the rule |
 | Open | 41 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 81 | The rule does not concern this place or the installed version |
 | **Total** | **2,977** | |
@@ -26,57 +26,14 @@ An open check is not a pass. There may or may not be a problem at that place.
 
 Every check is listed in [hmcts__civil-citizen-ui.csv.gz](hmcts__civil-citizen-ui.csv.gz). Some rows look the same, because a rule can make several checks on one line, for example one per argument.
 
-## Findings
-
-### 1. Warning: `I18NEXT-015`, 3 places
-
-| | |
-|---|---|
-| Rule | `I18NEXT-015` ([source](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L810-L814)) |
-| Severity | Warning |
-| Library | `i18next` 27.2.9 |
-| Review | Not reviewed |
-
-**Problem.** An instance from createInstance() has the same promise-returning init(), changeLanguage(), loadNamespaces(), loadLanguages() and reloadResources(); a bare call discards the promise.
-
-**Fix.** Await the call (or pass its callback) before reading translations from the instance.
-
-<details>
-<summary>All 3 places</summary>
-
-- [src/test/utils/renderFormControls.ts:29](https://github.com/hmcts/civil-citizen-ui/blob/5df7ea1f0e0a5025c7ac13692ee5ec9601b7f58e/src/test/utils/renderFormControls.ts#L29)
-- [src/test/utils/renderPostcodeLookup.ts:24](https://github.com/hmcts/civil-citizen-ui/blob/5df7ea1f0e0a5025c7ac13692ee5ec9601b7f58e/src/test/utils/renderPostcodeLookup.ts#L24)
-- [src/test/utils/renderTaskLists.ts:24](https://github.com/hmcts/civil-citizen-ui/blob/5df7ea1f0e0a5025c7ac13692ee5ec9601b7f58e/src/test/utils/renderTaskLists.ts#L24)
-
-</details>
-
-### 2. Warning: `I18NEXT-007`, 1 place
-
-| | |
-|---|---|
-| Rule | `I18NEXT-007` ([source](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L297-L304)) |
-| Severity | Warning |
-| Library | `i18next` 27.2.9 |
-| Review | Not reviewed |
-
-**Problem.** i18next.init() returns a promise that settles once the resources are loaded; a bare call discards it.
-
-**Fix.** Await the init() promise (or pass its finished callback) before the first t() call.
-
-<details>
-<summary>The place</summary>
-
-- [src/test/utils/renderPresentationPages.ts:170](https://github.com/hmcts/civil-citizen-ui/blob/5df7ea1f0e0a5025c7ac13692ee5ec9601b7f58e/src/test/utils/renderPresentationPages.ts#L170)
-
-</details>
-
 ## Open checks
 
 The following table groups the open checks by the reason that Code Assist recorded. We did not test these reasons by hand.
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 41 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 30 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 11 | It is added in a way that the source does not show completely. |
 | **Total** | **41** | |
 
 <details>
@@ -84,7 +41,7 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `EXPRESS-005` | [src/main/app.ts:402](https://github.com/hmcts/civil-citizen-ui/blob/5df7ea1f0e0a5025c7ac13692ee5ec9601b7f58e/src/main/app.ts#L402) | Unresolved argument of express#default |
+| 1 | `EXPRESS-005` | [src/main/app.ts:402](https://github.com/hmcts/civil-citizen-ui/blob/5df7ea1f0e0a5025c7ac13692ee5ec9601b7f58e/src/main/app.ts#L402) | A condition decides whether express#default runs |
 | 2 | `EXPRESS-007` | [src/main/routes/features/response/citizenDetails/postcodeLookupController.ts:41](https://github.com/hmcts/civil-citizen-ui/blob/5df7ea1f0e0a5025c7ac13692ee5ec9601b7f58e/src/main/routes/features/response/citizenDetails/postcodeLookupController.ts#L41) | Unresolved argument of express#Router |
 | 3 | `EXPRESS-022` | [src/main/routes/info.ts:7](https://github.com/hmcts/civil-citizen-ui/blob/5df7ea1f0e0a5025c7ac13692ee5ec9601b7f58e/src/main/routes/info.ts#L7) | Unresolved argument of express#Router |
 | 4 | `HELMET-002` | [src/main/modules/helmet/index.ts:97](https://github.com/hmcts/civil-citizen-ui/blob/5df7ea1f0e0a5025c7ac13692ee5ec9601b7f58e/src/main/modules/helmet/index.ts#L97) | Unresolved argument of helmet#default |
@@ -101,16 +58,16 @@ The following table groups the open checks by the reason that Code Assist record
 | 15 | `HELMET-015` | [src/main/modules/helmet/index.ts:97](https://github.com/hmcts/civil-citizen-ui/blob/5df7ea1f0e0a5025c7ac13692ee5ec9601b7f58e/src/main/modules/helmet/index.ts#L97) | Cannot verify helmet#default originAgentCluster |
 | 16 | `HELMET-016` | [src/main/modules/helmet/index.ts:97](https://github.com/hmcts/civil-citizen-ui/blob/5df7ea1f0e0a5025c7ac13692ee5ec9601b7f58e/src/main/modules/helmet/index.ts#L97) | Cannot verify helmet#default xContentTypeOptions, noSniff |
 | 17 | `HELMET-017` | [src/main/modules/helmet/index.ts:97](https://github.com/hmcts/civil-citizen-ui/blob/5df7ea1f0e0a5025c7ac13692ee5ec9601b7f58e/src/main/modules/helmet/index.ts#L97) | Cannot verify helmet#default xXssProtection, xssFilter |
-| 18 | `I18NEXT-001` | [src/test/unit/routes/features/dashboard/viewBreathingSpaceInformationController.test.ts:55](https://github.com/hmcts/civil-citizen-ui/blob/5df7ea1f0e0a5025c7ac13692ee5ec9601b7f58e/src/test/unit/routes/features/dashboard/viewBreathingSpaceInformationController.test.ts#L55) | Unresolved argument of i18next#default.use |
-| 19 | `I18NEXT-012` | [src/test/unit/routes/features/dashboard/claimSummaryController.test.ts:450](https://github.com/hmcts/civil-citizen-ui/blob/5df7ea1f0e0a5025c7ac13692ee5ec9601b7f58e/src/test/unit/routes/features/dashboard/claimSummaryController.test.ts#L450) | Cannot verify i18next#default.init compatibilityJSON, initImmediate, showSupportNotice |
-| 20 | `I18NEXT-012` | [src/test/unit/routes/features/dashboard/claimantDashboardController.test.ts:626](https://github.com/hmcts/civil-citizen-ui/blob/5df7ea1f0e0a5025c7ac13692ee5ec9601b7f58e/src/test/unit/routes/features/dashboard/claimantDashboardController.test.ts#L626) | Cannot verify i18next#default.init compatibilityJSON, initImmediate, showSupportNotice |
-| 21 | `I18NEXT-012` | [src/test/utils/renderPresentationPages.ts:170](https://github.com/hmcts/civil-citizen-ui/blob/5df7ea1f0e0a5025c7ac13692ee5ec9601b7f58e/src/test/utils/renderPresentationPages.ts#L170) | Cannot verify i18next#default.init compatibilityJSON, initImmediate, showSupportNotice |
-| 22 | `I18NEXT-013` | [src/test/unit/routes/features/dashboard/claimSummaryController.test.ts:450](https://github.com/hmcts/civil-citizen-ui/blob/5df7ea1f0e0a5025c7ac13692ee5ec9601b7f58e/src/test/unit/routes/features/dashboard/claimSummaryController.test.ts#L450) | Cannot verify i18next#default.init interpolation.prefixEscaped, interpolation.suffixEscaped, interpolation.nestingPrefixEscaped, interpolation.nestingSuffixEsca |
-| 23 | `I18NEXT-013` | [src/test/unit/routes/features/dashboard/claimantDashboardController.test.ts:626](https://github.com/hmcts/civil-citizen-ui/blob/5df7ea1f0e0a5025c7ac13692ee5ec9601b7f58e/src/test/unit/routes/features/dashboard/claimantDashboardController.test.ts#L626) | Cannot verify i18next#default.init interpolation.prefixEscaped, interpolation.suffixEscaped, interpolation.nestingPrefixEscaped, interpolation.nestingSuffixEsca |
-| 24 | `I18NEXT-013` | [src/test/utils/renderPresentationPages.ts:170](https://github.com/hmcts/civil-citizen-ui/blob/5df7ea1f0e0a5025c7ac13692ee5ec9601b7f58e/src/test/utils/renderPresentationPages.ts#L170) | Cannot verify i18next#default.init interpolation.prefixEscaped, interpolation.suffixEscaped, interpolation.nestingPrefixEscaped, interpolation.nestingSuffixEsca |
-| 25 | `I18NEXT-014` | [src/test/unit/routes/features/dashboard/claimSummaryController.test.ts:450](https://github.com/hmcts/civil-citizen-ui/blob/5df7ea1f0e0a5025c7ac13692ee5ec9601b7f58e/src/test/unit/routes/features/dashboard/claimSummaryController.test.ts#L450) | Cannot verify i18next#default.init interpolation.format |
-| 26 | `I18NEXT-014` | [src/test/unit/routes/features/dashboard/claimantDashboardController.test.ts:626](https://github.com/hmcts/civil-citizen-ui/blob/5df7ea1f0e0a5025c7ac13692ee5ec9601b7f58e/src/test/unit/routes/features/dashboard/claimantDashboardController.test.ts#L626) | Cannot verify i18next#default.init interpolation.format |
-| 27 | `I18NEXT-014` | [src/test/utils/renderPresentationPages.ts:170](https://github.com/hmcts/civil-citizen-ui/blob/5df7ea1f0e0a5025c7ac13692ee5ec9601b7f58e/src/test/utils/renderPresentationPages.ts#L170) | Cannot verify i18next#default.init interpolation.format |
+| 18 | `I18NEXT-001` | [src/test/unit/routes/features/dashboard/viewBreathingSpaceInformationController.test.ts:55](https://github.com/hmcts/civil-citizen-ui/blob/5df7ea1f0e0a5025c7ac13692ee5ec9601b7f58e/src/test/unit/routes/features/dashboard/viewBreathingSpaceInformationController.test.ts#L55) | A condition decides whether i18next#default.use runs |
+| 19 | `I18NEXT-012` | [src/test/unit/routes/features/dashboard/claimSummaryController.test.ts:450](https://github.com/hmcts/civil-citizen-ui/blob/5df7ea1f0e0a5025c7ac13692ee5ec9601b7f58e/src/test/unit/routes/features/dashboard/claimSummaryController.test.ts#L450) | A condition decides whether i18next#default.init runs |
+| 20 | `I18NEXT-012` | [src/test/unit/routes/features/dashboard/claimantDashboardController.test.ts:626](https://github.com/hmcts/civil-citizen-ui/blob/5df7ea1f0e0a5025c7ac13692ee5ec9601b7f58e/src/test/unit/routes/features/dashboard/claimantDashboardController.test.ts#L626) | A condition decides whether i18next#default.init runs |
+| 21 | `I18NEXT-012` | [src/test/utils/renderPresentationPages.ts:170](https://github.com/hmcts/civil-citizen-ui/blob/5df7ea1f0e0a5025c7ac13692ee5ec9601b7f58e/src/test/utils/renderPresentationPages.ts#L170) | A condition decides whether i18next#default.init runs |
+| 22 | `I18NEXT-013` | [src/test/unit/routes/features/dashboard/claimSummaryController.test.ts:450](https://github.com/hmcts/civil-citizen-ui/blob/5df7ea1f0e0a5025c7ac13692ee5ec9601b7f58e/src/test/unit/routes/features/dashboard/claimSummaryController.test.ts#L450) | A condition decides whether i18next#default.init runs |
+| 23 | `I18NEXT-013` | [src/test/unit/routes/features/dashboard/claimantDashboardController.test.ts:626](https://github.com/hmcts/civil-citizen-ui/blob/5df7ea1f0e0a5025c7ac13692ee5ec9601b7f58e/src/test/unit/routes/features/dashboard/claimantDashboardController.test.ts#L626) | A condition decides whether i18next#default.init runs |
+| 24 | `I18NEXT-013` | [src/test/utils/renderPresentationPages.ts:170](https://github.com/hmcts/civil-citizen-ui/blob/5df7ea1f0e0a5025c7ac13692ee5ec9601b7f58e/src/test/utils/renderPresentationPages.ts#L170) | A condition decides whether i18next#default.init runs |
+| 25 | `I18NEXT-014` | [src/test/unit/routes/features/dashboard/claimSummaryController.test.ts:450](https://github.com/hmcts/civil-citizen-ui/blob/5df7ea1f0e0a5025c7ac13692ee5ec9601b7f58e/src/test/unit/routes/features/dashboard/claimSummaryController.test.ts#L450) | A condition decides whether i18next#default.init runs |
+| 26 | `I18NEXT-014` | [src/test/unit/routes/features/dashboard/claimantDashboardController.test.ts:626](https://github.com/hmcts/civil-citizen-ui/blob/5df7ea1f0e0a5025c7ac13692ee5ec9601b7f58e/src/test/unit/routes/features/dashboard/claimantDashboardController.test.ts#L626) | A condition decides whether i18next#default.init runs |
+| 27 | `I18NEXT-014` | [src/test/utils/renderPresentationPages.ts:170](https://github.com/hmcts/civil-citizen-ui/blob/5df7ea1f0e0a5025c7ac13692ee5ec9601b7f58e/src/test/utils/renderPresentationPages.ts#L170) | A condition decides whether i18next#default.init runs |
 | 28 | `IOREDIS-009` | [src/main/modules/draft-store/index.ts:20](https://github.com/hmcts/civil-citizen-ui/blob/5df7ea1f0e0a5025c7ac13692ee5ec9601b7f58e/src/main/modules/draft-store/index.ts#L20) | Cannot verify ioredis#default protocol |
 | 29 | `IOREDIS-009` | [src/main/modules/utilityService.ts:137](https://github.com/hmcts/civil-citizen-ui/blob/5df7ea1f0e0a5025c7ac13692ee5ec9601b7f58e/src/main/modules/utilityService.ts#L137) | Cannot verify ioredis#default protocol |
 | 30 | `IOREDIS-010` | [src/main/modules/draft-store/index.ts:20](https://github.com/hmcts/civil-citizen-ui/blob/5df7ea1f0e0a5025c7ac13692ee5ec9601b7f58e/src/main/modules/draft-store/index.ts#L20) | Cannot verify ioredis#default sentinels |
@@ -138,11 +95,11 @@ The following table lists the libraries in this project that have a rule pack.
 | `express` | 5.3.0 | 0 | 701 | 3 | 20 |
 | `axios` | 1.21.1 | 0 | 47 | 0 | 19 |
 | `ioredis` | 6.1.0 | 0 | 3 | 12 | 42 |
-| `i18next` | 27.2.9 | 4 | 24 | 10 | 0 |
+| `i18next` | 27.2.9 | 0 | 28 | 10 | 0 |
 | `helmet` | 9.0.0 | 0 | 15 | 14 | 0 |
 | `multer` | 2.5.0 | 0 | 7 | 2 | 0 |
 | `cookie-parser` | 1.4.7 | 0 | 1 | 0 | 0 |
-| **Total** | | **4** | **2,851** | **41** | **81** |
+| **Total** | | **0** | **2,855** | **41** | **81** |
 
 <details>
 <summary>Results by rule (69 rules)</summary>
@@ -189,11 +146,11 @@ The following table lists the libraries in this project that have a rule pack.
 | [`HELMET-017`](https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/index.ts#L334-L347) | 0 | 1 | 1 | 0 |
 | [`I18NEXT-001`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L369-L371) | 0 | 1 | 1 | 0 |
 | [`I18NEXT-006`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/package.json#L59-L61) | 0 | 1 | 0 | 0 |
-| [`I18NEXT-007`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L297-L304) | 1 | 7 | 0 | 0 |
+| [`I18NEXT-007`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L297-L304) | 0 | 8 | 0 | 0 |
 | [`I18NEXT-012`](https://www.i18next.com/misc/migration-guide.md) | 0 | 5 | 3 | 0 |
 | [`I18NEXT-013`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/CHANGELOG.md#L140-L142) | 0 | 5 | 3 | 0 |
 | [`I18NEXT-014`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L194-L200) | 0 | 5 | 3 | 0 |
-| [`I18NEXT-015`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L810-L814) | 3 | 0 | 0 | 0 |
+| [`I18NEXT-015`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L810-L814) | 0 | 3 | 0 | 0 |
 | [`IOREDIS-004`](https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/package.json#L88-L90) | 0 | 1 | 0 | 0 |
 | [`IOREDIS-009`](https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/lib/Redis.ts#L1486-L1490) | 0 | 0 | 2 | 7 |
 | [`IOREDIS-010`](https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/lib/connectors/SentinelConnector/index.ts#L92-L97) | 0 | 0 | 2 | 7 |
@@ -234,7 +191,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/hmcts/civil-citizen-ui.git

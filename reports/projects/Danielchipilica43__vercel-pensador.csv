@@ -1,7 +1,7 @@
 library,rule,outcome,file,line,reason
 date-fns,DATEFNS-008,Open,app/adm/pages/email-logs/page.tsx,33,Unresolved argument of date-fns#format
-date-fns,DATEFNS-008,Open,app/adm/pages/relatorio/page.tsx,293,Unresolved argument of date-fns#format
-date-fns,DATEFNS-008,Open,app/adm/pages/relatorio/page.tsx,316,Unresolved argument of date-fns#format
+date-fns,DATEFNS-008,Open,app/adm/pages/relatorio/page.tsx,293,A condition decides whether date-fns#format runs
+date-fns,DATEFNS-008,Open,app/adm/pages/relatorio/page.tsx,316,A condition decides whether date-fns#format runs
 jsonwebtoken,JWT-001,Passed,app/api/auth/login/route.ts,49,
 jsonwebtoken,JWT-002,Open,app/api/auth/login/route.ts,49,Unresolved argument of jsonwebtoken#sign
 jsonwebtoken,JWT-003,Open,app/api/auth/me/route.ts,54,Unresolved argument of jsonwebtoken#verify
@@ -1217,13 +1217,13 @@ next,NEXT-SCRIPT-001,Not applicable,app/publicacoes/page.tsx,1,
 next,NEXT-SCRIPT-001,Not applicable,app/status/page.tsx,1,
 next,NEXT-TARGET-001,Not applicable,next.config.ts,1,
 next,NEXT-WORKSPACE-001,Not applicable,next.config.ts,1,
-@prisma/client,PRISMA-011,Open,lib/db.ts,12,Unresolved argument of @prisma/client#PrismaClient
-@prisma/client,PRISMA-012,Open,lib/db.ts,12,"Cannot verify @prisma/client#PrismaClient datasourceUrl, datasources"
-@prisma/client,PRISMA-015,Open,lib/db.ts,12,"Cannot verify @prisma/client#PrismaClient errorFormat, adapter, accelerateUrl, log, transactionOptions, omit, comments, queryPlanCacheMaxSize, __internal"
-@prisma/client,PRISMA-016,Open,lib/db.ts,12,Cannot verify @prisma/client#PrismaClient comments
-@prisma/client,PRISMA-017,Open,lib/db.ts,12,Cannot verify @prisma/client#PrismaClient queryPlanCacheMaxSize
-@prisma/client,PRISMA-018,Open,lib/db.ts,12,Cannot verify @prisma/client#PrismaClient accelerateUrl
-@prisma/client,PRISMA-019,Open,lib/db.ts,12,Cannot verify @prisma/client#PrismaClient omit
+@prisma/client,PRISMA-011,Open,lib/db.ts,12,A condition decides whether @prisma/client#PrismaClient runs
+@prisma/client,PRISMA-012,Open,lib/db.ts,12,A condition decides whether @prisma/client#PrismaClient runs
+@prisma/client,PRISMA-015,Open,lib/db.ts,12,A condition decides whether @prisma/client#PrismaClient runs
+@prisma/client,PRISMA-016,Open,lib/db.ts,12,A condition decides whether @prisma/client#PrismaClient runs
+@prisma/client,PRISMA-017,Open,lib/db.ts,12,A condition decides whether @prisma/client#PrismaClient runs
+@prisma/client,PRISMA-018,Open,lib/db.ts,12,A condition decides whether @prisma/client#PrismaClient runs
+@prisma/client,PRISMA-019,Open,lib/db.ts,12,A condition decides whether @prisma/client#PrismaClient runs
 react,REACT-005,Passed,components/ui/carousel.tsx,36,
 react,REACT-005,Passed,components/ui/form.tsx,46,
 react,REACT-005,Passed,components/ui/form.tsx,47,

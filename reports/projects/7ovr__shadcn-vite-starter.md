@@ -1,13 +1,13 @@
 # 7ovr/shadcn-vite-starter
 
-The scan reported 1 warning. Nobody has reviewed the warning yet.
+The scan reported 1 warning. The review confirmed it.
 
 | | |
 |---|---|
 | Project | [7ovr/shadcn-vite-starter](https://github.com/7ovr/shadcn-vite-starter), "A React starter with Vite, TanStack Router, Query and Form, and shadcn/ui on Base UI, set up for 7Ovr blocks." |
 | Commit | [`38c81bd`](https://github.com/7ovr/shadcn-vite-starter/tree/38c81bd84213e2059b3d9a668a3ef4299f94d337) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 86 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -35,7 +35,7 @@ Every check is listed in [7ovr__shadcn-vite-starter.csv](7ovr__shadcn-vite-start
 | Rule | `TQ-FORM-014` ([source](https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/docs/framework/react/guides/reactivity.md#L31-L31)) |
 | Severity | Warning |
 | Library | `@tanstack/react-form` 1.33.6 |
-| Review | Not reviewed |
+| Review | Confirmed by a script |
 
 **Problem.** useStore is a deprecated alias re-exported from @tanstack/react-store; the React guide tells you to replace it with useSelector.
 
@@ -54,7 +54,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 29 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 27 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 2 | It is added in a way that the source does not show completely. |
 | **Total** | **29** | |
 
 <details>
@@ -62,8 +63,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `REACT-DOM-014` | [src/integrations/axios.ts:8](https://github.com/7ovr/shadcn-vite-starter/blob/38c81bd84213e2059b3d9a668a3ef4299f94d337/src/integrations/axios.ts#L8) | Unresolved argument of react-dom#preconnect |
-| 2 | `REACT-DOM-022` | [src/integrations/axios.ts:8](https://github.com/7ovr/shadcn-vite-starter/blob/38c81bd84213e2059b3d9a668a3ef4299f94d337/src/integrations/axios.ts#L8) | Unresolved argument of react-dom#preconnect |
+| 1 | `REACT-DOM-014` | [src/integrations/axios.ts:8](https://github.com/7ovr/shadcn-vite-starter/blob/38c81bd84213e2059b3d9a668a3ef4299f94d337/src/integrations/axios.ts#L8) | A condition decides whether react-dom#preconnect runs |
+| 2 | `REACT-DOM-022` | [src/integrations/axios.ts:8](https://github.com/7ovr/shadcn-vite-starter/blob/38c81bd84213e2059b3d9a668a3ef4299f94d337/src/integrations/axios.ts#L8) | A condition decides whether react-dom#preconnect runs |
 | 3 | `TLUE-027` | [src/components/copy-button.test.tsx:8](https://github.com/7ovr/shadcn-vite-starter/blob/38c81bd84213e2059b3d9a668a3ef4299f94d337/src/components/copy-button.test.tsx#L8) | Cannot verify @testing-library/user-event#default.setup skipPointerEventsCheck |
 | 4 | `TLUE-028` | [src/components/copy-button.test.tsx:8](https://github.com/7ovr/shadcn-vite-starter/blob/38c81bd84213e2059b3d9a668a3ef4299f94d337/src/components/copy-button.test.tsx#L8) | Unresolved argument of @testing-library/user-event#default.setup |
 | 5 | `TQ-QUERY-001` | [src/features/pokemon/components/pokemon-table.tsx:178](https://github.com/7ovr/shadcn-vite-starter/blob/38c81bd84213e2059b3d9a668a3ef4299f94d337/src/features/pokemon/components/pokemon-table.tsx#L178) | Unresolved argument of @tanstack/react-query#useQuery |
@@ -219,7 +220,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/7ovr/shadcn-vite-starter.git

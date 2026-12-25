@@ -1,13 +1,13 @@
 # ZhminkoRoman/Hobby-Hub
 
-The scan reported 1 warning. Nobody has reviewed the warning yet.
+The scan reported 1 warning. The review confirmed it.
 
 | | |
 |---|---|
 | Project | [ZhminkoRoman/Hobby-Hub](https://github.com/ZhminkoRoman/Hobby-Hub) |
 | Commit | [`2a51c6c`](https://github.com/ZhminkoRoman/Hobby-Hub/tree/2a51c6c016ff27b23d7f92a4f890d1d29b4ec650) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 45 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -35,7 +35,7 @@ Every check is listed in [ZhminkoRoman__Hobby-Hub.csv](ZhminkoRoman__Hobby-Hub.c
 | Rule | `NEXT-HANDLER-001` ([source](https://github.com/vercel/next.js/blob/v16.5.2/packages/next/src/server/route-modules/app-route/module.ts#L504-L520)) |
 | Severity | Warning, because this version of the library was not reviewed for the rule |
 | Library | `next` 15.0.0-rc.0 |
-| Review | Not reviewed |
+| Review | Confirmed by reading the code |
 
 **Problem.** Unsupported result for GET.
 
@@ -161,7 +161,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/ZhminkoRoman/Hobby-Hub.git

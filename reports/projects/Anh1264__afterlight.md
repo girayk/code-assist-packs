@@ -6,8 +6,8 @@ The scan reported no problems. 20 of the 90 checks stayed open.
 |---|---|
 | Project | [Anh1264/afterlight](https://github.com/Anh1264/afterlight) |
 | Commit | [`21ada0a`](https://github.com/Anh1264/afterlight/tree/21ada0a17076cfdea14fec251873a7012a984503) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 95 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 20 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 15 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 5 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | **Total** | **20** | |
 
 <details>
@@ -40,25 +41,25 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `EXPRESS-001` | [server/app.ts:162](https://github.com/Anh1264/afterlight/blob/21ada0a17076cfdea14fec251873a7012a984503/server/app.ts#L162) | Unresolved argument of express#default.static |
-| 2 | `EXPRESS-005` | [server/app.ts:162](https://github.com/Anh1264/afterlight/blob/21ada0a17076cfdea14fec251873a7012a984503/server/app.ts#L162) | Unresolved argument of express#default |
-| 3 | `EXPRESS-005` | [server/app.ts:163](https://github.com/Anh1264/afterlight/blob/21ada0a17076cfdea14fec251873a7012a984503/server/app.ts#L163) | Unresolved argument of express#default |
-| 4 | `EXPRESS-005` | [server/app.ts:164](https://github.com/Anh1264/afterlight/blob/21ada0a17076cfdea14fec251873a7012a984503/server/app.ts#L164) | Unresolved argument of express#default |
-| 5 | `EXPRESS-007` | [server/app.ts:163](https://github.com/Anh1264/afterlight/blob/21ada0a17076cfdea14fec251873a7012a984503/server/app.ts#L163) | Unresolved argument of express#default |
-| 6 | `EXPRESS-014` | [server/app.ts:164](https://github.com/Anh1264/afterlight/blob/21ada0a17076cfdea14fec251873a7012a984503/server/app.ts#L164) | Unresolved argument of express#default |
-| 7 | `EXPRESS-019` | [server/app.ts:162](https://github.com/Anh1264/afterlight/blob/21ada0a17076cfdea14fec251873a7012a984503/server/app.ts#L162) | Cannot verify express#default.static setHeaders |
-| 8 | `EXPRESS-021` | [server/app.ts:164](https://github.com/Anh1264/afterlight/blob/21ada0a17076cfdea14fec251873a7012a984503/server/app.ts#L164) | Unresolved argument of express#default |
+| 1 | `EXPRESS-001` | [server/app.ts:162](https://github.com/Anh1264/afterlight/blob/21ada0a17076cfdea14fec251873a7012a984503/server/app.ts#L162) | A condition decides whether express#default.static runs |
+| 2 | `EXPRESS-005` | [server/app.ts:162](https://github.com/Anh1264/afterlight/blob/21ada0a17076cfdea14fec251873a7012a984503/server/app.ts#L162) | A condition decides whether express#default runs |
+| 3 | `EXPRESS-005` | [server/app.ts:163](https://github.com/Anh1264/afterlight/blob/21ada0a17076cfdea14fec251873a7012a984503/server/app.ts#L163) | A condition decides whether express#default runs |
+| 4 | `EXPRESS-005` | [server/app.ts:164](https://github.com/Anh1264/afterlight/blob/21ada0a17076cfdea14fec251873a7012a984503/server/app.ts#L164) | A condition decides whether express#default runs |
+| 5 | `EXPRESS-007` | [server/app.ts:163](https://github.com/Anh1264/afterlight/blob/21ada0a17076cfdea14fec251873a7012a984503/server/app.ts#L163) | A condition decides whether express#default runs |
+| 6 | `EXPRESS-014` | [server/app.ts:164](https://github.com/Anh1264/afterlight/blob/21ada0a17076cfdea14fec251873a7012a984503/server/app.ts#L164) | A condition decides whether express#default runs |
+| 7 | `EXPRESS-019` | [server/app.ts:162](https://github.com/Anh1264/afterlight/blob/21ada0a17076cfdea14fec251873a7012a984503/server/app.ts#L162) | A condition decides whether express#default.static runs |
+| 8 | `EXPRESS-021` | [server/app.ts:164](https://github.com/Anh1264/afterlight/blob/21ada0a17076cfdea14fec251873a7012a984503/server/app.ts#L164) | A condition decides whether express#default runs |
 | 9 | `REACT-013` | [client/src/App.tsx:20](https://github.com/Anh1264/afterlight/blob/21ada0a17076cfdea14fec251873a7012a984503/client/src/App.tsx#L20) | Unresolved argument of react#useSyncExternalStore |
 | 10 | `REACT-013` | [client/src/components/Game.tsx:89](https://github.com/Anh1264/afterlight/blob/21ada0a17076cfdea14fec251873a7012a984503/client/src/components/Game.tsx#L89) | Unresolved argument of react#useSyncExternalStore |
 | 11 | `REACT-014` | [client/src/App.tsx:20](https://github.com/Anh1264/afterlight/blob/21ada0a17076cfdea14fec251873a7012a984503/client/src/App.tsx#L20) | Unresolved argument of react#useSyncExternalStore |
 | 12 | `REACT-014` | [client/src/components/Game.tsx:89](https://github.com/Anh1264/afterlight/blob/21ada0a17076cfdea14fec251873a7012a984503/client/src/components/Game.tsx#L89) | Unresolved argument of react#useSyncExternalStore |
-| 13 | `SOCKETIO-001` | [server/app.ts:246](https://github.com/Anh1264/afterlight/blob/21ada0a17076cfdea14fec251873a7012a984503/server/app.ts#L246) | Unresolved argument of socket.io#Server |
-| 14 | `SOCKETIO-001` | [server/app.ts:263](https://github.com/Anh1264/afterlight/blob/21ada0a17076cfdea14fec251873a7012a984503/server/app.ts#L263) | Unresolved argument of socket.io#Server |
-| 15 | `SOCKETIO-001` | [server/app.ts:295](https://github.com/Anh1264/afterlight/blob/21ada0a17076cfdea14fec251873a7012a984503/server/app.ts#L295) | Unresolved argument of socket.io#Server |
-| 16 | `SOCKETIO-001` | [server/app.ts:361](https://github.com/Anh1264/afterlight/blob/21ada0a17076cfdea14fec251873a7012a984503/server/app.ts#L361) | Unresolved argument of socket.io#Server |
-| 17 | `SOCKETIO-001` | [server/app.ts:440](https://github.com/Anh1264/afterlight/blob/21ada0a17076cfdea14fec251873a7012a984503/server/app.ts#L440) | Unresolved argument of socket.io#Server |
-| 18 | `SOCKETIO-001` | [server/app.ts:659](https://github.com/Anh1264/afterlight/blob/21ada0a17076cfdea14fec251873a7012a984503/server/app.ts#L659) | Unresolved argument of socket.io#Server |
-| 19 | `SOCKETIO-002` | [server/app.ts:449](https://github.com/Anh1264/afterlight/blob/21ada0a17076cfdea14fec251873a7012a984503/server/app.ts#L449) | Unresolved argument of socket.io#Server |
+| 13 | `SOCKETIO-001` | [server/app.ts:246](https://github.com/Anh1264/afterlight/blob/21ada0a17076cfdea14fec251873a7012a984503/server/app.ts#L246) | A condition decides whether socket.io#Server runs |
+| 14 | `SOCKETIO-001` | [server/app.ts:263](https://github.com/Anh1264/afterlight/blob/21ada0a17076cfdea14fec251873a7012a984503/server/app.ts#L263) | A condition decides whether socket.io#Server runs |
+| 15 | `SOCKETIO-001` | [server/app.ts:295](https://github.com/Anh1264/afterlight/blob/21ada0a17076cfdea14fec251873a7012a984503/server/app.ts#L295) | A condition decides whether socket.io#Server runs |
+| 16 | `SOCKETIO-001` | [server/app.ts:361](https://github.com/Anh1264/afterlight/blob/21ada0a17076cfdea14fec251873a7012a984503/server/app.ts#L361) | A condition decides whether socket.io#Server runs |
+| 17 | `SOCKETIO-001` | [server/app.ts:440](https://github.com/Anh1264/afterlight/blob/21ada0a17076cfdea14fec251873a7012a984503/server/app.ts#L440) | A condition decides whether socket.io#Server runs |
+| 18 | `SOCKETIO-001` | [server/app.ts:659](https://github.com/Anh1264/afterlight/blob/21ada0a17076cfdea14fec251873a7012a984503/server/app.ts#L659) | A condition decides whether socket.io#Server runs |
+| 19 | `SOCKETIO-002` | [server/app.ts:449](https://github.com/Anh1264/afterlight/blob/21ada0a17076cfdea14fec251873a7012a984503/server/app.ts#L449) | A condition decides whether socket.io#Server runs |
 | 20 | `SOCKETIO-004` | [server/app.ts:173](https://github.com/Anh1264/afterlight/blob/21ada0a17076cfdea14fec251873a7012a984503/server/app.ts#L173) | Unresolved argument of socket.io#Server |
 
 </details>
@@ -130,7 +131,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Anh1264/afterlight.git

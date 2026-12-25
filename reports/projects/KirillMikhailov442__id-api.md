@@ -1,13 +1,13 @@
 # KirillMikhailov442/id-api
 
-The scan reported 3 warnings. Nobody has reviewed the warnings yet.
+The scan reported no problems. 259 of the 1,773 checks stayed open.
 
 | | |
 |---|---|
 | Project | [KirillMikhailov442/id-api](https://github.com/KirillMikhailov442/id-api), "Identity provider API with OAuth 2.0 / OpenID Connect support (users, roles, sessions, clients, scopes)" |
 | Commit | [`f9fd302`](https://github.com/KirillMikhailov442/id-api/tree/f9fd3027e36328538120dc54d1687969a7c9a914) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 556 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -16,9 +16,9 @@ Code Assist made 1,773 checks. A check is one rule applied to one place in the c
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 3 | Code Assist found that the code breaks the rule |
+| Failed | 0 | Code Assist found that the code breaks the rule |
 | Passed | 1,494 | The code follows the rule |
-| Open | 256 | The source does not show enough to decide, so nothing is reported |
+| Open | 259 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 20 | The rule does not concern this place or the installed version |
 | **Total** | **1,773** | |
 
@@ -26,36 +26,19 @@ An open check is not a pass. There may or may not be a problem at that place.
 
 Every check is listed in [KirillMikhailov442__id-api.csv](KirillMikhailov442__id-api.csv). Some rows look the same, because a rule can make several checks on one line, for example one per argument.
 
-## Findings
-
-### 1. Warning: `TYPEORM-011`, 3 places
-
-| | |
-|---|---|
-| Rule | `TYPEORM-011` ([source](https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/packages/typeorm/src/data-source/DataSource.ts#L531-L535)) |
-| Severity | Warning |
-| Library | `typeorm` 1.1.2 |
-| Review | Not reviewed |
-
-**Problem.** DataSource.query() forwards the SQL text to the driver verbatim, so interpolated runtime values bypass parameter binding.
-
-**Fix.** Use parameters: dataSource.query('SELECT * FROM users WHERE id = $1', [id]), or express the query with the query builder.
-
-**Locations.** Withheld, because this kind of warning can point to a security weakness. It does not prove one.
-
 ## Open checks
 
 The following table groups the open checks by the reason that Code Assist recorded. We did not test these reasons by hand.
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 196 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 199 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | A module or registration cannot be read | 40 | It is added in a way that the source does not show completely. |
 | An export or result cannot be read | 20 | Another function builds it. |
-| **Total** | **256** | |
+| **Total** | **259** | |
 
 <details>
-<summary>All 256 open checks</summary>
+<summary>All 259 open checks</summary>
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
@@ -314,7 +297,10 @@ The following table groups the open checks by the reason that Code Assist record
 | 253 | `SUPERTEST-001` | [src/modules/user/presentation/controller/v1/user.controller.spec.ts:115](https://github.com/KirillMikhailov442/id-api/blob/f9fd3027e36328538120dc54d1687969a7c9a914/src/modules/user/presentation/controller/v1/user.controller.spec.ts#L115) | Unresolved argument of supertest#default |
 | 254 | `SUPERTEST-001` | [src/modules/user/presentation/controller/v1/user.controller.spec.ts:123](https://github.com/KirillMikhailov442/id-api/blob/f9fd3027e36328538120dc54d1687969a7c9a914/src/modules/user/presentation/controller/v1/user.controller.spec.ts#L123) | Unresolved argument of supertest#default |
 | 255 | `SUPERTEST-001` | [src/modules/user/presentation/controller/v1/user.controller.spec.ts:447](https://github.com/KirillMikhailov442/id-api/blob/f9fd3027e36328538120dc54d1687969a7c9a914/src/modules/user/presentation/controller/v1/user.controller.spec.ts#L447) | Unresolved argument of supertest#default |
-| 256 | `TYPEORM-011` | [test/integration/support.ts:158](https://github.com/KirillMikhailov442/id-api/blob/f9fd3027e36328538120dc54d1687969a7c9a914/test/integration/support.ts#L158) | Unresolved argument of typeorm#DataSource |
+| 256 | `TYPEORM-011` | [test/integration/support.ts:36](https://github.com/KirillMikhailov442/id-api/blob/f9fd3027e36328538120dc54d1687969a7c9a914/test/integration/support.ts#L36) | Unresolved argument of typeorm#DataSource |
+| 257 | `TYPEORM-011` | [test/integration/support.ts:66](https://github.com/KirillMikhailov442/id-api/blob/f9fd3027e36328538120dc54d1687969a7c9a914/test/integration/support.ts#L66) | Unresolved argument of typeorm#DataSource |
+| 258 | `TYPEORM-011` | [test/integration/support.ts:87](https://github.com/KirillMikhailov442/id-api/blob/f9fd3027e36328538120dc54d1687969a7c9a914/test/integration/support.ts#L87) | Unresolved argument of typeorm#DataSource |
+| 259 | `TYPEORM-011` | [test/integration/support.ts:158](https://github.com/KirillMikhailov442/id-api/blob/f9fd3027e36328538120dc54d1687969a7c9a914/test/integration/support.ts#L158) | Unresolved argument of typeorm#DataSource |
 
 </details>
 
@@ -331,7 +317,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `@nestjs/throttler` | 6.7.1 | 0 | 18 | 0 | 0 |
 | `redis` | 6.3.0 | 0 | 3 | 0 | 8 |
 | `@nestjs/jwt` | 12.0.3 | 0 | 7 | 3 | 0 |
-| `typeorm` | 1.1.2 | 3 | 4 | 1 | 0 |
+| `typeorm` | 1.1.2 | 0 | 4 | 4 | 0 |
 | `@nestjs/testing` | 12.1.3 | 0 | 7 | 0 | 0 |
 | `nodemailer` | 10.1.7 | 0 | 3 | 1 | 3 |
 | `@nestjs/config` | 12.0.1 | 0 | 2 | 0 | 1 |
@@ -340,7 +326,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `cookie-parser` | 1.4.7 | 0 | 0 | 0 | 0 |
 | `pg` | 8.23.1 | 0 | 0 | 0 | 0 |
 | `rxjs` | 7.8.2 | 0 | 0 | 0 | 0 |
-| **Total** | | **3** | **1,494** | **256** | **20** |
+| **Total** | | **0** | **1,494** | **259** | **20** |
 
 <details>
 <summary>Results by rule (62 rules)</summary>
@@ -407,7 +393,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`SUPERTEST-004`](https://github.com/ladjs/supertest/blob/aff97e7c8eed2ff88d650f6b451f04a321790f88/lib/test.js#L372-L397) | 0 | 412 | 0 | 0 |
 | [`SUPERTEST-007`](https://github.com/ladjs/supertest/blob/aff97e7c8eed2ff88d650f6b451f04a321790f88/index.js#L44-L49) | 0 | 152 | 0 | 0 |
 | [`SUPERTEST-009`](https://github.com/ladjs/supertest/blob/aff97e7c8eed2ff88d650f6b451f04a321790f88/lib/test.js#L359-L362) | 0 | 150 | 0 | 0 |
-| [`TYPEORM-011`](https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/packages/typeorm/src/data-source/DataSource.ts#L531-L535) | 3 | 0 | 1 | 0 |
+| [`TYPEORM-011`](https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/packages/typeorm/src/data-source/DataSource.ts#L531-L535) | 0 | 0 | 4 | 0 |
 | [`TYPEORM-013`](https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/packages/typeorm/src/data-source/DataSource.ts#L137-L155) | 0 | 4 | 0 | 0 |
 
 </details>
@@ -426,7 +412,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/KirillMikhailov442/id-api.git

@@ -1,13 +1,13 @@
 # Inkloom-art/inkloom
 
-The scan reported 5 warnings. Nobody has reviewed the warnings yet.
+The scan reported no problems. 28 of the 399 checks stayed open.
 
 | | |
 |---|---|
 | Project | [Inkloom-art/inkloom](https://github.com/Inkloom-art/inkloom) |
 | Commit | [`0674a15`](https://github.com/Inkloom-art/inkloom/tree/0674a155abd0258f33c1d85334c7f59f8d423f7a) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 263 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -16,9 +16,9 @@ Code Assist made 399 checks. A check is one rule applied to one place in the cod
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 5 | Code Assist found that the code breaks the rule |
-| Passed | 354 | The code follows the rule |
-| Open | 24 | The source does not show enough to decide, so nothing is reported |
+| Failed | 0 | Code Assist found that the code breaks the rule |
+| Passed | 355 | The code follows the rule |
+| Open | 28 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 16 | The rule does not concern this place or the installed version |
 | **Total** | **399** | |
 
@@ -26,61 +26,49 @@ An open check is not a pass. There may or may not be a problem at that place.
 
 Every check is listed in [Inkloom-art__inkloom.csv](Inkloom-art__inkloom.csv). Some rows look the same, because a rule can make several checks on one line, for example one per argument.
 
-## Findings
-
-### 1. Warning: `DRIZZLE-008`, 5 places
-
-| | |
-|---|---|
-| Rule | `DRIZZLE-008` ([source](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L508-L513)) |
-| Severity | Warning |
-| Library | `drizzle-orm` 0.45.2 |
-| Review | Not reviewed |
-
-**Problem.** sql.raw() embeds the string verbatim, so interpolated values bypass parameter binding.
-
-**Fix.** Use sql`...` with bound parameters or sql.placeholder() instead of interpolating values into sql.raw().
-
-**Locations.** Withheld, because this kind of warning can point to a security weakness. It does not prove one.
-
 ## Open checks
 
 The following table groups the open checks by the reason that Code Assist recorded. We did not test these reasons by hand.
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 24 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| **Total** | **24** | |
+| A value cannot be read with certainty | 15 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 13 | It is added in a way that the source does not show completely. |
+| **Total** | **28** | |
 
 <details>
-<summary>All 24 open checks</summary>
+<summary>All 28 open checks</summary>
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
 | 1 | `BETTER-AUTH-004` | [packages/core/src/auth/auth.ts:129](https://github.com/Inkloom-art/inkloom/blob/0674a155abd0258f33c1d85334c7f59f8d423f7a/packages/core/src/auth/auth.ts#L129) | Cannot verify better-auth#betterAuth secret |
-| 2 | `PG-001` | [e2e/global-teardown.ts:58](https://github.com/Inkloom-art/inkloom/blob/0674a155abd0258f33c1d85334c7f59f8d423f7a/e2e/global-teardown.ts#L58) | Unresolved argument of pg#default.Client |
-| 3 | `PG-001` | [e2e/global-teardown.ts:67](https://github.com/Inkloom-art/inkloom/blob/0674a155abd0258f33c1d85334c7f59f8d423f7a/e2e/global-teardown.ts#L67) | Unresolved argument of pg#default.Client |
-| 4 | `PG-004` | [e2e/browser-sessions.spec.ts:29](https://github.com/Inkloom-art/inkloom/blob/0674a155abd0258f33c1d85334c7f59f8d423f7a/e2e/browser-sessions.spec.ts#L29) | Unresolved condition argument of pg#default.Client |
-| 5 | `PG-004` | [e2e/global-teardown.ts:58](https://github.com/Inkloom-art/inkloom/blob/0674a155abd0258f33c1d85334c7f59f8d423f7a/e2e/global-teardown.ts#L58) | Unresolved argument of pg#default.Client |
-| 6 | `PG-004` | [e2e/global-teardown.ts:67](https://github.com/Inkloom-art/inkloom/blob/0674a155abd0258f33c1d85334c7f59f8d423f7a/e2e/global-teardown.ts#L67) | Unresolved argument of pg#default.Client |
-| 7 | `PG-006` | [e2e/browser-sessions.spec.ts:29](https://github.com/Inkloom-art/inkloom/blob/0674a155abd0258f33c1d85334c7f59f8d423f7a/e2e/browser-sessions.spec.ts#L29) | Unresolved argument of pg#default.Client |
-| 8 | `PG-006` | [e2e/global-teardown.ts:58](https://github.com/Inkloom-art/inkloom/blob/0674a155abd0258f33c1d85334c7f59f8d423f7a/e2e/global-teardown.ts#L58) | Unresolved argument of pg#default.Client |
-| 9 | `PG-006` | [e2e/global-teardown.ts:67](https://github.com/Inkloom-art/inkloom/blob/0674a155abd0258f33c1d85334c7f59f8d423f7a/e2e/global-teardown.ts#L67) | Unresolved argument of pg#default.Client |
-| 10 | `PG-008` | [e2e/browser-sessions.spec.ts:29](https://github.com/Inkloom-art/inkloom/blob/0674a155abd0258f33c1d85334c7f59f8d423f7a/e2e/browser-sessions.spec.ts#L29) | Cannot verify pg#default.Client text |
-| 11 | `PG-008` | [e2e/global-teardown.ts:58](https://github.com/Inkloom-art/inkloom/blob/0674a155abd0258f33c1d85334c7f59f8d423f7a/e2e/global-teardown.ts#L58) | Cannot verify pg#default.Client text |
-| 12 | `PG-008` | [e2e/global-teardown.ts:67](https://github.com/Inkloom-art/inkloom/blob/0674a155abd0258f33c1d85334c7f59f8d423f7a/e2e/global-teardown.ts#L67) | Cannot verify pg#default.Client text |
-| 13 | `PG-010` | [e2e/browser-sessions.spec.ts:29](https://github.com/Inkloom-art/inkloom/blob/0674a155abd0258f33c1d85334c7f59f8d423f7a/e2e/browser-sessions.spec.ts#L29) | Unresolved condition argument of pg#default.Client |
-| 14 | `PG-010` | [e2e/global-teardown.ts:58](https://github.com/Inkloom-art/inkloom/blob/0674a155abd0258f33c1d85334c7f59f8d423f7a/e2e/global-teardown.ts#L58) | Unresolved argument of pg#default.Client |
-| 15 | `PG-010` | [e2e/global-teardown.ts:67](https://github.com/Inkloom-art/inkloom/blob/0674a155abd0258f33c1d85334c7f59f8d423f7a/e2e/global-teardown.ts#L67) | Unresolved argument of pg#default.Client |
-| 16 | `PG-011` | [e2e/browser-sessions.spec.ts:24](https://github.com/Inkloom-art/inkloom/blob/0674a155abd0258f33c1d85334c7f59f8d423f7a/e2e/browser-sessions.spec.ts#L24) | Cannot verify pg#default.Client sslnegotiation |
-| 17 | `PG-011` | [e2e/global-setup.ts:101](https://github.com/Inkloom-art/inkloom/blob/0674a155abd0258f33c1d85334c7f59f8d423f7a/e2e/global-setup.ts#L101) | Cannot verify pg#default.Client sslnegotiation |
-| 18 | `PG-011` | [e2e/global-teardown.ts:53](https://github.com/Inkloom-art/inkloom/blob/0674a155abd0258f33c1d85334c7f59f8d423f7a/e2e/global-teardown.ts#L53) | Cannot verify pg#default.Client sslnegotiation |
-| 19 | `PG-011` | [scripts/loadtest.mjs:185](https://github.com/Inkloom-art/inkloom/blob/0674a155abd0258f33c1d85334c7f59f8d423f7a/scripts/loadtest.mjs#L185) | Cannot verify pg#default.Client sslnegotiation |
-| 20 | `REACT-ROUTER-008` | [apps/web/app/routes/app/layout.tsx:35](https://github.com/Inkloom-art/inkloom/blob/0674a155abd0258f33c1d85334c7f59f8d423f7a/apps/web/app/routes/app/layout.tsx#L35) | Unresolved argument of react-router#redirect |
-| 21 | `REACT-ROUTER-008` | [apps/web/app/routes/auth/google.tsx:75](https://github.com/Inkloom-art/inkloom/blob/0674a155abd0258f33c1d85334c7f59f8d423f7a/apps/web/app/routes/auth/google.tsx#L75) | Unresolved argument of react-router#redirect |
-| 22 | `REACT-ROUTER-008` | [apps/web/app/routes/auth/login.tsx:68](https://github.com/Inkloom-art/inkloom/blob/0674a155abd0258f33c1d85334c7f59f8d423f7a/apps/web/app/routes/auth/login.tsx#L68) | Unresolved argument of react-router#redirect |
-| 23 | `REACT-ROUTER-008` | [apps/web/app/routes/auth/login.tsx:76](https://github.com/Inkloom-art/inkloom/blob/0674a155abd0258f33c1d85334c7f59f8d423f7a/apps/web/app/routes/auth/login.tsx#L76) | Unresolved argument of react-router#redirect |
-| 24 | `REACT-ROUTER-008` | [apps/web/app/routes/auth/signup.tsx:69](https://github.com/Inkloom-art/inkloom/blob/0674a155abd0258f33c1d85334c7f59f8d423f7a/apps/web/app/routes/auth/signup.tsx#L69) | Unresolved argument of react-router#redirect |
+| 2 | `DRIZZLE-008` | [scripts/gate-summary.ts:135](https://github.com/Inkloom-art/inkloom/blob/0674a155abd0258f33c1d85334c7f59f8d423f7a/scripts/gate-summary.ts#L135) | Unresolved argument of drizzle-orm#sql.raw |
+| 3 | `DRIZZLE-008` | [scripts/restore-drill.ts:384](https://github.com/Inkloom-art/inkloom/blob/0674a155abd0258f33c1d85334c7f59f8d423f7a/scripts/restore-drill.ts#L384) | Unresolved argument of drizzle-orm#sql.raw |
+| 4 | `DRIZZLE-008` | [scripts/restore-verify.ts:250](https://github.com/Inkloom-art/inkloom/blob/0674a155abd0258f33c1d85334c7f59f8d423f7a/scripts/restore-verify.ts#L250) | Unresolved argument of drizzle-orm#sql.raw |
+| 5 | `DRIZZLE-008` | [scripts/security-acceptance.ts:773](https://github.com/Inkloom-art/inkloom/blob/0674a155abd0258f33c1d85334c7f59f8d423f7a/scripts/security-acceptance.ts#L773) | Unresolved argument of drizzle-orm#sql.raw |
+| 6 | `PG-001` | [e2e/global-teardown.ts:58](https://github.com/Inkloom-art/inkloom/blob/0674a155abd0258f33c1d85334c7f59f8d423f7a/e2e/global-teardown.ts#L58) | A condition decides whether pg#default.Client runs |
+| 7 | `PG-001` | [e2e/global-teardown.ts:67](https://github.com/Inkloom-art/inkloom/blob/0674a155abd0258f33c1d85334c7f59f8d423f7a/e2e/global-teardown.ts#L67) | A condition decides whether pg#default.Client runs |
+| 8 | `PG-004` | [e2e/browser-sessions.spec.ts:29](https://github.com/Inkloom-art/inkloom/blob/0674a155abd0258f33c1d85334c7f59f8d423f7a/e2e/browser-sessions.spec.ts#L29) | Unresolved condition argument of pg#default.Client |
+| 9 | `PG-004` | [e2e/global-teardown.ts:58](https://github.com/Inkloom-art/inkloom/blob/0674a155abd0258f33c1d85334c7f59f8d423f7a/e2e/global-teardown.ts#L58) | A condition decides whether pg#default.Client runs |
+| 10 | `PG-004` | [e2e/global-teardown.ts:67](https://github.com/Inkloom-art/inkloom/blob/0674a155abd0258f33c1d85334c7f59f8d423f7a/e2e/global-teardown.ts#L67) | A condition decides whether pg#default.Client runs |
+| 11 | `PG-006` | [e2e/browser-sessions.spec.ts:29](https://github.com/Inkloom-art/inkloom/blob/0674a155abd0258f33c1d85334c7f59f8d423f7a/e2e/browser-sessions.spec.ts#L29) | Unresolved argument of pg#default.Client |
+| 12 | `PG-006` | [e2e/global-teardown.ts:58](https://github.com/Inkloom-art/inkloom/blob/0674a155abd0258f33c1d85334c7f59f8d423f7a/e2e/global-teardown.ts#L58) | A condition decides whether pg#default.Client runs |
+| 13 | `PG-006` | [e2e/global-teardown.ts:67](https://github.com/Inkloom-art/inkloom/blob/0674a155abd0258f33c1d85334c7f59f8d423f7a/e2e/global-teardown.ts#L67) | A condition decides whether pg#default.Client runs |
+| 14 | `PG-008` | [e2e/browser-sessions.spec.ts:29](https://github.com/Inkloom-art/inkloom/blob/0674a155abd0258f33c1d85334c7f59f8d423f7a/e2e/browser-sessions.spec.ts#L29) | Cannot verify pg#default.Client text |
+| 15 | `PG-008` | [e2e/global-teardown.ts:58](https://github.com/Inkloom-art/inkloom/blob/0674a155abd0258f33c1d85334c7f59f8d423f7a/e2e/global-teardown.ts#L58) | A condition decides whether pg#default.Client runs |
+| 16 | `PG-008` | [e2e/global-teardown.ts:67](https://github.com/Inkloom-art/inkloom/blob/0674a155abd0258f33c1d85334c7f59f8d423f7a/e2e/global-teardown.ts#L67) | A condition decides whether pg#default.Client runs |
+| 17 | `PG-010` | [e2e/browser-sessions.spec.ts:29](https://github.com/Inkloom-art/inkloom/blob/0674a155abd0258f33c1d85334c7f59f8d423f7a/e2e/browser-sessions.spec.ts#L29) | Unresolved condition argument of pg#default.Client |
+| 18 | `PG-010` | [e2e/global-teardown.ts:58](https://github.com/Inkloom-art/inkloom/blob/0674a155abd0258f33c1d85334c7f59f8d423f7a/e2e/global-teardown.ts#L58) | A condition decides whether pg#default.Client runs |
+| 19 | `PG-010` | [e2e/global-teardown.ts:67](https://github.com/Inkloom-art/inkloom/blob/0674a155abd0258f33c1d85334c7f59f8d423f7a/e2e/global-teardown.ts#L67) | A condition decides whether pg#default.Client runs |
+| 20 | `PG-011` | [e2e/browser-sessions.spec.ts:24](https://github.com/Inkloom-art/inkloom/blob/0674a155abd0258f33c1d85334c7f59f8d423f7a/e2e/browser-sessions.spec.ts#L24) | Cannot verify pg#default.Client sslnegotiation |
+| 21 | `PG-011` | [e2e/global-setup.ts:101](https://github.com/Inkloom-art/inkloom/blob/0674a155abd0258f33c1d85334c7f59f8d423f7a/e2e/global-setup.ts#L101) | Cannot verify pg#default.Client sslnegotiation |
+| 22 | `PG-011` | [e2e/global-teardown.ts:53](https://github.com/Inkloom-art/inkloom/blob/0674a155abd0258f33c1d85334c7f59f8d423f7a/e2e/global-teardown.ts#L53) | Cannot verify pg#default.Client sslnegotiation |
+| 23 | `PG-011` | [scripts/loadtest.mjs:185](https://github.com/Inkloom-art/inkloom/blob/0674a155abd0258f33c1d85334c7f59f8d423f7a/scripts/loadtest.mjs#L185) | Cannot verify pg#default.Client sslnegotiation |
+| 24 | `REACT-ROUTER-008` | [apps/web/app/routes/app/layout.tsx:35](https://github.com/Inkloom-art/inkloom/blob/0674a155abd0258f33c1d85334c7f59f8d423f7a/apps/web/app/routes/app/layout.tsx#L35) | A condition decides whether react-router#redirect runs |
+| 25 | `REACT-ROUTER-008` | [apps/web/app/routes/auth/google.tsx:75](https://github.com/Inkloom-art/inkloom/blob/0674a155abd0258f33c1d85334c7f59f8d423f7a/apps/web/app/routes/auth/google.tsx#L75) | A condition decides whether react-router#redirect runs |
+| 26 | `REACT-ROUTER-008` | [apps/web/app/routes/auth/login.tsx:68](https://github.com/Inkloom-art/inkloom/blob/0674a155abd0258f33c1d85334c7f59f8d423f7a/apps/web/app/routes/auth/login.tsx#L68) | A condition decides whether react-router#redirect runs |
+| 27 | `REACT-ROUTER-008` | [apps/web/app/routes/auth/login.tsx:76](https://github.com/Inkloom-art/inkloom/blob/0674a155abd0258f33c1d85334c7f59f8d423f7a/apps/web/app/routes/auth/login.tsx#L76) | Unresolved argument of react-router#redirect |
+| 28 | `REACT-ROUTER-008` | [apps/web/app/routes/auth/signup.tsx:69](https://github.com/Inkloom-art/inkloom/blob/0674a155abd0258f33c1d85334c7f59f8d423f7a/apps/web/app/routes/auth/signup.tsx#L69) | Unresolved argument of react-router#redirect |
 
 </details>
 
@@ -92,7 +80,7 @@ The following table lists the libraries in this project that have a rule pack.
 |---|---|---:|---:|---:|---:|
 | `zod` | 4.6.7 | 0 | 174 | 0 | 0 |
 | `pg` | 8.23.0 | 0 | 88 | 18 | 15 |
-| `drizzle-orm` | 0.45.2 | 5 | 47 | 0 | 0 |
+| `drizzle-orm` | 0.45.2 | 0 | 48 | 4 | 0 |
 | `react` | 19.2.8 | 0 | 29 | 0 | 0 |
 | `react-router` | 8.3.1 | 0 | 9 | 5 | 0 |
 | `vitest` | 5.0.5 | 0 | 4 | 0 | 0 |
@@ -102,7 +90,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `hono` | 4.13.14 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 4.3.3 | 0 | 0 | 0 | 0 |
 | `vite` | 8.2.4 | 0 | 0 | 0 | 0 |
-| **Total** | | **5** | **354** | **24** | **16** |
+| **Total** | | **0** | **355** | **28** | **16** |
 
 <details>
 <summary>Results by rule (41 rules)</summary>
@@ -114,7 +102,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`BETTER-AUTH-005`](https://github.com/better-auth/better-auth/blob/4428f08025f4183537a6c29fc924d994a9f974a1/packages/better-auth/src/context/secret-utils.ts#L49-L53) | 0 | 0 | 0 | 1 |
 | [`DRIZZLE-001`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/table.ts#L96-L106) | 0 | 31 | 0 | 0 |
 | [`DRIZZLE-004`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/relations.ts#L508-L518) | 0 | 15 | 0 | 0 |
-| [`DRIZZLE-008`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L508-L513) | 5 | 0 | 0 | 0 |
+| [`DRIZZLE-008`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L508-L513) | 0 | 1 | 4 | 0 |
 | [`DRIZZLE-010`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/node-postgres/driver.ts#L91-L140) | 0 | 1 | 0 | 0 |
 | [`PG-001`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L673-L675) | 0 | 10 | 2 | 0 |
 | [`PG-002`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg-pool/index.js#L467-L483) | 0 | 2 | 0 | 0 |
@@ -168,7 +156,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Inkloom-art/inkloom.git

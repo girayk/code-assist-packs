@@ -6,8 +6,8 @@ The scan reported no problems. 5,669 of the 39,846 checks stayed open.
 |---|---|
 | Project | [uhsear/festie](https://github.com/uhsear/festie), "Interactive festival set schedule planner with group coordination" |
 | Commit | [`dcc0538`](https://github.com/uhsear/festie/tree/dcc05385034c08cdb26d080c4f6d6a4f386e36de) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 3,010 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -17,9 +17,9 @@ Code Assist made 39,846 checks. A check is one rule applied to one place in the 
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
-| Passed | 29,583 | The code follows the rule |
+| Passed | 29,582 | The code follows the rule |
 | Open | 5,669 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 4,594 | The rule does not concern this place or the installed version |
+| Not applicable | 4,595 | The rule does not concern this place or the installed version |
 | **Total** | **39,846** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
@@ -32,8 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 5,668 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| A module or registration cannot be read | 1 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 5,646 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 23 | It is added in a way that the source does not show completely. |
 | **Total** | **5,669** | |
 
 To see all 5,669 open checks, filter [uhsear__festie.csv.gz](uhsear__festie.csv.gz) by the outcome `Open`.
@@ -60,7 +60,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `helmet` | 9.0.0 | 0 | 15 | 0 | 0 |
 | `ioredis` | 6.2.0 | 0 | 1 | 11 | 1 |
 | `react-dom` | 19.3.0 | 0 | 4 | 3 | 0 |
-| `@vitejs/plugin-react` | 6.1.1 | 0 | 5 | 0 | 1 |
+| `@vitejs/plugin-react` | 6.1.1 | 0 | 4 | 0 | 2 |
 | `socket.io` | 4.8.4 | 0 | 1 | 2 | 0 |
 | `resend` | 6.44.0 | 0 | 1 | 1 | 0 |
 | `vite` | 8.3.8 | 0 | 0 | 2 | 0 |
@@ -68,7 +68,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `bullmq` | 6.7.14 | 0 | 1 | 0 | 0 |
 | `pino` | 10.4.0 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 4.3.5 | 0 | 0 | 0 | 0 |
-| **Total** | | **0** | **29,583** | **5,669** | **4,594** |
+| **Total** | | **0** | **29,582** | **5,669** | **4,595** |
 
 <details>
 <summary>Results by rule (180 rules)</summary>
@@ -237,7 +237,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`VITE-REACT-002`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L117-L119) | 0 | 1 | 0 | 0 |
 | [`VITE-REACT-003`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L500-L501) | 0 | 1 | 0 | 0 |
 | [`VITE-REACT-004`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L233-L234) | 0 | 1 | 0 | 0 |
-| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 1 | 0 | 0 |
+| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 0 | 0 | 1 |
 | [`VITE-REACT-006`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L353-L361) | 0 | 1 | 0 | 0 |
 | [`VITE-REACT-007`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L118-L146) | 0 | 0 | 0 | 1 |
 | [`VITEST-001`](https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/packages/spy/src/index.ts#L382-L394) | 0 | 240 | 6 | 0 |
@@ -273,7 +273,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/uhsear/festie.git

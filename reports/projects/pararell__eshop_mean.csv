@@ -22,7 +22,7 @@ drizzle-orm,DRIZZLE-005,Passed,server/src/overview/overview.service.ts,28,
 drizzle-orm,DRIZZLE-010,Passed,e2e/support/start-server.mjs,90,
 drizzle-orm,DRIZZLE-010,Passed,server/scripts/db-seed.ts,19,
 drizzle-orm,DRIZZLE-010,Open,server/src/db/database.module.ts,32,Unresolved argument of drizzle-orm/node-postgres#drizzle
-drizzle-orm,DRIZZLE-010,Open,server/src/db/migrate.ts,49,Unresolved argument of drizzle-orm/node-postgres#drizzle
+drizzle-orm,DRIZZLE-010,Open,server/src/db/migrate.ts,49,A condition decides whether drizzle-orm/node-postgres#drizzle runs
 drizzle-orm,DRIZZLE-010,Passed,server/src/db/migrate.ts,73,
 drizzle-orm,DRIZZLE-010,Passed,server/test/setup/global-setup.cjs,27,
 drizzle-orm,DRIZZLE-010,Passed,server/test/utils/test-db.ts,45,
@@ -133,6 +133,7 @@ pg,PG-005,Passed,e2e/support/start-server.mjs,93,
 pg,PG-005,Passed,server/test/setup/global-setup.cjs,23,
 pg,PG-005,Passed,server/test/utils/test-db.ts,36,
 pg,PG-005,Passed,server/test/utils/test-db.ts,49,
+pg,PG-006,Open,e2e/support/start-server.mjs,93,Unresolved argument of pg#default.Pool
 pg,PG-006,Open,server/src/db/migrate.ts,27,Unresolved argument of pg#Client
 pg,PG-006,Open,server/src/db/migrate.ts,30,Unresolved argument of pg#Client
 pg,PG-006,Passed,server/src/db/migrate.ts,46,
@@ -140,6 +141,7 @@ pg,PG-006,Passed,server/src/db/migrate.ts,53,
 pg,PG-006,Passed,server/test/db/migrate.spec.ts,16,
 pg,PG-006,Passed,server/test/setup/global-setup.cjs,23,
 pg,PG-006,Open,server/test/utils/test-db.ts,36,Unresolved argument of pg#Pool
+pg,PG-006,Open,server/test/utils/test-db.ts,49,Unresolved argument of pg#Pool
 pg,PG-008,Open,e2e/support/start-server.mjs,93,Cannot verify pg#default.Pool text
 pg,PG-008,Open,server/src/db/migrate.ts,27,Cannot verify pg#Client text
 pg,PG-008,Open,server/src/db/migrate.ts,30,Cannot verify pg#Client text
@@ -215,10 +217,10 @@ pg,PG-022,Passed,server/test/utils/test-db.ts,50,
 rxjs,RXJS-006,Passed,client/src/app/modules/cart/card/card.component.ts,91,
 rxjs,RXJS-006,Passed,client/src/app/modules/cart/card/card.component.ts,130,
 rxjs,RXJS-006,Open,client/src/app/modules/dashboard/admin-ui/confirm-dialog.component.ts,49,Unresolved argument of rxjs#firstValueFrom
-rxjs,RXJS-006,Open,client/src/app/modules/dashboard/product-editor/image-gallery/image-gallery.component.ts,102,Unresolved argument of rxjs#firstValueFrom
+rxjs,RXJS-006,Open,client/src/app/modules/dashboard/product-editor/image-gallery/image-gallery.component.ts,102,A condition decides whether rxjs#firstValueFrom runs
 rxjs,RXJS-006,Passed,client/src/app/modules/dashboard/product-editor/product-editor.component.ts,404,
 rxjs,RXJS-006,Passed,client/src/app/modules/dashboard/product-editor/product-editor.component.ts,430,
-rxjs,RXJS-006,Open,client/src/app/modules/dashboard/theme-edit/upload-photo.ts,12,Unresolved argument of rxjs#firstValueFrom
+rxjs,RXJS-006,Open,client/src/app/modules/dashboard/theme-edit/upload-photo.ts,12,A condition decides whether rxjs#firstValueFrom runs
 rxjs,RXJS-006,Passed,server/src/eshop/eshop.service.ts,68,
 rxjs,RXJS-006,Passed,server/src/translations/translations.controller.ts,30,
 rxjs,RXJS-008,Passed,client/src/app/services/browser-http-interceptor.ts,14,
@@ -342,5 +344,3 @@ supertest,SUPERTEST-009,Passed,server/test/api/payments.spec.ts,41,
 supertest,SUPERTEST-009,Passed,server/test/api/payments.spec.ts,124,
 supertest,SUPERTEST-009,Passed,server/test/api/payments.spec.ts,303,
 supertest,SUPERTEST-009,Passed,server/test/api/payments.spec.ts,309,
-pg,PG-006,Failed,,,location withheld
-pg,PG-006,Failed,,,location withheld

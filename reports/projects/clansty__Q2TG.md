@@ -6,8 +6,8 @@ The scan reported no problems. 10 of the 76 checks stayed open.
 |---|---|
 | Project | [clansty/Q2TG](https://github.com/clansty/Q2TG) |
 | Commit | [`86829b2`](https://github.com/clansty/Q2TG/tree/86829b22f5eba24f259f3def28c52bbf0873d8db) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 100 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 10 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 6 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 4 | It is added in a way that the source does not show completely. |
 | **Total** | **10** | |
 
 <details>
@@ -40,14 +41,14 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `AXIOS-007` | [main/src/services/ForwardService.ts:206](https://github.com/clansty/Q2TG/blob/86829b22f5eba24f259f3def28c52bbf0873d8db/main/src/services/ForwardService.ts#L206) | Cannot verify axios#default.post baseUrl, withXsrfToken |
-| 2 | `AXIOS-010` | [main/src/services/ForwardService.ts:206](https://github.com/clansty/Q2TG/blob/86829b22f5eba24f259f3def28c52bbf0873d8db/main/src/services/ForwardService.ts#L206) | Cannot verify axios#default.post transitional.silentJSONParsing, transitional.forcedJSONParsing, transitional.clarifyTimeoutError, transitional.legacyIntercepto |
-| 3 | `AXIOS-013` | [main/src/services/ForwardService.ts:206](https://github.com/clansty/Q2TG/blob/86829b22f5eba24f259f3def28c52bbf0873d8db/main/src/services/ForwardService.ts#L206) | Cannot verify axios#default.post validateStatus |
+| 1 | `AXIOS-007` | [main/src/services/ForwardService.ts:206](https://github.com/clansty/Q2TG/blob/86829b22f5eba24f259f3def28c52bbf0873d8db/main/src/services/ForwardService.ts#L206) | A condition decides whether axios#default.post runs |
+| 2 | `AXIOS-010` | [main/src/services/ForwardService.ts:206](https://github.com/clansty/Q2TG/blob/86829b22f5eba24f259f3def28c52bbf0873d8db/main/src/services/ForwardService.ts#L206) | A condition decides whether axios#default.post runs |
+| 3 | `AXIOS-013` | [main/src/services/ForwardService.ts:206](https://github.com/clansty/Q2TG/blob/86829b22f5eba24f259f3def28c52bbf0873d8db/main/src/services/ForwardService.ts#L206) | A condition decides whether axios#default.post runs |
 | 4 | `DATEFNS-008` | [main/src/api/richHeader.tsx:67](https://github.com/clansty/Q2TG/blob/86829b22f5eba24f259f3def28c52bbf0873d8db/main/src/api/richHeader.tsx#L67) | Unresolved argument of date-fns#format |
 | 5 | `DATEFNS-008` | [main/src/api/richHeader.tsx:178](https://github.com/clansty/Q2TG/blob/86829b22f5eba24f259f3def28c52bbf0873d8db/main/src/api/richHeader.tsx#L178) | Unresolved argument of date-fns#format |
 | 6 | `DATEFNS-008` | [main/src/api/richHeader.tsx:182](https://github.com/clansty/Q2TG/blob/86829b22f5eba24f259f3def28c52bbf0873d8db/main/src/api/richHeader.tsx#L182) | Unresolved argument of date-fns#format |
 | 7 | `DATEFNS-008` | [main/src/api/richHeader.tsx:186](https://github.com/clansty/Q2TG/blob/86829b22f5eba24f259f3def28c52bbf0873d8db/main/src/api/richHeader.tsx#L186) | Unresolved argument of date-fns#format |
-| 8 | `DATEFNS-008` | [main/src/services/InChatCommandsService.ts:56](https://github.com/clansty/Q2TG/blob/86829b22f5eba24f259f3def28c52bbf0873d8db/main/src/services/InChatCommandsService.ts#L56) | Unresolved argument of date-fns#format |
+| 8 | `DATEFNS-008` | [main/src/services/InChatCommandsService.ts:56](https://github.com/clansty/Q2TG/blob/86829b22f5eba24f259f3def28c52bbf0873d8db/main/src/services/InChatCommandsService.ts#L56) | A condition decides whether date-fns#format runs |
 | 9 | `VUE-005` | [ui/src/main.ts:7](https://github.com/clansty/Q2TG/blob/86829b22f5eba24f259f3def28c52bbf0873d8db/ui/src/main.ts#L7) | Unresolved argument of vue#createApp |
 | 10 | `VUE-007` | [ui/src/main.ts:7](https://github.com/clansty/Q2TG/blob/86829b22f5eba24f259f3def28c52bbf0873d8db/ui/src/main.ts#L7) | Unresolved argument of vue#createApp |
 
@@ -116,7 +117,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/clansty/Q2TG.git

@@ -1,12 +1,12 @@
 # DataDog/juice-shop
 
-The scan reported 2 warnings. Nobody has reviewed the warnings yet.
+The scan reported 2 warnings. The review confirmed all of them.
 
 | | |
 |---|---|
 | Project | [DataDog/juice-shop](https://github.com/DataDog/juice-shop), "Probably the most modern and sophisticated insecure web application" |
 | Commit | [`a45afe2`](https://github.com/DataDog/juice-shop/tree/a45afe2f89e0e0b6e288b8edaed4a886e7e2f0ed) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
 | Test date | 2026-12-24 |
 | Source files | 517 JavaScript and TypeScript files, not counting type declarations |
 
@@ -35,7 +35,7 @@ Every check is listed in [DataDog__juice-shop.csv](DataDog__juice-shop.csv).
 | Rule | `SEQUELIZE-002` ([source](https://github.com/sequelize/sequelize/blob/cb7f99ad05de56137672ab95586359ff6ceba004/src/sequelize.js#L605-L619)) |
 | Severity | Warning |
 | Library | `sequelize` 6.37.7 |
-| Review | Not reviewed |
+| Review | Confirmed by reading the code |
 
 **Problem.** sequelize.query() sends the SQL text to the database as given: only values that arrive through options.replacements or options.bind are escaped. Runtime values interpolated into the string reach the server verbatim.
 
@@ -49,7 +49,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 5 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 3 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 2 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | **Total** | **5** | |
 
 <details>
@@ -57,10 +58,10 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `SEQUELIZE-002` | [routes/login.ts:69](https://github.com/DataDog/juice-shop/blob/a45afe2f89e0e0b6e288b8edaed4a886e7e2f0ed/routes/login.ts#L69) | Unresolved argument of sequelize#default |
-| 2 | `SEQUELIZE-007` | [routes/login.ts:69](https://github.com/DataDog/juice-shop/blob/a45afe2f89e0e0b6e288b8edaed4a886e7e2f0ed/routes/login.ts#L69) | Cannot verify sequelize#default bind |
+| 1 | `SEQUELIZE-002` | [routes/login.ts:69](https://github.com/DataDog/juice-shop/blob/a45afe2f89e0e0b6e288b8edaed4a886e7e2f0ed/routes/login.ts#L69) | A condition decides whether sequelize#default runs |
+| 2 | `SEQUELIZE-007` | [routes/login.ts:69](https://github.com/DataDog/juice-shop/blob/a45afe2f89e0e0b6e288b8edaed4a886e7e2f0ed/routes/login.ts#L69) | A condition decides whether sequelize#default runs |
 | 3 | `SEQUELIZE-008` | [routes/login.ts:38](https://github.com/DataDog/juice-shop/blob/a45afe2f89e0e0b6e288b8edaed4a886e7e2f0ed/routes/login.ts#L38) | Cannot verify sequelize#default replacements |
-| 4 | `SEQUELIZE-008` | [routes/login.ts:69](https://github.com/DataDog/juice-shop/blob/a45afe2f89e0e0b6e288b8edaed4a886e7e2f0ed/routes/login.ts#L69) | Cannot verify sequelize#default replacements |
+| 4 | `SEQUELIZE-008` | [routes/login.ts:69](https://github.com/DataDog/juice-shop/blob/a45afe2f89e0e0b6e288b8edaed4a886e7e2f0ed/routes/login.ts#L69) | A condition decides whether sequelize#default runs |
 | 5 | `SEQUELIZE-008` | [routes/search.ts:23](https://github.com/DataDog/juice-shop/blob/a45afe2f89e0e0b6e288b8edaed4a886e7e2f0ed/routes/search.ts#L23) | Cannot verify sequelize#default replacements |
 
 </details>
@@ -154,7 +155,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/DataDog/juice-shop.git

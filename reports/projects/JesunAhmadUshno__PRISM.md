@@ -6,8 +6,8 @@ The scan reported no problems. 1 of the 110 checks stayed open.
 |---|---|
 | Project | [JesunAhmadUshno/PRISM](https://github.com/JesunAhmadUshno/PRISM), "Browser-Based, Serverless Data Analytics & Visualization Platform - Zero Trust Architecture" |
 | Commit | [`23f4061`](https://github.com/JesunAhmadUshno/PRISM/tree/23f40613ba17fd736ce20e9ea00ede8a73863adb) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 43 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -17,9 +17,9 @@ Code Assist made 110 checks. A check is one rule applied to one place in the cod
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
-| Passed | 63 | The code follows the rule |
+| Passed | 60 | The code follows the rule |
 | Open | 1 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 46 | The rule does not concern this place or the installed version |
+| Not applicable | 49 | The rule does not concern this place or the installed version |
 | **Total** | **110** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
@@ -52,13 +52,13 @@ The following table lists the libraries in this project that have a rule pack.
 |---|---|---:|---:|---:|---:|
 | `@testing-library/react` | 16.3.3 | 0 | 38 | 0 | 0 |
 | `react` | 18.3.1 | 0 | 0 | 0 | 32 |
-| `@vitejs/plugin-react` | 4.3.4, 6.1.1 | 0 | 16 | 0 | 9 |
+| `@vitejs/plugin-react` | 4.3.4, 6.1.1 | 0 | 13 | 0 | 12 |
 | `vitest` | 5.1.2 | 0 | 8 | 1 | 0 |
 | `zustand` | 4.5.7 | 0 | 0 | 0 | 3 |
 | `react-dom` | 18.3.1 | 0 | 0 | 0 | 2 |
 | `vite` | 6.4.5, 8.4.4 | 0 | 1 | 0 | 0 |
 | `tailwindcss` | 3.4.19 | 0 | 0 | 0 | 0 |
-| **Total** | | **0** | **63** | **1** | **46** |
+| **Total** | | **0** | **60** | **1** | **49** |
 
 <details>
 <summary>Results by rule (23 rules)</summary>
@@ -79,7 +79,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`VITE-REACT-002`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L117-L119) | 0 | 3 | 0 | 1 |
 | [`VITE-REACT-003`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L500-L501) | 0 | 3 | 0 | 1 |
 | [`VITE-REACT-004`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L233-L234) | 0 | 3 | 0 | 1 |
-| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 3 | 0 | 1 |
+| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 0 | 0 | 4 |
 | [`VITE-REACT-006`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L353-L361) | 0 | 3 | 0 | 1 |
 | [`VITE-REACT-007`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L118-L146) | 0 | 0 | 0 | 4 |
 | [`VITEST-002`](https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/packages/vitest/src/runtime/runner/hooks.ts#L74-L203) | 0 | 6 | 1 | 0 |
@@ -106,7 +106,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/JesunAhmadUshno/PRISM.git

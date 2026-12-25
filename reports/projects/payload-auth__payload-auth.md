@@ -1,13 +1,13 @@
 # payload-auth/payload-auth
 
-The scan reported 3 warnings. Nobody has reviewed the warnings yet.
+The scan reported no problems. 164 of the 1,705 checks stayed open.
 
 | | |
 |---|---|
 | Project | [payload-auth/payload-auth](https://github.com/payload-auth/payload-auth), "Monorepo for the most powerful authentication solution for Payload CMS" |
 | Commit | [`cd8439b`](https://github.com/payload-auth/payload-auth/tree/cd8439b4bd7ec672879685fc281c7b2bb441abe0) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 312 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -16,77 +16,15 @@ Code Assist made 1,705 checks. A check is one rule applied to one place in the c
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 3 | Code Assist found that the code breaks the rule |
+| Failed | 0 | Code Assist found that the code breaks the rule |
 | Passed | 135 | The code follows the rule |
 | Open | 164 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 1,403 | The rule does not concern this place or the installed version |
+| Not applicable | 1,406 | The rule does not concern this place or the installed version |
 | **Total** | **1,705** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
 Every check is listed in [payload-auth__payload-auth.csv](payload-auth__payload-auth.csv). Some rows look the same, because a rule can make several checks on one line, for example one per argument.
-
-## Findings
-
-### 1. Warning: `BETTER-AUTH-001`, 1 place
-
-| | |
-|---|---|
-| Rule | `BETTER-AUTH-001` ([source](https://github.com/better-auth/better-auth/blob/4428f08025f4183537a6c29fc924d994a9f974a1/docs/content/docs/guides/1-7-upgrade-guide.mdx#L471-L473)) |
-| Severity | Warning, because this version of the library was not reviewed for the rule |
-| Library | `better-auth` 1.6.25 |
-| Review | Not reviewed |
-
-**Problem.** The in-core oidcProvider plugin was removed from better-auth/plugins in 1.7 (absent from src/plugins/index.ts); it must be replaced with oauthProvider from @better-auth/oauth-provider.
-
-**Fix.** Remove the better-auth/plugins oidcProvider import and configure oauthProvider() from @better-auth/oauth-provider instead.
-
-<details>
-<summary>The place</summary>
-
-- [packages/payload-auth/src/better-auth/scripts/generate-types.ts:63](https://github.com/payload-auth/payload-auth/blob/cd8439b4bd7ec672879685fc281c7b2bb441abe0/packages/payload-auth/src/better-auth/scripts/generate-types.ts#L63)
-
-</details>
-
-### 2. Warning: `BETTER-AUTH-002`, 1 place
-
-| | |
-|---|---|
-| Rule | `BETTER-AUTH-002` ([source](https://github.com/better-auth/better-auth/blob/4428f08025f4183537a6c29fc924d994a9f974a1/docs/content/docs/guides/1-7-upgrade-guide.mdx#L479-L481)) |
-| Severity | Warning, because this version of the library was not reviewed for the rule |
-| Library | `better-auth` 1.6.25 |
-| Review | Not reviewed |
-
-**Problem.** The in-core mcp plugin moved from better-auth to @better-auth/mcp in 1.7 (absent from src/plugins/index.ts).
-
-**Fix.** Install @better-auth/mcp and import the MCP helpers from @better-auth/mcp alongside @better-auth/oauth-provider.
-
-<details>
-<summary>The place</summary>
-
-- [packages/payload-auth/src/better-auth/scripts/generate-types.ts:88](https://github.com/payload-auth/payload-auth/blob/cd8439b4bd7ec672879685fc281c7b2bb441abe0/packages/payload-auth/src/better-auth/scripts/generate-types.ts#L88)
-
-</details>
-
-### 3. Warning: `TQ-FORM-014`, 1 place
-
-| | |
-|---|---|
-| Rule | `TQ-FORM-014` ([source](https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/docs/framework/react/guides/reactivity.md#L31-L31)) |
-| Severity | Warning |
-| Library | `@tanstack/react-form` 1.27.7 |
-| Review | Not reviewed |
-
-**Problem.** useStore is a deprecated alias re-exported from @tanstack/react-store; the React guide tells you to replace it with useSelector.
-
-**Fix.** Import useSelector instead: useSelector(form.store, selector) or useSelector(field.store, selector).
-
-<details>
-<summary>The place</summary>
-
-- [packages/payload-auth/src/shared/form/fields/text-field.tsx:21](https://github.com/payload-auth/payload-auth/blob/cd8439b4bd7ec672879685fc281c7b2bb441abe0/packages/payload-auth/src/shared/form/fields/text-field.tsx#L21)
-
-</details>
 
 ## Open checks
 
@@ -95,8 +33,8 @@ The following table groups the open checks by the reason that Code Assist record
 | Cause | Checks | Explanation |
 |---|---:|---|
 | No separate reason recorded | 96 | Usually a project-wide gap, listed below, keeps these checks open. |
-| An export or result cannot be read | 28 | Another function builds it. |
-| A configuration value cannot be read | 13 | For example, a function builds the configuration. |
+| A configuration value cannot be read | 23 | For example, a function builds the configuration. |
+| An export or result cannot be read | 18 | Another function builds it. |
 | The rendered output cannot be read | 12 | It comes from other components or from a condition. |
 | A value cannot be read with certainty | 10 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | The call cannot be followed | 4 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
@@ -259,16 +197,16 @@ The scan also recorded these project-wide gaps:
 | 144 | `NEXT-RSC-001` | [docs/src/lib/shared.ts:1](https://github.com/payload-auth/payload-auth/blob/cd8439b4bd7ec672879685fc281c7b2bb441abe0/docs/src/lib/shared.ts#L1) | - |
 | 145 | `NEXT-RSC-001` | [docs/src/lib/source.ts:1](https://github.com/payload-auth/payload-auth/blob/cd8439b4bd7ec672879685fc281c7b2bb441abe0/docs/src/lib/source.ts#L1) | - |
 | 146 | `NEXT-RSC-001` | [docs/src/proxy.ts:1](https://github.com/payload-auth/payload-auth/blob/cd8439b4bd7ec672879685fc281c7b2bb441abe0/docs/src/proxy.ts#L1) | - |
-| 147 | `NEXT-RUNTIME-002` | [docs/src/app/(home)/layout.tsx:1](https://github.com/payload-auth/payload-auth/blob/cd8439b4bd7ec672879685fc281c7b2bb441abe0/docs/src/app/%28home%29/layout.tsx#L1) | Unresolved file contract |
-| 148 | `NEXT-RUNTIME-002` | [docs/src/app/(home)/page.tsx:1](https://github.com/payload-auth/payload-auth/blob/cd8439b4bd7ec672879685fc281c7b2bb441abe0/docs/src/app/%28home%29/page.tsx#L1) | Unresolved file contract |
-| 149 | `NEXT-RUNTIME-002` | [docs/src/app/api/search/route.ts:1](https://github.com/payload-auth/payload-auth/blob/cd8439b4bd7ec672879685fc281c7b2bb441abe0/docs/src/app/api/search/route.ts#L1) | Unresolved file contract |
-| 150 | `NEXT-RUNTIME-002` | [docs/src/app/docs/\[\[...slug\]\]/page.tsx:1](https://github.com/payload-auth/payload-auth/blob/cd8439b4bd7ec672879685fc281c7b2bb441abe0/docs/src/app/docs/%5B%5B...slug%5D%5D/page.tsx#L1) | Unresolved file contract |
-| 151 | `NEXT-RUNTIME-002` | [docs/src/app/docs/layout.tsx:1](https://github.com/payload-auth/payload-auth/blob/cd8439b4bd7ec672879685fc281c7b2bb441abe0/docs/src/app/docs/layout.tsx#L1) | Unresolved file contract |
-| 152 | `NEXT-RUNTIME-002` | [docs/src/app/layout.tsx:1](https://github.com/payload-auth/payload-auth/blob/cd8439b4bd7ec672879685fc281c7b2bb441abe0/docs/src/app/layout.tsx#L1) | Unresolved file contract |
-| 153 | `NEXT-RUNTIME-002` | [docs/src/app/llms-full.txt/route.ts:1](https://github.com/payload-auth/payload-auth/blob/cd8439b4bd7ec672879685fc281c7b2bb441abe0/docs/src/app/llms-full.txt/route.ts#L1) | Unresolved file contract |
-| 154 | `NEXT-RUNTIME-002` | [docs/src/app/llms.mdx/docs/\[\[...slug\]\]/route.ts:1](https://github.com/payload-auth/payload-auth/blob/cd8439b4bd7ec672879685fc281c7b2bb441abe0/docs/src/app/llms.mdx/docs/%5B%5B...slug%5D%5D/route.ts#L1) | Unresolved file contract |
-| 155 | `NEXT-RUNTIME-002` | [docs/src/app/llms.txt/route.ts:1](https://github.com/payload-auth/payload-auth/blob/cd8439b4bd7ec672879685fc281c7b2bb441abe0/docs/src/app/llms.txt/route.ts#L1) | Unresolved file contract |
-| 156 | `NEXT-RUNTIME-002` | [docs/src/app/og/docs/\[...slug\]/route.tsx:1](https://github.com/payload-auth/payload-auth/blob/cd8439b4bd7ec672879685fc281c7b2bb441abe0/docs/src/app/og/docs/%5B...slug%5D/route.tsx#L1) | Unresolved file contract |
+| 147 | `NEXT-RUNTIME-002` | [docs/src/app/(home)/layout.tsx:1](https://github.com/payload-auth/payload-auth/blob/cd8439b4bd7ec672879685fc281c7b2bb441abe0/docs/src/app/%28home%29/layout.tsx#L1) | Unresolved configuration field cacheComponents |
+| 148 | `NEXT-RUNTIME-002` | [docs/src/app/(home)/page.tsx:1](https://github.com/payload-auth/payload-auth/blob/cd8439b4bd7ec672879685fc281c7b2bb441abe0/docs/src/app/%28home%29/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 149 | `NEXT-RUNTIME-002` | [docs/src/app/api/search/route.ts:1](https://github.com/payload-auth/payload-auth/blob/cd8439b4bd7ec672879685fc281c7b2bb441abe0/docs/src/app/api/search/route.ts#L1) | Unresolved configuration field cacheComponents |
+| 150 | `NEXT-RUNTIME-002` | [docs/src/app/docs/\[\[...slug\]\]/page.tsx:1](https://github.com/payload-auth/payload-auth/blob/cd8439b4bd7ec672879685fc281c7b2bb441abe0/docs/src/app/docs/%5B%5B...slug%5D%5D/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 151 | `NEXT-RUNTIME-002` | [docs/src/app/docs/layout.tsx:1](https://github.com/payload-auth/payload-auth/blob/cd8439b4bd7ec672879685fc281c7b2bb441abe0/docs/src/app/docs/layout.tsx#L1) | Unresolved configuration field cacheComponents |
+| 152 | `NEXT-RUNTIME-002` | [docs/src/app/layout.tsx:1](https://github.com/payload-auth/payload-auth/blob/cd8439b4bd7ec672879685fc281c7b2bb441abe0/docs/src/app/layout.tsx#L1) | Unresolved configuration field cacheComponents |
+| 153 | `NEXT-RUNTIME-002` | [docs/src/app/llms-full.txt/route.ts:1](https://github.com/payload-auth/payload-auth/blob/cd8439b4bd7ec672879685fc281c7b2bb441abe0/docs/src/app/llms-full.txt/route.ts#L1) | Unresolved configuration field cacheComponents |
+| 154 | `NEXT-RUNTIME-002` | [docs/src/app/llms.mdx/docs/\[\[...slug\]\]/route.ts:1](https://github.com/payload-auth/payload-auth/blob/cd8439b4bd7ec672879685fc281c7b2bb441abe0/docs/src/app/llms.mdx/docs/%5B%5B...slug%5D%5D/route.ts#L1) | Unresolved configuration field cacheComponents |
+| 155 | `NEXT-RUNTIME-002` | [docs/src/app/llms.txt/route.ts:1](https://github.com/payload-auth/payload-auth/blob/cd8439b4bd7ec672879685fc281c7b2bb441abe0/docs/src/app/llms.txt/route.ts#L1) | Unresolved configuration field cacheComponents |
+| 156 | `NEXT-RUNTIME-002` | [docs/src/app/og/docs/\[...slug\]/route.tsx:1](https://github.com/payload-auth/payload-auth/blob/cd8439b4bd7ec672879685fc281c7b2bb441abe0/docs/src/app/og/docs/%5B...slug%5D/route.tsx#L1) | Unresolved configuration field cacheComponents |
 | 157 | `NEXT-TARGET-001` | [demo/next.config.ts:1](https://github.com/payload-auth/payload-auth/blob/cd8439b4bd7ec672879685fc281c7b2bb441abe0/demo/next.config.ts#L1) | Unresolved configuration field target |
 | 158 | `NEXT-TARGET-001` | [docs/next.config.mjs:1](https://github.com/payload-auth/payload-auth/blob/cd8439b4bd7ec672879685fc281c7b2bb441abe0/docs/next.config.mjs#L1) | Unresolved configuration field target |
 | 159 | `NEXT-WORKSPACE-001` | [demo/next.config.ts:1](https://github.com/payload-auth/payload-auth/blob/cd8439b4bd7ec672879685fc281c7b2bb441abe0/demo/next.config.ts#L1) | Unresolved configuration field transpilePackages |
@@ -291,22 +229,22 @@ The following table lists the libraries in this project that have a rule pack.
 | `vitest` | 4.0.18 | 0 | 0 | 0 | 50 |
 | `zod` | 4.3.6 | 0 | 26 | 1 | 0 |
 | `@tanstack/react-query` | 5.90.21 | 0 | 11 | 0 | 0 |
-| `better-auth` | 1.5.3, 1.6.25 | 2 | 3 | 2 | 1 |
-| `@tanstack/react-form` | 1.27.7 | 1 | 2 | 1 | 0 |
+| `better-auth` | 1.5.3, 1.6.25 | 0 | 3 | 2 | 3 |
+| `@tanstack/react-form` | 1.27.7 | 0 | 2 | 1 | 1 |
 | `react-hook-form` | 7.55.0 | 0 | 1 | 2 | 0 |
 | `jose` | 6.1.3 | 0 | 2 | 0 | 0 |
 | `graphql` | 16.13.1 | 0 | 0 | 0 | 1 |
 | `react-dom` | 19.2.4 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 4.1.3, 4.3.3 | 0 | 0 | 0 | 0 |
-| **Total** | | **3** | **135** | **164** | **1,403** |
+| **Total** | | **0** | **135** | **164** | **1,406** |
 
 <details>
 <summary>Results by rule (65 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
-| [`BETTER-AUTH-001`](https://github.com/better-auth/better-auth/blob/4428f08025f4183537a6c29fc924d994a9f974a1/docs/content/docs/guides/1-7-upgrade-guide.mdx#L471-L473) | 1 | 0 | 0 | 0 |
-| [`BETTER-AUTH-002`](https://github.com/better-auth/better-auth/blob/4428f08025f4183537a6c29fc924d994a9f974a1/docs/content/docs/guides/1-7-upgrade-guide.mdx#L479-L481) | 1 | 0 | 0 | 0 |
+| [`BETTER-AUTH-001`](https://github.com/better-auth/better-auth/blob/4428f08025f4183537a6c29fc924d994a9f974a1/docs/content/docs/guides/1-7-upgrade-guide.mdx#L471-L473) | 0 | 0 | 0 | 1 |
+| [`BETTER-AUTH-002`](https://github.com/better-auth/better-auth/blob/4428f08025f4183537a6c29fc924d994a9f974a1/docs/content/docs/guides/1-7-upgrade-guide.mdx#L479-L481) | 0 | 0 | 0 | 1 |
 | [`BETTER-AUTH-003`](https://github.com/better-auth/better-auth/blob/4428f08025f4183537a6c29fc924d994a9f974a1/packages/better-auth/src/auth/base.ts#L14-L38) | 0 | 2 | 0 | 0 |
 | [`BETTER-AUTH-004`](https://github.com/better-auth/better-auth/blob/4428f08025f4183537a6c29fc924d994a9f974a1/packages/better-auth/src/context/create-context.ts#L62-L76) | 0 | 1 | 1 | 0 |
 | [`BETTER-AUTH-005`](https://github.com/better-auth/better-auth/blob/4428f08025f4183537a6c29fc924d994a9f974a1/packages/better-auth/src/context/secret-utils.ts#L49-L53) | 0 | 0 | 1 | 1 |
@@ -352,7 +290,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`TQ-FORM-005`](https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/packages/react-form/src/createFormHook.tsx#L293-L301) | 0 | 1 | 0 | 0 |
 | [`TQ-FORM-006`](https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/packages/react-form/src/createFormHook.tsx#L136-L144) | 0 | 0 | 1 | 0 |
 | [`TQ-FORM-013`](https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/packages/react-form/src/createFormHook.tsx#L293-L301) | 0 | 1 | 0 | 0 |
-| [`TQ-FORM-014`](https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/docs/framework/react/guides/reactivity.md#L31-L31) | 1 | 0 | 0 | 0 |
+| [`TQ-FORM-014`](https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/docs/framework/react/guides/reactivity.md#L31-L31) | 0 | 0 | 0 | 1 |
 | [`TQ-QUERY-001`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/migrating-to-v5.md#L10-L22) | 0 | 1 | 0 | 0 |
 | [`TQ-QUERY-002`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/reference/functions/QueryClientProvider.md#L23-L36) | 0 | 1 | 0 | 0 |
 | [`TQ-QUERY-006`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/query-keys.md#L6-L13) | 0 | 1 | 0 | 0 |
@@ -388,7 +326,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/payload-auth/payload-auth.git

@@ -32,13 +32,18 @@ drizzle-orm,DRIZZLE-002,Passed,db/schema.ts,499,
 drizzle-orm,DRIZZLE-002,Passed,db/schema.ts,521,
 drizzle-orm,DRIZZLE-002,Passed,db/schema.ts,572,
 drizzle-orm,DRIZZLE-005,Open,server/dump-import.ts,871,Unresolved argument of drizzle-orm#sql.join
-drizzle-orm,DRIZZLE-005,Open,server/dump-import.ts,1095,Unresolved argument of drizzle-orm#sql.join
+drizzle-orm,DRIZZLE-005,Open,server/dump-import.ts,1095,A condition decides whether drizzle-orm#sql.join runs
 drizzle-orm,DRIZZLE-005,Open,server/llm-review-job.ts,811,Unresolved argument of drizzle-orm#sql.join
 drizzle-orm,DRIZZLE-005,Open,server/sitelink-overlay.ts,64,Unresolved argument of drizzle-orm#sql.join
-drizzle-orm,DRIZZLE-008,Open,server/dump-import.db.test.ts,500,Unresolved argument of drizzle-orm#sql.raw
+drizzle-orm,DRIZZLE-008,Open,server/candidate-item-info.ts,24,Unresolved argument of drizzle-orm#sql.raw
+drizzle-orm,DRIZZLE-008,Open,server/candidate-item-info.ts,25,Unresolved argument of drizzle-orm#sql.raw
+drizzle-orm,DRIZZLE-008,Open,server/candidate-item-info.ts,26,Unresolved argument of drizzle-orm#sql.raw
+drizzle-orm,DRIZZLE-008,Open,server/dump-import.db.test.ts,500,A condition decides whether drizzle-orm#sql.raw runs
 drizzle-orm,DRIZZLE-008,Open,server/dump-import.ts,1447,Unresolved argument of drizzle-orm#sql.raw
 drizzle-orm,DRIZZLE-008,Passed,server/item-creations.db.test.ts,54,
 drizzle-orm,DRIZZLE-008,Passed,server/item-creations.db.test.ts,91,
+drizzle-orm,DRIZZLE-008,Open,test/db-helpers.ts,48,Unresolved argument of drizzle-orm#sql.raw
+drizzle-orm,DRIZZLE-008,Open,test/db-helpers.ts,51,Unresolved argument of drizzle-orm#sql.raw
 drizzle-orm,DRIZZLE-011,Not applicable,scripts/migrate.ts,10,
 drizzle-orm,DRIZZLE-011,Open,server/db.ts,16,Cannot verify drizzle-orm/mysql2#drizzle mode
 drizzle-orm,DRIZZLE-011,Open,server/hunt.ts,842,Cannot verify drizzle-orm/mysql2#drizzle mode
@@ -597,7 +602,7 @@ drizzle-orm,DRIZZLE-016,Passed,server/auth/oauth.db.test.ts,483,
 drizzle-orm,DRIZZLE-016,Passed,server/auth/oauth.db.test.ts,498,
 drizzle-orm,DRIZZLE-016,Passed,server/auth/profile-recheck.ts,48,
 drizzle-orm,DRIZZLE-016,Passed,server/auth/session.ts,83,
-drizzle-orm,DRIZZLE-016,Open,server/auth/session.ts,183,Unresolved argument of drizzle-orm/mysql2#drizzle
+drizzle-orm,DRIZZLE-016,Open,server/auth/session.ts,183,A condition decides whether drizzle-orm/mysql2#drizzle runs
 drizzle-orm,DRIZZLE-016,Passed,server/candidates.db.test.ts,160,
 drizzle-orm,DRIZZLE-016,Passed,server/candidates.db.test.ts,208,
 drizzle-orm,DRIZZLE-016,Passed,server/candidates.db.test.ts,327,
@@ -613,8 +618,8 @@ drizzle-orm,DRIZZLE-016,Passed,server/candidates.ts,581,
 drizzle-orm,DRIZZLE-016,Passed,server/class-ancestors.db.test.ts,58,
 drizzle-orm,DRIZZLE-016,Passed,server/class-ancestors.db.test.ts,61,
 drizzle-orm,DRIZZLE-016,Passed,server/dump-import.db.test.ts,236,
-drizzle-orm,DRIZZLE-016,Open,server/dump-import.db.test.ts,495,Unresolved argument of drizzle-orm/mysql2#drizzle
-drizzle-orm,DRIZZLE-016,Open,server/dump-import.db.test.ts,505,Unresolved argument of drizzle-orm/mysql2#drizzle
+drizzle-orm,DRIZZLE-016,Open,server/dump-import.db.test.ts,495,A condition decides whether drizzle-orm/mysql2#drizzle runs
+drizzle-orm,DRIZZLE-016,Open,server/dump-import.db.test.ts,505,A condition decides whether drizzle-orm/mysql2#drizzle runs
 drizzle-orm,DRIZZLE-016,Passed,server/dump-import.db.test.ts,642,
 drizzle-orm,DRIZZLE-016,Passed,server/dump-import.db.test.ts,770,
 drizzle-orm,DRIZZLE-016,Passed,server/dump-import.ts,1512,
@@ -748,81 +753,9 @@ drizzle-orm,DRIZZLE-018,Passed,test/db-helpers.ts,67,
 drizzle-orm,DRIZZLE-018,Passed,test/db-helpers.ts,72,
 drizzle-orm,DRIZZLE-018,Passed,test/db-helpers.ts,115,
 drizzle-orm,DRIZZLE-018,Passed,test/db-helpers.ts,121,
-drizzle-orm,DRIZZLE-018,Open,test/db-helpers.ts,123,Unresolved argument of drizzle-orm/mysql2#drizzle
+drizzle-orm,DRIZZLE-018,Open,test/db-helpers.ts,123,A condition decides whether drizzle-orm/mysql2#drizzle runs
 drizzle-orm,DRIZZLE-018,Open,test/db-helpers.ts,132,Unresolved argument of drizzle-orm/mysql2#drizzle
-drizzle-orm,DRIZZLE-018,Open,test/db-helpers.ts,139,Unresolved argument of drizzle-orm/mysql2#drizzle
-drizzle-orm,DRIZZLE-019,Passed,server/auth/oauth.db.test.ts,483,
-drizzle-orm,DRIZZLE-019,Passed,server/auth/oauth.db.test.ts,498,
-drizzle-orm,DRIZZLE-019,Passed,server/auth/oauth.ts,203,
-drizzle-orm,DRIZZLE-019,Passed,server/auth/profile-recheck.ts,48,
-drizzle-orm,DRIZZLE-019,Passed,server/auth/session.ts,62,
-drizzle-orm,DRIZZLE-019,Passed,server/auth/session.ts,72,
-drizzle-orm,DRIZZLE-019,Passed,server/auth/session.ts,73,
-drizzle-orm,DRIZZLE-019,Passed,server/auth/session.ts,83,
-drizzle-orm,DRIZZLE-019,Passed,server/auth/session.ts,94,
-drizzle-orm,DRIZZLE-019,Passed,server/auth/session.ts,112,
-drizzle-orm,DRIZZLE-019,Passed,server/auth/session.ts,113,
-drizzle-orm,DRIZZLE-019,Passed,server/auth/session.ts,183,
-drizzle-orm,DRIZZLE-019,Passed,server/auth/tokens.ts,100,
-drizzle-orm,DRIZZLE-019,Passed,server/candidates.db.test.ts,160,
-drizzle-orm,DRIZZLE-019,Passed,server/candidates.db.test.ts,208,
-drizzle-orm,DRIZZLE-019,Passed,server/candidates.db.test.ts,327,
-drizzle-orm,DRIZZLE-019,Passed,server/candidates.db.test.ts,331,
-drizzle-orm,DRIZZLE-019,Passed,server/candidates.db.test.ts,349,
-drizzle-orm,DRIZZLE-019,Passed,server/candidates.db.test.ts,357,
-drizzle-orm,DRIZZLE-019,Passed,server/candidates.db.test.ts,490,
-drizzle-orm,DRIZZLE-019,Passed,server/candidates.db.test.ts,501,
-drizzle-orm,DRIZZLE-019,Passed,server/candidates.db.test.ts,547,
-drizzle-orm,DRIZZLE-019,Passed,server/candidates.db.test.ts,591,
-drizzle-orm,DRIZZLE-019,Passed,server/candidates.db.test.ts,634,
-drizzle-orm,DRIZZLE-019,Passed,server/candidates.ts,525,
-drizzle-orm,DRIZZLE-019,Passed,server/candidates.ts,581,
-drizzle-orm,DRIZZLE-019,Passed,server/class-ancestors.db.test.ts,58,
-drizzle-orm,DRIZZLE-019,Passed,server/class-ancestors.db.test.ts,61,
-drizzle-orm,DRIZZLE-019,Failed,server/dump-import.db.test.ts,236,
-drizzle-orm,DRIZZLE-019,Passed,server/dump-import.db.test.ts,495,
-drizzle-orm,DRIZZLE-019,Passed,server/dump-import.db.test.ts,505,
-drizzle-orm,DRIZZLE-019,Passed,server/dump-import.db.test.ts,642,
-drizzle-orm,DRIZZLE-019,Failed,server/dump-import.db.test.ts,747,
-drizzle-orm,DRIZZLE-019,Failed,server/dump-import.db.test.ts,748,
-drizzle-orm,DRIZZLE-019,Failed,server/dump-import.db.test.ts,770,
-drizzle-orm,DRIZZLE-019,Passed,server/dump-import.ts,930,
-drizzle-orm,DRIZZLE-019,Passed,server/dump-import.ts,1512,
-drizzle-orm,DRIZZLE-019,Passed,server/dump-import.ts,1849,
-drizzle-orm,DRIZZLE-019,Passed,server/edits.db.test.ts,246,
-drizzle-orm,DRIZZLE-019,Passed,server/edits.db.test.ts,256,
-drizzle-orm,DRIZZLE-019,Passed,server/edits.db.test.ts,887,
-drizzle-orm,DRIZZLE-019,Passed,server/edits.db.test.ts,895,
-drizzle-orm,DRIZZLE-019,Passed,server/edits.db.test.ts,904,
-drizzle-orm,DRIZZLE-019,Failed,server/edits.db.test.ts,937,
-drizzle-orm,DRIZZLE-019,Passed,server/edits.db.test.ts,1173,
-drizzle-orm,DRIZZLE-019,Passed,server/edits.db.test.ts,1234,
-drizzle-orm,DRIZZLE-019,Passed,server/edits.db.test.ts,1235,
-drizzle-orm,DRIZZLE-019,Passed,server/edits.db.test.ts,1236,
-drizzle-orm,DRIZZLE-019,Passed,server/edits.db.test.ts,1249,
-drizzle-orm,DRIZZLE-019,Passed,server/edits.db.test.ts,1453,
-drizzle-orm,DRIZZLE-019,Passed,server/edits.db.test.ts,1462,
-drizzle-orm,DRIZZLE-019,Passed,server/edits.db.test.ts,1469,
-drizzle-orm,DRIZZLE-019,Passed,server/edits.db.test.ts,1480,
-drizzle-orm,DRIZZLE-019,Passed,server/edits.db.test.ts,1486,
-drizzle-orm,DRIZZLE-019,Passed,server/edits.db.test.ts,1492,
-drizzle-orm,DRIZZLE-019,Passed,server/edits.ts,331,
-drizzle-orm,DRIZZLE-019,Passed,server/edits.ts,348,
-drizzle-orm,DRIZZLE-019,Passed,server/edits.ts,935,
-drizzle-orm,DRIZZLE-019,Failed,server/hunt.db.test.ts,397,
-drizzle-orm,DRIZZLE-019,Failed,server/hunt.db.test.ts,438,
-drizzle-orm,DRIZZLE-019,Failed,server/hunt.db.test.ts,490,
-drizzle-orm,DRIZZLE-019,Passed,server/hunt.db.test.ts,538,
-drizzle-orm,DRIZZLE-019,Failed,server/hunt.db.test.ts,581,
-drizzle-orm,DRIZZLE-019,Failed,server/item-creations.db.test.ts,144,
-drizzle-orm,DRIZZLE-019,Failed,server/llm-review-job.db.test.ts,250,
-drizzle-orm,DRIZZLE-019,Passed,server/llm-review-job.db.test.ts,262,
-drizzle-orm,DRIZZLE-019,Passed,server/llm-review-job.db.test.ts,294,
-drizzle-orm,DRIZZLE-019,Passed,server/llm-review-job.db.test.ts,343,
-drizzle-orm,DRIZZLE-019,Passed,server/llm-reviews.db.test.ts,96,
-drizzle-orm,DRIZZLE-019,Passed,server/place-ancestors.ts,106,
-drizzle-orm,DRIZZLE-019,Passed,server/settings.ts,24,
-drizzle-orm,DRIZZLE-019,Passed,server/sitelink-redirects.ts,303,
+drizzle-orm,DRIZZLE-018,Open,test/db-helpers.ts,139,A condition decides whether drizzle-orm/mysql2#drizzle runs
 drizzle-orm,DRIZZLE-021,Passed,server/auth/oauth.ts,170,
 drizzle-orm,DRIZZLE-021,Open,server/auth/tokens.ts,93,Cannot verify drizzle-orm/mysql2#drizzle set
 drizzle-orm,DRIZZLE-021,Passed,server/dump-import.ts,923,
@@ -946,8 +879,3 @@ react-dom,REACT-DOM-003,Passed,src/Dialog.tsx,39,
 @vitejs/plugin-react,VITE-REACT-005,Passed,vite.config.ts,108,
 @vitejs/plugin-react,VITE-REACT-006,Passed,vite.config.ts,108,
 @vitejs/plugin-react,VITE-REACT-007,Not applicable,vite.config.ts,108,
-drizzle-orm,DRIZZLE-008,Failed,,,location withheld
-drizzle-orm,DRIZZLE-008,Failed,,,location withheld
-drizzle-orm,DRIZZLE-008,Failed,,,location withheld
-drizzle-orm,DRIZZLE-008,Failed,,,location withheld
-drizzle-orm,DRIZZLE-008,Failed,,,location withheld

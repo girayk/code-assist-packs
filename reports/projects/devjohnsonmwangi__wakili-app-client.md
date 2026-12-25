@@ -6,8 +6,8 @@ The scan reported no problems. 20 of the 158 checks stayed open.
 |---|---|
 | Project | [devjohnsonmwangi/wakili-app-client](https://github.com/devjohnsonmwangi/wakili-app-client) |
 | Commit | [`e33e081`](https://github.com/devjohnsonmwangi/wakili-app-client/tree/e33e081035260435f8ebb920a54d23595ed02676) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 81 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 20 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 17 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 3 | It is added in a way that the source does not show completely. |
 | **Total** | **20** | |
 
 <details>
@@ -40,9 +41,9 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `AXIOS-007` | [src/pages/dashboard/main/Profile.tsx:82](https://github.com/devjohnsonmwangi/wakili-app-client/blob/e33e081035260435f8ebb920a54d23595ed02676/src/pages/dashboard/main/Profile.tsx#L82) | Cannot verify axios#default.post baseUrl, withXsrfToken |
-| 2 | `AXIOS-010` | [src/pages/dashboard/main/Profile.tsx:82](https://github.com/devjohnsonmwangi/wakili-app-client/blob/e33e081035260435f8ebb920a54d23595ed02676/src/pages/dashboard/main/Profile.tsx#L82) | Cannot verify axios#default.post transitional.silentJSONParsing, transitional.forcedJSONParsing, transitional.clarifyTimeoutError, transitional.legacyIntercepto |
-| 3 | `AXIOS-013` | [src/pages/dashboard/main/Profile.tsx:82](https://github.com/devjohnsonmwangi/wakili-app-client/blob/e33e081035260435f8ebb920a54d23595ed02676/src/pages/dashboard/main/Profile.tsx#L82) | Cannot verify axios#default.post validateStatus |
+| 1 | `AXIOS-007` | [src/pages/dashboard/main/Profile.tsx:82](https://github.com/devjohnsonmwangi/wakili-app-client/blob/e33e081035260435f8ebb920a54d23595ed02676/src/pages/dashboard/main/Profile.tsx#L82) | A condition decides whether axios#default.post runs |
+| 2 | `AXIOS-010` | [src/pages/dashboard/main/Profile.tsx:82](https://github.com/devjohnsonmwangi/wakili-app-client/blob/e33e081035260435f8ebb920a54d23595ed02676/src/pages/dashboard/main/Profile.tsx#L82) | A condition decides whether axios#default.post runs |
+| 3 | `AXIOS-013` | [src/pages/dashboard/main/Profile.tsx:82](https://github.com/devjohnsonmwangi/wakili-app-client/blob/e33e081035260435f8ebb920a54d23595ed02676/src/pages/dashboard/main/Profile.tsx#L82) | A condition decides whether axios#default.post runs |
 | 4 | `RTK-001` | [src/app/store.ts:57](https://github.com/devjohnsonmwangi/wakili-app-client/blob/e33e081035260435f8ebb920a54d23595ed02676/src/app/store.ts#L57) | Cannot verify @reduxjs/toolkit#configureStore reducer |
 | 5 | `RTK-009` | [src/features/Tickets/ticketslice.ts:43](https://github.com/devjohnsonmwangi/wakili-app-client/blob/e33e081035260435f8ebb920a54d23595ed02676/src/features/Tickets/ticketslice.ts#L43) | Cannot verify @reduxjs/toolkit#createSlice initialState |
 | 6 | `RTK-009` | [src/features/users/userSlice.ts:22](https://github.com/devjohnsonmwangi/wakili-app-client/blob/e33e081035260435f8ebb920a54d23595ed02676/src/features/users/userSlice.ts#L22) | Cannot verify @reduxjs/toolkit#createSlice initialState |
@@ -137,7 +138,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/devjohnsonmwangi/wakili-app-client.git

@@ -1,56 +1,30 @@
 # alan345/AI-Fullstack-SaaS-Boilerplate
 
-The scan reported 5 warnings. Nobody has reviewed the warnings yet.
+The scan reported no problems. 79 of the 197 checks stayed open.
 
 | | |
 |---|---|
 | Project | [alan345/AI-Fullstack-SaaS-Boilerplate](https://github.com/alan345/AI-Fullstack-SaaS-Boilerplate) |
 | Commit | [`1cd3b3a`](https://github.com/alan345/AI-Fullstack-SaaS-Boilerplate/tree/1cd3b3ac226592595ac0e626a676ac81efcb8919) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 76 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 202 checks. A check is one rule applied to one place in the code.
+Code Assist made 197 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 5 | Code Assist found that the code breaks the rule |
+| Failed | 0 | Code Assist found that the code breaks the rule |
 | Passed | 92 | The code follows the rule |
 | Open | 79 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 26 | The rule does not concern this place or the installed version |
-| **Total** | **202** | |
+| **Total** | **197** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
 Every check is listed in [alan345__AI-Fullstack-SaaS-Boilerplate.csv](alan345__AI-Fullstack-SaaS-Boilerplate.csv). Some rows look the same, because a rule can make several checks on one line, for example one per argument.
-
-## Findings
-
-### 1. Warning: `DRIZZLE-019`, 5 places
-
-| | |
-|---|---|
-| Rule | `DRIZZLE-019` ([source](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/dialect.ts#L140-L149)) |
-| Severity | Warning |
-| Library | `drizzle-orm` 0.45.2 |
-| Review | Not reviewed |
-
-**Problem.** update() and delete() without a .where() clause mutate every row in the table.
-
-**Fix.** Chain .where(...) to scope the mutation, for example db.delete(users).where(eq(users.id, id)).
-
-<details>
-<summary>All 5 places</summary>
-
-- [packages/drizzle/src/seed/seed.ts:31](https://github.com/alan345/AI-Fullstack-SaaS-Boilerplate/blob/1cd3b3ac226592595ac0e626a676ac81efcb8919/packages/drizzle/src/seed/seed.ts#L31)
-- [packages/drizzle/src/seed/seed.ts:32](https://github.com/alan345/AI-Fullstack-SaaS-Boilerplate/blob/1cd3b3ac226592595ac0e626a676ac81efcb8919/packages/drizzle/src/seed/seed.ts#L32)
-- [packages/drizzle/src/seed/seed.ts:33](https://github.com/alan345/AI-Fullstack-SaaS-Boilerplate/blob/1cd3b3ac226592595ac0e626a676ac81efcb8919/packages/drizzle/src/seed/seed.ts#L33)
-- [packages/drizzle/src/seed/seed.ts:34](https://github.com/alan345/AI-Fullstack-SaaS-Boilerplate/blob/1cd3b3ac226592595ac0e626a676ac81efcb8919/packages/drizzle/src/seed/seed.ts#L34)
-- [packages/drizzle/src/seed/seed.ts:35](https://github.com/alan345/AI-Fullstack-SaaS-Boilerplate/blob/1cd3b3ac226592595ac0e626a676ac81efcb8919/packages/drizzle/src/seed/seed.ts#L35)
-
-</details>
 
 ## Open checks
 
@@ -156,7 +130,7 @@ The following table lists the libraries in this project that have a rule pack.
 |---|---|---:|---:|---:|---:|
 | `@tanstack/react-query` | 5.90.21 | 0 | 4 | 75 | 0 |
 | `zod` | 3.25.76, 4.6.6 | 0 | 25 | 0 | 9 |
-| `drizzle-orm` | 0.45.2 | 5 | 21 | 1 | 0 |
+| `drizzle-orm` | 0.45.2 | 0 | 21 | 1 | 0 |
 | `@trpc/server` | 11.13.4 | 0 | 14 | 0 | 1 |
 | `fastify` | 5.12.6 | 0 | 6 | 3 | 5 |
 | `react` | 19.2.4 | 0 | 14 | 0 | 0 |
@@ -170,10 +144,10 @@ The following table lists the libraries in this project that have a rule pack.
 | `react-router` | 8.5.1 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 4.2.0 | 0 | 0 | 0 | 0 |
 | `vite` | 7.3.8 | 0 | 0 | 0 | 0 |
-| **Total** | | **5** | **92** | **79** | **26** |
+| **Total** | | **0** | **92** | **79** | **26** |
 
 <details>
-<summary>Results by rule (57 rules)</summary>
+<summary>Results by rule (56 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
@@ -189,7 +163,6 @@ The following table lists the libraries in this project that have a rule pack.
 | [`DRIZZLE-010`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/node-postgres/driver.ts#L91-L140) | 0 | 1 | 0 | 0 |
 | [`DRIZZLE-012`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/query-promise.ts#L27-L34) | 0 | 9 | 0 | 0 |
 | [`DRIZZLE-018`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/insert.ts#L84-L90) | 0 | 2 | 1 | 0 |
-| [`DRIZZLE-019`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/dialect.ts#L140-L149) | 5 | 0 | 0 | 0 |
 | [`DRIZZLE-025`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/query.ts#L65-L67) | 0 | 1 | 0 | 0 |
 | [`FASTIFY-004`](https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/lib/route.js#L224-L226) | 0 | 1 | 0 | 0 |
 | [`FASTIFY-009`](https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/lib/route.js#L228-L230) | 0 | 0 | 0 | 1 |
@@ -252,7 +225,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/alan345/AI-Fullstack-SaaS-Boilerplate.git

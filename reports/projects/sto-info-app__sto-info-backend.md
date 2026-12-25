@@ -1,13 +1,13 @@
 # sto-info-app/sto-info-backend
 
-The scan reported 25 warnings. Nobody has reviewed the warnings yet.
+The scan reported 1 warning. The review confirmed it.
 
 | | |
 |---|---|
 | Project | [sto-info-app/sto-info-backend](https://github.com/sto-info-app/sto-info-backend), "Star Trek Online Information APIs" |
 | Commit | [`b454330`](https://github.com/sto-info-app/sto-info-backend/tree/b454330931351fa3de2754b0bfa12405f76c6a10) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 2,092 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -16,9 +16,9 @@ Code Assist made 2,163 checks. A check is one rule applied to one place in the c
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 25 | Code Assist found that the code breaks the rule |
-| Passed | 1,318 | The code follows the rule |
-| Open | 786 | The source does not show enough to decide, so nothing is reported |
+| Failed | 1 | Code Assist found that the code breaks the rule |
+| Passed | 1,320 | The code follows the rule |
+| Open | 808 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 34 | The rule does not concern this place or the installed version |
 | **Total** | **2,163** | |
 
@@ -28,29 +28,14 @@ Every check is listed in [sto-info-app__sto-info-backend.csv](sto-info-app__sto-
 
 ## Findings
 
-### 1. Warning: `TYPEORM-011`, 24 places
-
-| | |
-|---|---|
-| Rule | `TYPEORM-011` ([source](https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/packages/typeorm/src/data-source/DataSource.ts#L531-L535)) |
-| Severity | Warning |
-| Library | `typeorm` 1.1.4 |
-| Review | Not reviewed |
-
-**Problem.** DataSource.query() forwards the SQL text to the driver verbatim, so interpolated runtime values bypass parameter binding.
-
-**Fix.** Use parameters: dataSource.query('SELECT * FROM users WHERE id = $1', [id]), or express the query with the query builder.
-
-**Locations.** Withheld, because this kind of warning can point to a security weakness. It does not prove one.
-
-### 2. Warning: `RXJS-011`, 1 place
+### 1. Warning: `RXJS-011`, 1 place
 
 | | |
 |---|---|
 | Rule | `RXJS-011` ([source](https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/docs_app/content/guide/importing.md#L11-L30)) |
 | Severity | Warning |
 | Library | `rxjs` 7.8.2 |
-| Review | Not reviewed |
+| Review | Confirmed by a script |
 
 **Problem.** Since RxJS 7.2 the documented import site for pipeable operators is 'rxjs'; importing from 'rxjs/operators' is deprecated for almost all operators (only a few old operators such as merge/concat/zip/race/combineLatest/onErrorResumeNext/partition remain there) and the path is announced for removal in a future major. The module is still exported in 7.8.2, so the rule is advisory.
 
@@ -69,13 +54,13 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 740 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| A module or registration cannot be read | 19 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 752 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 29 | It is added in a way that the source does not show completely. |
 | The call cannot be followed | 15 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
 | An export or result cannot be read | 12 | Another function builds it. |
-| **Total** | **786** | |
+| **Total** | **808** | |
 
-To see all 786 open checks, filter [sto-info-app__sto-info-backend.csv](sto-info-app__sto-info-backend.csv) by the outcome `Open`.
+To see all 808 open checks, filter [sto-info-app__sto-info-backend.csv](sto-info-app__sto-info-backend.csv) by the outcome `Open`.
 
 ## Results by library
 
@@ -84,7 +69,7 @@ The following table lists the libraries in this project that have a rule pack.
 | Library | Installed | Failed | Passed | Open | Not applicable |
 |---|---|---:|---:|---:|---:|
 | `@nestjs/typeorm` | 12.0.3 | 0 | 696 | 3 | 0 |
-| `typeorm` | 1.1.4 | 24 | 5 | 529 | 0 |
+| `typeorm` | 1.1.4 | 0 | 5 | 553 | 0 |
 | `@nestjs/core` | 12.6.3 | 0 | 256 | 107 | 0 |
 | `@nestjs/testing` | 12.6.3 | 0 | 217 | 2 | 0 |
 | `ioredis` | 6.1.1 | 0 | 6 | 47 | 5 |
@@ -93,7 +78,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `jsonwebtoken` | 9.0.3 | 0 | 20 | 11 | 2 |
 | `supertest` | 7.3.2 | 0 | 29 | 0 | 0 |
 | `axios` | 1.22.0 | 0 | 15 | 0 | 5 |
-| `@nestjs/bullmq` | 12.0.2 | 0 | 16 | 2 | 0 |
+| `@nestjs/bullmq` | 12.0.2 | 0 | 18 | 0 | 0 |
 | `helmet` | 8.3.1 | 0 | 0 | 0 | 15 |
 | `@nestjs/websockets` | 12.6.3 | 0 | 14 | 0 | 0 |
 | `@nestjs/config` | 12.1.1 | 0 | 9 | 0 | 0 |
@@ -110,7 +95,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `socket.io` | 4.8.4 | 0 | 1 | 0 | 0 |
 | `@nestjs/schedule` | 12.0.4 | 0 | 0 | 0 | 0 |
 | `@nestjs/terminus` | 12.2.1 | 0 | 0 | 0 | 0 |
-| **Total** | | **25** | **1,318** | **786** | **34** |
+| **Total** | | **1** | **1,320** | **808** | **34** |
 
 <details>
 <summary>Results by rule (132 rules)</summary>
@@ -213,7 +198,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`NEST-PIPE-001`](https://docs.nestjs.com/pipes) | 0 | 0 | 1 | 0 |
 | [`NEST-PIPE-002`](https://github.com/nestjs/nest/blob/v12.7.2/packages/core/application-config.ts#L69-L78) | 0 | 0 | 1 | 0 |
 | [`NEST-PIPE-003`](https://github.com/nestjs/nest/blob/v12.7.2/packages/common/pipes/parse-enum.pipe.ts#L43-L51) | 0 | 0 | 16 | 0 |
-| [`NEST-QUEUE-004`](https://github.com/nestjs/bull/blob/e1161aa41c204d583d8d4869a6234efc942464c8/packages/bullmq/lib/bull.module.ts#L194-L209) | 0 | 9 | 2 | 0 |
+| [`NEST-QUEUE-004`](https://github.com/nestjs/bull/blob/e1161aa41c204d583d8d4869a6234efc942464c8/packages/bullmq/lib/bull.module.ts#L194-L209) | 0 | 11 | 0 | 0 |
 | [`NEST-QUEUE-005`](https://github.com/nestjs/bull/blob/e1161aa41c204d583d8d4869a6234efc942464c8/packages/bullmq/lib/bull.providers.ts#L141-L164) | 0 | 6 | 0 | 0 |
 | [`NEST-QUEUE-006`](https://github.com/nestjs/bull/blob/e1161aa41c204d583d8d4869a6234efc942464c8/packages/bullmq/lib/bull.module.ts#L114-L141) | 0 | 1 | 0 | 0 |
 | [`NEST-REFLECTOR-001`](https://github.com/nestjs/nest/blob/v12.7.2/packages/core/services/reflector.service.ts#L264-L275) | 0 | 3 | 0 | 0 |
@@ -246,7 +231,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`TYPEORM-008`](https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/packages/typeorm/src/entity-manager/EntityManager.ts#L1317-L1321) | 0 | 0 | 113 | 0 |
 | [`TYPEORM-009`](https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/packages/typeorm/src/entity-manager/EntityManager.ts#L844-L848) | 0 | 0 | 33 | 0 |
 | [`TYPEORM-010`](https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/packages/typeorm/src/entity-manager/EntityManager.ts#L844-L848) | 0 | 0 | 69 | 0 |
-| [`TYPEORM-011`](https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/packages/typeorm/src/data-source/DataSource.ts#L531-L535) | 24 | 0 | 95 | 0 |
+| [`TYPEORM-011`](https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/packages/typeorm/src/data-source/DataSource.ts#L531-L535) | 0 | 0 | 119 | 0 |
 | [`TYPEORM-012`](https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/packages/typeorm/src/query-runner/QueryRunner.ts#L131) | 0 | 0 | 10 | 0 |
 | [`TYPEORM-013`](https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/packages/typeorm/src/data-source/DataSource.ts#L137-L155) | 0 | 4 | 1 | 0 |
 
@@ -267,7 +252,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/sto-info-app/sto-info-backend.git

@@ -1,13 +1,13 @@
 # midday-ai/midday
 
-The scan reported 1 warning. Nobody has reviewed the warning yet.
+The scan reported 1 warning. The review could not say for certain whether it is right.
 
 | | |
 |---|---|
 | Project | [midday-ai/midday](https://github.com/midday-ai/midday) |
 | Commit | [`5158731`](https://github.com/midday-ai/midday/tree/51587319f26a0ffaa9dfccab1920373cb65689b7) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 2,027 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -17,9 +17,9 @@ Code Assist made 10,087 checks. A check is one rule applied to one place in the 
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 1 | Code Assist found that the code breaks the rule |
-| Passed | 4,486 | The code follows the rule |
+| Passed | 4,482 | The code follows the rule |
 | Open | 2,583 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 3,017 | The rule does not concern this place or the installed version |
+| Not applicable | 3,021 | The rule does not concern this place or the installed version |
 | **Total** | **10,087** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
@@ -35,7 +35,7 @@ Every check is listed in [midday-ai__midday.csv.gz](midday-ai__midday.csv.gz). S
 | Rule | `RESEND-002` ([source](https://github.com/resend/resend-node/blob/661d35a1f91fc9505e0a2c6c7c84abb45a3f6b11/src/emails/emails.ts#L52-L76)) |
 | Severity | Warning |
 | Library | `resend` 6.9.4 |
-| Review | Not reviewed |
+| Review | Unclear |
 
 **Problem.** resend.emails.send() and resend.emails.create() are async and resolve to { data, error }. An un-awaited call yields a pending Promise that is always truthy, so destructuring (`const { data, error } = resend.emails.send(...)`) or `if (error)` inspects the Promise and never sees the API error or data.id.
 
@@ -44,7 +44,7 @@ Every check is listed in [midday-ai__midday.csv.gz](midday-ai__midday.csv.gz). S
 <details>
 <summary>The place</summary>
 
-- [apps/api/src/trpc/routers/api-keys.ts:35](https://github.com/midday-ai/midday/blob/51587319f26a0ffaa9dfccab1920373cb65689b7/apps/api/src/trpc/routers/api-keys.ts#L35)
+- [apps/api/src/trpc/routers/api-keys.ts:35](https://github.com/midday-ai/midday/blob/51587319f26a0ffaa9dfccab1920373cb65689b7/apps/api/src/trpc/routers/api-keys.ts#L35). Not awaited on purpose, as the comment says; a failed send stays unnoticed.
 
 </details>
 
@@ -54,14 +54,14 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 2,034 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 1,810 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 224 | It is added in a way that the source does not show completely. |
 | No separate reason recorded | 203 | Usually a project-wide gap, listed below, keeps these checks open. |
 | The code may not run | 172 | It depends on a condition that the source does not settle. |
 | The rendered output cannot be read | 80 | It comes from other components or from a condition. |
-| An export or result cannot be read | 73 | Another function builds it. |
+| A configuration value cannot be read | 59 | For example, a function builds the configuration. |
+| An export or result cannot be read | 22 | Another function builds it. |
 | The call cannot be followed | 13 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
-| A configuration value cannot be read | 7 | For example, a function builds the configuration. |
-| A module or registration cannot be read | 1 | It is added in a way that the source does not show completely. |
 | **Total** | **2,583** | |
 
 The scan also recorded these project-wide gaps:
@@ -91,7 +91,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `stripe` | 20.4.1 | 0 | 0 | 0 | 37 |
 | `zustand` | 5.0.12 | 0 | 28 | 0 | 0 |
 | `@tanstack/react-table` | 8.21.3 | 0 | 0 | 0 | 27 |
-| `@vitejs/plugin-react` | 6.0.1 | 0 | 20 | 0 | 4 |
+| `@vitejs/plugin-react` | 6.0.1 | 0 | 16 | 0 | 8 |
 | `jose` | 6.2.2 | 0 | 13 | 0 | 2 |
 | `resend` | 6.9.4 | 1 | 4 | 8 | 2 |
 | `react-dom` | 19.2.4 | 0 | 8 | 1 | 0 |
@@ -103,7 +103,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `tailwindcss` | 3.4.19, 4.2.2 | 0 | 0 | 0 | 0 |
 | `vite` | 8.0.2, 8.0.3 | 0 | 0 | 0 | 0 |
 | `vitest` | 4.1.1 | 0 | 0 | 0 | 0 |
-| **Total** | | **1** | **4,486** | **2,583** | **3,017** |
+| **Total** | | **1** | **4,482** | **2,583** | **3,021** |
 
 <details>
 <summary>Results by rule (174 rules)</summary>
@@ -269,7 +269,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`VITE-REACT-002`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L117-L119) | 0 | 4 | 0 | 0 |
 | [`VITE-REACT-003`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L500-L501) | 0 | 4 | 0 | 0 |
 | [`VITE-REACT-004`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L233-L234) | 0 | 4 | 0 | 0 |
-| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 4 | 0 | 0 |
+| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 0 | 0 | 4 |
 | [`VITE-REACT-006`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L353-L361) | 0 | 4 | 0 | 0 |
 | [`VITE-REACT-007`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L118-L146) | 0 | 0 | 0 | 4 |
 | [`ZOD-001`](https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/schemas.ts#L1969-L1988) | 0 | 53 | 0 | 0 |
@@ -302,7 +302,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/midday-ai/midday.git

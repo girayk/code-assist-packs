@@ -6,8 +6,8 @@ The scan reported no problems. 39 of the 218 checks stayed open.
 |---|---|
 | Project | [daanvangeloven/nuxt-realtime](https://github.com/daanvangeloven/nuxt-realtime), "WebSockets for Nuxt: realtime shared state, events, presence and locks over Socket.IO" |
 | Commit | [`43c69cd`](https://github.com/daanvangeloven/nuxt-realtime/tree/43c69cd58fd4fcb3fc5bff8fc60851f4eb7dcf53) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 73 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 39 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 23 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 16 | It is added in a way that the source does not show completely. |
 | **Total** | **39** | |
 
 <details>
@@ -40,29 +41,29 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `IOREDIS-009` | [src/drivers/redis.ts:68](https://github.com/daanvangeloven/nuxt-realtime/blob/43c69cd58fd4fcb3fc5bff8fc60851f4eb7dcf53/src/drivers/redis.ts#L68) | Cannot verify ioredis#Redis protocol |
-| 2 | `IOREDIS-010` | [src/drivers/redis.ts:68](https://github.com/daanvangeloven/nuxt-realtime/blob/43c69cd58fd4fcb3fc5bff8fc60851f4eb7dcf53/src/drivers/redis.ts#L68) | Cannot verify ioredis#Redis sentinels |
-| 3 | `IOREDIS-011` | [src/drivers/redis.ts:68](https://github.com/daanvangeloven/nuxt-realtime/blob/43c69cd58fd4fcb3fc5bff8fc60851f4eb7dcf53/src/drivers/redis.ts#L68) | Cannot verify ioredis#Redis name |
-| 4 | `IOREDIS-016` | [src/drivers/redis.ts:68](https://github.com/daanvangeloven/nuxt-realtime/blob/43c69cd58fd4fcb3fc5bff8fc60851f4eb7dcf53/src/drivers/redis.ts#L68) | Cannot verify ioredis#Redis retryStrategy |
-| 5 | `IOREDIS-017` | [src/drivers/redis.ts:68](https://github.com/daanvangeloven/nuxt-realtime/blob/43c69cd58fd4fcb3fc5bff8fc60851f4eb7dcf53/src/drivers/redis.ts#L68) | Cannot verify ioredis#Redis maxRetriesPerRequest |
-| 6 | `IOREDIS-019` | [src/drivers/redis.ts:68](https://github.com/daanvangeloven/nuxt-realtime/blob/43c69cd58fd4fcb3fc5bff8fc60851f4eb7dcf53/src/drivers/redis.ts#L68) | Cannot verify ioredis#Redis himportFieldsets |
+| 1 | `IOREDIS-009` | [src/drivers/redis.ts:68](https://github.com/daanvangeloven/nuxt-realtime/blob/43c69cd58fd4fcb3fc5bff8fc60851f4eb7dcf53/src/drivers/redis.ts#L68) | A condition decides whether ioredis#Redis runs |
+| 2 | `IOREDIS-010` | [src/drivers/redis.ts:68](https://github.com/daanvangeloven/nuxt-realtime/blob/43c69cd58fd4fcb3fc5bff8fc60851f4eb7dcf53/src/drivers/redis.ts#L68) | A condition decides whether ioredis#Redis runs |
+| 3 | `IOREDIS-011` | [src/drivers/redis.ts:68](https://github.com/daanvangeloven/nuxt-realtime/blob/43c69cd58fd4fcb3fc5bff8fc60851f4eb7dcf53/src/drivers/redis.ts#L68) | A condition decides whether ioredis#Redis runs |
+| 4 | `IOREDIS-016` | [src/drivers/redis.ts:68](https://github.com/daanvangeloven/nuxt-realtime/blob/43c69cd58fd4fcb3fc5bff8fc60851f4eb7dcf53/src/drivers/redis.ts#L68) | A condition decides whether ioredis#Redis runs |
+| 5 | `IOREDIS-017` | [src/drivers/redis.ts:68](https://github.com/daanvangeloven/nuxt-realtime/blob/43c69cd58fd4fcb3fc5bff8fc60851f4eb7dcf53/src/drivers/redis.ts#L68) | A condition decides whether ioredis#Redis runs |
+| 6 | `IOREDIS-019` | [src/drivers/redis.ts:68](https://github.com/daanvangeloven/nuxt-realtime/blob/43c69cd58fd4fcb3fc5bff8fc60851f4eb7dcf53/src/drivers/redis.ts#L68) | A condition decides whether ioredis#Redis runs |
 | 7 | `SOCKETIO-001` | [src/runtime/composables/useRealtimeEvents.test.ts:56](https://github.com/daanvangeloven/nuxt-realtime/blob/43c69cd58fd4fcb3fc5bff8fc60851f4eb7dcf53/src/runtime/composables/useRealtimeEvents.test.ts#L56) | Unresolved argument of socket.io#Server |
 | 8 | `SOCKETIO-001` | [src/runtime/composables/useRealtimeLockRoom.test.ts:68](https://github.com/daanvangeloven/nuxt-realtime/blob/43c69cd58fd4fcb3fc5bff8fc60851f4eb7dcf53/src/runtime/composables/useRealtimeLockRoom.test.ts#L68) | Unresolved argument of socket.io#Server |
 | 9 | `SOCKETIO-001` | [src/runtime/composables/useRealtimeLockRoom.test.ts:81](https://github.com/daanvangeloven/nuxt-realtime/blob/43c69cd58fd4fcb3fc5bff8fc60851f4eb7dcf53/src/runtime/composables/useRealtimeLockRoom.test.ts#L81) | Unresolved argument of socket.io#Server |
 | 10 | `SOCKETIO-001` | [src/runtime/composables/useRealtimeLockRoom.test.ts:91](https://github.com/daanvangeloven/nuxt-realtime/blob/43c69cd58fd4fcb3fc5bff8fc60851f4eb7dcf53/src/runtime/composables/useRealtimeLockRoom.test.ts#L91) | Unresolved argument of socket.io#Server |
-| 11 | `SOCKETIO-001` | [src/runtime/server/plugins/cross-server-event-sync.test.ts:58](https://github.com/daanvangeloven/nuxt-realtime/blob/43c69cd58fd4fcb3fc5bff8fc60851f4eb7dcf53/src/runtime/server/plugins/cross-server-event-sync.test.ts#L58) | Unresolved argument of socket.io#Server |
-| 12 | `SOCKETIO-001` | [src/runtime/server/plugins/cross-server-event-sync.test.ts:81](https://github.com/daanvangeloven/nuxt-realtime/blob/43c69cd58fd4fcb3fc5bff8fc60851f4eb7dcf53/src/runtime/server/plugins/cross-server-event-sync.test.ts#L81) | Unresolved argument of socket.io#Server |
-| 13 | `SOCKETIO-001` | [src/runtime/server/plugins/cross-server-sync.test.ts:84](https://github.com/daanvangeloven/nuxt-realtime/blob/43c69cd58fd4fcb3fc5bff8fc60851f4eb7dcf53/src/runtime/server/plugins/cross-server-sync.test.ts#L84) | Unresolved argument of socket.io#Server |
+| 11 | `SOCKETIO-001` | [src/runtime/server/plugins/cross-server-event-sync.test.ts:58](https://github.com/daanvangeloven/nuxt-realtime/blob/43c69cd58fd4fcb3fc5bff8fc60851f4eb7dcf53/src/runtime/server/plugins/cross-server-event-sync.test.ts#L58) | A condition decides whether socket.io#Server runs |
+| 12 | `SOCKETIO-001` | [src/runtime/server/plugins/cross-server-event-sync.test.ts:81](https://github.com/daanvangeloven/nuxt-realtime/blob/43c69cd58fd4fcb3fc5bff8fc60851f4eb7dcf53/src/runtime/server/plugins/cross-server-event-sync.test.ts#L81) | A condition decides whether socket.io#Server runs |
+| 13 | `SOCKETIO-001` | [src/runtime/server/plugins/cross-server-sync.test.ts:84](https://github.com/daanvangeloven/nuxt-realtime/blob/43c69cd58fd4fcb3fc5bff8fc60851f4eb7dcf53/src/runtime/server/plugins/cross-server-sync.test.ts#L84) | A condition decides whether socket.io#Server runs |
 | 14 | `SOCKETIO-001` | [src/runtime/server/plugins/socketio.ts:148](https://github.com/daanvangeloven/nuxt-realtime/blob/43c69cd58fd4fcb3fc5bff8fc60851f4eb7dcf53/src/runtime/server/plugins/socketio.ts#L148) | Unresolved argument of socket.io#Server |
 | 15 | `SOCKETIO-001` | [src/runtime/server/plugins/socketio.ts:182](https://github.com/daanvangeloven/nuxt-realtime/blob/43c69cd58fd4fcb3fc5bff8fc60851f4eb7dcf53/src/runtime/server/plugins/socketio.ts#L182) | Unresolved argument of socket.io#Server |
 | 16 | `SOCKETIO-001` | [src/runtime/server/plugins/socketio.ts:920](https://github.com/daanvangeloven/nuxt-realtime/blob/43c69cd58fd4fcb3fc5bff8fc60851f4eb7dcf53/src/runtime/server/plugins/socketio.ts#L920) | Unresolved argument of socket.io#Server |
-| 17 | `SOCKETIO-002` | [src/runtime/composables/useRealtimeLock.test.ts:60](https://github.com/daanvangeloven/nuxt-realtime/blob/43c69cd58fd4fcb3fc5bff8fc60851f4eb7dcf53/src/runtime/composables/useRealtimeLock.test.ts#L60) | Unresolved argument of socket.io#Server |
-| 18 | `SOCKETIO-002` | [src/runtime/composables/useRealtimeLock.test.ts:73](https://github.com/daanvangeloven/nuxt-realtime/blob/43c69cd58fd4fcb3fc5bff8fc60851f4eb7dcf53/src/runtime/composables/useRealtimeLock.test.ts#L73) | Unresolved argument of socket.io#Server |
-| 19 | `SOCKETIO-002` | [src/runtime/composables/useRealtimePresence.test.ts:37](https://github.com/daanvangeloven/nuxt-realtime/blob/43c69cd58fd4fcb3fc5bff8fc60851f4eb7dcf53/src/runtime/composables/useRealtimePresence.test.ts#L37) | Unresolved argument of socket.io#Server |
-| 20 | `SOCKETIO-002` | [src/runtime/server/plugins/cross-server-event-sync.test.ts:84](https://github.com/daanvangeloven/nuxt-realtime/blob/43c69cd58fd4fcb3fc5bff8fc60851f4eb7dcf53/src/runtime/server/plugins/cross-server-event-sync.test.ts#L84) | Unresolved argument of socket.io#Server |
-| 21 | `SOCKETIO-002` | [src/runtime/server/plugins/socketio.test.ts:474](https://github.com/daanvangeloven/nuxt-realtime/blob/43c69cd58fd4fcb3fc5bff8fc60851f4eb7dcf53/src/runtime/server/plugins/socketio.test.ts#L474) | Unresolved argument of socket.io#Server |
-| 22 | `SOCKETIO-002` | [src/runtime/server/plugins/socketio.test.ts:490](https://github.com/daanvangeloven/nuxt-realtime/blob/43c69cd58fd4fcb3fc5bff8fc60851f4eb7dcf53/src/runtime/server/plugins/socketio.test.ts#L490) | Unresolved argument of socket.io#Server |
-| 23 | `SOCKETIO-002` | [src/runtime/server/plugins/socketio.ts:312](https://github.com/daanvangeloven/nuxt-realtime/blob/43c69cd58fd4fcb3fc5bff8fc60851f4eb7dcf53/src/runtime/server/plugins/socketio.ts#L312) | Unresolved argument of socket.io#Server |
+| 17 | `SOCKETIO-002` | [src/runtime/composables/useRealtimeLock.test.ts:60](https://github.com/daanvangeloven/nuxt-realtime/blob/43c69cd58fd4fcb3fc5bff8fc60851f4eb7dcf53/src/runtime/composables/useRealtimeLock.test.ts#L60) | A condition decides whether socket.io#Server runs |
+| 18 | `SOCKETIO-002` | [src/runtime/composables/useRealtimeLock.test.ts:73](https://github.com/daanvangeloven/nuxt-realtime/blob/43c69cd58fd4fcb3fc5bff8fc60851f4eb7dcf53/src/runtime/composables/useRealtimeLock.test.ts#L73) | A condition decides whether socket.io#Server runs |
+| 19 | `SOCKETIO-002` | [src/runtime/composables/useRealtimePresence.test.ts:37](https://github.com/daanvangeloven/nuxt-realtime/blob/43c69cd58fd4fcb3fc5bff8fc60851f4eb7dcf53/src/runtime/composables/useRealtimePresence.test.ts#L37) | A condition decides whether socket.io#Server runs |
+| 20 | `SOCKETIO-002` | [src/runtime/server/plugins/cross-server-event-sync.test.ts:84](https://github.com/daanvangeloven/nuxt-realtime/blob/43c69cd58fd4fcb3fc5bff8fc60851f4eb7dcf53/src/runtime/server/plugins/cross-server-event-sync.test.ts#L84) | A condition decides whether socket.io#Server runs |
+| 21 | `SOCKETIO-002` | [src/runtime/server/plugins/socketio.test.ts:474](https://github.com/daanvangeloven/nuxt-realtime/blob/43c69cd58fd4fcb3fc5bff8fc60851f4eb7dcf53/src/runtime/server/plugins/socketio.test.ts#L474) | A condition decides whether socket.io#Server runs |
+| 22 | `SOCKETIO-002` | [src/runtime/server/plugins/socketio.test.ts:490](https://github.com/daanvangeloven/nuxt-realtime/blob/43c69cd58fd4fcb3fc5bff8fc60851f4eb7dcf53/src/runtime/server/plugins/socketio.test.ts#L490) | A condition decides whether socket.io#Server runs |
+| 23 | `SOCKETIO-002` | [src/runtime/server/plugins/socketio.ts:312](https://github.com/daanvangeloven/nuxt-realtime/blob/43c69cd58fd4fcb3fc5bff8fc60851f4eb7dcf53/src/runtime/server/plugins/socketio.ts#L312) | A condition decides whether socket.io#Server runs |
 | 24 | `SOCKETIO-004` | [src/runtime/composables/useRealtimeEvents.test.ts:33](https://github.com/daanvangeloven/nuxt-realtime/blob/43c69cd58fd4fcb3fc5bff8fc60851f4eb7dcf53/src/runtime/composables/useRealtimeEvents.test.ts#L33) | Unresolved argument of socket.io#Server |
 | 25 | `SOCKETIO-004` | [src/runtime/composables/useRealtimeLock.test.ts:46](https://github.com/daanvangeloven/nuxt-realtime/blob/43c69cd58fd4fcb3fc5bff8fc60851f4eb7dcf53/src/runtime/composables/useRealtimeLock.test.ts#L46) | Unresolved argument of socket.io#Server |
 | 26 | `SOCKETIO-004` | [src/runtime/composables/useRealtimeLockRoom.test.ts:19](https://github.com/daanvangeloven/nuxt-realtime/blob/43c69cd58fd4fcb3fc5bff8fc60851f4eb7dcf53/src/runtime/composables/useRealtimeLockRoom.test.ts#L19) | Unresolved argument of socket.io#Server |
@@ -134,7 +135,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/daanvangeloven/nuxt-realtime.git

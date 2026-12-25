@@ -1,8 +1,8 @@
 library,rule,outcome,file,line,reason
 @aws-sdk/client-s3,AWS-S3-001,Passed,package.json,1,
 @mikro-orm/core,MIKRO-002,Passed,package.json,1,
-@mikro-orm/core,MIKRO-012,Open,scripts/es-bootstrap-subscriptions.ts,40,"Cannot verify @mikro-orm/postgresql#MikroORM.init fields, exclude"
-@mikro-orm/core,MIKRO-012,Open,scripts/es-bootstrap-subscriptions.ts,43,"Cannot verify @mikro-orm/postgresql#MikroORM.init fields, exclude"
+@mikro-orm/core,MIKRO-012,Open,scripts/es-bootstrap-subscriptions.ts,40,A condition decides whether @mikro-orm/postgresql#MikroORM.init runs
+@mikro-orm/core,MIKRO-012,Open,scripts/es-bootstrap-subscriptions.ts,43,A condition decides whether @mikro-orm/postgresql#MikroORM.init runs
 @nestjs/core,NEST-ASYNC-CONTEXT-001,Passed,libs/core/src/modules/organizations/lifecycle/status-transition.correlation.test.ts,46,
 @nestjs/core,NEST-ASYNC-CONTEXT-001,Passed,libs/core/src/modules/organizations/lifecycle/status-transition.correlation.test.ts,79,
 @nestjs/core,NEST-ASYNC-CONTEXT-001,Passed,libs/core/src/shared-kernel/context/request-context.test.ts,11,
@@ -381,7 +381,7 @@ stripe,STRIPE-001,Passed,package.json,1,
 @tanstack/react-router,TQ-ROUTER-005,Open,apps/web/src/testing/organization-admin-guide.test.tsx,48,Cannot verify @tanstack/react-router#RouterProvider router
 @tanstack/react-router,TQ-ROUTER-008,Passed,apps/odoo-rpc-web/src/routes/index.tsx,21,
 @tanstack/react-router,TQ-ROUTER-008,Passed,apps/web/src/lib/session.ts,19,
-@tanstack/react-router,TQ-ROUTER-008,Open,apps/web/src/lib/session.ts,39,Unresolved argument of @tanstack/react-router#redirect
+@tanstack/react-router,TQ-ROUTER-008,Open,apps/web/src/lib/session.ts,39,A condition decides whether @tanstack/react-router#redirect runs
 @tanstack/react-router,TQ-ROUTER-008,Passed,apps/web/src/lib/session.ts,40,
 @tanstack/react-router,TQ-ROUTER-010,Passed,apps/odoo-rpc-web/src/main.tsx,12,
 @tanstack/react-router,TQ-ROUTER-010,Passed,apps/web/src/main.tsx,14,

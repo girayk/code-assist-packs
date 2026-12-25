@@ -1,13 +1,13 @@
 # Adamant-im/currencyinfo
 
-The scan reported 1 warning. Nobody has reviewed the warning yet.
+The scan reported 1 warning. The review confirmed it.
 
 | | |
 |---|---|
 | Project | [Adamant-im/currencyinfo](https://github.com/Adamant-im/currencyinfo), "Universal self-hosted crypto and fiat exchange rates service aggregating multiple sources behind one REST API" |
 | Commit | [`43243f0`](https://github.com/Adamant-im/currencyinfo/tree/43243f0cce14e7367923d2de84948aef41d431be) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 72 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -35,7 +35,7 @@ Every check is listed in [Adamant-im__currencyinfo.csv](Adamant-im__currencyinfo
 | Rule | `RXJS-011` ([source](https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/docs_app/content/guide/importing.md#L11-L30)) |
 | Severity | Warning |
 | Library | `rxjs` 7.8.2 |
-| Review | Not reviewed |
+| Review | Confirmed by a script |
 
 **Problem.** Since RxJS 7.2 the documented import site for pipeable operators is 'rxjs'; importing from 'rxjs/operators' is deprecated for almost all operators (only a few old operators such as merge/concat/zip/race/combineLatest/onErrorResumeNext/partition remain there) and the path is announced for removal in a future major. The module is still exported in 7.8.2, so the rule is advisory.
 
@@ -54,9 +54,9 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A module or registration cannot be read | 30 | It is added in a way that the source does not show completely. |
-| A value cannot be read with certainty | 11 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 36 | It is added in a way that the source does not show completely. |
 | An export or result cannot be read | 11 | Another function builds it. |
+| A value cannot be read with certainty | 5 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | The call cannot be followed | 2 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
 | **Total** | **54** | |
 
@@ -65,12 +65,12 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `AXIOS-005` | [src/rates/sources/api/coinmarketcap.ts:173](https://github.com/Adamant-im/currencyinfo/blob/43243f0cce14e7367923d2de84948aef41d431be/src/rates/sources/api/coinmarketcap.ts#L173) | Cannot verify axios#default baseUrl, withXsrfToken |
-| 2 | `AXIOS-006` | [src/rates/sources/api/coinpaprika.ts:140](https://github.com/Adamant-im/currencyinfo/blob/43243f0cce14e7367923d2de84948aef41d431be/src/rates/sources/api/coinpaprika.ts#L140) | Cannot verify axios#default.get baseUrl, withXsrfToken |
-| 3 | `AXIOS-008` | [src/rates/sources/api/coinmarketcap.ts:173](https://github.com/Adamant-im/currencyinfo/blob/43243f0cce14e7367923d2de84948aef41d431be/src/rates/sources/api/coinmarketcap.ts#L173) | Cannot verify axios#default transitional.silentJSONParsing, transitional.forcedJSONParsing, transitional.clarifyTimeoutError, transitional.legacyInterceptorReqR |
-| 4 | `AXIOS-009` | [src/rates/sources/api/coinpaprika.ts:140](https://github.com/Adamant-im/currencyinfo/blob/43243f0cce14e7367923d2de84948aef41d431be/src/rates/sources/api/coinpaprika.ts#L140) | Cannot verify axios#default.get transitional.silentJSONParsing, transitional.forcedJSONParsing, transitional.clarifyTimeoutError, transitional.legacyInterceptor |
-| 5 | `AXIOS-011` | [src/rates/sources/api/coinmarketcap.ts:173](https://github.com/Adamant-im/currencyinfo/blob/43243f0cce14e7367923d2de84948aef41d431be/src/rates/sources/api/coinmarketcap.ts#L173) | Cannot verify axios#default validateStatus |
-| 6 | `AXIOS-012` | [src/rates/sources/api/coinpaprika.ts:140](https://github.com/Adamant-im/currencyinfo/blob/43243f0cce14e7367923d2de84948aef41d431be/src/rates/sources/api/coinpaprika.ts#L140) | Cannot verify axios#default.get validateStatus |
+| 1 | `AXIOS-005` | [src/rates/sources/api/coinmarketcap.ts:173](https://github.com/Adamant-im/currencyinfo/blob/43243f0cce14e7367923d2de84948aef41d431be/src/rates/sources/api/coinmarketcap.ts#L173) | A condition decides whether axios#default runs |
+| 2 | `AXIOS-006` | [src/rates/sources/api/coinpaprika.ts:140](https://github.com/Adamant-im/currencyinfo/blob/43243f0cce14e7367923d2de84948aef41d431be/src/rates/sources/api/coinpaprika.ts#L140) | A condition decides whether axios#default.get runs |
+| 3 | `AXIOS-008` | [src/rates/sources/api/coinmarketcap.ts:173](https://github.com/Adamant-im/currencyinfo/blob/43243f0cce14e7367923d2de84948aef41d431be/src/rates/sources/api/coinmarketcap.ts#L173) | A condition decides whether axios#default runs |
+| 4 | `AXIOS-009` | [src/rates/sources/api/coinpaprika.ts:140](https://github.com/Adamant-im/currencyinfo/blob/43243f0cce14e7367923d2de84948aef41d431be/src/rates/sources/api/coinpaprika.ts#L140) | A condition decides whether axios#default.get runs |
+| 5 | `AXIOS-011` | [src/rates/sources/api/coinmarketcap.ts:173](https://github.com/Adamant-im/currencyinfo/blob/43243f0cce14e7367923d2de84948aef41d431be/src/rates/sources/api/coinmarketcap.ts#L173) | A condition decides whether axios#default runs |
+| 6 | `AXIOS-012` | [src/rates/sources/api/coinpaprika.ts:140](https://github.com/Adamant-im/currencyinfo/blob/43243f0cce14e7367923d2de84948aef41d431be/src/rates/sources/api/coinpaprika.ts#L140) | A condition decides whether axios#default.get runs |
 | 7 | `NEST-DI-002` | [src/main.ts:22](https://github.com/Adamant-im/currencyinfo/blob/43243f0cce14e7367923d2de84948aef41d431be/src/main.ts#L22) | Unresolved lookup lifetime |
 | 8 | `NEST-DI-002` | [src/main.ts:23](https://github.com/Adamant-im/currencyinfo/blob/43243f0cce14e7367923d2de84948aef41d431be/src/main.ts#L23) | Unresolved lookup lifetime |
 | 9 | `NEST-DI-002` | [src/main.ts:32](https://github.com/Adamant-im/currencyinfo/blob/43243f0cce14e7367923d2de84948aef41d431be/src/main.ts#L32) | Unresolved lookup lifetime |
@@ -212,7 +212,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Adamant-im/currencyinfo.git

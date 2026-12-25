@@ -1,13 +1,13 @@
 # amirAghayari/E-Commerce-Order-Fulfillment-Engine
 
-The scan reported 13 warnings. Nobody has reviewed the warnings yet.
+The scan reported no problems. 155 of the 536 checks stayed open.
 
 | | |
 |---|---|
 | Project | [amirAghayari/E-Commerce-Order-Fulfillment-Engine](https://github.com/amirAghayari/E-Commerce-Order-Fulfillment-Engine) |
 | Commit | [`1af41df`](https://github.com/amirAghayari/E-Commerce-Order-Fulfillment-Engine/tree/1af41df0f25fb3038ff14b38bf441d3652693ed7) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 111 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -16,9 +16,9 @@ Code Assist made 536 checks. A check is one rule applied to one place in the cod
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 13 | Code Assist found that the code breaks the rule |
+| Failed | 0 | Code Assist found that the code breaks the rule |
 | Passed | 379 | The code follows the rule |
-| Open | 142 | The source does not show enough to decide, so nothing is reported |
+| Open | 155 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 2 | The rule does not concern this place or the installed version |
 | **Total** | **536** | |
 
@@ -26,36 +26,19 @@ An open check is not a pass. There may or may not be a problem at that place.
 
 Every check is listed in [amirAghayari__E-Commerce-Order-Fulfillment-Engine.csv](amirAghayari__E-Commerce-Order-Fulfillment-Engine.csv). Some rows look the same, because a rule can make several checks on one line, for example one per argument.
 
-## Findings
-
-### 1. Warning: `TYPEORM-011`, 13 places
-
-| | |
-|---|---|
-| Rule | `TYPEORM-011` ([source](https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/packages/typeorm/src/data-source/DataSource.ts#L531-L535)) |
-| Severity | Warning |
-| Library | `typeorm` 1.1.4 |
-| Review | Not reviewed |
-
-**Problem.** DataSource.query() forwards the SQL text to the driver verbatim, so interpolated runtime values bypass parameter binding.
-
-**Fix.** Use parameters: dataSource.query('SELECT * FROM users WHERE id = $1', [id]), or express the query with the query builder.
-
-**Locations.** Withheld, because this kind of warning can point to a security weakness. It does not prove one.
-
 ## Open checks
 
 The following table groups the open checks by the reason that Code Assist recorded. We did not test these reasons by hand.
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 82 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 95 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | A module or registration cannot be read | 38 | It is added in a way that the source does not show completely. |
 | An export or result cannot be read | 22 | Another function builds it. |
-| **Total** | **142** | |
+| **Total** | **155** | |
 
 <details>
-<summary>All 142 open checks</summary>
+<summary>All 155 open checks</summary>
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
@@ -158,49 +141,62 @@ The following table groups the open checks by the reason that Code Assist record
 | 97 | `TYPEORM-010` | [src/modules/orders/infrastructure/orders.repository.ts:383](https://github.com/amirAghayari/E-Commerce-Order-Fulfillment-Engine/blob/1af41df0f25fb3038ff14b38bf441d3652693ed7/src/modules/orders/infrastructure/orders.repository.ts#L383) | Unresolved argument of typeorm#EntityManager |
 | 98 | `TYPEORM-011` | [src/modules/catalog-inventory/application/catalog-inventory.service.spec.ts:33](https://github.com/amirAghayari/E-Commerce-Order-Fulfillment-Engine/blob/1af41df0f25fb3038ff14b38bf441d3652693ed7/src/modules/catalog-inventory/application/catalog-inventory.service.spec.ts#L33) | Unresolved argument of typeorm#DataSource |
 | 99 | `TYPEORM-011` | [src/modules/catalog-inventory/application/catalog-inventory.service.spec.ts:75](https://github.com/amirAghayari/E-Commerce-Order-Fulfillment-Engine/blob/1af41df0f25fb3038ff14b38bf441d3652693ed7/src/modules/catalog-inventory/application/catalog-inventory.service.spec.ts#L75) | Unresolved argument of typeorm#DataSource |
-| 100 | `TYPEORM-011` | [src/modules/catalog-inventory/application/catalog-inventory.service.spec.ts:117](https://github.com/amirAghayari/E-Commerce-Order-Fulfillment-Engine/blob/1af41df0f25fb3038ff14b38bf441d3652693ed7/src/modules/catalog-inventory/application/catalog-inventory.service.spec.ts#L117) | Unresolved argument of typeorm#DataSource |
-| 101 | `TYPEORM-011` | [src/modules/catalog-inventory/application/catalog-inventory.service.spec.ts:185](https://github.com/amirAghayari/E-Commerce-Order-Fulfillment-Engine/blob/1af41df0f25fb3038ff14b38bf441d3652693ed7/src/modules/catalog-inventory/application/catalog-inventory.service.spec.ts#L185) | Unresolved argument of typeorm#DataSource |
-| 102 | `TYPEORM-011` | [src/modules/expirations/expiration.integration.spec.ts:130](https://github.com/amirAghayari/E-Commerce-Order-Fulfillment-Engine/blob/1af41df0f25fb3038ff14b38bf441d3652693ed7/src/modules/expirations/expiration.integration.spec.ts#L130) | Unresolved argument of typeorm#DataSource |
-| 103 | `TYPEORM-011` | [src/modules/health/health.controller.ts:26](https://github.com/amirAghayari/E-Commerce-Order-Fulfillment-Engine/blob/1af41df0f25fb3038ff14b38bf441d3652693ed7/src/modules/health/health.controller.ts#L26) | Unresolved argument of typeorm#DataSource |
-| 104 | `TYPEORM-011` | [src/modules/orders/application/orders-inventory.integration.spec.ts:97](https://github.com/amirAghayari/E-Commerce-Order-Fulfillment-Engine/blob/1af41df0f25fb3038ff14b38bf441d3652693ed7/src/modules/orders/application/orders-inventory.integration.spec.ts#L97) | Unresolved argument of typeorm#DataSource |
-| 105 | `TYPEORM-011` | [src/modules/orders/application/orders-inventory.integration.spec.ts:154](https://github.com/amirAghayari/E-Commerce-Order-Fulfillment-Engine/blob/1af41df0f25fb3038ff14b38bf441d3652693ed7/src/modules/orders/application/orders-inventory.integration.spec.ts#L154) | Unresolved argument of typeorm#DataSource |
-| 106 | `TYPEORM-011` | [src/modules/orders/application/orders-inventory.integration.spec.ts:184](https://github.com/amirAghayari/E-Commerce-Order-Fulfillment-Engine/blob/1af41df0f25fb3038ff14b38bf441d3652693ed7/src/modules/orders/application/orders-inventory.integration.spec.ts#L184) | Unresolved argument of typeorm#DataSource |
-| 107 | `TYPEORM-011` | [src/modules/orders/infrastructure/orders.repository.spec.ts:112](https://github.com/amirAghayari/E-Commerce-Order-Fulfillment-Engine/blob/1af41df0f25fb3038ff14b38bf441d3652693ed7/src/modules/orders/infrastructure/orders.repository.spec.ts#L112) | Unresolved argument of typeorm#DataSource |
-| 108 | `TYPEORM-011` | [src/modules/orders/infrastructure/orders.repository.ts:135](https://github.com/amirAghayari/E-Commerce-Order-Fulfillment-Engine/blob/1af41df0f25fb3038ff14b38bf441d3652693ed7/src/modules/orders/infrastructure/orders.repository.ts#L135) | Unresolved argument of typeorm#DataSource |
-| 109 | `TYPEORM-011` | [src/modules/payments-wallet/application/payments-wallet.integration.spec.ts:111](https://github.com/amirAghayari/E-Commerce-Order-Fulfillment-Engine/blob/1af41df0f25fb3038ff14b38bf441d3652693ed7/src/modules/payments-wallet/application/payments-wallet.integration.spec.ts#L111) | Unresolved argument of typeorm#DataSource |
-| 110 | `TYPEORM-011` | [src/modules/payments-wallet/application/payments-wallet.integration.spec.ts:158](https://github.com/amirAghayari/E-Commerce-Order-Fulfillment-Engine/blob/1af41df0f25fb3038ff14b38bf441d3652693ed7/src/modules/payments-wallet/application/payments-wallet.integration.spec.ts#L158) | Unresolved argument of typeorm#DataSource |
-| 111 | `TYPEORM-011` | [src/modules/payments-wallet/application/payments-wallet.integration.spec.ts:189](https://github.com/amirAghayari/E-Commerce-Order-Fulfillment-Engine/blob/1af41df0f25fb3038ff14b38bf441d3652693ed7/src/modules/payments-wallet/application/payments-wallet.integration.spec.ts#L189) | Unresolved argument of typeorm#DataSource |
-| 112 | `TYPEORM-011` | [src/modules/payments-wallet/application/payments-wallet.integration.spec.ts:235](https://github.com/amirAghayari/E-Commerce-Order-Fulfillment-Engine/blob/1af41df0f25fb3038ff14b38bf441d3652693ed7/src/modules/payments-wallet/application/payments-wallet.integration.spec.ts#L235) | Unresolved argument of typeorm#DataSource |
-| 113 | `TYPEORM-011` | [src/modules/payments-wallet/application/payments-wallet.integration.spec.ts:241](https://github.com/amirAghayari/E-Commerce-Order-Fulfillment-Engine/blob/1af41df0f25fb3038ff14b38bf441d3652693ed7/src/modules/payments-wallet/application/payments-wallet.integration.spec.ts#L241) | Unresolved argument of typeorm#DataSource |
-| 114 | `TYPEORM-011` | [src/modules/payments-wallet/application/payments-wallet.integration.spec.ts:278](https://github.com/amirAghayari/E-Commerce-Order-Fulfillment-Engine/blob/1af41df0f25fb3038ff14b38bf441d3652693ed7/src/modules/payments-wallet/application/payments-wallet.integration.spec.ts#L278) | Unresolved argument of typeorm#DataSource |
-| 115 | `TYPEORM-011` | [src/modules/payments-wallet/application/payments-wallet.integration.spec.ts:319](https://github.com/amirAghayari/E-Commerce-Order-Fulfillment-Engine/blob/1af41df0f25fb3038ff14b38bf441d3652693ed7/src/modules/payments-wallet/application/payments-wallet.integration.spec.ts#L319) | Unresolved argument of typeorm#DataSource |
-| 116 | `TYPEORM-011` | [src/modules/payments-wallet/application/payments-wallet.integration.spec.ts:408](https://github.com/amirAghayari/E-Commerce-Order-Fulfillment-Engine/blob/1af41df0f25fb3038ff14b38bf441d3652693ed7/src/modules/payments-wallet/application/payments-wallet.integration.spec.ts#L408) | Unresolved argument of typeorm#DataSource |
-| 117 | `TYPEORM-011` | [src/modules/payments-wallet/application/payments-wallet.integration.spec.ts:431](https://github.com/amirAghayari/E-Commerce-Order-Fulfillment-Engine/blob/1af41df0f25fb3038ff14b38bf441d3652693ed7/src/modules/payments-wallet/application/payments-wallet.integration.spec.ts#L431) | Unresolved argument of typeorm#DataSource |
-| 118 | `TYPEORM-011` | [src/modules/shipping/application/shipping.integration.spec.ts:109](https://github.com/amirAghayari/E-Commerce-Order-Fulfillment-Engine/blob/1af41df0f25fb3038ff14b38bf441d3652693ed7/src/modules/shipping/application/shipping.integration.spec.ts#L109) | Unresolved argument of typeorm#DataSource |
-| 119 | `TYPEORM-011` | [src/modules/shipping/application/shipping.integration.spec.ts:115](https://github.com/amirAghayari/E-Commerce-Order-Fulfillment-Engine/blob/1af41df0f25fb3038ff14b38bf441d3652693ed7/src/modules/shipping/application/shipping.integration.spec.ts#L115) | Unresolved argument of typeorm#DataSource |
-| 120 | `TYPEORM-011` | [src/modules/shipping/application/shipping.integration.spec.ts:183](https://github.com/amirAghayari/E-Commerce-Order-Fulfillment-Engine/blob/1af41df0f25fb3038ff14b38bf441d3652693ed7/src/modules/shipping/application/shipping.integration.spec.ts#L183) | Unresolved argument of typeorm#DataSource |
-| 121 | `TYPEORM-011` | [src/modules/shipping/application/shipping.integration.spec.ts:196](https://github.com/amirAghayari/E-Commerce-Order-Fulfillment-Engine/blob/1af41df0f25fb3038ff14b38bf441d3652693ed7/src/modules/shipping/application/shipping.integration.spec.ts#L196) | Unresolved argument of typeorm#DataSource |
-| 122 | `TYPEORM-011` | [src/modules/shipping/application/shipping.integration.spec.ts:201](https://github.com/amirAghayari/E-Commerce-Order-Fulfillment-Engine/blob/1af41df0f25fb3038ff14b38bf441d3652693ed7/src/modules/shipping/application/shipping.integration.spec.ts#L201) | Unresolved argument of typeorm#DataSource |
-| 123 | `TYPEORM-011` | [src/modules/shipping/application/shipping.integration.spec.ts:268](https://github.com/amirAghayari/E-Commerce-Order-Fulfillment-Engine/blob/1af41df0f25fb3038ff14b38bf441d3652693ed7/src/modules/shipping/application/shipping.integration.spec.ts#L268) | Unresolved argument of typeorm#DataSource |
-| 124 | `TYPEORM-011` | [src/modules/shipping/application/shipping.integration.spec.ts:299](https://github.com/amirAghayari/E-Commerce-Order-Fulfillment-Engine/blob/1af41df0f25fb3038ff14b38bf441d3652693ed7/src/modules/shipping/application/shipping.integration.spec.ts#L299) | Unresolved argument of typeorm#DataSource |
-| 125 | `TYPEORM-011` | [src/shared/events/event-bus.service.ts:389](https://github.com/amirAghayari/E-Commerce-Order-Fulfillment-Engine/blob/1af41df0f25fb3038ff14b38bf441d3652693ed7/src/shared/events/event-bus.service.ts#L389) | Unresolved argument of typeorm#DataSource |
-| 126 | `TYPEORM-011` | [src/shared/events/event-delivery.integration.spec.ts:51](https://github.com/amirAghayari/E-Commerce-Order-Fulfillment-Engine/blob/1af41df0f25fb3038ff14b38bf441d3652693ed7/src/shared/events/event-delivery.integration.spec.ts#L51) | Unresolved argument of typeorm#DataSource |
-| 127 | `TYPEORM-011` | [src/shared/events/event-delivery.integration.spec.ts:67](https://github.com/amirAghayari/E-Commerce-Order-Fulfillment-Engine/blob/1af41df0f25fb3038ff14b38bf441d3652693ed7/src/shared/events/event-delivery.integration.spec.ts#L67) | Unresolved argument of typeorm#DataSource |
-| 128 | `TYPEORM-011` | [src/shared/events/event-delivery.integration.spec.ts:76](https://github.com/amirAghayari/E-Commerce-Order-Fulfillment-Engine/blob/1af41df0f25fb3038ff14b38bf441d3652693ed7/src/shared/events/event-delivery.integration.spec.ts#L76) | Unresolved argument of typeorm#DataSource |
-| 129 | `TYPEORM-011` | [src/shared/events/event-delivery.integration.spec.ts:95](https://github.com/amirAghayari/E-Commerce-Order-Fulfillment-Engine/blob/1af41df0f25fb3038ff14b38bf441d3652693ed7/src/shared/events/event-delivery.integration.spec.ts#L95) | Unresolved argument of typeorm#DataSource |
-| 130 | `TYPEORM-011` | [src/shared/events/event-delivery.integration.spec.ts:96](https://github.com/amirAghayari/E-Commerce-Order-Fulfillment-Engine/blob/1af41df0f25fb3038ff14b38bf441d3652693ed7/src/shared/events/event-delivery.integration.spec.ts#L96) | Unresolved argument of typeorm#DataSource |
-| 131 | `TYPEORM-011` | [src/shared/events/event-delivery.integration.spec.ts:163](https://github.com/amirAghayari/E-Commerce-Order-Fulfillment-Engine/blob/1af41df0f25fb3038ff14b38bf441d3652693ed7/src/shared/events/event-delivery.integration.spec.ts#L163) | Unresolved argument of typeorm#DataSource |
-| 132 | `TYPEORM-011` | [src/shared/events/event-delivery.integration.spec.ts:215](https://github.com/amirAghayari/E-Commerce-Order-Fulfillment-Engine/blob/1af41df0f25fb3038ff14b38bf441d3652693ed7/src/shared/events/event-delivery.integration.spec.ts#L215) | Unresolved argument of typeorm#DataSource |
-| 133 | `TYPEORM-011` | [src/shared/events/event-delivery.integration.spec.ts:247](https://github.com/amirAghayari/E-Commerce-Order-Fulfillment-Engine/blob/1af41df0f25fb3038ff14b38bf441d3652693ed7/src/shared/events/event-delivery.integration.spec.ts#L247) | Unresolved argument of typeorm#DataSource |
-| 134 | `TYPEORM-011` | [src/shared/events/event-delivery.integration.spec.ts:254](https://github.com/amirAghayari/E-Commerce-Order-Fulfillment-Engine/blob/1af41df0f25fb3038ff14b38bf441d3652693ed7/src/shared/events/event-delivery.integration.spec.ts#L254) | Unresolved argument of typeorm#DataSource |
-| 135 | `TYPEORM-011` | [src/shared/events/event-delivery.integration.spec.ts:318](https://github.com/amirAghayari/E-Commerce-Order-Fulfillment-Engine/blob/1af41df0f25fb3038ff14b38bf441d3652693ed7/src/shared/events/event-delivery.integration.spec.ts#L318) | Unresolved argument of typeorm#DataSource |
-| 136 | `TYPEORM-011` | [src/shared/events/event-delivery.integration.spec.ts:338](https://github.com/amirAghayari/E-Commerce-Order-Fulfillment-Engine/blob/1af41df0f25fb3038ff14b38bf441d3652693ed7/src/shared/events/event-delivery.integration.spec.ts#L338) | Unresolved argument of typeorm#DataSource |
-| 137 | `TYPEORM-011` | [src/shared/events/event-delivery.integration.spec.ts:347](https://github.com/amirAghayari/E-Commerce-Order-Fulfillment-Engine/blob/1af41df0f25fb3038ff14b38bf441d3652693ed7/src/shared/events/event-delivery.integration.spec.ts#L347) | Unresolved argument of typeorm#DataSource |
-| 138 | `TYPEORM-011` | [src/shared/events/event-delivery.integration.spec.ts:361](https://github.com/amirAghayari/E-Commerce-Order-Fulfillment-Engine/blob/1af41df0f25fb3038ff14b38bf441d3652693ed7/src/shared/events/event-delivery.integration.spec.ts#L361) | Unresolved argument of typeorm#DataSource |
-| 139 | `TYPEORM-011` | [src/shared/events/event-delivery.integration.spec.ts:394](https://github.com/amirAghayari/E-Commerce-Order-Fulfillment-Engine/blob/1af41df0f25fb3038ff14b38bf441d3652693ed7/src/shared/events/event-delivery.integration.spec.ts#L394) | Unresolved argument of typeorm#DataSource |
-| 140 | `TYPEORM-011` | [src/shared/events/event-delivery.integration.spec.ts:406](https://github.com/amirAghayari/E-Commerce-Order-Fulfillment-Engine/blob/1af41df0f25fb3038ff14b38bf441d3652693ed7/src/shared/events/event-delivery.integration.spec.ts#L406) | Unresolved argument of typeorm#DataSource |
-| 141 | `TYPEORM-011` | [src/shared/events/event-delivery.integration.spec.ts:413](https://github.com/amirAghayari/E-Commerce-Order-Fulfillment-Engine/blob/1af41df0f25fb3038ff14b38bf441d3652693ed7/src/shared/events/event-delivery.integration.spec.ts#L413) | Unresolved argument of typeorm#DataSource |
-| 142 | `TYPEORM-011` | [src/shared/events/event-delivery.integration.spec.ts:418](https://github.com/amirAghayari/E-Commerce-Order-Fulfillment-Engine/blob/1af41df0f25fb3038ff14b38bf441d3652693ed7/src/shared/events/event-delivery.integration.spec.ts#L418) | Unresolved argument of typeorm#DataSource |
+| 100 | `TYPEORM-011` | [src/modules/catalog-inventory/application/catalog-inventory.service.spec.ts:89](https://github.com/amirAghayari/E-Commerce-Order-Fulfillment-Engine/blob/1af41df0f25fb3038ff14b38bf441d3652693ed7/src/modules/catalog-inventory/application/catalog-inventory.service.spec.ts#L89) | Unresolved argument of typeorm#DataSource |
+| 101 | `TYPEORM-011` | [src/modules/catalog-inventory/application/catalog-inventory.service.spec.ts:117](https://github.com/amirAghayari/E-Commerce-Order-Fulfillment-Engine/blob/1af41df0f25fb3038ff14b38bf441d3652693ed7/src/modules/catalog-inventory/application/catalog-inventory.service.spec.ts#L117) | Unresolved argument of typeorm#DataSource |
+| 102 | `TYPEORM-011` | [src/modules/catalog-inventory/application/catalog-inventory.service.spec.ts:185](https://github.com/amirAghayari/E-Commerce-Order-Fulfillment-Engine/blob/1af41df0f25fb3038ff14b38bf441d3652693ed7/src/modules/catalog-inventory/application/catalog-inventory.service.spec.ts#L185) | Unresolved argument of typeorm#DataSource |
+| 103 | `TYPEORM-011` | [src/modules/expirations/expiration.integration.spec.ts:59](https://github.com/amirAghayari/E-Commerce-Order-Fulfillment-Engine/blob/1af41df0f25fb3038ff14b38bf441d3652693ed7/src/modules/expirations/expiration.integration.spec.ts#L59) | Unresolved argument of typeorm#DataSource |
+| 104 | `TYPEORM-011` | [src/modules/expirations/expiration.integration.spec.ts:130](https://github.com/amirAghayari/E-Commerce-Order-Fulfillment-Engine/blob/1af41df0f25fb3038ff14b38bf441d3652693ed7/src/modules/expirations/expiration.integration.spec.ts#L130) | Unresolved argument of typeorm#DataSource |
+| 105 | `TYPEORM-011` | [src/modules/expirations/expiration.integration.spec.ts:153](https://github.com/amirAghayari/E-Commerce-Order-Fulfillment-Engine/blob/1af41df0f25fb3038ff14b38bf441d3652693ed7/src/modules/expirations/expiration.integration.spec.ts#L153) | Unresolved argument of typeorm#DataSource |
+| 106 | `TYPEORM-011` | [src/modules/health/health.controller.ts:26](https://github.com/amirAghayari/E-Commerce-Order-Fulfillment-Engine/blob/1af41df0f25fb3038ff14b38bf441d3652693ed7/src/modules/health/health.controller.ts#L26) | Unresolved argument of typeorm#DataSource |
+| 107 | `TYPEORM-011` | [src/modules/orders/application/orders-inventory.integration.spec.ts:47](https://github.com/amirAghayari/E-Commerce-Order-Fulfillment-Engine/blob/1af41df0f25fb3038ff14b38bf441d3652693ed7/src/modules/orders/application/orders-inventory.integration.spec.ts#L47) | Unresolved argument of typeorm#DataSource |
+| 108 | `TYPEORM-011` | [src/modules/orders/application/orders-inventory.integration.spec.ts:97](https://github.com/amirAghayari/E-Commerce-Order-Fulfillment-Engine/blob/1af41df0f25fb3038ff14b38bf441d3652693ed7/src/modules/orders/application/orders-inventory.integration.spec.ts#L97) | Unresolved argument of typeorm#DataSource |
+| 109 | `TYPEORM-011` | [src/modules/orders/application/orders-inventory.integration.spec.ts:130](https://github.com/amirAghayari/E-Commerce-Order-Fulfillment-Engine/blob/1af41df0f25fb3038ff14b38bf441d3652693ed7/src/modules/orders/application/orders-inventory.integration.spec.ts#L130) | Unresolved argument of typeorm#DataSource |
+| 110 | `TYPEORM-011` | [src/modules/orders/application/orders-inventory.integration.spec.ts:154](https://github.com/amirAghayari/E-Commerce-Order-Fulfillment-Engine/blob/1af41df0f25fb3038ff14b38bf441d3652693ed7/src/modules/orders/application/orders-inventory.integration.spec.ts#L154) | Unresolved argument of typeorm#DataSource |
+| 111 | `TYPEORM-011` | [src/modules/orders/application/orders-inventory.integration.spec.ts:184](https://github.com/amirAghayari/E-Commerce-Order-Fulfillment-Engine/blob/1af41df0f25fb3038ff14b38bf441d3652693ed7/src/modules/orders/application/orders-inventory.integration.spec.ts#L184) | Unresolved argument of typeorm#DataSource |
+| 112 | `TYPEORM-011` | [src/modules/orders/infrastructure/orders.repository.spec.ts:32](https://github.com/amirAghayari/E-Commerce-Order-Fulfillment-Engine/blob/1af41df0f25fb3038ff14b38bf441d3652693ed7/src/modules/orders/infrastructure/orders.repository.spec.ts#L32) | Unresolved argument of typeorm#DataSource |
+| 113 | `TYPEORM-011` | [src/modules/orders/infrastructure/orders.repository.spec.ts:72](https://github.com/amirAghayari/E-Commerce-Order-Fulfillment-Engine/blob/1af41df0f25fb3038ff14b38bf441d3652693ed7/src/modules/orders/infrastructure/orders.repository.spec.ts#L72) | Unresolved argument of typeorm#DataSource |
+| 114 | `TYPEORM-011` | [src/modules/orders/infrastructure/orders.repository.spec.ts:112](https://github.com/amirAghayari/E-Commerce-Order-Fulfillment-Engine/blob/1af41df0f25fb3038ff14b38bf441d3652693ed7/src/modules/orders/infrastructure/orders.repository.spec.ts#L112) | Unresolved argument of typeorm#DataSource |
+| 115 | `TYPEORM-011` | [src/modules/orders/infrastructure/orders.repository.ts:135](https://github.com/amirAghayari/E-Commerce-Order-Fulfillment-Engine/blob/1af41df0f25fb3038ff14b38bf441d3652693ed7/src/modules/orders/infrastructure/orders.repository.ts#L135) | Unresolved argument of typeorm#DataSource |
+| 116 | `TYPEORM-011` | [src/modules/payments-wallet/application/payments-wallet.integration.spec.ts:49](https://github.com/amirAghayari/E-Commerce-Order-Fulfillment-Engine/blob/1af41df0f25fb3038ff14b38bf441d3652693ed7/src/modules/payments-wallet/application/payments-wallet.integration.spec.ts#L49) | Unresolved argument of typeorm#DataSource |
+| 117 | `TYPEORM-011` | [src/modules/payments-wallet/application/payments-wallet.integration.spec.ts:111](https://github.com/amirAghayari/E-Commerce-Order-Fulfillment-Engine/blob/1af41df0f25fb3038ff14b38bf441d3652693ed7/src/modules/payments-wallet/application/payments-wallet.integration.spec.ts#L111) | Unresolved argument of typeorm#DataSource |
+| 118 | `TYPEORM-011` | [src/modules/payments-wallet/application/payments-wallet.integration.spec.ts:128](https://github.com/amirAghayari/E-Commerce-Order-Fulfillment-Engine/blob/1af41df0f25fb3038ff14b38bf441d3652693ed7/src/modules/payments-wallet/application/payments-wallet.integration.spec.ts#L128) | Unresolved argument of typeorm#DataSource |
+| 119 | `TYPEORM-011` | [src/modules/payments-wallet/application/payments-wallet.integration.spec.ts:158](https://github.com/amirAghayari/E-Commerce-Order-Fulfillment-Engine/blob/1af41df0f25fb3038ff14b38bf441d3652693ed7/src/modules/payments-wallet/application/payments-wallet.integration.spec.ts#L158) | Unresolved argument of typeorm#DataSource |
+| 120 | `TYPEORM-011` | [src/modules/payments-wallet/application/payments-wallet.integration.spec.ts:189](https://github.com/amirAghayari/E-Commerce-Order-Fulfillment-Engine/blob/1af41df0f25fb3038ff14b38bf441d3652693ed7/src/modules/payments-wallet/application/payments-wallet.integration.spec.ts#L189) | Unresolved argument of typeorm#DataSource |
+| 121 | `TYPEORM-011` | [src/modules/payments-wallet/application/payments-wallet.integration.spec.ts:235](https://github.com/amirAghayari/E-Commerce-Order-Fulfillment-Engine/blob/1af41df0f25fb3038ff14b38bf441d3652693ed7/src/modules/payments-wallet/application/payments-wallet.integration.spec.ts#L235) | Unresolved argument of typeorm#DataSource |
+| 122 | `TYPEORM-011` | [src/modules/payments-wallet/application/payments-wallet.integration.spec.ts:241](https://github.com/amirAghayari/E-Commerce-Order-Fulfillment-Engine/blob/1af41df0f25fb3038ff14b38bf441d3652693ed7/src/modules/payments-wallet/application/payments-wallet.integration.spec.ts#L241) | Unresolved argument of typeorm#DataSource |
+| 123 | `TYPEORM-011` | [src/modules/payments-wallet/application/payments-wallet.integration.spec.ts:278](https://github.com/amirAghayari/E-Commerce-Order-Fulfillment-Engine/blob/1af41df0f25fb3038ff14b38bf441d3652693ed7/src/modules/payments-wallet/application/payments-wallet.integration.spec.ts#L278) | Unresolved argument of typeorm#DataSource |
+| 124 | `TYPEORM-011` | [src/modules/payments-wallet/application/payments-wallet.integration.spec.ts:319](https://github.com/amirAghayari/E-Commerce-Order-Fulfillment-Engine/blob/1af41df0f25fb3038ff14b38bf441d3652693ed7/src/modules/payments-wallet/application/payments-wallet.integration.spec.ts#L319) | Unresolved argument of typeorm#DataSource |
+| 125 | `TYPEORM-011` | [src/modules/payments-wallet/application/payments-wallet.integration.spec.ts:408](https://github.com/amirAghayari/E-Commerce-Order-Fulfillment-Engine/blob/1af41df0f25fb3038ff14b38bf441d3652693ed7/src/modules/payments-wallet/application/payments-wallet.integration.spec.ts#L408) | Unresolved argument of typeorm#DataSource |
+| 126 | `TYPEORM-011` | [src/modules/payments-wallet/application/payments-wallet.integration.spec.ts:431](https://github.com/amirAghayari/E-Commerce-Order-Fulfillment-Engine/blob/1af41df0f25fb3038ff14b38bf441d3652693ed7/src/modules/payments-wallet/application/payments-wallet.integration.spec.ts#L431) | Unresolved argument of typeorm#DataSource |
+| 127 | `TYPEORM-011` | [src/modules/shipping/application/shipping.integration.spec.ts:46](https://github.com/amirAghayari/E-Commerce-Order-Fulfillment-Engine/blob/1af41df0f25fb3038ff14b38bf441d3652693ed7/src/modules/shipping/application/shipping.integration.spec.ts#L46) | Unresolved argument of typeorm#DataSource |
+| 128 | `TYPEORM-011` | [src/modules/shipping/application/shipping.integration.spec.ts:109](https://github.com/amirAghayari/E-Commerce-Order-Fulfillment-Engine/blob/1af41df0f25fb3038ff14b38bf441d3652693ed7/src/modules/shipping/application/shipping.integration.spec.ts#L109) | Unresolved argument of typeorm#DataSource |
+| 129 | `TYPEORM-011` | [src/modules/shipping/application/shipping.integration.spec.ts:115](https://github.com/amirAghayari/E-Commerce-Order-Fulfillment-Engine/blob/1af41df0f25fb3038ff14b38bf441d3652693ed7/src/modules/shipping/application/shipping.integration.spec.ts#L115) | Unresolved argument of typeorm#DataSource |
+| 130 | `TYPEORM-011` | [src/modules/shipping/application/shipping.integration.spec.ts:142](https://github.com/amirAghayari/E-Commerce-Order-Fulfillment-Engine/blob/1af41df0f25fb3038ff14b38bf441d3652693ed7/src/modules/shipping/application/shipping.integration.spec.ts#L142) | Unresolved argument of typeorm#DataSource |
+| 131 | `TYPEORM-011` | [src/modules/shipping/application/shipping.integration.spec.ts:183](https://github.com/amirAghayari/E-Commerce-Order-Fulfillment-Engine/blob/1af41df0f25fb3038ff14b38bf441d3652693ed7/src/modules/shipping/application/shipping.integration.spec.ts#L183) | Unresolved argument of typeorm#DataSource |
+| 132 | `TYPEORM-011` | [src/modules/shipping/application/shipping.integration.spec.ts:196](https://github.com/amirAghayari/E-Commerce-Order-Fulfillment-Engine/blob/1af41df0f25fb3038ff14b38bf441d3652693ed7/src/modules/shipping/application/shipping.integration.spec.ts#L196) | Unresolved argument of typeorm#DataSource |
+| 133 | `TYPEORM-011` | [src/modules/shipping/application/shipping.integration.spec.ts:201](https://github.com/amirAghayari/E-Commerce-Order-Fulfillment-Engine/blob/1af41df0f25fb3038ff14b38bf441d3652693ed7/src/modules/shipping/application/shipping.integration.spec.ts#L201) | Unresolved argument of typeorm#DataSource |
+| 134 | `TYPEORM-011` | [src/modules/shipping/application/shipping.integration.spec.ts:268](https://github.com/amirAghayari/E-Commerce-Order-Fulfillment-Engine/blob/1af41df0f25fb3038ff14b38bf441d3652693ed7/src/modules/shipping/application/shipping.integration.spec.ts#L268) | Unresolved argument of typeorm#DataSource |
+| 135 | `TYPEORM-011` | [src/modules/shipping/application/shipping.integration.spec.ts:299](https://github.com/amirAghayari/E-Commerce-Order-Fulfillment-Engine/blob/1af41df0f25fb3038ff14b38bf441d3652693ed7/src/modules/shipping/application/shipping.integration.spec.ts#L299) | Unresolved argument of typeorm#DataSource |
+| 136 | `TYPEORM-011` | [src/shared/events/event-bus.service.ts:389](https://github.com/amirAghayari/E-Commerce-Order-Fulfillment-Engine/blob/1af41df0f25fb3038ff14b38bf441d3652693ed7/src/shared/events/event-bus.service.ts#L389) | Unresolved argument of typeorm#DataSource |
+| 137 | `TYPEORM-011` | [src/shared/events/event-delivery.integration.spec.ts:37](https://github.com/amirAghayari/E-Commerce-Order-Fulfillment-Engine/blob/1af41df0f25fb3038ff14b38bf441d3652693ed7/src/shared/events/event-delivery.integration.spec.ts#L37) | Unresolved argument of typeorm#DataSource |
+| 138 | `TYPEORM-011` | [src/shared/events/event-delivery.integration.spec.ts:51](https://github.com/amirAghayari/E-Commerce-Order-Fulfillment-Engine/blob/1af41df0f25fb3038ff14b38bf441d3652693ed7/src/shared/events/event-delivery.integration.spec.ts#L51) | Unresolved argument of typeorm#DataSource |
+| 139 | `TYPEORM-011` | [src/shared/events/event-delivery.integration.spec.ts:67](https://github.com/amirAghayari/E-Commerce-Order-Fulfillment-Engine/blob/1af41df0f25fb3038ff14b38bf441d3652693ed7/src/shared/events/event-delivery.integration.spec.ts#L67) | Unresolved argument of typeorm#DataSource |
+| 140 | `TYPEORM-011` | [src/shared/events/event-delivery.integration.spec.ts:76](https://github.com/amirAghayari/E-Commerce-Order-Fulfillment-Engine/blob/1af41df0f25fb3038ff14b38bf441d3652693ed7/src/shared/events/event-delivery.integration.spec.ts#L76) | Unresolved argument of typeorm#DataSource |
+| 141 | `TYPEORM-011` | [src/shared/events/event-delivery.integration.spec.ts:95](https://github.com/amirAghayari/E-Commerce-Order-Fulfillment-Engine/blob/1af41df0f25fb3038ff14b38bf441d3652693ed7/src/shared/events/event-delivery.integration.spec.ts#L95) | Unresolved argument of typeorm#DataSource |
+| 142 | `TYPEORM-011` | [src/shared/events/event-delivery.integration.spec.ts:96](https://github.com/amirAghayari/E-Commerce-Order-Fulfillment-Engine/blob/1af41df0f25fb3038ff14b38bf441d3652693ed7/src/shared/events/event-delivery.integration.spec.ts#L96) | Unresolved argument of typeorm#DataSource |
+| 143 | `TYPEORM-011` | [src/shared/events/event-delivery.integration.spec.ts:116](https://github.com/amirAghayari/E-Commerce-Order-Fulfillment-Engine/blob/1af41df0f25fb3038ff14b38bf441d3652693ed7/src/shared/events/event-delivery.integration.spec.ts#L116) | Unresolved argument of typeorm#DataSource |
+| 144 | `TYPEORM-011` | [src/shared/events/event-delivery.integration.spec.ts:163](https://github.com/amirAghayari/E-Commerce-Order-Fulfillment-Engine/blob/1af41df0f25fb3038ff14b38bf441d3652693ed7/src/shared/events/event-delivery.integration.spec.ts#L163) | Unresolved argument of typeorm#DataSource |
+| 145 | `TYPEORM-011` | [src/shared/events/event-delivery.integration.spec.ts:215](https://github.com/amirAghayari/E-Commerce-Order-Fulfillment-Engine/blob/1af41df0f25fb3038ff14b38bf441d3652693ed7/src/shared/events/event-delivery.integration.spec.ts#L215) | Unresolved argument of typeorm#DataSource |
+| 146 | `TYPEORM-011` | [src/shared/events/event-delivery.integration.spec.ts:247](https://github.com/amirAghayari/E-Commerce-Order-Fulfillment-Engine/blob/1af41df0f25fb3038ff14b38bf441d3652693ed7/src/shared/events/event-delivery.integration.spec.ts#L247) | Unresolved argument of typeorm#DataSource |
+| 147 | `TYPEORM-011` | [src/shared/events/event-delivery.integration.spec.ts:254](https://github.com/amirAghayari/E-Commerce-Order-Fulfillment-Engine/blob/1af41df0f25fb3038ff14b38bf441d3652693ed7/src/shared/events/event-delivery.integration.spec.ts#L254) | Unresolved argument of typeorm#DataSource |
+| 148 | `TYPEORM-011` | [src/shared/events/event-delivery.integration.spec.ts:318](https://github.com/amirAghayari/E-Commerce-Order-Fulfillment-Engine/blob/1af41df0f25fb3038ff14b38bf441d3652693ed7/src/shared/events/event-delivery.integration.spec.ts#L318) | Unresolved argument of typeorm#DataSource |
+| 149 | `TYPEORM-011` | [src/shared/events/event-delivery.integration.spec.ts:338](https://github.com/amirAghayari/E-Commerce-Order-Fulfillment-Engine/blob/1af41df0f25fb3038ff14b38bf441d3652693ed7/src/shared/events/event-delivery.integration.spec.ts#L338) | Unresolved argument of typeorm#DataSource |
+| 150 | `TYPEORM-011` | [src/shared/events/event-delivery.integration.spec.ts:347](https://github.com/amirAghayari/E-Commerce-Order-Fulfillment-Engine/blob/1af41df0f25fb3038ff14b38bf441d3652693ed7/src/shared/events/event-delivery.integration.spec.ts#L347) | Unresolved argument of typeorm#DataSource |
+| 151 | `TYPEORM-011` | [src/shared/events/event-delivery.integration.spec.ts:361](https://github.com/amirAghayari/E-Commerce-Order-Fulfillment-Engine/blob/1af41df0f25fb3038ff14b38bf441d3652693ed7/src/shared/events/event-delivery.integration.spec.ts#L361) | Unresolved argument of typeorm#DataSource |
+| 152 | `TYPEORM-011` | [src/shared/events/event-delivery.integration.spec.ts:394](https://github.com/amirAghayari/E-Commerce-Order-Fulfillment-Engine/blob/1af41df0f25fb3038ff14b38bf441d3652693ed7/src/shared/events/event-delivery.integration.spec.ts#L394) | Unresolved argument of typeorm#DataSource |
+| 153 | `TYPEORM-011` | [src/shared/events/event-delivery.integration.spec.ts:406](https://github.com/amirAghayari/E-Commerce-Order-Fulfillment-Engine/blob/1af41df0f25fb3038ff14b38bf441d3652693ed7/src/shared/events/event-delivery.integration.spec.ts#L406) | Unresolved argument of typeorm#DataSource |
+| 154 | `TYPEORM-011` | [src/shared/events/event-delivery.integration.spec.ts:413](https://github.com/amirAghayari/E-Commerce-Order-Fulfillment-Engine/blob/1af41df0f25fb3038ff14b38bf441d3652693ed7/src/shared/events/event-delivery.integration.spec.ts#L413) | Unresolved argument of typeorm#DataSource |
+| 155 | `TYPEORM-011` | [src/shared/events/event-delivery.integration.spec.ts:418](https://github.com/amirAghayari/E-Commerce-Order-Fulfillment-Engine/blob/1af41df0f25fb3038ff14b38bf441d3652693ed7/src/shared/events/event-delivery.integration.spec.ts#L418) | Unresolved argument of typeorm#DataSource |
 
 </details>
 
@@ -211,7 +207,7 @@ The following table lists the libraries in this project that have a rule pack.
 | Library | Installed | Failed | Passed | Open | Not applicable |
 |---|---|---:|---:|---:|---:|
 | `@nestjs/core` | 12.6.3 | 0 | 248 | 81 | 0 |
-| `typeorm` | 1.1.4 | 13 | 22 | 53 | 0 |
+| `typeorm` | 1.1.4 | 0 | 22 | 66 | 0 |
 | `supertest` | 7.3.2 | 0 | 51 | 0 | 0 |
 | `@nestjs/event-emitter` | 12.0.3 | 0 | 26 | 0 | 0 |
 | `@nestjs/testing` | 12.6.3 | 0 | 18 | 2 | 0 |
@@ -226,7 +222,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `rxjs` | 7.8.2 | 0 | 0 | 0 | 0 |
 | `vite` | 8.4.1 | 0 | 0 | 0 | 0 |
 | `vitest` | 4.1.12 | 0 | 0 | 0 | 0 |
-| **Total** | | **13** | **379** | **142** | **2** |
+| **Total** | | **0** | **379** | **155** | **2** |
 
 <details>
 <summary>Results by rule (50 rules)</summary>
@@ -281,7 +277,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`TYPEORM-008`](https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/packages/typeorm/src/entity-manager/EntityManager.ts#L1317-L1321) | 0 | 0 | 1 | 0 |
 | [`TYPEORM-009`](https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/packages/typeorm/src/entity-manager/EntityManager.ts#L844-L848) | 0 | 0 | 5 | 0 |
 | [`TYPEORM-010`](https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/packages/typeorm/src/entity-manager/EntityManager.ts#L844-L848) | 0 | 0 | 1 | 0 |
-| [`TYPEORM-011`](https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/packages/typeorm/src/data-source/DataSource.ts#L531-L535) | 13 | 0 | 45 | 0 |
+| [`TYPEORM-011`](https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/packages/typeorm/src/data-source/DataSource.ts#L531-L535) | 0 | 0 | 58 | 0 |
 | [`TYPEORM-013`](https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/packages/typeorm/src/data-source/DataSource.ts#L137-L155) | 0 | 22 | 0 | 0 |
 
 </details>
@@ -301,7 +297,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/amirAghayari/E-Commerce-Order-Fulfillment-Engine.git

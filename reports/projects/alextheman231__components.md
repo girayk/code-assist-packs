@@ -6,8 +6,8 @@ The scan reported no problems. 3 of the 40 checks stayed open.
 |---|---|
 | Project | [alextheman231/components](https://github.com/alextheman231/components), "A package containing common React components used across my projects." |
 | Commit | [`53b771f`](https://github.com/alextheman231/components/tree/53b771fa97b9066c098873aba28b031e24643103) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 117 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 3 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 2 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 1 | It is added in a way that the source does not show completely. |
 | **Total** | **3** | |
 
 <details>
@@ -40,7 +41,7 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `DATEFNS-009` | [src/form/DateField.tsx:56](https://github.com/alextheman231/components/blob/53b771fa97b9066c098873aba28b031e24643103/src/form/DateField.tsx#L56) | Unresolved argument of date-fns#parseISO |
+| 1 | `DATEFNS-009` | [src/form/DateField.tsx:56](https://github.com/alextheman231/components/blob/53b771fa97b9066c098873aba28b031e24643103/src/form/DateField.tsx#L56) | A condition decides whether date-fns#parseISO runs |
 | 2 | `TQ-FORM-006` | [src/form/createFormHook.ts:37](https://github.com/alextheman231/components/blob/53b771fa97b9066c098873aba28b031e24643103/src/form/createFormHook.ts#L37) | Cannot verify @tanstack/react-form#createFormHook fieldContext, formContext, fieldComponents, formComponents |
 | 3 | `TQ-FORM-013` | [src/form/createFormHook.ts:37](https://github.com/alextheman231/components/blob/53b771fa97b9066c098873aba28b031e24643103/src/form/createFormHook.ts#L37) | Cannot verify @tanstack/react-form#createFormHook fieldContext, formContext, fieldComponents, formComponents |
 
@@ -96,7 +97,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/alextheman231/components.git

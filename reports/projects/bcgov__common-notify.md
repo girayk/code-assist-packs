@@ -6,8 +6,8 @@ The scan reported no problems. 197 of the 6,142 checks stayed open.
 |---|---|
 | Project | [bcgov/common-notify](https://github.com/bcgov/common-notify), "Root package.json for CI compatibility. All code is in subfolders." |
 | Commit | [`7dd4196`](https://github.com/bcgov/common-notify/tree/7dd41968fce328d3d560b24a2fae9f7b020aa225) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 1,096 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,8 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 193 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| A module or registration cannot be read | 4 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 191 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 6 | It is added in a way that the source does not show completely. |
 | **Total** | **197** | |
 
 <details>
@@ -135,8 +135,8 @@ The following table groups the open checks by the reason that Code Assist record
 | 92 | `TLR-014` | [frontend/src/test-utils.tsx:9](https://github.com/bcgov/common-notify/blob/7dd41968fce328d3d560b24a2fae9f7b020aa225/frontend/src/test-utils.tsx#L9) | Cannot verify @testing-library/react#render container, baseElement, legacyRoot, onCaughtError, onUncaughtError, onRecoverableError, queries, hydrate, wrapper, r |
 | 93 | `TQ-ROUTER-004` | [frontend/src/main.tsx:18](https://github.com/bcgov/common-notify/blob/7dd41968fce328d3d560b24a2fae9f7b020aa225/frontend/src/main.tsx#L18) | Cannot verify @tanstack/react-router#createRouter routeTree |
 | 94 | `TQ-ROUTER-005` | [frontend/src/main.tsx:37](https://github.com/bcgov/common-notify/blob/7dd41968fce328d3d560b24a2fae9f7b020aa225/frontend/src/main.tsx#L37) | Cannot verify @tanstack/react-router#RouterProvider router |
-| 95 | `TQ-ROUTER-008` | [frontend/src/routes/admin/monitoring.tsx:19](https://github.com/bcgov/common-notify/blob/7dd41968fce328d3d560b24a2fae9f7b020aa225/frontend/src/routes/admin/monitoring.tsx#L19) | Unresolved argument of @tanstack/react-router#redirect |
-| 96 | `TQ-ROUTER-008` | [frontend/src/routes/admin/route.tsx:12](https://github.com/bcgov/common-notify/blob/7dd41968fce328d3d560b24a2fae9f7b020aa225/frontend/src/routes/admin/route.tsx#L12) | Unresolved argument of @tanstack/react-router#redirect |
+| 95 | `TQ-ROUTER-008` | [frontend/src/routes/admin/monitoring.tsx:19](https://github.com/bcgov/common-notify/blob/7dd41968fce328d3d560b24a2fae9f7b020aa225/frontend/src/routes/admin/monitoring.tsx#L19) | A condition decides whether @tanstack/react-router#redirect runs |
+| 96 | `TQ-ROUTER-008` | [frontend/src/routes/admin/route.tsx:12](https://github.com/bcgov/common-notify/blob/7dd41968fce328d3d560b24a2fae9f7b020aa225/frontend/src/routes/admin/route.tsx#L12) | A condition decides whether @tanstack/react-router#redirect runs |
 | 97 | `TYPEORM-007` | [backend/src/api/admin/tenants/tenants.service.ts:80](https://github.com/bcgov/common-notify/blob/7dd41968fce328d3d560b24a2fae9f7b020aa225/backend/src/api/admin/tenants/tenants.service.ts#L80) | Cannot verify typeorm#Repository where |
 | 98 | `TYPEORM-007` | [backend/src/api/admin/tenants/tenants.service.ts:90](https://github.com/bcgov/common-notify/blob/7dd41968fce328d3d560b24a2fae9f7b020aa225/backend/src/api/admin/tenants/tenants.service.ts#L90) | Cannot verify typeorm#Repository where |
 | 99 | `TYPEORM-007` | [backend/src/api/admin/tenants/tenants.service.ts:141](https://github.com/bcgov/common-notify/blob/7dd41968fce328d3d560b24a2fae9f7b020aa225/backend/src/api/admin/tenants/tenants.service.ts#L141) | Cannot verify typeorm#Repository where |
@@ -444,7 +444,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/bcgov/common-notify.git

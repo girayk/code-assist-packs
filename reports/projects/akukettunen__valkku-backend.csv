@@ -259,10 +259,11 @@ openai,OPENAI-002,Not applicable,src/utils/aiHelper.ts,3,
 openai,OPENAI-003,Not applicable,src/utils/aiHelper.ts,3,
 openai,OPENAI-006,Not applicable,src/utils/aiHelper.ts,8,
 sequelize,SEQUELIZE-001,Passed,package.json,1,
+sequelize,SEQUELIZE-002,Open,scripts/create-db.js,52,Unresolved argument of sequelize#Sequelize
 sequelize,SEQUELIZE-003,Passed,scripts/create-db.js,52,
 sequelize,SEQUELIZE-005,Passed,scripts/create-db.js,34,
-sequelize,SEQUELIZE-005,Open,src/db/index.ts,11,Cannot verify sequelize#Sequelize operatorsAliases
-sequelize,SEQUELIZE-005,Open,src/db/index.ts,19,Cannot verify sequelize#Sequelize operatorsAliases
+sequelize,SEQUELIZE-005,Open,src/db/index.ts,11,A condition decides whether sequelize#Sequelize runs
+sequelize,SEQUELIZE-005,Open,src/db/index.ts,19,A condition decides whether sequelize#Sequelize runs
 sequelize,SEQUELIZE-006,Passed,src/models/eventUsers.ts,64,
 sequelize,SEQUELIZE-006,Passed,src/models/eventUsers.ts,69,
 sequelize,SEQUELIZE-006,Passed,src/models/events.ts,245,
@@ -317,11 +318,11 @@ sequelize,SEQUELIZE-006,Passed,src/models/users.ts,378,
 sequelize,SEQUELIZE-007,Not applicable,scripts/create-db.js,52,
 sequelize,SEQUELIZE-008,Open,scripts/create-db.js,52,Cannot verify sequelize#Sequelize replacements
 sequelize,SEQUELIZE-009,Passed,scripts/create-db.js,34,
-sequelize,SEQUELIZE-009,Open,src/db/index.ts,11,Cannot verify sequelize#Sequelize dialect
-sequelize,SEQUELIZE-009,Open,src/db/index.ts,19,Cannot verify sequelize#Sequelize dialect
+sequelize,SEQUELIZE-009,Open,src/db/index.ts,11,A condition decides whether sequelize#Sequelize runs
+sequelize,SEQUELIZE-009,Open,src/db/index.ts,19,A condition decides whether sequelize#Sequelize runs
 sequelize,SEQUELIZE-010,Not applicable,scripts/create-db.js,34,
-sequelize,SEQUELIZE-010,Open,src/db/index.ts,11,Cannot verify sequelize#Sequelize timezone
-sequelize,SEQUELIZE-010,Open,src/db/index.ts,19,Cannot verify sequelize#Sequelize timezone
+sequelize,SEQUELIZE-010,Open,src/db/index.ts,11,A condition decides whether sequelize#Sequelize runs
+sequelize,SEQUELIZE-010,Open,src/db/index.ts,19,A condition decides whether sequelize#Sequelize runs
 supertest,SUPERTEST-001,Passed,tests/routes/app.test.ts,6,
 supertest,SUPERTEST-001,Passed,tests/routes/app.test.ts,16,
 supertest,SUPERTEST-001,Passed,tests/routes/app.test.ts,26,
@@ -955,4 +956,3 @@ zod,ZOD-056,Passed,tests/middleware/validation.test.ts,318,
 zod,ZOD-056,Passed,tests/middleware/validation.test.ts,340,
 zod,ZOD-056,Passed,tests/middleware/validation.test.ts,359,
 zod,ZOD-056,Passed,tests/middleware/validation.test.ts,378,
-sequelize,SEQUELIZE-002,Failed,,,location withheld

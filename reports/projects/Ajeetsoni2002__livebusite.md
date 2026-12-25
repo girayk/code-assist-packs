@@ -6,8 +6,8 @@ The scan reported no problems. 75 of the 1,483 checks stayed open.
 |---|---|
 | Project | [Ajeetsoni2002/livebusite](https://github.com/Ajeetsoni2002/livebusite) |
 | Commit | [`8ce13ac`](https://github.com/Ajeetsoni2002/livebusite/tree/8ce13acff75f0498a224f57cc859b7940dcdcc20) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 176 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -17,9 +17,9 @@ Code Assist made 1,483 checks. A check is one rule applied to one place in the c
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
-| Passed | 1,379 | The code follows the rule |
+| Passed | 1,378 | The code follows the rule |
 | Open | 75 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 29 | The rule does not concern this place or the installed version |
+| Not applicable | 30 | The rule does not concern this place or the installed version |
 | **Total** | **1,483** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 75 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 68 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 7 | It is added in a way that the source does not show completely. |
 | **Total** | **75** | |
 
 <details>
@@ -57,11 +58,11 @@ The following table groups the open checks by the reason that Code Assist record
 | 15 | `EXPRESS-005` | [backend/src/app.ts:100](https://github.com/Ajeetsoni2002/livebusite/blob/8ce13acff75f0498a224f57cc859b7940dcdcc20/backend/src/app.ts#L100) | Unresolved condition argument of express#default |
 | 16 | `EXPRESS-007` | [backend/src/app.ts:71](https://github.com/Ajeetsoni2002/livebusite/blob/8ce13acff75f0498a224f57cc859b7940dcdcc20/backend/src/app.ts#L71) | Unresolved argument of express#default |
 | 17 | `EXPRESS-007` | [backend/src/modules/syllabus.ts:167](https://github.com/Ajeetsoni2002/livebusite/blob/8ce13acff75f0498a224f57cc859b7940dcdcc20/backend/src/modules/syllabus.ts#L167) | Unresolved argument of express#Router |
-| 18 | `EXPRESS-013` | [backend/src/modules/files.ts:162](https://github.com/Ajeetsoni2002/livebusite/blob/8ce13acff75f0498a224f57cc859b7940dcdcc20/backend/src/modules/files.ts#L162) | Unresolved argument of express#Router |
-| 19 | `EXPRESS-013` | [backend/src/modules/files.ts:166](https://github.com/Ajeetsoni2002/livebusite/blob/8ce13acff75f0498a224f57cc859b7940dcdcc20/backend/src/modules/files.ts#L166) | Unresolved argument of express#Router |
+| 18 | `EXPRESS-013` | [backend/src/modules/files.ts:162](https://github.com/Ajeetsoni2002/livebusite/blob/8ce13acff75f0498a224f57cc859b7940dcdcc20/backend/src/modules/files.ts#L162) | A condition decides whether express#Router runs |
+| 19 | `EXPRESS-013` | [backend/src/modules/files.ts:166](https://github.com/Ajeetsoni2002/livebusite/blob/8ce13acff75f0498a224f57cc859b7940dcdcc20/backend/src/modules/files.ts#L166) | A condition decides whether express#Router runs |
 | 20 | `EXPRESS-015` | [backend/src/modules/files.ts:113](https://github.com/Ajeetsoni2002/livebusite/blob/8ce13acff75f0498a224f57cc859b7940dcdcc20/backend/src/modules/files.ts#L113) | Unresolved argument of express#Router |
 | 21 | `EXPRESS-015` | [backend/src/modules/files.ts:146](https://github.com/Ajeetsoni2002/livebusite/blob/8ce13acff75f0498a224f57cc859b7940dcdcc20/backend/src/modules/files.ts#L146) | Unresolved argument of express#Router |
-| 22 | `EXPRESS-015` | [backend/src/modules/files.ts:147](https://github.com/Ajeetsoni2002/livebusite/blob/8ce13acff75f0498a224f57cc859b7940dcdcc20/backend/src/modules/files.ts#L147) | Unresolved argument of express#Router |
+| 22 | `EXPRESS-015` | [backend/src/modules/files.ts:147](https://github.com/Ajeetsoni2002/livebusite/blob/8ce13acff75f0498a224f57cc859b7940dcdcc20/backend/src/modules/files.ts#L147) | A condition decides whether express#Router runs |
 | 23 | `EXPRESS-022` | [backend/src/modules/analytics.ts:342](https://github.com/Ajeetsoni2002/livebusite/blob/8ce13acff75f0498a224f57cc859b7940dcdcc20/backend/src/modules/analytics.ts#L342) | Unresolved argument of express#Router |
 | 24 | `EXPRESS-022` | [backend/src/modules/auth.ts:195](https://github.com/Ajeetsoni2002/livebusite/blob/8ce13acff75f0498a224f57cc859b7940dcdcc20/backend/src/modules/auth.ts#L195) | Unresolved argument of express#Router |
 | 25 | `EXPRESS-022` | [backend/src/modules/auth.ts:341](https://github.com/Ajeetsoni2002/livebusite/blob/8ce13acff75f0498a224f57cc859b7940dcdcc20/backend/src/modules/auth.ts#L341) | Unresolved argument of express#Router |
@@ -84,10 +85,10 @@ The following table groups the open checks by the reason that Code Assist record
 | 42 | `EXPRESS-022` | [backend/src/modules/profile.ts:190](https://github.com/Ajeetsoni2002/livebusite/blob/8ce13acff75f0498a224f57cc859b7940dcdcc20/backend/src/modules/profile.ts#L190) | Unresolved argument of express#Router |
 | 43 | `JWT-002` | [backend/src/modules/auth.ts:43](https://github.com/Ajeetsoni2002/livebusite/blob/8ce13acff75f0498a224f57cc859b7940dcdcc20/backend/src/modules/auth.ts#L43) | Unresolved argument of jsonwebtoken#default.sign |
 | 44 | `JWT-003` | [backend/src/modules/auth.ts:37](https://github.com/Ajeetsoni2002/livebusite/blob/8ce13acff75f0498a224f57cc859b7940dcdcc20/backend/src/modules/auth.ts#L37) | Unresolved argument of jsonwebtoken#default.verify |
-| 45 | `MONGOOSE-005` | [backend/scripts/export-snapshot.ts:94](https://github.com/Ajeetsoni2002/livebusite/blob/8ce13acff75f0498a224f57cc859b7940dcdcc20/backend/scripts/export-snapshot.ts#L94) | Unresolved argument of mongoose#default.connect |
-| 46 | `MONGOOSE-005` | [backend/scripts/import.ts:32](https://github.com/Ajeetsoni2002/livebusite/blob/8ce13acff75f0498a224f57cc859b7940dcdcc20/backend/scripts/import.ts#L32) | Unresolved argument of mongoose#default.connect |
-| 47 | `MONGOOSE-012` | [backend/scripts/export-snapshot.ts:94](https://github.com/Ajeetsoni2002/livebusite/blob/8ce13acff75f0498a224f57cc859b7940dcdcc20/backend/scripts/export-snapshot.ts#L94) | Unresolved argument of mongoose#default.connect |
-| 48 | `MONGOOSE-012` | [backend/scripts/import.ts:32](https://github.com/Ajeetsoni2002/livebusite/blob/8ce13acff75f0498a224f57cc859b7940dcdcc20/backend/scripts/import.ts#L32) | Unresolved argument of mongoose#default.connect |
+| 45 | `MONGOOSE-005` | [backend/scripts/export-snapshot.ts:94](https://github.com/Ajeetsoni2002/livebusite/blob/8ce13acff75f0498a224f57cc859b7940dcdcc20/backend/scripts/export-snapshot.ts#L94) | A condition decides whether mongoose#default.connect runs |
+| 46 | `MONGOOSE-005` | [backend/scripts/import.ts:32](https://github.com/Ajeetsoni2002/livebusite/blob/8ce13acff75f0498a224f57cc859b7940dcdcc20/backend/scripts/import.ts#L32) | A condition decides whether mongoose#default.connect runs |
+| 47 | `MONGOOSE-012` | [backend/scripts/export-snapshot.ts:94](https://github.com/Ajeetsoni2002/livebusite/blob/8ce13acff75f0498a224f57cc859b7940dcdcc20/backend/scripts/export-snapshot.ts#L94) | A condition decides whether mongoose#default.connect runs |
+| 48 | `MONGOOSE-012` | [backend/scripts/import.ts:32](https://github.com/Ajeetsoni2002/livebusite/blob/8ce13acff75f0498a224f57cc859b7940dcdcc20/backend/scripts/import.ts#L32) | A condition decides whether mongoose#default.connect runs |
 | 49 | `MULTER-004` | [backend/src/modules/content-writes.ts:161](https://github.com/Ajeetsoni2002/livebusite/blob/8ce13acff75f0498a224f57cc859b7940dcdcc20/backend/src/modules/content-writes.ts#L161) | Cannot verify multer#default limits.fileSize |
 | 50 | `MULTER-004` | [backend/src/modules/messages.ts:43](https://github.com/Ajeetsoni2002/livebusite/blob/8ce13acff75f0498a224f57cc859b7940dcdcc20/backend/src/modules/messages.ts#L43) | Cannot verify multer#default limits.fileSize |
 | 51 | `MULTER-004` | [backend/src/modules/profile.ts:42](https://github.com/Ajeetsoni2002/livebusite/blob/8ce13acff75f0498a224f57cc859b7940dcdcc20/backend/src/modules/profile.ts#L42) | Cannot verify multer#default limits.fileSize |
@@ -136,14 +137,14 @@ The following table lists the libraries in this project that have a rule pack.
 | `helmet` | 8.3.0 | 0 | 0 | 0 | 14 |
 | `@aws-sdk/client-s3` | 3.1146.0 | 0 | 1 | 10 | 1 |
 | `nodemailer` | 10.3.1 | 0 | 0 | 7 | 0 |
-| `@vitejs/plugin-react` | 6.1.1 | 0 | 5 | 0 | 1 |
+| `@vitejs/plugin-react` | 6.1.1 | 0 | 4 | 0 | 2 |
 | `cors` | 2.8.6 | 0 | 2 | 0 | 0 |
 | `react-dom` | 19.3.0 | 0 | 1 | 0 | 0 |
 | `cookie-parser` | 1.4.7 | 0 | 0 | 0 | 0 |
 | `pino` | 10.4.0 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 4.3.3 | 0 | 0 | 0 | 0 |
 | `vite` | 8.3.2 | 0 | 0 | 0 | 0 |
-| **Total** | | **0** | **1,379** | **75** | **29** |
+| **Total** | | **0** | **1,378** | **75** | **30** |
 
 <details>
 <summary>Results by rule (100 rules)</summary>
@@ -242,7 +243,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`VITE-REACT-002`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L117-L119) | 0 | 1 | 0 | 0 |
 | [`VITE-REACT-003`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L500-L501) | 0 | 1 | 0 | 0 |
 | [`VITE-REACT-004`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L233-L234) | 0 | 1 | 0 | 0 |
-| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 1 | 0 | 0 |
+| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 0 | 0 | 1 |
 | [`VITE-REACT-006`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L353-L361) | 0 | 1 | 0 | 0 |
 | [`VITE-REACT-007`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L118-L146) | 0 | 0 | 0 | 1 |
 | [`ZOD-015`](https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/schemas.ts#L1785-L1794) | 0 | 1 | 0 | 0 |
@@ -268,7 +269,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Ajeetsoni2002/livebusite.git

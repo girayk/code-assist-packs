@@ -1,9 +1,9 @@
 library,rule,outcome,file,line,reason
-express,EXPRESS-001,Open,server.ts,32,Unresolved argument of express#default.static
+express,EXPRESS-001,Open,server.ts,32,A condition decides whether express#default.static runs
 express,EXPRESS-005,Passed,server.ts,32,
-express,EXPRESS-010,Open,server.ts,30,Unresolved argument of express#default
-express,EXPRESS-011,Open,server.ts,30,Unresolved argument of express#default
-express,EXPRESS-019,Open,server.ts,32,Cannot verify express#default.static setHeaders
+express,EXPRESS-010,Open,server.ts,30,A condition decides whether express#default runs
+express,EXPRESS-011,Open,server.ts,30,A condition decides whether express#default runs
+express,EXPRESS-019,Open,server.ts,32,A condition decides whether express#default.static runs
 express,EXPRESS-022,Open,server.ts,39,Unresolved argument of express#default
 @mikro-orm/core,MIKRO-004,Open,app/middleware/fork-em-middleware.server.ts,7,Unresolved argument of @mikro-orm/core#RequestContext.create
 @mikro-orm/core,MIKRO-006,Passed,app/entities/Server.ts,24,
@@ -42,7 +42,7 @@ react,REACT-018,Passed,app/routes/users/reset-user-password.tsx,38,
 react,REACT-018,Passed,app/utils/hooks.ts,9,
 react-router,REACT-ROUTER-008,Open,app/auth/auth-helper.server.ts,31,Unresolved argument of react-router#redirect
 react-router,REACT-ROUTER-008,Passed,app/auth/auth-helper.server.ts,38,
-react-router,REACT-ROUTER-008,Open,app/auth/auth-helper.server.ts,48,Unresolved argument of react-router#redirect
+react-router,REACT-ROUTER-008,Open,app/auth/auth-helper.server.ts,48,A condition decides whether react-router#redirect runs
 react-router,REACT-ROUTER-008,Passed,app/auth/auth-helper.server.ts,53,
 react-router,REACT-ROUTER-008,Passed,app/routes/change-password.tsx,18,
 react-router,REACT-ROUTER-008,Passed,app/routes/login.tsx,16,
@@ -53,12 +53,12 @@ react-router,REACT-ROUTER-008,Passed,app/routes/users/edit-user.tsx,38,
 react-router,REACT-ROUTER-009,Open,app/root.tsx,33,Unresolved argument of react-router#data
 react-router,REACT-ROUTER-009,Open,app/routes/change-password.tsx,34,Unresolved argument of react-router#data
 react-router,REACT-ROUTER-009,Open,app/routes/profile/profile.tsx,32,Unresolved argument of react-router#data
-@vitejs/plugin-react,VITE-REACT-002,Open,vite.config.ts,11,Cannot verify @vitejs/plugin-react#default babel
-@vitejs/plugin-react,VITE-REACT-003,Open,vite.config.ts,11,"Cannot verify @vitejs/plugin-react#default fastRefresh, jsxPure"
-@vitejs/plugin-react,VITE-REACT-004,Open,vite.config.ts,11,Cannot verify @vitejs/plugin-react#default disableOxcRecommendation
-@vitejs/plugin-react,VITE-REACT-005,Open,vite.config.ts,11,Cannot verify @vitejs/plugin-react#default compiler.logDiagnostics
-@vitejs/plugin-react,VITE-REACT-006,Open,vite.config.ts,11,Cannot verify @vitejs/plugin-react#default compiler
-@vitejs/plugin-react,VITE-REACT-007,Open,vite.config.ts,11,Cannot verify @vitejs/plugin-react#default jsxImportSource
+@vitejs/plugin-react,VITE-REACT-002,Open,vite.config.ts,11,A condition decides whether @vitejs/plugin-react#default runs
+@vitejs/plugin-react,VITE-REACT-003,Open,vite.config.ts,11,A condition decides whether @vitejs/plugin-react#default runs
+@vitejs/plugin-react,VITE-REACT-004,Open,vite.config.ts,11,A condition decides whether @vitejs/plugin-react#default runs
+@vitejs/plugin-react,VITE-REACT-005,Open,vite.config.ts,11,A condition decides whether @vitejs/plugin-react#default runs
+@vitejs/plugin-react,VITE-REACT-006,Open,vite.config.ts,11,A condition decides whether @vitejs/plugin-react#default runs
+@vitejs/plugin-react,VITE-REACT-007,Open,vite.config.ts,11,A condition decides whether @vitejs/plugin-react#default runs
 zod,ZOD-027,Passed,app/auth/credentials-schema.server.ts,3,
 zod,ZOD-027,Passed,app/servers/server-schemas.ts,3,
 zod,ZOD-027,Passed,app/servers/server-schemas.ts,15,

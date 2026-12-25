@@ -1,12 +1,12 @@
 # bhimrazy/receipt-ocr-app
 
-The scan reported 21 warnings. Nobody has reviewed the warnings yet.
+The scan reported 3 warnings. The review could not say for certain whether they are right.
 
 | | |
 |---|---|
 | Project | [bhimrazy/receipt-ocr-app](https://github.com/bhimrazy/receipt-ocr-app) |
 | Commit | [`775dd13`](https://github.com/bhimrazy/receipt-ocr-app/tree/775dd13dd407cbdc7bc2a653836d0ab98c9d03f4) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
 | Test date | 2026-12-24 |
 | Source files | 1,053 JavaScript and TypeScript files, not counting type declarations |
 
@@ -16,10 +16,10 @@ Code Assist made 4,645 checks. A check is one rule applied to one place in the c
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 21 | Code Assist found that the code breaks the rule |
-| Passed | 1,344 | The code follows the rule |
-| Open | 388 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 2,892 | The rule does not concern this place or the installed version |
+| Failed | 3 | Code Assist found that the code breaks the rule |
+| Passed | 1,345 | The code follows the rule |
+| Open | 402 | The source does not show enough to decide, so nothing is reported |
+| Not applicable | 2,895 | The rule does not concern this place or the installed version |
 | **Total** | **4,645** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
@@ -28,14 +28,14 @@ Every check is listed in [bhimrazy__receipt-ocr-app.csv.gz](bhimrazy__receipt-oc
 
 ## Findings
 
-### 1. Warning: `DRIZZLE-008`, 21 places
+### 1. Warning: `DRIZZLE-008`, 3 places
 
 | | |
 |---|---|
 | Rule | `DRIZZLE-008` ([source](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L508-L513)) |
 | Severity | Warning |
 | Library | `drizzle-orm` 0.45.4 |
-| Review | Not reviewed |
+| Review | Unclear |
 
 **Problem.** sql.raw() embeds the string verbatim, so interpolated values bypass parameter binding.
 
@@ -50,15 +50,15 @@ The following table groups the open checks by the reason that Code Assist record
 | Cause | Checks | Explanation |
 |---|---:|---|
 | The code may not run | 162 | It depends on a condition that the source does not settle. |
-| A value cannot be read with certainty | 80 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 81 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | The rendered output cannot be read | 72 | It comes from other components or from a condition. |
 | An export or result cannot be read | 39 | Another function builds it. |
 | The call cannot be followed | 30 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
-| A module or registration cannot be read | 3 | It is added in a way that the source does not show completely. |
-| A configuration value cannot be read | 2 | For example, a function builds the configuration. |
-| **Total** | **388** | |
+| A module or registration cannot be read | 15 | It is added in a way that the source does not show completely. |
+| A configuration value cannot be read | 3 | For example, a function builds the configuration. |
+| **Total** | **402** | |
 
-To see all 388 open checks, filter [bhimrazy__receipt-ocr-app.csv.gz](bhimrazy__receipt-ocr-app.csv.gz) by the outcome `Open`.
+To see all 402 open checks, filter [bhimrazy__receipt-ocr-app.csv.gz](bhimrazy__receipt-ocr-app.csv.gz) by the outcome `Open`.
 
 ## Results by library
 
@@ -69,7 +69,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `next` | 16.4.6 | 0 | 656 | 333 | 2,890 |
 | `react` | 19.3.1 | 0 | 352 | 4 | 0 |
 | `zod` | 4.6.7 | 0 | 264 | 0 | 0 |
-| `drizzle-orm` | 0.45.4 | 21 | 57 | 20 | 0 |
+| `drizzle-orm` | 0.45.4 | 3 | 58 | 34 | 3 |
 | `@aws-sdk/client-s3` | 3.1190.0 | 0 | 1 | 17 | 0 |
 | `pg` | 8.23.1 | 0 | 4 | 7 | 0 |
 | `better-auth` | 1.7.29 | 0 | 5 | 2 | 2 |
@@ -79,7 +79,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `react-dom` | 19.3.1 | 0 | 0 | 1 | 0 |
 | `tailwindcss` | 4.3.5 | 0 | 0 | 0 | 0 |
 | `vitest` | 4.1.12 | 0 | 0 | 0 | 0 |
-| **Total** | | **21** | **1,344** | **388** | **2,892** |
+| **Total** | | **3** | **1,345** | **402** | **2,895** |
 
 <details>
 <summary>Results by rule (85 rules)</summary>
@@ -99,7 +99,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`DRIZZLE-004`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/relations.ts#L508-L518) | 0 | 2 | 0 | 0 |
 | [`DRIZZLE-005`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L528-L537) | 0 | 0 | 15 | 0 |
 | [`DRIZZLE-007`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/db.ts#L636-L641) | 0 | 3 | 0 | 0 |
-| [`DRIZZLE-008`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L508-L513) | 21 | 7 | 5 | 0 |
+| [`DRIZZLE-008`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L508-L513) | 3 | 8 | 19 | 3 |
 | [`DRIZZLE-010`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/node-postgres/driver.ts#L91-L140) | 0 | 8 | 0 | 0 |
 | [`DRIZZLE-012`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/query-promise.ts#L27-L34) | 0 | 9 | 0 | 0 |
 | [`NEXT-ACTION-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/01-directives/use-server.mdx#L48) | 0 | 41 | 81 | 1,285 |
@@ -189,7 +189,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/bhimrazy/receipt-ocr-app.git

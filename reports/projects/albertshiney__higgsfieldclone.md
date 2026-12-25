@@ -6,8 +6,8 @@ The scan reported no problems. 70 of the 1,887 checks stayed open.
 |---|---|
 | Project | [albertshiney/higgsfieldclone](https://github.com/albertshiney/higgsfieldclone) |
 | Commit | [`133f556`](https://github.com/albertshiney/higgsfieldclone/tree/133f556928c408574fd2ad89c669d187f57a12ff) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 241 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -35,8 +35,8 @@ The following table groups the open checks by the reason that Code Assist record
 | The rendered output cannot be read | 31 | It comes from other components or from a condition. |
 | An export or result cannot be read | 17 | Another function builds it. |
 | The call cannot be followed | 12 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
-| A value cannot be read with certainty | 9 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| A module or registration cannot be read | 1 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 8 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 2 | It is added in a way that the source does not show completely. |
 | **Total** | **70** | |
 
 <details>
@@ -113,7 +113,7 @@ The following table groups the open checks by the reason that Code Assist record
 | 67 | `NEXT-RSC-001` | [app/(studio)/video/page.tsx:1](https://github.com/albertshiney/higgsfieldclone/blob/133f556928c408574fd2ad89c669d187f57a12ff/app/%28studio%29/video/page.tsx#L1) | Unresolved nested view calls |
 | 68 | `NEXT-RSC-001` | [app/layout.tsx:1](https://github.com/albertshiney/higgsfieldclone/blob/133f556928c408574fd2ad89c669d187f57a12ff/app/layout.tsx#L1) | Unresolved nested view calls |
 | 69 | `NEXT-SCRIPT-001` | [app/(site)/login/page.tsx:1](https://github.com/albertshiney/higgsfieldclone/blob/133f556928c408574fd2ad89c669d187f57a12ff/app/%28site%29/login/page.tsx#L1) | Unsupported view flow |
-| 70 | `RESEND-004` | [lib/email/send.ts:47](https://github.com/albertshiney/higgsfieldclone/blob/133f556928c408574fd2ad89c669d187f57a12ff/lib/email/send.ts#L47) | Unresolved argument of resend#Resend |
+| 70 | `RESEND-004` | [lib/email/send.ts:47](https://github.com/albertshiney/higgsfieldclone/blob/133f556928c408574fd2ad89c669d187f57a12ff/lib/email/send.ts#L47) | A condition decides whether resend#Resend runs |
 
 </details>
 
@@ -218,7 +218,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/albertshiney/higgsfieldclone.git

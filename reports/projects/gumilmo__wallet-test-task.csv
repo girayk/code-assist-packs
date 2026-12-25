@@ -1,0 +1,288 @@
+library,rule,outcome,file,line,reason
+@nestjs/cache-manager,NEST-CACHE-001,Not applicable,src/api/rest/internal/internal.controller.ts,6,
+@nestjs/cache-manager,NEST-CACHE-002,Passed,src/infrastructure/redis/redis.module.ts,13,
+@nestjs/cli,NEST-CLI-001,Passed,nest-cli.json,1,
+@nestjs/cqrs,NEST-CQRS-001,Open,src/application/modules/transactions/commands/create-charge/create-charge.handler.ts,6,Unresolved participant shape
+@nestjs/cqrs,NEST-CQRS-001,Open,src/application/modules/transactions/commands/create-deposit/create-deposit.handler.ts,6,Unresolved participant shape
+@nestjs/cqrs,NEST-CQRS-001,Open,src/application/modules/transactions/commands/create-send/create-send.handler.ts,6,Unresolved participant shape
+@nestjs/cqrs,NEST-CQRS-002,Open,src/application/modules/account/queries/get-account.handler.ts,5,Unresolved participant shape
+@nestjs/cqrs,NEST-CQRS-002,Open,src/application/modules/statistics/queries/get-statistics.handler.ts,5,Unresolved participant shape
+@nestjs/cqrs,NEST-CQRS-002,Open,src/application/modules/transactions/queries/get-transaction.handler.ts,5,Unresolved participant shape
+@nestjs/cqrs,NEST-CQRS-002,Open,src/application/modules/user/queries/get-user/get-user.handler.ts,5,Unresolved participant shape
+@nestjs/cqrs,NEST-CQRS-002,Open,src/application/modules/user/queries/get-users/get-users.handler.ts,5,Unresolved participant shape
+@nestjs/cqrs,NEST-CQRS-003,Passed,src/application/modules/account/queries/get-account.handler.ts,5,
+@nestjs/cqrs,NEST-CQRS-003,Passed,src/application/modules/statistics/queries/get-statistics.handler.ts,5,
+@nestjs/cqrs,NEST-CQRS-003,Passed,src/application/modules/transactions/commands/create-charge/create-charge.handler.ts,6,
+@nestjs/cqrs,NEST-CQRS-003,Passed,src/application/modules/transactions/commands/create-deposit/create-deposit.handler.ts,6,
+@nestjs/cqrs,NEST-CQRS-003,Passed,src/application/modules/transactions/commands/create-send/create-send.handler.ts,6,
+@nestjs/cqrs,NEST-CQRS-003,Passed,src/application/modules/transactions/queries/get-transaction.handler.ts,5,
+@nestjs/cqrs,NEST-CQRS-003,Passed,src/application/modules/user/queries/get-user/get-user.handler.ts,5,
+@nestjs/cqrs,NEST-CQRS-003,Passed,src/application/modules/user/queries/get-users/get-users.handler.ts,5,
+@nestjs/cqrs,NEST-CQRS-004,Open,src/api/gql/transaction-resolver/transaction-mutation-resolver/transaction-mutation.resolver.ts,16,Unresolved argument of @nestjs/cqrs#CommandBus
+@nestjs/cqrs,NEST-CQRS-004,Open,src/api/gql/transaction-resolver/transaction-mutation-resolver/transaction-mutation.resolver.ts,22,Unresolved argument of @nestjs/cqrs#CommandBus
+@nestjs/cqrs,NEST-CQRS-004,Open,src/api/gql/transaction-resolver/transaction-mutation-resolver/transaction-mutation.resolver.ts,28,Unresolved argument of @nestjs/cqrs#CommandBus
+@nestjs/cqrs,NEST-CQRS-005,Open,src/api/gql/transaction-resolver/transaction-query-resolver/transaction-query.resolver.ts,14,Unresolved argument of @nestjs/cqrs#QueryBus
+@nestjs/cqrs,NEST-CQRS-005,Open,src/api/gql/user-resolver/user.resolver.ts,19,Unresolved argument of @nestjs/cqrs#QueryBus
+@nestjs/cqrs,NEST-CQRS-005,Open,src/api/gql/user-resolver/user.resolver.ts,25,Unresolved argument of @nestjs/cqrs#QueryBus
+@nestjs/cqrs,NEST-CQRS-005,Open,src/api/gql/user-resolver/user.resolver.ts,30,Unresolved argument of @nestjs/cqrs#QueryBus
+@nestjs/cqrs,NEST-CQRS-005,Open,src/api/gql/user-resolver/user.resolver.ts,35,Unresolved argument of @nestjs/cqrs#QueryBus
+@nestjs/core,NEST-CTRL-002,Passed,src/api/rest/internal/internal.controller.ts,4,
+@nestjs/core,NEST-DI-006,Open,src/api/gql/transaction-resolver/transaction-mutation-resolver/transaction-mutation.resolver.ts,11,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/api/gql/transaction-resolver/transaction-query-resolver/transaction-query.resolver.ts,9,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/api/gql/user-resolver/user.resolver.ts,14,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,src/application/modules/account/account.service.ts,11,
+@nestjs/core,NEST-DI-006,Passed,src/application/modules/account/account.service.ts,12,
+@nestjs/core,NEST-DI-006,Passed,src/application/modules/account/queries/get-account.handler.ts,7,
+@nestjs/core,NEST-DI-006,Passed,src/application/modules/statistics/queries/get-statistics.handler.ts,7,
+@nestjs/core,NEST-DI-006,Passed,src/application/modules/statistics/statistics.service.ts,11,
+@nestjs/core,NEST-DI-006,Passed,src/application/modules/transactions/commands/create-charge/create-charge.handler.ts,8,
+@nestjs/core,NEST-DI-006,Passed,src/application/modules/transactions/commands/create-deposit/create-deposit.handler.ts,8,
+@nestjs/core,NEST-DI-006,Passed,src/application/modules/transactions/commands/create-send/create-send.handler.ts,8,
+@nestjs/core,NEST-DI-006,Passed,src/application/modules/transactions/queries/get-transaction.handler.ts,7,
+@nestjs/core,NEST-DI-006,Passed,src/application/modules/transactions/transactions.service.ts,28,
+@nestjs/core,NEST-DI-006,Passed,src/application/modules/transactions/transactions.service.ts,29,
+@nestjs/core,NEST-DI-006,Passed,src/application/modules/transactions/transactions.service.ts,30,
+@nestjs/core,NEST-DI-006,Passed,src/application/modules/transactions/worker/transactions-queue.handler.ts,15,
+@nestjs/core,NEST-DI-006,Open,src/application/modules/transactions/worker/transactions-queue.handler.ts,16,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/application/modules/transactions/worker/transactions-queue.worker.ts,12,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,src/application/modules/transactions/worker/transactions-queue.worker.ts,13,
+@nestjs/core,NEST-DI-006,Passed,src/application/modules/user/queries/get-user/get-user.handler.ts,7,
+@nestjs/core,NEST-DI-006,Passed,src/application/modules/user/queries/get-users/get-users.handler.ts,7,
+@nestjs/core,NEST-DI-006,Passed,src/application/modules/user/user.service.ts,10,
+@nestjs/core,NEST-DI-006,Open,src/infrastructure/repositories/account-cache.repository.ts,14,unavailable value CACHE_MANAGER at src/infrastructure/repositories/account-cache.repository.ts:14
+@nestjs/core,NEST-DI-006,Passed,src/infrastructure/repositories/account.repository.ts,9,
+@nestjs/core,NEST-DI-006,Passed,src/infrastructure/repositories/statistics.repository.ts,8,
+@nestjs/core,NEST-DI-006,Passed,src/infrastructure/repositories/transaction-queue.repository.ts,19,
+@nestjs/core,NEST-DI-006,Passed,src/infrastructure/repositories/transaction-queue.repository.ts,19,
+@nestjs/core,NEST-DI-006,Passed,src/infrastructure/repositories/transactions.repository.ts,16,
+@nestjs/core,NEST-DI-006,Passed,src/infrastructure/repositories/user.repository.ts,8,
+@nestjs/core,NEST-DI-009,Passed,src/api/gql/transaction-resolver/transaction-mutation-resolver/transaction-mutation.resolver.ts,11,
+@nestjs/core,NEST-DI-009,Passed,src/api/gql/transaction-resolver/transaction-query-resolver/transaction-query.resolver.ts,9,
+@nestjs/core,NEST-DI-009,Passed,src/api/gql/user-resolver/user.resolver.ts,14,
+@nestjs/core,NEST-DI-009,Passed,src/application/modules/account/account.service.ts,11,
+@nestjs/core,NEST-DI-009,Passed,src/application/modules/account/account.service.ts,12,
+@nestjs/core,NEST-DI-009,Passed,src/application/modules/account/queries/get-account.handler.ts,7,
+@nestjs/core,NEST-DI-009,Passed,src/application/modules/statistics/queries/get-statistics.handler.ts,7,
+@nestjs/core,NEST-DI-009,Passed,src/application/modules/statistics/statistics.service.ts,11,
+@nestjs/core,NEST-DI-009,Passed,src/application/modules/transactions/commands/create-charge/create-charge.handler.ts,8,
+@nestjs/core,NEST-DI-009,Passed,src/application/modules/transactions/commands/create-deposit/create-deposit.handler.ts,8,
+@nestjs/core,NEST-DI-009,Passed,src/application/modules/transactions/commands/create-send/create-send.handler.ts,8,
+@nestjs/core,NEST-DI-009,Passed,src/application/modules/transactions/queries/get-transaction.handler.ts,7,
+@nestjs/core,NEST-DI-009,Passed,src/application/modules/transactions/transactions.service.ts,28,
+@nestjs/core,NEST-DI-009,Passed,src/application/modules/transactions/transactions.service.ts,29,
+@nestjs/core,NEST-DI-009,Passed,src/application/modules/transactions/transactions.service.ts,30,
+@nestjs/core,NEST-DI-009,Passed,src/application/modules/transactions/worker/transactions-queue.handler.ts,15,
+@nestjs/core,NEST-DI-009,Passed,src/application/modules/transactions/worker/transactions-queue.handler.ts,16,
+@nestjs/core,NEST-DI-009,Passed,src/application/modules/transactions/worker/transactions-queue.worker.ts,12,
+@nestjs/core,NEST-DI-009,Passed,src/application/modules/transactions/worker/transactions-queue.worker.ts,13,
+@nestjs/core,NEST-DI-009,Passed,src/application/modules/user/queries/get-user/get-user.handler.ts,7,
+@nestjs/core,NEST-DI-009,Passed,src/application/modules/user/queries/get-users/get-users.handler.ts,7,
+@nestjs/core,NEST-DI-009,Passed,src/application/modules/user/user.service.ts,10,
+@nestjs/core,NEST-DI-009,Open,src/infrastructure/repositories/account-cache.repository.ts,14,unavailable value CACHE_MANAGER at src/infrastructure/repositories/account-cache.repository.ts:14
+@nestjs/core,NEST-DI-009,Passed,src/infrastructure/repositories/account.repository.ts,9,
+@nestjs/core,NEST-DI-009,Passed,src/infrastructure/repositories/statistics.repository.ts,8,
+@nestjs/core,NEST-DI-009,Passed,src/infrastructure/repositories/transaction-queue.repository.ts,19,
+@nestjs/core,NEST-DI-009,Passed,src/infrastructure/repositories/transaction-queue.repository.ts,19,
+@nestjs/core,NEST-DI-009,Passed,src/infrastructure/repositories/transactions.repository.ts,16,
+@nestjs/core,NEST-DI-009,Passed,src/infrastructure/repositories/user.repository.ts,8,
+@nestjs/event-emitter,NEST-EVENT-001,Passed,src/application/modules/transactions/transactions.service.ts,98,
+@nestjs/core,NEST-GLOBAL-001,Open,src/api/gql/transaction-resolver/transaction-mutation-resolver/transaction-mutation-resolver.module.ts,11,Unresolved shared registration
+@nestjs/core,NEST-GLOBAL-001,Open,src/api/gql/transaction-resolver/transaction-query-resolver/transaction-query-resolver.module.ts,11,Unresolved shared registration
+@nestjs/core,NEST-GLOBAL-001,Open,src/api/gql/user-resolver/user-resolver.module.ts,17,Unresolved shared registration
+@nestjs/core,NEST-GLOBAL-002,Open,src/api/gql/transaction-resolver/transaction-mutation-resolver/transaction-mutation-resolver.module.ts,11,Unresolved shared registration
+@nestjs/core,NEST-GLOBAL-002,Open,src/api/gql/transaction-resolver/transaction-query-resolver/transaction-query-resolver.module.ts,11,Unresolved shared registration
+@nestjs/core,NEST-GLOBAL-002,Open,src/api/gql/user-resolver/user-resolver.module.ts,17,Unresolved shared registration
+@nestjs/core,NEST-GLOBAL-003,Open,src/api/gql/transaction-resolver/transaction-mutation-resolver/transaction-mutation-resolver.module.ts,11,Unresolved shared registration
+@nestjs/core,NEST-GLOBAL-003,Open,src/api/gql/transaction-resolver/transaction-query-resolver/transaction-query-resolver.module.ts,11,Unresolved shared registration
+@nestjs/core,NEST-GLOBAL-003,Open,src/api/gql/user-resolver/user-resolver.module.ts,17,Unresolved shared registration
+@nestjs/graphql,NEST-GQL-004,Passed,src/api/gql/user-resolver/user.resolver.ts,28,
+@nestjs/graphql,NEST-GQL-004,Passed,src/api/gql/user-resolver/user.resolver.ts,33,
+@nestjs/graphql,NEST-GQL-005,Open,src/app.module.ts,17,Unresolved condition argument of @nestjs/graphql#GraphQLModule.forRoot
+@nestjs/core,NEST-MOD-001,Passed,src/api/gql/gql.module.ts,7,
+@nestjs/core,NEST-MOD-001,Passed,src/api/gql/gql.module.ts,8,
+@nestjs/core,NEST-MOD-001,Passed,src/api/gql/transaction-resolver/transaction-mutation-resolver/transaction-mutation-resolver.module.ts,8,
+@nestjs/core,NEST-MOD-001,Passed,src/api/gql/transaction-resolver/transaction-query-resolver/transaction-query-resolver.module.ts,8,
+@nestjs/core,NEST-MOD-001,Passed,src/api/gql/transaction-resolver/transaction-resolver.module.ts,7,
+@nestjs/core,NEST-MOD-001,Passed,src/api/gql/transaction-resolver/transaction-resolver.module.ts,8,
+@nestjs/core,NEST-MOD-001,Passed,src/api/gql/user-resolver/user-resolver.module.ts,11,
+@nestjs/core,NEST-MOD-001,Passed,src/api/gql/user-resolver/user-resolver.module.ts,12,
+@nestjs/core,NEST-MOD-001,Passed,src/api/gql/user-resolver/user-resolver.module.ts,13,
+@nestjs/core,NEST-MOD-001,Open,src/app.module.ts,17,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,src/app.module.ts,25,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,src/app.module.ts,42,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,src/app.module.ts,47,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,src/app.module.ts,48,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,src/app.module.ts,49,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,51,
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,52,
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,56,
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,57,
+@nestjs/core,NEST-MOD-001,Passed,src/application/modules/transactions/transactions.module.ts,15,
+@nestjs/core,NEST-MOD-001,Passed,src/application/modules/transactions/transactions.module.ts,16,
+@nestjs/core,NEST-MOD-001,Open,src/application/modules/transactions/transactions.module.ts,17,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,src/application/modules/transactions/worker/transactions-queue.module.ts,10,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,src/infrastructure/redis/redis.module.ts,13,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,src/api/gql/gql.module.ts,7,
+@nestjs/core,NEST-MOD-002,Passed,src/api/gql/gql.module.ts,8,
+@nestjs/core,NEST-MOD-002,Passed,src/api/gql/transaction-resolver/transaction-mutation-resolver/transaction-mutation-resolver.module.ts,8,
+@nestjs/core,NEST-MOD-002,Passed,src/api/gql/transaction-resolver/transaction-query-resolver/transaction-query-resolver.module.ts,8,
+@nestjs/core,NEST-MOD-002,Passed,src/api/gql/transaction-resolver/transaction-resolver.module.ts,7,
+@nestjs/core,NEST-MOD-002,Passed,src/api/gql/transaction-resolver/transaction-resolver.module.ts,8,
+@nestjs/core,NEST-MOD-002,Passed,src/api/gql/user-resolver/user-resolver.module.ts,11,
+@nestjs/core,NEST-MOD-002,Passed,src/api/gql/user-resolver/user-resolver.module.ts,12,
+@nestjs/core,NEST-MOD-002,Passed,src/api/gql/user-resolver/user-resolver.module.ts,13,
+@nestjs/core,NEST-MOD-002,Open,src/app.module.ts,17,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,src/app.module.ts,25,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,src/app.module.ts,42,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,src/app.module.ts,47,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,src/app.module.ts,48,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,src/app.module.ts,49,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,51,
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,52,
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,56,
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,57,
+@nestjs/core,NEST-MOD-002,Passed,src/application/modules/transactions/transactions.module.ts,15,
+@nestjs/core,NEST-MOD-002,Passed,src/application/modules/transactions/transactions.module.ts,16,
+@nestjs/core,NEST-MOD-002,Open,src/application/modules/transactions/transactions.module.ts,17,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,src/application/modules/transactions/worker/transactions-queue.module.ts,10,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,src/infrastructure/redis/redis.module.ts,13,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,src/api/gql/gql.module.ts,7,
+@nestjs/core,NEST-MOD-003,Passed,src/api/gql/gql.module.ts,8,
+@nestjs/core,NEST-MOD-003,Passed,src/api/gql/transaction-resolver/transaction-mutation-resolver/transaction-mutation-resolver.module.ts,8,
+@nestjs/core,NEST-MOD-003,Passed,src/api/gql/transaction-resolver/transaction-query-resolver/transaction-query-resolver.module.ts,8,
+@nestjs/core,NEST-MOD-003,Passed,src/api/gql/transaction-resolver/transaction-resolver.module.ts,7,
+@nestjs/core,NEST-MOD-003,Passed,src/api/gql/transaction-resolver/transaction-resolver.module.ts,8,
+@nestjs/core,NEST-MOD-003,Passed,src/api/gql/user-resolver/user-resolver.module.ts,11,
+@nestjs/core,NEST-MOD-003,Passed,src/api/gql/user-resolver/user-resolver.module.ts,12,
+@nestjs/core,NEST-MOD-003,Passed,src/api/gql/user-resolver/user-resolver.module.ts,13,
+@nestjs/core,NEST-MOD-003,Open,src/app.module.ts,17,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,src/app.module.ts,25,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,src/app.module.ts,42,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,src/app.module.ts,47,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,src/app.module.ts,48,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,src/app.module.ts,49,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,51,
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,52,
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,56,
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,57,
+@nestjs/core,NEST-MOD-003,Passed,src/application/modules/transactions/transactions.module.ts,15,
+@nestjs/core,NEST-MOD-003,Passed,src/application/modules/transactions/transactions.module.ts,16,
+@nestjs/core,NEST-MOD-003,Open,src/application/modules/transactions/transactions.module.ts,17,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,src/application/modules/transactions/worker/transactions-queue.module.ts,10,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,src/infrastructure/redis/redis.module.ts,13,Unresolved import marker
+@nestjs/core,NEST-MOD-004,Passed,src/api/gql/gql.module.ts,7,
+@nestjs/core,NEST-MOD-004,Passed,src/api/gql/gql.module.ts,8,
+@nestjs/core,NEST-MOD-004,Passed,src/api/gql/transaction-resolver/transaction-mutation-resolver/transaction-mutation-resolver.module.ts,8,
+@nestjs/core,NEST-MOD-004,Passed,src/api/gql/transaction-resolver/transaction-query-resolver/transaction-query-resolver.module.ts,8,
+@nestjs/core,NEST-MOD-004,Passed,src/api/gql/transaction-resolver/transaction-resolver.module.ts,7,
+@nestjs/core,NEST-MOD-004,Passed,src/api/gql/transaction-resolver/transaction-resolver.module.ts,8,
+@nestjs/core,NEST-MOD-004,Passed,src/api/gql/user-resolver/user-resolver.module.ts,11,
+@nestjs/core,NEST-MOD-004,Passed,src/api/gql/user-resolver/user-resolver.module.ts,12,
+@nestjs/core,NEST-MOD-004,Passed,src/api/gql/user-resolver/user-resolver.module.ts,13,
+@nestjs/core,NEST-MOD-004,Open,src/app.module.ts,17,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,src/app.module.ts,25,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,src/app.module.ts,42,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,src/app.module.ts,47,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,src/app.module.ts,48,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,src/app.module.ts,49,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,51,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,52,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,56,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,57,
+@nestjs/core,NEST-MOD-004,Passed,src/application/modules/transactions/transactions.module.ts,15,
+@nestjs/core,NEST-MOD-004,Passed,src/application/modules/transactions/transactions.module.ts,16,
+@nestjs/core,NEST-MOD-004,Open,src/application/modules/transactions/transactions.module.ts,17,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,src/application/modules/transactions/worker/transactions-queue.module.ts,10,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,src/infrastructure/redis/redis.module.ts,13,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,src/api/gql/gql.module.ts,7,
+@nestjs/core,NEST-MOD-005,Passed,src/api/gql/gql.module.ts,8,
+@nestjs/core,NEST-MOD-005,Passed,src/api/gql/transaction-resolver/transaction-mutation-resolver/transaction-mutation-resolver.module.ts,8,
+@nestjs/core,NEST-MOD-005,Passed,src/api/gql/transaction-resolver/transaction-query-resolver/transaction-query-resolver.module.ts,8,
+@nestjs/core,NEST-MOD-005,Passed,src/api/gql/transaction-resolver/transaction-resolver.module.ts,7,
+@nestjs/core,NEST-MOD-005,Passed,src/api/gql/transaction-resolver/transaction-resolver.module.ts,8,
+@nestjs/core,NEST-MOD-005,Passed,src/api/gql/user-resolver/user-resolver.module.ts,11,
+@nestjs/core,NEST-MOD-005,Passed,src/api/gql/user-resolver/user-resolver.module.ts,12,
+@nestjs/core,NEST-MOD-005,Passed,src/api/gql/user-resolver/user-resolver.module.ts,13,
+@nestjs/core,NEST-MOD-005,Open,src/app.module.ts,17,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,src/app.module.ts,25,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,src/app.module.ts,42,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,src/app.module.ts,47,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,src/app.module.ts,48,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,src/app.module.ts,49,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,51,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,52,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,56,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,57,
+@nestjs/core,NEST-MOD-005,Passed,src/application/modules/transactions/transactions.module.ts,15,
+@nestjs/core,NEST-MOD-005,Passed,src/application/modules/transactions/transactions.module.ts,16,
+@nestjs/core,NEST-MOD-005,Open,src/application/modules/transactions/transactions.module.ts,17,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,src/application/modules/transactions/worker/transactions-queue.module.ts,10,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,src/infrastructure/redis/redis.module.ts,13,Unresolved collection entry
+@nestjs/core,NEST-MOD-006,Passed,src/api/gql/transaction-resolver/transaction-mutation-resolver/transaction-mutation-resolver.module.ts,10,
+@nestjs/core,NEST-MOD-006,Passed,src/api/gql/transaction-resolver/transaction-mutation-resolver/transaction-mutation-resolver.module.ts,11,
+@nestjs/core,NEST-MOD-006,Passed,src/api/gql/transaction-resolver/transaction-query-resolver/transaction-query-resolver.module.ts,10,
+@nestjs/core,NEST-MOD-006,Passed,src/api/gql/transaction-resolver/transaction-query-resolver/transaction-query-resolver.module.ts,11,
+@nestjs/core,NEST-MOD-006,Passed,src/api/gql/user-resolver/user-resolver.module.ts,16,
+@nestjs/core,NEST-MOD-006,Passed,src/api/gql/user-resolver/user-resolver.module.ts,17,
+@nestjs/core,NEST-MOD-006,Passed,src/application/modules/account/account.module.ts,9,
+@nestjs/core,NEST-MOD-006,Passed,src/application/modules/account/account.module.ts,10,
+@nestjs/core,NEST-MOD-006,Passed,src/application/modules/account/account.module.ts,11,
+@nestjs/core,NEST-MOD-006,Passed,src/application/modules/account/account.module.ts,12,
+@nestjs/core,NEST-MOD-006,Passed,src/application/modules/statistics/statistics.module.ts,8,
+@nestjs/core,NEST-MOD-006,Passed,src/application/modules/statistics/statistics.module.ts,9,
+@nestjs/core,NEST-MOD-006,Passed,src/application/modules/statistics/statistics.module.ts,10,
+@nestjs/core,NEST-MOD-006,Passed,src/application/modules/transactions/transactions.module.ts,22,
+@nestjs/core,NEST-MOD-006,Passed,src/application/modules/transactions/transactions.module.ts,23,
+@nestjs/core,NEST-MOD-006,Passed,src/application/modules/transactions/transactions.module.ts,24,
+@nestjs/core,NEST-MOD-006,Passed,src/application/modules/transactions/transactions.module.ts,25,
+@nestjs/core,NEST-MOD-006,Passed,src/application/modules/transactions/transactions.module.ts,26,
+@nestjs/core,NEST-MOD-006,Passed,src/application/modules/transactions/transactions.module.ts,27,
+@nestjs/core,NEST-MOD-006,Passed,src/application/modules/transactions/transactions.module.ts,28,
+@nestjs/core,NEST-MOD-006,Passed,src/application/modules/transactions/worker/transactions-queue.module.ts,15,
+@nestjs/core,NEST-MOD-006,Passed,src/application/modules/transactions/worker/transactions-queue.module.ts,16,
+@nestjs/core,NEST-MOD-006,Passed,src/application/modules/transactions/worker/transactions-queue.module.ts,17,
+@nestjs/core,NEST-MOD-006,Passed,src/application/modules/user/user.module.ts,10,
+@nestjs/core,NEST-MOD-006,Passed,src/application/modules/user/user.module.ts,11,
+@nestjs/core,NEST-MOD-006,Passed,src/application/modules/user/user.module.ts,12,
+@nestjs/core,NEST-MOD-006,Passed,src/application/modules/user/user.module.ts,13,
+@nestjs/core,NEST-MOD-006,Passed,src/infrastructure/prisma/prisma.module.ts,6,
+@nestjs/core,NEST-MOD-007,Passed,src/api/rest/rest.module.ts,5,
+@nestjs/core,NEST-MOD-008,Passed,src/application/modules/account/account.module.ts,15,
+@nestjs/core,NEST-MOD-008,Passed,src/application/modules/account/account.module.ts,16,
+@nestjs/core,NEST-MOD-008,Passed,src/application/modules/statistics/statistics.module.ts,13,
+@nestjs/core,NEST-MOD-008,Passed,src/application/modules/transactions/transactions.module.ts,31,
+@nestjs/core,NEST-MOD-008,Passed,src/application/modules/transactions/transactions.module.ts,32,
+@nestjs/core,NEST-MOD-008,Passed,src/application/modules/transactions/transactions.module.ts,33,
+@nestjs/core,NEST-MOD-008,Passed,src/application/modules/transactions/transactions.module.ts,34,
+@nestjs/core,NEST-MOD-008,Passed,src/application/modules/user/user.module.ts,16,
+@nestjs/core,NEST-MOD-008,Passed,src/application/modules/user/user.module.ts,17,
+@nestjs/core,NEST-MOD-008,Passed,src/infrastructure/prisma/prisma.module.ts,7,
+@nestjs/core,NEST-PRV-001,Passed,src/api/gql/transaction-resolver/transaction-mutation-resolver/transaction-mutation-resolver.module.ts,11,
+@nestjs/core,NEST-PRV-001,Passed,src/api/gql/transaction-resolver/transaction-query-resolver/transaction-query-resolver.module.ts,11,
+@nestjs/core,NEST-PRV-001,Passed,src/api/gql/user-resolver/user-resolver.module.ts,17,
+@nestjs/bullmq,NEST-QUEUE-001,Open,src/application/modules/transactions/worker/transactions-queue.handler.ts,7,Unresolved participant shape
+@nestjs/bullmq,NEST-QUEUE-004,Passed,src/application/modules/transactions/worker/transactions-queue.worker.ts,12,
+@nestjs/bullmq,NEST-QUEUE-005,Passed,src/application/modules/transactions/transactions.module.ts,17,
+@nestjs/bullmq,NEST-QUEUE-005,Passed,src/application/modules/transactions/worker/transactions-queue.module.ts,10,
+@nestjs/bullmq,NEST-QUEUE-006,Passed,src/app.module.ts,42,
+@nestjs/core,NEST-RESP-001,Open,src/api/rest/internal/internal.controller.ts,6,Unresolved application route settings
+@nestjs/core,NEST-RESP-002,Open,src/api/rest/internal/internal.controller.ts,6,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-001,Open,src/api/rest/internal/internal.controller.ts,6,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-002,Open,src/api/rest/internal/internal.controller.ts,6,Unresolved application route settings
+@nestjs/schedule,NEST-SCHED-001,Open,src/main.ts,9,Unresolved named registration
+@nestjs/schedule,NEST-SCHED-001,Open,src/main.ts,9,Unresolved named registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/app.module.ts,25,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/app.module.ts,25,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/app.module.ts,25,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-005,Passed,src/api/gql/transaction-resolver/transaction-mutation-resolver/transaction-mutation.resolver.ts,13,
+@nestjs/throttler,NEST-THROTTLE-005,Passed,src/api/gql/transaction-resolver/transaction-mutation-resolver/transaction-mutation.resolver.ts,19,
+@nestjs/throttler,NEST-THROTTLE-005,Passed,src/api/gql/transaction-resolver/transaction-mutation-resolver/transaction-mutation.resolver.ts,25,
+@nestjs/throttler,NEST-THROTTLE-005,Passed,src/api/gql/transaction-resolver/transaction-query-resolver/transaction-query.resolver.ts,11,
+@nestjs/throttler,NEST-THROTTLE-005,Passed,src/api/gql/user-resolver/user.resolver.ts,16,
+@nestjs/throttler,NEST-THROTTLE-005,Passed,src/api/gql/user-resolver/user.resolver.ts,22,
+@nestjs/throttler,NEST-THROTTLE-006,Passed,src/api/gql/transaction-resolver/transaction-mutation-resolver/transaction-mutation.resolver.ts,13,
+@nestjs/throttler,NEST-THROTTLE-006,Passed,src/api/gql/transaction-resolver/transaction-mutation-resolver/transaction-mutation.resolver.ts,19,
+@nestjs/throttler,NEST-THROTTLE-006,Passed,src/api/gql/transaction-resolver/transaction-mutation-resolver/transaction-mutation.resolver.ts,25,
+@nestjs/throttler,NEST-THROTTLE-006,Passed,src/api/gql/transaction-resolver/transaction-query-resolver/transaction-query.resolver.ts,11,
+@nestjs/throttler,NEST-THROTTLE-006,Passed,src/api/gql/user-resolver/user.resolver.ts,16,
+@nestjs/throttler,NEST-THROTTLE-006,Passed,src/api/gql/user-resolver/user.resolver.ts,22,

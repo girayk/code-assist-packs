@@ -6,8 +6,8 @@ The scan reported no problems. 6 of the 68 checks stayed open.
 |---|---|
 | Project | [beyondoss/openapi-react](https://github.com/beyondoss/openapi-react), "Suspenseful React hooks for openapi-fetch." |
 | Commit | [`cb76a2f`](https://github.com/beyondoss/openapi-react/tree/cb76a2ff1e0541f0b17bdc7c6b55e510ed8edc0c) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 13 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 6 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 5 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 1 | It is added in a way that the source does not show completely. |
 | **Total** | **6** | |
 
 <details>
@@ -43,7 +44,7 @@ The following table groups the open checks by the reason that Code Assist record
 | 1 | `OPENAPI-FETCH-005` | [src/client.ts:67](https://github.com/beyondoss/openapi-react/blob/cb76a2ff1e0541f0b17bdc7c6b55e510ed8edc0c/src/client.ts#L67) | Cannot verify openapi-fetch#default fetch |
 | 2 | `OPENAPI-FETCH-006` | [src/client.ts:67](https://github.com/beyondoss/openapi-react/blob/cb76a2ff1e0541f0b17bdc7c6b55e510ed8edc0c/src/client.ts#L67) | Cannot verify openapi-fetch#default bodySerializer |
 | 3 | `OPENAPI-FETCH-007` | [src/client.ts:67](https://github.com/beyondoss/openapi-react/blob/cb76a2ff1e0541f0b17bdc7c6b55e510ed8edc0c/src/client.ts#L67) | Cannot verify openapi-fetch#default querySerializer |
-| 4 | `REACT-006` | [src/client.ts:625](https://github.com/beyondoss/openapi-react/blob/cb76a2ff1e0541f0b17bdc7c6b55e510ed8edc0c/src/client.ts#L625) | Unresolved argument of react#default.use |
+| 4 | `REACT-006` | [src/client.ts:625](https://github.com/beyondoss/openapi-react/blob/cb76a2ff1e0541f0b17bdc7c6b55e510ed8edc0c/src/client.ts#L625) | A condition decides whether react#default.use runs |
 | 5 | `REACT-013` | [src/client.ts:581](https://github.com/beyondoss/openapi-react/blob/cb76a2ff1e0541f0b17bdc7c6b55e510ed8edc0c/src/client.ts#L581) | Unresolved argument of react#default.useSyncExternalStore |
 | 6 | `REACT-014` | [src/client.ts:581](https://github.com/beyondoss/openapi-react/blob/cb76a2ff1e0541f0b17bdc7c6b55e510ed8edc0c/src/client.ts#L581) | Unresolved argument of react#default.useSyncExternalStore |
 
@@ -105,7 +106,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/beyondoss/openapi-react.git

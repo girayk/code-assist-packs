@@ -1,26 +1,26 @@
 # opensendhq/opensend
 
-The scan reported no problems. 1,118 of the 3,737 checks stayed open.
+The scan reported no problems. 1,118 of the 3,735 checks stayed open.
 
 | | |
 |---|---|
 | Project | [opensendhq/opensend](https://github.com/opensendhq/opensend) |
 | Commit | [`78c4311`](https://github.com/opensendhq/opensend/tree/78c4311840fa9bca6987ef13c21f0772e83bd607) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 4,418 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 3,737 checks. A check is one rule applied to one place in the code.
+Code Assist made 3,735 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
-| Passed | 2,594 | The code follows the rule |
+| Passed | 2,592 | The code follows the rule |
 | Open | 1,118 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 25 | The rule does not concern this place or the installed version |
-| **Total** | **3,737** | |
+| **Total** | **3,735** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 1,118 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 1,113 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 5 | It is added in a way that the source does not show completely. |
 | **Total** | **1,118** | |
 
 To see all 1,118 open checks, filter [opensendhq__opensend.csv.gz](opensendhq__opensend.csv.gz) by the outcome `Open`.
@@ -48,7 +49,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `react` | 19.3.1 | 0 | 1,045 | 13 | 0 |
 | `nodemailer` | 10.6.7 | 0 | 22 | 1 | 22 |
 | `jose` | 6.3.1 | 0 | 39 | 3 | 0 |
-| `drizzle-orm` | 0.45.4 | 0 | 22 | 0 | 0 |
+| `drizzle-orm` | 0.45.4 | 0 | 20 | 0 | 0 |
 | `better-auth` | 1.7.30 | 0 | 4 | 2 | 3 |
 | `resend` | 6.44.0 | 0 | 5 | 3 | 0 |
 | `@trpc/server` | 11.36.14 | 0 | 4 | 2 | 0 |
@@ -59,10 +60,10 @@ The following table lists the libraries in this project that have a rule pack.
 | `hono` | 5.0.2 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 4.3.5 | 0 | 0 | 0 | 0 |
 | `vite` | 8.4.2 | 0 | 0 | 0 | 0 |
-| **Total** | | **0** | **2,594** | **1,118** | **25** |
+| **Total** | | **0** | **2,592** | **1,118** | **25** |
 
 <details>
-<summary>Results by rule (72 rules)</summary>
+<summary>Results by rule (71 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
@@ -76,7 +77,6 @@ The following table lists the libraries in this project that have a rule pack.
 | [`DATEFNS-011`](https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/src/parse/index.ts#L361-L389) | 0 | 1 | 0 | 0 |
 | [`DRIZZLE-003`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sqlite-core/table.ts#L189-L199) | 0 | 12 | 0 | 0 |
 | [`DRIZZLE-012`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/query-promise.ts#L27-L34) | 0 | 8 | 0 | 0 |
-| [`DRIZZLE-019`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/dialect.ts#L140-L149) | 0 | 2 | 0 | 0 |
 | [`JOSE-002`](https://github.com/panva/jose/blob/c7c6a996b2eb16f4c9a0ee51ebc50509a25f00eb/src/key/import.ts#L309-L311) | 0 | 1 | 0 | 0 |
 | [`JOSE-006`](https://github.com/panva/jose/blob/c7c6a996b2eb16f4c9a0ee51ebc50509a25f00eb/src/jwks/local.ts#L165-L176) | 0 | 0 | 2 | 0 |
 | [`JOSE-010`](https://github.com/panva/jose/blob/c7c6a996b2eb16f4c9a0ee51ebc50509a25f00eb/src/key/import.ts#L315-L322) | 0 | 0 | 1 | 0 |
@@ -155,7 +155,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/opensendhq/opensend.git

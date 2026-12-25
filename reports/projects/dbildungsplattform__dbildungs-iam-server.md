@@ -6,8 +6,8 @@ The scan reported no problems. 216 of the 4,388 checks stayed open.
 |---|---|
 | Project | [dbildungsplattform/dbildungs-iam-server](https://github.com/dbildungsplattform/dbildungs-iam-server) |
 | Commit | [`61745e6`](https://github.com/dbildungsplattform/dbildungs-iam-server/tree/61745e6e32200cd340ca9c1512024fac0148ded2) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 1,646 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 216 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 213 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 3 | It is added in a way that the source does not show completely. |
 | **Total** | **216** | |
 
 <details>
@@ -253,9 +254,9 @@ The following table groups the open checks by the reason that Code Assist record
 | 211 | `MIKRO-013` | [src/modules/rolle/repo/rolle.repo.ts:269](https://github.com/dbildungsplattform/dbildungs-iam-server/blob/61745e6e32200cd340ca9c1512024fac0148ded2/src/modules/rolle/repo/rolle.repo.ts#L269) | Cannot verify @mikro-orm/postgresql#EntityManager fields, exclude |
 | 212 | `MIKRO-014` | [src/modules/person/persistence/person.repository.ts:351](https://github.com/dbildungsplattform/dbildungs-iam-server/blob/61745e6e32200cd340ca9c1512024fac0148ded2/src/modules/person/persistence/person.repository.ts#L351) | Cannot verify @mikro-orm/postgresql#EntityManager orderBy |
 | 213 | `MIKRO-014` | [src/modules/personenkontext/persistence/dbiam-personenkontext.repo.ts:394](https://github.com/dbildungsplattform/dbildungs-iam-server/blob/61745e6e32200cd340ca9c1512024fac0148ded2/src/modules/personenkontext/persistence/dbiam-personenkontext.repo.ts#L394) | Cannot verify @mikro-orm/postgresql#EntityManager orderBy |
-| 214 | `SUPERTEST-007` | [src/modules/authentication/api/authentication.controller.integration-spec.ts:252](https://github.com/dbildungsplattform/dbildungs-iam-server/blob/61745e6e32200cd340ca9c1512024fac0148ded2/src/modules/authentication/api/authentication.controller.integration-spec.ts#L252) | Unresolved argument of supertest#default.agent |
-| 215 | `SUPERTEST-009` | [src/modules/authentication/api/authentication.controller.integration-spec.ts:252](https://github.com/dbildungsplattform/dbildungs-iam-server/blob/61745e6e32200cd340ca9c1512024fac0148ded2/src/modules/authentication/api/authentication.controller.integration-spec.ts#L252) | Unresolved argument of supertest#default.agent |
-| 216 | `SUPERTEST-009` | [src/modules/authentication/api/authentication.controller.integration-spec.ts:252](https://github.com/dbildungsplattform/dbildungs-iam-server/blob/61745e6e32200cd340ca9c1512024fac0148ded2/src/modules/authentication/api/authentication.controller.integration-spec.ts#L252) | Unresolved argument of supertest#default.agent |
+| 214 | `SUPERTEST-007` | [src/modules/authentication/api/authentication.controller.integration-spec.ts:252](https://github.com/dbildungsplattform/dbildungs-iam-server/blob/61745e6e32200cd340ca9c1512024fac0148ded2/src/modules/authentication/api/authentication.controller.integration-spec.ts#L252) | A condition decides whether supertest#default.agent runs |
+| 215 | `SUPERTEST-009` | [src/modules/authentication/api/authentication.controller.integration-spec.ts:252](https://github.com/dbildungsplattform/dbildungs-iam-server/blob/61745e6e32200cd340ca9c1512024fac0148ded2/src/modules/authentication/api/authentication.controller.integration-spec.ts#L252) | A condition decides whether supertest#default.agent runs |
+| 216 | `SUPERTEST-009` | [src/modules/authentication/api/authentication.controller.integration-spec.ts:252](https://github.com/dbildungsplattform/dbildungs-iam-server/blob/61745e6e32200cd340ca9c1512024fac0148ded2/src/modules/authentication/api/authentication.controller.integration-spec.ts#L252) | A condition decides whether supertest#default.agent runs |
 
 </details>
 
@@ -393,7 +394,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/dbildungsplattform/dbildungs-iam-server.git

@@ -6,8 +6,8 @@ The scan reported no problems. 2 of the 132 checks stayed open.
 |---|---|
 | Project | [AwesomeNiko/kafka-trail](https://github.com/AwesomeNiko/kafka-trail), "A Node.js library for managing Kafka messages and BullMQ jobs" |
 | Commit | [`9683ca8`](https://github.com/AwesomeNiko/kafka-trail/tree/9683ca855c8845bc119c36b5e4229b5c99e7a7e7) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 58 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 2 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 1 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 1 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | **Total** | **2** | |
 
 <details>
@@ -40,7 +41,7 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `BULLMQ-002` | [src/bullmq/index.ts:157](https://github.com/AwesomeNiko/kafka-trail/blob/9683ca855c8845bc119c36b5e4229b5c99e7a7e7/src/bullmq/index.ts#L157) | Unresolved argument of bullmq#Queue |
+| 1 | `BULLMQ-002` | [src/bullmq/index.ts:157](https://github.com/AwesomeNiko/kafka-trail/blob/9683ca855c8845bc119c36b5e4229b5c99e7a7e7/src/bullmq/index.ts#L157) | A condition decides whether bullmq#Queue runs |
 | 2 | `BULLMQ-003` | [src/bullmq/index.ts:115](https://github.com/AwesomeNiko/kafka-trail/blob/9683ca855c8845bc119c36b5e4229b5c99e7a7e7/src/bullmq/index.ts#L115) | Unresolved argument of bullmq#Worker |
 
 </details>
@@ -90,7 +91,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/AwesomeNiko/kafka-trail.git

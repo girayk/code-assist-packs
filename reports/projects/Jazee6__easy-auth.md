@@ -1,26 +1,26 @@
 # Jazee6/easy-auth
 
-The scan reported no problems. 167 of the 424 checks stayed open.
+The scan reported no problems. 167 of the 423 checks stayed open.
 
 | | |
 |---|---|
 | Project | [Jazee6/easy-auth](https://github.com/Jazee6/easy-auth) |
 | Commit | [`4c5b3de`](https://github.com/Jazee6/easy-auth/tree/4c5b3de55ebf884a036a0ec8b20c301cb538b7bc) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 203 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 424 checks. A check is one rule applied to one place in the code.
+Code Assist made 423 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
-| Passed | 255 | The code follows the rule |
+| Passed | 253 | The code follows the rule |
 | Open | 167 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 2 | The rule does not concern this place or the installed version |
-| **Total** | **424** | |
+| Not applicable | 3 | The rule does not concern this place or the installed version |
+| **Total** | **423** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 167 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 150 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 17 | It is added in a way that the source does not show completely. |
 | **Total** | **167** | |
 
 <details>
@@ -41,31 +42,31 @@ The following table groups the open checks by the reason that Code Assist record
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
 | 1 | `BETTER-AUTH-004` | [src/lib/auth-factory.ts:181](https://github.com/Jazee6/easy-auth/blob/4c5b3de55ebf884a036a0ec8b20c301cb538b7bc/src/lib/auth-factory.ts#L181) | Cannot verify better-auth#betterAuth secret |
-| 2 | `DATEFNS-008` | [src/components/security-activity.tsx:50](https://github.com/Jazee6/easy-auth/blob/4c5b3de55ebf884a036a0ec8b20c301cb538b7bc/src/components/security-activity.tsx#L50) | Unresolved argument of date-fns#format |
+| 2 | `DATEFNS-008` | [src/components/security-activity.tsx:50](https://github.com/Jazee6/easy-auth/blob/4c5b3de55ebf884a036a0ec8b20c301cb538b7bc/src/components/security-activity.tsx#L50) | A condition decides whether date-fns#format runs |
 | 3 | `JOSE-006` | [src/lib/auth.integration.test.ts:718](https://github.com/Jazee6/easy-auth/blob/4c5b3de55ebf884a036a0ec8b20c301cb538b7bc/src/lib/auth.integration.test.ts#L718) | Cannot verify jose#createLocalJWKSet keys |
 | 4 | `JOSE-006` | [src/lib/auth.integration.test.ts:1213](https://github.com/Jazee6/easy-auth/blob/4c5b3de55ebf884a036a0ec8b20c301cb538b7bc/src/lib/auth.integration.test.ts#L1213) | Cannot verify jose#createLocalJWKSet keys |
-| 5 | `JOSE-007` | [fixtures/reference-client/server.ts:109](https://github.com/Jazee6/easy-auth/blob/4c5b3de55ebf884a036a0ec8b20c301cb538b7bc/fixtures/reference-client/server.ts#L109) | Cannot verify jose#createRemoteJWKSet timeoutDuration |
-| 6 | `JOSE-009` | [fixtures/reference-client/server.ts:109](https://github.com/Jazee6/easy-auth/blob/4c5b3de55ebf884a036a0ec8b20c301cb538b7bc/fixtures/reference-client/server.ts#L109) | Unresolved argument of jose#createRemoteJWKSet |
-| 7 | `REACT-001` | [src/lib/email-service.ts:35](https://github.com/Jazee6/easy-auth/blob/4c5b3de55ebf884a036a0ec8b20c301cb538b7bc/src/lib/email-service.ts#L35) | Unresolved argument of react#createElement |
+| 5 | `JOSE-007` | [fixtures/reference-client/server.ts:109](https://github.com/Jazee6/easy-auth/blob/4c5b3de55ebf884a036a0ec8b20c301cb538b7bc/fixtures/reference-client/server.ts#L109) | A condition decides whether jose#createRemoteJWKSet runs |
+| 6 | `JOSE-009` | [fixtures/reference-client/server.ts:109](https://github.com/Jazee6/easy-auth/blob/4c5b3de55ebf884a036a0ec8b20c301cb538b7bc/fixtures/reference-client/server.ts#L109) | A condition decides whether jose#createRemoteJWKSet runs |
+| 7 | `REACT-001` | [src/lib/email-service.ts:35](https://github.com/Jazee6/easy-auth/blob/4c5b3de55ebf884a036a0ec8b20c301cb538b7bc/src/lib/email-service.ts#L35) | A condition decides whether react#createElement runs |
 | 8 | `RESEND-004` | [src/lib/email-service.ts:50](https://github.com/Jazee6/easy-auth/blob/4c5b3de55ebf884a036a0ec8b20c301cb538b7bc/src/lib/email-service.ts#L50) | Unresolved argument of resend#Resend |
 | 9 | `RESEND-005` | [src/lib/email-service.ts:54](https://github.com/Jazee6/easy-auth/blob/4c5b3de55ebf884a036a0ec8b20c301cb538b7bc/src/lib/email-service.ts#L54) | Cannot verify resend#Resend idempotencyKey |
-| 10 | `TQ-FORM-016` | [src/components/oauth-client-dialog.tsx:391](https://github.com/Jazee6/easy-auth/blob/4c5b3de55ebf884a036a0ec8b20c301cb538b7bc/src/components/oauth-client-dialog.tsx#L391) | Cannot verify @tanstack/react-form#useForm dontUpdateMeta, dontValidate, dontRunListeners |
-| 11 | `TQ-FORM-016` | [src/components/oauth-client-dialog.tsx:392](https://github.com/Jazee6/easy-auth/blob/4c5b3de55ebf884a036a0ec8b20c301cb538b7bc/src/components/oauth-client-dialog.tsx#L392) | Cannot verify @tanstack/react-form#useForm dontUpdateMeta, dontValidate, dontRunListeners |
-| 12 | `TQ-FORM-016` | [src/components/passkey-settings.tsx:201](https://github.com/Jazee6/easy-auth/blob/4c5b3de55ebf884a036a0ec8b20c301cb538b7bc/src/components/passkey-settings.tsx#L201) | Cannot verify @tanstack/react-form#useForm dontUpdateMeta, dontValidate, dontRunListeners |
+| 10 | `TQ-FORM-016` | [src/components/oauth-client-dialog.tsx:391](https://github.com/Jazee6/easy-auth/blob/4c5b3de55ebf884a036a0ec8b20c301cb538b7bc/src/components/oauth-client-dialog.tsx#L391) | A condition decides whether @tanstack/react-form#useForm runs |
+| 11 | `TQ-FORM-016` | [src/components/oauth-client-dialog.tsx:392](https://github.com/Jazee6/easy-auth/blob/4c5b3de55ebf884a036a0ec8b20c301cb538b7bc/src/components/oauth-client-dialog.tsx#L392) | A condition decides whether @tanstack/react-form#useForm runs |
+| 12 | `TQ-FORM-016` | [src/components/passkey-settings.tsx:201](https://github.com/Jazee6/easy-auth/blob/4c5b3de55ebf884a036a0ec8b20c301cb538b7bc/src/components/passkey-settings.tsx#L201) | A condition decides whether @tanstack/react-form#useForm runs |
 | 13 | `TQ-ROUTER-004` | [src/router.tsx:11](https://github.com/Jazee6/easy-auth/blob/4c5b3de55ebf884a036a0ec8b20c301cb538b7bc/src/router.tsx#L11) | Cannot verify @tanstack/react-router#createRouter routeTree |
-| 14 | `TQ-ROUTER-008` | [src/routes/\_account/route.tsx:32](https://github.com/Jazee6/easy-auth/blob/4c5b3de55ebf884a036a0ec8b20c301cb538b7bc/src/routes/_account/route.tsx#L32) | Unresolved argument of @tanstack/react-router#redirect |
-| 15 | `TQ-ROUTER-008` | [src/routes/login.tsx:31](https://github.com/Jazee6/easy-auth/blob/4c5b3de55ebf884a036a0ec8b20c301cb538b7bc/src/routes/login.tsx#L31) | Unresolved argument of @tanstack/react-router#redirect |
-| 16 | `TQ-ROUTER-008` | [src/routes/signup.tsx:17](https://github.com/Jazee6/easy-auth/blob/4c5b3de55ebf884a036a0ec8b20c301cb538b7bc/src/routes/signup.tsx#L17) | Unresolved argument of @tanstack/react-router#redirect |
-| 17 | `TQ-ROUTER-008` | [src/routes/verify-email.tsx:28](https://github.com/Jazee6/easy-auth/blob/4c5b3de55ebf884a036a0ec8b20c301cb538b7bc/src/routes/verify-email.tsx#L28) | Unresolved argument of @tanstack/react-router#redirect |
+| 14 | `TQ-ROUTER-008` | [src/routes/\_account/route.tsx:32](https://github.com/Jazee6/easy-auth/blob/4c5b3de55ebf884a036a0ec8b20c301cb538b7bc/src/routes/_account/route.tsx#L32) | A condition decides whether @tanstack/react-router#redirect runs |
+| 15 | `TQ-ROUTER-008` | [src/routes/login.tsx:31](https://github.com/Jazee6/easy-auth/blob/4c5b3de55ebf884a036a0ec8b20c301cb538b7bc/src/routes/login.tsx#L31) | A condition decides whether @tanstack/react-router#redirect runs |
+| 16 | `TQ-ROUTER-008` | [src/routes/signup.tsx:17](https://github.com/Jazee6/easy-auth/blob/4c5b3de55ebf884a036a0ec8b20c301cb538b7bc/src/routes/signup.tsx#L17) | A condition decides whether @tanstack/react-router#redirect runs |
+| 17 | `TQ-ROUTER-008` | [src/routes/verify-email.tsx:28](https://github.com/Jazee6/easy-auth/blob/4c5b3de55ebf884a036a0ec8b20c301cb538b7bc/src/routes/verify-email.tsx#L28) | A condition decides whether @tanstack/react-router#redirect runs |
 | 18 | `TQ-TABLE-002` | [src/components/data-table.tsx:30](https://github.com/Jazee6/easy-auth/blob/4c5b3de55ebf884a036a0ec8b20c301cb538b7bc/src/components/data-table.tsx#L30) | Cannot verify @tanstack/react-table#useTable features |
-| 19 | `VALIBOT-006` | [src/components/ban-account-action.tsx:53](https://github.com/Jazee6/easy-auth/blob/4c5b3de55ebf884a036a0ec8b20c301cb538b7bc/src/components/ban-account-action.tsx#L53) | Cannot verify valibot#safeParse ~run |
+| 19 | `VALIBOT-006` | [src/components/ban-account-action.tsx:53](https://github.com/Jazee6/easy-auth/blob/4c5b3de55ebf884a036a0ec8b20c301cb538b7bc/src/components/ban-account-action.tsx#L53) | A condition decides whether valibot#safeParse runs |
 | 20 | `VALIBOT-006` | [src/lib/account-security.test.ts:16](https://github.com/Jazee6/easy-auth/blob/4c5b3de55ebf884a036a0ec8b20c301cb538b7bc/src/lib/account-security.test.ts#L16) | Cannot verify valibot#safeParse ~run |
 | 21 | `VALIBOT-006` | [src/lib/account-security.test.ts:17](https://github.com/Jazee6/easy-auth/blob/4c5b3de55ebf884a036a0ec8b20c301cb538b7bc/src/lib/account-security.test.ts#L17) | Cannot verify valibot#safeParse ~run |
 | 22 | `VALIBOT-006` | [src/lib/account-security.test.ts:18](https://github.com/Jazee6/easy-auth/blob/4c5b3de55ebf884a036a0ec8b20c301cb538b7bc/src/lib/account-security.test.ts#L18) | Cannot verify valibot#safeParse ~run |
 | 23 | `VALIBOT-006` | [src/lib/account-security.test.ts:19](https://github.com/Jazee6/easy-auth/blob/4c5b3de55ebf884a036a0ec8b20c301cb538b7bc/src/lib/account-security.test.ts#L19) | Cannot verify valibot#safeParse ~run |
-| 24 | `VALIBOT-006` | [src/lib/admin-security-plugin.ts:193](https://github.com/Jazee6/easy-auth/blob/4c5b3de55ebf884a036a0ec8b20c301cb538b7bc/src/lib/admin-security-plugin.ts#L193) | Cannot verify valibot#safeParse ~run |
-| 25 | `VALIBOT-006` | [src/lib/admin-security-plugin.ts:212](https://github.com/Jazee6/easy-auth/blob/4c5b3de55ebf884a036a0ec8b20c301cb538b7bc/src/lib/admin-security-plugin.ts#L212) | Cannot verify valibot#safeParse ~run |
-| 26 | `VALIBOT-006` | [src/lib/admin-security-plugin.ts:238](https://github.com/Jazee6/easy-auth/blob/4c5b3de55ebf884a036a0ec8b20c301cb538b7bc/src/lib/admin-security-plugin.ts#L238) | Cannot verify valibot#safeParse ~run |
+| 24 | `VALIBOT-006` | [src/lib/admin-security-plugin.ts:193](https://github.com/Jazee6/easy-auth/blob/4c5b3de55ebf884a036a0ec8b20c301cb538b7bc/src/lib/admin-security-plugin.ts#L193) | A condition decides whether valibot#safeParse runs |
+| 25 | `VALIBOT-006` | [src/lib/admin-security-plugin.ts:212](https://github.com/Jazee6/easy-auth/blob/4c5b3de55ebf884a036a0ec8b20c301cb538b7bc/src/lib/admin-security-plugin.ts#L212) | A condition decides whether valibot#safeParse runs |
+| 26 | `VALIBOT-006` | [src/lib/admin-security-plugin.ts:238](https://github.com/Jazee6/easy-auth/blob/4c5b3de55ebf884a036a0ec8b20c301cb538b7bc/src/lib/admin-security-plugin.ts#L238) | A condition decides whether valibot#safeParse runs |
 | 27 | `VALIBOT-006` | [src/lib/admin-security.test.ts:19](https://github.com/Jazee6/easy-auth/blob/4c5b3de55ebf884a036a0ec8b20c301cb538b7bc/src/lib/admin-security.test.ts#L19) | Cannot verify valibot#parse ~run |
 | 28 | `VALIBOT-006` | [src/lib/admin-security.test.ts:28](https://github.com/Jazee6/easy-auth/blob/4c5b3de55ebf884a036a0ec8b20c301cb538b7bc/src/lib/admin-security.test.ts#L28) | Cannot verify valibot#parse ~run |
 | 29 | `VALIBOT-006` | [src/lib/admin-security.test.ts:42](https://github.com/Jazee6/easy-auth/blob/4c5b3de55ebf884a036a0ec8b20c301cb538b7bc/src/lib/admin-security.test.ts#L42) | Cannot verify valibot#safeParse ~run |
@@ -104,8 +105,8 @@ The following table groups the open checks by the reason that Code Assist record
 | 62 | `VALIBOT-006` | [src/lib/auth-policy.test.ts:310](https://github.com/Jazee6/easy-auth/blob/4c5b3de55ebf884a036a0ec8b20c301cb538b7bc/src/lib/auth-policy.test.ts#L310) | Cannot verify valibot#safeParse ~run |
 | 63 | `VALIBOT-006` | [src/lib/auth-policy.test.ts:316](https://github.com/Jazee6/easy-auth/blob/4c5b3de55ebf884a036a0ec8b20c301cb538b7bc/src/lib/auth-policy.test.ts#L316) | Cannot verify valibot#safeParse ~run |
 | 64 | `VALIBOT-006` | [src/lib/auth-policy.test.ts:322](https://github.com/Jazee6/easy-auth/blob/4c5b3de55ebf884a036a0ec8b20c301cb538b7bc/src/lib/auth-policy.test.ts#L322) | Cannot verify valibot#safeParse ~run |
-| 65 | `VALIBOT-006` | [src/lib/auth-policy.ts:418](https://github.com/Jazee6/easy-auth/blob/4c5b3de55ebf884a036a0ec8b20c301cb538b7bc/src/lib/auth-policy.ts#L418) | Cannot verify valibot#safeParse ~run |
-| 66 | `VALIBOT-006` | [src/lib/auth-policy.ts:426](https://github.com/Jazee6/easy-auth/blob/4c5b3de55ebf884a036a0ec8b20c301cb538b7bc/src/lib/auth-policy.ts#L426) | Cannot verify valibot#safeParse ~run |
+| 65 | `VALIBOT-006` | [src/lib/auth-policy.ts:418](https://github.com/Jazee6/easy-auth/blob/4c5b3de55ebf884a036a0ec8b20c301cb538b7bc/src/lib/auth-policy.ts#L418) | A condition decides whether valibot#safeParse runs |
+| 66 | `VALIBOT-006` | [src/lib/auth-policy.ts:426](https://github.com/Jazee6/easy-auth/blob/4c5b3de55ebf884a036a0ec8b20c301cb538b7bc/src/lib/auth-policy.ts#L426) | A condition decides whether valibot#safeParse runs |
 | 67 | `VALIBOT-006` | [src/lib/auth-server.ts:63](https://github.com/Jazee6/easy-auth/blob/4c5b3de55ebf884a036a0ec8b20c301cb538b7bc/src/lib/auth-server.ts#L63) | Cannot verify valibot#parse ~run |
 | 68 | `VALIBOT-006` | [src/lib/oauth-policy.test.ts:39](https://github.com/Jazee6/easy-auth/blob/4c5b3de55ebf884a036a0ec8b20c301cb538b7bc/src/lib/oauth-policy.test.ts#L39) | Cannot verify valibot#safeParse ~run |
 | 69 | `VALIBOT-006` | [src/lib/oauth-policy.test.ts:50](https://github.com/Jazee6/easy-auth/blob/4c5b3de55ebf884a036a0ec8b20c301cb538b7bc/src/lib/oauth-policy.test.ts#L50) | Cannot verify valibot#safeParse ~run |
@@ -219,11 +220,11 @@ The following table lists the libraries in this project that have a rule pack.
 | `valibot` | 1.5.0 | 0 | 48 | 149 | 0 |
 | `@tanstack/react-router` | 1.170.40 | 0 | 60 | 5 | 0 |
 | `react` | 19.3.0 | 0 | 53 | 1 | 0 |
-| `drizzle-orm` | 0.45.3 | 0 | 46 | 0 | 0 |
+| `drizzle-orm` | 0.45.3 | 0 | 45 | 0 | 0 |
 | `@tanstack/react-form` | 1.33.5 | 0 | 32 | 3 | 0 |
 | `jose` | 6.2.10 | 0 | 3 | 4 | 0 |
 | `@tanstack/react-table` | 9.2.4 | 0 | 5 | 1 | 0 |
-| `@vitejs/plugin-react` | 6.1.1 | 0 | 5 | 0 | 1 |
+| `@vitejs/plugin-react` | 6.1.1 | 0 | 4 | 0 | 2 |
 | `better-auth` | 1.7.6 | 0 | 1 | 1 | 1 |
 | `resend` | 6.30.0 | 0 | 1 | 2 | 0 |
 | `@tanstack/react-query` | 5.104.0 | 0 | 1 | 0 | 0 |
@@ -231,10 +232,10 @@ The following table lists the libraries in this project that have a rule pack.
 | `react-dom` | 19.3.0 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 4.3.3 | 0 | 0 | 0 | 0 |
 | `vite` | 8.3.1 | 0 | 0 | 0 | 0 |
-| **Total** | | **0** | **255** | **167** | **2** |
+| **Total** | | **0** | **253** | **167** | **3** |
 
 <details>
-<summary>Results by rule (59 rules)</summary>
+<summary>Results by rule (58 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
@@ -246,7 +247,6 @@ The following table lists the libraries in this project that have a rule pack.
 | [`DRIZZLE-004`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/relations.ts#L508-L518) | 0 | 11 | 0 | 0 |
 | [`DRIZZLE-012`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/query-promise.ts#L27-L34) | 0 | 16 | 0 | 0 |
 | [`DRIZZLE-018`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/insert.ts#L84-L90) | 0 | 1 | 0 | 0 |
-| [`DRIZZLE-019`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/dialect.ts#L140-L149) | 0 | 1 | 0 | 0 |
 | [`JOSE-006`](https://github.com/panva/jose/blob/c7c6a996b2eb16f4c9a0ee51ebc50509a25f00eb/src/jwks/local.ts#L165-L176) | 0 | 0 | 2 | 0 |
 | [`JOSE-007`](https://github.com/panva/jose/blob/c7c6a996b2eb16f4c9a0ee51ebc50509a25f00eb/src/jwks/remote.ts#L439-L445) | 0 | 0 | 1 | 0 |
 | [`JOSE-009`](https://github.com/panva/jose/blob/c7c6a996b2eb16f4c9a0ee51ebc50509a25f00eb/src/jwks/remote.ts#L432-L436) | 0 | 0 | 1 | 0 |
@@ -294,7 +294,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`VITE-REACT-002`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L117-L119) | 0 | 1 | 0 | 0 |
 | [`VITE-REACT-003`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L500-L501) | 0 | 1 | 0 | 0 |
 | [`VITE-REACT-004`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L233-L234) | 0 | 1 | 0 | 0 |
-| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 1 | 0 | 0 |
+| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 0 | 0 | 1 |
 | [`VITE-REACT-006`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L353-L361) | 0 | 1 | 0 | 0 |
 | [`VITE-REACT-007`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L118-L146) | 0 | 0 | 0 | 1 |
 
@@ -314,7 +314,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Jazee6/easy-auth.git

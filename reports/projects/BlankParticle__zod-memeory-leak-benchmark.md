@@ -6,8 +6,8 @@ The scan reported no problems. 13 of the 13 checks stayed open.
 |---|---|
 | Project | [BlankParticle/zod-memeory-leak-benchmark](https://github.com/BlankParticle/zod-memeory-leak-benchmark) |
 | Commit | [`c106b22`](https://github.com/BlankParticle/zod-memeory-leak-benchmark/tree/c106b2230a92553ba6ecaeeb5c83dd3bed0e2e8f) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 3 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 13 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 12 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 1 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | **Total** | **13** | |
 
 <details>
@@ -41,18 +42,18 @@ The following table groups the open checks by the reason that Code Assist record
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
 | 1 | `VALIBOT-006` | [src/valibot.ts:4](https://github.com/BlankParticle/zod-memeory-leak-benchmark/blob/c106b2230a92553ba6ecaeeb5c83dd3bed0e2e8f/src/valibot.ts#L4) | Cannot verify valibot#parse ~run |
-| 2 | `VALIBOT-007` | [src/valibot.ts:11](https://github.com/BlankParticle/zod-memeory-leak-benchmark/blob/c106b2230a92553ba6ecaeeb5c83dd3bed0e2e8f/src/valibot.ts#L11) | Cannot verify valibot#pipe ~run |
-| 3 | `VALIBOT-007` | [src/valibot.ts:27](https://github.com/BlankParticle/zod-memeory-leak-benchmark/blob/c106b2230a92553ba6ecaeeb5c83dd3bed0e2e8f/src/valibot.ts#L27) | Cannot verify valibot#pipe ~run |
-| 4 | `VALIBOT-008` | [src/valibot.ts:11](https://github.com/BlankParticle/zod-memeory-leak-benchmark/blob/c106b2230a92553ba6ecaeeb5c83dd3bed0e2e8f/src/valibot.ts#L11) | Unresolved argument of valibot#pipe |
-| 5 | `VALIBOT-008` | [src/valibot.ts:27](https://github.com/BlankParticle/zod-memeory-leak-benchmark/blob/c106b2230a92553ba6ecaeeb5c83dd3bed0e2e8f/src/valibot.ts#L27) | Unresolved argument of valibot#pipe |
-| 6 | `VALIBOT-016` | [src/valibot.ts:12](https://github.com/BlankParticle/zod-memeory-leak-benchmark/blob/c106b2230a92553ba6ecaeeb5c83dd3bed0e2e8f/src/valibot.ts#L12) | Unresolved argument of valibot#object |
-| 7 | `VALIBOT-016` | [src/valibot.ts:28](https://github.com/BlankParticle/zod-memeory-leak-benchmark/blob/c106b2230a92553ba6ecaeeb5c83dd3bed0e2e8f/src/valibot.ts#L28) | Unresolved argument of valibot#object |
-| 8 | `ZOD-028` | [src/zod.ts:11](https://github.com/BlankParticle/zod-memeory-leak-benchmark/blob/c106b2230a92553ba6ecaeeb5c83dd3bed0e2e8f/src/zod.ts#L11) | Unresolved argument of zod/v4#z.object |
-| 9 | `ZOD-028` | [src/zod.ts:26](https://github.com/BlankParticle/zod-memeory-leak-benchmark/blob/c106b2230a92553ba6ecaeeb5c83dd3bed0e2e8f/src/zod.ts#L26) | Unresolved argument of zod/v4#z.object |
-| 10 | `ZOD-056` | [src/zod.ts:13](https://github.com/BlankParticle/zod-memeory-leak-benchmark/blob/c106b2230a92553ba6ecaeeb5c83dd3bed0e2e8f/src/zod.ts#L13) | Cannot verify zod/v4#z.string errorMap, invalid_type_error, required_error |
-| 11 | `ZOD-056` | [src/zod.ts:14](https://github.com/BlankParticle/zod-memeory-leak-benchmark/blob/c106b2230a92553ba6ecaeeb5c83dd3bed0e2e8f/src/zod.ts#L14) | Cannot verify zod/v4#z.number errorMap, invalid_type_error, required_error |
-| 12 | `ZOD-056` | [src/zod.ts:28](https://github.com/BlankParticle/zod-memeory-leak-benchmark/blob/c106b2230a92553ba6ecaeeb5c83dd3bed0e2e8f/src/zod.ts#L28) | Cannot verify zod/v4#z.string errorMap, invalid_type_error, required_error |
-| 13 | `ZOD-056` | [src/zod.ts:29](https://github.com/BlankParticle/zod-memeory-leak-benchmark/blob/c106b2230a92553ba6ecaeeb5c83dd3bed0e2e8f/src/zod.ts#L29) | Cannot verify zod/v4#z.number errorMap, invalid_type_error, required_error |
+| 2 | `VALIBOT-007` | [src/valibot.ts:11](https://github.com/BlankParticle/zod-memeory-leak-benchmark/blob/c106b2230a92553ba6ecaeeb5c83dd3bed0e2e8f/src/valibot.ts#L11) | A condition decides whether valibot#pipe runs |
+| 3 | `VALIBOT-007` | [src/valibot.ts:27](https://github.com/BlankParticle/zod-memeory-leak-benchmark/blob/c106b2230a92553ba6ecaeeb5c83dd3bed0e2e8f/src/valibot.ts#L27) | A condition decides whether valibot#pipe runs |
+| 4 | `VALIBOT-008` | [src/valibot.ts:11](https://github.com/BlankParticle/zod-memeory-leak-benchmark/blob/c106b2230a92553ba6ecaeeb5c83dd3bed0e2e8f/src/valibot.ts#L11) | A condition decides whether valibot#pipe runs |
+| 5 | `VALIBOT-008` | [src/valibot.ts:27](https://github.com/BlankParticle/zod-memeory-leak-benchmark/blob/c106b2230a92553ba6ecaeeb5c83dd3bed0e2e8f/src/valibot.ts#L27) | A condition decides whether valibot#pipe runs |
+| 6 | `VALIBOT-016` | [src/valibot.ts:12](https://github.com/BlankParticle/zod-memeory-leak-benchmark/blob/c106b2230a92553ba6ecaeeb5c83dd3bed0e2e8f/src/valibot.ts#L12) | A condition decides whether valibot#object runs |
+| 7 | `VALIBOT-016` | [src/valibot.ts:28](https://github.com/BlankParticle/zod-memeory-leak-benchmark/blob/c106b2230a92553ba6ecaeeb5c83dd3bed0e2e8f/src/valibot.ts#L28) | A condition decides whether valibot#object runs |
+| 8 | `ZOD-028` | [src/zod.ts:11](https://github.com/BlankParticle/zod-memeory-leak-benchmark/blob/c106b2230a92553ba6ecaeeb5c83dd3bed0e2e8f/src/zod.ts#L11) | A condition decides whether zod/v4#z.object runs |
+| 9 | `ZOD-028` | [src/zod.ts:26](https://github.com/BlankParticle/zod-memeory-leak-benchmark/blob/c106b2230a92553ba6ecaeeb5c83dd3bed0e2e8f/src/zod.ts#L26) | A condition decides whether zod/v4#z.object runs |
+| 10 | `ZOD-056` | [src/zod.ts:13](https://github.com/BlankParticle/zod-memeory-leak-benchmark/blob/c106b2230a92553ba6ecaeeb5c83dd3bed0e2e8f/src/zod.ts#L13) | A condition decides whether zod/v4#z.string runs |
+| 11 | `ZOD-056` | [src/zod.ts:14](https://github.com/BlankParticle/zod-memeory-leak-benchmark/blob/c106b2230a92553ba6ecaeeb5c83dd3bed0e2e8f/src/zod.ts#L14) | A condition decides whether zod/v4#z.number runs |
+| 12 | `ZOD-056` | [src/zod.ts:28](https://github.com/BlankParticle/zod-memeory-leak-benchmark/blob/c106b2230a92553ba6ecaeeb5c83dd3bed0e2e8f/src/zod.ts#L28) | A condition decides whether zod/v4#z.string runs |
+| 13 | `ZOD-056` | [src/zod.ts:29](https://github.com/BlankParticle/zod-memeory-leak-benchmark/blob/c106b2230a92553ba6ecaeeb5c83dd3bed0e2e8f/src/zod.ts#L29) | A condition decides whether zod/v4#z.number runs |
 
 </details>
 
@@ -93,7 +94,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/BlankParticle/zod-memeory-leak-benchmark.git

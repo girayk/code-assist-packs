@@ -1102,9 +1102,9 @@ nodemailer,NODEMAILER-009,Not applicable,src/notifications/channels/email.channe
 nodemailer,NODEMAILER-010,Not applicable,src/notifications/channels/email.channel.ts,88,
 openai,OPENAI-001,Passed,package.json,1,
 openai,OPENAI-002,Passed,src/ai-assistant/providers/openai.provider.ts,29,
-openai,OPENAI-002,Open,src/ai-assistant/services/llm-provider.service.ts,40,Unresolved argument of openai#default
+openai,OPENAI-002,Open,src/ai-assistant/services/llm-provider.service.ts,40,A condition decides whether openai#default runs
 openai,OPENAI-003,Passed,src/ai-assistant/providers/openai.provider.ts,29,
-openai,OPENAI-003,Open,src/ai-assistant/services/llm-provider.service.ts,40,Cannot verify openai#default httpAgent
+openai,OPENAI-003,Open,src/ai-assistant/services/llm-provider.service.ts,40,A condition decides whether openai#default runs
 openai,OPENAI-006,Open,src/ai-assistant/providers/openai.provider.ts,38,Cannot verify openai#default timeout
 openai,OPENAI-006,Open,src/ai-assistant/providers/openai.provider.ts,62,Cannot verify openai#default timeout
 passport,PASSPORT-001,Passed,package.json,1,
@@ -1126,8 +1126,8 @@ rxjs,RXJS-006,Passed,src/notifications/channels/webhook.channel.ts,132,
 rxjs,RXJS-007,Passed,src/realtime/realtime-stream.controller.spec.ts,92,
 rxjs,RXJS-007,Passed,src/realtime/realtime-stream.controller.spec.ts,104,
 rxjs,RXJS-008,Passed,src/abuse-signals/abuse-signal.interceptor.spec.ts,447,
-rxjs,RXJS-008,Open,src/abuse-signals/abuse-signal.interceptor.ts,106,Unresolved argument of rxjs#throwError
-rxjs,RXJS-008,Open,src/abuse-signals/abuse-signal.interceptor.ts,119,Unresolved argument of rxjs#throwError
+rxjs,RXJS-008,Open,src/abuse-signals/abuse-signal.interceptor.ts,106,A condition decides whether rxjs#throwError runs
+rxjs,RXJS-008,Open,src/abuse-signals/abuse-signal.interceptor.ts,119,A condition decides whether rxjs#throwError runs
 rxjs,RXJS-008,Passed,src/ai-assistant/controllers/ai-stream.controller.spec.ts,132,
 rxjs,RXJS-008,Passed,src/audit/interceptors/audit-logging.interceptor.spec.ts,56,
 rxjs,RXJS-008,Passed,src/common/interceptors/redact-error.interceptor.spec.ts,60,
@@ -2194,9 +2194,9 @@ typeorm,TYPEORM-009,Open,src/notifications/services/notification.service.ts,211,
 typeorm,TYPEORM-009,Open,src/notifications/services/notifications.service.ts,136,Unresolved argument of typeorm#Repository
 typeorm,TYPEORM-009,Open,src/notifications/services/template.service.ts,109,Unresolved argument of typeorm#Repository
 typeorm,TYPEORM-009,Open,src/operations/outbox-operations.source.ts,59,Unresolved argument of typeorm#Repository
-typeorm,TYPEORM-009,Open,src/scripts/seed-ai-knowledge-base.ts,99,Unresolved argument of typeorm#DataSource.getRepository
-typeorm,TYPEORM-009,Open,src/scripts/seed.ts,44,Unresolved argument of typeorm#DataSource.getRepository
-typeorm,TYPEORM-009,Open,src/scripts/seed.ts,45,Unresolved argument of typeorm#DataSource.getRepository
+typeorm,TYPEORM-009,Open,src/scripts/seed-ai-knowledge-base.ts,99,A condition decides whether typeorm#DataSource.getRepository runs
+typeorm,TYPEORM-009,Open,src/scripts/seed.ts,44,A condition decides whether typeorm#DataSource.getRepository runs
+typeorm,TYPEORM-009,Open,src/scripts/seed.ts,45,A condition decides whether typeorm#DataSource.getRepository runs
 typeorm,TYPEORM-009,Open,src/staking/project-stake.service.ts,257,Unresolved argument of typeorm#Repository
 typeorm,TYPEORM-009,Open,src/support/support.service.ts,204,Unresolved argument of typeorm#Repository
 typeorm,TYPEORM-009,Open,src/support/support.service.ts,294,Unresolved argument of typeorm#Repository

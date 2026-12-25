@@ -6,8 +6,8 @@ The scan reported no problems. 14 of the 555 checks stayed open.
 |---|---|
 | Project | [nitrojs/nitro](https://github.com/nitrojs/nitro), "Build and Deploy Universal JavaScript Servers" |
 | Commit | [`5b1a0e0`](https://github.com/nitrojs/nitro/tree/5b1a0e03d6498d8dfe64c4acdb2965af9a97a184) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 1,260 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 14 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 11 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 3 | It is added in a way that the source does not show completely. |
 | **Total** | **14** | |
 
 <details>
@@ -43,9 +44,9 @@ The following table groups the open checks by the reason that Code Assist record
 | 1 | `FASTIFY-014` | [examples/fastify/server.node.ts:5](https://github.com/nitrojs/nitro/blob/5b1a0e03d6498d8dfe64c4acdb2965af9a97a184/examples/fastify/server.node.ts#L5) | Cannot verify fastify#default handlerTimeout |
 | 2 | `FASTIFY-016` | [examples/fastify/server.node.ts:5](https://github.com/nitrojs/nitro/blob/5b1a0e03d6498d8dfe64c4acdb2965af9a97a184/examples/fastify/server.node.ts#L5) | Cannot verify fastify#default bodyLimit |
 | 3 | `FASTIFY-021` | [examples/fastify/server.node.ts:5](https://github.com/nitrojs/nitro/blob/5b1a0e03d6498d8dfe64c4acdb2965af9a97a184/examples/fastify/server.node.ts#L5) | Cannot verify fastify#default schema.body |
-| 4 | `REACT-DOM-001` | [examples/vite-rsc/app/framework/entry.browser.tsx:75](https://github.com/nitrojs/nitro/blob/5b1a0e03d6498d8dfe64c4acdb2965af9a97a184/examples/vite-rsc/app/framework/entry.browser.tsx#L75) | Unresolved argument of react-dom/client#createRoot |
-| 5 | `REACT-DOM-001` | [examples/vite-ssr-tsr-react/src/main.tsx:21](https://github.com/nitrojs/nitro/blob/5b1a0e03d6498d8dfe64c4acdb2965af9a97a184/examples/vite-ssr-tsr-react/src/main.tsx#L21) | Unresolved argument of react-dom/client#default.createRoot |
-| 6 | `REACT-DOM-002` | [examples/vite-rsc/app/framework/entry.browser.tsx:77](https://github.com/nitrojs/nitro/blob/5b1a0e03d6498d8dfe64c4acdb2965af9a97a184/examples/vite-rsc/app/framework/entry.browser.tsx#L77) | Unresolved argument of react-dom/client#hydrateRoot |
+| 4 | `REACT-DOM-001` | [examples/vite-rsc/app/framework/entry.browser.tsx:75](https://github.com/nitrojs/nitro/blob/5b1a0e03d6498d8dfe64c4acdb2965af9a97a184/examples/vite-rsc/app/framework/entry.browser.tsx#L75) | A condition decides whether react-dom/client#createRoot runs |
+| 5 | `REACT-DOM-001` | [examples/vite-ssr-tsr-react/src/main.tsx:21](https://github.com/nitrojs/nitro/blob/5b1a0e03d6498d8dfe64c4acdb2965af9a97a184/examples/vite-ssr-tsr-react/src/main.tsx#L21) | A condition decides whether react-dom/client#default.createRoot runs |
+| 6 | `REACT-DOM-002` | [examples/vite-rsc/app/framework/entry.browser.tsx:77](https://github.com/nitrojs/nitro/blob/5b1a0e03d6498d8dfe64c4acdb2965af9a97a184/examples/vite-rsc/app/framework/entry.browser.tsx#L77) | A condition decides whether react-dom/client#hydrateRoot runs |
 | 7 | `TQ-ROUTER-004` | [examples/rsbuild-ssr-tss-react/src/router.tsx:5](https://github.com/nitrojs/nitro/blob/5b1a0e03d6498d8dfe64c4acdb2965af9a97a184/examples/rsbuild-ssr-tss-react/src/router.tsx#L5) | Cannot verify @tanstack/react-router#createRouter routeTree |
 | 8 | `TQ-ROUTER-004` | [examples/vite-ssr-tsr-react/src/main.tsx:9](https://github.com/nitrojs/nitro/blob/5b1a0e03d6498d8dfe64c4acdb2965af9a97a184/examples/vite-ssr-tsr-react/src/main.tsx#L9) | Cannot verify @tanstack/react-router#createRouter routeTree |
 | 9 | `TQ-ROUTER-004` | [examples/vite-ssr-tss-react/src/router.tsx:5](https://github.com/nitrojs/nitro/blob/5b1a0e03d6498d8dfe64c4acdb2965af9a97a184/examples/vite-ssr-tss-react/src/router.tsx#L5) | Cannot verify @tanstack/react-router#createRouter routeTree |
@@ -146,7 +147,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/nitrojs/nitro.git

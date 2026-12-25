@@ -6,8 +6,8 @@ The scan reported no problems. 226 of the 15,009 checks stayed open.
 |---|---|
 | Project | [Blockchains/Agentic-Economy](https://github.com/Blockchains/Agentic-Economy) |
 | Commit | [`ac2cd91`](https://github.com/Blockchains/Agentic-Economy/tree/ac2cd91187a55b63f6c53744a95b9060f342cda4) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 4,088 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -17,9 +17,9 @@ Code Assist made 15,009 checks. A check is one rule applied to one place in the 
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
-| Passed | 10,823 | The code follows the rule |
+| Passed | 10,822 | The code follows the rule |
 | Open | 226 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 3,960 | The rule does not concern this place or the installed version |
+| Not applicable | 3,961 | The rule does not concern this place or the installed version |
 | **Total** | **15,009** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 226 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 197 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 29 | It is added in a way that the source does not show completely. |
 | **Total** | **226** | |
 
 <details>
@@ -50,15 +51,15 @@ The following table groups the open checks by the reason that Code Assist record
 | 8 | `AI-SDK-009` | [tests/unit/chat/model-cost-hooks.test.ts:243](https://github.com/Blockchains/Agentic-Economy/blob/ac2cd91187a55b63f6c53744a95b9060f342cda4/tests/unit/chat/model-cost-hooks.test.ts#L243) | Cannot verify ai#streamText prompt, messages |
 | 9 | `OPENAPI-FETCH-011` | [src/modules/capability-supply/internal/route-transport-http-json.ts:499](https://github.com/Blockchains/Agentic-Economy/blob/ac2cd91187a55b63f6c53744a95b9060f342cda4/src/modules/capability-supply/internal/route-transport-http-json.ts#L499) | Unresolved argument of openapi-fetch#serializePrimitiveParam |
 | 10 | `OPENAPI-FETCH-011` | [src/modules/capability-supply/internal/route-transport-http-json.ts:606](https://github.com/Blockchains/Agentic-Economy/blob/ac2cd91187a55b63f6c53744a95b9060f342cda4/src/modules/capability-supply/internal/route-transport-http-json.ts#L606) | Unresolved argument of openapi-fetch#serializePrimitiveParam |
-| 11 | `REACT-001` | [convex/moneyDocumentRender.ts:202](https://github.com/Blockchains/Agentic-Economy/blob/ac2cd91187a55b63f6c53744a95b9060f342cda4/convex/moneyDocumentRender.ts#L202) | Unresolved argument of react#createElement |
-| 12 | `REACT-001` | [convex/moneyDocumentRender.ts:202](https://github.com/Blockchains/Agentic-Economy/blob/ac2cd91187a55b63f6c53744a95b9060f342cda4/convex/moneyDocumentRender.ts#L202) | Unresolved argument of react#createElement |
-| 13 | `REACT-001` | [convex/moneyDocumentRender.ts:203](https://github.com/Blockchains/Agentic-Economy/blob/ac2cd91187a55b63f6c53744a95b9060f342cda4/convex/moneyDocumentRender.ts#L203) | Unresolved argument of react#createElement |
-| 14 | `REACT-001` | [convex/moneyDocumentRender.ts:207](https://github.com/Blockchains/Agentic-Economy/blob/ac2cd91187a55b63f6c53744a95b9060f342cda4/convex/moneyDocumentRender.ts#L207) | Unresolved argument of react#createElement |
-| 15 | `REACT-001` | [convex/moneyDocumentRender.ts:207](https://github.com/Blockchains/Agentic-Economy/blob/ac2cd91187a55b63f6c53744a95b9060f342cda4/convex/moneyDocumentRender.ts#L207) | Unresolved argument of react#createElement |
-| 16 | `REACT-001` | [convex/moneyDocumentRender.ts:208](https://github.com/Blockchains/Agentic-Economy/blob/ac2cd91187a55b63f6c53744a95b9060f342cda4/convex/moneyDocumentRender.ts#L208) | Unresolved argument of react#createElement |
-| 17 | `REACT-001` | [convex/moneyDocumentRender.ts:228](https://github.com/Blockchains/Agentic-Economy/blob/ac2cd91187a55b63f6c53744a95b9060f342cda4/convex/moneyDocumentRender.ts#L228) | Unresolved argument of react#createElement |
-| 18 | `REACT-001` | [src/components/ae/shared/tool-input-form/AeToolInputForm.tsx:36](https://github.com/Blockchains/Agentic-Economy/blob/ac2cd91187a55b63f6c53744a95b9060f342cda4/src/components/ae/shared/tool-input-form/AeToolInputForm.tsx#L36) | Unresolved argument of react#createElement |
-| 19 | `REACT-001` | [src/components/ae/shared/tool-input-form/AeToolInputWidgets.tsx:172](https://github.com/Blockchains/Agentic-Economy/blob/ac2cd91187a55b63f6c53744a95b9060f342cda4/src/components/ae/shared/tool-input-form/AeToolInputWidgets.tsx#L172) | Unresolved argument of react#createElement |
+| 11 | `REACT-001` | [convex/moneyDocumentRender.ts:202](https://github.com/Blockchains/Agentic-Economy/blob/ac2cd91187a55b63f6c53744a95b9060f342cda4/convex/moneyDocumentRender.ts#L202) | A condition decides whether react#createElement runs |
+| 12 | `REACT-001` | [convex/moneyDocumentRender.ts:202](https://github.com/Blockchains/Agentic-Economy/blob/ac2cd91187a55b63f6c53744a95b9060f342cda4/convex/moneyDocumentRender.ts#L202) | A condition decides whether react#createElement runs |
+| 13 | `REACT-001` | [convex/moneyDocumentRender.ts:203](https://github.com/Blockchains/Agentic-Economy/blob/ac2cd91187a55b63f6c53744a95b9060f342cda4/convex/moneyDocumentRender.ts#L203) | A condition decides whether react#createElement runs |
+| 14 | `REACT-001` | [convex/moneyDocumentRender.ts:207](https://github.com/Blockchains/Agentic-Economy/blob/ac2cd91187a55b63f6c53744a95b9060f342cda4/convex/moneyDocumentRender.ts#L207) | A condition decides whether react#createElement runs |
+| 15 | `REACT-001` | [convex/moneyDocumentRender.ts:207](https://github.com/Blockchains/Agentic-Economy/blob/ac2cd91187a55b63f6c53744a95b9060f342cda4/convex/moneyDocumentRender.ts#L207) | A condition decides whether react#createElement runs |
+| 16 | `REACT-001` | [convex/moneyDocumentRender.ts:208](https://github.com/Blockchains/Agentic-Economy/blob/ac2cd91187a55b63f6c53744a95b9060f342cda4/convex/moneyDocumentRender.ts#L208) | A condition decides whether react#createElement runs |
+| 17 | `REACT-001` | [convex/moneyDocumentRender.ts:228](https://github.com/Blockchains/Agentic-Economy/blob/ac2cd91187a55b63f6c53744a95b9060f342cda4/convex/moneyDocumentRender.ts#L228) | A condition decides whether react#createElement runs |
+| 18 | `REACT-001` | [src/components/ae/shared/tool-input-form/AeToolInputForm.tsx:36](https://github.com/Blockchains/Agentic-Economy/blob/ac2cd91187a55b63f6c53744a95b9060f342cda4/src/components/ae/shared/tool-input-form/AeToolInputForm.tsx#L36) | A condition decides whether react#createElement runs |
+| 19 | `REACT-001` | [src/components/ae/shared/tool-input-form/AeToolInputWidgets.tsx:172](https://github.com/Blockchains/Agentic-Economy/blob/ac2cd91187a55b63f6c53744a95b9060f342cda4/src/components/ae/shared/tool-input-form/AeToolInputWidgets.tsx#L172) | A condition decides whether react#createElement runs |
 | 20 | `REACT-001` | [tests/unit/routes/call-status-route.test.tsx:95](https://github.com/Blockchains/Agentic-Economy/blob/ac2cd91187a55b63f6c53744a95b9060f342cda4/tests/unit/routes/call-status-route.test.tsx#L95) | Unresolved argument of react#createElement |
 | 21 | `REACT-001` | [tests/unit/routes/call-status-route.test.tsx:604](https://github.com/Blockchains/Agentic-Economy/blob/ac2cd91187a55b63f6c53744a95b9060f342cda4/tests/unit/routes/call-status-route.test.tsx#L604) | Unresolved argument of react#createElement |
 | 22 | `REACT-001` | [tests/unit/routes/call-status-route.test.tsx:609](https://github.com/Blockchains/Agentic-Economy/blob/ac2cd91187a55b63f6c53744a95b9060f342cda4/tests/unit/routes/call-status-route.test.tsx#L609) | Unresolved argument of react#createElement |
@@ -66,8 +67,8 @@ The following table groups the open checks by the reason that Code Assist record
 | 24 | `REACT-001` | [tests/unit/routes/call-status-route.test.tsx:864](https://github.com/Blockchains/Agentic-Economy/blob/ac2cd91187a55b63f6c53744a95b9060f342cda4/tests/unit/routes/call-status-route.test.tsx#L864) | Unresolved argument of react#createElement |
 | 25 | `REACT-001` | [tests/unit/routes/funding-return-route.test.tsx:59](https://github.com/Blockchains/Agentic-Economy/blob/ac2cd91187a55b63f6c53744a95b9060f342cda4/tests/unit/routes/funding-return-route.test.tsx#L59) | Unresolved argument of react#createElement |
 | 26 | `REACT-001` | [tests/unit/routes/funding-return-route.test.tsx:190](https://github.com/Blockchains/Agentic-Economy/blob/ac2cd91187a55b63f6c53744a95b9060f342cda4/tests/unit/routes/funding-return-route.test.tsx#L190) | Unresolved argument of react#createElement |
-| 27 | `REACT-002` | [src/components/ae/shared/action-link/AeActionLink.tsx:86](https://github.com/Blockchains/Agentic-Economy/blob/ac2cd91187a55b63f6c53744a95b9060f342cda4/src/components/ae/shared/action-link/AeActionLink.tsx#L86) | Unresolved argument of react#cloneElement |
-| 28 | `REACT-002` | [src/components/ae/website/AeSiteButton.tsx:54](https://github.com/Blockchains/Agentic-Economy/blob/ac2cd91187a55b63f6c53744a95b9060f342cda4/src/components/ae/website/AeSiteButton.tsx#L54) | Unresolved argument of react#cloneElement |
+| 27 | `REACT-002` | [src/components/ae/shared/action-link/AeActionLink.tsx:86](https://github.com/Blockchains/Agentic-Economy/blob/ac2cd91187a55b63f6c53744a95b9060f342cda4/src/components/ae/shared/action-link/AeActionLink.tsx#L86) | A condition decides whether react#cloneElement runs |
+| 28 | `REACT-002` | [src/components/ae/website/AeSiteButton.tsx:54](https://github.com/Blockchains/Agentic-Economy/blob/ac2cd91187a55b63f6c53744a95b9060f342cda4/src/components/ae/website/AeSiteButton.tsx#L54) | A condition decides whether react#cloneElement runs |
 | 29 | `REACT-005` | [src/components/ae/layout/AeNavigationSafetyContext.tsx:28](https://github.com/Blockchains/Agentic-Economy/blob/ac2cd91187a55b63f6c53744a95b9060f342cda4/src/components/ae/layout/AeNavigationSafetyContext.tsx#L28) | Unresolved argument of react#useContext |
 | 30 | `REACT-005` | [src/components/ae/layout/AeNavigationSafetyContext.tsx:29](https://github.com/Blockchains/Agentic-Economy/blob/ac2cd91187a55b63f6c53744a95b9060f342cda4/src/components/ae/layout/AeNavigationSafetyContext.tsx#L29) | Unresolved argument of react#useContext |
 | 31 | `REACT-006` | [src/components/ae/layout/OperatorChromeContext.tsx:45](https://github.com/Blockchains/Agentic-Economy/blob/ac2cd91187a55b63f6c53744a95b9060f342cda4/src/components/ae/layout/OperatorChromeContext.tsx#L45) | Unresolved argument of react#use |
@@ -75,16 +76,16 @@ The following table groups the open checks by the reason that Code Assist record
 | 33 | `REACT-014` | [src/components/ai-elements/code-block.tsx:394](https://github.com/Blockchains/Agentic-Economy/blob/ac2cd91187a55b63f6c53744a95b9060f342cda4/src/components/ai-elements/code-block.tsx#L394) | Unresolved argument of react#useSyncExternalStore |
 | 34 | `REACT-016` | [src/components/ae/market/AeMarketPage.tsx:78](https://github.com/Blockchains/Agentic-Economy/blob/ac2cd91187a55b63f6c53744a95b9060f342cda4/src/components/ae/market/AeMarketPage.tsx#L78) | Unresolved argument of react#useEffect |
 | 35 | `REACT-016` | [src/components/arc/line-chart/line-chart.tsx:274](https://github.com/Blockchains/Agentic-Economy/blob/ac2cd91187a55b63f6c53744a95b9060f342cda4/src/components/arc/line-chart/line-chart.tsx#L274) | Unresolved argument of react#useLayoutEffect |
-| 36 | `REACT-019` | [src/components/ae/website/AeSiteButton.tsx:50](https://github.com/Blockchains/Agentic-Economy/blob/ac2cd91187a55b63f6c53744a95b9060f342cda4/src/components/ae/website/AeSiteButton.tsx#L50) | Unresolved argument of react#Children.only |
-| 37 | `REACT-DOM-003` | [src/components/ae/chat/SharedChat.tsx:125](https://github.com/Blockchains/Agentic-Economy/blob/ac2cd91187a55b63f6c53744a95b9060f342cda4/src/components/ae/chat/SharedChat.tsx#L125) | Unresolved argument of react-dom#createPortal |
-| 38 | `REACT-DOM-003` | [src/components/ae/chat/chat-session/components/ChatHeader.tsx:86](https://github.com/Blockchains/Agentic-Economy/blob/ac2cd91187a55b63f6c53744a95b9060f342cda4/src/components/ae/chat/chat-session/components/ChatHeader.tsx#L86) | Unresolved argument of react-dom#createPortal |
+| 36 | `REACT-019` | [src/components/ae/website/AeSiteButton.tsx:50](https://github.com/Blockchains/Agentic-Economy/blob/ac2cd91187a55b63f6c53744a95b9060f342cda4/src/components/ae/website/AeSiteButton.tsx#L50) | A condition decides whether react#Children.only runs |
+| 37 | `REACT-DOM-003` | [src/components/ae/chat/SharedChat.tsx:125](https://github.com/Blockchains/Agentic-Economy/blob/ac2cd91187a55b63f6c53744a95b9060f342cda4/src/components/ae/chat/SharedChat.tsx#L125) | A condition decides whether react-dom#createPortal runs |
+| 38 | `REACT-DOM-003` | [src/components/ae/chat/chat-session/components/ChatHeader.tsx:86](https://github.com/Blockchains/Agentic-Economy/blob/ac2cd91187a55b63f6c53744a95b9060f342cda4/src/components/ae/chat/chat-session/components/ChatHeader.tsx#L86) | A condition decides whether react-dom#createPortal runs |
 | 39 | `TQ-ROUTER-001` | [tests/unit/market/public-detail-cache.test.tsx:24](https://github.com/Blockchains/Agentic-Economy/blob/ac2cd91187a55b63f6c53744a95b9060f342cda4/tests/unit/market/public-detail-cache.test.tsx#L24) | Unresolved argument of @tanstack/react-router#createRoute |
 | 40 | `TQ-ROUTER-001` | [tests/unit/market/x402-directory-page.test.tsx:75](https://github.com/Blockchains/Agentic-Economy/blob/ac2cd91187a55b63f6c53744a95b9060f342cda4/tests/unit/market/x402-directory-page.test.tsx#L75) | Unresolved argument of @tanstack/react-router#createRoute |
-| 41 | `TQ-ROUTER-001` | [tests/unit/market/x402-directory-page.test.tsx:83](https://github.com/Blockchains/Agentic-Economy/blob/ac2cd91187a55b63f6c53744a95b9060f342cda4/tests/unit/market/x402-directory-page.test.tsx#L83) | Unresolved argument of @tanstack/react-router#createRoute |
+| 41 | `TQ-ROUTER-001` | [tests/unit/market/x402-directory-page.test.tsx:83](https://github.com/Blockchains/Agentic-Economy/blob/ac2cd91187a55b63f6c53744a95b9060f342cda4/tests/unit/market/x402-directory-page.test.tsx#L83) | A condition decides whether @tanstack/react-router#createRoute runs |
 | 42 | `TQ-ROUTER-002` | [tests/unit/market/x402-directory-page.test.tsx:75](https://github.com/Blockchains/Agentic-Economy/blob/ac2cd91187a55b63f6c53744a95b9060f342cda4/tests/unit/market/x402-directory-page.test.tsx#L75) | Unresolved argument of @tanstack/react-router#createRoute |
-| 43 | `TQ-ROUTER-002` | [tests/unit/market/x402-directory-page.test.tsx:83](https://github.com/Blockchains/Agentic-Economy/blob/ac2cd91187a55b63f6c53744a95b9060f342cda4/tests/unit/market/x402-directory-page.test.tsx#L83) | Unresolved argument of @tanstack/react-router#createRoute |
+| 43 | `TQ-ROUTER-002` | [tests/unit/market/x402-directory-page.test.tsx:83](https://github.com/Blockchains/Agentic-Economy/blob/ac2cd91187a55b63f6c53744a95b9060f342cda4/tests/unit/market/x402-directory-page.test.tsx#L83) | A condition decides whether @tanstack/react-router#createRoute runs |
 | 44 | `TQ-ROUTER-003` | [tests/unit/market/x402-directory-page.test.tsx:75](https://github.com/Blockchains/Agentic-Economy/blob/ac2cd91187a55b63f6c53744a95b9060f342cda4/tests/unit/market/x402-directory-page.test.tsx#L75) | Unresolved argument of @tanstack/react-router#createRoute |
-| 45 | `TQ-ROUTER-003` | [tests/unit/market/x402-directory-page.test.tsx:83](https://github.com/Blockchains/Agentic-Economy/blob/ac2cd91187a55b63f6c53744a95b9060f342cda4/tests/unit/market/x402-directory-page.test.tsx#L83) | Unresolved argument of @tanstack/react-router#createRoute |
+| 45 | `TQ-ROUTER-003` | [tests/unit/market/x402-directory-page.test.tsx:83](https://github.com/Blockchains/Agentic-Economy/blob/ac2cd91187a55b63f6c53744a95b9060f342cda4/tests/unit/market/x402-directory-page.test.tsx#L83) | A condition decides whether @tanstack/react-router#createRoute runs |
 | 46 | `TQ-ROUTER-004` | [packages/docs/src/router.tsx:6](https://github.com/Blockchains/Agentic-Economy/blob/ac2cd91187a55b63f6c53744a95b9060f342cda4/packages/docs/src/router.tsx#L6) | Cannot verify @tanstack/react-router#createRouter routeTree |
 | 47 | `TQ-ROUTER-004` | [src/router.tsx:8](https://github.com/Blockchains/Agentic-Economy/blob/ac2cd91187a55b63f6c53744a95b9060f342cda4/src/router.tsx#L8) | Cannot verify @tanstack/react-router#createRouter routeTree |
 | 48 | `TQ-ROUTER-004` | [tests/unit/admin-console/arc-metrics-loading.test.tsx:27](https://github.com/Blockchains/Agentic-Economy/blob/ac2cd91187a55b63f6c53744a95b9060f342cda4/tests/unit/admin-console/arc-metrics-loading.test.tsx#L27) | Cannot verify @tanstack/react-router#createRouter routeTree |
@@ -236,18 +237,18 @@ The following table groups the open checks by the reason that Code Assist record
 | 194 | `TQ-ROUTER-005` | [tests/unit/ui/provider-same-route-navigation.test.tsx:18](https://github.com/Blockchains/Agentic-Economy/blob/ac2cd91187a55b63f6c53744a95b9060f342cda4/tests/unit/ui/provider-same-route-navigation.test.tsx#L18) | Cannot verify @tanstack/react-router#RouterProvider router |
 | 195 | `TQ-ROUTER-005` | [tests/unit/ui/supply-funnel-harness.tsx:327](https://github.com/Blockchains/Agentic-Economy/blob/ac2cd91187a55b63f6c53744a95b9060f342cda4/tests/unit/ui/supply-funnel-harness.tsx#L327) | Cannot verify @tanstack/react-router#RouterContextProvider router |
 | 196 | `TQ-ROUTER-005` | [tests/unit/ui/ui-state.test.tsx:76](https://github.com/Blockchains/Agentic-Economy/blob/ac2cd91187a55b63f6c53744a95b9060f342cda4/tests/unit/ui/ui-state.test.tsx#L76) | Cannot verify @tanstack/react-router#RouterContextProvider router |
-| 197 | `TQ-ROUTER-008` | [packages/docs/src/start.ts:25](https://github.com/Blockchains/Agentic-Economy/blob/ac2cd91187a55b63f6c53744a95b9060f342cda4/packages/docs/src/start.ts#L25) | Unresolved argument of @tanstack/react-router#redirect |
-| 198 | `TQ-ROUTER-008` | [src/routes/\_operator/owner.operations.new.tsx:19](https://github.com/Blockchains/Agentic-Economy/blob/ac2cd91187a55b63f6c53744a95b9060f342cda4/src/routes/_operator/owner.operations.new.tsx#L19) | Unresolved argument of @tanstack/react-router#redirect |
-| 199 | `TQ-ROUTER-008` | [src/routes/\_operator/owner.supply.connections.oauth.callback.tsx:39](https://github.com/Blockchains/Agentic-Economy/blob/ac2cd91187a55b63f6c53744a95b9060f342cda4/src/routes/_operator/owner.supply.connections.oauth.callback.tsx#L39) | Unresolved argument of @tanstack/react-router#redirect |
-| 200 | `TQ-ROUTER-008` | [src/routes/tools.$providerHost.$slug.tsx:42](https://github.com/Blockchains/Agentic-Economy/blob/ac2cd91187a55b63f6c53744a95b9060f342cda4/src/routes/tools.%24providerHost.%24slug.tsx#L42) | Unresolved argument of @tanstack/react-router#redirect |
-| 201 | `TQ-ROUTER-008` | [src/routes/tools.$toolRef.tsx:28](https://github.com/Blockchains/Agentic-Economy/blob/ac2cd91187a55b63f6c53744a95b9060f342cda4/src/routes/tools.%24toolRef.tsx#L28) | Unresolved argument of @tanstack/react-router#redirect |
-| 202 | `TQ-ROUTER-009` | [src/routes/$slug.tsx:34](https://github.com/Blockchains/Agentic-Economy/blob/ac2cd91187a55b63f6c53744a95b9060f342cda4/src/routes/%24slug.tsx#L34) | Unresolved argument of @tanstack/react-router#notFound |
-| 203 | `TQ-ROUTER-009` | [src/routes/providers.$providerHost.tsx:18](https://github.com/Blockchains/Agentic-Economy/blob/ac2cd91187a55b63f6c53744a95b9060f342cda4/src/routes/providers.%24providerHost.tsx#L18) | Unresolved argument of @tanstack/react-router#notFound |
-| 204 | `TQ-ROUTER-009` | [src/routes/providers.$providerHost.tsx:20](https://github.com/Blockchains/Agentic-Economy/blob/ac2cd91187a55b63f6c53744a95b9060f342cda4/src/routes/providers.%24providerHost.tsx#L20) | Unresolved argument of @tanstack/react-router#notFound |
-| 205 | `TQ-ROUTER-009` | [src/routes/tools.$toolRef.tsx:27](https://github.com/Blockchains/Agentic-Economy/blob/ac2cd91187a55b63f6c53744a95b9060f342cda4/src/routes/tools.%24toolRef.tsx#L27) | Unresolved argument of @tanstack/react-router#notFound |
-| 206 | `TQ-ROUTER-009` | [src/routes/tools.$toolRef.tsx:31](https://github.com/Blockchains/Agentic-Economy/blob/ac2cd91187a55b63f6c53744a95b9060f342cda4/src/routes/tools.%24toolRef.tsx#L31) | Unresolved argument of @tanstack/react-router#notFound |
-| 207 | `TQ-ROUTER-009` | [src/routes/tools.$toolRef.tsx:40](https://github.com/Blockchains/Agentic-Economy/blob/ac2cd91187a55b63f6c53744a95b9060f342cda4/src/routes/tools.%24toolRef.tsx#L40) | Unresolved argument of @tanstack/react-router#notFound |
-| 208 | `TQ-ROUTER-011` | [tests/unit/market/x402-directory-page.test.tsx:83](https://github.com/Blockchains/Agentic-Economy/blob/ac2cd91187a55b63f6c53744a95b9060f342cda4/tests/unit/market/x402-directory-page.test.tsx#L83) | Unresolved argument of @tanstack/react-router#createRoute |
+| 197 | `TQ-ROUTER-008` | [packages/docs/src/start.ts:25](https://github.com/Blockchains/Agentic-Economy/blob/ac2cd91187a55b63f6c53744a95b9060f342cda4/packages/docs/src/start.ts#L25) | A condition decides whether @tanstack/react-router#redirect runs |
+| 198 | `TQ-ROUTER-008` | [src/routes/\_operator/owner.operations.new.tsx:19](https://github.com/Blockchains/Agentic-Economy/blob/ac2cd91187a55b63f6c53744a95b9060f342cda4/src/routes/_operator/owner.operations.new.tsx#L19) | A condition decides whether @tanstack/react-router#redirect runs |
+| 199 | `TQ-ROUTER-008` | [src/routes/\_operator/owner.supply.connections.oauth.callback.tsx:39](https://github.com/Blockchains/Agentic-Economy/blob/ac2cd91187a55b63f6c53744a95b9060f342cda4/src/routes/_operator/owner.supply.connections.oauth.callback.tsx#L39) | A condition decides whether @tanstack/react-router#redirect runs |
+| 200 | `TQ-ROUTER-008` | [src/routes/tools.$providerHost.$slug.tsx:42](https://github.com/Blockchains/Agentic-Economy/blob/ac2cd91187a55b63f6c53744a95b9060f342cda4/src/routes/tools.%24providerHost.%24slug.tsx#L42) | A condition decides whether @tanstack/react-router#redirect runs |
+| 201 | `TQ-ROUTER-008` | [src/routes/tools.$toolRef.tsx:28](https://github.com/Blockchains/Agentic-Economy/blob/ac2cd91187a55b63f6c53744a95b9060f342cda4/src/routes/tools.%24toolRef.tsx#L28) | A condition decides whether @tanstack/react-router#redirect runs |
+| 202 | `TQ-ROUTER-009` | [src/routes/$slug.tsx:34](https://github.com/Blockchains/Agentic-Economy/blob/ac2cd91187a55b63f6c53744a95b9060f342cda4/src/routes/%24slug.tsx#L34) | A condition decides whether @tanstack/react-router#notFound runs |
+| 203 | `TQ-ROUTER-009` | [src/routes/providers.$providerHost.tsx:18](https://github.com/Blockchains/Agentic-Economy/blob/ac2cd91187a55b63f6c53744a95b9060f342cda4/src/routes/providers.%24providerHost.tsx#L18) | A condition decides whether @tanstack/react-router#notFound runs |
+| 204 | `TQ-ROUTER-009` | [src/routes/providers.$providerHost.tsx:20](https://github.com/Blockchains/Agentic-Economy/blob/ac2cd91187a55b63f6c53744a95b9060f342cda4/src/routes/providers.%24providerHost.tsx#L20) | A condition decides whether @tanstack/react-router#notFound runs |
+| 205 | `TQ-ROUTER-009` | [src/routes/tools.$toolRef.tsx:27](https://github.com/Blockchains/Agentic-Economy/blob/ac2cd91187a55b63f6c53744a95b9060f342cda4/src/routes/tools.%24toolRef.tsx#L27) | A condition decides whether @tanstack/react-router#notFound runs |
+| 206 | `TQ-ROUTER-009` | [src/routes/tools.$toolRef.tsx:31](https://github.com/Blockchains/Agentic-Economy/blob/ac2cd91187a55b63f6c53744a95b9060f342cda4/src/routes/tools.%24toolRef.tsx#L31) | A condition decides whether @tanstack/react-router#notFound runs |
+| 207 | `TQ-ROUTER-009` | [src/routes/tools.$toolRef.tsx:40](https://github.com/Blockchains/Agentic-Economy/blob/ac2cd91187a55b63f6c53744a95b9060f342cda4/src/routes/tools.%24toolRef.tsx#L40) | A condition decides whether @tanstack/react-router#notFound runs |
+| 208 | `TQ-ROUTER-011` | [tests/unit/market/x402-directory-page.test.tsx:83](https://github.com/Blockchains/Agentic-Economy/blob/ac2cd91187a55b63f6c53744a95b9060f342cda4/tests/unit/market/x402-directory-page.test.tsx#L83) | A condition decides whether @tanstack/react-router#createRoute runs |
 | 209 | `TQ-ROUTER-017` | [src/components/ae/admin/call-object/AdminCallObjectPage.tsx:66](https://github.com/Blockchains/Agentic-Economy/blob/ac2cd91187a55b63f6c53744a95b9060f342cda4/src/components/ae/admin/call-object/AdminCallObjectPage.tsx#L66) | Cannot verify @tanstack/react-router#Link preload |
 | 210 | `TQ-ROUTER-017` | [src/components/ae/admin/call-object/AdminCallObjectPage.tsx:71](https://github.com/Blockchains/Agentic-Economy/blob/ac2cd91187a55b63f6c53744a95b9060f342cda4/src/components/ae/admin/call-object/AdminCallObjectPage.tsx#L71) | Cannot verify @tanstack/react-router#Link preload |
 | 211 | `TQ-ROUTER-017` | [src/components/ae/admin/object-pages/components/AgentObjectView.tsx:33](https://github.com/Blockchains/Agentic-Economy/blob/ac2cd91187a55b63f6c53744a95b9060f342cda4/src/components/ae/admin/object-pages/components/AgentObjectView.tsx#L33) | Cannot verify @tanstack/react-router#Link preload |
@@ -282,14 +283,14 @@ The following table lists the libraries in this project that have a rule pack.
 | `react` | 19.2.7 | 0 | 1,333 | 26 | 0 |
 | `stripe` | 22.5.0 | 0 | 0 | 0 | 52 |
 | `ai` | 7.0.44 | 0 | 14 | 8 | 0 |
-| `@vitejs/plugin-react` | 6.0.3, 6.1.2 | 0 | 12 | 0 | 2 |
+| `@vitejs/plugin-react` | 6.0.3, 6.1.2 | 0 | 11 | 0 | 3 |
 | `@tanstack/react-table` | 9.2.6 | 0 | 5 | 2 | 0 |
 | `react-dom` | 19.2.7 | 0 | 1 | 2 | 0 |
 | `@sentry/node` | 10.63.0 | 0 | 0 | 0 | 2 |
 | `openapi-fetch` | 0.17.0 | 0 | 0 | 2 | 0 |
 | `vite` | 8.2.2, 8.3.3 | 0 | 2 | 0 | 0 |
 | `tailwindcss` | 4.3.1, 4.3.3 | 0 | 0 | 0 | 0 |
-| **Total** | | **0** | **10,823** | **226** | **3,960** |
+| **Total** | | **0** | **10,822** | **226** | **3,961** |
 
 <details>
 <summary>Results by rule (92 rules)</summary>
@@ -368,7 +369,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`VITE-REACT-002`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L117-L119) | 0 | 2 | 0 | 0 |
 | [`VITE-REACT-003`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L500-L501) | 0 | 2 | 0 | 0 |
 | [`VITE-REACT-004`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L233-L234) | 0 | 2 | 0 | 0 |
-| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 2 | 0 | 0 |
+| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 1 | 0 | 1 |
 | [`VITE-REACT-006`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L353-L361) | 0 | 2 | 0 | 0 |
 | [`VITE-REACT-007`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L118-L146) | 0 | 0 | 0 | 2 |
 | [`VITEST-001`](https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/packages/spy/src/index.ts#L382-L394) | 0 | 0 | 0 | 505 |
@@ -406,7 +407,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Blockchains/Agentic-Economy.git

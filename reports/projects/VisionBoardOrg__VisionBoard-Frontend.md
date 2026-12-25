@@ -6,8 +6,8 @@ The scan reported no problems. 351 of the 3,137 checks stayed open.
 |---|---|
 | Project | [VisionBoardOrg/VisionBoard-Frontend](https://github.com/VisionBoardOrg/VisionBoard-Frontend) |
 | Commit | [`fd00374`](https://github.com/VisionBoardOrg/VisionBoard-Frontend/tree/fd003749cca4663ff4b2b1aaf05022077ae7b431) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 340 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -34,10 +34,10 @@ The following table groups the open checks by the reason that Code Assist record
 |---|---:|---|
 | An export or result cannot be read | 102 | Another function builds it. |
 | The call cannot be followed | 98 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
-| A value cannot be read with certainty | 78 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | The rendered output cannot be read | 60 | It comes from other components or from a condition. |
+| A module or registration cannot be read | 49 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 30 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | The code may not run | 12 | It depends on a condition that the source does not settle. |
-| A module or registration cannot be read | 1 | It is added in a way that the source does not show completely. |
 | **Total** | **351** | |
 
 To see all 351 open checks, filter [VisionBoardOrg__VisionBoard-Frontend.csv](VisionBoardOrg__VisionBoard-Frontend.csv) by the outcome `Open`.
@@ -180,7 +180,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/VisionBoardOrg/VisionBoard-Frontend.git

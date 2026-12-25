@@ -6,8 +6,8 @@ The scan reported no problems. 90 of the 348 checks stayed open.
 |---|---|
 | Project | [bjohnson1279/graphql-api](https://github.com/bjohnson1279/graphql-api) |
 | Commit | [`1cd9d25`](https://github.com/bjohnson1279/graphql-api/tree/1cd9d25133b9bb761c98fa010ac6a01d150d5208) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 232 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 90 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 72 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 18 | It is added in a way that the source does not show completely. |
 | **Total** | **90** | |
 
 <details>
@@ -100,31 +101,31 @@ The following table groups the open checks by the reason that Code Assist record
 | 58 | `EXPRESS-005` | [tests/safetyChecklists.test.ts:36](https://github.com/bjohnson1279/graphql-api/blob/1cd9d25133b9bb761c98fa010ac6a01d150d5208/tests/safetyChecklists.test.ts#L36) | Unresolved condition argument of express#default |
 | 59 | `EXPRESS-005` | [tests/visitCalendar.test.ts:37](https://github.com/bjohnson1279/graphql-api/blob/1cd9d25133b9bb761c98fa010ac6a01d150d5208/tests/visitCalendar.test.ts#L37) | Unresolved condition argument of express#default |
 | 60 | `EXPRESS-007` | [src/domains/analytics/analyticsRoutes.ts:10](https://github.com/bjohnson1279/graphql-api/blob/1cd9d25133b9bb761c98fa010ac6a01d150d5208/src/domains/analytics/analyticsRoutes.ts#L10) | Unresolved argument of express#Router |
-| 61 | `EXPRESS-007` | [src/domains/analytics/analyticsRoutes.ts:83](https://github.com/bjohnson1279/graphql-api/blob/1cd9d25133b9bb761c98fa010ac6a01d150d5208/src/domains/analytics/analyticsRoutes.ts#L83) | Unresolved argument of express#Router |
+| 61 | `EXPRESS-007` | [src/domains/analytics/analyticsRoutes.ts:83](https://github.com/bjohnson1279/graphql-api/blob/1cd9d25133b9bb761c98fa010ac6a01d150d5208/src/domains/analytics/analyticsRoutes.ts#L83) | A condition decides whether express#Router runs |
 | 62 | `EXPRESS-007` | [src/domains/crm/callbackRoutes.ts:23](https://github.com/bjohnson1279/graphql-api/blob/1cd9d25133b9bb761c98fa010ac6a01d150d5208/src/domains/crm/callbackRoutes.ts#L23) | Unresolved argument of express#Router |
-| 63 | `EXPRESS-007` | [src/domains/dispatch/routingRoutes.ts:11](https://github.com/bjohnson1279/graphql-api/blob/1cd9d25133b9bb761c98fa010ac6a01d150d5208/src/domains/dispatch/routingRoutes.ts#L11) | Unresolved argument of express#Router |
+| 63 | `EXPRESS-007` | [src/domains/dispatch/routingRoutes.ts:11](https://github.com/bjohnson1279/graphql-api/blob/1cd9d25133b9bb761c98fa010ac6a01d150d5208/src/domains/dispatch/routingRoutes.ts#L11) | A condition decides whether express#Router runs |
 | 64 | `EXPRESS-007` | [src/index.ts:112](https://github.com/bjohnson1279/graphql-api/blob/1cd9d25133b9bb761c98fa010ac6a01d150d5208/src/index.ts#L112) | Unresolved argument of express#default |
-| 65 | `EXPRESS-007` | [src/shared/auth/authRoutes.ts:12](https://github.com/bjohnson1279/graphql-api/blob/1cd9d25133b9bb761c98fa010ac6a01d150d5208/src/shared/auth/authRoutes.ts#L12) | Unresolved argument of express#Router |
+| 65 | `EXPRESS-007` | [src/shared/auth/authRoutes.ts:12](https://github.com/bjohnson1279/graphql-api/blob/1cd9d25133b9bb761c98fa010ac6a01d150d5208/src/shared/auth/authRoutes.ts#L12) | A condition decides whether express#Router runs |
 | 66 | `EXPRESS-007` | [src/shared/auth/authRoutes.ts:31](https://github.com/bjohnson1279/graphql-api/blob/1cd9d25133b9bb761c98fa010ac6a01d150d5208/src/shared/auth/authRoutes.ts#L31) | Unresolved argument of express#Router |
-| 67 | `EXPRESS-007` | [src/shared/restParityRoutes.ts:164](https://github.com/bjohnson1279/graphql-api/blob/1cd9d25133b9bb761c98fa010ac6a01d150d5208/src/shared/restParityRoutes.ts#L164) | Unresolved argument of express#Router |
+| 67 | `EXPRESS-007` | [src/shared/restParityRoutes.ts:164](https://github.com/bjohnson1279/graphql-api/blob/1cd9d25133b9bb761c98fa010ac6a01d150d5208/src/shared/restParityRoutes.ts#L164) | A condition decides whether express#Router runs |
 | 68 | `EXPRESS-022` | [src/domains/dispatch/propertyRoutes.ts:22](https://github.com/bjohnson1279/graphql-api/blob/1cd9d25133b9bb761c98fa010ac6a01d150d5208/src/domains/dispatch/propertyRoutes.ts#L22) | Unresolved argument of express#Router |
 | 69 | `EXPRESS-022` | [src/domains/hr/hrRoutes.ts:14](https://github.com/bjohnson1279/graphql-api/blob/1cd9d25133b9bb761c98fa010ac6a01d150d5208/src/domains/hr/hrRoutes.ts#L14) | Unresolved argument of express#Router |
 | 70 | `EXPRESS-022` | [src/shared/auth/authRoutes.ts:9](https://github.com/bjohnson1279/graphql-api/blob/1cd9d25133b9bb761c98fa010ac6a01d150d5208/src/shared/auth/authRoutes.ts#L9) | Unresolved argument of express#Router |
-| 71 | `GRAPHQL-014` | [src/resolvers/index.ts:119](https://github.com/bjohnson1279/graphql-api/blob/1cd9d25133b9bb761c98fa010ac6a01d150d5208/src/resolvers/index.ts#L119) | Unresolved argument of graphql#GraphQLError |
-| 72 | `GRAPHQL-015` | [src/resolvers/index.ts:119](https://github.com/bjohnson1279/graphql-api/blob/1cd9d25133b9bb761c98fa010ac6a01d150d5208/src/resolvers/index.ts#L119) | Cannot verify graphql#GraphQLError originalError |
+| 71 | `GRAPHQL-014` | [src/resolvers/index.ts:119](https://github.com/bjohnson1279/graphql-api/blob/1cd9d25133b9bb761c98fa010ac6a01d150d5208/src/resolvers/index.ts#L119) | A condition decides whether graphql#GraphQLError runs |
+| 72 | `GRAPHQL-015` | [src/resolvers/index.ts:119](https://github.com/bjohnson1279/graphql-api/blob/1cd9d25133b9bb761c98fa010ac6a01d150d5208/src/resolvers/index.ts#L119) | A condition decides whether graphql#GraphQLError runs |
 | 73 | `GRAPHQL-023` | [tests/jobPagination.test.ts:35](https://github.com/bjohnson1279/graphql-api/blob/1cd9d25133b9bb761c98fa010ac6a01d150d5208/tests/jobPagination.test.ts#L35) | Cannot verify graphql#graphql schema, source |
-| 74 | `IOREDIS-009` | [src/shared/middleware/rateLimiter.ts:11](https://github.com/bjohnson1279/graphql-api/blob/1cd9d25133b9bb761c98fa010ac6a01d150d5208/src/shared/middleware/rateLimiter.ts#L11) | Cannot verify ioredis#default protocol |
-| 75 | `IOREDIS-009` | [src/shared/middleware/rateLimiter.ts:12](https://github.com/bjohnson1279/graphql-api/blob/1cd9d25133b9bb761c98fa010ac6a01d150d5208/src/shared/middleware/rateLimiter.ts#L12) | Cannot verify ioredis#default protocol |
-| 76 | `IOREDIS-010` | [src/shared/middleware/rateLimiter.ts:11](https://github.com/bjohnson1279/graphql-api/blob/1cd9d25133b9bb761c98fa010ac6a01d150d5208/src/shared/middleware/rateLimiter.ts#L11) | Cannot verify ioredis#default sentinels |
-| 77 | `IOREDIS-010` | [src/shared/middleware/rateLimiter.ts:12](https://github.com/bjohnson1279/graphql-api/blob/1cd9d25133b9bb761c98fa010ac6a01d150d5208/src/shared/middleware/rateLimiter.ts#L12) | Cannot verify ioredis#default sentinels |
-| 78 | `IOREDIS-011` | [src/shared/middleware/rateLimiter.ts:11](https://github.com/bjohnson1279/graphql-api/blob/1cd9d25133b9bb761c98fa010ac6a01d150d5208/src/shared/middleware/rateLimiter.ts#L11) | Cannot verify ioredis#default name |
-| 79 | `IOREDIS-011` | [src/shared/middleware/rateLimiter.ts:12](https://github.com/bjohnson1279/graphql-api/blob/1cd9d25133b9bb761c98fa010ac6a01d150d5208/src/shared/middleware/rateLimiter.ts#L12) | Cannot verify ioredis#default name |
-| 80 | `IOREDIS-016` | [src/shared/middleware/rateLimiter.ts:11](https://github.com/bjohnson1279/graphql-api/blob/1cd9d25133b9bb761c98fa010ac6a01d150d5208/src/shared/middleware/rateLimiter.ts#L11) | Cannot verify ioredis#default retryStrategy |
-| 81 | `IOREDIS-016` | [src/shared/middleware/rateLimiter.ts:12](https://github.com/bjohnson1279/graphql-api/blob/1cd9d25133b9bb761c98fa010ac6a01d150d5208/src/shared/middleware/rateLimiter.ts#L12) | Cannot verify ioredis#default retryStrategy |
-| 82 | `IOREDIS-017` | [src/shared/middleware/rateLimiter.ts:11](https://github.com/bjohnson1279/graphql-api/blob/1cd9d25133b9bb761c98fa010ac6a01d150d5208/src/shared/middleware/rateLimiter.ts#L11) | Cannot verify ioredis#default maxRetriesPerRequest |
-| 83 | `IOREDIS-017` | [src/shared/middleware/rateLimiter.ts:12](https://github.com/bjohnson1279/graphql-api/blob/1cd9d25133b9bb761c98fa010ac6a01d150d5208/src/shared/middleware/rateLimiter.ts#L12) | Cannot verify ioredis#default maxRetriesPerRequest |
-| 84 | `IOREDIS-019` | [src/shared/middleware/rateLimiter.ts:11](https://github.com/bjohnson1279/graphql-api/blob/1cd9d25133b9bb761c98fa010ac6a01d150d5208/src/shared/middleware/rateLimiter.ts#L11) | Cannot verify ioredis#default himportFieldsets |
-| 85 | `IOREDIS-019` | [src/shared/middleware/rateLimiter.ts:12](https://github.com/bjohnson1279/graphql-api/blob/1cd9d25133b9bb761c98fa010ac6a01d150d5208/src/shared/middleware/rateLimiter.ts#L12) | Cannot verify ioredis#default himportFieldsets |
+| 74 | `IOREDIS-009` | [src/shared/middleware/rateLimiter.ts:11](https://github.com/bjohnson1279/graphql-api/blob/1cd9d25133b9bb761c98fa010ac6a01d150d5208/src/shared/middleware/rateLimiter.ts#L11) | A condition decides whether ioredis#default runs |
+| 75 | `IOREDIS-009` | [src/shared/middleware/rateLimiter.ts:12](https://github.com/bjohnson1279/graphql-api/blob/1cd9d25133b9bb761c98fa010ac6a01d150d5208/src/shared/middleware/rateLimiter.ts#L12) | A condition decides whether ioredis#default runs |
+| 76 | `IOREDIS-010` | [src/shared/middleware/rateLimiter.ts:11](https://github.com/bjohnson1279/graphql-api/blob/1cd9d25133b9bb761c98fa010ac6a01d150d5208/src/shared/middleware/rateLimiter.ts#L11) | A condition decides whether ioredis#default runs |
+| 77 | `IOREDIS-010` | [src/shared/middleware/rateLimiter.ts:12](https://github.com/bjohnson1279/graphql-api/blob/1cd9d25133b9bb761c98fa010ac6a01d150d5208/src/shared/middleware/rateLimiter.ts#L12) | A condition decides whether ioredis#default runs |
+| 78 | `IOREDIS-011` | [src/shared/middleware/rateLimiter.ts:11](https://github.com/bjohnson1279/graphql-api/blob/1cd9d25133b9bb761c98fa010ac6a01d150d5208/src/shared/middleware/rateLimiter.ts#L11) | A condition decides whether ioredis#default runs |
+| 79 | `IOREDIS-011` | [src/shared/middleware/rateLimiter.ts:12](https://github.com/bjohnson1279/graphql-api/blob/1cd9d25133b9bb761c98fa010ac6a01d150d5208/src/shared/middleware/rateLimiter.ts#L12) | A condition decides whether ioredis#default runs |
+| 80 | `IOREDIS-016` | [src/shared/middleware/rateLimiter.ts:11](https://github.com/bjohnson1279/graphql-api/blob/1cd9d25133b9bb761c98fa010ac6a01d150d5208/src/shared/middleware/rateLimiter.ts#L11) | A condition decides whether ioredis#default runs |
+| 81 | `IOREDIS-016` | [src/shared/middleware/rateLimiter.ts:12](https://github.com/bjohnson1279/graphql-api/blob/1cd9d25133b9bb761c98fa010ac6a01d150d5208/src/shared/middleware/rateLimiter.ts#L12) | A condition decides whether ioredis#default runs |
+| 82 | `IOREDIS-017` | [src/shared/middleware/rateLimiter.ts:11](https://github.com/bjohnson1279/graphql-api/blob/1cd9d25133b9bb761c98fa010ac6a01d150d5208/src/shared/middleware/rateLimiter.ts#L11) | A condition decides whether ioredis#default runs |
+| 83 | `IOREDIS-017` | [src/shared/middleware/rateLimiter.ts:12](https://github.com/bjohnson1279/graphql-api/blob/1cd9d25133b9bb761c98fa010ac6a01d150d5208/src/shared/middleware/rateLimiter.ts#L12) | A condition decides whether ioredis#default runs |
+| 84 | `IOREDIS-019` | [src/shared/middleware/rateLimiter.ts:11](https://github.com/bjohnson1279/graphql-api/blob/1cd9d25133b9bb761c98fa010ac6a01d150d5208/src/shared/middleware/rateLimiter.ts#L11) | A condition decides whether ioredis#default runs |
+| 85 | `IOREDIS-019` | [src/shared/middleware/rateLimiter.ts:12](https://github.com/bjohnson1279/graphql-api/blob/1cd9d25133b9bb761c98fa010ac6a01d150d5208/src/shared/middleware/rateLimiter.ts#L12) | A condition decides whether ioredis#default runs |
 | 86 | `MULTER-004` | [src/domains/hr/OnboardingController.ts:24](https://github.com/bjohnson1279/graphql-api/blob/1cd9d25133b9bb761c98fa010ac6a01d150d5208/src/domains/hr/OnboardingController.ts#L24) | Cannot verify multer#default limits.fileSize |
 | 87 | `STRIPE-002` | [src/domains/billing/stripeService.ts:3](https://github.com/bjohnson1279/graphql-api/blob/1cd9d25133b9bb761c98fa010ac6a01d150d5208/src/domains/billing/stripeService.ts#L3) | Unresolved argument of stripe#default |
 | 88 | `STRIPE-011` | [src/domains/billing/stripeService.ts:22](https://github.com/bjohnson1279/graphql-api/blob/1cd9d25133b9bb761c98fa010ac6a01d150d5208/src/domains/billing/stripeService.ts#L22) | Unresolved argument of stripe#default |
@@ -245,7 +246,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/bjohnson1279/graphql-api.git

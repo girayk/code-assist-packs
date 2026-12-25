@@ -1,0 +1,91 @@
+library,rule,outcome,file,line,reason
+cors,CORS-002,Not applicable,ai-services/analytics-service/src/index.ts,41,
+cors,CORS-002,Not applicable,server/index.js,118,
+cors,CORS-003,Not applicable,ai-services/analytics-service/src/index.ts,41,
+cors,CORS-003,Not applicable,server/index.js,118,
+express,EXPRESS-005,Not applicable,ai-services/analytics-service/src/index.ts,40,
+express,EXPRESS-005,Not applicable,ai-services/analytics-service/src/index.ts,41,
+express,EXPRESS-005,Not applicable,ai-services/analytics-service/src/index.ts,42,
+express,EXPRESS-005,Not applicable,ai-services/analytics-service/src/index.ts,43,
+express,EXPRESS-005,Not applicable,ai-services/analytics-service/src/index.ts,50,
+express,EXPRESS-005,Not applicable,ai-services/analytics-service/src/index.ts,53,
+express,EXPRESS-005,Not applicable,ai-services/analytics-service/src/index.ts,54,
+express,EXPRESS-005,Not applicable,ai-services/analytics-service/src/index.ts,57,
+express,EXPRESS-005,Not applicable,ai-services/coaching-service-v2/src/index.ts,21,
+express,EXPRESS-005,Not applicable,ai-services/coaching-service-v2/src/index.ts,24,
+express,EXPRESS-005,Not applicable,ai-services/coaching-service-v2/src/index.ts,27,
+express,EXPRESS-005,Passed,server/index.js,118,
+express,EXPRESS-005,Passed,server/index.js,120,
+express,EXPRESS-007,Not applicable,ai-services/analytics-service/src/routes/healthRoutes.ts,6,
+express,EXPRESS-007,Not applicable,ai-services/coaching-service-v2/src/routes/coachingRoutes.ts,12,
+express,EXPRESS-007,Not applicable,ai-services/coaching-service-v2/src/routes/coachingRoutes.ts,19,
+express,EXPRESS-007,Passed,server/index.js,420,
+express,EXPRESS-007,Passed,server/index.js,464,
+express,EXPRESS-007,Passed,server/index.js,468,
+express,EXPRESS-007,Passed,streaming-server/src/index.js,34,
+express,EXPRESS-007,Passed,streaming-server/src/index.js,56,
+express,EXPRESS-017,Not applicable,ai-services/analytics-service/src/index.ts,42,
+express,EXPRESS-017,Not applicable,server/index.js,120,
+express,EXPRESS-022,Not applicable,ai-services/analytics-service/src/routes/healthRoutes.ts,5,
+express,EXPRESS-022,Not applicable,ai-services/coaching-service-v2/src/routes/coachingRoutes.ts,8,
+express,EXPRESS-022,Passed,server/index.js,414,
+express,EXPRESS-022,Passed,server/index.js,474,
+express,EXPRESS-022,Passed,streaming-server/src/index.js,33,
+express,EXPRESS-022,Passed,streaming-server/src/index.js,42,
+helmet,HELMET-002,Not applicable,ai-services/analytics-service/src/index.ts,40,
+helmet,HELMET-005,Not applicable,ai-services/analytics-service/src/index.ts,40,
+helmet,HELMET-006,Not applicable,ai-services/analytics-service/src/index.ts,40,
+helmet,HELMET-007,Not applicable,ai-services/analytics-service/src/index.ts,40,
+helmet,HELMET-008,Not applicable,ai-services/analytics-service/src/index.ts,40,
+helmet,HELMET-009,Not applicable,ai-services/analytics-service/src/index.ts,40,
+helmet,HELMET-010,Not applicable,ai-services/analytics-service/src/index.ts,40,
+helmet,HELMET-011,Not applicable,ai-services/analytics-service/src/index.ts,40,
+helmet,HELMET-012,Not applicable,ai-services/analytics-service/src/index.ts,40,
+helmet,HELMET-013,Not applicable,ai-services/analytics-service/src/index.ts,40,
+helmet,HELMET-014,Not applicable,ai-services/analytics-service/src/index.ts,40,
+helmet,HELMET-015,Not applicable,ai-services/analytics-service/src/index.ts,40,
+helmet,HELMET-016,Not applicable,ai-services/analytics-service/src/index.ts,40,
+helmet,HELMET-017,Not applicable,ai-services/analytics-service/src/index.ts,40,
+jsonwebtoken,JWT-001,Passed,streaming-server/src/authUtils.js,190,
+jsonwebtoken,JWT-002,Open,streaming-server/src/authUtils.js,190,Unresolved condition argument of jsonwebtoken#default.sign
+jsonwebtoken,JWT-003,Open,streaming-server/src/authUtils.js,145,Unresolved argument of jsonwebtoken#default.verify
+jsonwebtoken,JWT-004,Open,streaming-server/src/authUtils.js,145,Unresolved argument of jsonwebtoken#default.verify
+jsonwebtoken,JWT-006,Open,streaming-server/src/authUtils.js,190,Cannot verify jsonwebtoken#default.sign expiresInSeconds
+jsonwebtoken,JWT-007,Open,streaming-server/src/authUtils.js,190,"Cannot verify jsonwebtoken#default.sign expiresInMinutes, notBeforeInMinutes, notBeforeInSeconds, headers"
+jsonwebtoken,JWT-008,Open,streaming-server/src/authUtils.js,190,Cannot verify jsonwebtoken#default.sign algorithm
+jsonwebtoken,JWT-009,Passed,streaming-server/src/authUtils.js,145,
+jsonwebtoken,JWT-010,Not applicable,streaming-server/src/authUtils.js,145,
+jsonwebtoken,JWT-011,Open,streaming-server/src/authUtils.js,190,Cannot verify jsonwebtoken#default.sign noTimestamp
+jsonwebtoken,JWT-012,Open,streaming-server/src/authUtils.js,190,"Cannot verify jsonwebtoken#default.sign mutatePayload, allowInsecureKeySizes, allowInvalidAsymmetricKeyTypes"
+jsonwebtoken,JWT-013,Not applicable,streaming-server/src/authUtils.js,145,
+jsonwebtoken,JWT-014,Not applicable,streaming-server/src/authUtils.js,145,
+jsonwebtoken,JWT-015,Open,streaming-server/src/authUtils.js,190,Cannot verify jsonwebtoken#default.sign header
+jsonwebtoken,JWT-016,Not applicable,streaming-server/src/authUtils.js,145,
+jsonwebtoken,JWT-017,Not applicable,streaming-server/src/authUtils.js,145,
+openai,OPENAI-002,Not applicable,server/index.js,34,
+openai,OPENAI-003,Not applicable,server/index.js,34,
+openai,OPENAI-006,Not applicable,server/index.js,61,
+pg,PG-002,Open,server/index.js,342,A condition decides whether pg#Pool runs
+pg,PG-002,Passed,server/index.js,437,
+pg,PG-002,Open,server/index.js,454,A condition decides whether pg#Pool runs
+pg,PG-005,Open,server/index.js,342,A condition decides whether pg#Pool runs
+pg,PG-005,Passed,server/index.js,437,
+pg,PG-005,Open,server/index.js,454,A condition decides whether pg#Pool runs
+pg,PG-006,Open,server/index.js,342,A condition decides whether pg#Pool runs
+pg,PG-006,Passed,server/index.js,437,
+pg,PG-006,Open,server/index.js,454,A condition decides whether pg#Pool runs
+pg,PG-008,Open,server/index.js,342,A condition decides whether pg#Pool runs
+pg,PG-008,Not applicable,server/index.js,437,
+pg,PG-008,Open,server/index.js,454,A condition decides whether pg#Pool runs
+pg,PG-009,Passed,server/index.js,342,
+pg,PG-009,Passed,server/index.js,437,
+pg,PG-009,Passed,server/index.js,454,
+pg,PG-010,Open,server/index.js,342,A condition decides whether pg#Pool runs
+pg,PG-010,Passed,server/index.js,437,
+pg,PG-010,Open,server/index.js,454,A condition decides whether pg#Pool runs
+pg,PG-019,Open,server/index.js,342,A condition decides whether pg#Pool runs
+pg,PG-019,Passed,server/index.js,437,
+pg,PG-019,Open,server/index.js,454,A condition decides whether pg#Pool runs
+pg,PG-021,Passed,server/index.js,342,
+pg,PG-021,Passed,server/index.js,437,
+pg,PG-021,Passed,server/index.js,454,

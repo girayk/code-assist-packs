@@ -12,17 +12,17 @@ drizzle-orm,DRIZZLE-012,Passed,app/server/factories/owner.ts,9,
 drizzle-orm,DRIZZLE-012,Passed,app/server/factories/owner.ts,9,
 drizzle-orm,DRIZZLE-018,Passed,app/server/factories/board.ts,16,
 drizzle-orm,DRIZZLE-018,Passed,app/server/factories/owner.ts,9,
-express,EXPRESS-001,Open,app/server.ts,43,Unresolved argument of express#default.static
+express,EXPRESS-001,Open,app/server.ts,43,A condition decides whether express#default.static runs
 express,EXPRESS-005,Passed,app/server.ts,28,
 express,EXPRESS-005,Passed,app/server.ts,30,
-express,EXPRESS-005,Open,app/server.ts,40,Unresolved argument of express#default
-express,EXPRESS-005,Open,app/server.ts,42,Unresolved argument of express#default
+express,EXPRESS-005,Open,app/server.ts,40,A condition decides whether express#default runs
+express,EXPRESS-005,Open,app/server.ts,42,A condition decides whether express#default runs
 express,EXPRESS-005,Passed,app/server.ts,53,
 express,EXPRESS-005,Passed,app/server.ts,72,
 express,EXPRESS-010,Not applicable,app/server.ts,26,
 express,EXPRESS-011,Not applicable,app/server.ts,26,
 express,EXPRESS-013,Not applicable,app/server.ts,35,
-express,EXPRESS-019,Open,app/server.ts,43,Cannot verify express#default.static setHeaders
+express,EXPRESS-019,Open,app/server.ts,43,A condition decides whether express#default.static runs
 i18next,I18NEXT-001,Passed,.storybook/preview.tsx,11,
 i18next,I18NEXT-001,Passed,app/entry.client.tsx,29,
 pg,PG-002,Passed,app/server/infrastructure/auth/oauthStorage.spec.ts,19,
@@ -69,6 +69,7 @@ pg,PG-006,Passed,app/server/service/ingester/ingester.spec.ts,180,
 pg,PG-006,Passed,app/server/service/ingester/ingester.spec.ts,216,
 pg,PG-006,Passed,app/server/service/ingester/ingester.spec.ts,249,
 pg,PG-006,Passed,app/server/service/ingester/ingester.spec.ts,314,
+pg,PG-006,Passed,vitest/truncate.ts,17,
 pg,PG-008,Not applicable,app/server/infrastructure/auth/oauthStorage.spec.ts,19,
 pg,PG-008,Not applicable,app/server/infrastructure/auth/oauthStorage.spec.ts,27,
 pg,PG-008,Not applicable,app/server/infrastructure/auth/oauthStorage.spec.ts,52,
@@ -241,23 +242,23 @@ react-router,REACT-ROUTER-008,Open,app/routes/board.$handle.tsx,6,Unresolved arg
 react-router,REACT-ROUTER-008,Passed,app/routes/delete.tsx,32,
 react-router,REACT-ROUTER-008,Passed,app/routes/delete.tsx,40,
 react-router,REACT-ROUTER-008,Passed,app/routes/delete.tsx,45,
-react-router,REACT-ROUTER-008,Open,app/routes/edit.tsx,30,Unresolved argument of react-router#redirect
+react-router,REACT-ROUTER-008,Open,app/routes/edit.tsx,30,A condition decides whether react-router#redirect runs
 react-router,REACT-ROUTER-008,Open,app/routes/edit.tsx,72,Unresolved argument of react-router#redirect
 react-router,REACT-ROUTER-008,Open,app/routes/edit.tsx,80,Unresolved argument of react-router#redirect
-react-router,REACT-ROUTER-008,Open,app/routes/edit.tsx,90,Unresolved argument of react-router#redirect
-react-router,REACT-ROUTER-008,Open,app/routes/export.tsx,100,Unresolved argument of react-router#redirect
+react-router,REACT-ROUTER-008,Open,app/routes/edit.tsx,90,A condition decides whether react-router#redirect runs
+react-router,REACT-ROUTER-008,Open,app/routes/export.tsx,100,A condition decides whether react-router#redirect runs
 react-router,REACT-ROUTER-008,Passed,app/routes/login.atpassport.callback.tsx,14,
 react-router,REACT-ROUTER-008,Open,app/routes/login.atpassport.callback.tsx,21,Unresolved argument of react-router#redirect
 react-router,REACT-ROUTER-008,Passed,app/routes/login.atpassport.callback.tsx,24,
 react-router,REACT-ROUTER-008,Open,app/routes/login.atpassport.tsx,9,Unresolved argument of react-router#redirect
 react-router,REACT-ROUTER-008,Open,app/routes/login.tsx,34,Unresolved argument of react-router#redirect
-react-router,REACT-ROUTER-008,Open,app/routes/login.tsx,56,Unresolved argument of react-router#redirect
+react-router,REACT-ROUTER-008,Open,app/routes/login.tsx,56,A condition decides whether react-router#redirect runs
 react-router,REACT-ROUTER-008,Passed,app/routes/logout.tsx,8,
 react-router,REACT-ROUTER-008,Open,app/routes/oauth.callback.tsx,17,Unresolved argument of react-router#redirect
-react-router,REACT-ROUTER-008,Open,app/routes/oauth.callback.tsx,30,Unresolved argument of react-router#redirect
+react-router,REACT-ROUTER-008,Open,app/routes/oauth.callback.tsx,30,A condition decides whether react-router#redirect runs
 react-router,REACT-ROUTER-008,Open,app/routes/oauth.callback.tsx,37,Unresolved argument of react-router#redirect
-react-router,REACT-ROUTER-008,Open,app/routes/settings.tsx,18,Unresolved argument of react-router#redirect
-react-router,REACT-ROUTER-008,Open,app/server/middleware/requireLogin.ts,28,Unresolved argument of react-router#redirect
+react-router,REACT-ROUTER-008,Open,app/routes/settings.tsx,18,A condition decides whether react-router#redirect runs
+react-router,REACT-ROUTER-008,Open,app/server/middleware/requireLogin.ts,28,A condition decides whether react-router#redirect runs
 react-router,REACT-ROUTER-009,Passed,app/root.tsx,55,
 react-router,REACT-ROUTER-009,Passed,app/routes/edit.tsx,33,
 react-router,REACT-ROUTER-009,Passed,app/routes/export.tsx,30,
@@ -289,12 +290,12 @@ zod,ZOD-056,Passed,app/schemas/board.ts,17,
 zod,ZOD-056,Passed,app/server/infrastructure/auth/oauthClient.ts,72,
 zod,ZOD-056,Passed,app/server/infrastructure/auth/oauthClient.ts,73,
 zod,ZOD-056,Passed,app/utils/env.ts,21,
-zod,ZOD-056,Open,app/utils/env.ts,23,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
-zod,ZOD-056,Open,app/utils/env.ts,24,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
-zod,ZOD-056,Open,app/utils/env.ts,27,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
-zod,ZOD-056,Open,app/utils/env.ts,28,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
-zod,ZOD-056,Open,app/utils/env.ts,31,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
-zod,ZOD-056,Open,app/utils/env.ts,32,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,app/utils/env.ts,23,A condition decides whether zod#z.string runs
+zod,ZOD-056,Open,app/utils/env.ts,24,A condition decides whether zod#z.string runs
+zod,ZOD-056,Open,app/utils/env.ts,27,A condition decides whether zod#z.string runs
+zod,ZOD-056,Open,app/utils/env.ts,28,A condition decides whether zod#z.string runs
+zod,ZOD-056,Open,app/utils/env.ts,31,A condition decides whether zod#z.string runs
+zod,ZOD-056,Open,app/utils/env.ts,32,A condition decides whether zod#z.string runs
 zod,ZOD-056,Passed,app/utils/env.ts,36,
 zod,ZOD-056,Passed,app/utils/env.ts,39,
 zod,ZOD-056,Passed,app/utils/env.ts,46,
@@ -310,4 +311,3 @@ zod,ZOD-056,Passed,playwright/test/export.spec.ts,124,
 zod,ZOD-056,Passed,playwright/test/export.spec.ts,125,
 zod,ZOD-056,Passed,playwright/test/fixtures.ts,71,
 zod,ZOD-056,Passed,playwright/test/fixtures.ts,71,
-pg,PG-006,Failed,,,location withheld

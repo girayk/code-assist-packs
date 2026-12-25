@@ -1,13 +1,13 @@
 # mikemajesty/nestjs-microservice-boilerplate-api
 
-The scan reported 1 warning. Nobody has reviewed the warning yet.
+The scan reported 1 warning. The review confirmed it.
 
 | | |
 |---|---|
 | Project | [mikemajesty/nestjs-microservice-boilerplate-api](https://github.com/mikemajesty/nestjs-microservice-boilerplate-api), "NestJs boilerplate api" |
 | Commit | [`c71c775`](https://github.com/mikemajesty/nestjs-microservice-boilerplate-api/tree/c71c775186796aa5590a5cd3e38df66cce459caf) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 427 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -35,7 +35,7 @@ Every check is listed in [mikemajesty__nestjs-microservice-boilerplate-api.csv](
 | Rule | `RXJS-011` ([source](https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/docs_app/content/guide/importing.md#L11-L30)) |
 | Severity | Warning |
 | Library | `rxjs` 7.8.2 |
-| Review | Not reviewed |
+| Review | Confirmed by a script |
 
 **Problem.** Since RxJS 7.2 the documented import site for pipeable operators is 'rxjs'; importing from 'rxjs/operators' is deprecated for almost all operators (only a few old operators such as merge/concat/zip/race/combineLatest/onErrorResumeNext/partition remain there) and the path is announced for removal in a future major. The module is still exported in 7.8.2, so the rule is advisory.
 
@@ -54,8 +54,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A module or registration cannot be read | 118 | It is added in a way that the source does not show completely. |
-| A value cannot be read with certainty | 80 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 120 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 78 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | An export or result cannot be read | 30 | Another function builds it. |
 | **Total** | **228** | |
 
@@ -275,7 +275,7 @@ The following table groups the open checks by the reason that Code Assist record
 | 209 | `NODEMAILER-009` | [src/infra/email/module.ts:19](https://github.com/mikemajesty/nestjs-microservice-boilerplate-api/blob/c71c775186796aa5590a5cd3e38df66cce459caf/src/infra/email/module.ts#L19) | Cannot verify nodemailer#default.createTransport secure |
 | 210 | `NODEMAILER-010` | [src/infra/email/module.ts:19](https://github.com/mikemajesty/nestjs-microservice-boilerplate-api/blob/c71c775186796aa5590a5cd3e38df66cce459caf/src/infra/email/module.ts#L19) | Cannot verify nodemailer#default.createTransport tls |
 | 211 | `PINO-003` | [src/infra/logger/service.ts:49](https://github.com/mikemajesty/nestjs-microservice-boilerplate-api/blob/c71c775186796aa5590a5cd3e38df66cce459caf/src/infra/logger/service.ts#L49) | Cannot verify pino#default transport |
-| 212 | `RXJS-008` | [src/middlewares/interceptors/request-timeout.interceptor.ts:50](https://github.com/mikemajesty/nestjs-microservice-boilerplate-api/blob/c71c775186796aa5590a5cd3e38df66cce459caf/src/middlewares/interceptors/request-timeout.interceptor.ts#L50) | Unresolved argument of rxjs#throwError |
+| 212 | `RXJS-008` | [src/middlewares/interceptors/request-timeout.interceptor.ts:50](https://github.com/mikemajesty/nestjs-microservice-boilerplate-api/blob/c71c775186796aa5590a5cd3e38df66cce459caf/src/middlewares/interceptors/request-timeout.interceptor.ts#L50) | A condition decides whether rxjs#throwError runs |
 | 213 | `TYPEORM-007` | [src/infra/repository/postgres/repository.ts:249](https://github.com/mikemajesty/nestjs-microservice-boilerplate-api/blob/c71c775186796aa5590a5cd3e38df66cce459caf/src/infra/repository/postgres/repository.ts#L249) | Cannot verify typeorm#Repository where |
 | 214 | `TYPEORM-007` | [src/infra/repository/postgres/repository.ts:347](https://github.com/mikemajesty/nestjs-microservice-boilerplate-api/blob/c71c775186796aa5590a5cd3e38df66cce459caf/src/infra/repository/postgres/repository.ts#L347) | Cannot verify typeorm#Repository where |
 | 215 | `TYPEORM-007` | [src/infra/repository/postgres/repository.ts:407](https://github.com/mikemajesty/nestjs-microservice-boilerplate-api/blob/c71c775186796aa5590a5cd3e38df66cce459caf/src/infra/repository/postgres/repository.ts#L407) | Cannot verify typeorm#Repository where |
@@ -290,7 +290,7 @@ The following table groups the open checks by the reason that Code Assist record
 | 224 | `TYPEORM-009` | [src/infra/repository/postgres/repository.ts:435](https://github.com/mikemajesty/nestjs-microservice-boilerplate-api/blob/c71c775186796aa5590a5cd3e38df66cce459caf/src/infra/repository/postgres/repository.ts#L435) | Unresolved argument of typeorm#Repository |
 | 225 | `TYPEORM-009` | [src/infra/repository/postgres/repository.ts:446](https://github.com/mikemajesty/nestjs-microservice-boilerplate-api/blob/c71c775186796aa5590a5cd3e38df66cce459caf/src/infra/repository/postgres/repository.ts#L446) | Unresolved argument of typeorm#Repository |
 | 226 | `TYPEORM-013` | [src/infra/database/postgres/module.ts:47](https://github.com/mikemajesty/nestjs-microservice-boilerplate-api/blob/c71c775186796aa5590a5cd3e38df66cce459caf/src/infra/database/postgres/module.ts#L47) | Unresolved argument of typeorm#DataSource |
-| 227 | `TYPEORM-013` | [src/utils/test/e2e/containers.ts:123](https://github.com/mikemajesty/nestjs-microservice-boilerplate-api/blob/c71c775186796aa5590a5cd3e38df66cce459caf/src/utils/test/e2e/containers.ts#L123) | Unresolved argument of typeorm#DataSource |
+| 227 | `TYPEORM-013` | [src/utils/test/e2e/containers.ts:123](https://github.com/mikemajesty/nestjs-microservice-boilerplate-api/blob/c71c775186796aa5590a5cd3e38df66cce459caf/src/utils/test/e2e/containers.ts#L123) | A condition decides whether typeorm#DataSource runs |
 | 228 | `TYPEORM-013` | [src/utils/test/e2e/containers.ts:125](https://github.com/mikemajesty/nestjs-microservice-boilerplate-api/blob/c71c775186796aa5590a5cd3e38df66cce459caf/src/utils/test/e2e/containers.ts#L125) | Unresolved argument of typeorm#DataSource |
 
 </details>
@@ -447,7 +447,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/mikemajesty/nestjs-microservice-boilerplate-api.git

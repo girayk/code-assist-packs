@@ -1,26 +1,26 @@
 # JoostKiens/fahsai
 
-The scan reported no problems. 47 of the 625 checks stayed open.
+The scan reported no problems. 47 of the 624 checks stayed open.
 
 | | |
 |---|---|
 | Project | [JoostKiens/fahsai](https://github.com/JoostKiens/fahsai) |
 | Commit | [`682c4a8`](https://github.com/JoostKiens/fahsai/tree/682c4a80425b0a5cd72d291d60f49925543ff77f) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 481 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 625 checks. A check is one rule applied to one place in the code.
+Code Assist made 624 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
 | Passed | 306 | The code follows the rule |
 | Open | 47 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 272 | The rule does not concern this place or the installed version |
-| **Total** | **625** | |
+| Not applicable | 271 | The rule does not concern this place or the installed version |
+| **Total** | **624** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
@@ -107,14 +107,14 @@ The following table lists the libraries in this project that have a rule pack.
 | `@vitejs/plugin-react` | 6.1.2 | 0 | 5 | 0 | 1 |
 | `@supabase/supabase-js` | 2.117.2 | 0 | 1 | 2 | 0 |
 | `astro` | 7.4.4 | 0 | 2 | 0 | 0 |
-| `i18next` | 26.4.2 | 0 | 0 | 0 | 2 |
+| `i18next` | 26.4.2 | 0 | 0 | 0 | 1 |
 | `playwright` | 1.64.1 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 4.3.3 | 0 | 0 | 0 | 0 |
 | `vite` | 8.3.2 | 0 | 0 | 0 | 0 |
-| **Total** | | **0** | **306** | **47** | **272** |
+| **Total** | | **0** | **306** | **47** | **271** |
 
 <details>
-<summary>Results by rule (54 rules)</summary>
+<summary>Results by rule (53 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
@@ -127,7 +127,6 @@ The following table lists the libraries in this project that have a rule pack.
 | [`FASTIFY-016`](https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/lib/route.js#L686-L691) | 0 | 1 | 11 | 0 |
 | [`FASTIFY-021`](https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/lib/route.js#L680-L684) | 0 | 1 | 9 | 0 |
 | [`I18NEXT-001`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L369-L371) | 0 | 0 | 0 | 1 |
-| [`I18NEXT-008`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L520-L534) | 0 | 0 | 0 | 1 |
 | [`PINO-001`](https://github.com/pinojs/pino/blob/b29dbe97820630e7128e464c50263b427965ec99/lib/tools.js#L355-L357) | 0 | 1 | 0 | 0 |
 | [`PINO-002`](https://github.com/pinojs/pino/blob/b29dbe97820630e7128e464c50263b427965ec99/pino.js#L164-L164) | 0 | 0 | 0 | 1 |
 | [`PINO-003`](https://github.com/pinojs/pino/blob/b29dbe97820630e7128e464c50263b427965ec99/lib/tools.js#L329-L343) | 0 | 0 | 0 | 1 |
@@ -190,7 +189,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/JoostKiens/fahsai.git

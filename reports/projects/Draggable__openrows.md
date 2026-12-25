@@ -1,62 +1,30 @@
 # Draggable/openrows
 
-The scan reported 7 warnings. Nobody has reviewed the warnings yet.
+The scan reported no problems. 963 of the 6,078 checks stayed open.
 
 | | |
 |---|---|
 | Project | [Draggable/openrows](https://github.com/Draggable/openrows), "Open-source, privacy-first alternative to Airtable" |
 | Commit | [`ef32bb4`](https://github.com/Draggable/openrows/tree/ef32bb44aed88e142eb41428a1b7f970b1e634b5) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
 | Test date | 2026-12-24 |
 | Source files | 1,196 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 6,083 checks. A check is one rule applied to one place in the code.
+Code Assist made 6,078 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 7 | Code Assist found that the code breaks the rule |
-| Passed | 4,998 | The code follows the rule |
-| Open | 959 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 119 | The rule does not concern this place or the installed version |
-| **Total** | **6,083** | |
+| Failed | 0 | Code Assist found that the code breaks the rule |
+| Passed | 4,993 | The code follows the rule |
+| Open | 963 | The source does not show enough to decide, so nothing is reported |
+| Not applicable | 122 | The rule does not concern this place or the installed version |
+| **Total** | **6,078** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
 Every check is listed in [Draggable__openrows.csv.gz](Draggable__openrows.csv.gz). Some rows look the same, because a rule can make several checks on one line, for example one per argument.
-
-## Findings
-
-### 1. Warning: `DRIZZLE-008`, 4 places
-
-| | |
-|---|---|
-| Rule | `DRIZZLE-008` ([source](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L508-L513)) |
-| Severity | Warning |
-| Library | `drizzle-orm` 0.45.4 |
-| Review | Not reviewed |
-
-**Problem.** sql.raw() embeds the string verbatim, so interpolated values bypass parameter binding.
-
-**Fix.** Use sql`...` with bound parameters or sql.placeholder() instead of interpolating values into sql.raw().
-
-**Locations.** Withheld, because this kind of warning can point to a security weakness. It does not prove one.
-
-### 2. Warning: `PG-006`, 3 places
-
-| | |
-|---|---|
-| Rule | `PG-006` ([source](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698)) |
-| Severity | Warning |
-| Library | `pg` 8.23.1 |
-| Review | Not reviewed |
-
-**Problem.** Query text is sent verbatim, so interpolating runtime values into it bypasses parameter binding.
-
-**Fix.** Use parameters instead: client.query('SELECT * FROM t WHERE id = $1', [id]) or a { text, values } config object.
-
-**Locations.** Withheld, because this kind of warning can point to a security weakness. It does not prove one.
 
 ## Open checks
 
@@ -64,11 +32,11 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 956 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| A module or registration cannot be read | 3 | It is added in a way that the source does not show completely. |
-| **Total** | **959** | |
+| A value cannot be read with certainty | 942 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 21 | It is added in a way that the source does not show completely. |
+| **Total** | **963** | |
 
-To see all 959 open checks, filter [Draggable__openrows.csv.gz](Draggable__openrows.csv.gz) by the outcome `Open`.
+To see all 963 open checks, filter [Draggable__openrows.csv.gz](Draggable__openrows.csv.gz) by the outcome `Open`.
 
 ## Results by library
 
@@ -77,14 +45,14 @@ The following table lists the libraries in this project that have a rule pack.
 | Library | Installed | Failed | Passed | Open | Not applicable |
 |---|---|---:|---:|---:|---:|
 | `zod` | 4.6.7 | 0 | 2,154 | 1 | 0 |
-| `@tanstack/react-query` | 5.104.5 | 0 | 978 | 832 | 0 |
+| `@tanstack/react-query` | 5.104.5 | 0 | 973 | 832 | 0 |
 | `@testing-library/react` | 16.3.3 | 0 | 569 | 0 | 60 |
 | `react` | 19.3.1 | 0 | 400 | 7 | 0 |
-| `pg` | 8.23.1 | 3 | 239 | 53 | 50 |
+| `pg` | 8.23.1 | 0 | 239 | 56 | 50 |
 | `vitest` | 5.0.5 | 0 | 227 | 1 | 0 |
 | `@tanstack/react-router` | 1.170.46 | 0 | 159 | 21 | 0 |
 | `@testing-library/user-event` | 14.6.8 | 0 | 179 | 0 | 0 |
-| `drizzle-orm` | 0.45.4 | 4 | 80 | 31 | 0 |
+| `drizzle-orm` | 0.45.4 | 0 | 80 | 32 | 3 |
 | `nodemailer` | 10.2.1 | 0 | 2 | 6 | 1 |
 | `pg-boss` | 12.38.0 | 0 | 3 | 5 | 0 |
 | `pino` | 10.4.0 | 0 | 2 | 2 | 3 |
@@ -93,7 +61,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `react-dom` | 19.3.1 | 0 | 1 | 0 | 0 |
 | `tailwindcss` | 4.3.3 | 0 | 0 | 0 | 0 |
 | `vite` | 8.3.5 | 0 | 0 | 0 | 0 |
-| **Total** | | **7** | **4,998** | **959** | **119** |
+| **Total** | | **0** | **4,993** | **963** | **122** |
 
 <details>
 <summary>Results by rule (128 rules)</summary>
@@ -102,7 +70,7 @@ The following table lists the libraries in this project that have a rule pack.
 |---|---:|---:|---:|---:|
 | [`DRIZZLE-001`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/table.ts#L96-L106) | 0 | 71 | 0 | 0 |
 | [`DRIZZLE-005`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L528-L537) | 0 | 6 | 28 | 0 |
-| [`DRIZZLE-008`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L508-L513) | 4 | 0 | 3 | 0 |
+| [`DRIZZLE-008`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L508-L513) | 0 | 0 | 4 | 3 |
 | [`DRIZZLE-010`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/node-postgres/driver.ts#L91-L140) | 0 | 3 | 0 | 0 |
 | [`HONO-016`](https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/src/utils/cookie.ts#L261-L267) | 0 | 0 | 0 | 4 |
 | [`NODEMAILER-002`](https://github.com/nodemailer/nodemailer/blob/3b58ca545ef6fbeb01d049aaa6f6ccac52c56179/src/nodemailer.ts#L104-L111) | 0 | 1 | 0 | 0 |
@@ -119,7 +87,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`PG-003`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/package.json#L72-L74) | 0 | 1 | 0 | 0 |
 | [`PG-004`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 30 | 7 | 0 |
 | [`PG-005`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg-pool/index.js#L431-L446) | 0 | 2 | 1 | 0 |
-| [`PG-006`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 3 | 30 | 7 | 0 |
+| [`PG-006`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 30 | 10 | 0 |
 | [`PG-008`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/query.js#L152-L155) | 0 | 0 | 10 | 30 |
 | [`PG-009`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 39 | 0 | 1 |
 | [`PG-010`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/query.js#L160-L162) | 0 | 30 | 10 | 0 |
@@ -186,7 +154,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`TQ-QUERY-005`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/packages/react-query/src/queryOptions.ts#L241-L252) | 0 | 49 | 1 | 0 |
 | [`TQ-QUERY-006`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/query-keys.md#L6-L13) | 0 | 19 | 171 | 0 |
 | [`TQ-QUERY-007`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/parallel-queries.md#L31-L45) | 0 | 0 | 8 | 0 |
-| [`TQ-QUERY-008`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/migrating-to-v5.md#L371-L377) | 0 | 6 | 5 | 0 |
+| [`TQ-QUERY-008`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/migrating-to-v5.md#L371-L377) | 0 | 1 | 5 | 0 |
 | [`TQ-QUERY-011`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/parallel-queries.md#L31-L45) | 0 | 8 | 0 | 0 |
 | [`TQ-QUERY-012`](https://github.com/TanStack/query/blob/40991b1632e48d50b43c0016fdf4253bd78bc62e/packages/query-core/src/queryObserver.ts#L203-L213) | 0 | 18 | 122 | 0 |
 | [`TQ-QUERY-013`](https://github.com/TanStack/query/blob/40991b1632e48d50b43c0016fdf4253bd78bc62e/packages/query-core/src/queryClient.ts#L91-L98) | 0 | 38 | 3 | 0 |
@@ -246,7 +214,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Draggable/openrows.git

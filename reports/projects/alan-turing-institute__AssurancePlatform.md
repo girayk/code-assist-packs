@@ -1,13 +1,13 @@
 # alan-turing-institute/AssurancePlatform
 
-The scan reported 11 warnings. Nobody has reviewed the warnings yet.
+The scan reported no problems. 1,573 of the 22,675 checks stayed open.
 
 | | |
 |---|---|
 | Project | [alan-turing-institute/AssurancePlatform](https://github.com/alan-turing-institute/AssurancePlatform) |
 | Commit | [`a01fa1d`](https://github.com/alan-turing-institute/AssurancePlatform/tree/a01fa1dc4f4e6d44bcf27a94a7b182847d1bcd03) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 1,976 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -16,32 +16,15 @@ Code Assist made 22,675 checks. A check is one rule applied to one place in the 
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 11 | Code Assist found that the code breaks the rule |
+| Failed | 0 | Code Assist found that the code breaks the rule |
 | Passed | 11,416 | The code follows the rule |
-| Open | 1,562 | The source does not show enough to decide, so nothing is reported |
+| Open | 1,573 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 9,686 | The rule does not concern this place or the installed version |
 | **Total** | **22,675** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
 Every check is listed in [alan-turing-institute__AssurancePlatform.csv.gz](alan-turing-institute__AssurancePlatform.csv.gz). Some rows look the same, because a rule can make several checks on one line, for example one per argument.
-
-## Findings
-
-### 1. Warning: `PG-006`, 11 places
-
-| | |
-|---|---|
-| Rule | `PG-006` ([source](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698)) |
-| Severity | Warning |
-| Library | `pg` 8.23.0 |
-| Review | Not reviewed |
-
-**Problem.** Query text is sent verbatim, so interpolating runtime values into it bypasses parameter binding.
-
-**Fix.** Use parameters instead: client.query('SELECT * FROM t WHERE id = $1', [id]) or a { text, values } config object.
-
-**Locations.** Withheld, because this kind of warning can point to a security weakness. It does not prove one.
 
 ## Open checks
 
@@ -50,19 +33,20 @@ The following table groups the open checks by the reason that Code Assist record
 | Cause | Checks | Explanation |
 |---|---:|---|
 | No separate reason recorded | 564 | Usually a project-wide gap, listed below, keeps these checks open. |
-| A value cannot be read with certainty | 306 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 301 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | The code may not run | 276 | It depends on a condition that the source does not settle. |
-| An export or result cannot be read | 261 | Another function builds it. |
+| An export or result cannot be read | 135 | Another function builds it. |
+| A configuration value cannot be read | 133 | For example, a function builds the configuration. |
 | The call cannot be followed | 130 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
 | The rendered output cannot be read | 18 | It comes from other components or from a condition. |
-| A configuration value cannot be read | 7 | For example, a function builds the configuration. |
-| **Total** | **1,562** | |
+| A module or registration cannot be read | 16 | It is added in a way that the source does not show completely. |
+| **Total** | **1,573** | |
 
 The scan also recorded these project-wide gaps:
 
 - Cannot resolve configuration ([next.config.mjs:1](https://github.com/alan-turing-institute/AssurancePlatform/blob/a01fa1dc4f4e6d44bcf27a94a7b182847d1bcd03/next.config.mjs#L1))
 
-To see all 1,562 open checks, filter [alan-turing-institute__AssurancePlatform.csv.gz](alan-turing-institute__AssurancePlatform.csv.gz) by the outcome `Open`.
+To see all 1,573 open checks, filter [alan-turing-institute__AssurancePlatform.csv.gz](alan-turing-institute__AssurancePlatform.csv.gz) by the outcome `Open`.
 
 ## Results by library
 
@@ -74,7 +58,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `@testing-library/react` | 16.3.3 | 0 | 4,888 | 14 | 1,265 |
 | `@testing-library/user-event` | 14.6.7 | 0 | 4,555 | 1 | 0 |
 | `vitest` | 4.1.11 | 0 | 0 | 0 | 2,378 |
-| `pg` | 8.23.0 | 11 | 475 | 265 | 138 |
+| `pg` | 8.23.0 | 0 | 475 | 276 | 138 |
 | `react` | 19.3.0 | 0 | 667 | 9 | 0 |
 | `zod` | 4.6.7 | 0 | 591 | 0 | 1 |
 | `react-hook-form` | 7.87.0 | 0 | 125 | 2 | 0 |
@@ -87,7 +71,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `vite` | 7.3.8 | 0 | 0 | 0 | 1 |
 | `react-dom` | 19.3.0 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 4.3.3 | 0 | 0 | 0 | 0 |
-| **Total** | | **11** | **11,416** | **1,562** | **9,686** |
+| **Total** | | **0** | **11,416** | **1,573** | **9,686** |
 
 <details>
 <summary>Results by rule (155 rules)</summary>
@@ -141,7 +125,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`PG-003`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/package.json#L72-L74) | 0 | 1 | 0 | 0 |
 | [`PG-004`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 4 | 0 | 0 |
 | [`PG-005`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg-pool/index.js#L431-L446) | 0 | 60 | 40 | 0 |
-| [`PG-006`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 11 | 53 | 40 | 0 |
+| [`PG-006`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 53 | 51 | 0 |
 | [`PG-008`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/query.js#L152-L155) | 0 | 0 | 51 | 53 |
 | [`PG-009`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 64 | 0 | 40 |
 | [`PG-010`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/query.js#L160-L162) | 0 | 53 | 51 | 0 |
@@ -267,7 +251,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/alan-turing-institute/AssurancePlatform.git

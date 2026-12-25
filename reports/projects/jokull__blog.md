@@ -6,8 +6,8 @@ The scan reported no problems. 57 of the 163 checks stayed open.
 |---|---|
 | Project | [jokull/blog](https://github.com/jokull/blog) |
 | Commit | [`dd1ce1c`](https://github.com/jokull/blog/tree/dd1ce1c34248ee9f3fca7e1e706a80ec7d336566) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 171 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -17,9 +17,9 @@ Code Assist made 163 checks. A check is one rule applied to one place in the cod
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
-| Passed | 100 | The code follows the rule |
+| Passed | 99 | The code follows the rule |
 | Open | 57 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 6 | The rule does not concern this place or the installed version |
+| Not applicable | 7 | The rule does not concern this place or the installed version |
 | **Total** | **163** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 57 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 54 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 3 | It is added in a way that the source does not show completely. |
 | **Total** | **57** | |
 
 <details>
@@ -41,9 +42,9 @@ The following table groups the open checks by the reason that Code Assist record
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
 | 1 | `TQ-ROUTER-004` | [src/router.tsx:5](https://github.com/jokull/blog/blob/dd1ce1c34248ee9f3fca7e1e706a80ec7d336566/src/router.tsx#L5) | Cannot verify @tanstack/react-router#createRouter routeTree |
-| 2 | `TQ-ROUTER-008` | [auth.ts:19](https://github.com/jokull/blog/blob/dd1ce1c34248ee9f3fca7e1e706a80ec7d336566/auth.ts#L19) | Unresolved argument of @tanstack/react-router#redirect |
-| 3 | `TQ-ROUTER-008` | [src/routes/kitty.index.tsx:18](https://github.com/jokull/blog/blob/dd1ce1c34248ee9f3fca7e1e706a80ec7d336566/src/routes/kitty.index.tsx#L18) | Unresolved argument of @tanstack/react-router#redirect |
-| 4 | `TQ-ROUTER-008` | [src/routes/kitty.index.tsx:22](https://github.com/jokull/blog/blob/dd1ce1c34248ee9f3fca7e1e706a80ec7d336566/src/routes/kitty.index.tsx#L22) | Unresolved argument of @tanstack/react-router#redirect |
+| 2 | `TQ-ROUTER-008` | [auth.ts:19](https://github.com/jokull/blog/blob/dd1ce1c34248ee9f3fca7e1e706a80ec7d336566/auth.ts#L19) | A condition decides whether @tanstack/react-router#redirect runs |
+| 3 | `TQ-ROUTER-008` | [src/routes/kitty.index.tsx:18](https://github.com/jokull/blog/blob/dd1ce1c34248ee9f3fca7e1e706a80ec7d336566/src/routes/kitty.index.tsx#L18) | A condition decides whether @tanstack/react-router#redirect runs |
+| 4 | `TQ-ROUTER-008` | [src/routes/kitty.index.tsx:22](https://github.com/jokull/blog/blob/dd1ce1c34248ee9f3fca7e1e706a80ec7d336566/src/routes/kitty.index.tsx#L22) | A condition decides whether @tanstack/react-router#redirect runs |
 | 5 | `TQ-ROUTER-017` | [src/lib/navigation.tsx:21](https://github.com/jokull/blog/blob/dd1ce1c34248ee9f3fca7e1e706a80ec7d336566/src/lib/navigation.tsx#L21) | Cannot verify @tanstack/react-router#Link preload |
 | 6 | `VALIBOT-006` | [cli/blog.ts:190](https://github.com/jokull/blog/blob/dd1ce1c34248ee9f3fca7e1e706a80ec7d336566/cli/blog.ts#L190) | Cannot verify valibot#safeParse ~run |
 | 7 | `VALIBOT-006` | [lib/cli-token.ts:63](https://github.com/jokull/blog/blob/dd1ce1c34248ee9f3fca7e1e706a80ec7d336566/lib/cli-token.ts#L63) | Cannot verify valibot#safeParse ~run |
@@ -109,13 +110,13 @@ The following table lists the libraries in this project that have a rule pack.
 | `valibot` | 1.4.2 | 0 | 37 | 52 | 0 |
 | `react` | 19.2.8 | 0 | 50 | 0 | 0 |
 | `@tanstack/react-router` | 1.170.18 | 0 | 7 | 5 | 0 |
-| `@vitejs/plugin-react` | 6.0.5 | 0 | 5 | 0 | 1 |
+| `@vitejs/plugin-react` | 6.0.5 | 0 | 4 | 0 | 2 |
 | `drizzle-orm` | 1.0.0-rc.4 | 0 | 0 | 0 | 5 |
 | `kysely` | 0.29.4 | 0 | 1 | 0 | 0 |
 | `react-dom` | 19.2.8 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 4.3.3 | 0 | 0 | 0 | 0 |
 | `vite` | 8.2.0 | 0 | 0 | 0 | 0 |
-| **Total** | | **0** | **100** | **57** | **6** |
+| **Total** | | **0** | **99** | **57** | **7** |
 
 <details>
 <summary>Results by rule (30 rules)</summary>
@@ -149,7 +150,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`VITE-REACT-002`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L117-L119) | 0 | 1 | 0 | 0 |
 | [`VITE-REACT-003`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L500-L501) | 0 | 1 | 0 | 0 |
 | [`VITE-REACT-004`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L233-L234) | 0 | 1 | 0 | 0 |
-| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 1 | 0 | 0 |
+| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 0 | 0 | 1 |
 | [`VITE-REACT-006`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L353-L361) | 0 | 1 | 0 | 0 |
 | [`VITE-REACT-007`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L118-L146) | 0 | 0 | 0 | 1 |
 
@@ -170,7 +171,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/jokull/blog.git

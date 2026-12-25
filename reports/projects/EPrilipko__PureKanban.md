@@ -6,8 +6,8 @@ The scan reported no problems. 69 of the 619 checks stayed open.
 |---|---|
 | Project | [EPrilipko/PureKanban](https://github.com/EPrilipko/PureKanban) |
 | Commit | [`a2d32e7`](https://github.com/EPrilipko/PureKanban/tree/a2d32e747742bfe55b097e5382d594d8071a4489) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 440 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -17,9 +17,9 @@ Code Assist made 619 checks. A check is one rule applied to one place in the cod
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
-| Passed | 78 | The code follows the rule |
+| Passed | 77 | The code follows the rule |
 | Open | 69 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 472 | The rule does not concern this place or the installed version |
+| Not applicable | 473 | The rule does not concern this place or the installed version |
 | **Total** | **619** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
@@ -126,7 +126,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `@nestjs/event-emitter` | 3.1.0 | 0 | 0 | 0 | 7 |
 | `@mikro-orm/nestjs` | 7.0.2 | 0 | 0 | 1 | 5 |
 | `@nestjs/jwt` | 11.0.2 | 0 | 0 | 0 | 6 |
-| `@vitejs/plugin-react` | 6.0.1 | 0 | 5 | 0 | 1 |
+| `@vitejs/plugin-react` | 6.0.1 | 0 | 4 | 0 | 2 |
 | `graphql` | 16.13.2, 16.14.1 | 0 | 0 | 0 | 6 |
 | `zustand` | 5.0.12 | 0 | 6 | 0 | 0 |
 | `@nestjs/config` | 4.0.4 | 0 | 0 | 0 | 3 |
@@ -140,7 +140,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `cookie-parser` | 1.4.7 | 0 | 0 | 0 | 0 |
 | `rxjs` | 7.8.2 | 0 | 0 | 0 | 0 |
 | `supertest` | 7.2.2 | 0 | 0 | 0 | 0 |
-| **Total** | | **0** | **78** | **69** | **472** |
+| **Total** | | **0** | **77** | **69** | **473** |
 
 <details>
 <summary>Results by rule (57 rules)</summary>
@@ -197,7 +197,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`VITE-REACT-002`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L117-L119) | 0 | 1 | 0 | 0 |
 | [`VITE-REACT-003`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L500-L501) | 0 | 1 | 0 | 0 |
 | [`VITE-REACT-004`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L233-L234) | 0 | 1 | 0 | 0 |
-| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 1 | 0 | 0 |
+| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 0 | 0 | 1 |
 | [`VITE-REACT-006`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L353-L361) | 0 | 1 | 0 | 0 |
 | [`VITE-REACT-007`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L118-L146) | 0 | 0 | 0 | 1 |
 | [`ZOD-027`](https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/schemas.ts#L1731-L1741) | 0 | 5 | 0 | 0 |
@@ -222,7 +222,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/EPrilipko/PureKanban.git

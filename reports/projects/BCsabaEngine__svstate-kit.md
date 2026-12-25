@@ -6,8 +6,8 @@ The scan reported no problems. 4 of the 45 checks stayed open.
 |---|---|
 | Project | [BCsabaEngine/svstate-kit](https://github.com/BCsabaEngine/svstate-kit) |
 | Commit | [`6c194bf`](https://github.com/BCsabaEngine/svstate-kit/tree/6c194bf56cb74424e12c2b3b91ebd8f917365c0c) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 29 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 4 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 3 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 1 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | **Total** | **4** | |
 
 <details>
@@ -41,9 +42,9 @@ The following table groups the open checks by the reason that Code Assist record
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
 | 1 | `TRPC-008` | [src/lib/trpc/init.ts:6](https://github.com/BCsabaEngine/svstate-kit/blob/6c194bf56cb74424e12c2b3b91ebd8f917365c0c/src/lib/trpc/init.ts#L6) | Cannot verify @trpc/server#initTRPC.create transformer |
-| 2 | `TRPC-010` | [src/trpcRouter/order.ts:21](https://github.com/BCsabaEngine/svstate-kit/blob/6c194bf56cb74424e12c2b3b91ebd8f917365c0c/src/trpcRouter/order.ts#L21) | Cannot verify @trpc/server#TRPCError code |
-| 3 | `TRPC-011` | [src/trpcRouter/order.ts:21](https://github.com/BCsabaEngine/svstate-kit/blob/6c194bf56cb74424e12c2b3b91ebd8f917365c0c/src/trpcRouter/order.ts#L21) | Cannot verify @trpc/server#TRPCError code |
-| 4 | `TRPC-012` | [src/trpcRouter/order.ts:21](https://github.com/BCsabaEngine/svstate-kit/blob/6c194bf56cb74424e12c2b3b91ebd8f917365c0c/src/trpcRouter/order.ts#L21) | Unresolved argument of @trpc/server#TRPCError |
+| 2 | `TRPC-010` | [src/trpcRouter/order.ts:21](https://github.com/BCsabaEngine/svstate-kit/blob/6c194bf56cb74424e12c2b3b91ebd8f917365c0c/src/trpcRouter/order.ts#L21) | A condition decides whether @trpc/server#TRPCError runs |
+| 3 | `TRPC-011` | [src/trpcRouter/order.ts:21](https://github.com/BCsabaEngine/svstate-kit/blob/6c194bf56cb74424e12c2b3b91ebd8f917365c0c/src/trpcRouter/order.ts#L21) | A condition decides whether @trpc/server#TRPCError runs |
+| 4 | `TRPC-012` | [src/trpcRouter/order.ts:21](https://github.com/BCsabaEngine/svstate-kit/blob/6c194bf56cb74424e12c2b3b91ebd8f917365c0c/src/trpcRouter/order.ts#L21) | A condition decides whether @trpc/server#TRPCError runs |
 
 </details>
 
@@ -102,7 +103,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/BCsabaEngine/svstate-kit.git

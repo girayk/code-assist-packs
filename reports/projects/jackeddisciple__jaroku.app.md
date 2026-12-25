@@ -6,8 +6,8 @@ The scan reported no problems. 23 of the 1,054 checks stayed open.
 |---|---|
 | Project | [jackeddisciple/jaroku.app](https://github.com/jackeddisciple/jaroku.app), "The desktop wrapper's scripts. Jaroku itself is server/ and client/, and both still run on their own — see docs/tauri.md." |
 | Commit | [`7864ecd`](https://github.com/jackeddisciple/jaroku.app/tree/7864ecd2d883e3e6378cd6d943111f2329b0a703) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 1,369 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 23 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 22 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 1 | It is added in a way that the source does not show completely. |
 | **Total** | **23** | |
 
 <details>
@@ -53,7 +54,7 @@ The following table groups the open checks by the reason that Code Assist record
 | 11 | `REACT-001` | [client/src/components/evalResults.test.ts:329](https://github.com/jackeddisciple/jaroku.app/blob/7864ecd2d883e3e6378cd6d943111f2329b0a703/client/src/components/evalResults.test.ts#L329) | Unresolved argument of react#createElement |
 | 12 | `REACT-001` | [client/src/components/evalResults.test.ts:525](https://github.com/jackeddisciple/jaroku.app/blob/7864ecd2d883e3e6378cd6d943111f2329b0a703/client/src/components/evalResults.test.ts#L525) | Unresolved argument of react#createElement |
 | 13 | `REACT-001` | [client/src/components/evalResults.test.ts:568](https://github.com/jackeddisciple/jaroku.app/blob/7864ecd2d883e3e6378cd6d943111f2329b0a703/client/src/components/evalResults.test.ts#L568) | Unresolved argument of react#createElement |
-| 14 | `REACT-001` | [client/src/components/evalResults.test.ts:568](https://github.com/jackeddisciple/jaroku.app/blob/7864ecd2d883e3e6378cd6d943111f2329b0a703/client/src/components/evalResults.test.ts#L568) | Unresolved argument of react#createElement |
+| 14 | `REACT-001` | [client/src/components/evalResults.test.ts:568](https://github.com/jackeddisciple/jaroku.app/blob/7864ecd2d883e3e6378cd6d943111f2329b0a703/client/src/components/evalResults.test.ts#L568) | A condition decides whether react#createElement runs |
 | 15 | `REACT-001` | [client/src/components/evalResults.test.ts:585](https://github.com/jackeddisciple/jaroku.app/blob/7864ecd2d883e3e6378cd6d943111f2329b0a703/client/src/components/evalResults.test.ts#L585) | Unresolved argument of react#createElement |
 | 16 | `REACT-001` | [client/src/components/mcpPanel.test.ts:398](https://github.com/jackeddisciple/jaroku.app/blob/7864ecd2d883e3e6378cd6d943111f2329b0a703/client/src/components/mcpPanel.test.ts#L398) | Unresolved argument of react#default.createElement |
 | 17 | `REACT-001` | [client/src/components/mcpPanel.test.ts:455](https://github.com/jackeddisciple/jaroku.app/blob/7864ecd2d883e3e6378cd6d943111f2329b0a703/client/src/components/mcpPanel.test.ts#L455) | Unresolved argument of react#default.createElement |
@@ -134,7 +135,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/jackeddisciple/jaroku.app.git

@@ -1,13 +1,13 @@
 # Dahkenangnon/Parako.ID
 
-The scan reported 2 warnings. Nobody has reviewed the warnings yet.
+The scan reported no problems. 620 of the 4,656 checks stayed open.
 
 | | |
 |---|---|
 | Project | [Dahkenangnon/Parako.ID](https://github.com/Dahkenangnon/Parako.ID), "Open-source, self-hosted identity infrastructure for secure SSO, OIDC/OAuth2, MFA, passkeys, and multi-tenant authentication." |
 | Commit | [`dbf882d`](https://github.com/Dahkenangnon/Parako.ID/tree/dbf882d40339c1b4522e5ce8721c509fa20727a8) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 1,268 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -16,9 +16,9 @@ Code Assist made 4,656 checks. A check is one rule applied to one place in the c
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 2 | Code Assist found that the code breaks the rule |
+| Failed | 0 | Code Assist found that the code breaks the rule |
 | Passed | 2,049 | The code follows the rule |
-| Open | 618 | The source does not show enough to decide, so nothing is reported |
+| Open | 620 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 1,987 | The rule does not concern this place or the installed version |
 | **Total** | **4,656** | |
 
@@ -26,33 +26,17 @@ An open check is not a pass. There may or may not be a problem at that place.
 
 Every check is listed in [Dahkenangnon__Parako.ID.csv.gz](Dahkenangnon__Parako.ID.csv.gz). Some rows look the same, because a rule can make several checks on one line, for example one per argument.
 
-## Findings
-
-### 1. Warning: `PG-006`, 2 places
-
-| | |
-|---|---|
-| Rule | `PG-006` ([source](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698)) |
-| Severity | Warning |
-| Library | `pg` 8.23.0 |
-| Review | Not reviewed |
-
-**Problem.** Query text is sent verbatim, so interpolating runtime values into it bypasses parameter binding.
-
-**Fix.** Use parameters instead: client.query('SELECT * FROM t WHERE id = $1', [id]) or a { text, values } config object.
-
-**Locations.** Withheld, because this kind of warning can point to a security weakness. It does not prove one.
-
 ## Open checks
 
 The following table groups the open checks by the reason that Code Assist recorded. We did not test these reasons by hand.
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 618 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| **Total** | **618** | |
+| A value cannot be read with certainty | 585 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 35 | It is added in a way that the source does not show completely. |
+| **Total** | **620** | |
 
-To see all 618 open checks, filter [Dahkenangnon__Parako.ID.csv.gz](Dahkenangnon__Parako.ID.csv.gz) by the outcome `Open`.
+To see all 620 open checks, filter [Dahkenangnon__Parako.ID.csv.gz](Dahkenangnon__Parako.ID.csv.gz) by the outcome `Open`.
 
 ## Results by library
 
@@ -64,7 +48,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `zod` | 4.4.3 | 0 | 1,040 | 0 | 0 |
 | `supertest` | 7.2.2 | 0 | 517 | 118 | 0 |
 | `express` | 5.2.1 | 0 | 131 | 384 | 6 |
-| `pg` | 8.23.0 | 2 | 139 | 46 | 37 |
+| `pg` | 8.23.0 | 0 | 139 | 48 | 37 |
 | `ioredis` | 5.11.1 | 0 | 0 | 0 | 126 |
 | `jose` | 6.2.9 | 0 | 60 | 15 | 0 |
 | `@prisma/client` | 7.9.1 | 0 | 57 | 7 | 0 |
@@ -79,7 +63,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `cookie-parser` | 1.4.7 | 0 | 1 | 0 | 0 |
 | `vite` | 8.1.5 | 0 | 1 | 0 | 0 |
 | `tailwindcss` | 4.3.3 | 0 | 0 | 0 | 0 |
-| **Total** | | **2** | **2,049** | **618** | **1,987** |
+| **Total** | | **0** | **2,049** | **620** | **1,987** |
 
 <details>
 <summary>Results by rule (140 rules)</summary>
@@ -179,7 +163,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`PG-001`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L673-L675) | 0 | 21 | 4 | 0 |
 | [`PG-003`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/package.json#L72-L74) | 0 | 1 | 0 | 0 |
 | [`PG-004`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 17 | 8 | 0 |
-| [`PG-006`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 2 | 17 | 6 | 0 |
+| [`PG-006`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 17 | 8 | 0 |
 | [`PG-008`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/query.js#L152-L155) | 0 | 0 | 8 | 17 |
 | [`PG-009`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 22 | 0 | 3 |
 | [`PG-010`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/query.js#L160-L162) | 0 | 17 | 8 | 0 |
@@ -244,7 +228,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Dahkenangnon/Parako.ID.git

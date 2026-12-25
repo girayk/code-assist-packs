@@ -6,8 +6,8 @@ The scan reported no problems. 1 of the 41 checks stayed open.
 |---|---|
 | Project | [maizoro87/MCP-Debugger-Browserless](https://github.com/maizoro87/MCP-Debugger-Browserless), "HTTP wrapper for Playwright browser automation - Railway deployable" |
 | Commit | [`946395e`](https://github.com/maizoro87/MCP-Debugger-Browserless/tree/946395e18a1c7d4552803fd810b13f177a70d34a) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 12 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,7 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 1 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 1 | It is added in a way that the source does not show completely. |
 | **Total** | **1** | |
 
 <details>
@@ -40,7 +40,7 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `PLAYWRIGHT-007` | [src/session/manager.ts:109](https://github.com/maizoro87/MCP-Debugger-Browserless/blob/946395e18a1c7d4552803fd810b13f177a70d34a/src/session/manager.ts#L109) | Cannot verify playwright#chromium.launch devtools |
+| 1 | `PLAYWRIGHT-007` | [src/session/manager.ts:109](https://github.com/maizoro87/MCP-Debugger-Browserless/blob/946395e18a1c7d4552803fd810b13f177a70d34a/src/session/manager.ts#L109) | A condition decides whether playwright#chromium.launch runs |
 
 </details>
 
@@ -84,7 +84,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/maizoro87/MCP-Debugger-Browserless.git

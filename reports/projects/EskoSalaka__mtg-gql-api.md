@@ -6,8 +6,8 @@ The scan reported no problems. 159 of the 402 checks stayed open.
 |---|---|
 | Project | [EskoSalaka/mtg-gql-api](https://github.com/EskoSalaka/mtg-gql-api), "NestJs Graphql (Apollo) server that provides data available from scryfall (https://scryfall.com/docs/api) from your own database." |
 | Commit | [`2286b61`](https://github.com/EskoSalaka/mtg-gql-api/tree/2286b61af41cd5fc35b17b3580f2b6d1a46b72e4) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 89 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,8 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A module or registration cannot be read | 60 | It is added in a way that the source does not show completely. |
-| A value cannot be read with certainty | 56 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 63 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 53 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | An export or result cannot be read | 43 | Another function builds it. |
 | **Total** | **159** | |
 
@@ -198,9 +198,9 @@ The following table groups the open checks by the reason that Code Assist record
 | 154 | `NEST-VALIDATE-002` | [src/app.module.ts:161](https://github.com/EskoSalaka/mtg-gql-api/blob/2286b61af41cd5fc35b17b3580f2b6d1a46b72e4/src/app.module.ts#L161) | Unresolved argument of @nestjs/common#ValidationPipe |
 | 155 | `RXJS-006` | [src/modules/server-utils/services/db-update.service.ts:76](https://github.com/EskoSalaka/mtg-gql-api/blob/2286b61af41cd5fc35b17b3580f2b6d1a46b72e4/src/modules/server-utils/services/db-update.service.ts#L76) | Unresolved argument of rxjs#firstValueFrom |
 | 156 | `SEQUELIZE-006` | [src/common/filters/find-options.ts:380](https://github.com/EskoSalaka/mtg-gql-api/blob/2286b61af41cd5fc35b17b3580f2b6d1a46b72e4/src/common/filters/find-options.ts#L380) | Unresolved argument of sequelize#literal |
-| 157 | `SEQUELIZE-006` | [src/common/filters/find-options.ts:546](https://github.com/EskoSalaka/mtg-gql-api/blob/2286b61af41cd5fc35b17b3580f2b6d1a46b72e4/src/common/filters/find-options.ts#L546) | Unresolved argument of sequelize#literal |
-| 158 | `SEQUELIZE-006` | [src/common/filters/find-options.ts:562](https://github.com/EskoSalaka/mtg-gql-api/blob/2286b61af41cd5fc35b17b3580f2b6d1a46b72e4/src/common/filters/find-options.ts#L562) | Unresolved argument of sequelize#literal |
-| 159 | `SEQUELIZE-006` | [src/common/filters/find-options.ts:605](https://github.com/EskoSalaka/mtg-gql-api/blob/2286b61af41cd5fc35b17b3580f2b6d1a46b72e4/src/common/filters/find-options.ts#L605) | Unresolved argument of sequelize#literal |
+| 157 | `SEQUELIZE-006` | [src/common/filters/find-options.ts:546](https://github.com/EskoSalaka/mtg-gql-api/blob/2286b61af41cd5fc35b17b3580f2b6d1a46b72e4/src/common/filters/find-options.ts#L546) | A condition decides whether sequelize#literal runs |
+| 158 | `SEQUELIZE-006` | [src/common/filters/find-options.ts:562](https://github.com/EskoSalaka/mtg-gql-api/blob/2286b61af41cd5fc35b17b3580f2b6d1a46b72e4/src/common/filters/find-options.ts#L562) | A condition decides whether sequelize#literal runs |
+| 159 | `SEQUELIZE-006` | [src/common/filters/find-options.ts:605](https://github.com/EskoSalaka/mtg-gql-api/blob/2286b61af41cd5fc35b17b3580f2b6d1a46b72e4/src/common/filters/find-options.ts#L605) | A condition decides whether sequelize#literal runs |
 
 </details>
 
@@ -292,7 +292,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/EskoSalaka/mtg-gql-api.git

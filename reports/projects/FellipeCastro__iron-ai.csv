@@ -49,10 +49,10 @@ drizzle-orm,DRIZZLE-004,Passed,db/schema.ts,579,
 drizzle-orm,DRIZZLE-004,Passed,db/schema.ts,584,
 drizzle-orm,DRIZZLE-004,Passed,db/schema.ts,589,
 drizzle-orm,DRIZZLE-004,Passed,db/schema.ts,595,
-drizzle-orm,DRIZZLE-005,Open,lib/services/workout/log.ts,21,Unresolved argument of drizzle-orm#sql.join
-drizzle-orm,DRIZZLE-005,Open,lib/services/workout/log.ts,148,Unresolved argument of drizzle-orm#sql.join
+drizzle-orm,DRIZZLE-005,Open,lib/services/workout/log.ts,21,A condition decides whether drizzle-orm#sql.join runs
+drizzle-orm,DRIZZLE-005,Open,lib/services/workout/log.ts,148,A condition decides whether drizzle-orm#sql.join runs
 drizzle-orm,DRIZZLE-005,Open,lib/services/workout/logging.ts,70,Unresolved argument of drizzle-orm#sql.join
-drizzle-orm,DRIZZLE-005,Open,lib/services/workout/rewrite.ts,76,Unresolved argument of drizzle-orm#sql.join
+drizzle-orm,DRIZZLE-005,Open,lib/services/workout/rewrite.ts,76,A condition decides whether drizzle-orm#sql.join runs
 drizzle-orm,DRIZZLE-006,Passed,lib/limits/ai-budget.ts,179,
 drizzle-orm,DRIZZLE-006,Passed,lib/limits/ai-budget.ts,221,
 drizzle-orm,DRIZZLE-006,Passed,lib/services/messages.ts,21,
@@ -105,12 +105,6 @@ drizzle-orm,DRIZZLE-018,Passed,lib/limits/ai-budget.ts,62,
 drizzle-orm,DRIZZLE-018,Passed,lib/limits/ai-budget.ts,187,
 drizzle-orm,DRIZZLE-018,Passed,lib/limits/ai-budget.ts,211,
 drizzle-orm,DRIZZLE-018,Open,lib/services/messages.ts,13,Unresolved argument of drizzle-orm/neon-http#drizzle
-drizzle-orm,DRIZZLE-019,Passed,lib/limits/ai-budget.ts,179,
-drizzle-orm,DRIZZLE-019,Passed,lib/limits/ai-budget.ts,221,
-drizzle-orm,DRIZZLE-019,Passed,lib/services/messages.ts,21,
-drizzle-orm,DRIZZLE-019,Passed,lib/services/messages.ts,27,
-drizzle-orm,DRIZZLE-019,Passed,lib/services/messages.ts,29,
-drizzle-orm,DRIZZLE-019,Passed,lib/services/messages.ts,31,
 drizzle-orm,DRIZZLE-020,Passed,db/seed/index.ts,20,
 drizzle-orm,DRIZZLE-020,Passed,lib/limits/ai-budget.ts,187,
 drizzle-orm,DRIZZLE-020,Passed,lib/limits/ai-budget.ts,211,
@@ -2145,7 +2139,7 @@ next,NEXT-IMAGE-001,Open,components/brand/logo.tsx,9,"Cannot verify next/image#d
 next,NEXT-IMAGE-001,Open,components/brand/logo.tsx,10,"Cannot verify next/image#default width, height"
 next,NEXT-IMAGE-001,Not applicable,components/landing/feature-showcase.tsx,67,
 next,NEXT-IMAGE-001,Not applicable,components/landing/feature-showcase.tsx,80,
-next,NEXT-INSTRUMENT-001,Open,instrumentation.ts,4,Unresolved optional hook register
+next,NEXT-INSTRUMENT-001,Open,instrumentation.ts,4,Unresolved configuration field output
 next,NEXT-ISR-001,Open,app/api/email/unsubscribe/route.ts,33,Unresolved invocation target
 next,NEXT-ISR-001,Open,app/api/email/unsubscribe/route.ts,44,Unresolved invocation target
 next,NEXT-ISR-001,Open,app/api/health/route.ts,11,Unsupported invocation path
@@ -2328,29 +2322,29 @@ next,NEXT-RUNTIME-001,Not applicable,app/api/telegram/webhook/route.ts,32,
 next,NEXT-RUNTIME-001,Not applicable,app/api/webhooks/clerk/route.ts,10,
 next,NEXT-RUNTIME-001,Not applicable,app/api/webhooks/stripe/route.ts,15,
 next,NEXT-RUNTIME-001,Not applicable,app/assinar/sucesso/route.ts,13,
-next,NEXT-RUNTIME-002,Open,app/(app)/dashboard/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/(app)/exercises/[id]/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/(app)/exercises/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/(app)/history/[id]/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/(app)/history/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/(app)/layout.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/(app)/routine/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/(app)/settings/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/(auth)/layout.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/(auth)/sign-in/[[...sign-in]]/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/(auth)/sign-up/[[...sign-up]]/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/(legal)/layout.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/(legal)/privacidade/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/(legal)/termos/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/api/email/unsubscribe/route.ts,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/api/health/route.ts,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/api/telegram/webhook/route.ts,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/api/webhooks/clerk/route.ts,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/api/webhooks/stripe/route.ts,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/assinar/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/assinar/sucesso/route.ts,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/layout.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/page.tsx,1,Unresolved file contract
+next,NEXT-RUNTIME-002,Open,app/(app)/dashboard/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/(app)/exercises/[id]/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/(app)/exercises/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/(app)/history/[id]/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/(app)/history/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/(app)/layout.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/(app)/routine/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/(app)/settings/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/(auth)/layout.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/(auth)/sign-in/[[...sign-in]]/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/(auth)/sign-up/[[...sign-up]]/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/(legal)/layout.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/(legal)/privacidade/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/(legal)/termos/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/api/email/unsubscribe/route.ts,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/api/health/route.ts,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/api/telegram/webhook/route.ts,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/api/webhooks/clerk/route.ts,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/api/webhooks/stripe/route.ts,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/assinar/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/assinar/sucesso/route.ts,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/layout.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/page.tsx,1,Unresolved configuration field cacheComponents
 next,NEXT-SCRIPT-001,Not applicable,app/(app)/dashboard/page.tsx,1,
 next,NEXT-SCRIPT-001,Not applicable,app/(app)/exercises/[id]/page.tsx,1,
 next,NEXT-SCRIPT-001,Not applicable,app/(app)/exercises/page.tsx,1,

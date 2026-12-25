@@ -6,8 +6,8 @@ The scan reported no problems. 19 of the 175 checks stayed open.
 |---|---|
 | Project | [Imminently/interview-sdk](https://github.com/Imminently/interview-sdk), "A TypeScript monorepo SDK for building interactive interview and questionnaire applications." |
 | Commit | [`537662d`](https://github.com/Imminently/interview-sdk/tree/537662d6b5e50a669a3ef66a9dcf2458251c233b) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 148 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 19 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 16 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 3 | It is added in a way that the source does not show completely. |
 | **Total** | **19** | |
 
 <details>
@@ -44,9 +45,9 @@ The following table groups the open checks by the reason that Code Assist record
 | 2 | `AXIOS-008` | [packages/core/src/util.ts:35](https://github.com/Imminently/interview-sdk/blob/537662d6b5e50a669a3ef66a9dcf2458251c233b/packages/core/src/util.ts#L35) | Cannot verify axios#default.create transitional.silentJSONParsing, transitional.forcedJSONParsing, transitional.clarifyTimeoutError, transitional.legacyIntercep |
 | 3 | `AXIOS-011` | [packages/core/src/util.ts:35](https://github.com/Imminently/interview-sdk/blob/537662d6b5e50a669a3ef66a9dcf2458251c233b/packages/core/src/util.ts#L35) | Cannot verify axios#default.create validateStatus |
 | 4 | `DATEFNS-008` | [packages/core/src/util.ts:253](https://github.com/Imminently/interview-sdk/blob/537662d6b5e50a669a3ef66a9dcf2458251c233b/packages/core/src/util.ts#L253) | Unresolved argument of date-fns#format |
-| 5 | `DATEFNS-008` | [packages/ui/src/components/ui/date-picker.tsx:90](https://github.com/Imminently/interview-sdk/blob/537662d6b5e50a669a3ef66a9dcf2458251c233b/packages/ui/src/components/ui/date-picker.tsx#L90) | Unresolved argument of date-fns#format |
-| 6 | `DATEFNS-011` | [packages/core/src/formatting.ts:35](https://github.com/Imminently/interview-sdk/blob/537662d6b5e50a669a3ef66a9dcf2458251c233b/packages/core/src/formatting.ts#L35) | Unresolved argument of date-fns#parse |
-| 7 | `DATEFNS-015` | [packages/ui/src/interview/slots/InterviewProgress.tsx:34](https://github.com/Imminently/interview-sdk/blob/537662d6b5e50a669a3ef66a9dcf2458251c233b/packages/ui/src/interview/slots/InterviewProgress.tsx#L34) | Unresolved argument of date-fns#formatDistanceToNow |
+| 5 | `DATEFNS-008` | [packages/ui/src/components/ui/date-picker.tsx:90](https://github.com/Imminently/interview-sdk/blob/537662d6b5e50a669a3ef66a9dcf2458251c233b/packages/ui/src/components/ui/date-picker.tsx#L90) | A condition decides whether date-fns#format runs |
+| 6 | `DATEFNS-011` | [packages/core/src/formatting.ts:35](https://github.com/Imminently/interview-sdk/blob/537662d6b5e50a669a3ef66a9dcf2458251c233b/packages/core/src/formatting.ts#L35) | A condition decides whether date-fns#parse runs |
+| 7 | `DATEFNS-015` | [packages/ui/src/interview/slots/InterviewProgress.tsx:34](https://github.com/Imminently/interview-sdk/blob/537662d6b5e50a669a3ef66a9dcf2458251c233b/packages/ui/src/interview/slots/InterviewProgress.tsx#L34) | A condition decides whether date-fns#formatDistanceToNow runs |
 | 8 | `DATEFNS-016` | [packages/core/src/formatting.ts:34](https://github.com/Imminently/interview-sdk/blob/537662d6b5e50a669a3ef66a9dcf2458251c233b/packages/core/src/formatting.ts#L34) | Unresolved argument of date-fns#isMatch |
 | 9 | `REACT-013` | [packages/ui/src/interview/InterviewContext.tsx:63](https://github.com/Imminently/interview-sdk/blob/537662d6b5e50a669a3ef66a9dcf2458251c233b/packages/ui/src/interview/InterviewContext.tsx#L63) | Unresolved argument of react#useSyncExternalStore |
 | 10 | `REACT-014` | [packages/ui/src/interview/InterviewContext.tsx:63](https://github.com/Imminently/interview-sdk/blob/537662d6b5e50a669a3ef66a9dcf2458251c233b/packages/ui/src/interview/InterviewContext.tsx#L63) | Unresolved argument of react#useSyncExternalStore |
@@ -138,7 +139,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Imminently/interview-sdk.git

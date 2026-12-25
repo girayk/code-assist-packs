@@ -6,8 +6,8 @@ The scan reported no problems. 83 of the 117 checks stayed open.
 |---|---|
 | Project | [IAliceBobI/sy-tomato-plugin](https://github.com/IAliceBobI/sy-tomato-plugin), "思源笔记的全能效率工具箱：状态栏番茄钟、AI 知识库问答、闪卡复习、阅读点与批注、悬浮球速记、同步块与思维导线——40+ 项功能，时间、阅读、复习、AI 一个插件全覆盖" |
 | Commit | [`ddc6835`](https://github.com/IAliceBobI/sy-tomato-plugin/tree/ddc68355bd7524e59a766091534854bb9348af84) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 281 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 83 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 48 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 35 | It is added in a way that the source does not show completely. |
 | **Total** | **83** | |
 
 <details>
@@ -40,7 +41,7 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `SVELTE-006` | [src/AIBox.ts:83](https://github.com/IAliceBobI/sy-tomato-plugin/blob/ddc68355bd7524e59a766091534854bb9348af84/src/AIBox.ts#L83) | Cannot verify svelte#mount target, anchor, renderer |
+| 1 | `SVELTE-006` | [src/AIBox.ts:83](https://github.com/IAliceBobI/sy-tomato-plugin/blob/ddc68355bd7524e59a766091534854bb9348af84/src/AIBox.ts#L83) | A condition decides whether svelte#mount runs |
 | 2 | `SVELTE-006` | [src/AgentBox.ts:191](https://github.com/IAliceBobI/sy-tomato-plugin/blob/ddc68355bd7524e59a766091534854bb9348af84/src/AgentBox.ts#L191) | Cannot verify svelte#mount target, anchor, renderer |
 | 3 | `SVELTE-006` | [src/AnnoCollectDialog.ts:25](https://github.com/IAliceBobI/sy-tomato-plugin/blob/ddc68355bd7524e59a766091534854bb9348af84/src/AnnoCollectDialog.ts#L25) | Cannot verify svelte#mount target, anchor, renderer |
 | 4 | `SVELTE-006` | [src/Annotations.ts:261](https://github.com/IAliceBobI/sy-tomato-plugin/blob/ddc68355bd7524e59a766091534854bb9348af84/src/Annotations.ts#L261) | Cannot verify svelte#mount target, anchor, renderer |
@@ -54,18 +55,18 @@ The following table groups the open checks by the reason that Code Assist record
 | 12 | `SVELTE-006` | [src/BuyDialog.ts:30](https://github.com/IAliceBobI/sy-tomato-plugin/blob/ddc68355bd7524e59a766091534854bb9348af84/src/BuyDialog.ts#L30) | Cannot verify svelte#mount target, anchor, renderer |
 | 13 | `SVELTE-006` | [src/CardBox.ts:1483](https://github.com/IAliceBobI/sy-tomato-plugin/blob/ddc68355bd7524e59a766091534854bb9348af84/src/CardBox.ts#L1483) | Cannot verify svelte#mount target, anchor, renderer |
 | 14 | `SVELTE-006` | [src/CardBox.ts:1519](https://github.com/IAliceBobI/sy-tomato-plugin/blob/ddc68355bd7524e59a766091534854bb9348af84/src/CardBox.ts#L1519) | Cannot verify svelte#mount target, anchor, renderer |
-| 15 | `SVELTE-006` | [src/CardPriorityBox.ts:618](https://github.com/IAliceBobI/sy-tomato-plugin/blob/ddc68355bd7524e59a766091534854bb9348af84/src/CardPriorityBox.ts#L618) | Cannot verify svelte#mount target, anchor, renderer |
+| 15 | `SVELTE-006` | [src/CardPriorityBox.ts:618](https://github.com/IAliceBobI/sy-tomato-plugin/blob/ddc68355bd7524e59a766091534854bb9348af84/src/CardPriorityBox.ts#L618) | A condition decides whether svelte#mount runs |
 | 16 | `SVELTE-006` | [src/CommentBox.ts:339](https://github.com/IAliceBobI/sy-tomato-plugin/blob/ddc68355bd7524e59a766091534854bb9348af84/src/CommentBox.ts#L339) | Cannot verify svelte#mount target, anchor, renderer |
-| 17 | `SVELTE-006` | [src/FloatingBall.ts:299](https://github.com/IAliceBobI/sy-tomato-plugin/blob/ddc68355bd7524e59a766091534854bb9348af84/src/FloatingBall.ts#L299) | Cannot verify svelte#mount target, anchor, renderer |
-| 18 | `SVELTE-006` | [src/FloatingBall.ts:324](https://github.com/IAliceBobI/sy-tomato-plugin/blob/ddc68355bd7524e59a766091534854bb9348af84/src/FloatingBall.ts#L324) | Cannot verify svelte#mount target, anchor, renderer |
+| 17 | `SVELTE-006` | [src/FloatingBall.ts:299](https://github.com/IAliceBobI/sy-tomato-plugin/blob/ddc68355bd7524e59a766091534854bb9348af84/src/FloatingBall.ts#L299) | A condition decides whether svelte#mount runs |
+| 18 | `SVELTE-006` | [src/FloatingBall.ts:324](https://github.com/IAliceBobI/sy-tomato-plugin/blob/ddc68355bd7524e59a766091534854bb9348af84/src/FloatingBall.ts#L324) | A condition decides whether svelte#mount runs |
 | 19 | `SVELTE-006` | [src/GraphBox.ts:524](https://github.com/IAliceBobI/sy-tomato-plugin/blob/ddc68355bd7524e59a766091534854bb9348af84/src/GraphBox.ts#L524) | Cannot verify svelte#mount target, anchor, renderer |
 | 20 | `SVELTE-006` | [src/GraphFloatBox.ts:104](https://github.com/IAliceBobI/sy-tomato-plugin/blob/ddc68355bd7524e59a766091534854bb9348af84/src/GraphFloatBox.ts#L104) | Cannot verify svelte#mount target, anchor, renderer |
 | 21 | `SVELTE-006` | [src/GraphFloatBox.ts:126](https://github.com/IAliceBobI/sy-tomato-plugin/blob/ddc68355bd7524e59a766091534854bb9348af84/src/GraphFloatBox.ts#L126) | Cannot verify svelte#mount target, anchor, renderer |
 | 22 | `SVELTE-006` | [src/GraphFloatBox.ts:235](https://github.com/IAliceBobI/sy-tomato-plugin/blob/ddc68355bd7524e59a766091534854bb9348af84/src/GraphFloatBox.ts#L235) | Cannot verify svelte#mount target, anchor, renderer |
 | 23 | `SVELTE-006` | [src/ImgOverlayBox.ts:167](https://github.com/IAliceBobI/sy-tomato-plugin/blob/ddc68355bd7524e59a766091534854bb9348af84/src/ImgOverlayBox.ts#L167) | Cannot verify svelte#mount target, anchor, renderer |
 | 24 | `SVELTE-006` | [src/KnowledgeBox.ts:240](https://github.com/IAliceBobI/sy-tomato-plugin/blob/ddc68355bd7524e59a766091534854bb9348af84/src/KnowledgeBox.ts#L240) | Cannot verify svelte#mount target, anchor, renderer |
-| 25 | `SVELTE-006` | [src/LinkBox.ts:693](https://github.com/IAliceBobI/sy-tomato-plugin/blob/ddc68355bd7524e59a766091534854bb9348af84/src/LinkBox.ts#L693) | Cannot verify svelte#mount target, anchor, renderer |
-| 26 | `SVELTE-006` | [src/LinkBox.ts:729](https://github.com/IAliceBobI/sy-tomato-plugin/blob/ddc68355bd7524e59a766091534854bb9348af84/src/LinkBox.ts#L729) | Cannot verify svelte#mount target, anchor, renderer |
+| 25 | `SVELTE-006` | [src/LinkBox.ts:693](https://github.com/IAliceBobI/sy-tomato-plugin/blob/ddc68355bd7524e59a766091534854bb9348af84/src/LinkBox.ts#L693) | A condition decides whether svelte#mount runs |
+| 26 | `SVELTE-006` | [src/LinkBox.ts:729](https://github.com/IAliceBobI/sy-tomato-plugin/blob/ddc68355bd7524e59a766091534854bb9348af84/src/LinkBox.ts#L729) | A condition decides whether svelte#mount runs |
 | 27 | `SVELTE-006` | [src/MindWire.ts:2199](https://github.com/IAliceBobI/sy-tomato-plugin/blob/ddc68355bd7524e59a766091534854bb9348af84/src/MindWire.ts#L2199) | Cannot verify svelte#mount target, anchor, renderer |
 | 28 | `SVELTE-006` | [src/NavFloat.ts:196](https://github.com/IAliceBobI/sy-tomato-plugin/blob/ddc68355bd7524e59a766091534854bb9348af84/src/NavFloat.ts#L196) | Cannot verify svelte#mount target, anchor, renderer |
 | 29 | `SVELTE-006` | [src/NavFloat.ts:243](https://github.com/IAliceBobI/sy-tomato-plugin/blob/ddc68355bd7524e59a766091534854bb9348af84/src/NavFloat.ts#L243) | Cannot verify svelte#mount target, anchor, renderer |
@@ -84,45 +85,45 @@ The following table groups the open checks by the reason that Code Assist record
 | 42 | `SVELTE-006` | [src/TomatoClock.ts:140](https://github.com/IAliceBobI/sy-tomato-plugin/blob/ddc68355bd7524e59a766091534854bb9348af84/src/TomatoClock.ts#L140) | Cannot verify svelte#mount target, anchor, renderer |
 | 43 | `SVELTE-006` | [src/TomatoClock.ts:476](https://github.com/IAliceBobI/sy-tomato-plugin/blob/ddc68355bd7524e59a766091534854bb9348af84/src/TomatoClock.ts#L476) | Cannot verify svelte#mount target, anchor, renderer |
 | 44 | `SVELTE-006` | [src/TomatoClock.ts:612](https://github.com/IAliceBobI/sy-tomato-plugin/blob/ddc68355bd7524e59a766091534854bb9348af84/src/TomatoClock.ts#L612) | Cannot verify svelte#mount target, anchor, renderer |
-| 45 | `SVELTE-006` | [src/TomatoClock.ts:721](https://github.com/IAliceBobI/sy-tomato-plugin/blob/ddc68355bd7524e59a766091534854bb9348af84/src/TomatoClock.ts#L721) | Cannot verify svelte#mount target, anchor, renderer |
+| 45 | `SVELTE-006` | [src/TomatoClock.ts:721](https://github.com/IAliceBobI/sy-tomato-plugin/blob/ddc68355bd7524e59a766091534854bb9348af84/src/TomatoClock.ts#L721) | A condition decides whether svelte#mount runs |
 | 46 | `SVELTE-006` | [src/actions/docAction.ts:282](https://github.com/IAliceBobI/sy-tomato-plugin/blob/ddc68355bd7524e59a766091534854bb9348af84/src/actions/docAction.ts#L282) | Cannot verify svelte#mount target, anchor, renderer |
 | 47 | `SVELTE-006` | [src/annoOverviewBox.ts:33](https://github.com/IAliceBobI/sy-tomato-plugin/blob/ddc68355bd7524e59a766091534854bb9348af84/src/annoOverviewBox.ts#L33) | Cannot verify svelte#mount target, anchor, renderer |
 | 48 | `SVELTE-006` | [src/exportFiles.ts:243](https://github.com/IAliceBobI/sy-tomato-plugin/blob/ddc68355bd7524e59a766091534854bb9348af84/src/exportFiles.ts#L243) | Cannot verify svelte#mount target, anchor, renderer |
 | 49 | `SVELTE-006` | [src/exportFiles.ts:244](https://github.com/IAliceBobI/sy-tomato-plugin/blob/ddc68355bd7524e59a766091534854bb9348af84/src/exportFiles.ts#L244) | Cannot verify svelte#mount target, anchor, renderer |
-| 50 | `SVELTE-006` | [src/fold.ts:199](https://github.com/IAliceBobI/sy-tomato-plugin/blob/ddc68355bd7524e59a766091534854bb9348af84/src/fold.ts#L199) | Cannot verify svelte#mount target, anchor, renderer |
+| 50 | `SVELTE-006` | [src/fold.ts:199](https://github.com/IAliceBobI/sy-tomato-plugin/blob/ddc68355bd7524e59a766091534854bb9348af84/src/fold.ts#L199) | A condition decides whether svelte#mount runs |
 | 51 | `SVELTE-006` | [src/index.ts:715](https://github.com/IAliceBobI/sy-tomato-plugin/blob/ddc68355bd7524e59a766091534854bb9348af84/src/index.ts#L715) | Cannot verify svelte#mount target, anchor, renderer |
 | 52 | `SVELTE-006` | [src/libs/DialogText.ts:33](https://github.com/IAliceBobI/sy-tomato-plugin/blob/ddc68355bd7524e59a766091534854bb9348af84/src/libs/DialogText.ts#L33) | Cannot verify svelte#mount target, anchor, renderer |
 | 53 | `SVELTE-006` | [src/libs/DialogText.ts:76](https://github.com/IAliceBobI/sy-tomato-plugin/blob/ddc68355bd7524e59a766091534854bb9348af84/src/libs/DialogText.ts#L76) | Cannot verify svelte#mount target, anchor, renderer |
 | 54 | `SVELTE-006` | [src/libs/changelogDialog.ts:21](https://github.com/IAliceBobI/sy-tomato-plugin/blob/ddc68355bd7524e59a766091534854bb9348af84/src/libs/changelogDialog.ts#L21) | Cannot verify svelte#mount target, anchor, renderer |
-| 55 | `SVELTE-006` | [src/libs/graphPreview.ts:57](https://github.com/IAliceBobI/sy-tomato-plugin/blob/ddc68355bd7524e59a766091534854bb9348af84/src/libs/graphPreview.ts#L57) | Cannot verify svelte#mount target, anchor, renderer |
+| 55 | `SVELTE-006` | [src/libs/graphPreview.ts:57](https://github.com/IAliceBobI/sy-tomato-plugin/blob/ddc68355bd7524e59a766091534854bb9348af84/src/libs/graphPreview.ts#L57) | A condition decides whether svelte#mount runs |
 | 56 | `SVELTE-006` | [src/libs/helpDialog.ts:33](https://github.com/IAliceBobI/sy-tomato-plugin/blob/ddc68355bd7524e59a766091534854bb9348af84/src/libs/helpDialog.ts#L33) | Cannot verify svelte#mount target, anchor, renderer |
 | 57 | `SVELTE-006` | [src/unlockDialog.ts:38](https://github.com/IAliceBobI/sy-tomato-plugin/blob/ddc68355bd7524e59a766091534854bb9348af84/src/unlockDialog.ts#L38) | Cannot verify svelte#mount target, anchor, renderer |
-| 58 | `SVELTE-008` | [src/AIBox.ts:92](https://github.com/IAliceBobI/sy-tomato-plugin/blob/ddc68355bd7524e59a766091534854bb9348af84/src/AIBox.ts#L92) | Unresolved argument of svelte#unmount |
-| 59 | `SVELTE-008` | [src/AgentBox.ts:177](https://github.com/IAliceBobI/sy-tomato-plugin/blob/ddc68355bd7524e59a766091534854bb9348af84/src/AgentBox.ts#L177) | Unresolved argument of svelte#unmount |
-| 60 | `SVELTE-008` | [src/Annotations.ts:283](https://github.com/IAliceBobI/sy-tomato-plugin/blob/ddc68355bd7524e59a766091534854bb9348af84/src/Annotations.ts#L283) | Unresolved argument of svelte#unmount |
-| 61 | `SVELTE-008` | [src/BkFloat.ts:384](https://github.com/IAliceBobI/sy-tomato-plugin/blob/ddc68355bd7524e59a766091534854bb9348af84/src/BkFloat.ts#L384) | Unresolved argument of svelte#unmount |
-| 62 | `SVELTE-008` | [src/BkFloat.ts:474](https://github.com/IAliceBobI/sy-tomato-plugin/blob/ddc68355bd7524e59a766091534854bb9348af84/src/BkFloat.ts#L474) | Unresolved argument of svelte#unmount |
-| 63 | `SVELTE-008` | [src/BkFloat.ts:478](https://github.com/IAliceBobI/sy-tomato-plugin/blob/ddc68355bd7524e59a766091534854bb9348af84/src/BkFloat.ts#L478) | Unresolved argument of svelte#unmount |
-| 64 | `SVELTE-008` | [src/BlockEditor.ts:237](https://github.com/IAliceBobI/sy-tomato-plugin/blob/ddc68355bd7524e59a766091534854bb9348af84/src/BlockEditor.ts#L237) | Unresolved argument of svelte#unmount |
-| 65 | `SVELTE-008` | [src/CardBox.ts:1546](https://github.com/IAliceBobI/sy-tomato-plugin/blob/ddc68355bd7524e59a766091534854bb9348af84/src/CardBox.ts#L1546) | Unresolved argument of svelte#unmount |
-| 66 | `SVELTE-008` | [src/CardPriorityBox.ts:39](https://github.com/IAliceBobI/sy-tomato-plugin/blob/ddc68355bd7524e59a766091534854bb9348af84/src/CardPriorityBox.ts#L39) | Unresolved argument of svelte#unmount |
-| 67 | `SVELTE-008` | [src/GraphFloatBox.ts:388](https://github.com/IAliceBobI/sy-tomato-plugin/blob/ddc68355bd7524e59a766091534854bb9348af84/src/GraphFloatBox.ts#L388) | Unresolved argument of svelte#unmount |
-| 68 | `SVELTE-008` | [src/GraphFloatBox.ts:392](https://github.com/IAliceBobI/sy-tomato-plugin/blob/ddc68355bd7524e59a766091534854bb9348af84/src/GraphFloatBox.ts#L392) | Unresolved argument of svelte#unmount |
-| 69 | `SVELTE-008` | [src/GraphFloatBox.ts:396](https://github.com/IAliceBobI/sy-tomato-plugin/blob/ddc68355bd7524e59a766091534854bb9348af84/src/GraphFloatBox.ts#L396) | Unresolved argument of svelte#unmount |
-| 70 | `SVELTE-008` | [src/KnowledgeBox.ts:246](https://github.com/IAliceBobI/sy-tomato-plugin/blob/ddc68355bd7524e59a766091534854bb9348af84/src/KnowledgeBox.ts#L246) | Unresolved argument of svelte#unmount |
-| 71 | `SVELTE-008` | [src/LinkBox.ts:707](https://github.com/IAliceBobI/sy-tomato-plugin/blob/ddc68355bd7524e59a766091534854bb9348af84/src/LinkBox.ts#L707) | Unresolved argument of svelte#unmount |
-| 72 | `SVELTE-008` | [src/NavFloat.ts:305](https://github.com/IAliceBobI/sy-tomato-plugin/blob/ddc68355bd7524e59a766091534854bb9348af84/src/NavFloat.ts#L305) | Unresolved argument of svelte#unmount |
-| 73 | `SVELTE-008` | [src/NavFloat.ts:571](https://github.com/IAliceBobI/sy-tomato-plugin/blob/ddc68355bd7524e59a766091534854bb9348af84/src/NavFloat.ts#L571) | Unresolved argument of svelte#unmount |
-| 74 | `SVELTE-008` | [src/NavFloat.ts:575](https://github.com/IAliceBobI/sy-tomato-plugin/blob/ddc68355bd7524e59a766091534854bb9348af84/src/NavFloat.ts#L575) | Unresolved argument of svelte#unmount |
-| 75 | `SVELTE-008` | [src/PairBarBox.ts:1134](https://github.com/IAliceBobI/sy-tomato-plugin/blob/ddc68355bd7524e59a766091534854bb9348af84/src/PairBarBox.ts#L1134) | Unresolved argument of svelte#unmount |
-| 76 | `SVELTE-008` | [src/PrefixArticles.ts:40](https://github.com/IAliceBobI/sy-tomato-plugin/blob/ddc68355bd7524e59a766091534854bb9348af84/src/PrefixArticles.ts#L40) | Unresolved argument of svelte#unmount |
-| 77 | `SVELTE-008` | [src/PrefixArticles.ts:192](https://github.com/IAliceBobI/sy-tomato-plugin/blob/ddc68355bd7524e59a766091534854bb9348af84/src/PrefixArticles.ts#L192) | Unresolved argument of svelte#unmount |
-| 78 | `SVELTE-008` | [src/TomatoClock.ts:488](https://github.com/IAliceBobI/sy-tomato-plugin/blob/ddc68355bd7524e59a766091534854bb9348af84/src/TomatoClock.ts#L488) | Unresolved argument of svelte#unmount |
-| 79 | `SVELTE-008` | [src/TomatoClock.ts:726](https://github.com/IAliceBobI/sy-tomato-plugin/blob/ddc68355bd7524e59a766091534854bb9348af84/src/TomatoClock.ts#L726) | Unresolved argument of svelte#unmount |
-| 80 | `SVELTE-008` | [src/exportFiles.ts:247](https://github.com/IAliceBobI/sy-tomato-plugin/blob/ddc68355bd7524e59a766091534854bb9348af84/src/exportFiles.ts#L247) | Unresolved argument of svelte#unmount |
-| 81 | `SVELTE-008` | [src/exportFiles.ts:248](https://github.com/IAliceBobI/sy-tomato-plugin/blob/ddc68355bd7524e59a766091534854bb9348af84/src/exportFiles.ts#L248) | Unresolved argument of svelte#unmount |
-| 82 | `SVELTE-008` | [src/libs/graphPreview.ts:53](https://github.com/IAliceBobI/sy-tomato-plugin/blob/ddc68355bd7524e59a766091534854bb9348af84/src/libs/graphPreview.ts#L53) | Unresolved argument of svelte#unmount |
-| 83 | `SVELTE-008` | [src/libs/graphPreview.ts:88](https://github.com/IAliceBobI/sy-tomato-plugin/blob/ddc68355bd7524e59a766091534854bb9348af84/src/libs/graphPreview.ts#L88) | Unresolved argument of svelte#unmount |
+| 58 | `SVELTE-008` | [src/AIBox.ts:92](https://github.com/IAliceBobI/sy-tomato-plugin/blob/ddc68355bd7524e59a766091534854bb9348af84/src/AIBox.ts#L92) | A condition decides whether svelte#unmount runs |
+| 59 | `SVELTE-008` | [src/AgentBox.ts:177](https://github.com/IAliceBobI/sy-tomato-plugin/blob/ddc68355bd7524e59a766091534854bb9348af84/src/AgentBox.ts#L177) | A condition decides whether svelte#unmount runs |
+| 60 | `SVELTE-008` | [src/Annotations.ts:283](https://github.com/IAliceBobI/sy-tomato-plugin/blob/ddc68355bd7524e59a766091534854bb9348af84/src/Annotations.ts#L283) | A condition decides whether svelte#unmount runs |
+| 61 | `SVELTE-008` | [src/BkFloat.ts:384](https://github.com/IAliceBobI/sy-tomato-plugin/blob/ddc68355bd7524e59a766091534854bb9348af84/src/BkFloat.ts#L384) | A condition decides whether svelte#unmount runs |
+| 62 | `SVELTE-008` | [src/BkFloat.ts:474](https://github.com/IAliceBobI/sy-tomato-plugin/blob/ddc68355bd7524e59a766091534854bb9348af84/src/BkFloat.ts#L474) | A condition decides whether svelte#unmount runs |
+| 63 | `SVELTE-008` | [src/BkFloat.ts:478](https://github.com/IAliceBobI/sy-tomato-plugin/blob/ddc68355bd7524e59a766091534854bb9348af84/src/BkFloat.ts#L478) | A condition decides whether svelte#unmount runs |
+| 64 | `SVELTE-008` | [src/BlockEditor.ts:237](https://github.com/IAliceBobI/sy-tomato-plugin/blob/ddc68355bd7524e59a766091534854bb9348af84/src/BlockEditor.ts#L237) | A condition decides whether svelte#unmount runs |
+| 65 | `SVELTE-008` | [src/CardBox.ts:1546](https://github.com/IAliceBobI/sy-tomato-plugin/blob/ddc68355bd7524e59a766091534854bb9348af84/src/CardBox.ts#L1546) | A condition decides whether svelte#unmount runs |
+| 66 | `SVELTE-008` | [src/CardPriorityBox.ts:39](https://github.com/IAliceBobI/sy-tomato-plugin/blob/ddc68355bd7524e59a766091534854bb9348af84/src/CardPriorityBox.ts#L39) | A condition decides whether svelte#unmount runs |
+| 67 | `SVELTE-008` | [src/GraphFloatBox.ts:388](https://github.com/IAliceBobI/sy-tomato-plugin/blob/ddc68355bd7524e59a766091534854bb9348af84/src/GraphFloatBox.ts#L388) | A condition decides whether svelte#unmount runs |
+| 68 | `SVELTE-008` | [src/GraphFloatBox.ts:392](https://github.com/IAliceBobI/sy-tomato-plugin/blob/ddc68355bd7524e59a766091534854bb9348af84/src/GraphFloatBox.ts#L392) | A condition decides whether svelte#unmount runs |
+| 69 | `SVELTE-008` | [src/GraphFloatBox.ts:396](https://github.com/IAliceBobI/sy-tomato-plugin/blob/ddc68355bd7524e59a766091534854bb9348af84/src/GraphFloatBox.ts#L396) | A condition decides whether svelte#unmount runs |
+| 70 | `SVELTE-008` | [src/KnowledgeBox.ts:246](https://github.com/IAliceBobI/sy-tomato-plugin/blob/ddc68355bd7524e59a766091534854bb9348af84/src/KnowledgeBox.ts#L246) | A condition decides whether svelte#unmount runs |
+| 71 | `SVELTE-008` | [src/LinkBox.ts:707](https://github.com/IAliceBobI/sy-tomato-plugin/blob/ddc68355bd7524e59a766091534854bb9348af84/src/LinkBox.ts#L707) | A condition decides whether svelte#unmount runs |
+| 72 | `SVELTE-008` | [src/NavFloat.ts:305](https://github.com/IAliceBobI/sy-tomato-plugin/blob/ddc68355bd7524e59a766091534854bb9348af84/src/NavFloat.ts#L305) | A condition decides whether svelte#unmount runs |
+| 73 | `SVELTE-008` | [src/NavFloat.ts:571](https://github.com/IAliceBobI/sy-tomato-plugin/blob/ddc68355bd7524e59a766091534854bb9348af84/src/NavFloat.ts#L571) | A condition decides whether svelte#unmount runs |
+| 74 | `SVELTE-008` | [src/NavFloat.ts:575](https://github.com/IAliceBobI/sy-tomato-plugin/blob/ddc68355bd7524e59a766091534854bb9348af84/src/NavFloat.ts#L575) | A condition decides whether svelte#unmount runs |
+| 75 | `SVELTE-008` | [src/PairBarBox.ts:1134](https://github.com/IAliceBobI/sy-tomato-plugin/blob/ddc68355bd7524e59a766091534854bb9348af84/src/PairBarBox.ts#L1134) | A condition decides whether svelte#unmount runs |
+| 76 | `SVELTE-008` | [src/PrefixArticles.ts:40](https://github.com/IAliceBobI/sy-tomato-plugin/blob/ddc68355bd7524e59a766091534854bb9348af84/src/PrefixArticles.ts#L40) | A condition decides whether svelte#unmount runs |
+| 77 | `SVELTE-008` | [src/PrefixArticles.ts:192](https://github.com/IAliceBobI/sy-tomato-plugin/blob/ddc68355bd7524e59a766091534854bb9348af84/src/PrefixArticles.ts#L192) | A condition decides whether svelte#unmount runs |
+| 78 | `SVELTE-008` | [src/TomatoClock.ts:488](https://github.com/IAliceBobI/sy-tomato-plugin/blob/ddc68355bd7524e59a766091534854bb9348af84/src/TomatoClock.ts#L488) | A condition decides whether svelte#unmount runs |
+| 79 | `SVELTE-008` | [src/TomatoClock.ts:726](https://github.com/IAliceBobI/sy-tomato-plugin/blob/ddc68355bd7524e59a766091534854bb9348af84/src/TomatoClock.ts#L726) | A condition decides whether svelte#unmount runs |
+| 80 | `SVELTE-008` | [src/exportFiles.ts:247](https://github.com/IAliceBobI/sy-tomato-plugin/blob/ddc68355bd7524e59a766091534854bb9348af84/src/exportFiles.ts#L247) | A condition decides whether svelte#unmount runs |
+| 81 | `SVELTE-008` | [src/exportFiles.ts:248](https://github.com/IAliceBobI/sy-tomato-plugin/blob/ddc68355bd7524e59a766091534854bb9348af84/src/exportFiles.ts#L248) | A condition decides whether svelte#unmount runs |
+| 82 | `SVELTE-008` | [src/libs/graphPreview.ts:53](https://github.com/IAliceBobI/sy-tomato-plugin/blob/ddc68355bd7524e59a766091534854bb9348af84/src/libs/graphPreview.ts#L53) | A condition decides whether svelte#unmount runs |
+| 83 | `SVELTE-008` | [src/libs/graphPreview.ts:88](https://github.com/IAliceBobI/sy-tomato-plugin/blob/ddc68355bd7524e59a766091534854bb9348af84/src/libs/graphPreview.ts#L88) | A condition decides whether svelte#unmount runs |
 
 </details>
 
@@ -166,7 +167,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/IAliceBobI/sy-tomato-plugin.git

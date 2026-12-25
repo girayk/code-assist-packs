@@ -1,13 +1,13 @@
 # jay-sahnan/signal
 
-The scan reported 1 warning. Nobody has reviewed the warning yet.
+The scan reported no problems. 148 of the 4,135 checks stayed open.
 
 | | |
 |---|---|
 | Project | [jay-sahnan/signal](https://github.com/jay-sahnan/signal) |
 | Commit | [`a8d1e17`](https://github.com/jay-sahnan/signal/tree/a8d1e1781036b4079bc6874ac1f0b196e406f20e) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 550 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -16,32 +16,15 @@ Code Assist made 4,135 checks. A check is one rule applied to one place in the c
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 1 | Code Assist found that the code breaks the rule |
-| Passed | 785 | The code follows the rule |
+| Failed | 0 | Code Assist found that the code breaks the rule |
+| Passed | 784 | The code follows the rule |
 | Open | 148 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 3,201 | The rule does not concern this place or the installed version |
+| Not applicable | 3,203 | The rule does not concern this place or the installed version |
 | **Total** | **4,135** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
 Every check is listed in [jay-sahnan__signal.csv.gz](jay-sahnan__signal.csv.gz). Some rows look the same, because a rule can make several checks on one line, for example one per argument.
-
-## Findings
-
-### 1. Warning: `CLERK-NEXT-005`, 1 place
-
-| | |
-|---|---|
-| Rule | `CLERK-NEXT-005` ([source](https://github.com/clerk/javascript/blob/985ed9be05fb3d105bce9fd33563139ee0a60328/packages/nextjs/src/server/routeMatcher.ts#L26-L42)) |
-| Severity | Warning |
-| Library | `@clerk/nextjs` 7.2.7 |
-| Review | Not reviewed |
-
-**Problem.** createRouteMatcher() is deprecated since 7.5.14: it emits a deprecation warning and middleware-based path matching can diverge from how Next.js routes requests.
-
-**Fix.** Move the auth check into each page, layout, Route Handler or Server Action that accesses protected data.
-
-**Locations.** Withheld, because this kind of warning can point to a security weakness. It does not prove one.
 
 ## Open checks
 
@@ -51,9 +34,10 @@ The following table groups the open checks by the reason that Code Assist record
 |---|---:|---|
 | An export or result cannot be read | 57 | Another function builds it. |
 | The call cannot be followed | 49 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
-| A value cannot be read with certainty | 25 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 21 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | The code may not run | 12 | It depends on a condition that the source does not settle. |
 | The rendered output cannot be read | 5 | It comes from other components or from a condition. |
+| A module or registration cannot be read | 4 | It is added in a way that the source does not show completely. |
 | **Total** | **148** | |
 
 <details>
@@ -193,10 +177,10 @@ The following table groups the open checks by the reason that Code Assist record
 | 130 | `STRIPE-011` | [src/app/api/webhooks/stripe/route.ts:33](https://github.com/jay-sahnan/signal/blob/a8d1e1781036b4079bc6874ac1f0b196e406f20e/src/app/api/webhooks/stripe/route.ts#L33) | Unresolved argument of stripe#default |
 | 131 | `STRIPE-012` | [src/app/api/webhooks/stripe/route.ts:33](https://github.com/jay-sahnan/signal/blob/a8d1e1781036b4079bc6874ac1f0b196e406f20e/src/app/api/webhooks/stripe/route.ts#L33) | Unresolved argument of stripe#default |
 | 132 | `STRIPE-013` | [src/app/api/webhooks/stripe/route.ts:33](https://github.com/jay-sahnan/signal/blob/a8d1e1781036b4079bc6874ac1f0b196e406f20e/src/app/api/webhooks/stripe/route.ts#L33) | Unresolved argument of stripe#default |
-| 133 | `STRIPE-015` | [src/lib/billing/checkout.ts:85](https://github.com/jay-sahnan/signal/blob/a8d1e1781036b4079bc6874ac1f0b196e406f20e/src/lib/billing/checkout.ts#L85) | Unresolved argument of stripe#default |
-| 134 | `STRIPE-015` | [src/lib/billing/prepaid-checkout.ts:96](https://github.com/jay-sahnan/signal/blob/a8d1e1781036b4079bc6874ac1f0b196e406f20e/src/lib/billing/prepaid-checkout.ts#L96) | Unresolved argument of stripe#default |
-| 135 | `STRIPE-018` | [src/lib/billing/checkout.ts:85](https://github.com/jay-sahnan/signal/blob/a8d1e1781036b4079bc6874ac1f0b196e406f20e/src/lib/billing/checkout.ts#L85) | Cannot verify stripe#default payment_method_types |
-| 136 | `STRIPE-018` | [src/lib/billing/prepaid-checkout.ts:96](https://github.com/jay-sahnan/signal/blob/a8d1e1781036b4079bc6874ac1f0b196e406f20e/src/lib/billing/prepaid-checkout.ts#L96) | Cannot verify stripe#default payment_method_types |
+| 133 | `STRIPE-015` | [src/lib/billing/checkout.ts:85](https://github.com/jay-sahnan/signal/blob/a8d1e1781036b4079bc6874ac1f0b196e406f20e/src/lib/billing/checkout.ts#L85) | A condition decides whether stripe#default runs |
+| 134 | `STRIPE-015` | [src/lib/billing/prepaid-checkout.ts:96](https://github.com/jay-sahnan/signal/blob/a8d1e1781036b4079bc6874ac1f0b196e406f20e/src/lib/billing/prepaid-checkout.ts#L96) | A condition decides whether stripe#default runs |
+| 135 | `STRIPE-018` | [src/lib/billing/checkout.ts:85](https://github.com/jay-sahnan/signal/blob/a8d1e1781036b4079bc6874ac1f0b196e406f20e/src/lib/billing/checkout.ts#L85) | A condition decides whether stripe#default runs |
+| 136 | `STRIPE-018` | [src/lib/billing/prepaid-checkout.ts:96](https://github.com/jay-sahnan/signal/blob/a8d1e1781036b4079bc6874ac1f0b196e406f20e/src/lib/billing/prepaid-checkout.ts#L96) | A condition decides whether stripe#default runs |
 | 137 | `SUPABASE-002` | [e2e/api.auth.test.ts:67](https://github.com/jay-sahnan/signal/blob/a8d1e1781036b4079bc6874ac1f0b196e406f20e/e2e/api.auth.test.ts#L67) | Unresolved argument of @supabase/supabase-js#createClient |
 | 138 | `SUPABASE-002` | [e2e/api.auth.test.ts:77](https://github.com/jay-sahnan/signal/blob/a8d1e1781036b4079bc6874ac1f0b196e406f20e/e2e/api.auth.test.ts#L77) | Unresolved argument of @supabase/supabase-js#createClient |
 | 139 | `SUPABASE-002` | [e2e/helpers.ts:52](https://github.com/jay-sahnan/signal/blob/a8d1e1781036b4079bc6874ac1f0b196e406f20e/e2e/helpers.ts#L52) | Unresolved argument of @supabase/supabase-js#createClient |
@@ -226,13 +210,13 @@ The following table lists the libraries in this project that have a rule pack.
 | `ai` | 6.0.168 | 0 | 0 | 0 | 126 |
 | `@supabase/supabase-js` | 2.104.0 | 0 | 7 | 12 | 0 |
 | `stripe` | 23.0.0 | 0 | 7 | 8 | 1 |
-| `@clerk/nextjs` | 7.2.7 | 1 | 10 | 0 | 0 |
+| `@clerk/nextjs` | 7.2.7 | 0 | 10 | 0 | 1 |
 | `nodemailer` | 9.0.3 | 0 | 0 | 0 | 11 |
-| `@vitejs/plugin-react` | 6.0.1 | 0 | 6 | 0 | 1 |
+| `@vitejs/plugin-react` | 6.0.1 | 0 | 5 | 0 | 2 |
 | `jose` | 6.2.10 | 0 | 3 | 0 | 0 |
 | `react-dom` | 19.2.3 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 4.2.3 | 0 | 0 | 0 | 0 |
-| **Total** | | **1** | **785** | **148** | **3,201** |
+| **Total** | | **0** | **784** | **148** | **3,203** |
 
 <details>
 <summary>Results by rule (99 rules)</summary>
@@ -244,7 +228,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`AI-SDK-008`](https://github.com/vercel/ai/blob/2c0eaadde765c073535dfe668dbcea3e1dc56c0c/content/docs/08-migration-guides/26-migration-guide-5-0.mdx#L516-L546) | 0 | 0 | 0 | 77 |
 | [`AI-SDK-009`](https://github.com/vercel/ai/blob/2c0eaadde765c073535dfe668dbcea3e1dc56c0c/packages/ai/src/generate-text/generate-text.ts#L199-L201) | 0 | 0 | 0 | 24 |
 | [`CLERK-NEXT-001`](https://github.com/clerk/javascript/blob/985ed9be05fb3d105bce9fd33563139ee0a60328/packages/nextjs/package.json#L114-L116) | 0 | 1 | 0 | 0 |
-| [`CLERK-NEXT-005`](https://github.com/clerk/javascript/blob/985ed9be05fb3d105bce9fd33563139ee0a60328/packages/nextjs/src/server/routeMatcher.ts#L26-L42) | 1 | 0 | 0 | 0 |
+| [`CLERK-NEXT-005`](https://github.com/clerk/javascript/blob/985ed9be05fb3d105bce9fd33563139ee0a60328/packages/nextjs/src/server/routeMatcher.ts#L26-L42) | 0 | 0 | 0 | 1 |
 | [`CLERK-NEXT-006`](https://github.com/clerk/javascript/blob/985ed9be05fb3d105bce9fd33563139ee0a60328/packages/nextjs/src/app-router/server/auth.ts#L74-L81) | 0 | 9 | 0 | 0 |
 | [`JOSE-011`](https://github.com/panva/jose/blob/c7c6a996b2eb16f4c9a0ee51ebc50509a25f00eb/src/lib/jwt_claims_set.ts#L301-L307) | 0 | 1 | 0 | 0 |
 | [`JOSE-012`](https://github.com/panva/jose/blob/c7c6a996b2eb16f4c9a0ee51ebc50509a25f00eb/src/jwt/verify.ts#L36-L40) | 0 | 1 | 0 | 0 |
@@ -323,7 +307,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`VITE-REACT-002`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L117-L119) | 0 | 1 | 0 | 0 |
 | [`VITE-REACT-003`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L500-L501) | 0 | 1 | 0 | 0 |
 | [`VITE-REACT-004`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L233-L234) | 0 | 1 | 0 | 0 |
-| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 1 | 0 | 0 |
+| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 0 | 0 | 1 |
 | [`VITE-REACT-006`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L353-L361) | 0 | 1 | 0 | 0 |
 | [`VITE-REACT-007`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L118-L146) | 0 | 0 | 0 | 1 |
 | [`VITEST-001`](https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/packages/spy/src/index.ts#L382-L394) | 0 | 0 | 0 | 25 |
@@ -357,7 +341,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/jay-sahnan/signal.git

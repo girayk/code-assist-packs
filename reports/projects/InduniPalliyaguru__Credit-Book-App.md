@@ -1,26 +1,26 @@
 # InduniPalliyaguru/Credit-Book-App
 
-The scan reported no problems. 5 of the 132 checks stayed open.
+The scan reported no problems. 5 of the 131 checks stayed open.
 
 | | |
 |---|---|
 | Project | [InduniPalliyaguru/Credit-Book-App](https://github.com/InduniPalliyaguru/Credit-Book-App) |
 | Commit | [`1c2ff83`](https://github.com/InduniPalliyaguru/Credit-Book-App/tree/1c2ff834837c23d7e876c6cae27c08ee724faa46) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 62 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 132 checks. A check is one rule applied to one place in the code.
+Code Assist made 131 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
-| Passed | 127 | The code follows the rule |
+| Passed | 126 | The code follows the rule |
 | Open | 5 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 0 | The rule does not concern this place or the installed version |
-| **Total** | **132** | |
+| **Total** | **131** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
@@ -56,19 +56,18 @@ The following table lists the libraries in this project that have a rule pack.
 |---|---|---:|---:|---:|---:|
 | `react` | 19.3.0 | 0 | 74 | 0 | 0 |
 | `@reduxjs/toolkit` | 2.15.0 | 0 | 50 | 5 | 0 |
-| `i18next` | 27.2.11 | 0 | 2 | 0 | 0 |
+| `i18next` | 27.2.11 | 0 | 1 | 0 | 0 |
 | `react-i18next` | 18.0.3 | 0 | 1 | 0 | 0 |
 | `react-dom` | 19.3.0 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 3.4.19 | 0 | 0 | 0 | 0 |
-| **Total** | | **0** | **127** | **5** | **0** |
+| **Total** | | **0** | **126** | **5** | **0** |
 
 <details>
-<summary>Results by rule (19 rules)</summary>
+<summary>Results by rule (18 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
 | [`I18NEXT-001`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L369-L371) | 0 | 1 | 0 | 0 |
-| [`I18NEXT-008`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L520-L534) | 0 | 1 | 0 | 0 |
 | [`REACT-003`](https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react/src/ReactMemo.js#L12-L29) | 0 | 2 | 0 | 0 |
 | [`REACT-005`](https://github.com/reactjs/react.dev/blob/3d9862bce9612a3aefb110d6e1f623e907e8bce2/src/content/reference/react/useContext.md#L35-L41) | 0 | 1 | 0 | 0 |
 | [`REACT-016`](https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react-reconciler/src/ReactFiberCommitEffects.js#L173-L176) | 0 | 17 | 0 | 0 |
@@ -104,7 +103,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/InduniPalliyaguru/Credit-Book-App.git

@@ -1,12 +1,12 @@
 # getsentry/sentry-javascript
 
-The scan reported 15 warnings. Nobody has reviewed the warnings yet.
+The scan reported 15 warnings. The review gave each of them a verdict: 1 right, 2 wrong, 12 unclear.
 
 | | |
 |---|---|
 | Project | [getsentry/sentry-javascript](https://github.com/getsentry/sentry-javascript) |
 | Commit | [`1d22b6e`](https://github.com/getsentry/sentry-javascript/tree/1d22b6e37eb7d705d766438ad0a656762f1211dc) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
 | Test date | 2026-12-24 |
 | Source files | 9,999 JavaScript and TypeScript files, not counting type declarations |
 
@@ -35,7 +35,7 @@ Every check is listed in [getsentry__sentry-javascript.csv.gz](getsentry__sentry
 | Rule | `ANTHROPIC-004` ([source](https://github.com/anthropics/anthropic-sdk-typescript/blob/bd0947d98665dabee7932e46e961d84e5fd3ece0/src/resources/messages/messages.ts#L7811-L7827)) |
 | Severity | Warning |
 | Library | `@anthropic-ai/sdk` 1.3.0 |
-| Review | Not reviewed |
+| Review | Unclear |
 
 **Problem.** @anthropic-ai/sdk#default requires max_tokens.
 
@@ -44,18 +44,18 @@ Every check is listed in [getsentry__sentry-javascript.csv.gz](getsentry__sentry
 <details>
 <summary>All 12 places</summary>
 
-- [dev-packages/node-integration-tests/suites/tracing/anthropic/scenario-errors.mjs:42](https://github.com/getsentry/sentry-javascript/blob/1d22b6e37eb7d705d766438ad0a656762f1211dc/dev-packages/node-integration-tests/suites/tracing/anthropic/scenario-errors.mjs#L42)
-- [dev-packages/node-integration-tests/suites/tracing/anthropic/scenario-errors.mjs:59](https://github.com/getsentry/sentry-javascript/blob/1d22b6e37eb7d705d766438ad0a656762f1211dc/dev-packages/node-integration-tests/suites/tracing/anthropic/scenario-errors.mjs#L59)
-- [dev-packages/node-integration-tests/suites/tracing/anthropic/scenario-stream-errors.mjs:70](https://github.com/getsentry/sentry-javascript/blob/1d22b6e37eb7d705d766438ad0a656762f1211dc/dev-packages/node-integration-tests/suites/tracing/anthropic/scenario-stream-errors.mjs#L70)
-- [dev-packages/node-integration-tests/suites/tracing/anthropic/scenario-stream-errors.mjs:97](https://github.com/getsentry/sentry-javascript/blob/1d22b6e37eb7d705d766438ad0a656762f1211dc/dev-packages/node-integration-tests/suites/tracing/anthropic/scenario-stream-errors.mjs#L97)
-- [dev-packages/node-integration-tests/suites/tracing/anthropic/scenario-stream-tools.mjs:45](https://github.com/getsentry/sentry-javascript/blob/1d22b6e37eb7d705d766438ad0a656762f1211dc/dev-packages/node-integration-tests/suites/tracing/anthropic/scenario-stream-tools.mjs#L45)
-- [dev-packages/node-integration-tests/suites/tracing/anthropic/scenario-stream.mjs:30](https://github.com/getsentry/sentry-javascript/blob/1d22b6e37eb7d705d766438ad0a656762f1211dc/dev-packages/node-integration-tests/suites/tracing/anthropic/scenario-stream.mjs#L30)
-- [dev-packages/node-integration-tests/suites/tracing/anthropic/scenario-tools.mjs:36](https://github.com/getsentry/sentry-javascript/blob/1d22b6e37eb7d705d766438ad0a656762f1211dc/dev-packages/node-integration-tests/suites/tracing/anthropic/scenario-tools.mjs#L36)
-- [dev-packages/node-integration-tests/suites/tracing/anthropic/scenario-with-response.mjs:46](https://github.com/getsentry/sentry-javascript/blob/1d22b6e37eb7d705d766438ad0a656762f1211dc/dev-packages/node-integration-tests/suites/tracing/anthropic/scenario-with-response.mjs#L46)
-- [dev-packages/node-integration-tests/suites/tracing/anthropic/scenario-with-response.mjs:100](https://github.com/getsentry/sentry-javascript/blob/1d22b6e37eb7d705d766438ad0a656762f1211dc/dev-packages/node-integration-tests/suites/tracing/anthropic/scenario-with-response.mjs#L100)
-- [dev-packages/node-integration-tests/suites/tracing/anthropic/scenario-with-response.mjs:133](https://github.com/getsentry/sentry-javascript/blob/1d22b6e37eb7d705d766438ad0a656762f1211dc/dev-packages/node-integration-tests/suites/tracing/anthropic/scenario-with-response.mjs#L133)
-- [dev-packages/node-integration-tests/suites/tracing/anthropic/scenario.mjs:60](https://github.com/getsentry/sentry-javascript/blob/1d22b6e37eb7d705d766438ad0a656762f1211dc/dev-packages/node-integration-tests/suites/tracing/anthropic/scenario.mjs#L60)
-- [dev-packages/node-integration-tests/suites/tracing/anthropic/scenario.mjs:69](https://github.com/getsentry/sentry-javascript/blob/1d22b6e37eb7d705d766438ad0a656762f1211dc/dev-packages/node-integration-tests/suites/tracing/anthropic/scenario.mjs#L69)
+- [dev-packages/node-integration-tests/suites/tracing/anthropic/scenario-errors.mjs:42](https://github.com/getsentry/sentry-javascript/blob/1d22b6e37eb7d705d766438ad0a656762f1211dc/dev-packages/node-integration-tests/suites/tracing/anthropic/scenario-errors.mjs#L42). Max_tokens is missing and the API requires it, but this test talks to a mock server.
+- [dev-packages/node-integration-tests/suites/tracing/anthropic/scenario-errors.mjs:59](https://github.com/getsentry/sentry-javascript/blob/1d22b6e37eb7d705d766438ad0a656762f1211dc/dev-packages/node-integration-tests/suites/tracing/anthropic/scenario-errors.mjs#L59). Max_tokens is missing and the API requires it, but this test talks to a mock server.
+- [dev-packages/node-integration-tests/suites/tracing/anthropic/scenario-stream-errors.mjs:70](https://github.com/getsentry/sentry-javascript/blob/1d22b6e37eb7d705d766438ad0a656762f1211dc/dev-packages/node-integration-tests/suites/tracing/anthropic/scenario-stream-errors.mjs#L70). Max_tokens is missing and the API requires it, but this test talks to a mock server.
+- [dev-packages/node-integration-tests/suites/tracing/anthropic/scenario-stream-errors.mjs:97](https://github.com/getsentry/sentry-javascript/blob/1d22b6e37eb7d705d766438ad0a656762f1211dc/dev-packages/node-integration-tests/suites/tracing/anthropic/scenario-stream-errors.mjs#L97). Max_tokens is missing and the API requires it, but this test talks to a mock server.
+- [dev-packages/node-integration-tests/suites/tracing/anthropic/scenario-stream-tools.mjs:45](https://github.com/getsentry/sentry-javascript/blob/1d22b6e37eb7d705d766438ad0a656762f1211dc/dev-packages/node-integration-tests/suites/tracing/anthropic/scenario-stream-tools.mjs#L45). Max_tokens is missing and the API requires it, but this test talks to a mock server.
+- [dev-packages/node-integration-tests/suites/tracing/anthropic/scenario-stream.mjs:30](https://github.com/getsentry/sentry-javascript/blob/1d22b6e37eb7d705d766438ad0a656762f1211dc/dev-packages/node-integration-tests/suites/tracing/anthropic/scenario-stream.mjs#L30). Max_tokens is missing and the API requires it, but this test talks to a mock server.
+- [dev-packages/node-integration-tests/suites/tracing/anthropic/scenario-tools.mjs:36](https://github.com/getsentry/sentry-javascript/blob/1d22b6e37eb7d705d766438ad0a656762f1211dc/dev-packages/node-integration-tests/suites/tracing/anthropic/scenario-tools.mjs#L36). Max_tokens is missing and the API requires it, but this test talks to a mock server.
+- [dev-packages/node-integration-tests/suites/tracing/anthropic/scenario-with-response.mjs:46](https://github.com/getsentry/sentry-javascript/blob/1d22b6e37eb7d705d766438ad0a656762f1211dc/dev-packages/node-integration-tests/suites/tracing/anthropic/scenario-with-response.mjs#L46). Max_tokens is missing and the API requires it, but this test talks to a mock server.
+- [dev-packages/node-integration-tests/suites/tracing/anthropic/scenario-with-response.mjs:100](https://github.com/getsentry/sentry-javascript/blob/1d22b6e37eb7d705d766438ad0a656762f1211dc/dev-packages/node-integration-tests/suites/tracing/anthropic/scenario-with-response.mjs#L100). Max_tokens is missing and the API requires it, but this test talks to a mock server.
+- [dev-packages/node-integration-tests/suites/tracing/anthropic/scenario-with-response.mjs:133](https://github.com/getsentry/sentry-javascript/blob/1d22b6e37eb7d705d766438ad0a656762f1211dc/dev-packages/node-integration-tests/suites/tracing/anthropic/scenario-with-response.mjs#L133). Max_tokens is missing and the API requires it, but this test talks to a mock server.
+- [dev-packages/node-integration-tests/suites/tracing/anthropic/scenario.mjs:60](https://github.com/getsentry/sentry-javascript/blob/1d22b6e37eb7d705d766438ad0a656762f1211dc/dev-packages/node-integration-tests/suites/tracing/anthropic/scenario.mjs#L60). Max_tokens is missing and the API requires it, but this test talks to a mock server.
+- [dev-packages/node-integration-tests/suites/tracing/anthropic/scenario.mjs:69](https://github.com/getsentry/sentry-javascript/blob/1d22b6e37eb7d705d766438ad0a656762f1211dc/dev-packages/node-integration-tests/suites/tracing/anthropic/scenario.mjs#L69). Max_tokens is missing and the API requires it, but this test talks to a mock server.
 
 </details>
 
@@ -66,7 +66,7 @@ Every check is listed in [getsentry__sentry-javascript.csv.gz](getsentry__sentry
 | Rule | `ANTHROPIC-007` ([source](https://github.com/anthropics/anthropic-sdk-typescript/blob/bd0947d98665dabee7932e46e961d84e5fd3ece0/src/client.ts#L2405-L2414)) |
 | Severity | Warning, because this version of the library was not reviewed for the rule |
 | Library | `@anthropic-ai/sdk` 1.3.0 |
-| Review | Not reviewed |
+| Review | Wrong finding |
 
 **Problem.** The legacy Text Completions resource does not exist in @anthropic-ai/sdk 1.23.0: Anthropic exposes messages, models, files, skills, userProfiles, organization and beta only, so client.completions.create is undefined at runtime and the call throws TypeError.
 
@@ -75,8 +75,8 @@ Every check is listed in [getsentry__sentry-javascript.csv.gz](getsentry__sentry
 <details>
 <summary>All 2 places</summary>
 
-- [dev-packages/node-integration-tests/suites/tracing/anthropic/v0/scenario.mjs:71](https://github.com/getsentry/sentry-javascript/blob/1d22b6e37eb7d705d766438ad0a656762f1211dc/dev-packages/node-integration-tests/suites/tracing/anthropic/v0/scenario.mjs#L71)
-- [dev-packages/node-integration-tests/suites/tracing/anthropic/v0/scenario.mjs:76](https://github.com/getsentry/sentry-javascript/blob/1d22b6e37eb7d705d766438ad0a656762f1211dc/dev-packages/node-integration-tests/suites/tracing/anthropic/v0/scenario.mjs#L76)
+- [dev-packages/node-integration-tests/suites/tracing/anthropic/v0/scenario.mjs:71](https://github.com/getsentry/sentry-javascript/blob/1d22b6e37eb7d705d766438ad0a656762f1211dc/dev-packages/node-integration-tests/suites/tracing/anthropic/v0/scenario.mjs#L71). The test installs @anthropic-ai/sdk 0.133.0 for this file, which has completions.
+- [dev-packages/node-integration-tests/suites/tracing/anthropic/v0/scenario.mjs:76](https://github.com/getsentry/sentry-javascript/blob/1d22b6e37eb7d705d766438ad0a656762f1211dc/dev-packages/node-integration-tests/suites/tracing/anthropic/v0/scenario.mjs#L76). The test installs @anthropic-ai/sdk 0.133.0 for this file, which has completions.
 
 </details>
 
@@ -87,7 +87,7 @@ Every check is listed in [getsentry__sentry-javascript.csv.gz](getsentry__sentry
 | Rule | `RXJS-011` ([source](https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/docs_app/content/guide/importing.md#L11-L30)) |
 | Severity | Warning |
 | Library | `rxjs` 7.8.2 |
-| Review | Not reviewed |
+| Review | Confirmed by a script |
 
 **Problem.** Since RxJS 7.2 the documented import site for pipeable operators is 'rxjs'; importing from 'rxjs/operators' is deprecated for almost all operators (only a few old operators such as merge/concat/zip/race/combineLatest/onErrorResumeNext/partition remain there) and the path is announced for removal in a future major. The module is still exported in 7.8.2, so the rule is advisory.
 
@@ -106,10 +106,10 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 68 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 66 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | No separate reason recorded | 10 | Usually a project-wide gap, listed below, keeps these checks open. |
-| A configuration value cannot be read | 7 | For example, a function builds the configuration. |
-| An export or result cannot be read | 2 | Another function builds it. |
+| A configuration value cannot be read | 9 | For example, a function builds the configuration. |
+| A module or registration cannot be read | 2 | It is added in a way that the source does not show completely. |
 | **Total** | **87** | |
 
 The scan also recorded these project-wide gaps:
@@ -189,8 +189,8 @@ The scan also recorded these project-wide gaps:
 | 56 | `NEXT-META-001` | [dev-packages/size-limit-gh-action/fixtures/nextjs/app/page.jsx:1](https://github.com/getsentry/sentry-javascript/blob/1d22b6e37eb7d705d766438ad0a656762f1211dc/dev-packages/size-limit-gh-action/fixtures/nextjs/app/page.jsx#L1) | - |
 | 57 | `NEXT-RSC-001` | [dev-packages/size-limit-gh-action/fixtures/nextjs/app/layout.jsx:1](https://github.com/getsentry/sentry-javascript/blob/1d22b6e37eb7d705d766438ad0a656762f1211dc/dev-packages/size-limit-gh-action/fixtures/nextjs/app/layout.jsx#L1) | - |
 | 58 | `NEXT-RSC-001` | [dev-packages/size-limit-gh-action/fixtures/nextjs/app/page.jsx:1](https://github.com/getsentry/sentry-javascript/blob/1d22b6e37eb7d705d766438ad0a656762f1211dc/dev-packages/size-limit-gh-action/fixtures/nextjs/app/page.jsx#L1) | - |
-| 59 | `NEXT-RUNTIME-002` | [dev-packages/size-limit-gh-action/fixtures/nextjs/app/layout.jsx:1](https://github.com/getsentry/sentry-javascript/blob/1d22b6e37eb7d705d766438ad0a656762f1211dc/dev-packages/size-limit-gh-action/fixtures/nextjs/app/layout.jsx#L1) | Unresolved file contract |
-| 60 | `NEXT-RUNTIME-002` | [dev-packages/size-limit-gh-action/fixtures/nextjs/app/page.jsx:1](https://github.com/getsentry/sentry-javascript/blob/1d22b6e37eb7d705d766438ad0a656762f1211dc/dev-packages/size-limit-gh-action/fixtures/nextjs/app/page.jsx#L1) | Unresolved file contract |
+| 59 | `NEXT-RUNTIME-002` | [dev-packages/size-limit-gh-action/fixtures/nextjs/app/layout.jsx:1](https://github.com/getsentry/sentry-javascript/blob/1d22b6e37eb7d705d766438ad0a656762f1211dc/dev-packages/size-limit-gh-action/fixtures/nextjs/app/layout.jsx#L1) | Unresolved configuration field cacheComponents |
+| 60 | `NEXT-RUNTIME-002` | [dev-packages/size-limit-gh-action/fixtures/nextjs/app/page.jsx:1](https://github.com/getsentry/sentry-javascript/blob/1d22b6e37eb7d705d766438ad0a656762f1211dc/dev-packages/size-limit-gh-action/fixtures/nextjs/app/page.jsx#L1) | Unresolved configuration field cacheComponents |
 | 61 | `NEXT-SCRIPT-001` | [dev-packages/size-limit-gh-action/fixtures/nextjs/app/page.jsx:1](https://github.com/getsentry/sentry-javascript/blob/1d22b6e37eb7d705d766438ad0a656762f1211dc/dev-packages/size-limit-gh-action/fixtures/nextjs/app/page.jsx#L1) | - |
 | 62 | `NEXT-TARGET-001` | [dev-packages/size-limit-gh-action/fixtures/nextjs/next.config.js:1](https://github.com/getsentry/sentry-javascript/blob/1d22b6e37eb7d705d766438ad0a656762f1211dc/dev-packages/size-limit-gh-action/fixtures/nextjs/next.config.js#L1) | Unresolved configuration field target |
 | 63 | `NEXT-WORKSPACE-001` | [dev-packages/size-limit-gh-action/fixtures/nextjs/next.config.js:1](https://github.com/getsentry/sentry-javascript/blob/1d22b6e37eb7d705d766438ad0a656762f1211dc/dev-packages/size-limit-gh-action/fixtures/nextjs/next.config.js#L1) | Unresolved configuration field transpilePackages |
@@ -210,12 +210,12 @@ The scan also recorded these project-wide gaps:
 | 77 | `VITE-001` | [packages/solidstart/test/vite/sentrySolidStart.test.ts:170](https://github.com/getsentry/sentry-javascript/blob/1d22b6e37eb7d705d766438ad0a656762f1211dc/packages/solidstart/test/vite/sentrySolidStart.test.ts#L170) | Unresolved argument of vite#mergeConfig |
 | 78 | `VITE-001` | [packages/solidstart/test/vite/sentrySolidStart.test.ts:235](https://github.com/getsentry/sentry-javascript/blob/1d22b6e37eb7d705d766438ad0a656762f1211dc/packages/solidstart/test/vite/sentrySolidStart.test.ts#L235) | Unresolved argument of vite#mergeConfig |
 | 79 | `VITE-001` | [packages/tanstackstart-react/test/vite/sourceMapScenarios.test.ts:89](https://github.com/getsentry/sentry-javascript/blob/1d22b6e37eb7d705d766438ad0a656762f1211dc/packages/tanstackstart-react/test/vite/sourceMapScenarios.test.ts#L89) | Unresolved argument of vite#mergeConfig |
-| 80 | `VITE-001` | [packages/tanstackstart-react/test/vite/sourceMapScenarios.test.ts:103](https://github.com/getsentry/sentry-javascript/blob/1d22b6e37eb7d705d766438ad0a656762f1211dc/packages/tanstackstart-react/test/vite/sourceMapScenarios.test.ts#L103) | Unresolved argument of vite#mergeConfig |
+| 80 | `VITE-001` | [packages/tanstackstart-react/test/vite/sourceMapScenarios.test.ts:103](https://github.com/getsentry/sentry-javascript/blob/1d22b6e37eb7d705d766438ad0a656762f1211dc/packages/tanstackstart-react/test/vite/sourceMapScenarios.test.ts#L103) | A condition decides whether vite#mergeConfig runs |
 | 81 | `VITE-001` | [packages/tanstackstart-react/test/vite/sourceMaps.test.ts:104](https://github.com/getsentry/sentry-javascript/blob/1d22b6e37eb7d705d766438ad0a656762f1211dc/packages/tanstackstart-react/test/vite/sourceMaps.test.ts#L104) | Unresolved argument of vite#mergeConfig |
 | 82 | `VITE-002` | [packages/react-router/test/vite/sourceMaps.test.ts:56](https://github.com/getsentry/sentry-javascript/blob/1d22b6e37eb7d705d766438ad0a656762f1211dc/packages/react-router/test/vite/sourceMaps.test.ts#L56) | Unresolved argument of vite#mergeConfig |
 | 83 | `VITE-002` | [packages/solidstart/test/vite/sentrySolidStart.test.ts:170](https://github.com/getsentry/sentry-javascript/blob/1d22b6e37eb7d705d766438ad0a656762f1211dc/packages/solidstart/test/vite/sentrySolidStart.test.ts#L170) | Unresolved argument of vite#mergeConfig |
 | 84 | `VITE-002` | [packages/solidstart/test/vite/sentrySolidStart.test.ts:235](https://github.com/getsentry/sentry-javascript/blob/1d22b6e37eb7d705d766438ad0a656762f1211dc/packages/solidstart/test/vite/sentrySolidStart.test.ts#L235) | Unresolved argument of vite#mergeConfig |
-| 85 | `VITE-002` | [packages/tanstackstart-react/test/vite/sourceMapScenarios.test.ts:103](https://github.com/getsentry/sentry-javascript/blob/1d22b6e37eb7d705d766438ad0a656762f1211dc/packages/tanstackstart-react/test/vite/sourceMapScenarios.test.ts#L103) | Unresolved argument of vite#mergeConfig |
+| 85 | `VITE-002` | [packages/tanstackstart-react/test/vite/sourceMapScenarios.test.ts:103](https://github.com/getsentry/sentry-javascript/blob/1d22b6e37eb7d705d766438ad0a656762f1211dc/packages/tanstackstart-react/test/vite/sourceMapScenarios.test.ts#L103) | A condition decides whether vite#mergeConfig runs |
 | 86 | `VITE-002` | [packages/tanstackstart-react/test/vite/sourceMapScenarios.test.ts:109](https://github.com/getsentry/sentry-javascript/blob/1d22b6e37eb7d705d766438ad0a656762f1211dc/packages/tanstackstart-react/test/vite/sourceMapScenarios.test.ts#L109) | Unresolved argument of vite#mergeConfig |
 | 87 | `VITE-002` | [packages/tanstackstart-react/test/vite/sourceMaps.test.ts:104](https://github.com/getsentry/sentry-javascript/blob/1d22b6e37eb7d705d766438ad0a656762f1211dc/packages/tanstackstart-react/test/vite/sourceMaps.test.ts#L104) | Unresolved argument of vite#mergeConfig |
 
@@ -485,7 +485,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/getsentry/sentry-javascript.git

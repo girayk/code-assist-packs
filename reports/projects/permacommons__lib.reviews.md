@@ -6,8 +6,8 @@ The scan reported no problems. 38 of the 615 checks stayed open.
 |---|---|
 | Project | [permacommons/lib.reviews](https://github.com/permacommons/lib.reviews) |
 | Commit | [`0a199b3`](https://github.com/permacommons/lib.reviews/tree/0a199b3ff79bf5ad5915d3b4ec71ed3e0d4a8b73) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 180 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 38 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 34 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 4 | It is added in a way that the source does not show completely. |
 | **Total** | **38** | |
 
 <details>
@@ -40,7 +41,7 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `EXPRESS-005` | [app.ts:184](https://github.com/permacommons/lib.reviews/blob/0a199b3ff79bf5ad5915d3b4ec71ed3e0d4a8b73/app.ts#L184) | Unresolved argument of express#default |
+| 1 | `EXPRESS-005` | [app.ts:184](https://github.com/permacommons/lib.reviews/blob/0a199b3ff79bf5ad5915d3b4ec71ed3e0d4a8b73/app.ts#L184) | A condition decides whether express#default runs |
 | 2 | `EXPRESS-005` | [app.ts:186](https://github.com/permacommons/lib.reviews/blob/0a199b3ff79bf5ad5915d3b4ec71ed3e0d4a8b73/app.ts#L186) | Unresolved condition argument of express#default |
 | 3 | `EXPRESS-005` | [app.ts:200](https://github.com/permacommons/lib.reviews/blob/0a199b3ff79bf5ad5915d3b4ec71ed3e0d4a8b73/app.ts#L200) | Unresolved condition argument of express#default |
 | 4 | `EXPRESS-005` | [app.ts:214](https://github.com/permacommons/lib.reviews/blob/0a199b3ff79bf5ad5915d3b4ec71ed3e0d4a8b73/app.ts#L214) | Unresolved condition argument of express#default |
@@ -56,9 +57,9 @@ The following table groups the open checks by the reason that Code Assist record
 | 14 | `EXPRESS-005` | [app.ts:305](https://github.com/permacommons/lib.reviews/blob/0a199b3ff79bf5ad5915d3b4ec71ed3e0d4a8b73/app.ts#L305) | Unresolved condition argument of express#default |
 | 15 | `EXPRESS-005` | [app.ts:306](https://github.com/permacommons/lib.reviews/blob/0a199b3ff79bf5ad5915d3b4ec71ed3e0d4a8b73/app.ts#L306) | Unresolved condition argument of express#default |
 | 16 | `EXPRESS-005` | [app.ts:308](https://github.com/permacommons/lib.reviews/blob/0a199b3ff79bf5ad5915d3b4ec71ed3e0d4a8b73/app.ts#L308) | Unresolved condition argument of express#default |
-| 17 | `EXPRESS-007` | [routes/api.ts:44](https://github.com/permacommons/lib.reviews/blob/0a199b3ff79bf5ad5915d3b4ec71ed3e0d4a8b73/routes/api.ts#L44) | Unresolved argument of express#Router |
-| 18 | `EXPRESS-007` | [routes/api.ts:54](https://github.com/permacommons/lib.reviews/blob/0a199b3ff79bf5ad5915d3b4ec71ed3e0d4a8b73/routes/api.ts#L54) | Unresolved argument of express#Router |
-| 19 | `EXPRESS-007` | [routes/api.ts:63](https://github.com/permacommons/lib.reviews/blob/0a199b3ff79bf5ad5915d3b4ec71ed3e0d4a8b73/routes/api.ts#L63) | Unresolved argument of express#Router |
+| 17 | `EXPRESS-007` | [routes/api.ts:44](https://github.com/permacommons/lib.reviews/blob/0a199b3ff79bf5ad5915d3b4ec71ed3e0d4a8b73/routes/api.ts#L44) | A condition decides whether express#Router runs |
+| 18 | `EXPRESS-007` | [routes/api.ts:54](https://github.com/permacommons/lib.reviews/blob/0a199b3ff79bf5ad5915d3b4ec71ed3e0d4a8b73/routes/api.ts#L54) | A condition decides whether express#Router runs |
+| 19 | `EXPRESS-007` | [routes/api.ts:63](https://github.com/permacommons/lib.reviews/blob/0a199b3ff79bf5ad5915d3b4ec71ed3e0d4a8b73/routes/api.ts#L63) | A condition decides whether express#Router runs |
 | 20 | `EXPRESS-014` | [routes/uploads.ts:531](https://github.com/permacommons/lib.reviews/blob/0a199b3ff79bf5ad5915d3b4ec71ed3e0d4a8b73/routes/uploads.ts#L531) | Unresolved argument of express#Router |
 | 21 | `EXPRESS-021` | [routes/uploads.ts:531](https://github.com/permacommons/lib.reviews/blob/0a199b3ff79bf5ad5915d3b4ec71ed3e0d4a8b73/routes/uploads.ts#L531) | Unresolved argument of express#Router |
 | 22 | `EXPRESS-022` | [app.ts:335](https://github.com/permacommons/lib.reviews/blob/0a199b3ff79bf5ad5915d3b4ec71ed3e0d4a8b73/app.ts#L335) | Unresolved argument of express#default |
@@ -162,7 +163,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/permacommons/lib.reviews.git

@@ -6,8 +6,8 @@ The scan reported no problems. 7 of the 77 checks stayed open.
 |---|---|
 | Project | [meteocool/core](https://github.com/meteocool/core) |
 | Commit | [`4d86159`](https://github.com/meteocool/core/tree/4d8615964457ec89ce2da88d94463d90a9c491eb) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 788 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 7 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 6 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 1 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | **Total** | **7** | |
 
 <details>
@@ -40,12 +41,12 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `DATEFNS-008` | [src/lib/lightningChart.ts:30](https://github.com/meteocool/core/blob/4d8615964457ec89ce2da88d94463d90a9c491eb/src/lib/lightningChart.ts#L30) | Unresolved argument of date-fns#format |
-| 2 | `SVELTE-006` | [src/entrypoints/android.ts:38](https://github.com/meteocool/core/blob/4d8615964457ec89ce2da88d94463d90a9c491eb/src/entrypoints/android.ts#L38) | Cannot verify svelte#mount target, anchor, renderer |
-| 3 | `SVELTE-006` | [src/entrypoints/archive.ts:27](https://github.com/meteocool/core/blob/4d8615964457ec89ce2da88d94463d90a9c491eb/src/entrypoints/archive.ts#L27) | Cannot verify svelte#mount target, anchor, renderer |
-| 4 | `SVELTE-006` | [src/entrypoints/ios.ts:40](https://github.com/meteocool/core/blob/4d8615964457ec89ce2da88d94463d90a9c491eb/src/entrypoints/ios.ts#L40) | Cannot verify svelte#mount target, anchor, renderer |
-| 5 | `SVELTE-006` | [src/entrypoints/main.ts:48](https://github.com/meteocool/core/blob/4d8615964457ec89ce2da88d94463d90a9c491eb/src/entrypoints/main.ts#L48) | Cannot verify svelte#mount target, anchor, renderer |
-| 6 | `SVELTE-006` | [src/entrypoints/meteoair.ts:47](https://github.com/meteocool/core/blob/4d8615964457ec89ce2da88d94463d90a9c491eb/src/entrypoints/meteoair.ts#L47) | Cannot verify svelte#mount target, anchor, renderer |
+| 1 | `DATEFNS-008` | [src/lib/lightningChart.ts:30](https://github.com/meteocool/core/blob/4d8615964457ec89ce2da88d94463d90a9c491eb/src/lib/lightningChart.ts#L30) | A condition decides whether date-fns#format runs |
+| 2 | `SVELTE-006` | [src/entrypoints/android.ts:38](https://github.com/meteocool/core/blob/4d8615964457ec89ce2da88d94463d90a9c491eb/src/entrypoints/android.ts#L38) | A condition decides whether svelte#mount runs |
+| 3 | `SVELTE-006` | [src/entrypoints/archive.ts:27](https://github.com/meteocool/core/blob/4d8615964457ec89ce2da88d94463d90a9c491eb/src/entrypoints/archive.ts#L27) | A condition decides whether svelte#mount runs |
+| 4 | `SVELTE-006` | [src/entrypoints/ios.ts:40](https://github.com/meteocool/core/blob/4d8615964457ec89ce2da88d94463d90a9c491eb/src/entrypoints/ios.ts#L40) | A condition decides whether svelte#mount runs |
+| 5 | `SVELTE-006` | [src/entrypoints/main.ts:48](https://github.com/meteocool/core/blob/4d8615964457ec89ce2da88d94463d90a9c491eb/src/entrypoints/main.ts#L48) | A condition decides whether svelte#mount runs |
+| 6 | `SVELTE-006` | [src/entrypoints/meteoair.ts:47](https://github.com/meteocool/core/blob/4d8615964457ec89ce2da88d94463d90a9c491eb/src/entrypoints/meteoair.ts#L47) | A condition decides whether svelte#mount runs |
 | 7 | `SVELTE-006` | [src/lib/studio/flightPage.ts:83](https://github.com/meteocool/core/blob/4d8615964457ec89ce2da88d94463d90a9c491eb/src/lib/studio/flightPage.ts#L83) | Cannot verify svelte#mount target, anchor, renderer |
 
 </details>
@@ -93,7 +94,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/meteocool/core.git

@@ -1,13 +1,13 @@
 # DigiNodes/truthbounty-api
 
-The scan reported 5 warnings. Nobody has reviewed the warnings yet.
+The scan reported 5 warnings. The review confirmed all of them.
 
 | | |
 |---|---|
 | Project | [DigiNodes/truthbounty-api](https://github.com/DigiNodes/truthbounty-api) |
 | Commit | [`6c84ca2`](https://github.com/DigiNodes/truthbounty-api/tree/6c84ca218c52a66bcd13fe925684a94a2f8e9afe) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 1,330 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -35,7 +35,7 @@ Every check is listed in [DigiNodes__truthbounty-api.csv](DigiNodes__truthbounty
 | Rule | `RXJS-011` ([source](https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/docs_app/content/guide/importing.md#L11-L30)) |
 | Severity | Warning |
 | Library | `rxjs` 7.8.2 |
-| Review | Not reviewed |
+| Review | Confirmed by a script |
 
 **Problem.** Since RxJS 7.2 the documented import site for pipeable operators is 'rxjs'; importing from 'rxjs/operators' is deprecated for almost all operators (only a few old operators such as merge/concat/zip/race/combineLatest/onErrorResumeNext/partition remain there) and the path is announced for removal in a future major. The module is still exported in 7.8.2, so the rule is advisory.
 
@@ -59,8 +59,8 @@ The following table groups the open checks by the reason that Code Assist record
 | Cause | Checks | Explanation |
 |---|---:|---|
 | No separate reason recorded | 1,229 | Usually a project-wide gap, listed below, keeps these checks open. |
-| A value cannot be read with certainty | 454 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| A module or registration cannot be read | 20 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 447 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 27 | It is added in a way that the source does not show completely. |
 | **Total** | **1,703** | |
 
 The scan also recorded these project-wide gaps:
@@ -227,7 +227,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/DigiNodes/truthbounty-api.git

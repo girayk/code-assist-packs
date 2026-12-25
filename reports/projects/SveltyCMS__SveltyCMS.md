@@ -1,13 +1,13 @@
 # SveltyCMS/SveltyCMS
 
-The scan reported 105 warnings. Nobody has reviewed the warnings yet.
+The scan reported 100 warnings. The review gave each of them a verdict: 99 right, 1 unclear.
 
 | | |
 |---|---|
 | Project | [SveltyCMS/SveltyCMS](https://github.com/SveltyCMS/SveltyCMS), "Scaffold a new SveltyCMS headless CMS project — SvelteKit 3 + Svelte 5 + 4 databases" |
 | Commit | [`852ff0b`](https://github.com/SveltyCMS/SveltyCMS/tree/852ff0b7e34263e222495b22b478d9decd679df5) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 3,182 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -16,9 +16,9 @@ Code Assist made 5,958 checks. A check is one rule applied to one place in the c
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 105 | Code Assist found that the code breaks the rule |
-| Passed | 4,260 | The code follows the rule |
-| Open | 1,544 | The source does not show enough to decide, so nothing is reported |
+| Failed | 100 | Code Assist found that the code breaks the rule |
+| Passed | 4,261 | The code follows the rule |
+| Open | 1,548 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 49 | The rule does not concern this place or the installed version |
 | **Total** | **5,958** | |
 
@@ -35,7 +35,7 @@ Every check is listed in [SveltyCMS__SveltyCMS.csv.gz](SveltyCMS__SveltyCMS.csv.
 | Rule | `SVELTEKIT-010` ([source](https://github.com/sveltejs/kit/blob/b7148c5cafb8540304dee66bd9c8032f4990afa5/packages/kit/src/exports/index.js#L153-L186)) |
 | Severity | Warning |
 | Library | `@sveltejs/kit` 3.7.0 |
-| Review | Not reviewed |
+| Review | Confirmed by a script: 91, Confirmed by reading the code: 7 |
 
 **Problem.** json() and text() are deprecated in SvelteKit 3.
 
@@ -99,14 +99,14 @@ The list of checks contains all of them.
 
 </details>
 
-### 2. Warning: `DRIZZLE-008`, 6 places
+### 2. Warning: `DRIZZLE-008`, 1 place
 
 | | |
 |---|---|
 | Rule | `DRIZZLE-008` ([source](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L508-L513)) |
 | Severity | Warning |
 | Library | `drizzle-orm` 0.45.4 |
-| Review | Not reviewed |
+| Review | Unclear |
 
 **Problem.** sql.raw() embeds the string verbatim, so interpolated values bypass parameter binding.
 
@@ -121,7 +121,7 @@ The list of checks contains all of them.
 | Rule | `GRAPHQL-027` ([source](https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/src/type/definition.ts#L2315-L2332)) |
 | Severity | Warning |
 | Library | `graphql` 17.1.0 |
-| Review | Not reviewed |
+| Review | Confirmed by reading the code |
 
 **Problem.** The GraphQLScalarType config hooks `serialize`, `parseValue` and `parseLiteral` are deprecated in graphql 17 (removed in v18) in favour of the coercion-model names.
 
@@ -140,10 +140,11 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 1,544 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| **Total** | **1,544** | |
+| A value cannot be read with certainty | 1,404 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 144 | It is added in a way that the source does not show completely. |
+| **Total** | **1,548** | |
 
-To see all 1,544 open checks, filter [SveltyCMS__SveltyCMS.csv.gz](SveltyCMS__SveltyCMS.csv.gz) by the outcome `Open`.
+To see all 1,548 open checks, filter [SveltyCMS__SveltyCMS.csv.gz](SveltyCMS__SveltyCMS.csv.gz) by the outcome `Open`.
 
 ## Results by library
 
@@ -154,7 +155,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `vitest` | 5.1.2 | 0 | 3,507 | 3 | 0 |
 | `valibot` | 1.6.0 | 0 | 424 | 1,398 | 0 |
 | `@sveltejs/kit` | 3.7.0 | 98 | 103 | 48 | 0 |
-| `drizzle-orm` | 0.45.4 | 6 | 113 | 33 | 0 |
+| `drizzle-orm` | 0.45.4 | 1 | 114 | 37 | 0 |
 | `mongoose` | 9.13.6 | 0 | 42 | 32 | 0 |
 | `graphql` | 17.1.0 | 1 | 55 | 10 | 0 |
 | `svelte` | 5.63.0 | 0 | 8 | 9 | 48 |
@@ -165,7 +166,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `stripe` | 23.4.0 | 0 | 1 | 0 | 0 |
 | `vite` | 8.4.5 | 0 | 1 | 0 | 0 |
 | `tailwindcss` | 4.3.5 | 0 | 0 | 0 | 0 |
-| **Total** | | **105** | **4,260** | **1,544** | **49** |
+| **Total** | | **100** | **4,261** | **1,548** | **49** |
 
 <details>
 <summary>Results by rule (52 rules)</summary>
@@ -177,7 +178,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`DRIZZLE-002`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/mysql-core/table.ts#L88-L98) | 0 | 32 | 0 | 0 |
 | [`DRIZZLE-003`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sqlite-core/table.ts#L189-L199) | 0 | 50 | 0 | 0 |
 | [`DRIZZLE-005`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L528-L537) | 0 | 0 | 4 | 0 |
-| [`DRIZZLE-008`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L508-L513) | 6 | 1 | 28 | 0 |
+| [`DRIZZLE-008`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L508-L513) | 1 | 2 | 32 | 0 |
 | [`DRIZZLE-011`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/mysql2/driver.ts#L80-L86) | 0 | 0 | 1 | 0 |
 | [`GRAPHQL-001`](https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/package.json#L28-L30) | 0 | 1 | 0 | 0 |
 | [`GRAPHQL-014`](https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/src/error/GraphQLError.ts#L161-L175) | 0 | 0 | 5 | 0 |
@@ -242,7 +243,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/SveltyCMS/SveltyCMS.git

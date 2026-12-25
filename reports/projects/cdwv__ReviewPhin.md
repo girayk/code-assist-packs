@@ -6,8 +6,8 @@ The scan reported no problems. 43 of the 755 checks stayed open.
 |---|---|
 | Project | [cdwv/ReviewPhin](https://github.com/cdwv/ReviewPhin) |
 | Commit | [`a6731ff`](https://github.com/cdwv/ReviewPhin/tree/a6731ff23949f5e7792bf3d96dfdfa6139ea4839) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 268 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 43 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 28 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 15 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | **Total** | **43** | |
 
 <details>
@@ -40,49 +41,49 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `FASTIFY-004` | [src/app.ts:169](https://github.com/cdwv/ReviewPhin/blob/a6731ff23949f5e7792bf3d96dfdfa6139ea4839/src/app.ts#L169) | Cannot verify fastify#default handler |
-| 2 | `FASTIFY-004` | [src/app.ts:174](https://github.com/cdwv/ReviewPhin/blob/a6731ff23949f5e7792bf3d96dfdfa6139ea4839/src/app.ts#L174) | Cannot verify fastify#default handler |
-| 3 | `FASTIFY-009` | [src/app.ts:169](https://github.com/cdwv/ReviewPhin/blob/a6731ff23949f5e7792bf3d96dfdfa6139ea4839/src/app.ts#L169) | Cannot verify fastify#default errorHandler |
-| 4 | `FASTIFY-009` | [src/app.ts:174](https://github.com/cdwv/ReviewPhin/blob/a6731ff23949f5e7792bf3d96dfdfa6139ea4839/src/app.ts#L174) | Cannot verify fastify#default errorHandler |
-| 5 | `FASTIFY-013` | [src/app.ts:125](https://github.com/cdwv/ReviewPhin/blob/a6731ff23949f5e7792bf3d96dfdfa6139ea4839/src/app.ts#L125) | Cannot verify fastify#default handlerTimeout |
-| 6 | `FASTIFY-013` | [src/app.ts:131](https://github.com/cdwv/ReviewPhin/blob/a6731ff23949f5e7792bf3d96dfdfa6139ea4839/src/app.ts#L131) | Cannot verify fastify#default handlerTimeout |
-| 7 | `FASTIFY-013` | [src/app.ts:169](https://github.com/cdwv/ReviewPhin/blob/a6731ff23949f5e7792bf3d96dfdfa6139ea4839/src/app.ts#L169) | Cannot verify fastify#default handlerTimeout |
-| 8 | `FASTIFY-013` | [src/app.ts:174](https://github.com/cdwv/ReviewPhin/blob/a6731ff23949f5e7792bf3d96dfdfa6139ea4839/src/app.ts#L174) | Cannot verify fastify#default handlerTimeout |
+| 1 | `FASTIFY-004` | [src/app.ts:169](https://github.com/cdwv/ReviewPhin/blob/a6731ff23949f5e7792bf3d96dfdfa6139ea4839/src/app.ts#L169) | A condition decides whether fastify#default runs |
+| 2 | `FASTIFY-004` | [src/app.ts:174](https://github.com/cdwv/ReviewPhin/blob/a6731ff23949f5e7792bf3d96dfdfa6139ea4839/src/app.ts#L174) | A condition decides whether fastify#default runs |
+| 3 | `FASTIFY-009` | [src/app.ts:169](https://github.com/cdwv/ReviewPhin/blob/a6731ff23949f5e7792bf3d96dfdfa6139ea4839/src/app.ts#L169) | A condition decides whether fastify#default runs |
+| 4 | `FASTIFY-009` | [src/app.ts:174](https://github.com/cdwv/ReviewPhin/blob/a6731ff23949f5e7792bf3d96dfdfa6139ea4839/src/app.ts#L174) | A condition decides whether fastify#default runs |
+| 5 | `FASTIFY-013` | [src/app.ts:125](https://github.com/cdwv/ReviewPhin/blob/a6731ff23949f5e7792bf3d96dfdfa6139ea4839/src/app.ts#L125) | A condition decides whether fastify#default runs |
+| 6 | `FASTIFY-013` | [src/app.ts:131](https://github.com/cdwv/ReviewPhin/blob/a6731ff23949f5e7792bf3d96dfdfa6139ea4839/src/app.ts#L131) | A condition decides whether fastify#default runs |
+| 7 | `FASTIFY-013` | [src/app.ts:169](https://github.com/cdwv/ReviewPhin/blob/a6731ff23949f5e7792bf3d96dfdfa6139ea4839/src/app.ts#L169) | A condition decides whether fastify#default runs |
+| 8 | `FASTIFY-013` | [src/app.ts:174](https://github.com/cdwv/ReviewPhin/blob/a6731ff23949f5e7792bf3d96dfdfa6139ea4839/src/app.ts#L174) | A condition decides whether fastify#default runs |
 | 9 | `FASTIFY-013` | [src/app.ts:259](https://github.com/cdwv/ReviewPhin/blob/a6731ff23949f5e7792bf3d96dfdfa6139ea4839/src/app.ts#L259) | Cannot verify fastify#default handlerTimeout |
 | 10 | `FASTIFY-013` | [src/app.ts:260](https://github.com/cdwv/ReviewPhin/blob/a6731ff23949f5e7792bf3d96dfdfa6139ea4839/src/app.ts#L260) | Cannot verify fastify#default handlerTimeout |
 | 11 | `FASTIFY-014` | [src/app.ts:78](https://github.com/cdwv/ReviewPhin/blob/a6731ff23949f5e7792bf3d96dfdfa6139ea4839/src/app.ts#L78) | Cannot verify fastify#default handlerTimeout |
 | 12 | `FASTIFY-014` | [src/app.ts:113](https://github.com/cdwv/ReviewPhin/blob/a6731ff23949f5e7792bf3d96dfdfa6139ea4839/src/app.ts#L113) | Cannot verify fastify#default handlerTimeout |
-| 13 | `FASTIFY-014` | [src/app.ts:125](https://github.com/cdwv/ReviewPhin/blob/a6731ff23949f5e7792bf3d96dfdfa6139ea4839/src/app.ts#L125) | Cannot verify fastify#default handlerTimeout |
-| 14 | `FASTIFY-014` | [src/app.ts:131](https://github.com/cdwv/ReviewPhin/blob/a6731ff23949f5e7792bf3d96dfdfa6139ea4839/src/app.ts#L131) | Cannot verify fastify#default handlerTimeout |
-| 15 | `FASTIFY-014` | [src/app.ts:169](https://github.com/cdwv/ReviewPhin/blob/a6731ff23949f5e7792bf3d96dfdfa6139ea4839/src/app.ts#L169) | Cannot verify fastify#default handlerTimeout |
-| 16 | `FASTIFY-014` | [src/app.ts:174](https://github.com/cdwv/ReviewPhin/blob/a6731ff23949f5e7792bf3d96dfdfa6139ea4839/src/app.ts#L174) | Cannot verify fastify#default handlerTimeout |
+| 13 | `FASTIFY-014` | [src/app.ts:125](https://github.com/cdwv/ReviewPhin/blob/a6731ff23949f5e7792bf3d96dfdfa6139ea4839/src/app.ts#L125) | A condition decides whether fastify#default runs |
+| 14 | `FASTIFY-014` | [src/app.ts:131](https://github.com/cdwv/ReviewPhin/blob/a6731ff23949f5e7792bf3d96dfdfa6139ea4839/src/app.ts#L131) | A condition decides whether fastify#default runs |
+| 15 | `FASTIFY-014` | [src/app.ts:169](https://github.com/cdwv/ReviewPhin/blob/a6731ff23949f5e7792bf3d96dfdfa6139ea4839/src/app.ts#L169) | A condition decides whether fastify#default runs |
+| 16 | `FASTIFY-014` | [src/app.ts:174](https://github.com/cdwv/ReviewPhin/blob/a6731ff23949f5e7792bf3d96dfdfa6139ea4839/src/app.ts#L174) | A condition decides whether fastify#default runs |
 | 17 | `FASTIFY-014` | [src/app.ts:259](https://github.com/cdwv/ReviewPhin/blob/a6731ff23949f5e7792bf3d96dfdfa6139ea4839/src/app.ts#L259) | Cannot verify fastify#default handlerTimeout |
 | 18 | `FASTIFY-014` | [src/app.ts:260](https://github.com/cdwv/ReviewPhin/blob/a6731ff23949f5e7792bf3d96dfdfa6139ea4839/src/app.ts#L260) | Cannot verify fastify#default handlerTimeout |
-| 19 | `FASTIFY-015` | [src/app.ts:125](https://github.com/cdwv/ReviewPhin/blob/a6731ff23949f5e7792bf3d96dfdfa6139ea4839/src/app.ts#L125) | Cannot verify fastify#default bodyLimit |
-| 20 | `FASTIFY-015` | [src/app.ts:131](https://github.com/cdwv/ReviewPhin/blob/a6731ff23949f5e7792bf3d96dfdfa6139ea4839/src/app.ts#L131) | Cannot verify fastify#default bodyLimit |
-| 21 | `FASTIFY-015` | [src/app.ts:169](https://github.com/cdwv/ReviewPhin/blob/a6731ff23949f5e7792bf3d96dfdfa6139ea4839/src/app.ts#L169) | Cannot verify fastify#default bodyLimit |
-| 22 | `FASTIFY-015` | [src/app.ts:174](https://github.com/cdwv/ReviewPhin/blob/a6731ff23949f5e7792bf3d96dfdfa6139ea4839/src/app.ts#L174) | Cannot verify fastify#default bodyLimit |
+| 19 | `FASTIFY-015` | [src/app.ts:125](https://github.com/cdwv/ReviewPhin/blob/a6731ff23949f5e7792bf3d96dfdfa6139ea4839/src/app.ts#L125) | A condition decides whether fastify#default runs |
+| 20 | `FASTIFY-015` | [src/app.ts:131](https://github.com/cdwv/ReviewPhin/blob/a6731ff23949f5e7792bf3d96dfdfa6139ea4839/src/app.ts#L131) | A condition decides whether fastify#default runs |
+| 21 | `FASTIFY-015` | [src/app.ts:169](https://github.com/cdwv/ReviewPhin/blob/a6731ff23949f5e7792bf3d96dfdfa6139ea4839/src/app.ts#L169) | A condition decides whether fastify#default runs |
+| 22 | `FASTIFY-015` | [src/app.ts:174](https://github.com/cdwv/ReviewPhin/blob/a6731ff23949f5e7792bf3d96dfdfa6139ea4839/src/app.ts#L174) | A condition decides whether fastify#default runs |
 | 23 | `FASTIFY-015` | [src/app.ts:259](https://github.com/cdwv/ReviewPhin/blob/a6731ff23949f5e7792bf3d96dfdfa6139ea4839/src/app.ts#L259) | Cannot verify fastify#default bodyLimit |
 | 24 | `FASTIFY-015` | [src/app.ts:260](https://github.com/cdwv/ReviewPhin/blob/a6731ff23949f5e7792bf3d96dfdfa6139ea4839/src/app.ts#L260) | Cannot verify fastify#default bodyLimit |
 | 25 | `FASTIFY-016` | [src/app.ts:78](https://github.com/cdwv/ReviewPhin/blob/a6731ff23949f5e7792bf3d96dfdfa6139ea4839/src/app.ts#L78) | Cannot verify fastify#default bodyLimit |
 | 26 | `FASTIFY-016` | [src/app.ts:113](https://github.com/cdwv/ReviewPhin/blob/a6731ff23949f5e7792bf3d96dfdfa6139ea4839/src/app.ts#L113) | Cannot verify fastify#default bodyLimit |
-| 27 | `FASTIFY-016` | [src/app.ts:125](https://github.com/cdwv/ReviewPhin/blob/a6731ff23949f5e7792bf3d96dfdfa6139ea4839/src/app.ts#L125) | Cannot verify fastify#default bodyLimit |
-| 28 | `FASTIFY-016` | [src/app.ts:131](https://github.com/cdwv/ReviewPhin/blob/a6731ff23949f5e7792bf3d96dfdfa6139ea4839/src/app.ts#L131) | Cannot verify fastify#default bodyLimit |
-| 29 | `FASTIFY-016` | [src/app.ts:169](https://github.com/cdwv/ReviewPhin/blob/a6731ff23949f5e7792bf3d96dfdfa6139ea4839/src/app.ts#L169) | Cannot verify fastify#default bodyLimit |
-| 30 | `FASTIFY-016` | [src/app.ts:174](https://github.com/cdwv/ReviewPhin/blob/a6731ff23949f5e7792bf3d96dfdfa6139ea4839/src/app.ts#L174) | Cannot verify fastify#default bodyLimit |
+| 27 | `FASTIFY-016` | [src/app.ts:125](https://github.com/cdwv/ReviewPhin/blob/a6731ff23949f5e7792bf3d96dfdfa6139ea4839/src/app.ts#L125) | A condition decides whether fastify#default runs |
+| 28 | `FASTIFY-016` | [src/app.ts:131](https://github.com/cdwv/ReviewPhin/blob/a6731ff23949f5e7792bf3d96dfdfa6139ea4839/src/app.ts#L131) | A condition decides whether fastify#default runs |
+| 29 | `FASTIFY-016` | [src/app.ts:169](https://github.com/cdwv/ReviewPhin/blob/a6731ff23949f5e7792bf3d96dfdfa6139ea4839/src/app.ts#L169) | A condition decides whether fastify#default runs |
+| 30 | `FASTIFY-016` | [src/app.ts:174](https://github.com/cdwv/ReviewPhin/blob/a6731ff23949f5e7792bf3d96dfdfa6139ea4839/src/app.ts#L174) | A condition decides whether fastify#default runs |
 | 31 | `FASTIFY-016` | [src/app.ts:259](https://github.com/cdwv/ReviewPhin/blob/a6731ff23949f5e7792bf3d96dfdfa6139ea4839/src/app.ts#L259) | Cannot verify fastify#default bodyLimit |
 | 32 | `FASTIFY-016` | [src/app.ts:260](https://github.com/cdwv/ReviewPhin/blob/a6731ff23949f5e7792bf3d96dfdfa6139ea4839/src/app.ts#L260) | Cannot verify fastify#default bodyLimit |
-| 33 | `FASTIFY-020` | [src/app.ts:169](https://github.com/cdwv/ReviewPhin/blob/a6731ff23949f5e7792bf3d96dfdfa6139ea4839/src/app.ts#L169) | Cannot verify fastify#default method |
-| 34 | `FASTIFY-020` | [src/app.ts:174](https://github.com/cdwv/ReviewPhin/blob/a6731ff23949f5e7792bf3d96dfdfa6139ea4839/src/app.ts#L174) | Cannot verify fastify#default method |
+| 33 | `FASTIFY-020` | [src/app.ts:169](https://github.com/cdwv/ReviewPhin/blob/a6731ff23949f5e7792bf3d96dfdfa6139ea4839/src/app.ts#L169) | A condition decides whether fastify#default runs |
+| 34 | `FASTIFY-020` | [src/app.ts:174](https://github.com/cdwv/ReviewPhin/blob/a6731ff23949f5e7792bf3d96dfdfa6139ea4839/src/app.ts#L174) | A condition decides whether fastify#default runs |
 | 35 | `FASTIFY-021` | [src/app.ts:78](https://github.com/cdwv/ReviewPhin/blob/a6731ff23949f5e7792bf3d96dfdfa6139ea4839/src/app.ts#L78) | Cannot verify fastify#default schema.body |
 | 36 | `FASTIFY-021` | [src/app.ts:113](https://github.com/cdwv/ReviewPhin/blob/a6731ff23949f5e7792bf3d96dfdfa6139ea4839/src/app.ts#L113) | Cannot verify fastify#default schema.body |
-| 37 | `FASTIFY-021` | [src/app.ts:125](https://github.com/cdwv/ReviewPhin/blob/a6731ff23949f5e7792bf3d96dfdfa6139ea4839/src/app.ts#L125) | Cannot verify fastify#default schema.body |
-| 38 | `FASTIFY-021` | [src/app.ts:131](https://github.com/cdwv/ReviewPhin/blob/a6731ff23949f5e7792bf3d96dfdfa6139ea4839/src/app.ts#L131) | Cannot verify fastify#default schema.body |
-| 39 | `FASTIFY-023` | [src/app.ts:169](https://github.com/cdwv/ReviewPhin/blob/a6731ff23949f5e7792bf3d96dfdfa6139ea4839/src/app.ts#L169) | Cannot verify fastify#default version |
-| 40 | `FASTIFY-023` | [src/app.ts:174](https://github.com/cdwv/ReviewPhin/blob/a6731ff23949f5e7792bf3d96dfdfa6139ea4839/src/app.ts#L174) | Cannot verify fastify#default version |
+| 37 | `FASTIFY-021` | [src/app.ts:125](https://github.com/cdwv/ReviewPhin/blob/a6731ff23949f5e7792bf3d96dfdfa6139ea4839/src/app.ts#L125) | A condition decides whether fastify#default runs |
+| 38 | `FASTIFY-021` | [src/app.ts:131](https://github.com/cdwv/ReviewPhin/blob/a6731ff23949f5e7792bf3d96dfdfa6139ea4839/src/app.ts#L131) | A condition decides whether fastify#default runs |
+| 39 | `FASTIFY-023` | [src/app.ts:169](https://github.com/cdwv/ReviewPhin/blob/a6731ff23949f5e7792bf3d96dfdfa6139ea4839/src/app.ts#L169) | A condition decides whether fastify#default runs |
+| 40 | `FASTIFY-023` | [src/app.ts:174](https://github.com/cdwv/ReviewPhin/blob/a6731ff23949f5e7792bf3d96dfdfa6139ea4839/src/app.ts#L174) | A condition decides whether fastify#default runs |
 | 41 | `PINO-003` | [src/logger.ts:7](https://github.com/cdwv/ReviewPhin/blob/a6731ff23949f5e7792bf3d96dfdfa6139ea4839/src/logger.ts#L7) | Cannot verify pino#default transport |
-| 42 | `PINO-008` | [src/cli.ts:714](https://github.com/cdwv/ReviewPhin/blob/a6731ff23949f5e7792bf3d96dfdfa6139ea4839/src/cli.ts#L714) | Unresolved argument of pino#default |
-| 43 | `PINO-008` | [src/cli.ts:781](https://github.com/cdwv/ReviewPhin/blob/a6731ff23949f5e7792bf3d96dfdfa6139ea4839/src/cli.ts#L781) | Unresolved argument of pino#default |
+| 42 | `PINO-008` | [src/cli.ts:714](https://github.com/cdwv/ReviewPhin/blob/a6731ff23949f5e7792bf3d96dfdfa6139ea4839/src/cli.ts#L714) | A condition decides whether pino#default runs |
+| 43 | `PINO-008` | [src/cli.ts:781](https://github.com/cdwv/ReviewPhin/blob/a6731ff23949f5e7792bf3d96dfdfa6139ea4839/src/cli.ts#L781) | A condition decides whether pino#default runs |
 
 </details>
 
@@ -160,7 +161,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/cdwv/ReviewPhin.git

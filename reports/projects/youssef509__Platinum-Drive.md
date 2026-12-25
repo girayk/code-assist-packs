@@ -1,13 +1,13 @@
 # youssef509/Platinum-Drive
 
-The scan reported 1 warning. Nobody has reviewed the warning yet.
+The scan reported no problems. 164 of the 1,637 checks stayed open.
 
 | | |
 |---|---|
 | Project | [youssef509/Platinum-Drive](https://github.com/youssef509/Platinum-Drive) |
 | Commit | [`c2b56bc`](https://github.com/youssef509/Platinum-Drive/tree/c2b56bc3e6dccb343b3d67de7922362bceb3c5a2) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 199 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -16,32 +16,15 @@ Code Assist made 1,637 checks. A check is one rule applied to one place in the c
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 1 | Code Assist found that the code breaks the rule |
+| Failed | 0 | Code Assist found that the code breaks the rule |
 | Passed | 432 | The code follows the rule |
 | Open | 164 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 1,040 | The rule does not concern this place or the installed version |
+| Not applicable | 1,041 | The rule does not concern this place or the installed version |
 | **Total** | **1,637** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
 Every check is listed in [youssef509__Platinum-Drive.csv](youssef509__Platinum-Drive.csv). Some rows look the same, because a rule can make several checks on one line, for example one per argument.
-
-## Findings
-
-### 1. Warning: `CLERK-NEXT-005`, 1 place
-
-| | |
-|---|---|
-| Rule | `CLERK-NEXT-005` ([source](https://github.com/clerk/javascript/blob/985ed9be05fb3d105bce9fd33563139ee0a60328/packages/nextjs/src/server/routeMatcher.ts#L26-L42)) |
-| Severity | Warning |
-| Library | `@clerk/nextjs` 7.0.7 |
-| Review | Not reviewed |
-
-**Problem.** createRouteMatcher() is deprecated since 7.5.14: it emits a deprecation warning and middleware-based path matching can diverge from how Next.js routes requests.
-
-**Fix.** Move the auth check into each page, layout, Route Handler or Server Action that accesses protected data.
-
-**Locations.** Withheld, because this kind of warning can point to a security weakness. It does not prove one.
 
 ## Open checks
 
@@ -236,20 +219,20 @@ The following table lists the libraries in this project that have a rule pack.
 |---|---|---:|---:|---:|---:|
 | `next` | 16.2.1 | 0 | 246 | 164 | 1,024 |
 | `react` | 19.1.4 | 0 | 108 | 0 | 0 |
-| `@clerk/nextjs` | 7.0.7 | 1 | 44 | 0 | 0 |
+| `@clerk/nextjs` | 7.0.7 | 0 | 44 | 0 | 1 |
 | `zod` | 4.1.12 | 0 | 34 | 0 | 0 |
 | `nodemailer` | 8.0.4 | 0 | 0 | 0 | 9 |
 | `@prisma/client` | 6.17.1 | 0 | 0 | 0 | 7 |
 | `react-dom` | 19.1.4 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 4.1.14 | 0 | 0 | 0 | 0 |
-| **Total** | | **1** | **432** | **164** | **1,040** |
+| **Total** | | **0** | **432** | **164** | **1,041** |
 
 <details>
 <summary>Results by rule (52 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
-| [`CLERK-NEXT-005`](https://github.com/clerk/javascript/blob/985ed9be05fb3d105bce9fd33563139ee0a60328/packages/nextjs/src/server/routeMatcher.ts#L26-L42) | 1 | 0 | 0 | 0 |
+| [`CLERK-NEXT-005`](https://github.com/clerk/javascript/blob/985ed9be05fb3d105bce9fd33563139ee0a60328/packages/nextjs/src/server/routeMatcher.ts#L26-L42) | 0 | 0 | 0 | 1 |
 | [`CLERK-NEXT-006`](https://github.com/clerk/javascript/blob/985ed9be05fb3d105bce9fd33563139ee0a60328/packages/nextjs/src/app-router/server/auth.ts#L74-L81) | 0 | 43 | 0 | 0 |
 | [`CLERK-NEXT-009`](https://github.com/clerk/javascript/blob/985ed9be05fb3d105bce9fd33563139ee0a60328/packages/nextjs/src/app-router/server/currentUser.ts#L33-L46) | 0 | 1 | 0 | 0 |
 | [`NEXT-ACTION-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/01-directives/use-server.mdx#L48) | 0 | 0 | 6 | 402 |
@@ -319,7 +302,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/youssef509/Platinum-Drive.git

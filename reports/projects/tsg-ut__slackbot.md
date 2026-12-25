@@ -1,13 +1,13 @@
 # tsg-ut/slackbot
 
-The scan reported 1 warning. Nobody has reviewed the warning yet.
+The scan reported 1 warning. The review confirmed it.
 
 | | |
 |---|---|
 | Project | [tsg-ut/slackbot](https://github.com/tsg-ut/slackbot) |
 | Commit | [`a6f6cd8`](https://github.com/tsg-ut/slackbot/tree/a6f6cd80ec1778d59b85507eb857e2f7562361f2) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 343 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -35,7 +35,7 @@ Every check is listed in [tsg-ut__slackbot.csv](tsg-ut__slackbot.csv).
 | Rule | `AXIOS-003` ([source](https://github.com/axios/axios/blob/c3ce6ee3de8fe82bed2141f14846e2722021865a/lib/core/Axios.js#L326-L365)) |
 | Severity | Warning |
 | Library | `axios` 1.10.0 |
-| Review | Not reviewed |
+| Review | Confirmed by reading the code |
 
 **Problem.** Every method alias of the default axios object (get, delete, head, options, post, put, patch, query, postForm, putForm, patchForm) and axios.request are async and return the promise from this.request(). Used as a bare statement the promise is discarded, so neither the response nor a rejection ever reaches the caller.
 
@@ -54,7 +54,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 21 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 18 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 3 | It is added in a way that the source does not show completely. |
 | **Total** | **21** | |
 
 <details>
@@ -63,11 +64,11 @@ The following table groups the open checks by the reason that Code Assist record
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
 | 1 | `AXIOS-005` | [\_\_mocks\_\_/scrape-it.ts:8](https://github.com/tsg-ut/slackbot/blob/a6f6cd80ec1778d59b85507eb857e2f7562361f2/__mocks__/scrape-it.ts#L8) | Cannot verify axios#default baseUrl, withXsrfToken |
-| 2 | `AXIOS-006` | [bin/intro-quiz-util.mts:172](https://github.com/tsg-ut/slackbot/blob/a6f6cd80ec1778d59b85507eb857e2f7562361f2/bin/intro-quiz-util.mts#L172) | Cannot verify axios#default.get baseUrl, withXsrfToken |
+| 2 | `AXIOS-006` | [bin/intro-quiz-util.mts:172](https://github.com/tsg-ut/slackbot/blob/a6f6cd80ec1778d59b85507eb857e2f7562361f2/bin/intro-quiz-util.mts#L172) | A condition decides whether axios#default.get runs |
 | 3 | `AXIOS-008` | [\_\_mocks\_\_/scrape-it.ts:8](https://github.com/tsg-ut/slackbot/blob/a6f6cd80ec1778d59b85507eb857e2f7562361f2/__mocks__/scrape-it.ts#L8) | Cannot verify axios#default transitional.silentJSONParsing, transitional.forcedJSONParsing, transitional.clarifyTimeoutError, transitional.legacyInterceptorReqR |
-| 4 | `AXIOS-009` | [bin/intro-quiz-util.mts:172](https://github.com/tsg-ut/slackbot/blob/a6f6cd80ec1778d59b85507eb857e2f7562361f2/bin/intro-quiz-util.mts#L172) | Cannot verify axios#default.get transitional.silentJSONParsing, transitional.forcedJSONParsing, transitional.clarifyTimeoutError, transitional.legacyInterceptor |
+| 4 | `AXIOS-009` | [bin/intro-quiz-util.mts:172](https://github.com/tsg-ut/slackbot/blob/a6f6cd80ec1778d59b85507eb857e2f7562361f2/bin/intro-quiz-util.mts#L172) | A condition decides whether axios#default.get runs |
 | 5 | `AXIOS-011` | [\_\_mocks\_\_/scrape-it.ts:8](https://github.com/tsg-ut/slackbot/blob/a6f6cd80ec1778d59b85507eb857e2f7562361f2/__mocks__/scrape-it.ts#L8) | Cannot verify axios#default validateStatus |
-| 6 | `AXIOS-012` | [bin/intro-quiz-util.mts:172](https://github.com/tsg-ut/slackbot/blob/a6f6cd80ec1778d59b85507eb857e2f7562361f2/bin/intro-quiz-util.mts#L172) | Cannot verify axios#default.get validateStatus |
+| 6 | `AXIOS-012` | [bin/intro-quiz-util.mts:172](https://github.com/tsg-ut/slackbot/blob/a6f6cd80ec1778d59b85507eb857e2f7562361f2/bin/intro-quiz-util.mts#L172) | A condition decides whether axios#default.get runs |
 | 7 | `FASTIFY-014` | [api/index.ts:21](https://github.com/tsg-ut/slackbot/blob/a6f6cd80ec1778d59b85507eb857e2f7562361f2/api/index.ts#L21) | Cannot verify fastify#default handlerTimeout |
 | 8 | `FASTIFY-014` | [api/index.ts:32](https://github.com/tsg-ut/slackbot/blob/a6f6cd80ec1778d59b85507eb857e2f7562361f2/api/index.ts#L32) | Cannot verify fastify#default handlerTimeout |
 | 9 | `FASTIFY-014` | [api/index.ts:37](https://github.com/tsg-ut/slackbot/blob/a6f6cd80ec1778d59b85507eb857e2f7562361f2/api/index.ts#L37) | Cannot verify fastify#default handlerTimeout |
@@ -159,7 +160,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/tsg-ut/slackbot.git

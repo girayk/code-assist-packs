@@ -1,26 +1,26 @@
 # InsForge/InsForge
 
-The scan reported no problems. 316 of the 8,493 checks stayed open.
+The scan reported no problems. 316 of the 8,492 checks stayed open.
 
 | | |
 |---|---|
 | Project | [InsForge/InsForge](https://github.com/InsForge/InsForge), "InsForge - Open source backend-as-a-service with PostgreSQL and MCP integration" |
 | Commit | [`5339d7b`](https://github.com/InsForge/InsForge/tree/5339d7bf8094e1bd874272f1f11ab57226137980) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 1,066 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 8,493 checks. A check is one rule applied to one place in the code.
+Code Assist made 8,492 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
-| Passed | 6,083 | The code follows the rule |
+| Passed | 6,081 | The code follows the rule |
 | Open | 316 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 2,094 | The rule does not concern this place or the installed version |
-| **Total** | **8,493** | |
+| Not applicable | 2,095 | The rule does not concern this place or the installed version |
+| **Total** | **8,492** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 316 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 281 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 35 | It is added in a way that the source does not show completely. |
 | **Total** | **316** | |
 
 To see all 316 open checks, filter [InsForge__InsForge.csv.gz](InsForge__InsForge.csv.gz) by the outcome `Open`.
@@ -61,20 +62,20 @@ The following table lists the libraries in this project that have a rule pack.
 | `multer` | 2.5.0 | 0 | 6 | 10 | 0 |
 | `nodemailer` | 10.1.4 | 0 | 7 | 2 | 6 |
 | `jose` | 6.2.2 | 0 | 12 | 0 | 1 |
-| `@vitejs/plugin-react` | 6.0.3 | 0 | 10 | 0 | 2 |
+| `@vitejs/plugin-react` | 6.0.3 | 0 | 8 | 0 | 4 |
 | `stripe` | 22.1.0 | 0 | 0 | 0 | 5 |
 | `openai` | 6.0.1 | 0 | 0 | 0 | 4 |
 | `cors` | 2.8.6 | 0 | 2 | 0 | 0 |
-| `i18next` | 26.3.6 | 0 | 0 | 0 | 2 |
+| `i18next` | 26.3.6 | 0 | 0 | 0 | 1 |
 | `react-dom` | 19.2.4 | 0 | 0 | 1 | 0 |
 | `socket.io` | 4.8.4 | 0 | 0 | 1 | 0 |
 | `cookie-parser` | 1.4.7 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 4.2.2 | 0 | 0 | 0 | 0 |
 | `vite` | 8.4.4 | 0 | 0 | 0 | 0 |
-| **Total** | | **0** | **6,083** | **316** | **2,094** |
+| **Total** | | **0** | **6,081** | **316** | **2,095** |
 
 <details>
-<summary>Results by rule (171 rules)</summary>
+<summary>Results by rule (170 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
@@ -111,7 +112,6 @@ The following table lists the libraries in this project that have a rule pack.
 | [`EXPRESS-021`](https://github.com/expressjs/express/blob/cf6722bf89a86905281d9160b6482e08166b5ef0/lib/response.js#L396-L398) | 0 | 0 | 0 | 1 |
 | [`EXPRESS-022`](https://github.com/expressjs/express/blob/cf6722bf89a86905281d9160b6482e08166b5ef0/lib/application.js#L471-L482) | 0 | 0 | 0 | 296 |
 | [`I18NEXT-001`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L369-L371) | 0 | 0 | 0 | 1 |
-| [`I18NEXT-008`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L520-L534) | 0 | 0 | 0 | 1 |
 | [`JOSE-006`](https://github.com/panva/jose/blob/c7c6a996b2eb16f4c9a0ee51ebc50509a25f00eb/src/jwks/local.ts#L165-L176) | 0 | 1 | 0 | 0 |
 | [`JOSE-007`](https://github.com/panva/jose/blob/c7c6a996b2eb16f4c9a0ee51ebc50509a25f00eb/src/jwks/remote.ts#L439-L445) | 0 | 1 | 0 | 1 |
 | [`JOSE-009`](https://github.com/panva/jose/blob/c7c6a996b2eb16f4c9a0ee51ebc50509a25f00eb/src/jwks/remote.ts#L432-L436) | 0 | 2 | 0 | 0 |
@@ -230,7 +230,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`VITE-REACT-002`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L117-L119) | 0 | 2 | 0 | 0 |
 | [`VITE-REACT-003`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L500-L501) | 0 | 2 | 0 | 0 |
 | [`VITE-REACT-004`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L233-L234) | 0 | 2 | 0 | 0 |
-| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 2 | 0 | 0 |
+| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 0 | 0 | 2 |
 | [`VITE-REACT-006`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L353-L361) | 0 | 2 | 0 | 0 |
 | [`VITE-REACT-007`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L118-L146) | 0 | 0 | 0 | 2 |
 | [`VITEST-001`](https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/packages/spy/src/index.ts#L382-L394) | 0 | 0 | 0 | 85 |
@@ -267,7 +267,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/InsForge/InsForge.git

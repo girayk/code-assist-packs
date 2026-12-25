@@ -6,8 +6,8 @@ The scan reported no problems. 11 of the 16 checks stayed open.
 |---|---|
 | Project | [Kanttiinit/web](https://github.com/Kanttiinit/web), "Kanttiinit.fi web client." |
 | Commit | [`d1a790a`](https://github.com/Kanttiinit/web/tree/d1a790ac1b4a20bb71f30e56e518a33870251f0b) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 73 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 11 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 6 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 5 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | **Total** | **11** | |
 
 <details>
@@ -40,17 +41,17 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `DATEFNS-008` | [src/components/DaySelector.tsx:106](https://github.com/Kanttiinit/web/blob/d1a790ac1b4a20bb71f30e56e518a33870251f0b/src/components/DaySelector.tsx#L106) | Unresolved argument of date-fns#format |
+| 1 | `DATEFNS-008` | [src/components/DaySelector.tsx:106](https://github.com/Kanttiinit/web/blob/d1a790ac1b4a20bb71f30e56e518a33870251f0b/src/components/DaySelector.tsx#L106) | A condition decides whether date-fns#format runs |
 | 2 | `DATEFNS-008` | [src/utils.tsx:107](https://github.com/Kanttiinit/web/blob/d1a790ac1b4a20bb71f30e56e518a33870251f0b/src/utils.tsx#L107) | Unresolved argument of date-fns#format |
 | 3 | `DATEFNS-008` | [src/utils.tsx:138](https://github.com/Kanttiinit/web/blob/d1a790ac1b4a20bb71f30e56e518a33870251f0b/src/utils.tsx#L138) | Unresolved argument of date-fns#format |
-| 4 | `DATEFNS-008` | [src/utils.tsx:168](https://github.com/Kanttiinit/web/blob/d1a790ac1b4a20bb71f30e56e518a33870251f0b/src/utils.tsx#L168) | Unresolved argument of date-fns#format |
+| 4 | `DATEFNS-008` | [src/utils.tsx:168](https://github.com/Kanttiinit/web/blob/d1a790ac1b4a20bb71f30e56e518a33870251f0b/src/utils.tsx#L168) | A condition decides whether date-fns#format runs |
 | 5 | `DATEFNS-008` | [src/utils.tsx:170](https://github.com/Kanttiinit/web/blob/d1a790ac1b4a20bb71f30e56e518a33870251f0b/src/utils.tsx#L170) | Unresolved argument of date-fns#format |
-| 6 | `DATEFNS-009` | [src/components/ChangeLog.tsx:96](https://github.com/Kanttiinit/web/blob/d1a790ac1b4a20bb71f30e56e518a33870251f0b/src/components/ChangeLog.tsx#L96) | Unresolved argument of date-fns#parseISO |
+| 6 | `DATEFNS-009` | [src/components/ChangeLog.tsx:96](https://github.com/Kanttiinit/web/blob/d1a790ac1b4a20bb71f30e56e518a33870251f0b/src/components/ChangeLog.tsx#L96) | A condition decides whether date-fns#parseISO runs |
 | 7 | `DATEFNS-009` | [src/state.ts:156](https://github.com/Kanttiinit/web/blob/d1a790ac1b4a20bb71f30e56e518a33870251f0b/src/state.ts#L156) | Unresolved argument of date-fns#parseISO |
-| 8 | `DATEFNS-010` | [src/components/App.tsx:114](https://github.com/Kanttiinit/web/blob/d1a790ac1b4a20bb71f30e56e518a33870251f0b/src/components/App.tsx#L114) | Unresolved argument of date-fns#addDays |
+| 8 | `DATEFNS-010` | [src/components/App.tsx:114](https://github.com/Kanttiinit/web/blob/d1a790ac1b4a20bb71f30e56e518a33870251f0b/src/components/App.tsx#L114) | A condition decides whether date-fns#addDays runs |
 | 9 | `DATEFNS-010` | [src/state.ts:22](https://github.com/Kanttiinit/web/blob/d1a790ac1b4a20bb71f30e56e518a33870251f0b/src/state.ts#L22) | Unresolved argument of date-fns#addDays |
-| 10 | `DATEFNS-011` | [src/index.tsx:44](https://github.com/Kanttiinit/web/blob/d1a790ac1b4a20bb71f30e56e518a33870251f0b/src/index.tsx#L44) | Unresolved argument of date-fns#parse |
-| 11 | `DATEFNS-015` | [src/components/ChangeLog.tsx:96](https://github.com/Kanttiinit/web/blob/d1a790ac1b4a20bb71f30e56e518a33870251f0b/src/components/ChangeLog.tsx#L96) | Unresolved argument of date-fns#formatDistanceToNow |
+| 10 | `DATEFNS-011` | [src/index.tsx:44](https://github.com/Kanttiinit/web/blob/d1a790ac1b4a20bb71f30e56e518a33870251f0b/src/index.tsx#L44) | A condition decides whether date-fns#parse runs |
+| 11 | `DATEFNS-015` | [src/components/ChangeLog.tsx:96](https://github.com/Kanttiinit/web/blob/d1a790ac1b4a20bb71f30e56e518a33870251f0b/src/components/ChangeLog.tsx#L96) | A condition decides whether date-fns#formatDistanceToNow runs |
 
 </details>
 
@@ -94,7 +95,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Kanttiinit/web.git

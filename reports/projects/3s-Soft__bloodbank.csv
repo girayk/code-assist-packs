@@ -20,7 +20,8 @@ drizzle-orm,DRIZZLE-004,Passed,lib/db/schema.ts,414,
 drizzle-orm,DRIZZLE-004,Passed,lib/db/schema.ts,422,
 drizzle-orm,DRIZZLE-004,Passed,lib/db/schema.ts,430,
 drizzle-orm,DRIZZLE-004,Passed,lib/db/schema.ts,437,
-drizzle-orm,DRIZZLE-011,Open,lib/db/index.ts,141,Cannot verify drizzle-orm/mysql2#drizzle mode
+drizzle-orm,DRIZZLE-008,Open,scripts/reset.ts,92,Unresolved argument of drizzle-orm#sql.raw
+drizzle-orm,DRIZZLE-011,Open,lib/db/index.ts,141,A condition decides whether drizzle-orm/mysql2#drizzle runs
 drizzle-orm,DRIZZLE-023,Passed,lib/db/schema.ts,78,
 drizzle-orm,DRIZZLE-023,Passed,lib/db/schema.ts,104,
 drizzle-orm,DRIZZLE-023,Passed,lib/db/schema.ts,137,
@@ -43,8 +44,8 @@ drizzle-orm,DRIZZLE-024,Passed,lib/db/schema.ts,245,
 drizzle-orm,DRIZZLE-024,Open,lib/db/schema.ts,269,Unresolved argument of drizzle-orm/mysql-core#mysqlEnum
 drizzle-orm,DRIZZLE-024,Open,lib/db/schema.ts,271,Unresolved argument of drizzle-orm/mysql-core#mysqlEnum
 drizzle-orm,DRIZZLE-024,Open,lib/db/schema.ts,322,Unresolved argument of drizzle-orm/mysql-core#mysqlEnum
-mysql2,MYSQL2-002,Open,lib/db/index.ts,137,Cannot verify mysql2/promise#default.createPool ssl
-mysql2,MYSQL2-003,Open,lib/db/index.ts,137,Cannot verify mysql2/promise#default.createPool maxPreparedStatements
+mysql2,MYSQL2-002,Open,lib/db/index.ts,137,A condition decides whether mysql2/promise#default.createPool runs
+mysql2,MYSQL2-003,Open,lib/db/index.ts,137,A condition decides whether mysql2/promise#default.createPool runs
 next,NEXT-ACTION-001,Not applicable,app/[orgSlug]/about/layout.tsx,3,
 next,NEXT-ACTION-001,Not applicable,app/[orgSlug]/about/layout.tsx,11,
 next,NEXT-ACTION-001,Not applicable,app/[orgSlug]/about/page.tsx,28,
@@ -1573,87 +1574,87 @@ next,NEXT-RUNTIME-001,Not applicable,app/api/requests/match/route.ts,12,
 next,NEXT-RUNTIME-001,Not applicable,app/api/requests/new/route.ts,14,
 next,NEXT-RUNTIME-001,Not applicable,app/api/requests/route.ts,13,
 next,NEXT-RUNTIME-001,Not applicable,app/api/requests/status/route.ts,14,
-next,NEXT-RUNTIME-002,Open,app/[orgSlug]/about/layout.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/[orgSlug]/about/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/[orgSlug]/dashboard/audit-log/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/[orgSlug]/dashboard/donors/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/[orgSlug]/dashboard/events/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/[orgSlug]/dashboard/layout.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/[orgSlug]/dashboard/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/[orgSlug]/dashboard/requests/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/[orgSlug]/dashboard/settings/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/[orgSlug]/dashboard/users/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/[orgSlug]/docs/layout.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/[orgSlug]/docs/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/[orgSlug]/donors/[donorId]/layout.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/[orgSlug]/donors/[donorId]/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/[orgSlug]/donors/layout.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/[orgSlug]/donors/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/[orgSlug]/events/layout.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/[orgSlug]/events/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/[orgSlug]/feedback/layout.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/[orgSlug]/feedback/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/[orgSlug]/layout.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/[orgSlug]/leaderboard/layout.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/[orgSlug]/leaderboard/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/[orgSlug]/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/[orgSlug]/privacy/layout.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/[orgSlug]/privacy/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/[orgSlug]/register/layout.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/[orgSlug]/register/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/[orgSlug]/requests/layout.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/[orgSlug]/requests/new/layout.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/[orgSlug]/requests/new/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/[orgSlug]/requests/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/[orgSlug]/terms/layout.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/[orgSlug]/terms/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/about/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/admin/layout.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/admin/organizations/[id]/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/admin/organizations/new/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/admin/organizations/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/admin/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/api/admin/analytics/route.ts,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/api/admin/inactivity/route.ts,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/api/admin/organizations/[id]/route.ts,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/api/admin/organizations/[id]/verify/route.ts,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/api/admin/organizations/route.ts,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/api/admin/stats/route.ts,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/api/auth/[...nextauth]/route.ts,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/api/auth/otp/send/route.ts,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/api/auth/otp/verify/route.ts,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/api/donations/route.ts,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/api/donors/import/route.ts,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/api/donors/register/route.ts,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/api/donors/route.ts,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/api/donors/verify/route.ts,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/api/events/route.ts,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/api/feedback/route.ts,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/api/health/route.ts,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/api/org/analytics/route.ts,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/api/org/audit-log/route.ts,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/api/org/settings/route.ts,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/api/org/stats/route.ts,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/api/org/users/[id]/route.ts,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/api/org/users/route.ts,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/api/organizations/route.ts,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/api/push/subscribe/route.ts,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/api/requests/match/route.ts,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/api/requests/new/route.ts,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/api/requests/route.ts,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/api/requests/status/route.ts,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/contact/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/cookies/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/docs/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/layout.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/login/layout.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/login/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/organizations/new/layout.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/organizations/new/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/privacy/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/register/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/terms/page.tsx,1,Unresolved file contract
+next,NEXT-RUNTIME-002,Open,app/[orgSlug]/about/layout.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/[orgSlug]/about/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/[orgSlug]/dashboard/audit-log/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/[orgSlug]/dashboard/donors/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/[orgSlug]/dashboard/events/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/[orgSlug]/dashboard/layout.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/[orgSlug]/dashboard/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/[orgSlug]/dashboard/requests/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/[orgSlug]/dashboard/settings/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/[orgSlug]/dashboard/users/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/[orgSlug]/docs/layout.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/[orgSlug]/docs/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/[orgSlug]/donors/[donorId]/layout.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/[orgSlug]/donors/[donorId]/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/[orgSlug]/donors/layout.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/[orgSlug]/donors/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/[orgSlug]/events/layout.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/[orgSlug]/events/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/[orgSlug]/feedback/layout.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/[orgSlug]/feedback/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/[orgSlug]/layout.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/[orgSlug]/leaderboard/layout.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/[orgSlug]/leaderboard/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/[orgSlug]/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/[orgSlug]/privacy/layout.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/[orgSlug]/privacy/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/[orgSlug]/register/layout.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/[orgSlug]/register/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/[orgSlug]/requests/layout.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/[orgSlug]/requests/new/layout.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/[orgSlug]/requests/new/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/[orgSlug]/requests/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/[orgSlug]/terms/layout.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/[orgSlug]/terms/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/about/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/admin/layout.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/admin/organizations/[id]/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/admin/organizations/new/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/admin/organizations/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/admin/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/api/admin/analytics/route.ts,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/api/admin/inactivity/route.ts,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/api/admin/organizations/[id]/route.ts,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/api/admin/organizations/[id]/verify/route.ts,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/api/admin/organizations/route.ts,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/api/admin/stats/route.ts,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/api/auth/[...nextauth]/route.ts,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/api/auth/otp/send/route.ts,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/api/auth/otp/verify/route.ts,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/api/donations/route.ts,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/api/donors/import/route.ts,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/api/donors/register/route.ts,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/api/donors/route.ts,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/api/donors/verify/route.ts,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/api/events/route.ts,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/api/feedback/route.ts,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/api/health/route.ts,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/api/org/analytics/route.ts,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/api/org/audit-log/route.ts,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/api/org/settings/route.ts,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/api/org/stats/route.ts,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/api/org/users/[id]/route.ts,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/api/org/users/route.ts,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/api/organizations/route.ts,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/api/push/subscribe/route.ts,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/api/requests/match/route.ts,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/api/requests/new/route.ts,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/api/requests/route.ts,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/api/requests/status/route.ts,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/contact/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/cookies/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/docs/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/layout.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/login/layout.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/login/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/organizations/new/layout.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/organizations/new/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/privacy/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/register/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/terms/page.tsx,1,Unresolved configuration field cacheComponents
 next,NEXT-SCRIPT-001,Not applicable,app/[orgSlug]/about/layout.tsx,1,
 next,NEXT-SCRIPT-001,Not applicable,app/[orgSlug]/about/page.tsx,1,
 next,NEXT-SCRIPT-001,Not applicable,app/[orgSlug]/dashboard/audit-log/page.tsx,1,
@@ -1967,4 +1968,3 @@ zod,ZOD-056,Passed,lib/validation/schemas.ts,297,
 zod,ZOD-056,Passed,lib/validation/schemas.ts,299,
 zod,ZOD-056,Passed,lib/validation/schemas.ts,304,
 zod,ZOD-056,Passed,lib/validation/schemas.ts,311,
-drizzle-orm,DRIZZLE-008,Failed,,,location withheld

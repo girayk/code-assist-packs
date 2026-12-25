@@ -1,13 +1,13 @@
 # Nano-DevCode/nestjs-backend-core
 
-The scan reported 2 warnings. Nobody has reviewed the warnings yet.
+The scan reported 2 warnings. The review confirmed all of them.
 
 | | |
 |---|---|
 | Project | [Nano-DevCode/nestjs-backend-core](https://github.com/Nano-DevCode/nestjs-backend-core) |
 | Commit | [`ed8aa59`](https://github.com/Nano-DevCode/nestjs-backend-core/tree/ed8aa59777e946bee5bc4bd6fb8021ebfc1c539f) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 364 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -17,8 +17,8 @@ Code Assist made 1,642 checks. A check is one rule applied to one place in the c
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 2 | Code Assist found that the code breaks the rule |
-| Passed | 1,183 | The code follows the rule |
-| Open | 382 | The source does not show enough to decide, so nothing is reported |
+| Passed | 1,188 | The code follows the rule |
+| Open | 377 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 75 | The rule does not concern this place or the installed version |
 | **Total** | **1,642** | |
 
@@ -35,7 +35,7 @@ Every check is listed in [Nano-DevCode__nestjs-backend-core.csv](Nano-DevCode__n
 | Rule | `RXJS-011` ([source](https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/docs_app/content/guide/importing.md#L11-L30)) |
 | Severity | Warning |
 | Library | `rxjs` 7.8.2 |
-| Review | Not reviewed |
+| Review | Confirmed by a script |
 
 **Problem.** Since RxJS 7.2 the documented import site for pipeable operators is 'rxjs'; importing from 'rxjs/operators' is deprecated for almost all operators (only a few old operators such as merge/concat/zip/race/combineLatest/onErrorResumeNext/partition remain there) and the path is announced for removal in a future major. The module is still exported in 7.8.2, so the rule is advisory.
 
@@ -55,13 +55,13 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 150 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| A module or registration cannot be read | 149 | It is added in a way that the source does not show completely. |
-| An export or result cannot be read | 70 | Another function builds it. |
+| A module or registration cannot be read | 159 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 136 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| An export or result cannot be read | 69 | Another function builds it. |
 | The call cannot be followed | 13 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
-| **Total** | **382** | |
+| **Total** | **377** | |
 
-To see all 382 open checks, filter [Nano-DevCode__nestjs-backend-core.csv](Nano-DevCode__nestjs-backend-core.csv) by the outcome `Open`.
+To see all 377 open checks, filter [Nano-DevCode__nestjs-backend-core.csv](Nano-DevCode__nestjs-backend-core.csv) by the outcome `Open`.
 
 ## Results by library
 
@@ -75,7 +75,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `@nestjs/throttler` | 6.5.0 | 0 | 44 | 0 | 0 |
 | `ioredis` | 6.0.0 | 0 | 3 | 0 | 30 |
 | `helmet` | 8.3.0 | 0 | 0 | 0 | 28 |
-| `@nestjs/bullmq` | 12.0.0 | 0 | 15 | 9 | 0 |
+| `@nestjs/bullmq` | 12.0.0 | 0 | 20 | 4 | 0 |
 | `@nestjs/websockets` | 12.0.1 | 0 | 24 | 0 | 0 |
 | `@aws-sdk/client-s3` | 3.1129.0 | 0 | 1 | 12 | 7 |
 | `nodemailer` | 10.0.2 | 0 | 0 | 14 | 0 |
@@ -97,7 +97,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `multer` | 2.3.0 | 0 | 0 | 0 | 0 |
 | `passport` | 0.7.0 | 0 | 0 | 0 | 0 |
 | `socket.io` | 4.8.3 | 0 | 0 | 0 | 0 |
-| **Total** | | **2** | **1,183** | **382** | **75** |
+| **Total** | | **2** | **1,188** | **377** | **75** |
 
 <details>
 <summary>Results by rule (97 rules)</summary>
@@ -168,7 +168,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`NEST-PIPE-002`](https://github.com/nestjs/nest/blob/v12.7.2/packages/core/application-config.ts#L69-L78) | 0 | 0 | 1 | 0 |
 | [`NEST-PRV-001`](https://github.com/nestjs/nest/blob/v12.7.2/packages/core/injector/module.ts#L310-L351) | 0 | 1 | 8 | 0 |
 | [`NEST-QUEUE-001`](https://github.com/nestjs/bull/blob/e1161aa41c204d583d8d4869a6234efc942464c8/packages/bullmq/lib/bull.explorer.ts#L112-L113) | 0 | 2 | 4 | 0 |
-| [`NEST-QUEUE-004`](https://github.com/nestjs/bull/blob/e1161aa41c204d583d8d4869a6234efc942464c8/packages/bullmq/lib/bull.module.ts#L194-L209) | 0 | 3 | 5 | 0 |
+| [`NEST-QUEUE-004`](https://github.com/nestjs/bull/blob/e1161aa41c204d583d8d4869a6234efc942464c8/packages/bullmq/lib/bull.module.ts#L194-L209) | 0 | 8 | 0 | 0 |
 | [`NEST-QUEUE-005`](https://github.com/nestjs/bull/blob/e1161aa41c204d583d8d4869a6234efc942464c8/packages/bullmq/lib/bull.providers.ts#L141-L164) | 0 | 8 | 0 | 0 |
 | [`NEST-QUEUE-006`](https://github.com/nestjs/bull/blob/e1161aa41c204d583d8d4869a6234efc942464c8/packages/bullmq/lib/bull.module.ts#L114-L141) | 0 | 2 | 0 | 0 |
 | [`NEST-REFLECTOR-001`](https://github.com/nestjs/nest/blob/v12.7.2/packages/core/services/reflector.service.ts#L264-L275) | 0 | 0 | 17 | 0 |
@@ -219,7 +219,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Nano-DevCode/nestjs-backend-core.git

@@ -6,8 +6,8 @@ astro,ASTRO-002,Passed,packages/starpod/cli/template/base/src/content.config.ts,
 astro,ASTRO-002,Passed,src/content.config.ts,4,
 astro,ASTRO-002,Passed,tests/fixture-site/src/content.config.ts,4,
 astro,ASTRO-003,Passed,apps/starpod.dev/src/lib/guides.ts,3,
-astro,ASTRO-003,Open,packages/starpod/src/lib/episode-cues.ts,41,Unresolved argument of astro:content#getCollection
-astro,ASTRO-003,Open,packages/starpod/src/lib/episode-cues.ts,42,Unresolved argument of astro:content#getCollection
+astro,ASTRO-003,Open,packages/starpod/src/lib/episode-cues.ts,41,A condition decides whether astro:content#getCollection runs
+astro,ASTRO-003,Open,packages/starpod/src/lib/episode-cues.ts,42,A condition decides whether astro:content#getCollection runs
 astro,ASTRO-007,Passed,apps/starpod.dev/astro.config.mjs,15,
 astro,ASTRO-007,Passed,astro.config.mjs,8,
 astro,ASTRO-007,Passed,tests/fixture-site/astro.config.mjs,7,
@@ -108,20 +108,6 @@ drizzle-orm,DRIZZLE-012,Passed,packages/turso/src/cast.ts,52,
 drizzle-orm,DRIZZLE-018,Passed,apps/starpod.dev/src/server/db/store.ts,96,
 drizzle-orm,DRIZZLE-018,Passed,apps/starpod.dev/src/server/db/store.ts,207,
 drizzle-orm,DRIZZLE-018,Passed,apps/starpod.dev/src/server/db/store.ts,538,
-drizzle-orm,DRIZZLE-019,Passed,apps/starpod.dev/src/server/db/store.ts,112,
-drizzle-orm,DRIZZLE-019,Passed,apps/starpod.dev/src/server/db/store.ts,123,
-drizzle-orm,DRIZZLE-019,Passed,apps/starpod.dev/src/server/db/store.ts,137,
-drizzle-orm,DRIZZLE-019,Passed,apps/starpod.dev/src/server/db/store.ts,157,
-drizzle-orm,DRIZZLE-019,Passed,apps/starpod.dev/src/server/db/store.ts,166,
-drizzle-orm,DRIZZLE-019,Passed,apps/starpod.dev/src/server/db/store.ts,193,
-drizzle-orm,DRIZZLE-019,Passed,apps/starpod.dev/src/server/db/store.ts,343,
-drizzle-orm,DRIZZLE-019,Passed,apps/starpod.dev/src/server/db/store.ts,354,
-drizzle-orm,DRIZZLE-019,Passed,apps/starpod.dev/src/server/db/store.ts,364,
-drizzle-orm,DRIZZLE-019,Passed,apps/starpod.dev/src/server/db/store.ts,372,
-drizzle-orm,DRIZZLE-019,Passed,apps/starpod.dev/src/server/db/store.ts,391,
-drizzle-orm,DRIZZLE-019,Passed,apps/starpod.dev/src/server/db/store.ts,411,
-drizzle-orm,DRIZZLE-019,Passed,apps/starpod.dev/src/server/db/store.ts,479,
-drizzle-orm,DRIZZLE-019,Passed,apps/starpod.dev/src/server/db/store.ts,548,
 drizzle-orm,DRIZZLE-022,Open,apps/starpod.dev/src/server/db/store.ts,96,Cannot verify drizzle-orm/libsql#drizzle set
 drizzle-orm,DRIZZLE-022,Passed,apps/starpod.dev/src/server/db/store.ts,207,
 drizzle-orm,DRIZZLE-025,Passed,apps/starpod.dev/src/server/db/store.ts,46,
@@ -147,7 +133,7 @@ resend,RESEND-005,Passed,apps/starpod.dev/src/server/platform/resend-mailer.ts,1
 valibot,VALIBOT-006,Open,apps/starpod.dev/src/pages/api/shows/[id]/domains/index.ts,22,Cannot verify valibot#safeParse ~run
 valibot,VALIBOT-006,Open,apps/starpod.dev/src/server/db/store.ts,25,Cannot verify valibot#parse ~run
 valibot,VALIBOT-006,Open,apps/starpod.dev/src/server/db/store.ts,32,Cannot verify valibot#parse ~run
-valibot,VALIBOT-006,Open,apps/starpod.dev/src/server/db/store.ts,35,Cannot verify valibot#parse ~run
+valibot,VALIBOT-006,Open,apps/starpod.dev/src/server/db/store.ts,35,A condition decides whether valibot#parse runs
 valibot,VALIBOT-006,Open,apps/starpod.dev/src/server/db/store.ts,37,Cannot verify valibot#parse ~run
 valibot,VALIBOT-006,Open,apps/starpod.dev/src/server/db/store.ts,192,Cannot verify valibot#parse ~run
 valibot,VALIBOT-006,Open,apps/starpod.dev/src/server/db/store.ts,224,Cannot verify valibot#parse ~run

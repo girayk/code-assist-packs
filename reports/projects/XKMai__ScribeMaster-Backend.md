@@ -1,26 +1,26 @@
 # XKMai/ScribeMaster-Backend
 
-The scan reported no problems. 7 of the 245 checks stayed open.
+The scan reported no problems. 7 of the 231 checks stayed open.
 
 | | |
 |---|---|
 | Project | [XKMai/ScribeMaster-Backend](https://github.com/XKMai/ScribeMaster-Backend) |
 | Commit | [`71adf6f`](https://github.com/XKMai/ScribeMaster-Backend/tree/71adf6f979992bc3bc8fa4a9417e9f716df8ea06) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 23 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 245 checks. A check is one rule applied to one place in the code.
+Code Assist made 231 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
 | Passed | 5 | The code follows the rule |
 | Open | 7 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 233 | The rule does not concern this place or the installed version |
-| **Total** | **245** | |
+| Not applicable | 219 | The rule does not concern this place or the installed version |
+| **Total** | **231** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
@@ -56,16 +56,16 @@ The following table lists the libraries in this project that have a rule pack.
 
 | Library | Installed | Failed | Passed | Open | Not applicable |
 |---|---|---:|---:|---:|---:|
-| `drizzle-orm` | 0.43.1 | 0 | 0 | 0 | 194 |
+| `drizzle-orm` | 0.43.1 | 0 | 0 | 0 | 180 |
 | `zod` | 3.25.67 | 0 | 0 | 0 | 35 |
 | `fastify` | 5.3.2 | 0 | 3 | 6 | 4 |
 | `pg` | 8.16.0 | 0 | 2 | 0 | 0 |
 | `socket.io` | 4.8.1 | 0 | 0 | 1 | 0 |
 | `express` | 5.1.0 | 0 | 0 | 0 | 0 |
-| **Total** | | **0** | **5** | **7** | **233** |
+| **Total** | | **0** | **5** | **7** | **219** |
 
 <details>
-<summary>Results by rule (21 rules)</summary>
+<summary>Results by rule (20 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
@@ -76,7 +76,6 @@ The following table lists the libraries in this project that have a rule pack.
 | [`DRIZZLE-010`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/node-postgres/driver.ts#L91-L140) | 0 | 0 | 0 | 2 |
 | [`DRIZZLE-012`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/query-promise.ts#L27-L34) | 0 | 0 | 0 | 111 |
 | [`DRIZZLE-018`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/insert.ts#L84-L90) | 0 | 0 | 0 | 15 |
-| [`DRIZZLE-019`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/dialect.ts#L140-L149) | 0 | 0 | 0 | 14 |
 | [`DRIZZLE-025`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/query.ts#L65-L67) | 0 | 0 | 0 | 27 |
 | [`FASTIFY-010`](https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/lib/decorate.js#L115-L129) | 0 | 2 | 0 | 0 |
 | [`FASTIFY-011`](https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/fastify.js#L909-L913) | 0 | 1 | 0 | 0 |
@@ -108,7 +107,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/XKMai/ScribeMaster-Backend.git

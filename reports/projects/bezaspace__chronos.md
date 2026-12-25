@@ -6,8 +6,8 @@ The scan reported no problems. 41 of the 142 checks stayed open.
 |---|---|
 | Project | [bezaspace/chronos](https://github.com/bezaspace/chronos) |
 | Commit | [`6ef5e9a`](https://github.com/bezaspace/chronos/tree/6ef5e9ab4000a1519ea3a71e592a46273d96665a) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 11 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 38 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 20 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 18 | It is added in a way that the source does not show completely. |
 | An export or result cannot be read | 3 | Another function builds it. |
 | **Total** | **41** | |
 
@@ -41,29 +42,29 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `DATEFNS-008` | [app/page.tsx:277](https://github.com/bezaspace/chronos/blob/6ef5e9ab4000a1519ea3a71e592a46273d96665a/app/page.tsx#L277) | Unresolved argument of date-fns#format |
-| 2 | `DATEFNS-008` | [app/page.tsx:414](https://github.com/bezaspace/chronos/blob/6ef5e9ab4000a1519ea3a71e592a46273d96665a/app/page.tsx#L414) | Unresolved argument of date-fns#format |
+| 1 | `DATEFNS-008` | [app/page.tsx:277](https://github.com/bezaspace/chronos/blob/6ef5e9ab4000a1519ea3a71e592a46273d96665a/app/page.tsx#L277) | A condition decides whether date-fns#format runs |
+| 2 | `DATEFNS-008` | [app/page.tsx:414](https://github.com/bezaspace/chronos/blob/6ef5e9ab4000a1519ea3a71e592a46273d96665a/app/page.tsx#L414) | A condition decides whether date-fns#format runs |
 | 3 | `DATEFNS-008` | [app/page.tsx:559](https://github.com/bezaspace/chronos/blob/6ef5e9ab4000a1519ea3a71e592a46273d96665a/app/page.tsx#L559) | Unresolved argument of date-fns#format |
 | 4 | `DATEFNS-008` | [app/page.tsx:647](https://github.com/bezaspace/chronos/blob/6ef5e9ab4000a1519ea3a71e592a46273d96665a/app/page.tsx#L647) | Unresolved argument of date-fns#format |
-| 5 | `DATEFNS-008` | [app/page.tsx:687](https://github.com/bezaspace/chronos/blob/6ef5e9ab4000a1519ea3a71e592a46273d96665a/app/page.tsx#L687) | Unresolved argument of date-fns#format |
+| 5 | `DATEFNS-008` | [app/page.tsx:687](https://github.com/bezaspace/chronos/blob/6ef5e9ab4000a1519ea3a71e592a46273d96665a/app/page.tsx#L687) | A condition decides whether date-fns#format runs |
 | 6 | `DATEFNS-008` | [app/page.tsx:701](https://github.com/bezaspace/chronos/blob/6ef5e9ab4000a1519ea3a71e592a46273d96665a/app/page.tsx#L701) | Unresolved argument of date-fns#format |
 | 7 | `DATEFNS-008` | [app/page.tsx:701](https://github.com/bezaspace/chronos/blob/6ef5e9ab4000a1519ea3a71e592a46273d96665a/app/page.tsx#L701) | Unresolved argument of date-fns#format |
 | 8 | `DATEFNS-008` | [app/timeline/page.tsx:257](https://github.com/bezaspace/chronos/blob/6ef5e9ab4000a1519ea3a71e592a46273d96665a/app/timeline/page.tsx#L257) | Unresolved argument of date-fns#format |
 | 9 | `DATEFNS-008` | [app/timeline/page.tsx:257](https://github.com/bezaspace/chronos/blob/6ef5e9ab4000a1519ea3a71e592a46273d96665a/app/timeline/page.tsx#L257) | Unresolved argument of date-fns#format |
-| 10 | `DATEFNS-008` | [app/timeline/page.tsx:285](https://github.com/bezaspace/chronos/blob/6ef5e9ab4000a1519ea3a71e592a46273d96665a/app/timeline/page.tsx#L285) | Unresolved argument of date-fns#format |
+| 10 | `DATEFNS-008` | [app/timeline/page.tsx:285](https://github.com/bezaspace/chronos/blob/6ef5e9ab4000a1519ea3a71e592a46273d96665a/app/timeline/page.tsx#L285) | A condition decides whether date-fns#format runs |
 | 11 | `DATEFNS-008` | [app/timeline/page.tsx:288](https://github.com/bezaspace/chronos/blob/6ef5e9ab4000a1519ea3a71e592a46273d96665a/app/timeline/page.tsx#L288) | Unresolved argument of date-fns#format |
-| 12 | `DATEFNS-008` | [app/timeline/page.tsx:409](https://github.com/bezaspace/chronos/blob/6ef5e9ab4000a1519ea3a71e592a46273d96665a/app/timeline/page.tsx#L409) | Unresolved argument of date-fns#format |
-| 13 | `DATEFNS-008` | [app/timeline/page.tsx:409](https://github.com/bezaspace/chronos/blob/6ef5e9ab4000a1519ea3a71e592a46273d96665a/app/timeline/page.tsx#L409) | Unresolved argument of date-fns#format |
-| 14 | `DATEFNS-008` | [app/timeline/page.tsx:466](https://github.com/bezaspace/chronos/blob/6ef5e9ab4000a1519ea3a71e592a46273d96665a/app/timeline/page.tsx#L466) | Unresolved argument of date-fns#format |
-| 15 | `DATEFNS-008` | [app/timeline/page.tsx:466](https://github.com/bezaspace/chronos/blob/6ef5e9ab4000a1519ea3a71e592a46273d96665a/app/timeline/page.tsx#L466) | Unresolved argument of date-fns#format |
+| 12 | `DATEFNS-008` | [app/timeline/page.tsx:409](https://github.com/bezaspace/chronos/blob/6ef5e9ab4000a1519ea3a71e592a46273d96665a/app/timeline/page.tsx#L409) | A condition decides whether date-fns#format runs |
+| 13 | `DATEFNS-008` | [app/timeline/page.tsx:409](https://github.com/bezaspace/chronos/blob/6ef5e9ab4000a1519ea3a71e592a46273d96665a/app/timeline/page.tsx#L409) | A condition decides whether date-fns#format runs |
+| 14 | `DATEFNS-008` | [app/timeline/page.tsx:466](https://github.com/bezaspace/chronos/blob/6ef5e9ab4000a1519ea3a71e592a46273d96665a/app/timeline/page.tsx#L466) | A condition decides whether date-fns#format runs |
+| 15 | `DATEFNS-008` | [app/timeline/page.tsx:466](https://github.com/bezaspace/chronos/blob/6ef5e9ab4000a1519ea3a71e592a46273d96665a/app/timeline/page.tsx#L466) | A condition decides whether date-fns#format runs |
 | 16 | `DATEFNS-009` | [app/page.tsx:187](https://github.com/bezaspace/chronos/blob/6ef5e9ab4000a1519ea3a71e592a46273d96665a/app/page.tsx#L187) | Unresolved argument of date-fns#parseISO |
 | 17 | `DATEFNS-009` | [app/page.tsx:187](https://github.com/bezaspace/chronos/blob/6ef5e9ab4000a1519ea3a71e592a46273d96665a/app/page.tsx#L187) | Unresolved argument of date-fns#parseISO |
-| 18 | `DATEFNS-009` | [app/page.tsx:194](https://github.com/bezaspace/chronos/blob/6ef5e9ab4000a1519ea3a71e592a46273d96665a/app/page.tsx#L194) | Unresolved argument of date-fns#parseISO |
-| 19 | `DATEFNS-009` | [app/page.tsx:194](https://github.com/bezaspace/chronos/blob/6ef5e9ab4000a1519ea3a71e592a46273d96665a/app/page.tsx#L194) | Unresolved argument of date-fns#parseISO |
-| 20 | `DATEFNS-009` | [app/page.tsx:202](https://github.com/bezaspace/chronos/blob/6ef5e9ab4000a1519ea3a71e592a46273d96665a/app/page.tsx#L202) | Unresolved argument of date-fns#parseISO |
-| 21 | `DATEFNS-009` | [app/page.tsx:277](https://github.com/bezaspace/chronos/blob/6ef5e9ab4000a1519ea3a71e592a46273d96665a/app/page.tsx#L277) | Unresolved argument of date-fns#parseISO |
-| 22 | `DATEFNS-009` | [app/page.tsx:414](https://github.com/bezaspace/chronos/blob/6ef5e9ab4000a1519ea3a71e592a46273d96665a/app/page.tsx#L414) | Unresolved argument of date-fns#parseISO |
-| 23 | `DATEFNS-009` | [app/page.tsx:687](https://github.com/bezaspace/chronos/blob/6ef5e9ab4000a1519ea3a71e592a46273d96665a/app/page.tsx#L687) | Unresolved argument of date-fns#parseISO |
+| 18 | `DATEFNS-009` | [app/page.tsx:194](https://github.com/bezaspace/chronos/blob/6ef5e9ab4000a1519ea3a71e592a46273d96665a/app/page.tsx#L194) | A condition decides whether date-fns#parseISO runs |
+| 19 | `DATEFNS-009` | [app/page.tsx:194](https://github.com/bezaspace/chronos/blob/6ef5e9ab4000a1519ea3a71e592a46273d96665a/app/page.tsx#L194) | A condition decides whether date-fns#parseISO runs |
+| 20 | `DATEFNS-009` | [app/page.tsx:202](https://github.com/bezaspace/chronos/blob/6ef5e9ab4000a1519ea3a71e592a46273d96665a/app/page.tsx#L202) | A condition decides whether date-fns#parseISO runs |
+| 21 | `DATEFNS-009` | [app/page.tsx:277](https://github.com/bezaspace/chronos/blob/6ef5e9ab4000a1519ea3a71e592a46273d96665a/app/page.tsx#L277) | A condition decides whether date-fns#parseISO runs |
+| 22 | `DATEFNS-009` | [app/page.tsx:414](https://github.com/bezaspace/chronos/blob/6ef5e9ab4000a1519ea3a71e592a46273d96665a/app/page.tsx#L414) | A condition decides whether date-fns#parseISO runs |
+| 23 | `DATEFNS-009` | [app/page.tsx:687](https://github.com/bezaspace/chronos/blob/6ef5e9ab4000a1519ea3a71e592a46273d96665a/app/page.tsx#L687) | A condition decides whether date-fns#parseISO runs |
 | 24 | `DATEFNS-009` | [app/page.tsx:701](https://github.com/bezaspace/chronos/blob/6ef5e9ab4000a1519ea3a71e592a46273d96665a/app/page.tsx#L701) | Unresolved argument of date-fns#parseISO |
 | 25 | `DATEFNS-009` | [app/page.tsx:701](https://github.com/bezaspace/chronos/blob/6ef5e9ab4000a1519ea3a71e592a46273d96665a/app/page.tsx#L701) | Unresolved argument of date-fns#parseISO |
 | 26 | `DATEFNS-009` | [app/timeline/page.tsx:152](https://github.com/bezaspace/chronos/blob/6ef5e9ab4000a1519ea3a71e592a46273d96665a/app/timeline/page.tsx#L152) | Unresolved argument of date-fns#parseISO |
@@ -75,10 +76,10 @@ The following table groups the open checks by the reason that Code Assist record
 | 32 | `DATEFNS-009` | [app/timeline/page.tsx:188](https://github.com/bezaspace/chronos/blob/6ef5e9ab4000a1519ea3a71e592a46273d96665a/app/timeline/page.tsx#L188) | Unresolved argument of date-fns#parseISO |
 | 33 | `DATEFNS-009` | [app/timeline/page.tsx:346](https://github.com/bezaspace/chronos/blob/6ef5e9ab4000a1519ea3a71e592a46273d96665a/app/timeline/page.tsx#L346) | Unresolved argument of date-fns#parseISO |
 | 34 | `DATEFNS-009` | [app/timeline/page.tsx:347](https://github.com/bezaspace/chronos/blob/6ef5e9ab4000a1519ea3a71e592a46273d96665a/app/timeline/page.tsx#L347) | Unresolved argument of date-fns#parseISO |
-| 35 | `DATEFNS-009` | [app/timeline/page.tsx:466](https://github.com/bezaspace/chronos/blob/6ef5e9ab4000a1519ea3a71e592a46273d96665a/app/timeline/page.tsx#L466) | Unresolved argument of date-fns#parseISO |
-| 36 | `DATEFNS-009` | [app/timeline/page.tsx:466](https://github.com/bezaspace/chronos/blob/6ef5e9ab4000a1519ea3a71e592a46273d96665a/app/timeline/page.tsx#L466) | Unresolved argument of date-fns#parseISO |
-| 37 | `DATEFNS-009` | [app/timeline/page.tsx:469](https://github.com/bezaspace/chronos/blob/6ef5e9ab4000a1519ea3a71e592a46273d96665a/app/timeline/page.tsx#L469) | Unresolved argument of date-fns#parseISO |
-| 38 | `DATEFNS-009` | [app/timeline/page.tsx:469](https://github.com/bezaspace/chronos/blob/6ef5e9ab4000a1519ea3a71e592a46273d96665a/app/timeline/page.tsx#L469) | Unresolved argument of date-fns#parseISO |
+| 35 | `DATEFNS-009` | [app/timeline/page.tsx:466](https://github.com/bezaspace/chronos/blob/6ef5e9ab4000a1519ea3a71e592a46273d96665a/app/timeline/page.tsx#L466) | A condition decides whether date-fns#parseISO runs |
+| 36 | `DATEFNS-009` | [app/timeline/page.tsx:466](https://github.com/bezaspace/chronos/blob/6ef5e9ab4000a1519ea3a71e592a46273d96665a/app/timeline/page.tsx#L466) | A condition decides whether date-fns#parseISO runs |
+| 37 | `DATEFNS-009` | [app/timeline/page.tsx:469](https://github.com/bezaspace/chronos/blob/6ef5e9ab4000a1519ea3a71e592a46273d96665a/app/timeline/page.tsx#L469) | A condition decides whether date-fns#parseISO runs |
+| 38 | `DATEFNS-009` | [app/timeline/page.tsx:469](https://github.com/bezaspace/chronos/blob/6ef5e9ab4000a1519ea3a71e592a46273d96665a/app/timeline/page.tsx#L469) | A condition decides whether date-fns#parseISO runs |
 | 39 | `NEXT-HANDLER-001` | [app/api/tasks/\[id\]/route.ts:4](https://github.com/bezaspace/chronos/blob/6ef5e9ab4000a1519ea3a71e592a46273d96665a/app/api/tasks/%5Bid%5D/route.ts#L4) | Unresolved result flow for PATCH |
 | 40 | `NEXT-HANDLER-001` | [app/api/tasks/route.ts:4](https://github.com/bezaspace/chronos/blob/6ef5e9ab4000a1519ea3a71e592a46273d96665a/app/api/tasks/route.ts#L4) | Unresolved result flow for GET |
 | 41 | `NEXT-HANDLER-001` | [app/api/tasks/route.ts:21](https://github.com/bezaspace/chronos/blob/6ef5e9ab4000a1519ea3a71e592a46273d96665a/app/api/tasks/route.ts#L21) | Unresolved result flow for POST |
@@ -150,7 +151,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/bezaspace/chronos.git

@@ -6,8 +6,8 @@ The scan reported no problems. 49 of the 114 checks stayed open.
 |---|---|
 | Project | [idoleg/blog-example](https://github.com/idoleg/blog-example) |
 | Commit | [`749af7a`](https://github.com/idoleg/blog-example/tree/749af7ae67052c1d408bdb4fa1b508a646e5ef2c) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 137 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 49 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 47 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 2 | It is added in a way that the source does not show completely. |
 | **Total** | **49** | |
 
 <details>
@@ -41,8 +42,8 @@ The following table groups the open checks by the reason that Code Assist record
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
 | 1 | `REACT-ROUTER-008` | [src/pages/auth/sign-in.tsx:27](https://github.com/idoleg/blog-example/blob/749af7ae67052c1d408bdb4fa1b508a646e5ef2c/src/pages/auth/sign-in.tsx#L27) | Unresolved argument of react-router#redirect |
-| 2 | `REACT-ROUTER-009` | [src/shared/api/route-error.ts:13](https://github.com/idoleg/blog-example/blob/749af7ae67052c1d408bdb4fa1b508a646e5ef2c/src/shared/api/route-error.ts#L13) | Unresolved argument of react-router#data |
-| 3 | `REACT-ROUTER-009` | [src/shared/lib/route-params.ts:8](https://github.com/idoleg/blog-example/blob/749af7ae67052c1d408bdb4fa1b508a646e5ef2c/src/shared/lib/route-params.ts#L8) | Unresolved argument of react-router#data |
+| 2 | `REACT-ROUTER-009` | [src/shared/api/route-error.ts:13](https://github.com/idoleg/blog-example/blob/749af7ae67052c1d408bdb4fa1b508a646e5ef2c/src/shared/api/route-error.ts#L13) | A condition decides whether react-router#data runs |
+| 3 | `REACT-ROUTER-009` | [src/shared/lib/route-params.ts:8](https://github.com/idoleg/blog-example/blob/749af7ae67052c1d408bdb4fa1b508a646e5ef2c/src/shared/lib/route-params.ts#L8) | A condition decides whether react-router#data runs |
 | 4 | `TQ-FORM-009` | [src/shared/lib/form/use-typebox-form.ts:48](https://github.com/idoleg/blog-example/blob/749af7ae67052c1d408bdb4fa1b508a646e5ef2c/src/shared/lib/form/use-typebox-form.ts#L48) | Cannot verify @tanstack/react-form#useForm defaultValues, onSubmitMeta, formId, defaultState, asyncAlways, asyncDebounceMs, canSubmitWhenInvalid, validators, va |
 | 5 | `TQ-QUERY-001` | [src/entities/comment/model/comment.query.ts:17](https://github.com/idoleg/blog-example/blob/749af7ae67052c1d408bdb4fa1b508a646e5ef2c/src/entities/comment/model/comment.query.ts#L17) | Unresolved argument of @tanstack/react-query#useQuery |
 | 6 | `TQ-QUERY-001` | [src/entities/post/model/post.query.ts:36](https://github.com/idoleg/blog-example/blob/749af7ae67052c1d408bdb4fa1b508a646e5ef2c/src/entities/post/model/post.query.ts#L36) | Unresolved argument of @tanstack/react-query#useQuery |
@@ -150,7 +151,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/idoleg/blog-example.git

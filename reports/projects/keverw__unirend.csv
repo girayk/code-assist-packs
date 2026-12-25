@@ -1,5 +1,5 @@
 library,rule,outcome,file,line,reason
-fastify,FASTIFY-003,Open,src/lib/built-in-plugins/security-headers.test.ts,3285,Unresolved argument of fastify#default
+fastify,FASTIFY-003,Open,src/lib/built-in-plugins/security-headers.test.ts,3285,A condition decides whether fastify#default runs
 fastify,FASTIFY-003,Passed,src/lib/internal/server-utils.test.ts,1733,
 fastify,FASTIFY-005,Passed,src/lib/built-in-plugins/domain-validation.test.ts,2041,
 fastify,FASTIFY-005,Passed,src/lib/built-in-plugins/domain-validation.test.ts,2088,
@@ -234,12 +234,12 @@ react,REACT-001,Open,src/lib/internal/UnirendHead/UnirendHeadDuplicateWarning.te
 react,REACT-001,Open,src/lib/internal/UnirendHead/UnirendHeadEnvelope.test.tsx,238,Unresolved argument of react#default.createElement
 react,REACT-001,Open,src/lib/internal/UnirendHead/UnirendHeadEnvelope.test.tsx,242,Unresolved argument of react#default.createElement
 react,REACT-001,Passed,src/lib/internal/UnirendHead/UnirendHeadEnvelope.test.tsx,3085,
-react,REACT-001,Open,src/lib/internal/UnirendHead/page-metadata-tags.ts,358,Unresolved argument of react#default.createElement
-react,REACT-001,Open,src/lib/internal/UnirendHead/page-metadata-tags.ts,393,Unresolved argument of react#default.createElement
+react,REACT-001,Open,src/lib/internal/UnirendHead/page-metadata-tags.ts,358,A condition decides whether react#default.createElement runs
+react,REACT-001,Open,src/lib/internal/UnirendHead/page-metadata-tags.ts,393,A condition decides whether react#default.createElement runs
 react,REACT-001,Passed,src/lib/internal/UnirendHead/page-metadata-tags.ts,917,
-react,REACT-001,Open,src/lib/internal/UnirendHead/page-metadata-tags.ts,932,Unresolved argument of react#default.createElement
-react,REACT-001,Open,src/lib/internal/UnirendHead/page-metadata-tags.ts,952,Unresolved argument of react#default.createElement
-react,REACT-002,Open,src/lib/internal/UnirendHead/head-children.ts,85,Unresolved argument of react#default.cloneElement
+react,REACT-001,Open,src/lib/internal/UnirendHead/page-metadata-tags.ts,932,A condition decides whether react#default.createElement runs
+react,REACT-001,Open,src/lib/internal/UnirendHead/page-metadata-tags.ts,952,A condition decides whether react#default.createElement runs
+react,REACT-002,Open,src/lib/internal/UnirendHead/head-children.ts,85,A condition decides whether react#default.cloneElement runs
 react,REACT-003,Passed,src/lib/internal/UnirendHead/UnirendHead.test.tsx,444,
 react,REACT-005,Passed,demos/ssg/components/theme/context.ts,16,
 react,REACT-005,Passed,demos/ssr/components/theme/context.ts,16,
@@ -313,14 +313,14 @@ react,REACT-018,Passed,src/lib/internal/UnirendContext/hooks.ts,552,
 react,REACT-018,Passed,src/lib/internal/UnirendHead/UnirendHead.tsx,174,
 react,REACT-018,Passed,src/lib/router-utils/query-params.ts,32,
 react,REACT-020,Passed,src/lib/internal/UnirendHead/head-children.ts,45,
-react-dom,REACT-DOM-001,Open,src/lib/mount-app.ts,163,Unresolved argument of react-dom/client#createRoot
-react-dom,REACT-DOM-002,Open,src/lib/mount-app.ts,157,Unresolved argument of react-dom/client#hydrateRoot
+react-dom,REACT-DOM-001,Open,src/lib/mount-app.ts,163,A condition decides whether react-dom/client#createRoot runs
+react-dom,REACT-DOM-002,Open,src/lib/mount-app.ts,157,A condition decides whether react-dom/client#hydrateRoot runs
 react-router,REACT-ROUTER-001,Passed,package.json,1,
 react-router,REACT-ROUTER-005,Open,src/lib/mount-app.ts,94,Unresolved argument of react-router#createBrowserRouter
 react-router,REACT-ROUTER-006,Open,src/lib/base-render.ts,78,Unresolved argument of react-router#createStaticHandler
 react-router,REACT-ROUTER-007,Open,src/lib/base-render.ts,136,Unresolved argument of react-router#createStaticRouter
 react-router,REACT-ROUTER-008,Open,src/lib/router-utils/page-data-loader-helpers.ts,90,Unresolved argument of react-router#redirect
-react-router,REACT-ROUTER-008,Open,src/lib/router-utils/page-data-loader-helpers.ts,292,Unresolved argument of react-router#redirect
+react-router,REACT-ROUTER-008,Open,src/lib/router-utils/page-data-loader-helpers.ts,292,A condition decides whether react-router#redirect runs
 react-router,REACT-ROUTER-008,Open,src/lib/router-utils/page-data-loader-helpers.ts,297,Unresolved argument of react-router#redirect
 react-router,REACT-ROUTER-010,Open,src/lib/internal/WrapAppElement/WrapRouter.tsx,20,Cannot verify react-router#RouterProvider router
 react-router,REACT-ROUTER-010,Open,src/lib/internal/WrapAppElement/WrapStaticRouter.tsx,26,Cannot verify react-router#StaticRouterProvider router
@@ -351,13 +351,13 @@ vite,VITE-005,Passed,package.json,1,
 @vitejs/plugin-react,VITE-REACT-004,Passed,demos/ssg/vite.config.ts,9,
 @vitejs/plugin-react,VITE-REACT-004,Passed,demos/ssr-ws-chat/vite.config.ts,9,
 @vitejs/plugin-react,VITE-REACT-004,Passed,demos/ssr/vite.config.ts,9,
-@vitejs/plugin-react,VITE-REACT-005,Passed,demos/asset-request-paths/app-b/vite.config.ts,11,
-@vitejs/plugin-react,VITE-REACT-005,Passed,demos/asset-request-paths/vite.config.ts,8,
-@vitejs/plugin-react,VITE-REACT-005,Passed,demos/multi-app-ssr/app-b/vite.config.ts,8,
-@vitejs/plugin-react,VITE-REACT-005,Passed,demos/multi-app-ssr/vite.config.ts,8,
-@vitejs/plugin-react,VITE-REACT-005,Passed,demos/ssg/vite.config.ts,9,
-@vitejs/plugin-react,VITE-REACT-005,Passed,demos/ssr-ws-chat/vite.config.ts,9,
-@vitejs/plugin-react,VITE-REACT-005,Passed,demos/ssr/vite.config.ts,9,
+@vitejs/plugin-react,VITE-REACT-005,Not applicable,demos/asset-request-paths/app-b/vite.config.ts,11,
+@vitejs/plugin-react,VITE-REACT-005,Not applicable,demos/asset-request-paths/vite.config.ts,8,
+@vitejs/plugin-react,VITE-REACT-005,Not applicable,demos/multi-app-ssr/app-b/vite.config.ts,8,
+@vitejs/plugin-react,VITE-REACT-005,Not applicable,demos/multi-app-ssr/vite.config.ts,8,
+@vitejs/plugin-react,VITE-REACT-005,Not applicable,demos/ssg/vite.config.ts,9,
+@vitejs/plugin-react,VITE-REACT-005,Not applicable,demos/ssr-ws-chat/vite.config.ts,9,
+@vitejs/plugin-react,VITE-REACT-005,Not applicable,demos/ssr/vite.config.ts,9,
 @vitejs/plugin-react,VITE-REACT-006,Passed,demos/asset-request-paths/app-b/vite.config.ts,11,
 @vitejs/plugin-react,VITE-REACT-006,Passed,demos/asset-request-paths/vite.config.ts,8,
 @vitejs/plugin-react,VITE-REACT-006,Passed,demos/multi-app-ssr/app-b/vite.config.ts,8,

@@ -1,26 +1,26 @@
 # SamTV12345/PodFetch
 
-The scan reported no problems. 43 of the 1,771 checks stayed open.
+The scan reported no problems. 43 of the 1,768 checks stayed open.
 
 | | |
 |---|---|
 | Project | [SamTV12345/PodFetch](https://github.com/SamTV12345/PodFetch) |
 | Commit | [`52b1e55`](https://github.com/SamTV12345/PodFetch/tree/52b1e5574c04e28c6fc89ada4bfdb3f2f3628d73) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 579 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 1,771 checks. A check is one rule applied to one place in the code.
+Code Assist made 1,768 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
-| Passed | 1,629 | The code follows the rule |
+| Passed | 1,626 | The code follows the rule |
 | Open | 43 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 99 | The rule does not concern this place or the installed version |
-| **Total** | **1,771** | |
+| **Total** | **1,768** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 43 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 42 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 1 | It is added in a way that the source does not show completely. |
 | **Total** | **43** | |
 
 <details>
@@ -52,7 +53,7 @@ The following table groups the open checks by the reason that Code Assist record
 | 10 | `OPENAPI-RQ-002` | [ui/src/features/podcasts/PodcastsPage.tsx:112](https://github.com/SamTV12345/PodFetch/blob/52b1e5574c04e28c6fc89ada4bfdb3f2f3628d73/ui/src/features/podcasts/PodcastsPage.tsx#L112) | Unresolved argument of openapi-react-query#default |
 | 11 | `OPENAPI-RQ-009` | [mobile/hooks/useTriage.ts:54](https://github.com/SamTV12345/PodFetch/blob/52b1e5574c04e28c6fc89ada4bfdb3f2f3628d73/mobile/hooks/useTriage.ts#L54) | Cannot verify openapi-react-query#default mutationKey, mutationFn |
 | 12 | `REACT-016` | [mobile/test/router.ts:21](https://github.com/SamTV12345/PodFetch/blob/52b1e5574c04e28c6fc89ada4bfdb3f2f3628d73/mobile/test/router.ts#L21) | Unresolved argument of react#useEffect |
-| 13 | `REACT-DOM-001` | [ui/src/main.tsx:20](https://github.com/SamTV12345/PodFetch/blob/52b1e5574c04e28c6fc89ada4bfdb3f2f3628d73/ui/src/main.tsx#L20) | Unresolved argument of react-dom/client#createRoot |
+| 13 | `REACT-DOM-001` | [ui/src/main.tsx:20](https://github.com/SamTV12345/PodFetch/blob/52b1e5574c04e28c6fc89ada4bfdb3f2f3628d73/ui/src/main.tsx#L20) | A condition decides whether react-dom/client#createRoot runs |
 | 14 | `REACT-I18NEXT-001` | [ui/src/app/AppProviders.tsx:11](https://github.com/SamTV12345/PodFetch/blob/52b1e5574c04e28c6fc89ada4bfdb3f2f3628d73/ui/src/app/AppProviders.tsx#L11) | Cannot verify react-i18next#I18nextProvider i18n |
 | 15 | `REACT-I18NEXT-001` | [ui/src/components/ErrorBoundary.test.tsx:23](https://github.com/SamTV12345/PodFetch/blob/52b1e5574c04e28c6fc89ada4bfdb3f2f3628d73/ui/src/components/ErrorBoundary.test.tsx#L23) | Cannot verify react-i18next#I18nextProvider i18n |
 | 16 | `REACT-I18NEXT-001` | [ui/src/components/ErrorBoundary.test.tsx:52](https://github.com/SamTV12345/PodFetch/blob/52b1e5574c04e28c6fc89ada4bfdb3f2f3628d73/ui/src/components/ErrorBoundary.test.tsx#L52) | Cannot verify react-i18next#I18nextProvider i18n |
@@ -102,19 +103,18 @@ The following table lists the libraries in this project that have a rule pack.
 | `vitest` | 5.1.2 | 0 | 58 | 0 | 0 |
 | `zustand` | 5.1.0 | 0 | 16 | 0 | 0 |
 | `@vitejs/plugin-react` | 6.3.1 | 0 | 3 | 1 | 1 |
-| `i18next` | 26.7.2, 27.2.13 | 0 | 4 | 0 | 1 |
+| `i18next` | 26.7.2, 27.2.13 | 0 | 1 | 0 | 1 |
 | `react-dom` | 19.2.3, 19.3.1 | 0 | 1 | 1 | 0 |
 | `tailwindcss` | 4.3.5 | 0 | 0 | 0 | 0 |
 | `vite` | 8.4.4 | 0 | 0 | 0 | 0 |
-| **Total** | | **0** | **1,629** | **43** | **99** |
+| **Total** | | **0** | **1,626** | **43** | **99** |
 
 <details>
-<summary>Results by rule (76 rules)</summary>
+<summary>Results by rule (75 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
 | [`I18NEXT-001`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L369-L371) | 0 | 1 | 0 | 1 |
-| [`I18NEXT-008`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L520-L534) | 0 | 3 | 0 | 0 |
 | [`OPENAPI-FETCH-004`](https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-fetch/src/index.js#L281-L312) | 0 | 36 | 0 | 0 |
 | [`OPENAPI-FETCH-005`](https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-fetch/src/index.js#L24-L37) | 0 | 0 | 0 | 6 |
 | [`OPENAPI-FETCH-006`](https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-fetch/src/index.js#L24-L37) | 0 | 0 | 0 | 6 |
@@ -207,7 +207,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/SamTV12345/PodFetch.git

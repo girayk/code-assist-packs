@@ -6,8 +6,8 @@ The scan reported no problems. 1 of the 30 checks stayed open.
 |---|---|
 | Project | [web-agent-master/google-search](https://github.com/web-agent-master/google-search), "基于 Playwright 的 Google 搜索 CLI 工具" |
 | Commit | [`367aa01`](https://github.com/web-agent-master/google-search/tree/367aa01922e6d071f1900443eeae94d5f7a9b833) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 4 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,7 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 1 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 1 | It is added in a way that the source does not show completely. |
 | **Total** | **1** | |
 
 <details>
@@ -40,7 +40,7 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `PLAYWRIGHT-007` | [src/search.ts:432](https://github.com/web-agent-master/google-search/blob/367aa01922e6d071f1900443eeae94d5f7a9b833/src/search.ts#L432) | Cannot verify playwright#chromium.launch devtools |
+| 1 | `PLAYWRIGHT-007` | [src/search.ts:432](https://github.com/web-agent-master/google-search/blob/367aa01922e6d071f1900443eeae94d5f7a9b833/src/search.ts#L432) | A condition decides whether playwright#chromium.launch runs |
 
 </details>
 
@@ -88,7 +88,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/web-agent-master/google-search.git

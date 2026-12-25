@@ -6,8 +6,8 @@ The scan reported no problems. 20 of the 640 checks stayed open.
 |---|---|
 | Project | [neovateai/neovate-code](https://github.com/neovateai/neovate-code), "A coding agent to enhance your development workflow." |
 | Commit | [`0a24b36`](https://github.com/neovateai/neovate-code/tree/0a24b363ecbe24eb87a0190a88fcb78c80593b4b) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 376 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 20 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 13 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 7 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | **Total** | **20** | |
 
 <details>
@@ -40,19 +41,19 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `REACT-001` | [src/commands/log.ts:611](https://github.com/neovateai/neovate-code/blob/0a24b363ecbe24eb87a0190a88fcb78c80593b4b/src/commands/log.ts#L611) | Unresolved argument of react#default.createElement |
-| 2 | `REACT-001` | [src/commands/log.ts:614](https://github.com/neovateai/neovate-code/blob/0a24b363ecbe24eb87a0190a88fcb78c80593b4b/src/commands/log.ts#L614) | Unresolved argument of react#default.createElement |
-| 3 | `REACT-001` | [src/commands/log.ts:620](https://github.com/neovateai/neovate-code/blob/0a24b363ecbe24eb87a0190a88fcb78c80593b4b/src/commands/log.ts#L620) | Unresolved argument of react#default.createElement |
-| 4 | `REACT-001` | [src/commands/log.ts:624](https://github.com/neovateai/neovate-code/blob/0a24b363ecbe24eb87a0190a88fcb78c80593b4b/src/commands/log.ts#L624) | Unresolved argument of react#default.createElement |
-| 5 | `REACT-001` | [src/commands/log.ts:625](https://github.com/neovateai/neovate-code/blob/0a24b363ecbe24eb87a0190a88fcb78c80593b4b/src/commands/log.ts#L625) | Unresolved argument of react#default.createElement |
-| 6 | `REACT-001` | [src/commands/log.ts:628](https://github.com/neovateai/neovate-code/blob/0a24b363ecbe24eb87a0190a88fcb78c80593b4b/src/commands/log.ts#L628) | Unresolved argument of react#default.createElement |
-| 7 | `REACT-001` | [src/commands/log.ts:636](https://github.com/neovateai/neovate-code/blob/0a24b363ecbe24eb87a0190a88fcb78c80593b4b/src/commands/log.ts#L636) | Unresolved argument of react#default.createElement |
-| 8 | `REACT-001` | [src/commands/log.ts:639](https://github.com/neovateai/neovate-code/blob/0a24b363ecbe24eb87a0190a88fcb78c80593b4b/src/commands/log.ts#L639) | Unresolved argument of react#default.createElement |
-| 9 | `REACT-001` | [src/commands/log.ts:652](https://github.com/neovateai/neovate-code/blob/0a24b363ecbe24eb87a0190a88fcb78c80593b4b/src/commands/log.ts#L652) | Unresolved argument of react#default.createElement |
-| 10 | `REACT-001` | [src/commands/log.ts:656](https://github.com/neovateai/neovate-code/blob/0a24b363ecbe24eb87a0190a88fcb78c80593b4b/src/commands/log.ts#L656) | Unresolved argument of react#default.createElement |
-| 11 | `REACT-001` | [src/commands/log.ts:681](https://github.com/neovateai/neovate-code/blob/0a24b363ecbe24eb87a0190a88fcb78c80593b4b/src/commands/log.ts#L681) | Unresolved argument of react#default.createElement |
-| 12 | `REACT-001` | [src/commands/log.ts:684](https://github.com/neovateai/neovate-code/blob/0a24b363ecbe24eb87a0190a88fcb78c80593b4b/src/commands/log.ts#L684) | Unresolved argument of react#default.createElement |
-| 13 | `REACT-001` | [src/commands/workspace/complete.ts:60](https://github.com/neovateai/neovate-code/blob/0a24b363ecbe24eb87a0190a88fcb78c80593b4b/src/commands/workspace/complete.ts#L60) | Unresolved argument of react#default.createElement |
+| 1 | `REACT-001` | [src/commands/log.ts:611](https://github.com/neovateai/neovate-code/blob/0a24b363ecbe24eb87a0190a88fcb78c80593b4b/src/commands/log.ts#L611) | A condition decides whether react#default.createElement runs |
+| 2 | `REACT-001` | [src/commands/log.ts:614](https://github.com/neovateai/neovate-code/blob/0a24b363ecbe24eb87a0190a88fcb78c80593b4b/src/commands/log.ts#L614) | A condition decides whether react#default.createElement runs |
+| 3 | `REACT-001` | [src/commands/log.ts:620](https://github.com/neovateai/neovate-code/blob/0a24b363ecbe24eb87a0190a88fcb78c80593b4b/src/commands/log.ts#L620) | A condition decides whether react#default.createElement runs |
+| 4 | `REACT-001` | [src/commands/log.ts:624](https://github.com/neovateai/neovate-code/blob/0a24b363ecbe24eb87a0190a88fcb78c80593b4b/src/commands/log.ts#L624) | A condition decides whether react#default.createElement runs |
+| 5 | `REACT-001` | [src/commands/log.ts:625](https://github.com/neovateai/neovate-code/blob/0a24b363ecbe24eb87a0190a88fcb78c80593b4b/src/commands/log.ts#L625) | A condition decides whether react#default.createElement runs |
+| 6 | `REACT-001` | [src/commands/log.ts:628](https://github.com/neovateai/neovate-code/blob/0a24b363ecbe24eb87a0190a88fcb78c80593b4b/src/commands/log.ts#L628) | A condition decides whether react#default.createElement runs |
+| 7 | `REACT-001` | [src/commands/log.ts:636](https://github.com/neovateai/neovate-code/blob/0a24b363ecbe24eb87a0190a88fcb78c80593b4b/src/commands/log.ts#L636) | A condition decides whether react#default.createElement runs |
+| 8 | `REACT-001` | [src/commands/log.ts:639](https://github.com/neovateai/neovate-code/blob/0a24b363ecbe24eb87a0190a88fcb78c80593b4b/src/commands/log.ts#L639) | A condition decides whether react#default.createElement runs |
+| 9 | `REACT-001` | [src/commands/log.ts:652](https://github.com/neovateai/neovate-code/blob/0a24b363ecbe24eb87a0190a88fcb78c80593b4b/src/commands/log.ts#L652) | A condition decides whether react#default.createElement runs |
+| 10 | `REACT-001` | [src/commands/log.ts:656](https://github.com/neovateai/neovate-code/blob/0a24b363ecbe24eb87a0190a88fcb78c80593b4b/src/commands/log.ts#L656) | A condition decides whether react#default.createElement runs |
+| 11 | `REACT-001` | [src/commands/log.ts:681](https://github.com/neovateai/neovate-code/blob/0a24b363ecbe24eb87a0190a88fcb78c80593b4b/src/commands/log.ts#L681) | A condition decides whether react#default.createElement runs |
+| 12 | `REACT-001` | [src/commands/log.ts:684](https://github.com/neovateai/neovate-code/blob/0a24b363ecbe24eb87a0190a88fcb78c80593b4b/src/commands/log.ts#L684) | A condition decides whether react#default.createElement runs |
+| 13 | `REACT-001` | [src/commands/workspace/complete.ts:60](https://github.com/neovateai/neovate-code/blob/0a24b363ecbe24eb87a0190a88fcb78c80593b4b/src/commands/workspace/complete.ts#L60) | A condition decides whether react#default.createElement runs |
 | 14 | `ZOD-027` | [src/nodeBridge/slices/project.ts:1008](https://github.com/neovateai/neovate-code/blob/0a24b363ecbe24eb87a0190a88fcb78c80593b4b/src/nodeBridge/slices/project.ts#L1008) | Unresolved argument of zod#default.object |
 | 15 | `ZOD-027` | [src/nodeBridge/slices/utils.ts:59](https://github.com/neovateai/neovate-code/blob/0a24b363ecbe24eb87a0190a88fcb78c80593b4b/src/nodeBridge/slices/utils.ts#L59) | Unresolved argument of zod#default.object |
 | 16 | `ZOD-056` | [src/nodeBridge/slices/project.ts:1009](https://github.com/neovateai/neovate-code/blob/0a24b363ecbe24eb87a0190a88fcb78c80593b4b/src/nodeBridge/slices/project.ts#L1009) | Cannot verify zod#default.string errorMap, invalid_type_error, required_error |
@@ -119,7 +120,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/neovateai/neovate-code.git

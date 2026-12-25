@@ -1,0 +1,182 @@
+library,rule,outcome,file,line,reason
+@nestjs/cli,NEST-CLI-001,Passed,nest-cli.json,1,
+@nestjs/config,NEST-CONFIG-001,Passed,src/app.module.ts,14,
+@nestjs/config,NEST-CONFIG-004,Passed,src/app.module.ts,14,
+@nestjs/config,NEST-CONFIG-005,Passed,src/app.module.ts,14,
+@nestjs/cqrs,NEST-CQRS-003,Passed,src/notifications/features/process-inbox-event/process-inbox-event.handler.ts,8,
+@nestjs/cqrs,NEST-CQRS-003,Passed,src/shipment/features/arrive-at-stop/arrive-at-stop.handler.ts,12,
+@nestjs/cqrs,NEST-CQRS-003,Passed,src/shipment/features/create-shipment/create-shipment.handler.ts,8,
+@nestjs/cqrs,NEST-CQRS-003,Passed,src/shipment/features/deliver-at-stop/deliver-at-stop.handler.ts,14,
+@nestjs/cqrs,NEST-CQRS-003,Passed,src/shipment/features/get-shipment/get-shipment.handler.ts,11,
+@nestjs/cqrs,NEST-CQRS-003,Passed,src/shipment/features/pickup-at-stop/pickup-at-stop.handler.ts,14,
+@nestjs/cqrs,NEST-CQRS-004,Open,src/notifications/features/process-inbox-event/process-inbox-event.handler.ts,53,Unresolved argument of @nestjs/cqrs#CommandBus
+@nestjs/cqrs,NEST-CQRS-004,Open,src/notifications/features/send-notification/send-notification.controller.ts,12,Unresolved argument of @nestjs/cqrs#CommandBus
+@nestjs/cqrs,NEST-CQRS-004,Open,src/notifications/notifications.service.ts,16,Unresolved argument of @nestjs/cqrs#CommandBus
+@nestjs/cqrs,NEST-CQRS-004,Open,src/shipment/features/arrive-at-stop/arrive-at-stop.controller.ts,13,Unresolved argument of @nestjs/cqrs#CommandBus
+@nestjs/cqrs,NEST-CQRS-004,Open,src/shipment/features/create-shipment/create-shipment.controller.ts,12,Unresolved argument of @nestjs/cqrs#CommandBus
+@nestjs/cqrs,NEST-CQRS-004,Open,src/shipment/features/deliver-at-stop/deliver-at-stop.controller.ts,13,Unresolved argument of @nestjs/cqrs#CommandBus
+@nestjs/cqrs,NEST-CQRS-004,Open,src/shipment/features/pickup-at-stop/pickup-at-stop.controller.ts,13,Unresolved argument of @nestjs/cqrs#CommandBus
+@nestjs/cqrs,NEST-CQRS-005,Open,src/shipment/features/get-shipment/get-shipment.controller.ts,13,Unresolved argument of @nestjs/cqrs#QueryBus
+@nestjs/core,NEST-CTRL-002,Passed,src/app.controller.ts,4,
+@nestjs/core,NEST-CTRL-002,Passed,src/shipment/features/arrive-at-stop/arrive-at-stop.controller.ts,6,
+@nestjs/core,NEST-CTRL-002,Passed,src/shipment/features/create-shipment/create-shipment.controller.ts,6,
+@nestjs/core,NEST-CTRL-002,Passed,src/shipment/features/deliver-at-stop/deliver-at-stop.controller.ts,6,
+@nestjs/core,NEST-CTRL-002,Passed,src/shipment/features/get-shipment/get-shipment.controller.ts,7,
+@nestjs/core,NEST-CTRL-002,Passed,src/shipment/features/pickup-at-stop/pickup-at-stop.controller.ts,6,
+@nestjs/core,NEST-DI-006,Passed,src/app.controller.ts,6,
+@nestjs/core,NEST-DI-006,Open,src/common/rabbitmq/rabbitmq.connection.ts,21,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/notifications/infrastructure/email/nodemailer-smtp-sender.ts,16,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,src/notifications/infrastructure/messaging/rabbitmq/rabbitmq.consumer.ts,20,
+@nestjs/core,NEST-DI-006,Open,src/notifications/infrastructure/messaging/rabbitmq/rabbitmq.consumer.ts,21,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,src/notifications/infrastructure/messaging/rabbitmq/rabbitmq.consumer.ts,22,
+@nestjs/core,NEST-DI-006,Passed,src/notifications/infrastructure/messaging/rabbitmq/rabbitmq.consumer.ts,23,
+@nestjs/core,NEST-DI-006,Open,src/notifications/infrastructure/persistence/typeorm/inbox-typeorm.repository.ts,10,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/shipment/features/arrive-at-stop/arrive-at-stop.controller.ts,8,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,src/shipment/features/arrive-at-stop/arrive-at-stop.handler.ts,15,
+@nestjs/core,NEST-DI-006,Passed,src/shipment/features/arrive-at-stop/arrive-at-stop.handler.ts,17,
+@nestjs/core,NEST-DI-006,Open,src/shipment/features/create-shipment/create-shipment.controller.ts,8,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,src/shipment/features/create-shipment/create-shipment.handler.ts,10,
+@nestjs/core,NEST-DI-006,Open,src/shipment/features/deliver-at-stop/deliver-at-stop.controller.ts,8,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,src/shipment/features/deliver-at-stop/deliver-at-stop.handler.ts,17,
+@nestjs/core,NEST-DI-006,Passed,src/shipment/features/deliver-at-stop/deliver-at-stop.handler.ts,19,
+@nestjs/core,NEST-DI-006,Open,src/shipment/features/get-shipment/get-shipment.controller.ts,9,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,src/shipment/features/get-shipment/get-shipment.handler.ts,14,
+@nestjs/core,NEST-DI-006,Open,src/shipment/features/pickup-at-stop/pickup-at-stop.controller.ts,8,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,src/shipment/features/pickup-at-stop/pickup-at-stop.handler.ts,17,
+@nestjs/core,NEST-DI-006,Passed,src/shipment/features/pickup-at-stop/pickup-at-stop.handler.ts,19,
+@nestjs/core,NEST-DI-006,Open,src/shipment/infrastructure/messaging/shipment-outbox.cron.ts,14,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,src/shipment/infrastructure/messaging/shipment-outbox.cron.ts,15,
+@nestjs/core,NEST-DI-006,Open,src/shipment/infrastructure/messaging/shipment-outbox.cron.ts,16,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/shipment/infrastructure/messaging/shipment-outbox.service.ts,10,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/shipment/infrastructure/persistence/typeorm/shipment-typeorm.repository.ts,10,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/shipment/infrastructure/persistence/typeorm/shipment-typeorm.repository.ts,10,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Passed,src/app.controller.ts,6,
+@nestjs/core,NEST-DI-009,Passed,src/common/rabbitmq/rabbitmq.connection.ts,21,
+@nestjs/core,NEST-DI-009,Passed,src/notifications/infrastructure/email/nodemailer-smtp-sender.ts,16,
+@nestjs/core,NEST-DI-009,Passed,src/notifications/infrastructure/messaging/rabbitmq/rabbitmq.consumer.ts,20,
+@nestjs/core,NEST-DI-009,Passed,src/notifications/infrastructure/messaging/rabbitmq/rabbitmq.consumer.ts,21,
+@nestjs/core,NEST-DI-009,Passed,src/notifications/infrastructure/messaging/rabbitmq/rabbitmq.consumer.ts,22,
+@nestjs/core,NEST-DI-009,Passed,src/notifications/infrastructure/messaging/rabbitmq/rabbitmq.consumer.ts,23,
+@nestjs/core,NEST-DI-009,Open,src/notifications/infrastructure/persistence/typeorm/inbox-typeorm.repository.ts,10,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Passed,src/shipment/features/arrive-at-stop/arrive-at-stop.controller.ts,8,
+@nestjs/core,NEST-DI-009,Passed,src/shipment/features/arrive-at-stop/arrive-at-stop.handler.ts,15,
+@nestjs/core,NEST-DI-009,Passed,src/shipment/features/arrive-at-stop/arrive-at-stop.handler.ts,17,
+@nestjs/core,NEST-DI-009,Passed,src/shipment/features/create-shipment/create-shipment.controller.ts,8,
+@nestjs/core,NEST-DI-009,Passed,src/shipment/features/create-shipment/create-shipment.handler.ts,10,
+@nestjs/core,NEST-DI-009,Passed,src/shipment/features/deliver-at-stop/deliver-at-stop.controller.ts,8,
+@nestjs/core,NEST-DI-009,Passed,src/shipment/features/deliver-at-stop/deliver-at-stop.handler.ts,17,
+@nestjs/core,NEST-DI-009,Passed,src/shipment/features/deliver-at-stop/deliver-at-stop.handler.ts,19,
+@nestjs/core,NEST-DI-009,Passed,src/shipment/features/get-shipment/get-shipment.controller.ts,9,
+@nestjs/core,NEST-DI-009,Passed,src/shipment/features/get-shipment/get-shipment.handler.ts,14,
+@nestjs/core,NEST-DI-009,Passed,src/shipment/features/pickup-at-stop/pickup-at-stop.controller.ts,8,
+@nestjs/core,NEST-DI-009,Passed,src/shipment/features/pickup-at-stop/pickup-at-stop.handler.ts,17,
+@nestjs/core,NEST-DI-009,Passed,src/shipment/features/pickup-at-stop/pickup-at-stop.handler.ts,19,
+@nestjs/core,NEST-DI-009,Passed,src/shipment/infrastructure/messaging/shipment-outbox.cron.ts,14,
+@nestjs/core,NEST-DI-009,Passed,src/shipment/infrastructure/messaging/shipment-outbox.cron.ts,15,
+@nestjs/core,NEST-DI-009,Passed,src/shipment/infrastructure/messaging/shipment-outbox.cron.ts,16,
+@nestjs/core,NEST-DI-009,Passed,src/shipment/infrastructure/messaging/shipment-outbox.service.ts,10,
+@nestjs/core,NEST-DI-009,Passed,src/shipment/infrastructure/persistence/typeorm/shipment-typeorm.repository.ts,10,
+@nestjs/core,NEST-DI-009,Open,src/shipment/infrastructure/persistence/typeorm/shipment-typeorm.repository.ts,10,Unsupported or implicit key
+@nestjs/core,NEST-MOD-001,Open,src/app.module.ts,14,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,src/app.module.ts,17,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,src/app.module.ts,18,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,19,
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,20,
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,21,
+@nestjs/core,NEST-MOD-001,Open,src/common/rabbitmq/rabbitmq.module.ts,7,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,src/notifications/notifications.module.ts,11,
+@nestjs/core,NEST-MOD-001,Open,src/notifications/notifications.module.ts,11,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,src/shipment/shipment.module.ts,23,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,src/shipment/shipment.module.ts,23,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,src/app.module.ts,14,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,src/app.module.ts,17,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,src/app.module.ts,18,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,19,
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,20,
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,21,
+@nestjs/core,NEST-MOD-002,Open,src/common/rabbitmq/rabbitmq.module.ts,7,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,src/notifications/notifications.module.ts,11,
+@nestjs/core,NEST-MOD-002,Open,src/notifications/notifications.module.ts,11,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,src/shipment/shipment.module.ts,23,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,src/shipment/shipment.module.ts,23,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,src/app.module.ts,14,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,src/app.module.ts,17,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,src/app.module.ts,18,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,19,
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,20,
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,21,
+@nestjs/core,NEST-MOD-003,Open,src/common/rabbitmq/rabbitmq.module.ts,7,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,src/notifications/notifications.module.ts,11,
+@nestjs/core,NEST-MOD-003,Open,src/notifications/notifications.module.ts,11,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,src/shipment/shipment.module.ts,23,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,src/shipment/shipment.module.ts,23,Unresolved import marker
+@nestjs/core,NEST-MOD-004,Open,src/app.module.ts,14,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,src/app.module.ts,17,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,src/app.module.ts,18,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,19,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,20,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,21,
+@nestjs/core,NEST-MOD-004,Open,src/common/rabbitmq/rabbitmq.module.ts,7,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,src/notifications/notifications.module.ts,11,
+@nestjs/core,NEST-MOD-004,Open,src/notifications/notifications.module.ts,11,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,src/shipment/shipment.module.ts,23,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,src/shipment/shipment.module.ts,23,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,src/app.module.ts,14,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,src/app.module.ts,17,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,src/app.module.ts,18,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,19,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,20,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,21,
+@nestjs/core,NEST-MOD-005,Open,src/common/rabbitmq/rabbitmq.module.ts,7,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,src/notifications/notifications.module.ts,11,
+@nestjs/core,NEST-MOD-005,Open,src/notifications/notifications.module.ts,11,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,src/shipment/shipment.module.ts,23,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,src/shipment/shipment.module.ts,23,Unresolved collection entry
+@nestjs/core,NEST-MOD-006,Passed,src/app.module.ts,24,
+@nestjs/core,NEST-MOD-006,Passed,src/common/rabbitmq/rabbitmq.module.ts,8,
+@nestjs/core,NEST-MOD-006,Passed,src/notifications/notifications.module.ts,13,
+@nestjs/core,NEST-MOD-006,Passed,src/notifications/notifications.module.ts,14,
+@nestjs/core,NEST-MOD-006,Passed,src/notifications/notifications.module.ts,15,
+@nestjs/core,NEST-MOD-006,Passed,src/shipment/shipment.module.ts,32,
+@nestjs/core,NEST-MOD-006,Passed,src/shipment/shipment.module.ts,36,
+@nestjs/core,NEST-MOD-006,Passed,src/shipment/shipment.module.ts,37,
+@nestjs/core,NEST-MOD-006,Passed,src/shipment/shipment.module.ts,38,
+@nestjs/core,NEST-MOD-006,Passed,src/shipment/shipment.module.ts,39,
+@nestjs/core,NEST-MOD-006,Passed,src/shipment/shipment.module.ts,40,
+@nestjs/core,NEST-MOD-006,Passed,src/shipment/shipment.module.ts,41,
+@nestjs/core,NEST-MOD-006,Passed,src/shipment/shipment.module.ts,42,
+@nestjs/core,NEST-MOD-006,Passed,src/shipment/shipment.module.ts,43,
+@nestjs/core,NEST-MOD-007,Passed,src/app.module.ts,23,
+@nestjs/core,NEST-MOD-007,Passed,src/shipment/shipment.module.ts,25,
+@nestjs/core,NEST-MOD-007,Passed,src/shipment/shipment.module.ts,26,
+@nestjs/core,NEST-MOD-007,Passed,src/shipment/shipment.module.ts,27,
+@nestjs/core,NEST-MOD-007,Passed,src/shipment/shipment.module.ts,28,
+@nestjs/core,NEST-MOD-007,Passed,src/shipment/shipment.module.ts,29,
+@nestjs/core,NEST-MOD-008,Passed,src/common/rabbitmq/rabbitmq.module.ts,9,
+@nestjs/core,NEST-MOD-008,Open,src/shipment/shipment.module.ts,45,Unresolved collection entry
+@nestjs/core,NEST-MOD-008,Passed,src/shipment/shipment.module.ts,45,
+@nestjs/core,NEST-MOD-008,Passed,src/shipment/shipment.module.ts,45,
+@nestjs/core,NEST-MOD-008,Passed,src/shipment/shipment.module.ts,45,
+@nestjs/core,NEST-MOD-009,Open,src/shipment/shipment.module.ts,45,Unresolved local export token
+@nestjs/core,NEST-PIPE-002,Open,src/main.ts,18,Unproven argument context
+@nestjs/core,NEST-PRV-001,Passed,src/notifications/notifications.module.ts,15,
+@nestjs/core,NEST-PRV-001,Passed,src/shipment/shipment.module.ts,32,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,src/notifications/infrastructure/persistence/typeorm/inbox-typeorm.repository.ts,10,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,src/notifications/infrastructure/persistence/typeorm/notification-typeorm.repository.ts,10,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,src/shipment/infrastructure/persistence/typeorm/shipment-typeorm.repository.ts,10,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,src/notifications/infrastructure/persistence/typeorm/inbox-typeorm.repository.ts,10,
+@nestjs/typeorm,NEST-TYPEORM-003,Not applicable,src/notifications/infrastructure/persistence/typeorm/notification-typeorm.repository.ts,10,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,src/shipment/infrastructure/persistence/typeorm/shipment-typeorm.repository.ts,10,
+@nestjs/typeorm,NEST-TYPEORM-005,Passed,src/app.module.ts,18,
+@nestjs/core,NEST-VALIDATE-002,Passed,src/main.ts,19,
+nodemailer,NODEMAILER-002,Passed,src/notifications/infrastructure/email/nodemailer-smtp-sender.ts,24,
+nodemailer,NODEMAILER-003,Not applicable,src/notifications/infrastructure/email/nodemailer-smtp-sender.ts,24,
+nodemailer,NODEMAILER-004,Not applicable,src/notifications/infrastructure/email/nodemailer-smtp-sender.ts,24,
+nodemailer,NODEMAILER-007,Passed,src/notifications/infrastructure/email/nodemailer-smtp-sender.ts,24,
+nodemailer,NODEMAILER-008,Not applicable,src/notifications/infrastructure/email/nodemailer-smtp-sender.ts,24,
+nodemailer,NODEMAILER-009,Open,src/notifications/infrastructure/email/nodemailer-smtp-sender.ts,24,Cannot verify nodemailer#default.createTransport secure
+nodemailer,NODEMAILER-010,Passed,src/notifications/infrastructure/email/nodemailer-smtp-sender.ts,24,
+typeorm,TYPEORM-007,Open,src/notifications/infrastructure/persistence/typeorm/inbox-typeorm.repository.ts,15,Cannot verify typeorm#Repository where
+typeorm,TYPEORM-007,Open,src/notifications/infrastructure/persistence/typeorm/notification-typeorm.repository.ts,15,Cannot verify typeorm#Repository where
+typeorm,TYPEORM-007,Open,src/shipment/infrastructure/persistence/typeorm/shipment-typeorm.repository.ts,15,Cannot verify typeorm#Repository where
+typeorm,TYPEORM-013,Passed,src/data-source.ts,37,

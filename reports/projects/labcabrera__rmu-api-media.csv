@@ -1,12 +1,12 @@
 library,rule,outcome,file,line,reason
 @aws-sdk/client-s3,AWS-S3-001,Passed,package.json,1,
 @aws-sdk/client-s3,AWS-S3-004,Open,scripts/move-uploads.mjs,79,Cannot verify @aws-sdk/client-s3#HeadObjectCommand Bucket
-@aws-sdk/client-s3,AWS-S3-004,Open,scripts/move-uploads.mjs,120,Cannot verify @aws-sdk/client-s3#CopyObjectCommand Bucket
+@aws-sdk/client-s3,AWS-S3-004,Open,scripts/move-uploads.mjs,120,A condition decides whether @aws-sdk/client-s3#CopyObjectCommand runs
 @aws-sdk/client-s3,AWS-S3-004,Open,scripts/move-uploads.mjs,158,Cannot verify @aws-sdk/client-s3#DeleteObjectCommand Bucket
 @aws-sdk/client-s3,AWS-S3-004,Open,src/modules/images/infrastructure/storage/s3-image-storage.adapter.ts,53,Cannot verify @aws-sdk/client-s3#PutObjectCommand Bucket
 @aws-sdk/client-s3,AWS-S3-004,Open,src/modules/images/infrastructure/storage/s3-image-storage.adapter.ts,81,Cannot verify @aws-sdk/client-s3#DeleteObjectCommand Bucket
 @aws-sdk/client-s3,AWS-S3-005,Open,scripts/move-uploads.mjs,79,Cannot verify @aws-sdk/client-s3#HeadObjectCommand Key
-@aws-sdk/client-s3,AWS-S3-005,Open,scripts/move-uploads.mjs,120,Cannot verify @aws-sdk/client-s3#CopyObjectCommand Key
+@aws-sdk/client-s3,AWS-S3-005,Open,scripts/move-uploads.mjs,120,A condition decides whether @aws-sdk/client-s3#CopyObjectCommand runs
 @aws-sdk/client-s3,AWS-S3-005,Open,scripts/move-uploads.mjs,158,Cannot verify @aws-sdk/client-s3#DeleteObjectCommand Key
 @aws-sdk/client-s3,AWS-S3-005,Open,src/modules/images/infrastructure/storage/s3-image-storage.adapter.ts,53,Cannot verify @aws-sdk/client-s3#PutObjectCommand Key
 @aws-sdk/client-s3,AWS-S3-005,Open,src/modules/images/infrastructure/storage/s3-image-storage.adapter.ts,81,Cannot verify @aws-sdk/client-s3#DeleteObjectCommand Key

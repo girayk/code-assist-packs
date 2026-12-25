@@ -6,8 +6,8 @@ The scan reported no problems. 32 of the 51 checks stayed open.
 |---|---|
 | Project | [acets-team/ace](https://github.com/acets-team/ace), "Our Mission: 🌎 Unite industry leaders, to provide optimal web fundamentals, in a performant, typesafe and beautifully documented library! 🙏" |
 | Commit | [`571febb`](https://github.com/acets-team/ace/tree/571febb142927f08f35f82ce60623e680ebc3e7e) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 162 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 32 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 29 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 3 | It is added in a way that the source does not show completely. |
 | **Total** | **32** | |
 
 <details>
@@ -49,7 +50,7 @@ The following table groups the open checks by the reason that Code Assist record
 | 7 | `VALIBOT-007` | [src/fundamentals/vDate.ts:35](https://github.com/acets-team/ace/blob/571febb142927f08f35f82ce60623e680ebc3e7e/src/fundamentals/vDate.ts#L35) | Cannot verify valibot#pipe ~run |
 | 8 | `VALIBOT-007` | [src/fundamentals/vEmail.ts:17](https://github.com/acets-team/ace/blob/571febb142927f08f35f82ce60623e680ebc3e7e/src/fundamentals/vEmail.ts#L17) | Cannot verify valibot#pipe ~run |
 | 9 | `VALIBOT-007` | [src/fundamentals/vNum.ts:26](https://github.com/acets-team/ace/blob/571febb142927f08f35f82ce60623e680ebc3e7e/src/fundamentals/vNum.ts#L26) | Cannot verify valibot#pipe ~run |
-| 10 | `VALIBOT-007` | [src/fundamentals/vNum.ts:36](https://github.com/acets-team/ace/blob/571febb142927f08f35f82ce60623e680ebc3e7e/src/fundamentals/vNum.ts#L36) | Cannot verify valibot#pipe ~run |
+| 10 | `VALIBOT-007` | [src/fundamentals/vNum.ts:36](https://github.com/acets-team/ace/blob/571febb142927f08f35f82ce60623e680ebc3e7e/src/fundamentals/vNum.ts#L36) | A condition decides whether valibot#pipe runs |
 | 11 | `VALIBOT-007` | [src/fundamentals/vString.ts:16](https://github.com/acets-team/ace/blob/571febb142927f08f35f82ce60623e680ebc3e7e/src/fundamentals/vString.ts#L16) | Cannot verify valibot#pipe ~run |
 | 12 | `VALIBOT-008` | [src/api/a.ts:35](https://github.com/acets-team/ace/blob/571febb142927f08f35f82ce60623e680ebc3e7e/src/api/a.ts#L35) | Unresolved argument of valibot#pipe |
 | 13 | `VALIBOT-008` | [src/fundamentals/vBool.ts:18](https://github.com/acets-team/ace/blob/571febb142927f08f35f82ce60623e680ebc3e7e/src/fundamentals/vBool.ts#L18) | Unresolved argument of valibot#pipe |
@@ -59,12 +60,12 @@ The following table groups the open checks by the reason that Code Assist record
 | 17 | `VALIBOT-008` | [src/fundamentals/vDate.ts:35](https://github.com/acets-team/ace/blob/571febb142927f08f35f82ce60623e680ebc3e7e/src/fundamentals/vDate.ts#L35) | Unresolved argument of valibot#pipe |
 | 18 | `VALIBOT-008` | [src/fundamentals/vEmail.ts:17](https://github.com/acets-team/ace/blob/571febb142927f08f35f82ce60623e680ebc3e7e/src/fundamentals/vEmail.ts#L17) | Unresolved argument of valibot#pipe |
 | 19 | `VALIBOT-008` | [src/fundamentals/vNum.ts:26](https://github.com/acets-team/ace/blob/571febb142927f08f35f82ce60623e680ebc3e7e/src/fundamentals/vNum.ts#L26) | Unresolved argument of valibot#pipe |
-| 20 | `VALIBOT-008` | [src/fundamentals/vNum.ts:36](https://github.com/acets-team/ace/blob/571febb142927f08f35f82ce60623e680ebc3e7e/src/fundamentals/vNum.ts#L36) | Unresolved argument of valibot#pipe |
+| 20 | `VALIBOT-008` | [src/fundamentals/vNum.ts:36](https://github.com/acets-team/ace/blob/571febb142927f08f35f82ce60623e680ebc3e7e/src/fundamentals/vNum.ts#L36) | A condition decides whether valibot#pipe runs |
 | 21 | `VALIBOT-008` | [src/fundamentals/vString.ts:16](https://github.com/acets-team/ace/blob/571febb142927f08f35f82ce60623e680ebc3e7e/src/fundamentals/vString.ts#L16) | Unresolved argument of valibot#pipe |
 | 22 | `VALIBOT-009` | [src/fundamentals/vBool.ts:20](https://github.com/acets-team/ace/blob/571febb142927f08f35f82ce60623e680ebc3e7e/src/fundamentals/vBool.ts#L20) | Unresolved argument of valibot#regex |
 | 23 | `VALIBOT-009` | [src/fundamentals/vNum.ts:29](https://github.com/acets-team/ace/blob/571febb142927f08f35f82ce60623e680ebc3e7e/src/fundamentals/vNum.ts#L29) | Unresolved argument of valibot#regex |
 | 24 | `VALIBOT-011` | [src/fundamentals/vEnums.ts:36](https://github.com/acets-team/ace/blob/571febb142927f08f35f82ce60623e680ebc3e7e/src/fundamentals/vEnums.ts#L36) | Unresolved argument of valibot#union |
-| 25 | `VALIBOT-011` | [src/fundamentals/vNum.ts:36](https://github.com/acets-team/ace/blob/571febb142927f08f35f82ce60623e680ebc3e7e/src/fundamentals/vNum.ts#L36) | Unresolved argument of valibot#picklist |
+| 25 | `VALIBOT-011` | [src/fundamentals/vNum.ts:36](https://github.com/acets-team/ace/blob/571febb142927f08f35f82ce60623e680ebc3e7e/src/fundamentals/vNum.ts#L36) | A condition decides whether valibot#picklist runs |
 | 26 | `VALIBOT-013` | [src/fundamentals/vNum.ts:28](https://github.com/acets-team/ace/blob/571febb142927f08f35f82ce60623e680ebc3e7e/src/fundamentals/vNum.ts#L28) | Unresolved argument of valibot#transform |
 | 27 | `VALIBOT-013` | [src/fundamentals/vNum.ts:30](https://github.com/acets-team/ace/blob/571febb142927f08f35f82ce60623e680ebc3e7e/src/fundamentals/vNum.ts#L30) | Unresolved argument of valibot#transform |
 | 28 | `VALIBOT-015` | [src/fundamentals/vBool.ts:24](https://github.com/acets-team/ace/blob/571febb142927f08f35f82ce60623e680ebc3e7e/src/fundamentals/vBool.ts#L24) | Cannot verify valibot#nonNullish ~run |
@@ -119,7 +120,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/acets-team/ace.git

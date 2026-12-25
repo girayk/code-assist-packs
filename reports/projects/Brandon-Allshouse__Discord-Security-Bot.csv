@@ -1,5 +1,5 @@
 library,rule,outcome,file,line,reason
-bullmq,BULLMQ-002,Open,apps/api/src/bot-link.ts,86,Unresolved argument of bullmq#Queue
+bullmq,BULLMQ-002,Open,apps/api/src/bot-link.ts,86,A condition decides whether bullmq#Queue runs
 bullmq,BULLMQ-002,Open,apps/api/src/index.ts,33,Unresolved argument of bullmq#Queue
 bullmq,BULLMQ-002,Open,apps/bot/src/shard.ts,53,Unresolved argument of bullmq#Queue
 bullmq,BULLMQ-002,Open,apps/worker/src/index.ts,31,Unresolved argument of bullmq#Queue
@@ -13,8 +13,8 @@ bullmq,BULLMQ-003,Open,apps/api/src/bot-link.test.ts,95,Unresolved argument of b
 bullmq,BULLMQ-003,Open,apps/bot/src/shard.ts,96,Unresolved argument of bullmq#Worker
 bullmq,BULLMQ-003,Open,apps/worker/src/index.ts,72,Unresolved argument of bullmq#Worker
 bullmq,BULLMQ-003,Open,apps/worker/src/workers.ts,26,Unresolved argument of bullmq#Worker
-bullmq,BULLMQ-003,Open,apps/worker/src/workers.ts,40,Unresolved argument of bullmq#Worker
-bullmq,BULLMQ-004,Open,apps/api/src/bot-link.ts,87,Unresolved argument of bullmq#QueueEvents
+bullmq,BULLMQ-003,Open,apps/worker/src/workers.ts,40,A condition decides whether bullmq#Worker runs
+bullmq,BULLMQ-004,Open,apps/api/src/bot-link.ts,87,A condition decides whether bullmq#QueueEvents runs
 bullmq,BULLMQ-005,Passed,apps/worker/src/jobs.test.ts,422,
 bullmq,BULLMQ-006,Not applicable,apps/worker/src/jobs.test.ts,422,
 bullmq,BULLMQ-007,Open,apps/worker/src/jobs.test.ts,422,Cannot verify bullmq#Queue priority
@@ -305,46 +305,46 @@ ioredis,IOREDIS-019,Open,apps/worker/src/jobs.test.ts,258,Cannot verify ioredis#
 ioredis,IOREDIS-019,Open,apps/worker/src/jobs.test.ts,298,Cannot verify ioredis#Redis himportFieldsets
 ioredis,IOREDIS-019,Open,apps/worker/src/jobs.test.ts,417,Cannot verify ioredis#Redis himportFieldsets
 pino,PINO-001,Passed,apps/api/src/index.ts,15,
-pino,PINO-001,Open,apps/bot/src/logger.ts,11,Cannot verify pino#pino prettyPrint
+pino,PINO-001,Open,apps/bot/src/logger.ts,11,A condition decides whether pino#pino runs
 pino,PINO-001,Open,apps/bot/src/logger.ts,11,Cannot verify pino#pino prettyPrint
 pino,PINO-001,Passed,apps/dashboard/src/index.ts,7,
-pino,PINO-001,Open,apps/worker/src/logger.ts,11,Cannot verify pino#pino prettyPrint
+pino,PINO-001,Open,apps/worker/src/logger.ts,11,A condition decides whether pino#pino runs
 pino,PINO-001,Open,apps/worker/src/logger.ts,11,Cannot verify pino#pino prettyPrint
 pino,PINO-002,Not applicable,apps/api/src/index.ts,15,
-pino,PINO-002,Open,apps/bot/src/logger.ts,11,Cannot verify pino#pino customLevels
+pino,PINO-002,Open,apps/bot/src/logger.ts,11,A condition decides whether pino#pino runs
 pino,PINO-002,Open,apps/bot/src/logger.ts,11,Cannot verify pino#pino customLevels
 pino,PINO-002,Not applicable,apps/dashboard/src/index.ts,7,
-pino,PINO-002,Open,apps/worker/src/logger.ts,11,Cannot verify pino#pino customLevels
+pino,PINO-002,Open,apps/worker/src/logger.ts,11,A condition decides whether pino#pino runs
 pino,PINO-002,Open,apps/worker/src/logger.ts,11,Cannot verify pino#pino customLevels
 pino,PINO-003,Not applicable,apps/api/src/index.ts,15,
-pino,PINO-003,Open,apps/bot/src/logger.ts,11,Cannot verify pino#pino transport
+pino,PINO-003,Open,apps/bot/src/logger.ts,11,A condition decides whether pino#pino runs
 pino,PINO-003,Not applicable,apps/bot/src/logger.ts,11,
 pino,PINO-003,Not applicable,apps/dashboard/src/index.ts,7,
-pino,PINO-003,Open,apps/worker/src/logger.ts,11,Cannot verify pino#pino transport
+pino,PINO-003,Open,apps/worker/src/logger.ts,11,A condition decides whether pino#pino runs
 pino,PINO-003,Not applicable,apps/worker/src/logger.ts,11,
 pino,PINO-007,Not applicable,apps/api/src/index.ts,15,
-pino,PINO-007,Open,apps/bot/src/logger.ts,11,Cannot verify pino#pino transport.targets
+pino,PINO-007,Open,apps/bot/src/logger.ts,11,A condition decides whether pino#pino runs
 pino,PINO-007,Open,apps/bot/src/logger.ts,11,Cannot verify pino#pino transport.targets
 pino,PINO-007,Not applicable,apps/dashboard/src/index.ts,7,
-pino,PINO-007,Open,apps/worker/src/logger.ts,11,Cannot verify pino#pino transport.targets
+pino,PINO-007,Open,apps/worker/src/logger.ts,11,A condition decides whether pino#pino runs
 pino,PINO-007,Open,apps/worker/src/logger.ts,11,Cannot verify pino#pino transport.targets
 pino,PINO-009,Not applicable,apps/api/src/index.ts,15,
-pino,PINO-009,Open,apps/bot/src/logger.ts,11,Cannot verify pino#pino mixin
+pino,PINO-009,Open,apps/bot/src/logger.ts,11,A condition decides whether pino#pino runs
 pino,PINO-009,Open,apps/bot/src/logger.ts,11,Cannot verify pino#pino mixin
 pino,PINO-009,Not applicable,apps/dashboard/src/index.ts,7,
-pino,PINO-009,Open,apps/worker/src/logger.ts,11,Cannot verify pino#pino mixin
+pino,PINO-009,Open,apps/worker/src/logger.ts,11,A condition decides whether pino#pino runs
 pino,PINO-009,Open,apps/worker/src/logger.ts,11,Cannot verify pino#pino mixin
 pino,PINO-010,Passed,apps/api/src/index.ts,15,
-pino,PINO-010,Open,apps/bot/src/logger.ts,11,Cannot verify pino#pino levelComparison
+pino,PINO-010,Open,apps/bot/src/logger.ts,11,A condition decides whether pino#pino runs
 pino,PINO-010,Open,apps/bot/src/logger.ts,11,Cannot verify pino#pino levelComparison
 pino,PINO-010,Passed,apps/dashboard/src/index.ts,7,
-pino,PINO-010,Open,apps/worker/src/logger.ts,11,Cannot verify pino#pino levelComparison
+pino,PINO-010,Open,apps/worker/src/logger.ts,11,A condition decides whether pino#pino runs
 pino,PINO-010,Open,apps/worker/src/logger.ts,11,Cannot verify pino#pino levelComparison
 pino,PINO-011,Open,apps/api/src/index.ts,15,Cannot verify pino#pino redact.paths
-pino,PINO-011,Open,apps/bot/src/logger.ts,11,Cannot verify pino#pino redact.paths
+pino,PINO-011,Open,apps/bot/src/logger.ts,11,A condition decides whether pino#pino runs
 pino,PINO-011,Open,apps/bot/src/logger.ts,11,Cannot verify pino#pino redact.paths
 pino,PINO-011,Open,apps/dashboard/src/index.ts,7,Cannot verify pino#pino redact.paths
-pino,PINO-011,Open,apps/worker/src/logger.ts,11,Cannot verify pino#pino redact.paths
+pino,PINO-011,Open,apps/worker/src/logger.ts,11,A condition decides whether pino#pino runs
 pino,PINO-011,Open,apps/worker/src/logger.ts,11,Cannot verify pino#pino redact.paths
 vitest,VITEST-007,Passed,package.json,1,
 zod,ZOD-017,Passed,apps/worker/src/providers/rdap.ts,9,

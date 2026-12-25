@@ -2,7 +2,7 @@ library,rule,outcome,file,line,reason
 better-auth,BETTER-AUTH-003,Passed,src/lib/auth-factory.ts,181,
 better-auth,BETTER-AUTH-004,Open,src/lib/auth-factory.ts,181,Cannot verify better-auth#betterAuth secret
 better-auth,BETTER-AUTH-005,Not applicable,src/lib/auth-factory.ts,181,
-date-fns,DATEFNS-008,Open,src/components/security-activity.tsx,50,Unresolved argument of date-fns#format
+date-fns,DATEFNS-008,Open,src/components/security-activity.tsx,50,A condition decides whether date-fns#format runs
 drizzle-orm,DRIZZLE-003,Passed,src/db/schema.ts,4,
 drizzle-orm,DRIZZLE-003,Passed,src/db/schema.ts,24,
 drizzle-orm,DRIZZLE-003,Passed,src/db/schema.ts,49,
@@ -48,15 +48,14 @@ drizzle-orm,DRIZZLE-012,Passed,src/lib/oauth-server.ts,297,
 drizzle-orm,DRIZZLE-012,Passed,src/lib/oauth-server.ts,297,
 drizzle-orm,DRIZZLE-012,Passed,src/lib/oauth-server.ts,324,
 drizzle-orm,DRIZZLE-018,Passed,src/lib/oauth-server.ts,72,
-drizzle-orm,DRIZZLE-019,Passed,src/lib/oauth-server.ts,168,
 jose,JOSE-006,Open,src/lib/auth.integration.test.ts,718,Cannot verify jose#createLocalJWKSet keys
 jose,JOSE-006,Open,src/lib/auth.integration.test.ts,1213,Cannot verify jose#createLocalJWKSet keys
-jose,JOSE-007,Open,fixtures/reference-client/server.ts,109,Cannot verify jose#createRemoteJWKSet timeoutDuration
-jose,JOSE-009,Open,fixtures/reference-client/server.ts,109,Unresolved argument of jose#createRemoteJWKSet
+jose,JOSE-007,Open,fixtures/reference-client/server.ts,109,A condition decides whether jose#createRemoteJWKSet runs
+jose,JOSE-009,Open,fixtures/reference-client/server.ts,109,A condition decides whether jose#createRemoteJWKSet runs
 jose,JOSE-012,Passed,fixtures/reference-client/server.ts,109,
 jose,JOSE-012,Passed,src/lib/auth.integration.test.ts,718,
 jose,JOSE-012,Passed,src/lib/auth.integration.test.ts,1213,
-react,REACT-001,Open,src/lib/email-service.ts,35,Unresolved argument of react#createElement
+react,REACT-001,Open,src/lib/email-service.ts,35,A condition decides whether react#createElement runs
 react,REACT-001,Passed,src/lib/email-service.ts,41,
 react,REACT-005,Passed,src/components/responsive-dialog.tsx,29,
 react,REACT-005,Passed,src/components/ui/drawer.tsx,15,
@@ -142,21 +141,21 @@ resend,RESEND-005,Open,src/lib/email-service.ts,54,Cannot verify resend#Resend i
 @tanstack/react-form,TQ-FORM-009,Passed,src/components/two-factor-settings.tsx,635,
 @tanstack/react-form,TQ-FORM-009,Passed,src/components/verify-email-form.tsx,54,
 @tanstack/react-form,TQ-FORM-016,Passed,src/components/forgot-password-form.tsx,154,
-@tanstack/react-form,TQ-FORM-016,Open,src/components/oauth-client-dialog.tsx,391,"Cannot verify @tanstack/react-form#useForm dontUpdateMeta, dontValidate, dontRunListeners"
-@tanstack/react-form,TQ-FORM-016,Open,src/components/oauth-client-dialog.tsx,392,"Cannot verify @tanstack/react-form#useForm dontUpdateMeta, dontValidate, dontRunListeners"
-@tanstack/react-form,TQ-FORM-016,Open,src/components/passkey-settings.tsx,201,"Cannot verify @tanstack/react-form#useForm dontUpdateMeta, dontValidate, dontRunListeners"
+@tanstack/react-form,TQ-FORM-016,Open,src/components/oauth-client-dialog.tsx,391,A condition decides whether @tanstack/react-form#useForm runs
+@tanstack/react-form,TQ-FORM-016,Open,src/components/oauth-client-dialog.tsx,392,A condition decides whether @tanstack/react-form#useForm runs
+@tanstack/react-form,TQ-FORM-016,Open,src/components/passkey-settings.tsx,201,A condition decides whether @tanstack/react-form#useForm runs
 @tanstack/react-form,TQ-FORM-016,Passed,src/components/passkey-settings.tsx,306,
 @tanstack/react-form,TQ-FORM-016,Passed,src/components/two-factor-challenge-form.tsx,94,
 @tanstack/react-form,TQ-FORM-016,Passed,src/components/two-factor-challenge-form.tsx,95,
 @tanstack/react-query,TQ-QUERY-013,Passed,src/integrations/tanstack-query/root-provider.tsx,4,
 @tanstack/react-router,TQ-ROUTER-004,Open,src/router.tsx,11,Cannot verify @tanstack/react-router#createRouter routeTree
 @tanstack/react-router,TQ-ROUTER-008,Passed,src/routes/_account/profile.tsx,14,
-@tanstack/react-router,TQ-ROUTER-008,Open,src/routes/_account/route.tsx,32,Unresolved argument of @tanstack/react-router#redirect
+@tanstack/react-router,TQ-ROUTER-008,Open,src/routes/_account/route.tsx,32,A condition decides whether @tanstack/react-router#redirect runs
 @tanstack/react-router,TQ-ROUTER-008,Passed,src/routes/_account/route.tsx,36,
-@tanstack/react-router,TQ-ROUTER-008,Open,src/routes/login.tsx,31,Unresolved argument of @tanstack/react-router#redirect
-@tanstack/react-router,TQ-ROUTER-008,Open,src/routes/signup.tsx,17,Unresolved argument of @tanstack/react-router#redirect
+@tanstack/react-router,TQ-ROUTER-008,Open,src/routes/login.tsx,31,A condition decides whether @tanstack/react-router#redirect runs
+@tanstack/react-router,TQ-ROUTER-008,Open,src/routes/signup.tsx,17,A condition decides whether @tanstack/react-router#redirect runs
 @tanstack/react-router,TQ-ROUTER-008,Passed,src/routes/two-factor.tsx,22,
-@tanstack/react-router,TQ-ROUTER-008,Open,src/routes/verify-email.tsx,28,Unresolved argument of @tanstack/react-router#redirect
+@tanstack/react-router,TQ-ROUTER-008,Open,src/routes/verify-email.tsx,28,A condition decides whether @tanstack/react-router#redirect runs
 @tanstack/react-router,TQ-ROUTER-009,Passed,src/routes/_account/admin/accounts/$accountId.tsx,12,
 @tanstack/react-router,TQ-ROUTER-010,Passed,src/router.tsx,11,
 @tanstack/react-router,TQ-ROUTER-015,Passed,src/routes/_account/admin/accounts/index.tsx,12,
@@ -220,14 +219,14 @@ resend,RESEND-005,Open,src/lib/email-service.ts,54,Cannot verify resend#Resend i
 @tanstack/react-table,TQ-TABLE-009,Passed,src/components/data-table.tsx,30,
 @tanstack/react-table,TQ-TABLE-011,Passed,src/components/data-table.tsx,30,
 @tanstack/react-table,TQ-TABLE-013,Passed,src/components/data-table.tsx,30,
-valibot,VALIBOT-006,Open,src/components/ban-account-action.tsx,53,Cannot verify valibot#safeParse ~run
+valibot,VALIBOT-006,Open,src/components/ban-account-action.tsx,53,A condition decides whether valibot#safeParse runs
 valibot,VALIBOT-006,Open,src/lib/account-security.test.ts,16,Cannot verify valibot#safeParse ~run
 valibot,VALIBOT-006,Open,src/lib/account-security.test.ts,17,Cannot verify valibot#safeParse ~run
 valibot,VALIBOT-006,Open,src/lib/account-security.test.ts,18,Cannot verify valibot#safeParse ~run
 valibot,VALIBOT-006,Open,src/lib/account-security.test.ts,19,Cannot verify valibot#safeParse ~run
-valibot,VALIBOT-006,Open,src/lib/admin-security-plugin.ts,193,Cannot verify valibot#safeParse ~run
-valibot,VALIBOT-006,Open,src/lib/admin-security-plugin.ts,212,Cannot verify valibot#safeParse ~run
-valibot,VALIBOT-006,Open,src/lib/admin-security-plugin.ts,238,Cannot verify valibot#safeParse ~run
+valibot,VALIBOT-006,Open,src/lib/admin-security-plugin.ts,193,A condition decides whether valibot#safeParse runs
+valibot,VALIBOT-006,Open,src/lib/admin-security-plugin.ts,212,A condition decides whether valibot#safeParse runs
+valibot,VALIBOT-006,Open,src/lib/admin-security-plugin.ts,238,A condition decides whether valibot#safeParse runs
 valibot,VALIBOT-006,Open,src/lib/admin-security.test.ts,19,Cannot verify valibot#parse ~run
 valibot,VALIBOT-006,Open,src/lib/admin-security.test.ts,28,Cannot verify valibot#parse ~run
 valibot,VALIBOT-006,Open,src/lib/admin-security.test.ts,42,Cannot verify valibot#safeParse ~run
@@ -266,8 +265,8 @@ valibot,VALIBOT-006,Open,src/lib/auth-policy.test.ts,302,Cannot verify valibot#s
 valibot,VALIBOT-006,Open,src/lib/auth-policy.test.ts,310,Cannot verify valibot#safeParse ~run
 valibot,VALIBOT-006,Open,src/lib/auth-policy.test.ts,316,Cannot verify valibot#safeParse ~run
 valibot,VALIBOT-006,Open,src/lib/auth-policy.test.ts,322,Cannot verify valibot#safeParse ~run
-valibot,VALIBOT-006,Open,src/lib/auth-policy.ts,418,Cannot verify valibot#safeParse ~run
-valibot,VALIBOT-006,Open,src/lib/auth-policy.ts,426,Cannot verify valibot#safeParse ~run
+valibot,VALIBOT-006,Open,src/lib/auth-policy.ts,418,A condition decides whether valibot#safeParse runs
+valibot,VALIBOT-006,Open,src/lib/auth-policy.ts,426,A condition decides whether valibot#safeParse runs
 valibot,VALIBOT-006,Open,src/lib/auth-server.ts,63,Cannot verify valibot#parse ~run
 valibot,VALIBOT-006,Open,src/lib/oauth-policy.test.ts,39,Cannot verify valibot#safeParse ~run
 valibot,VALIBOT-006,Open,src/lib/oauth-policy.test.ts,50,Cannot verify valibot#safeParse ~run
@@ -420,6 +419,6 @@ valibot,VALIBOT-016,Passed,src/routes/verify-email.tsx,8,
 @vitejs/plugin-react,VITE-REACT-002,Passed,vite.config.ts,18,
 @vitejs/plugin-react,VITE-REACT-003,Passed,vite.config.ts,18,
 @vitejs/plugin-react,VITE-REACT-004,Passed,vite.config.ts,18,
-@vitejs/plugin-react,VITE-REACT-005,Passed,vite.config.ts,18,
+@vitejs/plugin-react,VITE-REACT-005,Not applicable,vite.config.ts,18,
 @vitejs/plugin-react,VITE-REACT-006,Passed,vite.config.ts,18,
 @vitejs/plugin-react,VITE-REACT-007,Not applicable,vite.config.ts,18,

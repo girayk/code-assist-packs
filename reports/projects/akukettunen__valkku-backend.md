@@ -1,13 +1,13 @@
 # akukettunen/valkku-backend
 
-The scan reported 1 warning. Nobody has reviewed the warning yet.
+The scan reported no problems. 13 of the 957 checks stayed open.
 
 | | |
 |---|---|
 | Project | [akukettunen/valkku-backend](https://github.com/akukettunen/valkku-backend), "Express.js + TypeScript backend for Valkku.ai" |
 | Commit | [`499dbbc`](https://github.com/akukettunen/valkku-backend/tree/499dbbcc9107d3aceac38e4b4b93d2a5f783ab3d) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 106 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -16,9 +16,9 @@ Code Assist made 957 checks. A check is one rule applied to one place in the cod
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 1 | Code Assist found that the code breaks the rule |
+| Failed | 0 | Code Assist found that the code breaks the rule |
 | Passed | 618 | The code follows the rule |
-| Open | 12 | The source does not show enough to decide, so nothing is reported |
+| Open | 13 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 326 | The rule does not concern this place or the installed version |
 | **Total** | **957** | |
 
@@ -26,34 +26,18 @@ An open check is not a pass. There may or may not be a problem at that place.
 
 Every check is listed in [akukettunen__valkku-backend.csv](akukettunen__valkku-backend.csv). Some rows look the same, because a rule can make several checks on one line, for example one per argument.
 
-## Findings
-
-### 1. Warning: `SEQUELIZE-002`, 1 place
-
-| | |
-|---|---|
-| Rule | `SEQUELIZE-002` ([source](https://github.com/sequelize/sequelize/blob/cb7f99ad05de56137672ab95586359ff6ceba004/src/sequelize.js#L605-L619)) |
-| Severity | Warning |
-| Library | `sequelize` 6.37.7 |
-| Review | Not reviewed |
-
-**Problem.** sequelize.query() sends the SQL text to the database as given: only values that arrive through options.replacements or options.bind are escaped. Runtime values interpolated into the string reach the server verbatim.
-
-**Fix.** Use bind or replacements instead of interpolation, for example sequelize.query('SELECT * FROM users WHERE id = $1', { bind: [id] }).
-
-**Locations.** Withheld, because this kind of warning can point to a security weakness. It does not prove one.
-
 ## Open checks
 
 The following table groups the open checks by the reason that Code Assist recorded. We did not test these reasons by hand.
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 12 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| **Total** | **12** | |
+| A value cannot be read with certainty | 7 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 6 | It is added in a way that the source does not show completely. |
+| **Total** | **13** | |
 
 <details>
-<summary>All 12 open checks</summary>
+<summary>All 13 open checks</summary>
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
@@ -62,13 +46,14 @@ The following table groups the open checks by the reason that Code Assist record
 | 3 | `CORS-003` | [src/app.ts:74](https://github.com/akukettunen/valkku-backend/blob/499dbbcc9107d3aceac38e4b4b93d2a5f783ab3d/src/app.ts#L74) | Cannot verify cors#default origin, methods, allowedHeaders, exposedHeaders, credentials, maxAge, preflightContinue, optionsSuccessStatus, headers |
 | 4 | `CORS-003` | [src/app.ts:75](https://github.com/akukettunen/valkku-backend/blob/499dbbcc9107d3aceac38e4b4b93d2a5f783ab3d/src/app.ts#L75) | Cannot verify cors#default origin, methods, allowedHeaders, exposedHeaders, credentials, maxAge, preflightContinue, optionsSuccessStatus, headers |
 | 5 | `JOSE-011` | [src/utils/tokenHelper.ts:45](https://github.com/akukettunen/valkku-backend/blob/499dbbcc9107d3aceac38e4b4b93d2a5f783ab3d/src/utils/tokenHelper.ts#L45) | Unresolved argument of jose#SignJWT |
-| 6 | `SEQUELIZE-005` | [src/db/index.ts:11](https://github.com/akukettunen/valkku-backend/blob/499dbbcc9107d3aceac38e4b4b93d2a5f783ab3d/src/db/index.ts#L11) | Cannot verify sequelize#Sequelize operatorsAliases |
-| 7 | `SEQUELIZE-005` | [src/db/index.ts:19](https://github.com/akukettunen/valkku-backend/blob/499dbbcc9107d3aceac38e4b4b93d2a5f783ab3d/src/db/index.ts#L19) | Cannot verify sequelize#Sequelize operatorsAliases |
-| 8 | `SEQUELIZE-008` | [scripts/create-db.js:52](https://github.com/akukettunen/valkku-backend/blob/499dbbcc9107d3aceac38e4b4b93d2a5f783ab3d/scripts/create-db.js#L52) | Cannot verify sequelize#Sequelize replacements |
-| 9 | `SEQUELIZE-009` | [src/db/index.ts:11](https://github.com/akukettunen/valkku-backend/blob/499dbbcc9107d3aceac38e4b4b93d2a5f783ab3d/src/db/index.ts#L11) | Cannot verify sequelize#Sequelize dialect |
-| 10 | `SEQUELIZE-009` | [src/db/index.ts:19](https://github.com/akukettunen/valkku-backend/blob/499dbbcc9107d3aceac38e4b4b93d2a5f783ab3d/src/db/index.ts#L19) | Cannot verify sequelize#Sequelize dialect |
-| 11 | `SEQUELIZE-010` | [src/db/index.ts:11](https://github.com/akukettunen/valkku-backend/blob/499dbbcc9107d3aceac38e4b4b93d2a5f783ab3d/src/db/index.ts#L11) | Cannot verify sequelize#Sequelize timezone |
-| 12 | `SEQUELIZE-010` | [src/db/index.ts:19](https://github.com/akukettunen/valkku-backend/blob/499dbbcc9107d3aceac38e4b4b93d2a5f783ab3d/src/db/index.ts#L19) | Cannot verify sequelize#Sequelize timezone |
+| 6 | `SEQUELIZE-002` | [scripts/create-db.js:52](https://github.com/akukettunen/valkku-backend/blob/499dbbcc9107d3aceac38e4b4b93d2a5f783ab3d/scripts/create-db.js#L52) | Unresolved argument of sequelize#Sequelize |
+| 7 | `SEQUELIZE-005` | [src/db/index.ts:11](https://github.com/akukettunen/valkku-backend/blob/499dbbcc9107d3aceac38e4b4b93d2a5f783ab3d/src/db/index.ts#L11) | A condition decides whether sequelize#Sequelize runs |
+| 8 | `SEQUELIZE-005` | [src/db/index.ts:19](https://github.com/akukettunen/valkku-backend/blob/499dbbcc9107d3aceac38e4b4b93d2a5f783ab3d/src/db/index.ts#L19) | A condition decides whether sequelize#Sequelize runs |
+| 9 | `SEQUELIZE-008` | [scripts/create-db.js:52](https://github.com/akukettunen/valkku-backend/blob/499dbbcc9107d3aceac38e4b4b93d2a5f783ab3d/scripts/create-db.js#L52) | Cannot verify sequelize#Sequelize replacements |
+| 10 | `SEQUELIZE-009` | [src/db/index.ts:11](https://github.com/akukettunen/valkku-backend/blob/499dbbcc9107d3aceac38e4b4b93d2a5f783ab3d/src/db/index.ts#L11) | A condition decides whether sequelize#Sequelize runs |
+| 11 | `SEQUELIZE-009` | [src/db/index.ts:19](https://github.com/akukettunen/valkku-backend/blob/499dbbcc9107d3aceac38e4b4b93d2a5f783ab3d/src/db/index.ts#L19) | A condition decides whether sequelize#Sequelize runs |
+| 12 | `SEQUELIZE-010` | [src/db/index.ts:11](https://github.com/akukettunen/valkku-backend/blob/499dbbcc9107d3aceac38e4b4b93d2a5f783ab3d/src/db/index.ts#L11) | A condition decides whether sequelize#Sequelize runs |
+| 13 | `SEQUELIZE-010` | [src/db/index.ts:19](https://github.com/akukettunen/valkku-backend/blob/499dbbcc9107d3aceac38e4b4b93d2a5f783ab3d/src/db/index.ts#L19) | A condition decides whether sequelize#Sequelize runs |
 
 </details>
 
@@ -82,14 +67,14 @@ The following table lists the libraries in this project that have a rule pack.
 | `zod` | 4.1.5 | 0 | 231 | 0 | 0 |
 | `express` | 4.21.2 | 0 | 0 | 0 | 230 |
 | `vitest` | 3.2.4 | 0 | 0 | 0 | 75 |
-| `sequelize` | 6.37.7 | 1 | 55 | 7 | 2 |
+| `sequelize` | 6.37.7 | 0 | 55 | 8 | 2 |
 | `helmet` | 8.1.0 | 0 | 0 | 0 | 15 |
 | `cors` | 2.8.5 | 0 | 1 | 4 | 0 |
 | `openai` | 6.2.0 | 0 | 0 | 0 | 4 |
 | `jose` | 6.1.0 | 0 | 2 | 1 | 0 |
 | `cookie-parser` | 1.4.7 | 0 | 1 | 0 | 0 |
 | `mysql2` | 3.14.4 | 0 | 1 | 0 | 0 |
-| **Total** | | **1** | **618** | **12** | **326** |
+| **Total** | | **0** | **618** | **13** | **326** |
 
 <details>
 <summary>Results by rule (57 rules)</summary>
@@ -133,7 +118,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`OPENAI-003`](https://github.com/openai/openai-node/blob/a4bb9e2f1ce4f078cd607d6eacd3f525520b7a61/MIGRATION.md#L247-L279) | 0 | 0 | 0 | 1 |
 | [`OPENAI-006`](https://github.com/openai/openai-node/blob/a4bb9e2f1ce4f078cd607d6eacd3f525520b7a61/src/client.ts#L2487-L2489) | 0 | 0 | 0 | 1 |
 | [`SEQUELIZE-001`](https://github.com/sequelize/sequelize/blob/cb7f99ad05de56137672ab95586359ff6ceba004/package.json#L41-L43) | 0 | 1 | 0 | 0 |
-| [`SEQUELIZE-002`](https://github.com/sequelize/sequelize/blob/cb7f99ad05de56137672ab95586359ff6ceba004/src/sequelize.js#L605-L619) | 1 | 0 | 0 | 0 |
+| [`SEQUELIZE-002`](https://github.com/sequelize/sequelize/blob/cb7f99ad05de56137672ab95586359ff6ceba004/src/sequelize.js#L605-L619) | 0 | 0 | 1 | 0 |
 | [`SEQUELIZE-003`](https://github.com/sequelize/sequelize/blob/cb7f99ad05de56137672ab95586359ff6ceba004/src/sequelize.js#L535-L540) | 0 | 1 | 0 | 0 |
 | [`SEQUELIZE-005`](https://github.com/sequelize/sequelize/blob/cb7f99ad05de56137672ab95586359ff6ceba004/src/sequelize.js#L371-L376) | 0 | 1 | 2 | 0 |
 | [`SEQUELIZE-006`](https://github.com/sequelize/sequelize/blob/cb7f99ad05de56137672ab95586359ff6ceba004/src/sequelize.js#L1050-L1061) | 0 | 51 | 0 | 0 |
@@ -170,7 +155,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/akukettunen/valkku-backend.git

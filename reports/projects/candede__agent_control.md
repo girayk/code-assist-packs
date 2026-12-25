@@ -1,13 +1,13 @@
 # candede/agent_control
 
-The scan reported 2 warnings. Nobody has reviewed the warnings yet.
+The scan reported no problems. 479 of the 20,138 checks stayed open.
 
 | | |
 |---|---|
 | Project | [candede/agent_control](https://github.com/candede/agent_control) |
 | Commit | [`cea5a5e`](https://github.com/candede/agent_control/tree/cea5a5eee2f3a55dc44fd873e91f4fa6e68812e2) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 972 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -16,32 +16,15 @@ Code Assist made 20,138 checks. A check is one rule applied to one place in the 
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 2 | Code Assist found that the code breaks the rule |
-| Passed | 14,132 | The code follows the rule |
-| Open | 477 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 5,527 | The rule does not concern this place or the installed version |
+| Failed | 0 | Code Assist found that the code breaks the rule |
+| Passed | 14,130 | The code follows the rule |
+| Open | 479 | The source does not show enough to decide, so nothing is reported |
+| Not applicable | 5,529 | The rule does not concern this place or the installed version |
 | **Total** | **20,138** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
 Every check is listed in [candede__agent_control.csv.gz](candede__agent_control.csv.gz). Some rows look the same, because a rule can make several checks on one line, for example one per argument.
-
-## Findings
-
-### 1. Warning: `PG-006`, 2 places
-
-| | |
-|---|---|
-| Rule | `PG-006` ([source](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698)) |
-| Severity | Warning |
-| Library | `pg` 8.23.0 |
-| Review | Not reviewed |
-
-**Problem.** Query text is sent verbatim, so interpolating runtime values into it bypasses parameter binding.
-
-**Fix.** Use parameters instead: client.query('SELECT * FROM t WHERE id = $1', [id]) or a { text, values } config object.
-
-**Locations.** Withheld, because this kind of warning can point to a security weakness. It does not prove one.
 
 ## Open checks
 
@@ -49,11 +32,11 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 473 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| A module or registration cannot be read | 4 | It is added in a way that the source does not show completely. |
-| **Total** | **477** | |
+| A value cannot be read with certainty | 394 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 85 | It is added in a way that the source does not show completely. |
+| **Total** | **479** | |
 
-To see all 477 open checks, filter [candede__agent_control.csv.gz](candede__agent_control.csv.gz) by the outcome `Open`.
+To see all 479 open checks, filter [candede__agent_control.csv.gz](candede__agent_control.csv.gz) by the outcome `Open`.
 
 ## Results by library
 
@@ -64,19 +47,19 @@ The following table lists the libraries in this project that have a rule pack.
 | `@testing-library/react` | 16.3.3 | 0 | 9,199 | 12 | 1,532 |
 | `@testing-library/user-event` | 14.6.6 | 0 | 3,682 | 9 | 0 |
 | `vitest` | 4.1.11 | 0 | 0 | 0 | 3,658 |
-| `pg` | 8.23.0 | 2 | 369 | 296 | 304 |
+| `pg` | 8.23.0 | 0 | 369 | 298 | 304 |
 | `react` | 19.2.7 | 0 | 570 | 11 | 0 |
 | `@tanstack/react-query` | 5.102.8 | 0 | 187 | 108 | 0 |
 | `express` | 5.2.1 | 0 | 49 | 23 | 13 |
 | `jsonwebtoken` | 9.0.3 | 0 | 40 | 14 | 3 |
 | `helmet` | 8.2.0 | 0 | 0 | 0 | 15 |
 | `@tanstack/react-table` | 9.2.4 | 0 | 9 | 3 | 0 |
-| `@vitejs/plugin-react` | 6.0.3 | 0 | 10 | 0 | 2 |
+| `@vitejs/plugin-react` | 6.0.3 | 0 | 8 | 0 | 4 |
 | `multer` | 2.4.0 | 0 | 8 | 1 | 0 |
 | `playwright` | 1.58.2 | 0 | 8 | 0 | 0 |
 | `react-dom` | 19.2.7 | 0 | 1 | 0 | 0 |
 | `vite` | 8.1.3 | 0 | 0 | 0 | 0 |
-| **Total** | | **2** | **14,132** | **477** | **5,527** |
+| **Total** | | **0** | **14,130** | **479** | **5,529** |
 
 <details>
 <summary>Results by rule (144 rules)</summary>
@@ -135,7 +118,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`PG-002`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg-pool/index.js#L467-L483) | 0 | 24 | 46 | 0 |
 | [`PG-003`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/package.json#L72-L74) | 0 | 1 | 0 | 0 |
 | [`PG-005`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg-pool/index.js#L431-L446) | 0 | 24 | 46 | 0 |
-| [`PG-006`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 2 | 18 | 50 | 0 |
+| [`PG-006`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 18 | 52 | 0 |
 | [`PG-008`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/query.js#L152-L155) | 0 | 0 | 52 | 18 |
 | [`PG-009`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 70 | 0 | 0 |
 | [`PG-010`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/query.js#L160-L162) | 0 | 18 | 52 | 0 |
@@ -217,7 +200,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`VITE-REACT-002`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L117-L119) | 0 | 2 | 0 | 0 |
 | [`VITE-REACT-003`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L500-L501) | 0 | 2 | 0 | 0 |
 | [`VITE-REACT-004`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L233-L234) | 0 | 2 | 0 | 0 |
-| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 2 | 0 | 0 |
+| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 0 | 0 | 2 |
 | [`VITE-REACT-006`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L353-L361) | 0 | 2 | 0 | 0 |
 | [`VITE-REACT-007`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L118-L146) | 0 | 0 | 0 | 2 |
 | [`VITEST-001`](https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/packages/spy/src/index.ts#L382-L394) | 0 | 0 | 0 | 2,144 |
@@ -245,7 +228,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/candede/agent_control.git

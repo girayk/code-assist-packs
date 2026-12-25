@@ -1,55 +1,30 @@
 # DiegoMD4/finance_tracking
 
-The scan reported 4 warnings. Nobody has reviewed the warnings yet.
+The scan reported no problems. 37 of the 2,143 checks stayed open.
 
 | | |
 |---|---|
 | Project | [DiegoMD4/finance_tracking](https://github.com/DiegoMD4/finance_tracking), "A modern, high-performance, and responsive Fullstack web application to take control of personal finances. Track income, expenses, categories, and visualize spending trends with interactive charts. Bu" |
 | Commit | [`8fc8608`](https://github.com/DiegoMD4/finance_tracking/tree/8fc8608b5bad090eb8455bbb7128fe7c7ebf1910) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 204 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 2,156 checks. A check is one rule applied to one place in the code.
+Code Assist made 2,143 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 4 | Code Assist found that the code breaks the rule |
-| Passed | 1,120 | The code follows the rule |
+| Failed | 0 | Code Assist found that the code breaks the rule |
+| Passed | 1,111 | The code follows the rule |
 | Open | 37 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 995 | The rule does not concern this place or the installed version |
-| **Total** | **2,156** | |
+| **Total** | **2,143** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
 Every check is listed in [DiegoMD4__finance_tracking.csv](DiegoMD4__finance_tracking.csv). Some rows look the same, because a rule can make several checks on one line, for example one per argument.
-
-## Findings
-
-### 1. Warning: `DRIZZLE-019`, 4 places
-
-| | |
-|---|---|
-| Rule | `DRIZZLE-019` ([source](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/dialect.ts#L140-L149)) |
-| Severity | Warning |
-| Library | `drizzle-orm` 0.45.2 |
-| Review | Not reviewed |
-
-**Problem.** update() and delete() without a .where() clause mutate every row in the table.
-
-**Fix.** Chain .where(...) to scope the mutation, for example db.delete(users).where(eq(users.id, id)).
-
-<details>
-<summary>All 4 places</summary>
-
-- [db/seeds/clean.ts:24](https://github.com/DiegoMD4/finance_tracking/blob/8fc8608b5bad090eb8455bbb7128fe7c7ebf1910/db/seeds/clean.ts#L24)
-- [db/seeds/clean.ts:30](https://github.com/DiegoMD4/finance_tracking/blob/8fc8608b5bad090eb8455bbb7128fe7c7ebf1910/db/seeds/clean.ts#L30)
-- [db/seeds/clean.ts:34](https://github.com/DiegoMD4/finance_tracking/blob/8fc8608b5bad090eb8455bbb7128fe7c7ebf1910/db/seeds/clean.ts#L34)
-- [db/seeds/clean.ts:44](https://github.com/DiegoMD4/finance_tracking/blob/8fc8608b5bad090eb8455bbb7128fe7c7ebf1910/db/seeds/clean.ts#L44)
-
-</details>
 
 ## Open checks
 
@@ -58,7 +33,8 @@ The following table groups the open checks by the reason that Code Assist record
 | Cause | Checks | Explanation |
 |---|---:|---|
 | The rendered output cannot be read | 18 | It comes from other components or from a condition. |
-| A value cannot be read with certainty | 17 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 9 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 8 | It is added in a way that the source does not show completely. |
 | An export or result cannot be read | 1 | Another function builds it. |
 | The call cannot be followed | 1 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
 | **Total** | **37** | |
@@ -68,18 +44,18 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `DATEFNS-008` | [components/ui/date-picker-cell.tsx:40](https://github.com/DiegoMD4/finance_tracking/blob/8fc8608b5bad090eb8455bbb7128fe7c7ebf1910/components/ui/date-picker-cell.tsx#L40) | Unresolved argument of date-fns#format |
-| 2 | `DATEFNS-008` | [components/ui/datepicker.tsx:42](https://github.com/DiegoMD4/finance_tracking/blob/8fc8608b5bad090eb8455bbb7128fe7c7ebf1910/components/ui/datepicker.tsx#L42) | Unresolved argument of date-fns#format |
-| 3 | `DATEFNS-008` | [components/ui/datepicker.tsx:63](https://github.com/DiegoMD4/finance_tracking/blob/8fc8608b5bad090eb8455bbb7128fe7c7ebf1910/components/ui/datepicker.tsx#L63) | Unresolved argument of date-fns#format |
-| 4 | `DATEFNS-009` | [components/ui/date-picker-cell.tsx:28](https://github.com/DiegoMD4/finance_tracking/blob/8fc8608b5bad090eb8455bbb7128fe7c7ebf1910/components/ui/date-picker-cell.tsx#L28) | Unresolved argument of date-fns#parseISO |
-| 5 | `DATEFNS-009` | [components/ui/date-picker-cell.tsx:40](https://github.com/DiegoMD4/finance_tracking/blob/8fc8608b5bad090eb8455bbb7128fe7c7ebf1910/components/ui/date-picker-cell.tsx#L40) | Unresolved argument of date-fns#parseISO |
+| 1 | `DATEFNS-008` | [components/ui/date-picker-cell.tsx:40](https://github.com/DiegoMD4/finance_tracking/blob/8fc8608b5bad090eb8455bbb7128fe7c7ebf1910/components/ui/date-picker-cell.tsx#L40) | A condition decides whether date-fns#format runs |
+| 2 | `DATEFNS-008` | [components/ui/datepicker.tsx:42](https://github.com/DiegoMD4/finance_tracking/blob/8fc8608b5bad090eb8455bbb7128fe7c7ebf1910/components/ui/datepicker.tsx#L42) | A condition decides whether date-fns#format runs |
+| 3 | `DATEFNS-008` | [components/ui/datepicker.tsx:63](https://github.com/DiegoMD4/finance_tracking/blob/8fc8608b5bad090eb8455bbb7128fe7c7ebf1910/components/ui/datepicker.tsx#L63) | A condition decides whether date-fns#format runs |
+| 4 | `DATEFNS-009` | [components/ui/date-picker-cell.tsx:28](https://github.com/DiegoMD4/finance_tracking/blob/8fc8608b5bad090eb8455bbb7128fe7c7ebf1910/components/ui/date-picker-cell.tsx#L28) | A condition decides whether date-fns#parseISO runs |
+| 5 | `DATEFNS-009` | [components/ui/date-picker-cell.tsx:40](https://github.com/DiegoMD4/finance_tracking/blob/8fc8608b5bad090eb8455bbb7128fe7c7ebf1910/components/ui/date-picker-cell.tsx#L40) | A condition decides whether date-fns#parseISO runs |
 | 6 | `DRIZZLE-018` | [db/seeds/seed-demo.ts:467](https://github.com/DiegoMD4/finance_tracking/blob/8fc8608b5bad090eb8455bbb7128fe7c7ebf1910/db/seeds/seed-demo.ts#L467) | Unresolved argument of drizzle-orm/mysql2#drizzle |
-| 7 | `DRIZZLE-018` | [db/seeds/seed-demo.ts:511](https://github.com/DiegoMD4/finance_tracking/blob/8fc8608b5bad090eb8455bbb7128fe7c7ebf1910/db/seeds/seed-demo.ts#L511) | Unresolved argument of drizzle-orm/mysql2#drizzle |
+| 7 | `DRIZZLE-018` | [db/seeds/seed-demo.ts:511](https://github.com/DiegoMD4/finance_tracking/blob/8fc8608b5bad090eb8455bbb7128fe7c7ebf1910/db/seeds/seed-demo.ts#L511) | A condition decides whether drizzle-orm/mysql2#drizzle runs |
 | 8 | `DRIZZLE-018` | [server/transactions/actions.ts:819](https://github.com/DiegoMD4/finance_tracking/blob/8fc8608b5bad090eb8455bbb7128fe7c7ebf1910/server/transactions/actions.ts#L819) | Unresolved argument of drizzle-orm/mysql2#drizzle |
 | 9 | `DRIZZLE-018` | [tests/integration/transactions/dedupe.spec.ts:341](https://github.com/DiegoMD4/finance_tracking/blob/8fc8608b5bad090eb8455bbb7128fe7c7ebf1910/tests/integration/transactions/dedupe.spec.ts#L341) | Unresolved argument of drizzle-orm/mysql2#drizzle |
 | 10 | `DRIZZLE-018` | [tests/integration/transactions/dedupe.spec.ts:357](https://github.com/DiegoMD4/finance_tracking/blob/8fc8608b5bad090eb8455bbb7128fe7c7ebf1910/tests/integration/transactions/dedupe.spec.ts#L357) | Unresolved argument of drizzle-orm/mysql2#drizzle |
-| 11 | `MYSQL2-002` | [db/index.ts:11](https://github.com/DiegoMD4/finance_tracking/blob/8fc8608b5bad090eb8455bbb7128fe7c7ebf1910/db/index.ts#L11) | Cannot verify mysql2/promise#default.createPool ssl |
-| 12 | `MYSQL2-003` | [db/index.ts:11](https://github.com/DiegoMD4/finance_tracking/blob/8fc8608b5bad090eb8455bbb7128fe7c7ebf1910/db/index.ts#L11) | Cannot verify mysql2/promise#default.createPool maxPreparedStatements |
+| 11 | `MYSQL2-002` | [db/index.ts:11](https://github.com/DiegoMD4/finance_tracking/blob/8fc8608b5bad090eb8455bbb7128fe7c7ebf1910/db/index.ts#L11) | A condition decides whether mysql2/promise#default.createPool runs |
+| 12 | `MYSQL2-003` | [db/index.ts:11](https://github.com/DiegoMD4/finance_tracking/blob/8fc8608b5bad090eb8455bbb7128fe7c7ebf1910/db/index.ts#L11) | A condition decides whether mysql2/promise#default.createPool runs |
 | 13 | `MYSQL2-003` | [db/seeds/clean.ts:13](https://github.com/DiegoMD4/finance_tracking/blob/8fc8608b5bad090eb8455bbb7128fe7c7ebf1910/db/seeds/clean.ts#L13) | Cannot verify mysql2/promise#default.createConnection maxPreparedStatements |
 | 14 | `MYSQL2-003` | [db/seeds/seed-demo.ts:13](https://github.com/DiegoMD4/finance_tracking/blob/8fc8608b5bad090eb8455bbb7128fe7c7ebf1910/db/seeds/seed-demo.ts#L13) | Cannot verify mysql2/promise#default.createConnection maxPreparedStatements |
 | 15 | `MYSQL2-003` | [db/seeds/seeds.ts:7](https://github.com/DiegoMD4/finance_tracking/blob/8fc8608b5bad090eb8455bbb7128fe7c7ebf1910/db/seeds/seeds.ts#L7) | Cannot verify mysql2/promise#default.createConnection maxPreparedStatements |
@@ -115,7 +91,7 @@ The following table lists the libraries in this project that have a rule pack.
 | Library | Installed | Failed | Passed | Open | Not applicable |
 |---|---|---:|---:|---:|---:|
 | `next` | 16.1.7 | 0 | 134 | 22 | 803 |
-| `drizzle-orm` | 0.45.2 | 4 | 339 | 5 | 4 |
+| `drizzle-orm` | 0.45.2 | 0 | 330 | 5 | 4 |
 | `@testing-library/react` | 16.3.3 | 0 | 249 | 0 | 53 |
 | `@testing-library/user-event` | 14.6.7 | 0 | 239 | 0 | 0 |
 | `vitest` | 4.1.11 | 0 | 0 | 0 | 134 |
@@ -127,10 +103,10 @@ The following table lists the libraries in this project that have a rule pack.
 | `jose` | 6.2.12 | 0 | 5 | 0 | 0 |
 | `react-dom` | 19.2.4 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 4.2.2 | 0 | 0 | 0 | 0 |
-| **Total** | | **4** | **1,120** | **37** | **995** |
+| **Total** | | **0** | **1,111** | **37** | **995** |
 
 <details>
-<summary>Results by rule (84 rules)</summary>
+<summary>Results by rule (83 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
@@ -142,7 +118,6 @@ The following table lists the libraries in this project that have a rule pack.
 | [`DRIZZLE-016`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/utils.ts#L115-L132) | 0 | 7 | 0 | 0 |
 | [`DRIZZLE-017`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/mysql-core/db.ts#L480-L488) | 0 | 2 | 0 | 0 |
 | [`DRIZZLE-018`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/insert.ts#L84-L90) | 0 | 46 | 5 | 0 |
-| [`DRIZZLE-019`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/dialect.ts#L140-L149) | 4 | 9 | 0 | 0 |
 | [`DRIZZLE-021`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/mysql-core/query-builders/insert.ts#L273-L279) | 0 | 3 | 0 | 0 |
 | [`DRIZZLE-023`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/mysql-core/columns/enum.ts#L110-L135) | 0 | 1 | 0 | 0 |
 | [`DRIZZLE-024`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/mysql-core/columns/enum.ts#L110-L135) | 0 | 1 | 0 | 0 |
@@ -236,7 +211,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/DiegoMD4/finance_tracking.git

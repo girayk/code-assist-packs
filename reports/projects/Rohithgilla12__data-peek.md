@@ -1,47 +1,30 @@
 # Rohithgilla12/data-peek
 
-The scan reported 1 warning. Nobody has reviewed the warning yet.
+The scan reported no problems. 532 of the 3,426 checks stayed open.
 
 | | |
 |---|---|
 | Project | [Rohithgilla12/data-peek](https://github.com/Rohithgilla12/data-peek) |
 | Commit | [`c1f5149`](https://github.com/Rohithgilla12/data-peek/tree/c1f5149600e6a82752be0fffd9872b26053b646e) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 892 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 3,436 checks. A check is one rule applied to one place in the code.
+Code Assist made 3,426 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 1 | Code Assist found that the code breaks the rule |
+| Failed | 0 | Code Assist found that the code breaks the rule |
 | Passed | 1,494 | The code follows the rule |
-| Open | 531 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 1,410 | The rule does not concern this place or the installed version |
-| **Total** | **3,436** | |
+| Open | 532 | The source does not show enough to decide, so nothing is reported |
+| Not applicable | 1,400 | The rule does not concern this place or the installed version |
+| **Total** | **3,426** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
 Every check is listed in [Rohithgilla12__data-peek.csv.gz](Rohithgilla12__data-peek.csv.gz). Some rows look the same, because a rule can make several checks on one line, for example one per argument.
-
-## Findings
-
-### 1. Warning: `MYSQL2-004`, 1 place
-
-| | |
-|---|---|
-| Rule | `MYSQL2-004` ([source](https://github.com/sidorares/node-mysql2/blob/be78792dd66536256d6eaf40c95cea1a6845d4ff/lib/promise/connection.js#L31)) |
-| Severity | Warning |
-| Library | `mysql2` 3.22.5 |
-| Review | Not reviewed |
-
-**Problem.** mysql2/promise query() and execute() send the SQL text verbatim, so interpolating runtime values bypasses placeholder binding.
-
-**Fix.** Bind values with placeholders: await conn.execute('SELECT * FROM t WHERE id = ?', [id]), or escape identifiers with escapeId().
-
-**Locations.** Withheld, because this kind of warning can point to a security weakness. It does not prove one.
 
 ## Open checks
 
@@ -49,21 +32,21 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 330 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 283 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | No separate reason recorded | 116 | Usually a project-wide gap, listed below, keeps these checks open. |
-| An export or result cannot be read | 46 | Another function builds it. |
+| A module or registration cannot be read | 48 | It is added in a way that the source does not show completely. |
+| A configuration value cannot be read | 36 | For example, a function builds the configuration. |
+| An export or result cannot be read | 18 | Another function builds it. |
 | The rendered output cannot be read | 16 | It comes from other components or from a condition. |
 | The call cannot be followed | 13 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
-| A configuration value cannot be read | 7 | For example, a function builds the configuration. |
 | The code may not run | 2 | It depends on a condition that the source does not settle. |
-| A module or registration cannot be read | 1 | It is added in a way that the source does not show completely. |
-| **Total** | **531** | |
+| **Total** | **532** | |
 
 The scan also recorded these project-wide gaps:
 
 - Cannot resolve configuration ([apps/web/next.config.ts:1](https://github.com/Rohithgilla12/data-peek/blob/c1f5149600e6a82752be0fffd9872b26053b646e/apps/web/next.config.ts#L1))
 
-To see all 531 open checks, filter [Rohithgilla12__data-peek.csv.gz](Rohithgilla12__data-peek.csv.gz) by the outcome `Open`.
+To see all 532 open checks, filter [Rohithgilla12__data-peek.csv.gz](Rohithgilla12__data-peek.csv.gz) by the outcome `Open`.
 
 ## Results by library
 
@@ -77,8 +60,8 @@ The following table lists the libraries in this project that have a rule pack.
 | `vitest` | 4.1.10 | 0 | 0 | 0 | 324 |
 | `zod` | 3.25.76 | 0 | 0 | 0 | 185 |
 | `@testing-library/react` | 16.3.2 | 0 | 124 | 0 | 39 |
-| `drizzle-orm` | 0.44.7 | 0 | 0 | 0 | 122 |
-| `mysql2` | 3.22.5 | 1 | 50 | 40 | 0 |
+| `drizzle-orm` | 0.44.7 | 0 | 0 | 0 | 112 |
+| `mysql2` | 3.22.5 | 0 | 50 | 41 | 0 |
 | `@trpc/server` | 11.18.0 | 0 | 20 | 49 | 0 |
 | `zustand` | 5.0.14 | 0 | 64 | 0 | 0 |
 | `@testing-library/user-event` | 14.6.1 | 0 | 59 | 0 | 0 |
@@ -92,10 +75,10 @@ The following table lists the libraries in this project that have a rule pack.
 | `react-dom` | 19.2.0, 19.2.7 | 0 | 2 | 0 | 0 |
 | `tailwindcss` | 3.4.19, 4.3.2 | 0 | 0 | 0 | 0 |
 | `vite` | 7.3.6 | 0 | 0 | 0 | 0 |
-| **Total** | | **1** | **1,494** | **531** | **1,410** |
+| **Total** | | **0** | **1,494** | **532** | **1,400** |
 
 <details>
-<summary>Results by rule (129 rules)</summary>
+<summary>Results by rule (128 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
@@ -109,12 +92,11 @@ The following table lists the libraries in this project that have a rule pack.
 | [`DRIZZLE-012`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/query-promise.ts#L27-L34) | 0 | 0 | 0 | 53 |
 | [`DRIZZLE-014`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/utils.ts#L115-L132) | 0 | 0 | 0 | 8 |
 | [`DRIZZLE-018`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/insert.ts#L84-L90) | 0 | 0 | 0 | 9 |
-| [`DRIZZLE-019`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/dialect.ts#L140-L149) | 0 | 0 | 0 | 10 |
 | [`DRIZZLE-020`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/insert.ts#L369-L389) | 0 | 0 | 0 | 1 |
 | [`DRIZZLE-025`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/query.ts#L65-L67) | 0 | 0 | 0 | 16 |
 | [`MYSQL2-002`](https://github.com/sidorares/node-mysql2/blob/be78792dd66536256d6eaf40c95cea1a6845d4ff/lib/connection_config.js#L204-L212) | 0 | 5 | 3 | 0 |
 | [`MYSQL2-003`](https://github.com/sidorares/node-mysql2/blob/be78792dd66536256d6eaf40c95cea1a6845d4ff/lib/connection_config.js#L239-L242) | 0 | 1 | 7 | 0 |
-| [`MYSQL2-004`](https://github.com/sidorares/node-mysql2/blob/be78792dd66536256d6eaf40c95cea1a6845d4ff/lib/promise/connection.js#L31) | 1 | 0 | 30 | 0 |
+| [`MYSQL2-004`](https://github.com/sidorares/node-mysql2/blob/be78792dd66536256d6eaf40c95cea1a6845d4ff/lib/promise/connection.js#L31) | 0 | 0 | 31 | 0 |
 | [`MYSQL2-006`](https://github.com/sidorares/node-mysql2/blob/be78792dd66536256d6eaf40c95cea1a6845d4ff/lib/promise/connection.js#L31) | 0 | 44 | 0 | 0 |
 | [`NEXT-ACTION-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/01-directives/use-server.mdx#L48) | 0 | 0 | 1 | 289 |
 | [`NEXT-APP-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/01-getting-started/15-route-handlers.mdx#L140-L171) | 0 | 9 | 26 | 0 |
@@ -246,7 +228,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Rohithgilla12/data-peek.git

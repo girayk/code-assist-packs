@@ -1,26 +1,26 @@
 # attila-huszar/bookshop-client
 
-The scan reported no problems. 23 of the 2,651 checks stayed open.
+The scan reported no problems. 23 of the 2,592 checks stayed open.
 
 | | |
 |---|---|
 | Project | [attila-huszar/bookshop-client](https://github.com/attila-huszar/bookshop-client) |
 | Commit | [`e9db298`](https://github.com/attila-huszar/bookshop-client/tree/e9db298ca26ee2ae7990f6a7d6ed82957aed1cd9) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 348 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 2,651 checks. A check is one rule applied to one place in the code.
+Code Assist made 2,592 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
-| Passed | 2,430 | The code follows the rule |
+| Passed | 2,371 | The code follows the rule |
 | Open | 23 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 198 | The rule does not concern this place or the installed version |
-| **Total** | **2,651** | |
+| **Total** | **2,592** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 23 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 16 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 7 | It is added in a way that the source does not show completely. |
 | **Total** | **23** | |
 
 <details>
@@ -42,10 +43,10 @@ The following table groups the open checks by the reason that Code Assist record
 |---:|---|---|---|
 | 1 | `REACT-013` | [src/hooks/useMediaQuery.ts:17](https://github.com/attila-huszar/bookshop-client/blob/e9db298ca26ee2ae7990f6a7d6ed82957aed1cd9/src/hooks/useMediaQuery.ts#L17) | Unresolved argument of react#useSyncExternalStore |
 | 2 | `REACT-014` | [src/hooks/useMediaQuery.ts:17](https://github.com/attila-huszar/bookshop-client/blob/e9db298ca26ee2ae7990f6a7d6ed82957aed1cd9/src/hooks/useMediaQuery.ts#L17) | Unresolved argument of react#useSyncExternalStore |
-| 3 | `REACT-ROUTER-008` | [src/routes/loaders/checkoutLoader.ts:22](https://github.com/attila-huszar/bookshop-client/blob/e9db298ca26ee2ae7990f6a7d6ed82957aed1cd9/src/routes/loaders/checkoutLoader.ts#L22) | Unresolved argument of react-router#replace |
-| 4 | `REACT-ROUTER-008` | [src/routes/loaders/checkoutLoader.ts:33](https://github.com/attila-huszar/bookshop-client/blob/e9db298ca26ee2ae7990f6a7d6ed82957aed1cd9/src/routes/loaders/checkoutLoader.ts#L33) | Unresolved argument of react-router#replace |
-| 5 | `REACT-ROUTER-008` | [src/routes/loaders/checkoutLoader.ts:50](https://github.com/attila-huszar/bookshop-client/blob/e9db298ca26ee2ae7990f6a7d6ed82957aed1cd9/src/routes/loaders/checkoutLoader.ts#L50) | Unresolved argument of react-router#replace |
-| 6 | `REACT-ROUTER-008` | [src/routes/loaders/checkoutLoader.ts:58](https://github.com/attila-huszar/bookshop-client/blob/e9db298ca26ee2ae7990f6a7d6ed82957aed1cd9/src/routes/loaders/checkoutLoader.ts#L58) | Unresolved argument of react-router#replace |
+| 3 | `REACT-ROUTER-008` | [src/routes/loaders/checkoutLoader.ts:22](https://github.com/attila-huszar/bookshop-client/blob/e9db298ca26ee2ae7990f6a7d6ed82957aed1cd9/src/routes/loaders/checkoutLoader.ts#L22) | A condition decides whether react-router#replace runs |
+| 4 | `REACT-ROUTER-008` | [src/routes/loaders/checkoutLoader.ts:33](https://github.com/attila-huszar/bookshop-client/blob/e9db298ca26ee2ae7990f6a7d6ed82957aed1cd9/src/routes/loaders/checkoutLoader.ts#L33) | A condition decides whether react-router#replace runs |
+| 5 | `REACT-ROUTER-008` | [src/routes/loaders/checkoutLoader.ts:50](https://github.com/attila-huszar/bookshop-client/blob/e9db298ca26ee2ae7990f6a7d6ed82957aed1cd9/src/routes/loaders/checkoutLoader.ts#L50) | A condition decides whether react-router#replace runs |
+| 6 | `REACT-ROUTER-008` | [src/routes/loaders/checkoutLoader.ts:58](https://github.com/attila-huszar/bookshop-client/blob/e9db298ca26ee2ae7990f6a7d6ed82957aed1cd9/src/routes/loaders/checkoutLoader.ts#L58) | A condition decides whether react-router#replace runs |
 | 7 | `REACT-ROUTER-010` | [src/pages/Product/Product.test.tsx:29](https://github.com/attila-huszar/bookshop-client/blob/e9db298ca26ee2ae7990f6a7d6ed82957aed1cd9/src/pages/Product/Product.test.tsx#L29) | Cannot verify react-router#RouterProvider router |
 | 8 | `REACT-ROUTER-010` | [src/routes/Routes.tsx:149](https://github.com/attila-huszar/bookshop-client/blob/e9db298ca26ee2ae7990f6a7d6ed82957aed1cd9/src/routes/Routes.tsx#L149) | Cannot verify react-router#RouterProvider router |
 | 9 | `REACT-ROUTER-010` | [src/routes/loaders/appLoader.test.tsx:65](https://github.com/attila-huszar/bookshop-client/blob/e9db298ca26ee2ae7990f6a7d6ed82957aed1cd9/src/routes/loaders/appLoader.test.tsx#L65) | Cannot verify react-router#RouterProvider router |
@@ -57,9 +58,9 @@ The following table groups the open checks by the reason that Code Assist record
 | 15 | `RTK-009` | [src/store/slices/orders.ts:12](https://github.com/attila-huszar/bookshop-client/blob/e9db298ca26ee2ae7990f6a7d6ed82957aed1cd9/src/store/slices/orders.ts#L12) | Cannot verify @reduxjs/toolkit#createSlice initialState |
 | 16 | `RTK-009` | [src/store/slices/payment.ts:16](https://github.com/attila-huszar/bookshop-client/blob/e9db298ca26ee2ae7990f6a7d6ed82957aed1cd9/src/store/slices/payment.ts#L16) | Cannot verify @reduxjs/toolkit#createSlice initialState |
 | 17 | `RTK-016` | [src/store/api/bookshopApi.ts:36](https://github.com/attila-huszar/bookshop-client/blob/e9db298ca26ee2ae7990f6a7d6ed82957aed1cd9/src/store/api/bookshopApi.ts#L36) | Cannot verify @reduxjs/toolkit/query/react#createApi baseQuery |
-| 18 | `TLUE-012` | [src/pages/CMS/components/Orders/OrderEditForm.test.tsx:117](https://github.com/attila-huszar/bookshop-client/blob/e9db298ca26ee2ae7990f6a7d6ed82957aed1cd9/src/pages/CMS/components/Orders/OrderEditForm.test.tsx#L117) | Unresolved argument of @testing-library/user-event#default.setup |
-| 19 | `TLUE-023` | [src/pages/CMS/components/Orders/OrderEditForm.test.tsx:117](https://github.com/attila-huszar/bookshop-client/blob/e9db298ca26ee2ae7990f6a7d6ed82957aed1cd9/src/pages/CMS/components/Orders/OrderEditForm.test.tsx#L117) | Unresolved argument of @testing-library/user-event#default.setup |
-| 20 | `TLUE-029` | [src/pages/CMS/components/Orders/OrderEditForm.test.tsx:117](https://github.com/attila-huszar/bookshop-client/blob/e9db298ca26ee2ae7990f6a7d6ed82957aed1cd9/src/pages/CMS/components/Orders/OrderEditForm.test.tsx#L117) | Cannot verify @testing-library/user-event#default.setup delay, advanceTimers, applyAccept, autoModify, document, keyboardMap, pointerMap, pointerEventsCheck, sk |
+| 18 | `TLUE-012` | [src/pages/CMS/components/Orders/OrderEditForm.test.tsx:117](https://github.com/attila-huszar/bookshop-client/blob/e9db298ca26ee2ae7990f6a7d6ed82957aed1cd9/src/pages/CMS/components/Orders/OrderEditForm.test.tsx#L117) | A condition decides whether @testing-library/user-event#default.setup runs |
+| 19 | `TLUE-023` | [src/pages/CMS/components/Orders/OrderEditForm.test.tsx:117](https://github.com/attila-huszar/bookshop-client/blob/e9db298ca26ee2ae7990f6a7d6ed82957aed1cd9/src/pages/CMS/components/Orders/OrderEditForm.test.tsx#L117) | A condition decides whether @testing-library/user-event#default.setup runs |
+| 20 | `TLUE-029` | [src/pages/CMS/components/Orders/OrderEditForm.test.tsx:117](https://github.com/attila-huszar/bookshop-client/blob/e9db298ca26ee2ae7990f6a7d6ed82957aed1cd9/src/pages/CMS/components/Orders/OrderEditForm.test.tsx#L117) | A condition decides whether @testing-library/user-event#default.setup runs |
 | 21 | `VITE-007` | [vite.config.ts:8](https://github.com/attila-huszar/bookshop-client/blob/e9db298ca26ee2ae7990f6a7d6ed82957aed1cd9/vite.config.ts#L8) | Unresolved argument of vite#loadEnv |
 | 22 | `YUP-002` | [src/validation/orderSchemas.ts:42](https://github.com/attila-huszar/bookshop-client/blob/e9db298ca26ee2ae7990f6a7d6ed82957aed1cd9/src/validation/orderSchemas.ts#L42) | Unresolved argument of yup#array |
 | 23 | `YUP-002` | [src/validation/orderSchemas.ts:63](https://github.com/attila-huszar/bookshop-client/blob/e9db298ca26ee2ae7990f6a7d6ed82957aed1cd9/src/validation/orderSchemas.ts#L63) | Unresolved argument of yup#array |
@@ -77,21 +78,21 @@ The following table lists the libraries in this project that have a rule pack.
 | `vitest` | 5.1.2 | 0 | 243 | 0 | 0 |
 | `react` | 19.3.1 | 0 | 112 | 2 | 0 |
 | `react-i18next` | 18.0.3 | 0 | 71 | 0 | 0 |
-| `i18next` | 27.2.10 | 0 | 61 | 0 | 0 |
 | `@reduxjs/toolkit` | 2.16.0 | 0 | 31 | 8 | 0 |
 | `react-router` | 8.5.3 | 0 | 11 | 7 | 0 |
 | `yup` | 1.7.1 | 0 | 2 | 2 | 4 |
 | `@vitejs/plugin-react` | 6.3.1 | 0 | 5 | 0 | 1 |
+| `i18next` | 27.2.10 | 0 | 2 | 0 | 0 |
 | `react-dom` | 19.3.1 | 0 | 2 | 0 | 0 |
 | `vite` | 8.4.1 | 0 | 1 | 1 | 0 |
-| **Total** | | **0** | **2,430** | **23** | **198** |
+| **Total** | | **0** | **2,371** | **23** | **198** |
 
 <details>
 <summary>Results by rule (81 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
-| [`I18NEXT-015`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L810-L814) | 0 | 61 | 0 | 0 |
+| [`I18NEXT-015`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L810-L814) | 0 | 2 | 0 | 0 |
 | [`REACT-001`](https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react/src/jsx/ReactJSXElement.js#L610-L624) | 0 | 22 | 0 | 0 |
 | [`REACT-005`](https://github.com/reactjs/react.dev/blob/3d9862bce9612a3aefb110d6e1f623e907e8bce2/src/content/reference/react/useContext.md#L35-L41) | 0 | 1 | 0 | 0 |
 | [`REACT-007`](https://github.com/reactjs/react.dev/blob/3d9862bce9612a3aefb110d6e1f623e907e8bce2/src/content/reference/react/lazy.md#L33-L39) | 0 | 11 | 0 | 0 |
@@ -188,7 +189,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/attila-huszar/bookshop-client.git

@@ -6,8 +6,8 @@ The scan reported no problems. 1,533 of the 8,913 checks stayed open.
 |---|---|
 | Project | [cossistantcom/cossistant](https://github.com/cossistantcom/cossistant) |
 | Commit | [`23b0a53`](https://github.com/cossistantcom/cossistant/tree/23b0a53e6a54aa90d111c1dfcf76b11e673cdfc9) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 1,915 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,12 +32,13 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 975 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 821 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | No separate reason recorded | 363 | Usually a project-wide gap, listed below, keeps these checks open. |
-| An export or result cannot be read | 93 | Another function builds it. |
+| A module or registration cannot be read | 154 | It is added in a way that the source does not show completely. |
+| A configuration value cannot be read | 84 | For example, a function builds the configuration. |
 | The code may not run | 46 | It depends on a condition that the source does not settle. |
 | The rendered output cannot be read | 44 | It comes from other components or from a condition. |
-| A configuration value cannot be read | 7 | For example, a function builds the configuration. |
+| An export or result cannot be read | 16 | Another function builds it. |
 | The call cannot be followed | 5 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
 | **Total** | **1,533** | |
 
@@ -233,7 +234,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/cossistantcom/cossistant.git

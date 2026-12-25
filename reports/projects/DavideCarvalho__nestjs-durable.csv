@@ -9,7 +9,7 @@ bullmq,BULLMQ-002,Open,packages/transport-bullmq/src/bullmq-consumers.db.spec.ts
 bullmq,BULLMQ-002,Open,packages/transport-bullmq/src/bullmq-result-batches.db.spec.ts,133,Unresolved argument of bullmq#Queue
 bullmq,BULLMQ-002,Open,packages/transport-bullmq/src/bullmq-result-batches.db.spec.ts,214,Unresolved argument of bullmq#Queue
 bullmq,BULLMQ-002,Open,packages/transport-bullmq/src/bullmq-transport.db.spec.ts,355,Unresolved argument of bullmq#Queue
-bullmq,BULLMQ-002,Open,packages/transport-bullmq/src/bullmq-transport.ts,1032,Unresolved argument of bullmq#Queue
+bullmq,BULLMQ-002,Open,packages/transport-bullmq/src/bullmq-transport.ts,1032,A condition decides whether bullmq#Queue runs
 bullmq,BULLMQ-002,Open,packages/transport-bullmq/src/dispatched-turn-recovery.db.spec.ts,66,Unresolved argument of bullmq#Queue
 bullmq,BULLMQ-002,Open,packages/transport-bullmq/src/drain-delay.db.spec.ts,73,Unresolved argument of bullmq#Queue
 bullmq,BULLMQ-002,Open,packages/transport-bullmq/src/grouped-task-queues.db.spec.ts,113,Unresolved argument of bullmq#Queue
@@ -100,12 +100,15 @@ drizzle-orm,DRIZZLE-005,Open,packages/store-drizzle/src/pg/drizzle-pg-state-stor
 drizzle-orm,DRIZZLE-005,Open,packages/store-drizzle/src/pg/executor.ts,30,Unresolved argument of drizzle-orm#sql.join
 drizzle-orm,DRIZZLE-007,Passed,packages/store-drizzle/src/pg/schema-option.db.spec.ts,183,
 drizzle-orm,DRIZZLE-008,Open,packages/store-drizzle/src/drizzle-state-store.ts,1168,Unresolved argument of drizzle-orm#sql.raw
+drizzle-orm,DRIZZLE-008,Open,packages/store-drizzle/src/drizzle-state-store.ts,2163,Unresolved argument of drizzle-orm#sql.raw
+drizzle-orm,DRIZZLE-008,Open,packages/store-drizzle/src/pg/ddl.ts,251,Unresolved argument of drizzle-orm#sql.raw
 drizzle-orm,DRIZZLE-008,Open,packages/store-drizzle/src/pg/ddl.ts,252,Unresolved argument of drizzle-orm#sql.raw
-drizzle-orm,DRIZZLE-008,Open,packages/store-drizzle/src/pg/ddl.ts,265,Unresolved argument of drizzle-orm#sql.raw
-drizzle-orm,DRIZZLE-008,Open,packages/store-drizzle/src/pg/ddl.ts,309,Unresolved argument of drizzle-orm#sql.raw
+drizzle-orm,DRIZZLE-008,Open,packages/store-drizzle/src/pg/ddl.ts,265,A condition decides whether drizzle-orm#sql.raw runs
+drizzle-orm,DRIZZLE-008,Open,packages/store-drizzle/src/pg/ddl.ts,309,A condition decides whether drizzle-orm#sql.raw runs
 drizzle-orm,DRIZZLE-008,Open,packages/store-drizzle/src/pg/ddl.ts,331,Unresolved argument of drizzle-orm#sql.raw
 drizzle-orm,DRIZZLE-008,Open,packages/store-drizzle/src/pg/drizzle-pg-state-store.ts,1207,Unresolved argument of drizzle-orm#sql.raw
 drizzle-orm,DRIZZLE-008,Open,packages/store-drizzle/src/pg/drizzle-pg-state-store.ts,2061,Unresolved argument of drizzle-orm#sql.raw
+drizzle-orm,DRIZZLE-008,Open,packages/store-drizzle/src/pg/drizzle-pg-state-store.ts,2316,Unresolved argument of drizzle-orm#sql.raw
 drizzle-orm,DRIZZLE-008,Open,packages/store-drizzle/src/pg/executor.ts,26,Unresolved argument of drizzle-orm#sql.raw
 drizzle-orm,DRIZZLE-008,Open,packages/store-drizzle/src/pg/executor.ts,29,Unresolved argument of drizzle-orm#sql.raw
 drizzle-orm,DRIZZLE-010,Passed,packages/store-drizzle/src/pg/boot-in-use.db.spec.ts,50,
@@ -133,13 +136,13 @@ ioredis,IOREDIS-009,Not applicable,packages/admission-redis/src/redis-admission-
 ioredis,IOREDIS-009,Not applicable,packages/admission-redis/src/redis-admission-backend.db.spec.ts,23,
 ioredis,IOREDIS-009,Not applicable,packages/admission-redis/src/redis-admission-backend.db.spec.ts,126,
 ioredis,IOREDIS-009,Not applicable,packages/admission-redis/src/redis-admission-backend.spec.ts,8,
-ioredis,IOREDIS-009,Open,packages/admission-redis/src/redis-admission-backend.ts,192,Cannot verify ioredis#Redis protocol
+ioredis,IOREDIS-009,Open,packages/admission-redis/src/redis-admission-backend.ts,192,A condition decides whether ioredis#Redis runs
 ioredis,IOREDIS-009,Not applicable,packages/transport-bullmq/src/bullmq-consumers.db.spec.ts,160,
 ioredis,IOREDIS-009,Open,packages/transport-bullmq/src/bullmq-consumers.db.spec.ts,193,Cannot verify ioredis#Redis protocol
 ioredis,IOREDIS-009,Open,packages/transport-bullmq/src/bullmq-transport.db.spec.ts,194,Cannot verify ioredis#Redis protocol
 ioredis,IOREDIS-009,Open,packages/transport-bullmq/src/bullmq-transport.db.spec.ts,263,Cannot verify ioredis#Redis protocol
 ioredis,IOREDIS-009,Open,packages/transport-bullmq/src/bullmq-transport.db.spec.ts,445,Cannot verify ioredis#Redis protocol
-ioredis,IOREDIS-009,Open,packages/transport-bullmq/src/bullmq-transport.ts,1576,Cannot verify ioredis#Redis protocol
+ioredis,IOREDIS-009,Open,packages/transport-bullmq/src/bullmq-transport.ts,1576,A condition decides whether ioredis#Redis runs
 ioredis,IOREDIS-009,Open,packages/transport-bullmq/src/bullmq-transport.ts,2344,Cannot verify ioredis#Redis protocol
 ioredis,IOREDIS-009,Open,packages/transport-bullmq/src/reply-routing.db.spec.ts,249,Cannot verify ioredis#Redis protocol
 ioredis,IOREDIS-009,Open,packages/transport-bullmq/src/two-instances-after-sleep.db.spec.ts,71,Cannot verify ioredis#Redis protocol
@@ -152,13 +155,13 @@ ioredis,IOREDIS-010,Not applicable,packages/admission-redis/src/redis-admission-
 ioredis,IOREDIS-010,Not applicable,packages/admission-redis/src/redis-admission-backend.db.spec.ts,23,
 ioredis,IOREDIS-010,Not applicable,packages/admission-redis/src/redis-admission-backend.db.spec.ts,126,
 ioredis,IOREDIS-010,Not applicable,packages/admission-redis/src/redis-admission-backend.spec.ts,8,
-ioredis,IOREDIS-010,Open,packages/admission-redis/src/redis-admission-backend.ts,192,Cannot verify ioredis#Redis sentinels
+ioredis,IOREDIS-010,Open,packages/admission-redis/src/redis-admission-backend.ts,192,A condition decides whether ioredis#Redis runs
 ioredis,IOREDIS-010,Not applicable,packages/transport-bullmq/src/bullmq-consumers.db.spec.ts,160,
 ioredis,IOREDIS-010,Open,packages/transport-bullmq/src/bullmq-consumers.db.spec.ts,193,Cannot verify ioredis#Redis sentinels
 ioredis,IOREDIS-010,Open,packages/transport-bullmq/src/bullmq-transport.db.spec.ts,194,Cannot verify ioredis#Redis sentinels
 ioredis,IOREDIS-010,Open,packages/transport-bullmq/src/bullmq-transport.db.spec.ts,263,Cannot verify ioredis#Redis sentinels
 ioredis,IOREDIS-010,Open,packages/transport-bullmq/src/bullmq-transport.db.spec.ts,445,Cannot verify ioredis#Redis sentinels
-ioredis,IOREDIS-010,Open,packages/transport-bullmq/src/bullmq-transport.ts,1576,Cannot verify ioredis#Redis sentinels
+ioredis,IOREDIS-010,Open,packages/transport-bullmq/src/bullmq-transport.ts,1576,A condition decides whether ioredis#Redis runs
 ioredis,IOREDIS-010,Open,packages/transport-bullmq/src/bullmq-transport.ts,2344,Cannot verify ioredis#Redis sentinels
 ioredis,IOREDIS-010,Open,packages/transport-bullmq/src/reply-routing.db.spec.ts,249,Cannot verify ioredis#Redis sentinels
 ioredis,IOREDIS-010,Open,packages/transport-bullmq/src/two-instances-after-sleep.db.spec.ts,71,Cannot verify ioredis#Redis sentinels
@@ -171,13 +174,13 @@ ioredis,IOREDIS-011,Not applicable,packages/admission-redis/src/redis-admission-
 ioredis,IOREDIS-011,Not applicable,packages/admission-redis/src/redis-admission-backend.db.spec.ts,23,
 ioredis,IOREDIS-011,Not applicable,packages/admission-redis/src/redis-admission-backend.db.spec.ts,126,
 ioredis,IOREDIS-011,Not applicable,packages/admission-redis/src/redis-admission-backend.spec.ts,8,
-ioredis,IOREDIS-011,Open,packages/admission-redis/src/redis-admission-backend.ts,192,Cannot verify ioredis#Redis name
+ioredis,IOREDIS-011,Open,packages/admission-redis/src/redis-admission-backend.ts,192,A condition decides whether ioredis#Redis runs
 ioredis,IOREDIS-011,Not applicable,packages/transport-bullmq/src/bullmq-consumers.db.spec.ts,160,
 ioredis,IOREDIS-011,Open,packages/transport-bullmq/src/bullmq-consumers.db.spec.ts,193,Cannot verify ioredis#Redis name
 ioredis,IOREDIS-011,Open,packages/transport-bullmq/src/bullmq-transport.db.spec.ts,194,Cannot verify ioredis#Redis name
 ioredis,IOREDIS-011,Open,packages/transport-bullmq/src/bullmq-transport.db.spec.ts,263,Cannot verify ioredis#Redis name
 ioredis,IOREDIS-011,Open,packages/transport-bullmq/src/bullmq-transport.db.spec.ts,445,Cannot verify ioredis#Redis name
-ioredis,IOREDIS-011,Open,packages/transport-bullmq/src/bullmq-transport.ts,1576,Cannot verify ioredis#Redis name
+ioredis,IOREDIS-011,Open,packages/transport-bullmq/src/bullmq-transport.ts,1576,A condition decides whether ioredis#Redis runs
 ioredis,IOREDIS-011,Open,packages/transport-bullmq/src/bullmq-transport.ts,2344,Cannot verify ioredis#Redis name
 ioredis,IOREDIS-011,Open,packages/transport-bullmq/src/reply-routing.db.spec.ts,249,Cannot verify ioredis#Redis name
 ioredis,IOREDIS-011,Open,packages/transport-bullmq/src/two-instances-after-sleep.db.spec.ts,71,Cannot verify ioredis#Redis name
@@ -200,13 +203,13 @@ ioredis,IOREDIS-016,Passed,packages/admission-redis/src/redis-admission-backend.
 ioredis,IOREDIS-016,Passed,packages/admission-redis/src/redis-admission-backend.db.spec.ts,23,
 ioredis,IOREDIS-016,Passed,packages/admission-redis/src/redis-admission-backend.db.spec.ts,126,
 ioredis,IOREDIS-016,Passed,packages/admission-redis/src/redis-admission-backend.spec.ts,8,
-ioredis,IOREDIS-016,Open,packages/admission-redis/src/redis-admission-backend.ts,192,Cannot verify ioredis#Redis retryStrategy
+ioredis,IOREDIS-016,Open,packages/admission-redis/src/redis-admission-backend.ts,192,A condition decides whether ioredis#Redis runs
 ioredis,IOREDIS-016,Passed,packages/transport-bullmq/src/bullmq-consumers.db.spec.ts,160,
 ioredis,IOREDIS-016,Open,packages/transport-bullmq/src/bullmq-consumers.db.spec.ts,193,Cannot verify ioredis#Redis retryStrategy
 ioredis,IOREDIS-016,Open,packages/transport-bullmq/src/bullmq-transport.db.spec.ts,194,Cannot verify ioredis#Redis retryStrategy
 ioredis,IOREDIS-016,Open,packages/transport-bullmq/src/bullmq-transport.db.spec.ts,263,Cannot verify ioredis#Redis retryStrategy
 ioredis,IOREDIS-016,Open,packages/transport-bullmq/src/bullmq-transport.db.spec.ts,445,Cannot verify ioredis#Redis retryStrategy
-ioredis,IOREDIS-016,Open,packages/transport-bullmq/src/bullmq-transport.ts,1576,Cannot verify ioredis#Redis retryStrategy
+ioredis,IOREDIS-016,Open,packages/transport-bullmq/src/bullmq-transport.ts,1576,A condition decides whether ioredis#Redis runs
 ioredis,IOREDIS-016,Open,packages/transport-bullmq/src/bullmq-transport.ts,2344,Cannot verify ioredis#Redis retryStrategy
 ioredis,IOREDIS-016,Open,packages/transport-bullmq/src/reply-routing.db.spec.ts,249,Cannot verify ioredis#Redis retryStrategy
 ioredis,IOREDIS-016,Open,packages/transport-bullmq/src/two-instances-after-sleep.db.spec.ts,71,Cannot verify ioredis#Redis retryStrategy
@@ -219,13 +222,13 @@ ioredis,IOREDIS-017,Passed,packages/admission-redis/src/redis-admission-backend.
 ioredis,IOREDIS-017,Passed,packages/admission-redis/src/redis-admission-backend.db.spec.ts,23,
 ioredis,IOREDIS-017,Passed,packages/admission-redis/src/redis-admission-backend.db.spec.ts,126,
 ioredis,IOREDIS-017,Passed,packages/admission-redis/src/redis-admission-backend.spec.ts,8,
-ioredis,IOREDIS-017,Open,packages/admission-redis/src/redis-admission-backend.ts,192,Cannot verify ioredis#Redis maxRetriesPerRequest
+ioredis,IOREDIS-017,Open,packages/admission-redis/src/redis-admission-backend.ts,192,A condition decides whether ioredis#Redis runs
 ioredis,IOREDIS-017,Passed,packages/transport-bullmq/src/bullmq-consumers.db.spec.ts,160,
 ioredis,IOREDIS-017,Open,packages/transport-bullmq/src/bullmq-consumers.db.spec.ts,193,Cannot verify ioredis#Redis maxRetriesPerRequest
 ioredis,IOREDIS-017,Open,packages/transport-bullmq/src/bullmq-transport.db.spec.ts,194,Cannot verify ioredis#Redis maxRetriesPerRequest
 ioredis,IOREDIS-017,Open,packages/transport-bullmq/src/bullmq-transport.db.spec.ts,263,Cannot verify ioredis#Redis maxRetriesPerRequest
 ioredis,IOREDIS-017,Open,packages/transport-bullmq/src/bullmq-transport.db.spec.ts,445,Cannot verify ioredis#Redis maxRetriesPerRequest
-ioredis,IOREDIS-017,Open,packages/transport-bullmq/src/bullmq-transport.ts,1576,Cannot verify ioredis#Redis maxRetriesPerRequest
+ioredis,IOREDIS-017,Open,packages/transport-bullmq/src/bullmq-transport.ts,1576,A condition decides whether ioredis#Redis runs
 ioredis,IOREDIS-017,Open,packages/transport-bullmq/src/bullmq-transport.ts,2344,Cannot verify ioredis#Redis maxRetriesPerRequest
 ioredis,IOREDIS-017,Passed,packages/transport-bullmq/src/reply-routing.db.spec.ts,249,
 ioredis,IOREDIS-017,Passed,packages/transport-bullmq/src/two-instances-after-sleep.db.spec.ts,71,
@@ -238,13 +241,13 @@ ioredis,IOREDIS-019,Passed,packages/admission-redis/src/redis-admission-backend.
 ioredis,IOREDIS-019,Passed,packages/admission-redis/src/redis-admission-backend.db.spec.ts,23,
 ioredis,IOREDIS-019,Passed,packages/admission-redis/src/redis-admission-backend.db.spec.ts,126,
 ioredis,IOREDIS-019,Passed,packages/admission-redis/src/redis-admission-backend.spec.ts,8,
-ioredis,IOREDIS-019,Open,packages/admission-redis/src/redis-admission-backend.ts,192,Cannot verify ioredis#Redis himportFieldsets
+ioredis,IOREDIS-019,Open,packages/admission-redis/src/redis-admission-backend.ts,192,A condition decides whether ioredis#Redis runs
 ioredis,IOREDIS-019,Passed,packages/transport-bullmq/src/bullmq-consumers.db.spec.ts,160,
 ioredis,IOREDIS-019,Open,packages/transport-bullmq/src/bullmq-consumers.db.spec.ts,193,Cannot verify ioredis#Redis himportFieldsets
 ioredis,IOREDIS-019,Open,packages/transport-bullmq/src/bullmq-transport.db.spec.ts,194,Cannot verify ioredis#Redis himportFieldsets
 ioredis,IOREDIS-019,Open,packages/transport-bullmq/src/bullmq-transport.db.spec.ts,263,Cannot verify ioredis#Redis himportFieldsets
 ioredis,IOREDIS-019,Open,packages/transport-bullmq/src/bullmq-transport.db.spec.ts,445,Cannot verify ioredis#Redis himportFieldsets
-ioredis,IOREDIS-019,Open,packages/transport-bullmq/src/bullmq-transport.ts,1576,Cannot verify ioredis#Redis himportFieldsets
+ioredis,IOREDIS-019,Open,packages/transport-bullmq/src/bullmq-transport.ts,1576,A condition decides whether ioredis#Redis runs
 ioredis,IOREDIS-019,Open,packages/transport-bullmq/src/bullmq-transport.ts,2344,Cannot verify ioredis#Redis himportFieldsets
 ioredis,IOREDIS-019,Open,packages/transport-bullmq/src/reply-routing.db.spec.ts,249,Cannot verify ioredis#Redis himportFieldsets
 ioredis,IOREDIS-019,Open,packages/transport-bullmq/src/two-instances-after-sleep.db.spec.ts,71,Cannot verify ioredis#Redis himportFieldsets
@@ -273,7 +276,7 @@ jose,JOSE-013,Passed,packages/nestjs/src/tenant-auth-guide.spec.ts,154,
 @mikro-orm/postgresql,MIKRO-PG-001,Passed,packages/store-mikro-orm/src/lifecycle-index.db.spec.ts,27,
 @mikro-orm/postgresql,MIKRO-PG-001,Passed,packages/store-mikro-orm/src/lifecycle-index.db.spec.ts,58,
 @mikro-orm/postgresql,MIKRO-PG-001,Passed,packages/store-mikro-orm/src/mikro-orm-state-store.db.spec.ts,52,
-@mikro-orm/postgresql,MIKRO-PG-001,Open,packages/store-mikro-orm/src/mikro-orm-state-store.db.spec.ts,83,Unresolved argument of @mikro-orm/postgresql#MikroORM.init
+@mikro-orm/postgresql,MIKRO-PG-001,Open,packages/store-mikro-orm/src/mikro-orm-state-store.db.spec.ts,83,A condition decides whether @mikro-orm/postgresql#MikroORM.init runs
 @mikro-orm/postgresql,MIKRO-PG-001,Passed,packages/store-mikro-orm/src/mikro-orm-state-store.db.spec.ts,91,
 @mikro-orm/postgresql,MIKRO-PG-001,Passed,packages/store-mikro-orm/src/schema-option.db.spec.ts,31,
 @mikro-orm/postgresql,MIKRO-PG-001,Passed,packages/store-mikro-orm/src/schema-option.db.spec.ts,221,
@@ -281,7 +284,7 @@ jose,JOSE-013,Passed,packages/nestjs/src/tenant-auth-guide.spec.ts,154,
 @mikro-orm/postgresql,MIKRO-PG-001,Passed,packages/store-mikro-orm/src/schema-repair.db.spec.ts,64,
 mysql2,MYSQL2-001,Passed,packages/store-typeorm/package.json,1,
 mysql2,MYSQL2-001,Passed,packages/transport-db/package.json,1,
-@nestjs/core,NEST-ASYNC-CONTEXT-001,Open,packages/dashboard/src/server/app-scope.ts,53,Unresolved argument of node:async_hooks#AsyncLocalStorage
+@nestjs/core,NEST-ASYNC-CONTEXT-001,Open,packages/dashboard/src/server/app-scope.ts,53,A condition decides whether node:async_hooks#AsyncLocalStorage runs
 @nestjs/core,NEST-ASYNC-CONTEXT-001,Passed,packages/dashboard/src/server/app-scope.ts,92,
 @nestjs/core,NEST-ASYNC-CONTEXT-001,Open,packages/dashboard/src/server/federation.ts,69,Unresolved argument of node:async_hooks#AsyncLocalStorage
 @nestjs/core,NEST-ASYNC-CONTEXT-001,Open,packages/nestjs/src/context-rehydrate.spec.ts,24,Unresolved argument of node:async_hooks#AsyncLocalStorage
@@ -676,16 +679,16 @@ next,NEXT-RUNTIME-001,Not applicable,website/app/llms-full.txt/route.ts,5,
 next,NEXT-RUNTIME-001,Not applicable,website/app/llms.mdx/docs/[[...slug]]/route.ts,6,
 next,NEXT-RUNTIME-001,Not applicable,website/app/llms.txt/route.ts,6,
 next,NEXT-RUNTIME-001,Not applicable,website/app/og/docs/[...slug]/route.tsx,9,
-next,NEXT-RUNTIME-002,Open,website/app/(home)/layout.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,website/app/(home)/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,website/app/api/search/route.ts,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,website/app/docs/[[...slug]]/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,website/app/docs/layout.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,website/app/layout.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,website/app/llms-full.txt/route.ts,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,website/app/llms.mdx/docs/[[...slug]]/route.ts,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,website/app/llms.txt/route.ts,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,website/app/og/docs/[...slug]/route.tsx,1,Unresolved file contract
+next,NEXT-RUNTIME-002,Open,website/app/(home)/layout.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,website/app/(home)/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,website/app/api/search/route.ts,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,website/app/docs/[[...slug]]/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,website/app/docs/layout.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,website/app/layout.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,website/app/llms-full.txt/route.ts,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,website/app/llms.mdx/docs/[[...slug]]/route.ts,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,website/app/llms.txt/route.ts,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,website/app/og/docs/[...slug]/route.tsx,1,Unresolved configuration field cacheComponents
 next,NEXT-SCRIPT-001,Not applicable,website/app/(home)/layout.tsx,1,
 next,NEXT-SCRIPT-001,Not applicable,website/app/(home)/page.tsx,1,
 next,NEXT-SCRIPT-001,Not applicable,website/app/docs/[[...slug]]/page.tsx,1,
@@ -695,7 +698,7 @@ next,NEXT-WORKSPACE-001,Open,website/next.config.mjs,1,Unresolved configuration 
 pg,PG-001,Passed,packages/store-drizzle/src/pg/boot-in-use.db.spec.ts,33,
 pg,PG-001,Passed,packages/store-drizzle/src/pg/schema-repair.db.spec.ts,30,
 pg,PG-001,Passed,packages/store-drizzle/src/pg/test-database.ts,17,
-pg,PG-001,Open,packages/store-drizzle/src/pg/test-database.ts,19,Unresolved argument of pg#default.Client
+pg,PG-001,Open,packages/store-drizzle/src/pg/test-database.ts,19,A condition decides whether pg#default.Client runs
 pg,PG-001,Passed,packages/store-typeorm/src/boot-in-use.db.spec.ts,34,
 pg,PG-001,Passed,packages/store-typeorm/src/lifecycle-index.db.spec.ts,33,
 pg,PG-001,Passed,packages/store-typeorm/src/schema-repair.db.spec.ts,31,
@@ -706,21 +709,21 @@ pg,PG-003,Passed,packages/transport-db/package.json,1,
 pg,PG-004,Open,packages/store-drizzle/src/pg/boot-in-use.db.spec.ts,33,Unresolved condition argument of pg#default.Client
 pg,PG-004,Open,packages/store-drizzle/src/pg/schema-repair.db.spec.ts,30,Unresolved condition argument of pg#default.Client
 pg,PG-004,Passed,packages/store-drizzle/src/pg/test-database.ts,17,
-pg,PG-004,Open,packages/store-drizzle/src/pg/test-database.ts,19,Unresolved argument of pg#default.Client
+pg,PG-004,Open,packages/store-drizzle/src/pg/test-database.ts,19,A condition decides whether pg#default.Client runs
 pg,PG-004,Open,packages/store-typeorm/src/boot-in-use.db.spec.ts,34,Unresolved condition argument of pg#default.Client
 pg,PG-004,Open,packages/store-typeorm/src/lifecycle-index.db.spec.ts,33,Unresolved condition argument of pg#default.Client
 pg,PG-004,Open,packages/store-typeorm/src/schema-repair.db.spec.ts,31,Unresolved condition argument of pg#default.Client
 pg,PG-006,Open,packages/store-drizzle/src/pg/boot-in-use.db.spec.ts,33,Unresolved argument of pg#default.Client
 pg,PG-006,Open,packages/store-drizzle/src/pg/schema-repair.db.spec.ts,30,Unresolved argument of pg#default.Client
 pg,PG-006,Passed,packages/store-drizzle/src/pg/test-database.ts,17,
-pg,PG-006,Open,packages/store-drizzle/src/pg/test-database.ts,19,Unresolved argument of pg#default.Client
+pg,PG-006,Open,packages/store-drizzle/src/pg/test-database.ts,19,A condition decides whether pg#default.Client runs
 pg,PG-006,Open,packages/store-typeorm/src/boot-in-use.db.spec.ts,34,Unresolved argument of pg#default.Client
 pg,PG-006,Open,packages/store-typeorm/src/lifecycle-index.db.spec.ts,33,Unresolved argument of pg#default.Client
 pg,PG-006,Open,packages/store-typeorm/src/schema-repair.db.spec.ts,31,Unresolved argument of pg#default.Client
 pg,PG-008,Open,packages/store-drizzle/src/pg/boot-in-use.db.spec.ts,33,Cannot verify pg#default.Client text
 pg,PG-008,Open,packages/store-drizzle/src/pg/schema-repair.db.spec.ts,30,Cannot verify pg#default.Client text
 pg,PG-008,Not applicable,packages/store-drizzle/src/pg/test-database.ts,17,
-pg,PG-008,Open,packages/store-drizzle/src/pg/test-database.ts,19,Cannot verify pg#default.Client text
+pg,PG-008,Open,packages/store-drizzle/src/pg/test-database.ts,19,A condition decides whether pg#default.Client runs
 pg,PG-008,Open,packages/store-typeorm/src/boot-in-use.db.spec.ts,34,Cannot verify pg#default.Client text
 pg,PG-008,Open,packages/store-typeorm/src/lifecycle-index.db.spec.ts,33,Cannot verify pg#default.Client text
 pg,PG-008,Open,packages/store-typeorm/src/schema-repair.db.spec.ts,31,Cannot verify pg#default.Client text
@@ -734,7 +737,7 @@ pg,PG-009,Passed,packages/store-typeorm/src/schema-repair.db.spec.ts,31,
 pg,PG-010,Open,packages/store-drizzle/src/pg/boot-in-use.db.spec.ts,33,Unresolved condition argument of pg#default.Client
 pg,PG-010,Open,packages/store-drizzle/src/pg/schema-repair.db.spec.ts,30,Unresolved condition argument of pg#default.Client
 pg,PG-010,Passed,packages/store-drizzle/src/pg/test-database.ts,17,
-pg,PG-010,Open,packages/store-drizzle/src/pg/test-database.ts,19,Unresolved argument of pg#default.Client
+pg,PG-010,Open,packages/store-drizzle/src/pg/test-database.ts,19,A condition decides whether pg#default.Client runs
 pg,PG-010,Open,packages/store-typeorm/src/boot-in-use.db.spec.ts,34,Unresolved condition argument of pg#default.Client
 pg,PG-010,Open,packages/store-typeorm/src/lifecycle-index.db.spec.ts,33,Unresolved condition argument of pg#default.Client
 pg,PG-010,Open,packages/store-typeorm/src/schema-repair.db.spec.ts,31,Unresolved condition argument of pg#default.Client
@@ -776,7 +779,7 @@ pg,PG-022,Passed,packages/store-drizzle/src/pg/schema.spec.ts,54,
 @prisma/client,PRISMA-006,Passed,packages/store-prisma/package.json,1,
 react,REACT-001,Passed,packages/dashboard/src/app/SpansTimeline.spec.ts,40,
 react,REACT-001,Passed,packages/dashboard/src/app/SpansTimeline.spec.ts,43,
-react,REACT-001,Open,website/lib/source.ts,20,Unresolved argument of react#createElement
+react,REACT-001,Open,website/lib/source.ts,20,A condition decides whether react#createElement runs
 react,REACT-003,Passed,packages/dashboard/src/app/SpansTimeline.tsx,852,
 react,REACT-003,Passed,packages/dashboard/src/app/WorkflowGraph.tsx,355,
 react,REACT-003,Passed,packages/dashboard/src/app/runs/RunDetail.tsx,129,
@@ -2155,12 +2158,12 @@ typeorm,TYPEORM-001,Passed,packages/diagnostics/package.json,1,
 typeorm,TYPEORM-001,Passed,packages/store-typeorm/package.json,1,
 typeorm,TYPEORM-001,Passed,packages/transport-db/package.json,1,
 typeorm,TYPEORM-011,Passed,packages/diagnostics/src/delivery/two-process.db.spec.ts,43,
-typeorm,TYPEORM-011,Open,packages/diagnostics/src/delivery/two-process.db.spec.ts,45,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,packages/diagnostics/src/delivery/two-process.db.spec.ts,45,A condition decides whether typeorm#DataSource runs
 typeorm,TYPEORM-011,Open,packages/store-typeorm/src/conformance.ts,71,Unresolved argument of typeorm#DataSource
 typeorm,TYPEORM-011,Passed,packages/store-typeorm/src/idle-cost.harness.db.spec.ts,75,
-typeorm,TYPEORM-011,Open,packages/store-typeorm/src/idle-cost.harness.db.spec.ts,77,Unresolved argument of typeorm#DataSource
-typeorm,TYPEORM-011,Open,packages/store-typeorm/src/idle-cost.harness.db.spec.ts,83,Unresolved argument of typeorm#DataSource
-typeorm,TYPEORM-011,Open,packages/store-typeorm/src/idle-cost.harness.db.spec.ts,85,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,packages/store-typeorm/src/idle-cost.harness.db.spec.ts,77,A condition decides whether typeorm#DataSource runs
+typeorm,TYPEORM-011,Open,packages/store-typeorm/src/idle-cost.harness.db.spec.ts,83,A condition decides whether typeorm#DataSource runs
+typeorm,TYPEORM-011,Open,packages/store-typeorm/src/idle-cost.harness.db.spec.ts,85,A condition decides whether typeorm#DataSource runs
 typeorm,TYPEORM-011,Open,packages/store-typeorm/src/idle-cost.harness.db.spec.ts,114,Unresolved argument of typeorm#DataSource
 typeorm,TYPEORM-011,Passed,packages/store-typeorm/src/idle-cost.harness.db.spec.ts,119,
 typeorm,TYPEORM-011,Passed,packages/store-typeorm/src/idle-cost.harness.db.spec.ts,120,
@@ -2173,15 +2176,16 @@ typeorm,TYPEORM-011,Passed,packages/store-typeorm/src/namespace.spec.ts,174,
 typeorm,TYPEORM-011,Passed,packages/store-typeorm/src/namespace.spec.ts,193,
 typeorm,TYPEORM-011,Passed,packages/store-typeorm/src/origin.spec.ts,87,
 typeorm,TYPEORM-011,Passed,packages/store-typeorm/src/origin.spec.ts,100,
-typeorm,TYPEORM-011,Open,packages/store-typeorm/src/schema-option.db.spec.ts,47,Unresolved argument of typeorm#DataSource
-typeorm,TYPEORM-011,Open,packages/store-typeorm/src/schema-option.db.spec.ts,48,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,packages/store-typeorm/src/schema-option.db.spec.ts,47,A condition decides whether typeorm#DataSource runs
+typeorm,TYPEORM-011,Open,packages/store-typeorm/src/schema-option.db.spec.ts,48,A condition decides whether typeorm#DataSource runs
 typeorm,TYPEORM-011,Open,packages/store-typeorm/src/schema-option.db.spec.ts,87,Unresolved argument of typeorm#DataSource
 typeorm,TYPEORM-011,Passed,packages/store-typeorm/src/schema-repair.db.spec.ts,125,
 typeorm,TYPEORM-011,Passed,packages/store-typeorm/src/schema-repair.db.spec.ts,126,
+typeorm,TYPEORM-011,Open,packages/store-typeorm/src/schema-repair.db.spec.ts,174,Unresolved argument of typeorm#DataSource
 typeorm,TYPEORM-011,Open,packages/store-typeorm/src/schema-repair.db.spec.ts,179,Unresolved argument of typeorm#DataSource
-typeorm,TYPEORM-011,Open,packages/store-typeorm/src/typeorm-state-store.db.spec.ts,42,Unresolved argument of typeorm#DataSource
-typeorm,TYPEORM-011,Open,packages/store-typeorm/src/typeorm-state-store.db.spec.ts,44,Unresolved argument of typeorm#DataSource
-typeorm,TYPEORM-011,Open,packages/store-typeorm/src/typeorm-state-store.db.spec.ts,46,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,packages/store-typeorm/src/typeorm-state-store.db.spec.ts,42,A condition decides whether typeorm#DataSource runs
+typeorm,TYPEORM-011,Open,packages/store-typeorm/src/typeorm-state-store.db.spec.ts,44,A condition decides whether typeorm#DataSource runs
+typeorm,TYPEORM-011,Open,packages/store-typeorm/src/typeorm-state-store.db.spec.ts,46,A condition decides whether typeorm#DataSource runs
 typeorm,TYPEORM-011,Passed,packages/store-typeorm/src/typeorm-state-store.spec.ts,87,
 typeorm,TYPEORM-011,Passed,packages/store-typeorm/src/typeorm-state-store.spec.ts,93,
 typeorm,TYPEORM-011,Passed,packages/store-typeorm/src/typeorm-state-store.spec.ts,110,
@@ -2198,7 +2202,7 @@ typeorm,TYPEORM-013,Passed,packages/store-typeorm/src/lifecycle-index.db.spec.ts
 typeorm,TYPEORM-013,Passed,packages/store-typeorm/src/namespace.spec.ts,32,
 typeorm,TYPEORM-013,Passed,packages/store-typeorm/src/origin.spec.ts,30,
 typeorm,TYPEORM-013,Passed,packages/store-typeorm/src/peer-range.spec.ts,17,
-typeorm,TYPEORM-013,Open,packages/store-typeorm/src/schema-option.db.spec.ts,44,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-013,Open,packages/store-typeorm/src/schema-option.db.spec.ts,44,A condition decides whether typeorm#DataSource runs
 typeorm,TYPEORM-013,Open,packages/store-typeorm/src/schema-option.db.spec.ts,85,Unresolved argument of typeorm#DataSource
 typeorm,TYPEORM-013,Open,packages/store-typeorm/src/schema-option.db.spec.ts,109,Unresolved argument of typeorm#DataSource
 typeorm,TYPEORM-013,Passed,packages/store-typeorm/src/schema-option.db.spec.ts,151,
@@ -2217,13 +2221,13 @@ typeorm,TYPEORM-013,Passed,packages/store-typeorm/src/typeorm-state-store.spec.t
 typeorm,TYPEORM-013,Passed,packages/store-typeorm/src/typeorm-state-store.spec.ts,102,
 typeorm,TYPEORM-013,Passed,packages/store-typeorm/src/typeorm-state-store.spec.ts,216,
 typeorm,TYPEORM-013,Passed,packages/store-typeorm/src/typeorm-state-store.spec.ts,282,
-typeorm,TYPEORM-013,Open,packages/transport-db/src/db-transport.db.spec.ts,33,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-013,Open,packages/transport-db/src/db-transport.db.spec.ts,33,A condition decides whether typeorm#DataSource runs
 typeorm,TYPEORM-013,Passed,packages/transport-db/src/db-transport.db.spec.ts,38,
 typeorm,TYPEORM-013,Open,packages/transport-db/src/run-dispatch.db.spec.ts,32,Unresolved argument of typeorm#DataSource
-typeorm,TYPEORM-013,Open,packages/transport-db/src/schema.db.spec.ts,29,Unresolved argument of typeorm#DataSource
-typeorm,TYPEORM-013,Open,packages/transport-db/src/schema.db.spec.ts,32,Unresolved argument of typeorm#DataSource
-typeorm,TYPEORM-013,Open,packages/transport-db/src/schema.db.spec.ts,40,Unresolved argument of typeorm#DataSource
-typeorm,TYPEORM-013,Open,packages/transport-db/src/schema.db.spec.ts,43,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-013,Open,packages/transport-db/src/schema.db.spec.ts,29,A condition decides whether typeorm#DataSource runs
+typeorm,TYPEORM-013,Open,packages/transport-db/src/schema.db.spec.ts,32,A condition decides whether typeorm#DataSource runs
+typeorm,TYPEORM-013,Open,packages/transport-db/src/schema.db.spec.ts,40,A condition decides whether typeorm#DataSource runs
+typeorm,TYPEORM-013,Open,packages/transport-db/src/schema.db.spec.ts,43,A condition decides whether typeorm#DataSource runs
 vite,VITE-005,Passed,packages/dashboard/package.json,1,
 vite,VITE-005,Passed,packages/diagnostics/package.json,1,
 @vitejs/plugin-react,VITE-REACT-001,Passed,packages/dashboard/package.json,1,
@@ -2251,7 +2255,7 @@ vitest,VITEST-002,Passed,packages/worker/src/run-heartbeat.spec.ts,26,
 vitest,VITEST-002,Passed,packages/worker/src/tenant-worker.spec.ts,146,
 vitest,VITEST-002,Passed,packages/worker/src/tenant-worker.spec.ts,147,
 vitest,VITEST-002,Passed,packages/worker/src/wait-any.python.spec.ts,32,
-vitest,VITEST-002,Open,vitest.db.setup.ts,11,Unresolved argument of vitest#beforeEach
+vitest,VITEST-002,Open,vitest.db.setup.ts,11,A condition decides whether vitest#beforeEach runs
 vitest,VITEST-002,Passed,vitest.setup.ts,7,
 vitest,VITEST-007,Passed,package.json,1,
 vitest,VITEST-007,Passed,packages/testing/package.json,1,
@@ -2324,7 +2328,3 @@ zod,ZOD-056,Passed,packages/nestjs/src/workflow-io.spec.ts,21,
 zod,ZOD-056,Open,packages/nestjs/src/workflow-io.spec.ts,50,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
 zod,ZOD-056,Open,packages/nestjs/src/workflow-io.spec.ts,50,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
 zod,ZOD-056,Open,packages/nestjs/src/workflow-io.spec.ts,75,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
-drizzle-orm,DRIZZLE-008,Failed,,,location withheld
-drizzle-orm,DRIZZLE-008,Failed,,,location withheld
-drizzle-orm,DRIZZLE-008,Failed,,,location withheld
-typeorm,TYPEORM-011,Failed,,,location withheld

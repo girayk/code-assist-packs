@@ -6,8 +6,8 @@ The scan reported no problems. 5 of the 43 checks stayed open.
 |---|---|
 | Project | [funador/react-auth-server](https://github.com/funador/react-auth-server), "Server for React/Node Social auth" |
 | Commit | [`17c4159`](https://github.com/funador/react-auth-server/tree/17c41592950117a9327ecbb129d3f6b42973f46d) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 5 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 5 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 4 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 1 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | **Total** | **5** | |
 
 <details>
@@ -40,10 +41,10 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `PASSPORT-003` | [lib/passport.init.ts:32](https://github.com/funador/react-auth-server/blob/17c41592950117a9327ecbb129d3f6b42973f46d/lib/passport.init.ts#L32) | Unresolved argument of passport#default.use |
-| 2 | `PASSPORT-003` | [lib/passport.init.ts:35](https://github.com/funador/react-auth-server/blob/17c41592950117a9327ecbb129d3f6b42973f46d/lib/passport.init.ts#L35) | Unresolved argument of passport#default.use |
-| 3 | `PASSPORT-003` | [lib/passport.init.ts:38](https://github.com/funador/react-auth-server/blob/17c41592950117a9327ecbb129d3f6b42973f46d/lib/passport.init.ts#L38) | Unresolved argument of passport#default.use |
-| 4 | `PASSPORT-003` | [lib/passport.init.ts:41](https://github.com/funador/react-auth-server/blob/17c41592950117a9327ecbb129d3f6b42973f46d/lib/passport.init.ts#L41) | Unresolved argument of passport#default.use |
+| 1 | `PASSPORT-003` | [lib/passport.init.ts:32](https://github.com/funador/react-auth-server/blob/17c41592950117a9327ecbb129d3f6b42973f46d/lib/passport.init.ts#L32) | A condition decides whether passport#default.use runs |
+| 2 | `PASSPORT-003` | [lib/passport.init.ts:35](https://github.com/funador/react-auth-server/blob/17c41592950117a9327ecbb129d3f6b42973f46d/lib/passport.init.ts#L35) | A condition decides whether passport#default.use runs |
+| 3 | `PASSPORT-003` | [lib/passport.init.ts:38](https://github.com/funador/react-auth-server/blob/17c41592950117a9327ecbb129d3f6b42973f46d/lib/passport.init.ts#L38) | A condition decides whether passport#default.use runs |
+| 4 | `PASSPORT-003` | [lib/passport.init.ts:41](https://github.com/funador/react-auth-server/blob/17c41592950117a9327ecbb129d3f6b42973f46d/lib/passport.init.ts#L41) | A condition decides whether passport#default.use runs |
 | 5 | `SOCKETIO-004` | [server.ts:75](https://github.com/funador/react-auth-server/blob/17c41592950117a9327ecbb129d3f6b42973f46d/server.ts#L75) | Unresolved argument of socket.io#Server |
 
 </details>
@@ -102,7 +103,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/funador/react-auth-server.git

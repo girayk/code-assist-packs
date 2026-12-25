@@ -6,8 +6,8 @@ The scan reported no problems. 76 of the 5,862 checks stayed open.
 |---|---|
 | Project | [Semkoo/niko-table-registry](https://github.com/Semkoo/niko-table-registry), "Niko Table - Nobody's table, everyone's solution. Advanced React table components built for use with Shadcn" |
 | Commit | [`38b41a7`](https://github.com/Semkoo/niko-table-registry/tree/38b41a7f6692188781e502fcc0470132b9c7fe86) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 1,303 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 76 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 63 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 13 | It is added in a way that the source does not show completely. |
 | **Total** | **76** | |
 
 <details>
@@ -40,23 +41,23 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `REACT-002` | [src/registry/bases/aria/niko-table/components/data-table-aside.tsx:108](https://github.com/Semkoo/niko-table-registry/blob/38b41a7f6692188781e502fcc0470132b9c7fe86/src/registry/bases/aria/niko-table/components/data-table-aside.tsx#L108) | Unresolved argument of react#cloneElement |
-| 2 | `REACT-002` | [src/registry/bases/base/niko-table/components/data-table-aside.tsx:108](https://github.com/Semkoo/niko-table-registry/blob/38b41a7f6692188781e502fcc0470132b9c7fe86/src/registry/bases/base/niko-table/components/data-table-aside.tsx#L108) | Unresolved argument of react#cloneElement |
-| 3 | `REACT-002` | [src/registry/bases/base/niko-table/components/data-table-row-context-menu.tsx:69](https://github.com/Semkoo/niko-table-registry/blob/38b41a7f6692188781e502fcc0470132b9c7fe86/src/registry/bases/base/niko-table/components/data-table-row-context-menu.tsx#L69) | Unresolved argument of react#cloneElement |
-| 4 | `REACT-002` | [src/registry/bases/radix/niko-table/components/data-table-aside.tsx:108](https://github.com/Semkoo/niko-table-registry/blob/38b41a7f6692188781e502fcc0470132b9c7fe86/src/registry/bases/radix/niko-table/components/data-table-aside.tsx#L108) | Unresolved argument of react#cloneElement |
-| 5 | `REACT-002` | [src/registry/bases/radix/niko-table/components/data-table-row-context-menu.tsx:69](https://github.com/Semkoo/niko-table-registry/blob/38b41a7f6692188781e502fcc0470132b9c7fe86/src/registry/bases/radix/niko-table/components/data-table-row-context-menu.tsx#L69) | Unresolved argument of react#cloneElement |
-| 6 | `REACT-002` | [src/registry/bases/ui-sdk/niko-table/components/data-table-aside.tsx:108](https://github.com/Semkoo/niko-table-registry/blob/38b41a7f6692188781e502fcc0470132b9c7fe86/src/registry/bases/ui-sdk/niko-table/components/data-table-aside.tsx#L108) | Unresolved argument of react#cloneElement |
-| 7 | `REACT-002` | [src/registry/bases/ui-sdk/niko-table/components/data-table-row-context-menu.tsx:69](https://github.com/Semkoo/niko-table-registry/blob/38b41a7f6692188781e502fcc0470132b9c7fe86/src/registry/bases/ui-sdk/niko-table/components/data-table-row-context-menu.tsx#L69) | Unresolved argument of react#cloneElement |
-| 8 | `REACT-007` | [src/components/markdown/live-preview/base-preview.tsx:57](https://github.com/Semkoo/niko-table-registry/blob/38b41a7f6692188781e502fcc0470132b9c7fe86/src/components/markdown/live-preview/base-preview.tsx#L57) | Unresolved argument of react#lazy |
-| 9 | `REACT-009` | [src/registry/bases/aria/examples/niko-table/advanced-nuqs-state.tsx:1369](https://github.com/Semkoo/niko-table-registry/blob/38b41a7f6692188781e502fcc0470132b9c7fe86/src/registry/bases/aria/examples/niko-table/advanced-nuqs-state.tsx#L1369) | Unresolved argument of react#startTransition |
-| 10 | `REACT-009` | [src/registry/bases/base/examples/niko-table/advanced-nuqs-state.tsx:1369](https://github.com/Semkoo/niko-table-registry/blob/38b41a7f6692188781e502fcc0470132b9c7fe86/src/registry/bases/base/examples/niko-table/advanced-nuqs-state.tsx#L1369) | Unresolved argument of react#startTransition |
-| 11 | `REACT-009` | [src/registry/bases/radix/examples/niko-table/advanced-nuqs-state.tsx:1369](https://github.com/Semkoo/niko-table-registry/blob/38b41a7f6692188781e502fcc0470132b9c7fe86/src/registry/bases/radix/examples/niko-table/advanced-nuqs-state.tsx#L1369) | Unresolved argument of react#startTransition |
-| 12 | `REACT-009` | [src/registry/bases/ui-sdk/examples/niko-table/advanced-nuqs-state.tsx:1369](https://github.com/Semkoo/niko-table-registry/blob/38b41a7f6692188781e502fcc0470132b9c7fe86/src/registry/bases/ui-sdk/examples/niko-table/advanced-nuqs-state.tsx#L1369) | Unresolved argument of react#startTransition |
+| 1 | `REACT-002` | [src/registry/bases/aria/niko-table/components/data-table-aside.tsx:108](https://github.com/Semkoo/niko-table-registry/blob/38b41a7f6692188781e502fcc0470132b9c7fe86/src/registry/bases/aria/niko-table/components/data-table-aside.tsx#L108) | A condition decides whether react#cloneElement runs |
+| 2 | `REACT-002` | [src/registry/bases/base/niko-table/components/data-table-aside.tsx:108](https://github.com/Semkoo/niko-table-registry/blob/38b41a7f6692188781e502fcc0470132b9c7fe86/src/registry/bases/base/niko-table/components/data-table-aside.tsx#L108) | A condition decides whether react#cloneElement runs |
+| 3 | `REACT-002` | [src/registry/bases/base/niko-table/components/data-table-row-context-menu.tsx:69](https://github.com/Semkoo/niko-table-registry/blob/38b41a7f6692188781e502fcc0470132b9c7fe86/src/registry/bases/base/niko-table/components/data-table-row-context-menu.tsx#L69) | A condition decides whether react#cloneElement runs |
+| 4 | `REACT-002` | [src/registry/bases/radix/niko-table/components/data-table-aside.tsx:108](https://github.com/Semkoo/niko-table-registry/blob/38b41a7f6692188781e502fcc0470132b9c7fe86/src/registry/bases/radix/niko-table/components/data-table-aside.tsx#L108) | A condition decides whether react#cloneElement runs |
+| 5 | `REACT-002` | [src/registry/bases/radix/niko-table/components/data-table-row-context-menu.tsx:69](https://github.com/Semkoo/niko-table-registry/blob/38b41a7f6692188781e502fcc0470132b9c7fe86/src/registry/bases/radix/niko-table/components/data-table-row-context-menu.tsx#L69) | A condition decides whether react#cloneElement runs |
+| 6 | `REACT-002` | [src/registry/bases/ui-sdk/niko-table/components/data-table-aside.tsx:108](https://github.com/Semkoo/niko-table-registry/blob/38b41a7f6692188781e502fcc0470132b9c7fe86/src/registry/bases/ui-sdk/niko-table/components/data-table-aside.tsx#L108) | A condition decides whether react#cloneElement runs |
+| 7 | `REACT-002` | [src/registry/bases/ui-sdk/niko-table/components/data-table-row-context-menu.tsx:69](https://github.com/Semkoo/niko-table-registry/blob/38b41a7f6692188781e502fcc0470132b9c7fe86/src/registry/bases/ui-sdk/niko-table/components/data-table-row-context-menu.tsx#L69) | A condition decides whether react#cloneElement runs |
+| 8 | `REACT-007` | [src/components/markdown/live-preview/base-preview.tsx:57](https://github.com/Semkoo/niko-table-registry/blob/38b41a7f6692188781e502fcc0470132b9c7fe86/src/components/markdown/live-preview/base-preview.tsx#L57) | A condition decides whether react#lazy runs |
+| 9 | `REACT-009` | [src/registry/bases/aria/examples/niko-table/advanced-nuqs-state.tsx:1369](https://github.com/Semkoo/niko-table-registry/blob/38b41a7f6692188781e502fcc0470132b9c7fe86/src/registry/bases/aria/examples/niko-table/advanced-nuqs-state.tsx#L1369) | A condition decides whether react#startTransition runs |
+| 10 | `REACT-009` | [src/registry/bases/base/examples/niko-table/advanced-nuqs-state.tsx:1369](https://github.com/Semkoo/niko-table-registry/blob/38b41a7f6692188781e502fcc0470132b9c7fe86/src/registry/bases/base/examples/niko-table/advanced-nuqs-state.tsx#L1369) | A condition decides whether react#startTransition runs |
+| 11 | `REACT-009` | [src/registry/bases/radix/examples/niko-table/advanced-nuqs-state.tsx:1369](https://github.com/Semkoo/niko-table-registry/blob/38b41a7f6692188781e502fcc0470132b9c7fe86/src/registry/bases/radix/examples/niko-table/advanced-nuqs-state.tsx#L1369) | A condition decides whether react#startTransition runs |
+| 12 | `REACT-009` | [src/registry/bases/ui-sdk/examples/niko-table/advanced-nuqs-state.tsx:1369](https://github.com/Semkoo/niko-table-registry/blob/38b41a7f6692188781e502fcc0470132b9c7fe86/src/registry/bases/ui-sdk/examples/niko-table/advanced-nuqs-state.tsx#L1369) | A condition decides whether react#startTransition runs |
 | 13 | `REACT-011` | [src/registry/bases/aria/niko-table/grid/hooks/use-data-grid.ts:322](https://github.com/Semkoo/niko-table-registry/blob/38b41a7f6692188781e502fcc0470132b9c7fe86/src/registry/bases/aria/niko-table/grid/hooks/use-data-grid.ts#L322) | Unresolved argument of react#useReducer |
 | 14 | `REACT-011` | [src/registry/bases/base/niko-table/grid/hooks/use-data-grid.ts:322](https://github.com/Semkoo/niko-table-registry/blob/38b41a7f6692188781e502fcc0470132b9c7fe86/src/registry/bases/base/niko-table/grid/hooks/use-data-grid.ts#L322) | Unresolved argument of react#useReducer |
 | 15 | `REACT-011` | [src/registry/bases/radix/niko-table/grid/hooks/use-data-grid.ts:322](https://github.com/Semkoo/niko-table-registry/blob/38b41a7f6692188781e502fcc0470132b9c7fe86/src/registry/bases/radix/niko-table/grid/hooks/use-data-grid.ts#L322) | Unresolved argument of react#useReducer |
 | 16 | `REACT-011` | [src/registry/bases/ui-sdk/niko-table/grid/hooks/use-data-grid.ts:322](https://github.com/Semkoo/niko-table-registry/blob/38b41a7f6692188781e502fcc0470132b9c7fe86/src/registry/bases/ui-sdk/niko-table/grid/hooks/use-data-grid.ts#L322) | Unresolved argument of react#useReducer |
-| 17 | `REACT-DOM-003` | [src/registry/bases/aria/niko-table/components/data-table-row-context-menu.tsx:117](https://github.com/Semkoo/niko-table-registry/blob/38b41a7f6692188781e502fcc0470132b9c7fe86/src/registry/bases/aria/niko-table/components/data-table-row-context-menu.tsx#L117) | Unresolved argument of react-dom#createPortal |
+| 17 | `REACT-DOM-003` | [src/registry/bases/aria/niko-table/components/data-table-row-context-menu.tsx:117](https://github.com/Semkoo/niko-table-registry/blob/38b41a7f6692188781e502fcc0470132b9c7fe86/src/registry/bases/aria/niko-table/components/data-table-row-context-menu.tsx#L117) | A condition decides whether react-dom#createPortal runs |
 | 18 | `RHF-001` | [src/components/ui/form.tsx:38](https://github.com/Semkoo/niko-table-registry/blob/38b41a7f6692188781e502fcc0470132b9c7fe86/src/components/ui/form.tsx#L38) | Cannot verify react-hook-form#Controller render |
 | 19 | `RHF-010` | [src/components/ui/form.tsx:38](https://github.com/Semkoo/niko-table-registry/blob/38b41a7f6692188781e502fcc0470132b9c7fe86/src/components/ui/form.tsx#L38) | Cannot verify react-hook-form#Controller name |
 | 20 | `TQ-QUERY-002` | [src/registry/bases/aria/examples/niko-table/drizzle-nuqs-state.tsx:1601](https://github.com/Semkoo/niko-table-registry/blob/38b41a7f6692188781e502fcc0470132b9c7fe86/src/registry/bases/aria/examples/niko-table/drizzle-nuqs-state.tsx#L1601) | Cannot verify @tanstack/react-query#QueryClientProvider client |
@@ -253,7 +254,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Semkoo/niko-table-registry.git

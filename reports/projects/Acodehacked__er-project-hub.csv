@@ -40,6 +40,7 @@ drizzle-orm,DRIZZLE-004,Passed,src/db/relations.ts,91,
 drizzle-orm,DRIZZLE-004,Passed,src/db/relations.ts,97,
 drizzle-orm,DRIZZLE-004,Passed,src/db/relations.ts,103,
 drizzle-orm,DRIZZLE-004,Passed,src/db/relations.ts,107,
+drizzle-orm,DRIZZLE-008,Open,src/db/seed.ts,47,Unresolved argument of drizzle-orm#sql.raw
 drizzle-orm,DRIZZLE-011,Open,src/db/index.ts,29,Cannot verify drizzle-orm/mysql2#drizzle mode
 drizzle-orm,DRIZZLE-011,Open,src/db/seed.ts,43,Cannot verify drizzle-orm/mysql2#drizzle mode
 drizzle-orm,DRIZZLE-012,Passed,src/actions/account-actions.ts,35,
@@ -360,10 +361,10 @@ drizzle-orm,DRIZZLE-016,Passed,src/features/account/service.ts,62,
 drizzle-orm,DRIZZLE-016,Passed,src/features/account/service.ts,80,
 drizzle-orm,DRIZZLE-016,Passed,src/features/admin/service.ts,34,
 drizzle-orm,DRIZZLE-016,Passed,src/features/admin/service.ts,64,
-drizzle-orm,DRIZZLE-016,Open,src/features/admin/service.ts,74,Unresolved argument of drizzle-orm/mysql2#drizzle
-drizzle-orm,DRIZZLE-016,Open,src/features/admin/service.ts,120,Unresolved argument of drizzle-orm/mysql2#drizzle
-drizzle-orm,DRIZZLE-016,Open,src/features/files/service.ts,88,Unresolved argument of drizzle-orm/mysql2#drizzle
-drizzle-orm,DRIZZLE-016,Open,src/features/files/service.ts,140,Unresolved argument of drizzle-orm/mysql2#drizzle
+drizzle-orm,DRIZZLE-016,Open,src/features/admin/service.ts,74,A condition decides whether drizzle-orm/mysql2#drizzle runs
+drizzle-orm,DRIZZLE-016,Open,src/features/admin/service.ts,120,A condition decides whether drizzle-orm/mysql2#drizzle runs
+drizzle-orm,DRIZZLE-016,Open,src/features/files/service.ts,88,A condition decides whether drizzle-orm/mysql2#drizzle runs
+drizzle-orm,DRIZZLE-016,Open,src/features/files/service.ts,140,A condition decides whether drizzle-orm/mysql2#drizzle runs
 drizzle-orm,DRIZZLE-016,Passed,src/features/projects/service.ts,88,
 drizzle-orm,DRIZZLE-016,Passed,src/features/projects/service.ts,118,
 drizzle-orm,DRIZZLE-016,Passed,src/features/projects/service.ts,207,
@@ -389,34 +390,12 @@ drizzle-orm,DRIZZLE-018,Open,src/db/seed.ts,263,Unresolved argument of drizzle-o
 drizzle-orm,DRIZZLE-018,Open,src/db/seed.ts,276,Unresolved argument of drizzle-orm/mysql2#drizzle
 drizzle-orm,DRIZZLE-018,Passed,src/db/seed.ts,279,
 drizzle-orm,DRIZZLE-018,Passed,src/features/account/service.ts,41,
-drizzle-orm,DRIZZLE-018,Open,src/features/admin/service.ts,76,Unresolved argument of drizzle-orm/mysql2#drizzle
+drizzle-orm,DRIZZLE-018,Open,src/features/admin/service.ts,76,A condition decides whether drizzle-orm/mysql2#drizzle runs
 drizzle-orm,DRIZZLE-018,Passed,src/features/admin/service.ts,95,
-drizzle-orm,DRIZZLE-018,Open,src/features/admin/service.ts,122,Unresolved argument of drizzle-orm/mysql2#drizzle
-drizzle-orm,DRIZZLE-018,Open,src/features/files/service.ts,98,Unresolved argument of drizzle-orm/mysql2#drizzle
-drizzle-orm,DRIZZLE-018,Open,src/features/files/service.ts,111,Unresolved argument of drizzle-orm/mysql2#drizzle
+drizzle-orm,DRIZZLE-018,Open,src/features/admin/service.ts,122,A condition decides whether drizzle-orm/mysql2#drizzle runs
+drizzle-orm,DRIZZLE-018,Open,src/features/files/service.ts,98,A condition decides whether drizzle-orm/mysql2#drizzle runs
+drizzle-orm,DRIZZLE-018,Open,src/features/files/service.ts,111,A condition decides whether drizzle-orm/mysql2#drizzle runs
 drizzle-orm,DRIZZLE-018,Passed,src/features/projects/service.ts,179,
-drizzle-orm,DRIZZLE-019,Passed,src/actions/account-actions.ts,35,
-drizzle-orm,DRIZZLE-019,Passed,src/auth.ts,46,
-drizzle-orm,DRIZZLE-019,Passed,src/features/account/service.ts,62,
-drizzle-orm,DRIZZLE-019,Passed,src/features/account/service.ts,80,
-drizzle-orm,DRIZZLE-019,Passed,src/features/admin/service.ts,34,
-drizzle-orm,DRIZZLE-019,Passed,src/features/admin/service.ts,64,
-drizzle-orm,DRIZZLE-019,Passed,src/features/admin/service.ts,74,
-drizzle-orm,DRIZZLE-019,Passed,src/features/admin/service.ts,85,
-drizzle-orm,DRIZZLE-019,Passed,src/features/admin/service.ts,112,
-drizzle-orm,DRIZZLE-019,Passed,src/features/admin/service.ts,120,
-drizzle-orm,DRIZZLE-019,Passed,src/features/admin/service.ts,157,
-drizzle-orm,DRIZZLE-019,Passed,src/features/files/service.ts,88,
-drizzle-orm,DRIZZLE-019,Passed,src/features/files/service.ts,134,
-drizzle-orm,DRIZZLE-019,Passed,src/features/files/service.ts,140,
-drizzle-orm,DRIZZLE-019,Passed,src/features/projects/service.ts,88,
-drizzle-orm,DRIZZLE-019,Passed,src/features/projects/service.ts,118,
-drizzle-orm,DRIZZLE-019,Passed,src/features/projects/service.ts,207,
-drizzle-orm,DRIZZLE-019,Passed,src/features/projects/service.ts,225,
-drizzle-orm,DRIZZLE-019,Passed,src/features/projects/service.ts,247,
-drizzle-orm,DRIZZLE-019,Passed,src/features/projects/service.ts,265,
-drizzle-orm,DRIZZLE-019,Passed,src/features/projects/service.ts,280,
-drizzle-orm,DRIZZLE-019,Passed,src/features/repository/queries.ts,283,
 drizzle-orm,DRIZZLE-023,Passed,src/db/schema/approvals.ts,24,
 drizzle-orm,DRIZZLE-023,Passed,src/db/schema/documents.ts,15,
 drizzle-orm,DRIZZLE-023,Passed,src/db/schema/project-members.ts,18,
@@ -431,14 +410,15 @@ drizzle-orm,DRIZZLE-024,Open,src/db/schema/projects.ts,26,Unresolved argument of
 drizzle-orm,DRIZZLE-024,Passed,src/db/schema/revisions.ts,31,
 drizzle-orm,DRIZZLE-024,Open,src/db/schema/technologies.ts,9,Unresolved argument of drizzle-orm/mysql-core#mysqlEnum
 drizzle-orm,DRIZZLE-024,Open,src/db/schema/users.ts,19,Unresolved argument of drizzle-orm/mysql-core#mysqlEnum
-mysql2,MYSQL2-002,Open,src/db/index.ts,17,Cannot verify mysql2/promise#default.createPool ssl
+mysql2,MYSQL2-002,Open,src/db/index.ts,17,A condition decides whether mysql2/promise#default.createPool runs
 mysql2,MYSQL2-002,Passed,src/db/reset.ts,11,
 mysql2,MYSQL2-002,Passed,src/db/seed.ts,42,
-mysql2,MYSQL2-003,Open,src/db/index.ts,17,Cannot verify mysql2/promise#default.createPool maxPreparedStatements
+mysql2,MYSQL2-003,Open,src/db/index.ts,17,A condition decides whether mysql2/promise#default.createPool runs
 mysql2,MYSQL2-003,Open,src/db/reset.ts,11,Cannot verify mysql2/promise#default.createConnection maxPreparedStatements
 mysql2,MYSQL2-003,Open,src/db/seed.ts,42,Cannot verify mysql2/promise#default.createPool maxPreparedStatements
 mysql2,MYSQL2-004,Passed,src/db/reset.ts,12,
 mysql2,MYSQL2-004,Passed,src/db/reset.ts,13,
+mysql2,MYSQL2-004,Open,src/db/reset.ts,14,Unresolved argument of mysql2/promise#default.createConnection
 mysql2,MYSQL2-004,Passed,src/db/reset.ts,15,
 mysql2,MYSQL2-006,Passed,src/db/reset.ts,12,
 mysql2,MYSQL2-006,Passed,src/db/reset.ts,13,
@@ -2451,5 +2431,3 @@ zod,ZOD-056,Passed,src/lib/validation/project.ts,78,
 zod,ZOD-056,Passed,src/lib/validation/project.ts,79,
 zod,ZOD-056,Passed,src/lib/validation/project.ts,90,
 zod,ZOD-056,Passed,src/lib/validation/review.ts,12,
-drizzle-orm,DRIZZLE-008,Failed,,,location withheld
-mysql2,MYSQL2-004,Failed,,,location withheld

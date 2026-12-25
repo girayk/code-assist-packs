@@ -6,8 +6,8 @@ The scan reported no problems. 394 of the 745 checks stayed open.
 |---|---|
 | Project | [catena-labs/web-identity-schemas](https://github.com/catena-labs/web-identity-schemas) |
 | Commit | [`508152c`](https://github.com/catena-labs/web-identity-schemas/tree/508152cb6d4c6c158fdb9286914fd845bcb92c6a) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 98 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 394 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 389 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 5 | It is added in a way that the source does not show completely. |
 | **Total** | **394** | |
 
 To see all 394 open checks, filter [catena-labs__web-identity-schemas.csv](catena-labs__web-identity-schemas.csv) by the outcome `Open`.
@@ -90,7 +91,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/catena-labs/web-identity-schemas.git

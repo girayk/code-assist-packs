@@ -6,8 +6,8 @@ The scan reported no problems. 1 of the 6 checks stayed open.
 |---|---|
 | Project | [KazeTachinuu/gladia-to-obs](https://github.com/KazeTachinuu/gladia-to-obs), "Live transcription overlay for OBS/VMix with Gladia API" |
 | Commit | [`1f1d585`](https://github.com/KazeTachinuu/gladia-to-obs/tree/1f1d585e7a9bf96ee24a5e04b43ac10161c32fda) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 40 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -86,7 +86,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/KazeTachinuu/gladia-to-obs.git

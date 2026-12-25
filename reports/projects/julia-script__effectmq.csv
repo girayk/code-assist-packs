@@ -135,11 +135,11 @@ next,NEXT-RSC-001,Open,apps/docs/components/mdx.tsx,1,
 next,NEXT-RSC-001,Open,apps/docs/lib/layout.shared.tsx,1,
 next,NEXT-RSC-001,Open,apps/docs/lib/source.ts,1,
 next,NEXT-RUNTIME-001,Not applicable,apps/docs/app/api/search/route.ts,4,
-next,NEXT-RUNTIME-002,Open,apps/docs/app/api/search/route.ts,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,apps/docs/app/docs/[[...slug]]/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,apps/docs/app/docs/layout.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,apps/docs/app/layout.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,apps/docs/app/page.tsx,1,Unresolved file contract
+next,NEXT-RUNTIME-002,Open,apps/docs/app/api/search/route.ts,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,apps/docs/app/docs/[[...slug]]/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,apps/docs/app/docs/layout.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,apps/docs/app/layout.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,apps/docs/app/page.tsx,1,Unresolved configuration field cacheComponents
 next,NEXT-SCRIPT-001,Not applicable,apps/docs/app/docs/[[...slug]]/page.tsx,1,
 next,NEXT-SCRIPT-001,Not applicable,apps/docs/app/docs/layout.tsx,1,
 next,NEXT-SCRIPT-001,Not applicable,apps/docs/app/page.tsx,1,
@@ -154,13 +154,13 @@ react,REACT-018,Passed,apps/docs/components/landing/install-command.tsx,12,
 react,REACT-018,Passed,apps/docs/components/landing/lifecycle-canvas.tsx,37,
 react,REACT-018,Passed,apps/docs/components/landing/sem-canvas.tsx,36,
 redis,REDIS-001,Passed,package.json,1,
-redis,REDIS-002,Open,src/NodeRedisPool.ts,268,"Cannot verify redis#createClientPool unstableResp3, unstableResp3Modules"
-redis,REDIS-002,Open,src/NodeRedisPool.ts,276,"Cannot verify redis#createSentinel unstableResp3, unstableResp3Modules"
-redis,REDIS-002,Open,src/NodeRedisPool.ts,473,"Cannot verify redis#createSentinel unstableResp3, unstableResp3Modules"
+redis,REDIS-002,Open,src/NodeRedisPool.ts,268,A condition decides whether redis#createClientPool runs
+redis,REDIS-002,Open,src/NodeRedisPool.ts,276,A condition decides whether redis#createSentinel runs
+redis,REDIS-002,Open,src/NodeRedisPool.ts,473,A condition decides whether redis#createSentinel runs
 redis,REDIS-002,Open,src/NodeRedisPool.ts,476,"Cannot verify redis#createClient unstableResp3, unstableResp3Modules"
 redis,REDIS-003,Open,src/NodeRedisPool.ts,476,Cannot verify redis#createClient RESP
-redis,REDIS-005,Open,src/NodeRedisPool.ts,276,Cannot verify redis#createSentinel RESP
-redis,REDIS-005,Open,src/NodeRedisPool.ts,473,Cannot verify redis#createSentinel RESP
+redis,REDIS-005,Open,src/NodeRedisPool.ts,276,A condition decides whether redis#createSentinel runs
+redis,REDIS-005,Open,src/NodeRedisPool.ts,473,A condition decides whether redis#createSentinel runs
 redis,REDIS-006,Open,src/NodeRedisPool.ts,476,Cannot verify redis#createClient RESP
 redis,REDIS-007,Open,src/NodeRedisPool.ts,476,Cannot verify redis#createClient emitInvalidate
 redis,REDIS-008,Open,src/NodeRedisPool.ts,476,Cannot verify redis#createClient RESP

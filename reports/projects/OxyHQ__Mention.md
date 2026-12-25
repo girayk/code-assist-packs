@@ -1,13 +1,13 @@
 # OxyHQ/Mention
 
-The scan reported 14 warnings. Nobody has reviewed the warnings yet.
+The scan reported no problems. 570 of the 17,152 checks stayed open.
 
 | | |
 |---|---|
 | Project | [OxyHQ/Mention](https://github.com/OxyHQ/Mention), "Mention frontend, backend, shared contracts, and MCP server" |
 | Commit | [`d1077ec`](https://github.com/OxyHQ/Mention/tree/d1077ec61d851117e8b05168164b704d6d579f1f) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 2,467 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -16,32 +16,15 @@ Code Assist made 17,152 checks. A check is one rule applied to one place in the 
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 14 | Code Assist found that the code breaks the rule |
-| Passed | 16,210 | The code follows the rule |
-| Open | 739 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 189 | The rule does not concern this place or the installed version |
+| Failed | 0 | Code Assist found that the code breaks the rule |
+| Passed | 16,211 | The code follows the rule |
+| Open | 570 | The source does not show enough to decide, so nothing is reported |
+| Not applicable | 371 | The rule does not concern this place or the installed version |
 | **Total** | **17,152** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
 Every check is listed in [OxyHQ__Mention.csv.gz](OxyHQ__Mention.csv.gz). Some rows look the same, because a rule can make several checks on one line, for example one per argument.
-
-## Findings
-
-### 1. Warning: `DRIZZLE-008`, 14 places
-
-| | |
-|---|---|
-| Rule | `DRIZZLE-008` ([source](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L508-L513)) |
-| Severity | Warning |
-| Library | `drizzle-orm` 0.45.4 |
-| Review | Not reviewed |
-
-**Problem.** sql.raw() embeds the string verbatim, so interpolated values bypass parameter binding.
-
-**Fix.** Use sql`...` with bound parameters or sql.placeholder() instead of interpolating values into sql.raw().
-
-**Locations.** Withheld, because this kind of warning can point to a security weakness. It does not prove one.
 
 ## Open checks
 
@@ -49,10 +32,11 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 739 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| **Total** | **739** | |
+| A value cannot be read with certainty | 457 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 113 | It is added in a way that the source does not show completely. |
+| **Total** | **570** | |
 
-To see all 739 open checks, filter [OxyHQ__Mention.csv.gz](OxyHQ__Mention.csv.gz) by the outcome `Open`.
+To see all 570 open checks, filter [OxyHQ__Mention.csv.gz](OxyHQ__Mention.csv.gz) by the outcome `Open`.
 
 ## Results by library
 
@@ -64,14 +48,14 @@ The following table lists the libraries in this project that have a rule pack.
 | `vitest` | 5.1.2 | 0 | 4,712 | 1 | 0 |
 | `express` | 5.3.0 | 0 | 1,025 | 450 | 144 |
 | `zod` | 4.6.7 | 0 | 1,174 | 5 | 18 |
-| `drizzle-orm` | 0.45.4 | 14 | 220 | 245 | 0 |
+| `drizzle-orm` | 0.45.4 | 0 | 221 | 76 | 182 |
 | `jsonwebtoken` | 9.0.3 | 0 | 52 | 0 | 4 |
 | `redis` | 6.4.0 | 0 | 10 | 10 | 20 |
 | `bullmq` | 6.7.15 | 0 | 21 | 1 | 0 |
 | `pino` | 10.4.0 | 0 | 3 | 1 | 3 |
 | `socket.io` | 4.8.4 | 0 | 0 | 5 | 0 |
 | `helmet` | 9.0.0 | 0 | 0 | 0 | 0 |
-| **Total** | | **14** | **16,210** | **739** | **189** |
+| **Total** | | **0** | **16,211** | **570** | **371** |
 
 <details>
 <summary>Results by rule (64 rules)</summary>
@@ -82,7 +66,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`BULLMQ-003`](https://github.com/taskforcesh/bullmq/blob/ee008a781fbed509c7ae3392f196eff5acde1b1a/src/classes/queue-base.ts#L90-L92) | 0 | 10 | 1 | 0 |
 | [`DRIZZLE-001`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/table.ts#L96-L106) | 0 | 195 | 0 | 0 |
 | [`DRIZZLE-005`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L528-L537) | 0 | 1 | 24 | 0 |
-| [`DRIZZLE-008`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L508-L513) | 14 | 24 | 221 | 0 |
+| [`DRIZZLE-008`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L508-L513) | 0 | 25 | 52 | 182 |
 | [`EXPRESS-005`](https://github.com/expressjs/express/blob/cf6722bf89a86905281d9160b6482e08166b5ef0/lib/application.js#L210-L214) | 0 | 229 | 162 | 12 |
 | [`EXPRESS-007`](https://github.com/expressjs/express/blob/cf6722bf89a86905281d9160b6482e08166b5ef0/lib/response.js#L65-L77) | 0 | 321 | 123 | 0 |
 | [`EXPRESS-010`](https://github.com/expressjs/express/blob/cf6722bf89a86905281d9160b6482e08166b5ef0/lib/utils.js#L130-L152) | 0 | 0 | 0 | 7 |
@@ -160,7 +144,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/OxyHQ/Mention.git

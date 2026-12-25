@@ -6,8 +6,8 @@ The scan reported no problems. 1,082 of the 9,382 checks stayed open.
 |---|---|
 | Project | [HitaBeeDev/shelfWise](https://github.com/HitaBeeDev/shelfWise) |
 | Commit | [`90699ab`](https://github.com/HitaBeeDev/shelfWise/tree/90699ab064a52b3cf3f17976892218f9784a790f) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 3,233 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -34,11 +34,11 @@ The following table groups the open checks by the reason that Code Assist record
 |---|---:|---|
 | No separate reason recorded | 622 | Usually a project-wide gap, listed below, keeps these checks open. |
 | The code may not run | 164 | It depends on a condition that the source does not settle. |
-| A value cannot be read with certainty | 161 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| An export or result cannot be read | 67 | Another function builds it. |
-| A module or registration cannot be read | 48 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 159 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A configuration value cannot be read | 64 | For example, a function builds the configuration. |
+| A module or registration cannot be read | 49 | It is added in a way that the source does not show completely. |
+| An export or result cannot be read | 11 | Another function builds it. |
 | The rendered output cannot be read | 10 | It comes from other components or from a condition. |
-| A configuration value cannot be read | 7 | For example, a function builds the configuration. |
 | The call cannot be followed | 3 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
 | **Total** | **1,082** | |
 
@@ -288,7 +288,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/HitaBeeDev/shelfWise.git

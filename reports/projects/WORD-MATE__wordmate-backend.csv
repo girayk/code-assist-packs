@@ -201,22 +201,22 @@ drizzle-orm,DRIZZLE-024,Not applicable,src/infra/db/schema/xp.ts,23,
 drizzle-orm,DRIZZLE-024,Not applicable,src/infra/db/schema/xp.ts,27,
 ioredis,IOREDIS-004,Passed,package.json,1,
 ioredis,IOREDIS-009,Open,src/infra/valkey/valkey.module.ts,19,Cannot verify ioredis#Redis protocol
-ioredis,IOREDIS-009,Open,src/load-users.ts,80,Cannot verify ioredis#Redis protocol
+ioredis,IOREDIS-009,Open,src/load-users.ts,80,A condition decides whether ioredis#Redis runs
 ioredis,IOREDIS-009,Open,src/ranking-rebuild.ts,15,Cannot verify ioredis#Redis protocol
 ioredis,IOREDIS-010,Open,src/infra/valkey/valkey.module.ts,19,Cannot verify ioredis#Redis sentinels
-ioredis,IOREDIS-010,Open,src/load-users.ts,80,Cannot verify ioredis#Redis sentinels
+ioredis,IOREDIS-010,Open,src/load-users.ts,80,A condition decides whether ioredis#Redis runs
 ioredis,IOREDIS-010,Open,src/ranking-rebuild.ts,15,Cannot verify ioredis#Redis sentinels
 ioredis,IOREDIS-011,Open,src/infra/valkey/valkey.module.ts,19,Cannot verify ioredis#Redis name
-ioredis,IOREDIS-011,Open,src/load-users.ts,80,Cannot verify ioredis#Redis name
+ioredis,IOREDIS-011,Open,src/load-users.ts,80,A condition decides whether ioredis#Redis runs
 ioredis,IOREDIS-011,Not applicable,src/ranking-rebuild.ts,15,
 ioredis,IOREDIS-016,Open,src/infra/valkey/valkey.module.ts,19,Cannot verify ioredis#Redis retryStrategy
-ioredis,IOREDIS-016,Open,src/load-users.ts,80,Cannot verify ioredis#Redis retryStrategy
+ioredis,IOREDIS-016,Open,src/load-users.ts,80,A condition decides whether ioredis#Redis runs
 ioredis,IOREDIS-016,Open,src/ranking-rebuild.ts,15,Cannot verify ioredis#Redis retryStrategy
 ioredis,IOREDIS-017,Open,src/infra/valkey/valkey.module.ts,19,Cannot verify ioredis#Redis maxRetriesPerRequest
-ioredis,IOREDIS-017,Open,src/load-users.ts,80,Cannot verify ioredis#Redis maxRetriesPerRequest
+ioredis,IOREDIS-017,Open,src/load-users.ts,80,A condition decides whether ioredis#Redis runs
 ioredis,IOREDIS-017,Open,src/ranking-rebuild.ts,15,Cannot verify ioredis#Redis maxRetriesPerRequest
 ioredis,IOREDIS-019,Open,src/infra/valkey/valkey.module.ts,19,Cannot verify ioredis#Redis himportFieldsets
-ioredis,IOREDIS-019,Open,src/load-users.ts,80,Cannot verify ioredis#Redis himportFieldsets
+ioredis,IOREDIS-019,Open,src/load-users.ts,80,A condition decides whether ioredis#Redis runs
 ioredis,IOREDIS-019,Open,src/ranking-rebuild.ts,15,Cannot verify ioredis#Redis himportFieldsets
 jose,JOSE-011,Passed,src/common/auth/access-token.service.spec.ts,35,
 jose,JOSE-011,Passed,src/common/auth/access-token.service.ts,38,

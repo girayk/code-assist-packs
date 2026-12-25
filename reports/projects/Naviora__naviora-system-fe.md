@@ -6,8 +6,8 @@ The scan reported no problems. 268 of the 3,851 checks stayed open.
 |---|---|
 | Project | [Naviora/naviora-system-fe](https://github.com/Naviora/naviora-system-fe) |
 | Commit | [`1f5f198`](https://github.com/Naviora/naviora-system-fe/tree/1f5f198eb993879305692ec71e6d367a2145229a) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 317 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 266 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 253 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 13 | It is added in a way that the source does not show completely. |
 | An export or result cannot be read | 2 | Another function builds it. |
 | **Total** | **268** | |
 
@@ -41,16 +42,16 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `DATEFNS-008` | [components/principal/classes/class-form.tsx:231](https://github.com/Naviora/naviora-system-fe/blob/1f5f198eb993879305692ec71e6d367a2145229a/components/principal/classes/class-form.tsx#L231) | Unresolved argument of date-fns#format |
-| 2 | `DATEFNS-008` | [components/principal/classes/class-form.tsx:265](https://github.com/Naviora/naviora-system-fe/blob/1f5f198eb993879305692ec71e6d367a2145229a/components/principal/classes/class-form.tsx#L265) | Unresolved argument of date-fns#format |
-| 3 | `DATEFNS-008` | [components/principal/classes/class-form.tsx:318](https://github.com/Naviora/naviora-system-fe/blob/1f5f198eb993879305692ec71e6d367a2145229a/components/principal/classes/class-form.tsx#L318) | Unresolved argument of date-fns#format |
-| 4 | `DATEFNS-008` | [components/principal/classes/class-form.tsx:319](https://github.com/Naviora/naviora-system-fe/blob/1f5f198eb993879305692ec71e6d367a2145229a/components/principal/classes/class-form.tsx#L319) | Unresolved argument of date-fns#format |
-| 5 | `DATEFNS-008` | [components/principal/classes/class-form.tsx:385](https://github.com/Naviora/naviora-system-fe/blob/1f5f198eb993879305692ec71e6d367a2145229a/components/principal/classes/class-form.tsx#L385) | Unresolved argument of date-fns#format |
-| 6 | `DATEFNS-008` | [components/principal/classes/class-form.tsx:419](https://github.com/Naviora/naviora-system-fe/blob/1f5f198eb993879305692ec71e6d367a2145229a/components/principal/classes/class-form.tsx#L419) | Unresolved argument of date-fns#format |
-| 7 | `DATEFNS-008` | [components/principal/exams/edit-entry-test-modal.tsx:60](https://github.com/Naviora/naviora-system-fe/blob/1f5f198eb993879305692ec71e6d367a2145229a/components/principal/exams/edit-entry-test-modal.tsx#L60) | Unresolved argument of date-fns#format |
-| 8 | `DATEFNS-008` | [components/principal/exams/edit-entry-test-modal.tsx:61](https://github.com/Naviora/naviora-system-fe/blob/1f5f198eb993879305692ec71e6d367a2145229a/components/principal/exams/edit-entry-test-modal.tsx#L61) | Unresolved argument of date-fns#format |
-| 9 | `DATEFNS-008` | [components/principal/exams/edit-final-exam-modal.tsx:46](https://github.com/Naviora/naviora-system-fe/blob/1f5f198eb993879305692ec71e6d367a2145229a/components/principal/exams/edit-final-exam-modal.tsx#L46) | Unresolved argument of date-fns#format |
-| 10 | `DATEFNS-008` | [components/principal/exams/edit-final-exam-modal.tsx:47](https://github.com/Naviora/naviora-system-fe/blob/1f5f198eb993879305692ec71e6d367a2145229a/components/principal/exams/edit-final-exam-modal.tsx#L47) | Unresolved argument of date-fns#format |
+| 1 | `DATEFNS-008` | [components/principal/classes/class-form.tsx:231](https://github.com/Naviora/naviora-system-fe/blob/1f5f198eb993879305692ec71e6d367a2145229a/components/principal/classes/class-form.tsx#L231) | A condition decides whether date-fns#format runs |
+| 2 | `DATEFNS-008` | [components/principal/classes/class-form.tsx:265](https://github.com/Naviora/naviora-system-fe/blob/1f5f198eb993879305692ec71e6d367a2145229a/components/principal/classes/class-form.tsx#L265) | A condition decides whether date-fns#format runs |
+| 3 | `DATEFNS-008` | [components/principal/classes/class-form.tsx:318](https://github.com/Naviora/naviora-system-fe/blob/1f5f198eb993879305692ec71e6d367a2145229a/components/principal/classes/class-form.tsx#L318) | A condition decides whether date-fns#format runs |
+| 4 | `DATEFNS-008` | [components/principal/classes/class-form.tsx:319](https://github.com/Naviora/naviora-system-fe/blob/1f5f198eb993879305692ec71e6d367a2145229a/components/principal/classes/class-form.tsx#L319) | A condition decides whether date-fns#format runs |
+| 5 | `DATEFNS-008` | [components/principal/classes/class-form.tsx:385](https://github.com/Naviora/naviora-system-fe/blob/1f5f198eb993879305692ec71e6d367a2145229a/components/principal/classes/class-form.tsx#L385) | A condition decides whether date-fns#format runs |
+| 6 | `DATEFNS-008` | [components/principal/classes/class-form.tsx:419](https://github.com/Naviora/naviora-system-fe/blob/1f5f198eb993879305692ec71e6d367a2145229a/components/principal/classes/class-form.tsx#L419) | A condition decides whether date-fns#format runs |
+| 7 | `DATEFNS-008` | [components/principal/exams/edit-entry-test-modal.tsx:60](https://github.com/Naviora/naviora-system-fe/blob/1f5f198eb993879305692ec71e6d367a2145229a/components/principal/exams/edit-entry-test-modal.tsx#L60) | A condition decides whether date-fns#format runs |
+| 8 | `DATEFNS-008` | [components/principal/exams/edit-entry-test-modal.tsx:61](https://github.com/Naviora/naviora-system-fe/blob/1f5f198eb993879305692ec71e6d367a2145229a/components/principal/exams/edit-entry-test-modal.tsx#L61) | A condition decides whether date-fns#format runs |
+| 9 | `DATEFNS-008` | [components/principal/exams/edit-final-exam-modal.tsx:46](https://github.com/Naviora/naviora-system-fe/blob/1f5f198eb993879305692ec71e6d367a2145229a/components/principal/exams/edit-final-exam-modal.tsx#L46) | A condition decides whether date-fns#format runs |
+| 10 | `DATEFNS-008` | [components/principal/exams/edit-final-exam-modal.tsx:47](https://github.com/Naviora/naviora-system-fe/blob/1f5f198eb993879305692ec71e6d367a2145229a/components/principal/exams/edit-final-exam-modal.tsx#L47) | A condition decides whether date-fns#format runs |
 | 11 | `DATEFNS-008` | [components/principal/exams/entry-test-detail-page.tsx:142](https://github.com/Naviora/naviora-system-fe/blob/1f5f198eb993879305692ec71e6d367a2145229a/components/principal/exams/entry-test-detail-page.tsx#L142) | Unresolved argument of date-fns#format |
 | 12 | `DATEFNS-008` | [components/principal/exams/entry-test-detail-page.tsx:148](https://github.com/Naviora/naviora-system-fe/blob/1f5f198eb993879305692ec71e6d367a2145229a/components/principal/exams/entry-test-detail-page.tsx#L148) | Unresolved argument of date-fns#format |
 | 13 | `DATEFNS-008` | [components/principal/exams/exams-columns.tsx:65](https://github.com/Naviora/naviora-system-fe/blob/1f5f198eb993879305692ec71e6d367a2145229a/components/principal/exams/exams-columns.tsx#L65) | Unresolved argument of date-fns#format |
@@ -60,8 +61,8 @@ The following table groups the open checks by the reason that Code Assist record
 | 17 | `DATEFNS-008` | [components/principal/exams/final-exam-detail-page.tsx:148](https://github.com/Naviora/naviora-system-fe/blob/1f5f198eb993879305692ec71e6d367a2145229a/components/principal/exams/final-exam-detail-page.tsx#L148) | Unresolved argument of date-fns#format |
 | 18 | `DATEFNS-008` | [components/principal/exams/student-grades-columns.tsx:84](https://github.com/Naviora/naviora-system-fe/blob/1f5f198eb993879305692ec71e6d367a2145229a/components/principal/exams/student-grades-columns.tsx#L84) | Unresolved argument of date-fns#format |
 | 19 | `DATEFNS-008` | [components/student/final-exams/columns.tsx:88](https://github.com/Naviora/naviora-system-fe/blob/1f5f198eb993879305692ec71e6d367a2145229a/components/student/final-exams/columns.tsx#L88) | Unresolved argument of date-fns#format |
-| 20 | `DATEFNS-008` | [components/student/modules/detail/lesson-content-viewer.tsx:280](https://github.com/Naviora/naviora-system-fe/blob/1f5f198eb993879305692ec71e6d367a2145229a/components/student/modules/detail/lesson-content-viewer.tsx#L280) | Unresolved argument of date-fns#format |
-| 21 | `DATEFNS-008` | [components/ui/date-picker.tsx:70](https://github.com/Naviora/naviora-system-fe/blob/1f5f198eb993879305692ec71e6d367a2145229a/components/ui/date-picker.tsx#L70) | Unresolved argument of date-fns#format |
+| 20 | `DATEFNS-008` | [components/student/modules/detail/lesson-content-viewer.tsx:280](https://github.com/Naviora/naviora-system-fe/blob/1f5f198eb993879305692ec71e6d367a2145229a/components/student/modules/detail/lesson-content-viewer.tsx#L280) | A condition decides whether date-fns#format runs |
+| 21 | `DATEFNS-008` | [components/ui/date-picker.tsx:70](https://github.com/Naviora/naviora-system-fe/blob/1f5f198eb993879305692ec71e6d367a2145229a/components/ui/date-picker.tsx#L70) | A condition decides whether date-fns#format runs |
 | 22 | `DATEFNS-008` | [components/ui/full-calendar.tsx:308](https://github.com/Naviora/naviora-system-fe/blob/1f5f198eb993879305692ec71e6d367a2145229a/components/ui/full-calendar.tsx#L308) | Unresolved argument of date-fns#format |
 | 23 | `DATEFNS-008` | [components/ui/full-calendar.tsx:315](https://github.com/Naviora/naviora-system-fe/blob/1f5f198eb993879305692ec71e6d367a2145229a/components/ui/full-calendar.tsx#L315) | Unresolved argument of date-fns#format |
 | 24 | `DATEFNS-008` | [components/ui/full-calendar.tsx:392](https://github.com/Naviora/naviora-system-fe/blob/1f5f198eb993879305692ec71e6d367a2145229a/components/ui/full-calendar.tsx#L392) | Unresolved argument of date-fns#format |
@@ -75,7 +76,7 @@ The following table groups the open checks by the reason that Code Assist record
 | 32 | `DATEFNS-010` | [components/common/day-streak.tsx:27](https://github.com/Naviora/naviora-system-fe/blob/1f5f198eb993879305692ec71e6d367a2145229a/components/common/day-streak.tsx#L27) | Unresolved argument of date-fns#addDays |
 | 33 | `DATEFNS-010` | [components/ui/full-calendar.tsx:277](https://github.com/Naviora/naviora-system-fe/blob/1f5f198eb993879305692ec71e6d367a2145229a/components/ui/full-calendar.tsx#L277) | Unresolved argument of date-fns#addDays |
 | 34 | `DATEFNS-010` | [components/ui/full-calendar.tsx:288](https://github.com/Naviora/naviora-system-fe/blob/1f5f198eb993879305692ec71e6d367a2145229a/components/ui/full-calendar.tsx#L288) | Unresolved argument of date-fns#addDays |
-| 35 | `DATEFNS-010` | [components/ui/full-calendar.tsx:556](https://github.com/Naviora/naviora-system-fe/blob/1f5f198eb993879305692ec71e6d367a2145229a/components/ui/full-calendar.tsx#L556) | Unresolved argument of date-fns#addDays |
+| 35 | `DATEFNS-010` | [components/ui/full-calendar.tsx:556](https://github.com/Naviora/naviora-system-fe/blob/1f5f198eb993879305692ec71e6d367a2145229a/components/ui/full-calendar.tsx#L556) | A condition decides whether date-fns#addDays runs |
 | 36 | `DATEFNS-010` | [components/ui/full-calendar.tsx:711](https://github.com/Naviora/naviora-system-fe/blob/1f5f198eb993879305692ec71e6d367a2145229a/components/ui/full-calendar.tsx#L711) | Unresolved argument of date-fns#addDays |
 | 37 | `NEXT-HANDLER-001` | [app/api/auth/session/route.ts:6](https://github.com/Naviora/naviora-system-fe/blob/1f5f198eb993879305692ec71e6d367a2145229a/app/api/auth/session/route.ts#L6) | Unresolved result flow for POST |
 | 38 | `NEXT-HANDLER-001` | [app/api/auth/session/route.ts:48](https://github.com/Naviora/naviora-system-fe/blob/1f5f198eb993879305692ec71e6d367a2145229a/app/api/auth/session/route.ts#L48) | Unresolved result flow for DELETE |
@@ -426,7 +427,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Naviora/naviora-system-fe.git

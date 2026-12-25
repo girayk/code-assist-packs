@@ -6,8 +6,8 @@ The scan reported no problems. 56 of the 537 checks stayed open.
 |---|---|
 | Project | [bknd-io/bknd](https://github.com/bknd-io/bknd) |
 | Commit | [`083b696`](https://github.com/bknd-io/bknd/tree/083b696df7f78bfde7eb88b6c089338054d16907) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 865 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -17,9 +17,9 @@ Code Assist made 537 checks. A check is one rule applied to one place in the cod
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
-| Passed | 314 | The code follows the rule |
+| Passed | 313 | The code follows the rule |
 | Open | 56 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 167 | The rule does not concern this place or the installed version |
+| Not applicable | 168 | The rule does not concern this place or the installed version |
 | **Total** | **537** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
@@ -33,8 +33,9 @@ The following table groups the open checks by the reason that Code Assist record
 | Cause | Checks | Explanation |
 |---|---:|---|
 | No separate reason recorded | 26 | Usually a project-wide gap, listed below, keeps these checks open. |
-| A value cannot be read with certainty | 18 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 14 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | A configuration value cannot be read | 6 | For example, a function builds the configuration. |
+| A module or registration cannot be read | 4 | It is added in a way that the source does not show completely. |
 | An export or result cannot be read | 4 | Another function builds it. |
 | The rendered output cannot be read | 2 | It comes from other components or from a condition. |
 | **Total** | **56** | |
@@ -61,7 +62,7 @@ The scan also recorded these project-wide gaps:
 | 1 | `KYSELY-002` | [app/src/data/connection/postgres/PgPostgresConnection.ts:15](https://github.com/bknd-io/bknd/blob/083b696df7f78bfde7eb88b6c089338054d16907/app/src/data/connection/postgres/PgPostgresConnection.ts#L15) | Cannot verify kysely#Kysely dialect |
 | 2 | `KYSELY-002` | [app/src/data/connection/postgres/PostgresJsConnection.ts:11](https://github.com/bknd-io/bknd/blob/083b696df7f78bfde7eb88b6c089338054d16907/app/src/data/connection/postgres/PostgresJsConnection.ts#L11) | Cannot verify kysely#Kysely dialect |
 | 3 | `KYSELY-002` | [app/src/data/connection/postgres/custom.ts:35](https://github.com/bknd-io/bknd/blob/083b696df7f78bfde7eb88b6c089338054d16907/app/src/data/connection/postgres/custom.ts#L35) | Cannot verify kysely#Kysely dialect |
-| 4 | `KYSELY-002` | [app/src/data/connection/sqlite/SqliteConnection.ts:41](https://github.com/bknd-io/bknd/blob/083b696df7f78bfde7eb88b6c089338054d16907/app/src/data/connection/sqlite/SqliteConnection.ts#L41) | Cannot verify kysely#Kysely dialect |
+| 4 | `KYSELY-002` | [app/src/data/connection/sqlite/SqliteConnection.ts:41](https://github.com/bknd-io/bknd/blob/083b696df7f78bfde7eb88b6c089338054d16907/app/src/data/connection/sqlite/SqliteConnection.ts#L41) | A condition decides whether kysely#Kysely runs |
 | 5 | `KYSELY-003` | [app/src/data/connection/sqlite/SqliteIntrospector.ts:64](https://github.com/bknd-io/bknd/blob/083b696df7f78bfde7eb88b6c089338054d16907/app/src/data/connection/sqlite/SqliteIntrospector.ts#L64) | Unresolved argument of kysely#sql.raw |
 | 6 | `NEXT-APP-001` | [docs/app/\[\[...slug\]\]/page.tsx:1](https://github.com/bknd-io/bknd/blob/083b696df7f78bfde7eb88b6c089338054d16907/docs/app/%5B%5B...slug%5D%5D/page.tsx#L1) | - |
 | 7 | `NEXT-APP-001` | [docs/app/api/search/route.ts:1](https://github.com/bknd-io/bknd/blob/083b696df7f78bfde7eb88b6c089338054d16907/docs/app/api/search/route.ts#L1) | - |
@@ -101,11 +102,11 @@ The scan also recorded these project-wide gaps:
 | 41 | `NEXT-RSC-001` | [docs/mdx-components.tsx:1](https://github.com/bknd-io/bknd/blob/083b696df7f78bfde7eb88b6c089338054d16907/docs/mdx-components.tsx#L1) | - |
 | 42 | `NEXT-TARGET-001` | [docs/next.config.mjs:1](https://github.com/bknd-io/bknd/blob/083b696df7f78bfde7eb88b6c089338054d16907/docs/next.config.mjs#L1) | Unresolved configuration field target |
 | 43 | `NEXT-WORKSPACE-001` | [docs/next.config.mjs:1](https://github.com/bknd-io/bknd/blob/083b696df7f78bfde7eb88b6c089338054d16907/docs/next.config.mjs#L1) | Unresolved configuration field transpilePackages |
-| 44 | `REACT-001` | [docs/lib/source.ts:33](https://github.com/bknd-io/bknd/blob/083b696df7f78bfde7eb88b6c089338054d16907/docs/lib/source.ts#L33) | Unresolved argument of react#createElement |
-| 45 | `REACT-002` | [app/src/ui/components/form/json-schema-form/FieldWrapper.tsx:93](https://github.com/bknd-io/bknd/blob/083b696df7f78bfde7eb88b6c089338054d16907/app/src/ui/components/form/json-schema-form/FieldWrapper.tsx#L93) | Unresolved argument of react#cloneElement |
+| 44 | `REACT-001` | [docs/lib/source.ts:33](https://github.com/bknd-io/bknd/blob/083b696df7f78bfde7eb88b6c089338054d16907/docs/lib/source.ts#L33) | A condition decides whether react#createElement runs |
+| 45 | `REACT-002` | [app/src/ui/components/form/json-schema-form/FieldWrapper.tsx:93](https://github.com/bknd-io/bknd/blob/083b696df7f78bfde7eb88b6c089338054d16907/app/src/ui/components/form/json-schema-form/FieldWrapper.tsx#L93) | A condition decides whether react#cloneElement runs |
 | 46 | `REACT-002` | [app/src/ui/components/overlay/Dropdown.tsx:165](https://github.com/bknd-io/bknd/blob/083b696df7f78bfde7eb88b6c089338054d16907/app/src/ui/components/overlay/Dropdown.tsx#L165) | Unresolved argument of react#cloneElement |
 | 47 | `REACT-002` | [app/src/ui/components/overlay/Popover.tsx:45](https://github.com/bknd-io/bknd/blob/083b696df7f78bfde7eb88b6c089338054d16907/app/src/ui/components/overlay/Popover.tsx#L45) | Unresolved argument of react#cloneElement |
-| 48 | `REACT-007` | [app/src/ui/routes/index.tsx:22](https://github.com/bknd-io/bknd/blob/083b696df7f78bfde7eb88b6c089338054d16907/app/src/ui/routes/index.tsx#L22) | Unresolved argument of react#lazy |
+| 48 | `REACT-007` | [app/src/ui/routes/index.tsx:22](https://github.com/bknd-io/bknd/blob/083b696df7f78bfde7eb88b6c089338054d16907/app/src/ui/routes/index.tsx#L22) | A condition decides whether react#lazy runs |
 | 49 | `REACT-016` | [app/src/ui/layouts/AppShell/AppShell.tsx:131](https://github.com/bknd-io/bknd/blob/083b696df7f78bfde7eb88b6c089338054d16907/app/src/ui/layouts/AppShell/AppShell.tsx#L131) | Unresolved argument of react#useEffect |
 | 50 | `REACT-018` | [app/src/ui/components/form/json-schema-form/Form.tsx:302](https://github.com/bknd-io/bknd/blob/083b696df7f78bfde7eb88b6c089338054d16907/app/src/ui/components/form/json-schema-form/Form.tsx#L302) | Unresolved argument of react#useCallback |
 | 51 | `RHF-012` | [app/src/ui/components/form/hook-form-mantine/MantineNumberInput.tsx:22](https://github.com/bknd-io/bknd/blob/083b696df7f78bfde7eb88b6c089338054d16907/app/src/ui/components/form/hook-form-mantine/MantineNumberInput.tsx#L22) | Cannot verify react-hook-form#useController name |
@@ -130,7 +131,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `vitest` | 4.1.12 | 0 | 0 | 0 | 17 |
 | `hono` | 4.13.27 | 0 | 0 | 0 | 10 |
 | `kysely` | 0.29.9 | 0 | 4 | 5 | 0 |
-| `@vitejs/plugin-react` | 6.0.5 | 0 | 6 | 0 | 1 |
+| `@vitejs/plugin-react` | 6.0.5 | 0 | 5 | 0 | 2 |
 | `@tanstack/react-form` | 1.33.3 | 0 | 2 | 0 | 0 |
 | `@aws-sdk/client-s3` | 3.1104.0 | 0 | 1 | 0 | 0 |
 | `@testing-library/react` | 16.3.2 | 0 | 1 | 0 | 0 |
@@ -138,7 +139,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `react-dom` | 19.2.8, 19.3.1 | 0 | 1 | 0 | 0 |
 | `vite` | 8.4.4 | 0 | 1 | 0 | 0 |
 | `tailwindcss` | 4.3.3, 4.3.5 | 0 | 0 | 0 | 0 |
-| **Total** | | **0** | **314** | **56** | **167** |
+| **Total** | | **0** | **313** | **56** | **168** |
 
 <details>
 <summary>Results by rule (74 rules)</summary>
@@ -209,7 +210,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`VITE-REACT-002`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L117-L119) | 0 | 1 | 0 | 0 |
 | [`VITE-REACT-003`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L500-L501) | 0 | 1 | 0 | 0 |
 | [`VITE-REACT-004`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L233-L234) | 0 | 1 | 0 | 0 |
-| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 1 | 0 | 0 |
+| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 0 | 0 | 1 |
 | [`VITE-REACT-006`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L353-L361) | 0 | 1 | 0 | 0 |
 | [`VITE-REACT-007`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L118-L146) | 0 | 0 | 0 | 1 |
 | [`VITEST-002`](https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/packages/vitest/src/runtime/runner/hooks.ts#L74-L203) | 0 | 0 | 0 | 15 |
@@ -238,7 +239,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/bknd-io/bknd.git

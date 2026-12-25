@@ -1,13 +1,13 @@
 # i18next/next-i18next
 
-The scan reported 1 warning. Nobody has reviewed the warning yet.
+The scan reported no problems. 3 of the 229 checks stayed open.
 
 | | |
 |---|---|
 | Project | [i18next/next-i18next](https://github.com/i18next/next-i18next), "next-i18next brings i18next to Next.js: language in the address, Server and Client Components, and the translations handed from the server to the browser." |
 | Commit | [`687ec45`](https://github.com/i18next/next-i18next/tree/687ec454d8317d41d7af295facc897006620cf68) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 143 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -16,8 +16,8 @@ Code Assist made 229 checks. A check is one rule applied to one place in the cod
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 1 | Code Assist found that the code breaks the rule |
-| Passed | 103 | The code follows the rule |
+| Failed | 0 | Code Assist found that the code breaks the rule |
+| Passed | 104 | The code follows the rule |
 | Open | 3 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 122 | The rule does not concern this place or the installed version |
 | **Total** | **229** | |
@@ -25,28 +25,6 @@ Code Assist made 229 checks. A check is one rule applied to one place in the cod
 An open check is not a pass. There may or may not be a problem at that place.
 
 Every check is listed in [i18next__next-i18next.csv](i18next__next-i18next.csv). Some rows look the same, because a rule can make several checks on one line, for example one per argument.
-
-## Findings
-
-### 1. Warning: `I18NEXT-015`, 1 place
-
-| | |
-|---|---|
-| Rule | `I18NEXT-015` ([source](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L810-L814)) |
-| Severity | Warning |
-| Library | `i18next` 27.2.9 |
-| Review | Not reviewed |
-
-**Problem.** An instance from createInstance() has the same promise-returning init(), changeLanguage(), loadNamespaces(), loadLanguages() and reloadResources(); a bare call discards the promise.
-
-**Fix.** Await the call (or pass its callback) before reading translations from the instance.
-
-<details>
-<summary>The place</summary>
-
-- [src/appRouter/client.tsx:143](https://github.com/i18next/next-i18next/blob/687ec454d8317d41d7af295facc897006620cf68/src/appRouter/client.tsx#L143)
-
-</details>
 
 ## Open checks
 
@@ -78,9 +56,9 @@ The following table lists the libraries in this project that have a rule pack.
 | `next` | 16.4.6 | 0 | 0 | 0 | 94 |
 | `react` | 19.3.1 | 0 | 9 | 0 | 0 |
 | `react-i18next` | 18.0.3 | 0 | 2 | 3 | 0 |
-| `i18next` | 27.2.9 | 1 | 3 | 0 | 0 |
+| `i18next` | 27.2.9 | 0 | 4 | 0 | 0 |
 | `react-dom` | 19.3.1 | 0 | 0 | 0 | 0 |
-| **Total** | | **1** | **103** | **3** | **122** |
+| **Total** | | **0** | **104** | **3** | **122** |
 
 <details>
 <summary>Results by rule (17 rules)</summary>
@@ -88,7 +66,7 @@ The following table lists the libraries in this project that have a rule pack.
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
 | [`I18NEXT-006`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/package.json#L59-L61) | 0 | 1 | 0 | 0 |
-| [`I18NEXT-015`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L810-L814) | 1 | 2 | 0 | 0 |
+| [`I18NEXT-015`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L810-L814) | 0 | 3 | 0 | 0 |
 | [`NEXT-ACTION-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/01-directives/use-server.mdx#L48) | 0 | 0 | 0 | 47 |
 | [`NEXT-CACHE-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/01-directives/use-cache.mdx#L42-L62) | 0 | 0 | 0 | 47 |
 | [`REACT-010`](https://github.com/reactjs/react.dev/blob/3d9862bce9612a3aefb110d6e1f623e907e8bce2/src/content/reference/react/cache.md#L47-L55) | 0 | 2 | 0 | 0 |
@@ -122,7 +100,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/i18next/next-i18next.git

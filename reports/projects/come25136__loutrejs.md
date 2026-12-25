@@ -1,13 +1,13 @@
 # come25136/loutrejs
 
-The scan reported 2 warnings. Nobody has reviewed the warnings yet.
+The scan reported 2 warnings. The review confirmed all of them.
 
 | | |
 |---|---|
 | Project | [come25136/loutrejs](https://github.com/come25136/loutrejs) |
 | Commit | [`dd0035e`](https://github.com/come25136/loutrejs/tree/dd0035ee0e62e42d67a233ad3f4111719df4cf8e) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 651 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -35,7 +35,7 @@ Every check is listed in [come25136__loutrejs.csv](come25136__loutrejs.csv). Som
 | Rule | `GRAPHQL-026` ([source](https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/src/utilities/findSchemaChanges.ts#L157-L159)) |
 | Severity | Warning |
 | Library | `graphql` 17.1.0 |
-| Review | Not reviewed |
+| Review | Confirmed by reading the code |
 
 **Problem.** `findBreakingChanges()` and `findDangerousChanges()` are deprecated in graphql 17 and removed in v18; both are thin filters over `findSchemaChanges()`.
 
@@ -55,7 +55,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 47 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 43 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 4 | It is added in a way that the source does not show completely. |
 | **Total** | **47** | |
 
 <details>
@@ -64,10 +65,10 @@ The following table groups the open checks by the reason that Code Assist record
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
 | 1 | `GRAPHQL-013` | [packages/graphql/src/execution.ts:121](https://github.com/come25136/loutrejs/blob/dd0035ee0e62e42d67a233ad3f4111719df4cf8e/packages/graphql/src/execution.ts#L121) | Cannot verify graphql#createSourceEventStream operation |
-| 2 | `GRAPHQL-014` | [packages/graphql/src/errors.ts:28](https://github.com/come25136/loutrejs/blob/dd0035ee0e62e42d67a233ad3f4111719df4cf8e/packages/graphql/src/errors.ts#L28) | Unresolved argument of graphql#GraphQLError |
-| 3 | `GRAPHQL-014` | [packages/graphql/src/execution.ts:31](https://github.com/come25136/loutrejs/blob/dd0035ee0e62e42d67a233ad3f4111719df4cf8e/packages/graphql/src/execution.ts#L31) | Unresolved argument of graphql#GraphQLError |
-| 4 | `GRAPHQL-015` | [packages/graphql/src/errors.ts:28](https://github.com/come25136/loutrejs/blob/dd0035ee0e62e42d67a233ad3f4111719df4cf8e/packages/graphql/src/errors.ts#L28) | Cannot verify graphql#GraphQLError originalError |
-| 5 | `GRAPHQL-015` | [packages/graphql/src/execution.ts:31](https://github.com/come25136/loutrejs/blob/dd0035ee0e62e42d67a233ad3f4111719df4cf8e/packages/graphql/src/execution.ts#L31) | Cannot verify graphql#GraphQLError originalError |
+| 2 | `GRAPHQL-014` | [packages/graphql/src/errors.ts:28](https://github.com/come25136/loutrejs/blob/dd0035ee0e62e42d67a233ad3f4111719df4cf8e/packages/graphql/src/errors.ts#L28) | A condition decides whether graphql#GraphQLError runs |
+| 3 | `GRAPHQL-014` | [packages/graphql/src/execution.ts:31](https://github.com/come25136/loutrejs/blob/dd0035ee0e62e42d67a233ad3f4111719df4cf8e/packages/graphql/src/execution.ts#L31) | A condition decides whether graphql#GraphQLError runs |
+| 4 | `GRAPHQL-015` | [packages/graphql/src/errors.ts:28](https://github.com/come25136/loutrejs/blob/dd0035ee0e62e42d67a233ad3f4111719df4cf8e/packages/graphql/src/errors.ts#L28) | A condition decides whether graphql#GraphQLError runs |
+| 5 | `GRAPHQL-015` | [packages/graphql/src/execution.ts:31](https://github.com/come25136/loutrejs/blob/dd0035ee0e62e42d67a233ad3f4111719df4cf8e/packages/graphql/src/execution.ts#L31) | A condition decides whether graphql#GraphQLError runs |
 | 6 | `GRAPHQL-023` | [tests/graphql-codegen.integration.test.ts:309](https://github.com/come25136/loutrejs/blob/dd0035ee0e62e42d67a233ad3f4111719df4cf8e/tests/graphql-codegen.integration.test.ts#L309) | Cannot verify graphql#graphql schema, source |
 | 7 | `NEXT-IMAGE-001` | [website/components/home/runtime-section.tsx:88](https://github.com/come25136/loutrejs/blob/dd0035ee0e62e42d67a233ad3f4111719df4cf8e/website/components/home/runtime-section.tsx#L88) | Cannot verify next/image#default width, height |
 | 8 | `NEXT-LINK-001` | [website/components/document-page.tsx:311](https://github.com/come25136/loutrejs/blob/dd0035ee0e62e42d67a233ad3f4111719df4cf8e/website/components/document-page.tsx#L311) | Cannot verify next/link#default href, as |
@@ -230,7 +231,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/come25136/loutrejs.git

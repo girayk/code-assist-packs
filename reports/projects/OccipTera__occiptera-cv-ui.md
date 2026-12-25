@@ -1,26 +1,26 @@
 # OccipTera/occiptera-cv-ui
 
-The scan reported no problems. 711 of the 5,623 checks stayed open.
+The scan reported no problems. 711 of the 5,620 checks stayed open.
 
 | | |
 |---|---|
 | Project | [OccipTera/occiptera-cv-ui](https://github.com/OccipTera/occiptera-cv-ui) |
 | Commit | [`2b4845b`](https://github.com/OccipTera/occiptera-cv-ui/tree/2b4845ba784842ea40f7d0018f58bf0461cc1fb6) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 354 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 5,623 checks. A check is one rule applied to one place in the code.
+Code Assist made 5,620 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
-| Passed | 4,740 | The code follows the rule |
+| Passed | 4,737 | The code follows the rule |
 | Open | 711 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 172 | The rule does not concern this place or the installed version |
-| **Total** | **5,623** | |
+| **Total** | **5,620** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 711 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 709 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 2 | It is added in a way that the source does not show completely. |
 | **Total** | **711** | |
 
 To see all 711 open checks, filter [OccipTera__occiptera-cv-ui.csv.gz](OccipTera__occiptera-cv-ui.csv.gz) by the outcome `Open`.
@@ -45,7 +46,7 @@ The following table lists the libraries in this project that have a rule pack.
 |---|---|---:|---:|---:|---:|
 | `@testing-library/user-event` | 14.6.14 | 0 | 1,815 | 0 | 0 |
 | `@testing-library/react` | 16.3.3 | 0 | 1,606 | 0 | 169 |
-| `@tanstack/react-query` | 5.108.2 | 0 | 342 | 678 | 0 |
+| `@tanstack/react-query` | 5.108.2 | 0 | 339 | 678 | 0 |
 | `zod` | 4.6.7 | 0 | 414 | 0 | 0 |
 | `react` | 19.3.1 | 0 | 230 | 10 | 0 |
 | `@tanstack/react-router` | 1.170.46 | 0 | 188 | 21 | 0 |
@@ -55,7 +56,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `openapi-fetch` | 0.17.0 | 0 | 2 | 1 | 2 |
 | `react-dom` | 19.3.1 | 0 | 2 | 0 | 0 |
 | `vite` | 8.4.0 | 0 | 0 | 0 | 0 |
-| **Total** | | **0** | **4,740** | **711** | **172** |
+| **Total** | | **0** | **4,737** | **711** | **172** |
 
 <details>
 <summary>Results by rule (92 rules)</summary>
@@ -111,7 +112,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`TQ-QUERY-005`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/packages/react-query/src/queryOptions.ts#L241-L252) | 0 | 34 | 0 | 0 |
 | [`TQ-QUERY-006`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/query-keys.md#L6-L13) | 0 | 7 | 111 | 0 |
 | [`TQ-QUERY-007`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/parallel-queries.md#L31-L45) | 0 | 0 | 2 | 0 |
-| [`TQ-QUERY-008`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/migrating-to-v5.md#L371-L377) | 0 | 3 | 6 | 0 |
+| [`TQ-QUERY-008`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/migrating-to-v5.md#L371-L377) | 0 | 0 | 6 | 0 |
 | [`TQ-QUERY-011`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/parallel-queries.md#L31-L45) | 0 | 2 | 0 | 0 |
 | [`TQ-QUERY-012`](https://github.com/TanStack/query/blob/40991b1632e48d50b43c0016fdf4253bd78bc62e/packages/query-core/src/queryObserver.ts#L203-L213) | 0 | 1 | 83 | 0 |
 | [`TQ-QUERY-013`](https://github.com/TanStack/query/blob/40991b1632e48d50b43c0016fdf4253bd78bc62e/packages/query-core/src/queryClient.ts#L91-L98) | 0 | 17 | 0 | 0 |
@@ -171,7 +172,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/OccipTera/occiptera-cv-ui.git

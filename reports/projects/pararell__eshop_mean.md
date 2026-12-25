@@ -1,13 +1,13 @@
 # pararell/eshop_mean
 
-The scan reported 21 warnings. Nobody has reviewed the warnings yet.
+The scan reported 19 warnings. The review confirmed all of them.
 
 | | |
 |---|---|
 | Project | [pararell/eshop_mean](https://github.com/pararell/eshop_mean), "Ecommerce template" |
 | Commit | [`b2ca7db`](https://github.com/pararell/eshop_mean/tree/b2ca7db75ff1dca57e0310e02da1070528a35f8c) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 289 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -16,9 +16,9 @@ Code Assist made 345 checks. A check is one rule applied to one place in the cod
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 21 | Code Assist found that the code breaks the rule |
+| Failed | 19 | Code Assist found that the code breaks the rule |
 | Passed | 229 | The code follows the rule |
-| Open | 61 | The source does not show enough to decide, so nothing is reported |
+| Open | 63 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 34 | The rule does not concern this place or the installed version |
 | **Total** | **345** | |
 
@@ -35,7 +35,7 @@ Every check is listed in [pararell__eshop_mean.csv](pararell__eshop_mean.csv).
 | Rule | `RXJS-011` ([source](https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/docs_app/content/guide/importing.md#L11-L30)) |
 | Severity | Warning |
 | Library | `rxjs` 7.8.2 |
-| Review | Not reviewed |
+| Review | Confirmed by a script: 18, Confirmed by reading the code: 1 |
 
 **Problem.** Since RxJS 7.2 the documented import site for pipeable operators is 'rxjs'; importing from 'rxjs/operators' is deprecated for almost all operators (only a few old operators such as merge/concat/zip/race/combineLatest/onErrorResumeNext/partition remain there) and the path is announced for removal in a future major. The module is still exported in 7.8.2, so the rule is advisory.
 
@@ -66,39 +66,25 @@ Every check is listed in [pararell__eshop_mean.csv](pararell__eshop_mean.csv).
 
 </details>
 
-### 2. Warning: `PG-006`, 2 places
-
-| | |
-|---|---|
-| Rule | `PG-006` ([source](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698)) |
-| Severity | Warning |
-| Library | `pg` 8.23.1 |
-| Review | Not reviewed |
-
-**Problem.** Query text is sent verbatim, so interpolating runtime values into it bypasses parameter binding.
-
-**Fix.** Use parameters instead: client.query('SELECT * FROM t WHERE id = $1', [id]) or a { text, values } config object.
-
-**Locations.** Withheld, because this kind of warning can point to a security weakness. It does not prove one.
-
 ## Open checks
 
 The following table groups the open checks by the reason that Code Assist recorded. We did not test these reasons by hand.
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 33 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 32 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | The call cannot be followed | 28 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
-| **Total** | **61** | |
+| A module or registration cannot be read | 3 | It is added in a way that the source does not show completely. |
+| **Total** | **63** | |
 
 <details>
-<summary>All 61 open checks</summary>
+<summary>All 63 open checks</summary>
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
 | 1 | `CORS-002` | [server/src/setAppDB.ts:108](https://github.com/pararell/eshop_mean/blob/b2ca7db75ff1dca57e0310e02da1070528a35f8c/server/src/setAppDB.ts#L108) | Cannot verify cors#default origin |
 | 2 | `DRIZZLE-010` | [server/src/db/database.module.ts:32](https://github.com/pararell/eshop_mean/blob/b2ca7db75ff1dca57e0310e02da1070528a35f8c/server/src/db/database.module.ts#L32) | Unresolved argument of drizzle-orm/node-postgres#drizzle |
-| 3 | `DRIZZLE-010` | [server/src/db/migrate.ts:49](https://github.com/pararell/eshop_mean/blob/b2ca7db75ff1dca57e0310e02da1070528a35f8c/server/src/db/migrate.ts#L49) | Unresolved argument of drizzle-orm/node-postgres#drizzle |
+| 3 | `DRIZZLE-010` | [server/src/db/migrate.ts:49](https://github.com/pararell/eshop_mean/blob/b2ca7db75ff1dca57e0310e02da1070528a35f8c/server/src/db/migrate.ts#L49) | A condition decides whether drizzle-orm/node-postgres#drizzle runs |
 | 4 | `NEST-GUARD-001` | [server/src/admin/admin.controller.ts:43](https://github.com/pararell/eshop_mean/blob/b2ca7db75ff1dca57e0310e02da1070528a35f8c/server/src/admin/admin.controller.ts#L43) | Unresolved callable member canActivate |
 | 5 | `NEST-GUARD-001` | [server/src/ai/ai.controller.ts:12](https://github.com/pararell/eshop_mean/blob/b2ca7db75ff1dca57e0310e02da1070528a35f8c/server/src/ai/ai.controller.ts#L12) | Unresolved callable member canActivate |
 | 6 | `NEST-GUARD-001` | [server/src/auth/auth.controller.ts:17](https://github.com/pararell/eshop_mean/blob/b2ca7db75ff1dca57e0310e02da1070528a35f8c/server/src/auth/auth.controller.ts#L17) | Unresolved callable member canActivate |
@@ -136,27 +122,29 @@ The following table groups the open checks by the reason that Code Assist record
 | 38 | `PG-001` | [server/src/db/migrate.ts:30](https://github.com/pararell/eshop_mean/blob/b2ca7db75ff1dca57e0310e02da1070528a35f8c/server/src/db/migrate.ts#L30) | Unresolved argument of pg#Client |
 | 39 | `PG-004` | [server/src/db/migrate.ts:27](https://github.com/pararell/eshop_mean/blob/b2ca7db75ff1dca57e0310e02da1070528a35f8c/server/src/db/migrate.ts#L27) | Unresolved argument of pg#Client |
 | 40 | `PG-004` | [server/src/db/migrate.ts:30](https://github.com/pararell/eshop_mean/blob/b2ca7db75ff1dca57e0310e02da1070528a35f8c/server/src/db/migrate.ts#L30) | Unresolved argument of pg#Client |
-| 41 | `PG-006` | [server/src/db/migrate.ts:27](https://github.com/pararell/eshop_mean/blob/b2ca7db75ff1dca57e0310e02da1070528a35f8c/server/src/db/migrate.ts#L27) | Unresolved argument of pg#Client |
-| 42 | `PG-006` | [server/src/db/migrate.ts:30](https://github.com/pararell/eshop_mean/blob/b2ca7db75ff1dca57e0310e02da1070528a35f8c/server/src/db/migrate.ts#L30) | Unresolved argument of pg#Client |
-| 43 | `PG-006` | [server/test/utils/test-db.ts:36](https://github.com/pararell/eshop_mean/blob/b2ca7db75ff1dca57e0310e02da1070528a35f8c/server/test/utils/test-db.ts#L36) | Unresolved argument of pg#Pool |
-| 44 | `PG-008` | [e2e/support/start-server.mjs:93](https://github.com/pararell/eshop_mean/blob/b2ca7db75ff1dca57e0310e02da1070528a35f8c/e2e/support/start-server.mjs#L93) | Cannot verify pg#default.Pool text |
-| 45 | `PG-008` | [server/src/db/migrate.ts:27](https://github.com/pararell/eshop_mean/blob/b2ca7db75ff1dca57e0310e02da1070528a35f8c/server/src/db/migrate.ts#L27) | Cannot verify pg#Client text |
-| 46 | `PG-008` | [server/src/db/migrate.ts:30](https://github.com/pararell/eshop_mean/blob/b2ca7db75ff1dca57e0310e02da1070528a35f8c/server/src/db/migrate.ts#L30) | Cannot verify pg#Client text |
-| 47 | `PG-008` | [server/test/utils/test-db.ts:36](https://github.com/pararell/eshop_mean/blob/b2ca7db75ff1dca57e0310e02da1070528a35f8c/server/test/utils/test-db.ts#L36) | Cannot verify pg#Pool text |
-| 48 | `PG-008` | [server/test/utils/test-db.ts:49](https://github.com/pararell/eshop_mean/blob/b2ca7db75ff1dca57e0310e02da1070528a35f8c/server/test/utils/test-db.ts#L49) | Cannot verify pg#Pool text |
-| 49 | `PG-010` | [e2e/support/start-server.mjs:93](https://github.com/pararell/eshop_mean/blob/b2ca7db75ff1dca57e0310e02da1070528a35f8c/e2e/support/start-server.mjs#L93) | Unresolved condition argument of pg#default.Pool |
-| 50 | `PG-010` | [server/src/db/migrate.ts:27](https://github.com/pararell/eshop_mean/blob/b2ca7db75ff1dca57e0310e02da1070528a35f8c/server/src/db/migrate.ts#L27) | Unresolved argument of pg#Client |
-| 51 | `PG-010` | [server/src/db/migrate.ts:30](https://github.com/pararell/eshop_mean/blob/b2ca7db75ff1dca57e0310e02da1070528a35f8c/server/src/db/migrate.ts#L30) | Unresolved argument of pg#Client |
-| 52 | `PG-010` | [server/test/utils/test-db.ts:36](https://github.com/pararell/eshop_mean/blob/b2ca7db75ff1dca57e0310e02da1070528a35f8c/server/test/utils/test-db.ts#L36) | Unresolved condition argument of pg#Pool |
-| 53 | `PG-010` | [server/test/utils/test-db.ts:49](https://github.com/pararell/eshop_mean/blob/b2ca7db75ff1dca57e0310e02da1070528a35f8c/server/test/utils/test-db.ts#L49) | Unresolved condition argument of pg#Pool |
-| 54 | `PG-011` | [server/src/db/migrate.ts:43](https://github.com/pararell/eshop_mean/blob/b2ca7db75ff1dca57e0310e02da1070528a35f8c/server/src/db/migrate.ts#L43) | Cannot verify pg#Client sslnegotiation |
-| 55 | `PG-011` | [server/src/db/migrate.ts:60](https://github.com/pararell/eshop_mean/blob/b2ca7db75ff1dca57e0310e02da1070528a35f8c/server/src/db/migrate.ts#L60) | Cannot verify pg#Client sslnegotiation |
-| 56 | `PG-011` | [server/test/db/migrate.spec.ts:14](https://github.com/pararell/eshop_mean/blob/b2ca7db75ff1dca57e0310e02da1070528a35f8c/server/test/db/migrate.spec.ts#L14) | Cannot verify pg#Client sslnegotiation |
-| 57 | `PG-019` | [server/test/utils/test-db.ts:36](https://github.com/pararell/eshop_mean/blob/b2ca7db75ff1dca57e0310e02da1070528a35f8c/server/test/utils/test-db.ts#L36) | Unresolved argument of pg#Pool |
-| 58 | `RXJS-006` | [client/src/app/modules/dashboard/admin-ui/confirm-dialog.component.ts:49](https://github.com/pararell/eshop_mean/blob/b2ca7db75ff1dca57e0310e02da1070528a35f8c/client/src/app/modules/dashboard/admin-ui/confirm-dialog.component.ts#L49) | Unresolved argument of rxjs#firstValueFrom |
-| 59 | `RXJS-006` | [client/src/app/modules/dashboard/product-editor/image-gallery/image-gallery.component.ts:102](https://github.com/pararell/eshop_mean/blob/b2ca7db75ff1dca57e0310e02da1070528a35f8c/client/src/app/modules/dashboard/product-editor/image-gallery/image-gallery.component.ts#L102) | Unresolved argument of rxjs#firstValueFrom |
-| 60 | `RXJS-006` | [client/src/app/modules/dashboard/theme-edit/upload-photo.ts:12](https://github.com/pararell/eshop_mean/blob/b2ca7db75ff1dca57e0310e02da1070528a35f8c/client/src/app/modules/dashboard/theme-edit/upload-photo.ts#L12) | Unresolved argument of rxjs#firstValueFrom |
-| 61 | `STRIPE-002` | [server/src/payments/stripe.client.ts:21](https://github.com/pararell/eshop_mean/blob/b2ca7db75ff1dca57e0310e02da1070528a35f8c/server/src/payments/stripe.client.ts#L21) | Unresolved argument of stripe#default |
+| 41 | `PG-006` | [e2e/support/start-server.mjs:93](https://github.com/pararell/eshop_mean/blob/b2ca7db75ff1dca57e0310e02da1070528a35f8c/e2e/support/start-server.mjs#L93) | Unresolved argument of pg#default.Pool |
+| 42 | `PG-006` | [server/src/db/migrate.ts:27](https://github.com/pararell/eshop_mean/blob/b2ca7db75ff1dca57e0310e02da1070528a35f8c/server/src/db/migrate.ts#L27) | Unresolved argument of pg#Client |
+| 43 | `PG-006` | [server/src/db/migrate.ts:30](https://github.com/pararell/eshop_mean/blob/b2ca7db75ff1dca57e0310e02da1070528a35f8c/server/src/db/migrate.ts#L30) | Unresolved argument of pg#Client |
+| 44 | `PG-006` | [server/test/utils/test-db.ts:36](https://github.com/pararell/eshop_mean/blob/b2ca7db75ff1dca57e0310e02da1070528a35f8c/server/test/utils/test-db.ts#L36) | Unresolved argument of pg#Pool |
+| 45 | `PG-006` | [server/test/utils/test-db.ts:49](https://github.com/pararell/eshop_mean/blob/b2ca7db75ff1dca57e0310e02da1070528a35f8c/server/test/utils/test-db.ts#L49) | Unresolved argument of pg#Pool |
+| 46 | `PG-008` | [e2e/support/start-server.mjs:93](https://github.com/pararell/eshop_mean/blob/b2ca7db75ff1dca57e0310e02da1070528a35f8c/e2e/support/start-server.mjs#L93) | Cannot verify pg#default.Pool text |
+| 47 | `PG-008` | [server/src/db/migrate.ts:27](https://github.com/pararell/eshop_mean/blob/b2ca7db75ff1dca57e0310e02da1070528a35f8c/server/src/db/migrate.ts#L27) | Cannot verify pg#Client text |
+| 48 | `PG-008` | [server/src/db/migrate.ts:30](https://github.com/pararell/eshop_mean/blob/b2ca7db75ff1dca57e0310e02da1070528a35f8c/server/src/db/migrate.ts#L30) | Cannot verify pg#Client text |
+| 49 | `PG-008` | [server/test/utils/test-db.ts:36](https://github.com/pararell/eshop_mean/blob/b2ca7db75ff1dca57e0310e02da1070528a35f8c/server/test/utils/test-db.ts#L36) | Cannot verify pg#Pool text |
+| 50 | `PG-008` | [server/test/utils/test-db.ts:49](https://github.com/pararell/eshop_mean/blob/b2ca7db75ff1dca57e0310e02da1070528a35f8c/server/test/utils/test-db.ts#L49) | Cannot verify pg#Pool text |
+| 51 | `PG-010` | [e2e/support/start-server.mjs:93](https://github.com/pararell/eshop_mean/blob/b2ca7db75ff1dca57e0310e02da1070528a35f8c/e2e/support/start-server.mjs#L93) | Unresolved condition argument of pg#default.Pool |
+| 52 | `PG-010` | [server/src/db/migrate.ts:27](https://github.com/pararell/eshop_mean/blob/b2ca7db75ff1dca57e0310e02da1070528a35f8c/server/src/db/migrate.ts#L27) | Unresolved argument of pg#Client |
+| 53 | `PG-010` | [server/src/db/migrate.ts:30](https://github.com/pararell/eshop_mean/blob/b2ca7db75ff1dca57e0310e02da1070528a35f8c/server/src/db/migrate.ts#L30) | Unresolved argument of pg#Client |
+| 54 | `PG-010` | [server/test/utils/test-db.ts:36](https://github.com/pararell/eshop_mean/blob/b2ca7db75ff1dca57e0310e02da1070528a35f8c/server/test/utils/test-db.ts#L36) | Unresolved condition argument of pg#Pool |
+| 55 | `PG-010` | [server/test/utils/test-db.ts:49](https://github.com/pararell/eshop_mean/blob/b2ca7db75ff1dca57e0310e02da1070528a35f8c/server/test/utils/test-db.ts#L49) | Unresolved condition argument of pg#Pool |
+| 56 | `PG-011` | [server/src/db/migrate.ts:43](https://github.com/pararell/eshop_mean/blob/b2ca7db75ff1dca57e0310e02da1070528a35f8c/server/src/db/migrate.ts#L43) | Cannot verify pg#Client sslnegotiation |
+| 57 | `PG-011` | [server/src/db/migrate.ts:60](https://github.com/pararell/eshop_mean/blob/b2ca7db75ff1dca57e0310e02da1070528a35f8c/server/src/db/migrate.ts#L60) | Cannot verify pg#Client sslnegotiation |
+| 58 | `PG-011` | [server/test/db/migrate.spec.ts:14](https://github.com/pararell/eshop_mean/blob/b2ca7db75ff1dca57e0310e02da1070528a35f8c/server/test/db/migrate.spec.ts#L14) | Cannot verify pg#Client sslnegotiation |
+| 59 | `PG-019` | [server/test/utils/test-db.ts:36](https://github.com/pararell/eshop_mean/blob/b2ca7db75ff1dca57e0310e02da1070528a35f8c/server/test/utils/test-db.ts#L36) | Unresolved argument of pg#Pool |
+| 60 | `RXJS-006` | [client/src/app/modules/dashboard/admin-ui/confirm-dialog.component.ts:49](https://github.com/pararell/eshop_mean/blob/b2ca7db75ff1dca57e0310e02da1070528a35f8c/client/src/app/modules/dashboard/admin-ui/confirm-dialog.component.ts#L49) | Unresolved argument of rxjs#firstValueFrom |
+| 61 | `RXJS-006` | [client/src/app/modules/dashboard/product-editor/image-gallery/image-gallery.component.ts:102](https://github.com/pararell/eshop_mean/blob/b2ca7db75ff1dca57e0310e02da1070528a35f8c/client/src/app/modules/dashboard/product-editor/image-gallery/image-gallery.component.ts#L102) | A condition decides whether rxjs#firstValueFrom runs |
+| 62 | `RXJS-006` | [client/src/app/modules/dashboard/theme-edit/upload-photo.ts:12](https://github.com/pararell/eshop_mean/blob/b2ca7db75ff1dca57e0310e02da1070528a35f8c/client/src/app/modules/dashboard/theme-edit/upload-photo.ts#L12) | A condition decides whether rxjs#firstValueFrom runs |
+| 63 | `STRIPE-002` | [server/src/payments/stripe.client.ts:21](https://github.com/pararell/eshop_mean/blob/b2ca7db75ff1dca57e0310e02da1070528a35f8c/server/src/payments/stripe.client.ts#L21) | Unresolved argument of stripe#default |
 
 </details>
 
@@ -166,7 +154,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 | Library | Installed | Failed | Passed | Open | Not applicable |
 |---|---|---:|---:|---:|---:|
-| `pg` | 8.23.1 | 2 | 63 | 21 | 14 |
+| `pg` | 8.23.1 | 0 | 63 | 23 | 14 |
 | `supertest` | 7.3.1 | 0 | 94 | 0 | 0 |
 | `@nestjs/core` | 12.1.3 | 0 | 5 | 28 | 0 |
 | `rxjs` | 7.8.2 | 19 | 8 | 3 | 0 |
@@ -185,7 +173,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `multer` | 2.5.0 | 0 | 1 | 0 | 0 |
 | `@nestjs/axios` | 12.0.1 | 0 | 0 | 0 | 0 |
 | `@nestjs/cli` | 12.0.8 | 0 | 0 | 0 | 0 |
-| **Total** | | **21** | **229** | **61** | **34** |
+| **Total** | | **19** | **229** | **63** | **34** |
 
 <details>
 <summary>Results by rule (80 rules)</summary>
@@ -244,7 +232,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`PG-003`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/package.json#L72-L74) | 0 | 1 | 0 | 0 |
 | [`PG-004`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 3 | 2 | 0 |
 | [`PG-005`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg-pool/index.js#L431-L446) | 0 | 4 | 0 | 0 |
-| [`PG-006`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 2 | 4 | 3 | 0 |
+| [`PG-006`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 4 | 5 | 0 |
 | [`PG-008`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/query.js#L152-L155) | 0 | 0 | 5 | 4 |
 | [`PG-009`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 7 | 0 | 2 |
 | [`PG-010`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/query.js#L160-L162) | 0 | 4 | 5 | 0 |
@@ -290,7 +278,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/pararell/eshop_mean.git

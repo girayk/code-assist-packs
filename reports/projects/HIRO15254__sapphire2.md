@@ -1,13 +1,13 @@
 # HIRO15254/sapphire2
 
-The scan reported 4 warnings. Nobody has reviewed the warnings yet.
+The scan reported 3 warnings. The review confirmed all of them.
 
 | | |
 |---|---|
 | Project | [HIRO15254/sapphire2](https://github.com/HIRO15254/sapphire2) |
 | Commit | [`0aab5d5`](https://github.com/HIRO15254/sapphire2/tree/0aab5d52c68269a8e9ed9b2b8183d2adc591c57f) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 717 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -16,10 +16,10 @@ Code Assist made 3,461 checks. A check is one rule applied to one place in the c
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 4 | Code Assist found that the code breaks the rule |
+| Failed | 3 | Code Assist found that the code breaks the rule |
 | Passed | 2,885 | The code follows the rule |
-| Open | 365 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 207 | The rule does not concern this place or the installed version |
+| Open | 356 | The source does not show enough to decide, so nothing is reported |
+| Not applicable | 217 | The rule does not concern this place or the installed version |
 | **Total** | **3,461** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
@@ -35,7 +35,7 @@ Every check is listed in [HIRO15254__sapphire2.csv.gz](HIRO15254__sapphire2.csv.
 | Rule | `TQ-FORM-014` ([source](https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/docs/framework/react/guides/reactivity.md#L31-L31)) |
 | Severity | Warning |
 | Library | `@tanstack/react-form` 1.33.5 |
-| Review | Not reviewed |
+| Review | Confirmed by a script |
 
 **Problem.** useStore is a deprecated alias re-exported from @tanstack/react-store; the React guide tells you to replace it with useSelector.
 
@@ -50,31 +50,17 @@ Every check is listed in [HIRO15254__sapphire2.csv.gz](HIRO15254__sapphire2.csv.
 
 </details>
 
-### 2. Warning: `DRIZZLE-008`, 1 place
-
-| | |
-|---|---|
-| Rule | `DRIZZLE-008` ([source](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L508-L513)) |
-| Severity | Warning |
-| Library | `drizzle-orm` 0.45.4 |
-| Review | Not reviewed |
-
-**Problem.** sql.raw() embeds the string verbatim, so interpolated values bypass parameter binding.
-
-**Fix.** Use sql`...` with bound parameters or sql.placeholder() instead of interpolating values into sql.raw().
-
-**Locations.** Withheld, because this kind of warning can point to a security weakness. It does not prove one.
-
 ## Open checks
 
 The following table groups the open checks by the reason that Code Assist recorded. We did not test these reasons by hand.
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 365 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| **Total** | **365** | |
+| A value cannot be read with certainty | 218 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 138 | It is added in a way that the source does not show completely. |
+| **Total** | **356** | |
 
-To see all 365 open checks, filter [HIRO15254__sapphire2.csv.gz](HIRO15254__sapphire2.csv.gz) by the outcome `Open`.
+To see all 356 open checks, filter [HIRO15254__sapphire2.csv.gz](HIRO15254__sapphire2.csv.gz) by the outcome `Open`.
 
 ## Results by library
 
@@ -89,7 +75,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `vitest` | 5.1.0 | 0 | 291 | 0 | 0 |
 | `@tanstack/react-query` | 5.106.1 | 0 | 25 | 165 | 0 |
 | `react` | 19.3.1 | 0 | 85 | 2 | 0 |
-| `drizzle-orm` | 0.45.4 | 1 | 59 | 19 | 0 |
+| `drizzle-orm` | 0.45.4 | 0 | 59 | 10 | 10 |
 | `@tanstack/react-router` | 1.170.46 | 0 | 37 | 12 | 0 |
 | `@tanstack/react-form` | 1.33.5 | 3 | 38 | 1 | 0 |
 | `openai` | 7.52.0 | 0 | 6 | 0 | 1 |
@@ -99,7 +85,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `hono` | 4.13.16 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 4.3.4 | 0 | 0 | 0 | 0 |
 | `vite` | 8.3.6 | 0 | 0 | 0 | 0 |
-| **Total** | | **4** | **2,885** | **365** | **207** |
+| **Total** | | **3** | **2,885** | **356** | **217** |
 
 <details>
 <summary>Results by rule (103 rules)</summary>
@@ -112,7 +98,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`DRIZZLE-003`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sqlite-core/table.ts#L189-L199) | 0 | 48 | 0 | 0 |
 | [`DRIZZLE-004`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/relations.ts#L508-L518) | 0 | 10 | 0 | 0 |
 | [`DRIZZLE-005`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L528-L537) | 0 | 0 | 4 | 0 |
-| [`DRIZZLE-008`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L508-L513) | 1 | 1 | 15 | 0 |
+| [`DRIZZLE-008`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L508-L513) | 0 | 1 | 6 | 10 |
 | [`OPENAI-002`](https://github.com/openai/openai-node/blob/a4bb9e2f1ce4f078cd607d6eacd3f525520b7a61/src/client.ts#L637-L638) | 0 | 2 | 0 | 0 |
 | [`OPENAI-003`](https://github.com/openai/openai-node/blob/a4bb9e2f1ce4f078cd607d6eacd3f525520b7a61/MIGRATION.md#L247-L279) | 0 | 2 | 0 | 0 |
 | [`OPENAI-006`](https://github.com/openai/openai-node/blob/a4bb9e2f1ce4f078cd607d6eacd3f525520b7a61/src/client.ts#L2487-L2489) | 0 | 2 | 0 | 1 |
@@ -227,7 +213,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/HIRO15254/sapphire2.git

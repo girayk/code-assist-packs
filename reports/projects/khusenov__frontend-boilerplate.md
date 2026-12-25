@@ -1,26 +1,26 @@
 # khusenov/frontend-boilerplate
 
-The scan reported no problems. 50 of the 1,243 checks stayed open.
+The scan reported no problems. 50 of the 1,241 checks stayed open.
 
 | | |
 |---|---|
 | Project | [khusenov/frontend-boilerplate](https://github.com/khusenov/frontend-boilerplate), "Production-shaped React + TypeScript frontend template: Vite, TanStack Router/Query/Form, Tailwind CSS v4 and Zod in strict Feature-Sliced Design, with layer boundaries enforced in CI." |
 | Commit | [`64e70b6`](https://github.com/khusenov/frontend-boilerplate/tree/64e70b6f6c03d5cb0474ecb323c3a6a096fc5938) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 271 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 1,243 checks. A check is one rule applied to one place in the code.
+Code Assist made 1,241 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
 | Passed | 1,030 | The code follows the rule |
 | Open | 50 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 163 | The rule does not concern this place or the installed version |
-| **Total** | **1,243** | |
+| Not applicable | 161 | The rule does not concern this place or the installed version |
+| **Total** | **1,241** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 50 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 49 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 1 | It is added in a way that the source does not show completely. |
 | **Total** | **50** | |
 
 <details>
@@ -84,7 +85,7 @@ The following table groups the open checks by the reason that Code Assist record
 | 42 | `TQ-ROUTER-005` | [src/app/routes/\_authenticated/users.$userId.test.tsx:60](https://github.com/khusenov/frontend-boilerplate/blob/64e70b6f6c03d5cb0474ecb323c3a6a096fc5938/src/app/routes/_authenticated/users.%24userId.test.tsx#L60) | Cannot verify @tanstack/react-router#RouterProvider router |
 | 43 | `TQ-ROUTER-005` | [src/app/routes/\_authenticated/users.$userId.test.tsx:87](https://github.com/khusenov/frontend-boilerplate/blob/64e70b6f6c03d5cb0474ecb323c3a6a096fc5938/src/app/routes/_authenticated/users.%24userId.test.tsx#L87) | Cannot verify @tanstack/react-router#RouterProvider router |
 | 44 | `TQ-ROUTER-005` | [src/app/routes/sign-in.test.tsx:37](https://github.com/khusenov/frontend-boilerplate/blob/64e70b6f6c03d5cb0474ecb323c3a6a096fc5938/src/app/routes/sign-in.test.tsx#L37) | Cannot verify @tanstack/react-router#RouterProvider router |
-| 45 | `TQ-ROUTER-009` | [src/app/router/route-error-fallback.tsx:42](https://github.com/khusenov/frontend-boilerplate/blob/64e70b6f6c03d5cb0474ecb323c3a6a096fc5938/src/app/router/route-error-fallback.tsx#L42) | Unresolved argument of @tanstack/react-router#notFound |
+| 45 | `TQ-ROUTER-009` | [src/app/router/route-error-fallback.tsx:42](https://github.com/khusenov/frontend-boilerplate/blob/64e70b6f6c03d5cb0474ecb323c3a6a096fc5938/src/app/router/route-error-fallback.tsx#L42) | A condition decides whether @tanstack/react-router#notFound runs |
 | 46 | `TQ-ROUTER-016` | [src/app/router/create-app-router.ts:16](https://github.com/khusenov/frontend-boilerplate/blob/64e70b6f6c03d5cb0474ecb323c3a6a096fc5938/src/app/router/create-app-router.ts#L16) | Cannot verify @tanstack/react-router#createRouter defaultPreload |
 | 47 | `TQ-ROUTER-016` | [src/app/router/router-fallback-defaults.test.tsx:223](https://github.com/khusenov/frontend-boilerplate/blob/64e70b6f6c03d5cb0474ecb323c3a6a096fc5938/src/app/router/router-fallback-defaults.test.tsx#L223) | Cannot verify @tanstack/react-router#createRouter defaultPreload |
 | 48 | `TQ-ROUTER-018` | [src/app/router/create-app-router.ts:16](https://github.com/khusenov/frontend-boilerplate/blob/64e70b6f6c03d5cb0474ecb323c3a6a096fc5938/src/app/router/create-app-router.ts#L16) | Cannot verify @tanstack/react-router#createRouter parseSearch, stringifySearch |
@@ -109,12 +110,12 @@ The following table lists the libraries in this project that have a rule pack.
 | `react-i18next` | 17.1.13 | 0 | 0 | 0 | 26 |
 | `axios` | 1.21.1 | 0 | 8 | 0 | 3 |
 | `@vitejs/plugin-react` | 6.3.0 | 0 | 6 | 0 | 1 |
-| `i18next` | 26.7.2 | 0 | 0 | 0 | 7 |
+| `i18next` | 26.7.2 | 0 | 0 | 0 | 5 |
 | `@tanstack/react-form` | 1.33.5 | 0 | 2 | 1 | 0 |
 | `vite` | 8.3.8 | 0 | 2 | 1 | 0 |
 | `react-dom` | 19.3.0 | 0 | 1 | 0 | 0 |
 | `tailwindcss` | 4.3.5 | 0 | 0 | 0 | 0 |
-| **Total** | | **0** | **1,030** | **50** | **163** |
+| **Total** | | **0** | **1,030** | **50** | **161** |
 
 <details>
 <summary>Results by rule (86 rules)</summary>
@@ -126,7 +127,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`AXIOS-008`](https://github.com/axios/axios/blob/c3ce6ee3de8fe82bed2141f14846e2722021865a/lib/core/Axios.js#L142-L156) | 0 | 3 | 0 | 0 |
 | [`AXIOS-011`](https://github.com/axios/axios/blob/c3ce6ee3de8fe82bed2141f14846e2722021865a/lib/core/settle.js#L14-L26) | 0 | 0 | 0 | 3 |
 | [`I18NEXT-006`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/package.json#L59-L61) | 0 | 0 | 0 | 1 |
-| [`I18NEXT-015`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L810-L814) | 0 | 0 | 0 | 6 |
+| [`I18NEXT-015`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L810-L814) | 0 | 0 | 0 | 4 |
 | [`REACT-001`](https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react/src/jsx/ReactJSXElement.js#L610-L624) | 0 | 1 | 0 | 0 |
 | [`REACT-006`](https://github.com/reactjs/react.dev/blob/3d9862bce9612a3aefb110d6e1f623e907e8bce2/src/content/reference/react/use.md#L7-L14) | 0 | 7 | 1 | 0 |
 | [`REACT-013`](https://github.com/reactjs/react.dev/blob/3d9862bce9612a3aefb110d6e1f623e907e8bce2/src/content/reference/react/useSyncExternalStore.md#L35-L48) | 0 | 0 | 1 | 0 |
@@ -225,7 +226,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/khusenov/frontend-boilerplate.git

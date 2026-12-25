@@ -6,8 +6,8 @@ The scan reported no problems. 32 of the 154 checks stayed open.
 |---|---|
 | Project | [finos/FDC3](https://github.com/finos/FDC3) |
 | Commit | [`15c1e18`](https://github.com/finos/FDC3/tree/15c1e18f1e98e5ab82ca3caca780c56d0da170a5) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 474 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 32 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 25 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 7 | It is added in a way that the source does not show completely. |
 | **Total** | **32** | |
 
 <details>
@@ -40,11 +41,11 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `EXPRESS-001` | [toolbox/fdc3-example-apps/main.ts:189](https://github.com/finos/FDC3/blob/15c1e18f1e98e5ab82ca3caca780c56d0da170a5/toolbox/fdc3-example-apps/main.ts#L189) | Unresolved argument of express#default.static |
-| 2 | `EXPRESS-005` | [toolbox/fdc3-example-apps/main.ts:189](https://github.com/finos/FDC3/blob/15c1e18f1e98e5ab82ca3caca780c56d0da170a5/toolbox/fdc3-example-apps/main.ts#L189) | Unresolved argument of express#default |
-| 3 | `EXPRESS-014` | [toolbox/fdc3-example-apps/main.ts:224](https://github.com/finos/FDC3/blob/15c1e18f1e98e5ab82ca3caca780c56d0da170a5/toolbox/fdc3-example-apps/main.ts#L224) | Unresolved argument of express#default |
-| 4 | `EXPRESS-019` | [toolbox/fdc3-example-apps/main.ts:189](https://github.com/finos/FDC3/blob/15c1e18f1e98e5ab82ca3caca780c56d0da170a5/toolbox/fdc3-example-apps/main.ts#L189) | Cannot verify express#default.static setHeaders |
-| 5 | `EXPRESS-021` | [toolbox/fdc3-example-apps/main.ts:224](https://github.com/finos/FDC3/blob/15c1e18f1e98e5ab82ca3caca780c56d0da170a5/toolbox/fdc3-example-apps/main.ts#L224) | Unresolved argument of express#default |
+| 1 | `EXPRESS-001` | [toolbox/fdc3-example-apps/main.ts:189](https://github.com/finos/FDC3/blob/15c1e18f1e98e5ab82ca3caca780c56d0da170a5/toolbox/fdc3-example-apps/main.ts#L189) | A condition decides whether express#default.static runs |
+| 2 | `EXPRESS-005` | [toolbox/fdc3-example-apps/main.ts:189](https://github.com/finos/FDC3/blob/15c1e18f1e98e5ab82ca3caca780c56d0da170a5/toolbox/fdc3-example-apps/main.ts#L189) | A condition decides whether express#default runs |
+| 3 | `EXPRESS-014` | [toolbox/fdc3-example-apps/main.ts:224](https://github.com/finos/FDC3/blob/15c1e18f1e98e5ab82ca3caca780c56d0da170a5/toolbox/fdc3-example-apps/main.ts#L224) | A condition decides whether express#default runs |
+| 4 | `EXPRESS-019` | [toolbox/fdc3-example-apps/main.ts:189](https://github.com/finos/FDC3/blob/15c1e18f1e98e5ab82ca3caca780c56d0da170a5/toolbox/fdc3-example-apps/main.ts#L189) | A condition decides whether express#default.static runs |
+| 5 | `EXPRESS-021` | [toolbox/fdc3-example-apps/main.ts:224](https://github.com/finos/FDC3/blob/15c1e18f1e98e5ab82ca3caca780c56d0da170a5/toolbox/fdc3-example-apps/main.ts#L224) | A condition decides whether express#default runs |
 | 6 | `EXPRESS-022` | [toolbox/fdc3-example-apps/main.ts:220](https://github.com/finos/FDC3/blob/15c1e18f1e98e5ab82ca3caca780c56d0da170a5/toolbox/fdc3-example-apps/main.ts#L220) | Unresolved argument of express#default |
 | 7 | `JOSE-002` | [packages/fdc3-security/src/impl/JosePrivateFDC3Security.ts:74](https://github.com/finos/FDC3/blob/15c1e18f1e98e5ab82ca3caca780c56d0da170a5/packages/fdc3-security/src/impl/JosePrivateFDC3Security.ts#L74) | Unresolved argument of jose#importJWK |
 | 8 | `JOSE-002` | [packages/fdc3-security/src/impl/JosePrivateFDC3Security.ts:82](https://github.com/finos/FDC3/blob/15c1e18f1e98e5ab82ca3caca780c56d0da170a5/packages/fdc3-security/src/impl/JosePrivateFDC3Security.ts#L82) | Unresolved argument of jose#importJWK |
@@ -54,7 +55,7 @@ The following table groups the open checks by the reason that Code Assist record
 | 12 | `JOSE-002` | [packages/fdc3-security/src/impl/JosePublicFDC3Security.ts:262](https://github.com/finos/FDC3/blob/15c1e18f1e98e5ab82ca3caca780c56d0da170a5/packages/fdc3-security/src/impl/JosePublicFDC3Security.ts#L262) | Unresolved argument of jose#importJWK |
 | 13 | `JOSE-002` | [packages/fdc3-security/src/impl/JosePublicFDC3Security.ts:273](https://github.com/finos/FDC3/blob/15c1e18f1e98e5ab82ca3caca780c56d0da170a5/packages/fdc3-security/src/impl/JosePublicFDC3Security.ts#L273) | Unresolved argument of jose#importJWK |
 | 14 | `JOSE-002` | [packages/fdc3-security/src/impl/JosePublicFDC3Security.ts:286](https://github.com/finos/FDC3/blob/15c1e18f1e98e5ab82ca3caca780c56d0da170a5/packages/fdc3-security/src/impl/JosePublicFDC3Security.ts#L286) | Unresolved argument of jose#importJWK |
-| 15 | `JOSE-002` | [packages/fdc3-security/test/FDC3Security.test.ts:48](https://github.com/finos/FDC3/blob/15c1e18f1e98e5ab82ca3caca780c56d0da170a5/packages/fdc3-security/test/FDC3Security.test.ts#L48) | Unresolved argument of jose#importJWK |
+| 15 | `JOSE-002` | [packages/fdc3-security/test/FDC3Security.test.ts:48](https://github.com/finos/FDC3/blob/15c1e18f1e98e5ab82ca3caca780c56d0da170a5/packages/fdc3-security/test/FDC3Security.test.ts#L48) | A condition decides whether jose#importJWK runs |
 | 16 | `JOSE-002` | [packages/fdc3-security/test/SignedIntentSupport.test.ts:44](https://github.com/finos/FDC3/blob/15c1e18f1e98e5ab82ca3caca780c56d0da170a5/packages/fdc3-security/test/SignedIntentSupport.test.ts#L44) | Unresolved argument of jose#importJWK |
 | 17 | `JOSE-003` | [packages/fdc3-security/src/impl/JosePrivateFDC3Security.ts:98](https://github.com/finos/FDC3/blob/15c1e18f1e98e5ab82ca3caca780c56d0da170a5/packages/fdc3-security/src/impl/JosePrivateFDC3Security.ts#L98) | Unresolved argument of jose#CompactSign |
 | 18 | `JOSE-004` | [packages/fdc3-security/src/impl/JosePrivateFDC3Security.ts:75](https://github.com/finos/FDC3/blob/15c1e18f1e98e5ab82ca3caca780c56d0da170a5/packages/fdc3-security/src/impl/JosePrivateFDC3Security.ts#L75) | Unresolved argument of jose#CompactEncrypt |
@@ -69,7 +70,7 @@ The following table groups the open checks by the reason that Code Assist record
 | 27 | `JOSE-010` | [packages/fdc3-security/src/impl/JosePublicFDC3Security.ts:262](https://github.com/finos/FDC3/blob/15c1e18f1e98e5ab82ca3caca780c56d0da170a5/packages/fdc3-security/src/impl/JosePublicFDC3Security.ts#L262) | Cannot verify jose#importJWK alg |
 | 28 | `JOSE-010` | [packages/fdc3-security/src/impl/JosePublicFDC3Security.ts:273](https://github.com/finos/FDC3/blob/15c1e18f1e98e5ab82ca3caca780c56d0da170a5/packages/fdc3-security/src/impl/JosePublicFDC3Security.ts#L273) | Cannot verify jose#importJWK alg |
 | 29 | `JOSE-010` | [packages/fdc3-security/src/impl/JosePublicFDC3Security.ts:286](https://github.com/finos/FDC3/blob/15c1e18f1e98e5ab82ca3caca780c56d0da170a5/packages/fdc3-security/src/impl/JosePublicFDC3Security.ts#L286) | Cannot verify jose#importJWK alg |
-| 30 | `JOSE-010` | [packages/fdc3-security/test/FDC3Security.test.ts:48](https://github.com/finos/FDC3/blob/15c1e18f1e98e5ab82ca3caca780c56d0da170a5/packages/fdc3-security/test/FDC3Security.test.ts#L48) | Cannot verify jose#importJWK alg |
+| 30 | `JOSE-010` | [packages/fdc3-security/test/FDC3Security.test.ts:48](https://github.com/finos/FDC3/blob/15c1e18f1e98e5ab82ca3caca780c56d0da170a5/packages/fdc3-security/test/FDC3Security.test.ts#L48) | A condition decides whether jose#importJWK runs |
 | 31 | `JOSE-010` | [packages/fdc3-security/test/SignedIntentSupport.test.ts:44](https://github.com/finos/FDC3/blob/15c1e18f1e98e5ab82ca3caca780c56d0da170a5/packages/fdc3-security/test/SignedIntentSupport.test.ts#L44) | Cannot verify jose#importJWK alg |
 | 32 | `SOCKETIO-004` | [toolbox/fdc3-for-web/demo/src/server/main.ts:22](https://github.com/finos/FDC3/blob/15c1e18f1e98e5ab82ca3caca780c56d0da170a5/toolbox/fdc3-for-web/demo/src/server/main.ts#L22) | Unresolved argument of socket.io#Server |
 
@@ -149,7 +150,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/finos/FDC3.git

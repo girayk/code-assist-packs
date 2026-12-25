@@ -6,8 +6,8 @@ The scan reported no problems. 9 of the 222 checks stayed open.
 |---|---|
 | Project | [steveesamson/appbee](https://github.com/steveesamson/appbee), "Application Back-End Engine: a TypeScript framework for REST and Socket.IO APIs on Express, with MongoDB and SQL models" |
 | Commit | [`694d2f4`](https://github.com/steveesamson/appbee/tree/694d2f4b594654a2c62378ed61a813abe095a7c8) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 215 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 9 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 7 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 2 | It is added in a way that the source does not show completely. |
 | **Total** | **9** | |
 
 <details>
@@ -43,8 +44,8 @@ The following table groups the open checks by the reason that Code Assist record
 | 1 | `BULLMQ-002` | [src/lib/tools/bull-queue.ts:39](https://github.com/steveesamson/appbee/blob/694d2f4b594654a2c62378ed61a813abe095a7c8/src/lib/tools/bull-queue.ts#L39) | Unresolved argument of bullmq#Queue |
 | 2 | `BULLMQ-003` | [src/lib/tools/bull-queue.ts:72](https://github.com/steveesamson/appbee/blob/694d2f4b594654a2c62378ed61a813abe095a7c8/src/lib/tools/bull-queue.ts#L72) | Unresolved argument of bullmq#Worker |
 | 3 | `BULLMQ-004` | [src/lib/tools/bull-queue.ts:42](https://github.com/steveesamson/appbee/blob/694d2f4b594654a2c62378ed61a813abe095a7c8/src/lib/tools/bull-queue.ts#L42) | Unresolved argument of bullmq#QueueEvents |
-| 4 | `CORS-002` | [src/lib/rest/server.ts:132](https://github.com/steveesamson/appbee/blob/694d2f4b594654a2c62378ed61a813abe095a7c8/src/lib/rest/server.ts#L132) | Cannot verify cors#default origin |
-| 5 | `CORS-003` | [src/lib/rest/server.ts:132](https://github.com/steveesamson/appbee/blob/694d2f4b594654a2c62378ed61a813abe095a7c8/src/lib/rest/server.ts#L132) | Cannot verify cors#default origin, methods, allowedHeaders, exposedHeaders, credentials, maxAge, preflightContinue, optionsSuccessStatus, headers |
+| 4 | `CORS-002` | [src/lib/rest/server.ts:132](https://github.com/steveesamson/appbee/blob/694d2f4b594654a2c62378ed61a813abe095a7c8/src/lib/rest/server.ts#L132) | A condition decides whether cors#default runs |
+| 5 | `CORS-003` | [src/lib/rest/server.ts:132](https://github.com/steveesamson/appbee/blob/694d2f4b594654a2c62378ed61a813abe095a7c8/src/lib/rest/server.ts#L132) | A condition decides whether cors#default runs |
 | 6 | `JWT-002` | [src/lib/tools/use-captcha.test.ts:179](https://github.com/steveesamson/appbee/blob/694d2f4b594654a2c62378ed61a813abe095a7c8/src/lib/tools/use-captcha.test.ts#L179) | Unresolved argument of jsonwebtoken#default.sign |
 | 7 | `JWT-003` | [src/lib/tools/use-captcha.test.ts:114](https://github.com/steveesamson/appbee/blob/694d2f4b594654a2c62378ed61a813abe095a7c8/src/lib/tools/use-captcha.test.ts#L114) | Unresolved argument of jsonwebtoken#default.verify |
 | 8 | `SOCKETIO-004` | [integration/redis.test.ts:196](https://github.com/steveesamson/appbee/blob/694d2f4b594654a2c62378ed61a813abe095a7c8/integration/redis.test.ts#L196) | Unresolved argument of socket.io#Server |
@@ -163,7 +164,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/steveesamson/appbee.git

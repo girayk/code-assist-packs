@@ -1,13 +1,13 @@
 # Ezer015/pickacg
 
-The scan reported 1 warning. Nobody has reviewed the warning yet.
+The scan reported no problems. 14 of the 308 checks stayed open.
 
 | | |
 |---|---|
 | Project | [Ezer015/pickacg](https://github.com/Ezer015/pickacg) |
 | Commit | [`f687db5`](https://github.com/Ezer015/pickacg/tree/f687db56aa5deff869abc148401e26bd0c8b6de4) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 44 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -16,37 +16,15 @@ Code Assist made 308 checks. A check is one rule applied to one place in the cod
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 1 | Code Assist found that the code breaks the rule |
+| Failed | 0 | Code Assist found that the code breaks the rule |
 | Passed | 54 | The code follows the rule |
 | Open | 14 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 239 | The rule does not concern this place or the installed version |
+| Not applicable | 240 | The rule does not concern this place or the installed version |
 | **Total** | **308** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
 Every check is listed in [Ezer015__pickacg.csv](Ezer015__pickacg.csv). Some rows look the same, because a rule can make several checks on one line, for example one per argument.
-
-## Findings
-
-### 1. Warning: `BETTER-AUTH-006`, 1 place
-
-| | |
-|---|---|
-| Rule | `BETTER-AUTH-006` ([source](https://github.com/better-auth/better-auth/blob/4428f08025f4183537a6c29fc924d994a9f974a1/docs/content/docs/guides/1-7-upgrade-guide.mdx#L211-L219)) |
-| Severity | Warning, because this version of the library was not reviewed for the rule |
-| Library | `better-auth` 1.4.9 |
-| Review | Not reviewed |
-
-**Problem.** genericOAuthClient() was removed from better-auth/client/plugins in 1.7 (absent from src/client/plugins/index.ts); use the standard social client APIs instead.
-
-**Fix.** Remove genericOAuthClient() from your client plugins and call signIn.social({ provider }) / linkSocial().
-
-<details>
-<summary>The place</summary>
-
-- [lib/auth-client.ts:6](https://github.com/Ezer015/pickacg/blob/f687db56aa5deff869abc148401e26bd0c8b6de4/lib/auth-client.ts#L6)
-
-</details>
 
 ## Open checks
 
@@ -54,8 +32,9 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 10 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 9 | It is added in a way that the source does not show completely. |
 | An export or result cannot be read | 4 | Another function builds it. |
+| A value cannot be read with certainty | 1 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | **Total** | **14** | |
 
 <details>
@@ -63,15 +42,15 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `DATEFNS-008` | [components/advanced-filter.tsx:340](https://github.com/Ezer015/pickacg/blob/f687db56aa5deff869abc148401e26bd0c8b6de4/components/advanced-filter.tsx#L340) | Unresolved argument of date-fns#format |
-| 2 | `DATEFNS-008` | [components/advanced-filter.tsx:340](https://github.com/Ezer015/pickacg/blob/f687db56aa5deff869abc148401e26bd0c8b6de4/components/advanced-filter.tsx#L340) | Unresolved argument of date-fns#format |
-| 3 | `DATEFNS-008` | [components/advanced-filter.tsx:361](https://github.com/Ezer015/pickacg/blob/f687db56aa5deff869abc148401e26bd0c8b6de4/components/advanced-filter.tsx#L361) | Unresolved argument of date-fns#format |
-| 4 | `DATEFNS-008` | [components/advanced-filter.tsx:362](https://github.com/Ezer015/pickacg/blob/f687db56aa5deff869abc148401e26bd0c8b6de4/components/advanced-filter.tsx#L362) | Unresolved argument of date-fns#format |
-| 5 | `DATEFNS-009` | [components/advanced-filter.tsx:340](https://github.com/Ezer015/pickacg/blob/f687db56aa5deff869abc148401e26bd0c8b6de4/components/advanced-filter.tsx#L340) | Unresolved argument of date-fns#parseISO |
-| 6 | `DATEFNS-009` | [components/advanced-filter.tsx:340](https://github.com/Ezer015/pickacg/blob/f687db56aa5deff869abc148401e26bd0c8b6de4/components/advanced-filter.tsx#L340) | Unresolved argument of date-fns#parseISO |
-| 7 | `DATEFNS-009` | [components/advanced-filter.tsx:351](https://github.com/Ezer015/pickacg/blob/f687db56aa5deff869abc148401e26bd0c8b6de4/components/advanced-filter.tsx#L351) | Unresolved argument of date-fns#parseISO |
-| 8 | `DATEFNS-009` | [components/advanced-filter.tsx:353](https://github.com/Ezer015/pickacg/blob/f687db56aa5deff869abc148401e26bd0c8b6de4/components/advanced-filter.tsx#L353) | Unresolved argument of date-fns#parseISO |
-| 9 | `DATEFNS-009` | [components/advanced-filter.tsx:354](https://github.com/Ezer015/pickacg/blob/f687db56aa5deff869abc148401e26bd0c8b6de4/components/advanced-filter.tsx#L354) | Unresolved argument of date-fns#parseISO |
+| 1 | `DATEFNS-008` | [components/advanced-filter.tsx:340](https://github.com/Ezer015/pickacg/blob/f687db56aa5deff869abc148401e26bd0c8b6de4/components/advanced-filter.tsx#L340) | A condition decides whether date-fns#format runs |
+| 2 | `DATEFNS-008` | [components/advanced-filter.tsx:340](https://github.com/Ezer015/pickacg/blob/f687db56aa5deff869abc148401e26bd0c8b6de4/components/advanced-filter.tsx#L340) | A condition decides whether date-fns#format runs |
+| 3 | `DATEFNS-008` | [components/advanced-filter.tsx:361](https://github.com/Ezer015/pickacg/blob/f687db56aa5deff869abc148401e26bd0c8b6de4/components/advanced-filter.tsx#L361) | A condition decides whether date-fns#format runs |
+| 4 | `DATEFNS-008` | [components/advanced-filter.tsx:362](https://github.com/Ezer015/pickacg/blob/f687db56aa5deff869abc148401e26bd0c8b6de4/components/advanced-filter.tsx#L362) | A condition decides whether date-fns#format runs |
+| 5 | `DATEFNS-009` | [components/advanced-filter.tsx:340](https://github.com/Ezer015/pickacg/blob/f687db56aa5deff869abc148401e26bd0c8b6de4/components/advanced-filter.tsx#L340) | A condition decides whether date-fns#parseISO runs |
+| 6 | `DATEFNS-009` | [components/advanced-filter.tsx:340](https://github.com/Ezer015/pickacg/blob/f687db56aa5deff869abc148401e26bd0c8b6de4/components/advanced-filter.tsx#L340) | A condition decides whether date-fns#parseISO runs |
+| 7 | `DATEFNS-009` | [components/advanced-filter.tsx:351](https://github.com/Ezer015/pickacg/blob/f687db56aa5deff869abc148401e26bd0c8b6de4/components/advanced-filter.tsx#L351) | A condition decides whether date-fns#parseISO runs |
+| 8 | `DATEFNS-009` | [components/advanced-filter.tsx:353](https://github.com/Ezer015/pickacg/blob/f687db56aa5deff869abc148401e26bd0c8b6de4/components/advanced-filter.tsx#L353) | A condition decides whether date-fns#parseISO runs |
+| 9 | `DATEFNS-009` | [components/advanced-filter.tsx:354](https://github.com/Ezer015/pickacg/blob/f687db56aa5deff869abc148401e26bd0c8b6de4/components/advanced-filter.tsx#L354) | A condition decides whether date-fns#parseISO runs |
 | 10 | `DATEFNS-012` | [app/actions.ts:323](https://github.com/Ezer015/pickacg/blob/f687db56aa5deff869abc148401e26bd0c8b6de4/app/actions.ts#L323) | Cannot verify date-fns#eachDayOfInterval start, end |
 | 11 | `NEXT-HANDLER-001` | [app/api/auth/\[...all\]/route.ts:4](https://github.com/Ezer015/pickacg/blob/f687db56aa5deff869abc148401e26bd0c8b6de4/app/api/auth/%5B...all%5D/route.ts#L4) | Unresolved entry GET |
 | 12 | `NEXT-HANDLER-001` | [app/api/auth/\[...all\]/route.ts:4](https://github.com/Ezer015/pickacg/blob/f687db56aa5deff869abc148401e26bd0c8b6de4/app/api/auth/%5B...all%5D/route.ts#L4) | Unresolved entry POST |
@@ -90,11 +69,11 @@ The following table lists the libraries in this project that have a rule pack.
 | `react` | 19.2.0 | 0 | 17 | 0 | 0 |
 | `zod` | 4.1.13 | 0 | 15 | 0 | 0 |
 | `date-fns` | 4.1.0 | 0 | 1 | 10 | 0 |
-| `better-auth` | 1.4.9 | 1 | 2 | 0 | 1 |
+| `better-auth` | 1.4.9 | 0 | 2 | 0 | 2 |
 | `graphql` | 16.12.0 | 0 | 0 | 0 | 0 |
 | `react-dom` | 19.2.0 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 4.1.17 | 0 | 0 | 0 | 0 |
-| **Total** | | **1** | **54** | **14** | **239** |
+| **Total** | | **0** | **54** | **14** | **240** |
 
 <details>
 <summary>Results by rule (42 rules)</summary>
@@ -104,7 +83,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`BETTER-AUTH-003`](https://github.com/better-auth/better-auth/blob/4428f08025f4183537a6c29fc924d994a9f974a1/packages/better-auth/src/auth/base.ts#L14-L38) | 0 | 1 | 0 | 0 |
 | [`BETTER-AUTH-004`](https://github.com/better-auth/better-auth/blob/4428f08025f4183537a6c29fc924d994a9f974a1/packages/better-auth/src/context/create-context.ts#L62-L76) | 0 | 1 | 0 | 0 |
 | [`BETTER-AUTH-005`](https://github.com/better-auth/better-auth/blob/4428f08025f4183537a6c29fc924d994a9f974a1/packages/better-auth/src/context/secret-utils.ts#L49-L53) | 0 | 0 | 0 | 1 |
-| [`BETTER-AUTH-006`](https://github.com/better-auth/better-auth/blob/4428f08025f4183537a6c29fc924d994a9f974a1/docs/content/docs/guides/1-7-upgrade-guide.mdx#L211-L219) | 1 | 0 | 0 | 0 |
+| [`BETTER-AUTH-006`](https://github.com/better-auth/better-auth/blob/4428f08025f4183537a6c29fc924d994a9f974a1/docs/content/docs/guides/1-7-upgrade-guide.mdx#L211-L219) | 0 | 0 | 0 | 1 |
 | [`DATEFNS-008`](https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/src/format/index.ts#L346-L376) | 0 | 1 | 4 | 0 |
 | [`DATEFNS-009`](https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/src/parseISO/index.ts#L52-L59) | 0 | 0 | 5 | 0 |
 | [`DATEFNS-012`](https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/src/eachDayOfInterval/index.ts#L60-L89) | 0 | 0 | 1 | 0 |
@@ -161,7 +140,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Ezer015/pickacg.git

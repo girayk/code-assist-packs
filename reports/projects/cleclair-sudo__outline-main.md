@@ -1,26 +1,26 @@
 # cleclair-sudo/outline-main
 
-The scan reported 1 warning. Nobody has reviewed the warning yet.
+The scan reported 1 warning. The review could not say for certain whether it is right.
 
 | | |
 |---|---|
 | Project | [cleclair-sudo/outline-main](https://github.com/cleclair-sudo/outline-main) |
 | Commit | [`184020b`](https://github.com/cleclair-sudo/outline-main/tree/184020b14554bfc450e6bf042d2c65dc27700d1d) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 2,519 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 3,782 checks. A check is one rule applied to one place in the code.
+Code Assist made 3,770 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 1 | Code Assist found that the code breaks the rule |
-| Passed | 1,008 | The code follows the rule |
+| Passed | 1,007 | The code follows the rule |
 | Open | 43 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 2,730 | The rule does not concern this place or the installed version |
-| **Total** | **3,782** | |
+| Not applicable | 2,719 | The rule does not concern this place or the installed version |
+| **Total** | **3,770** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
@@ -35,7 +35,7 @@ Every check is listed in [cleclair-sudo__outline-main.csv.gz](cleclair-sudo__out
 | Rule | `SEQUELIZE-006` ([source](https://github.com/sequelize/sequelize/blob/cb7f99ad05de56137672ab95586359ff6ceba004/src/sequelize.js#L1050-L1061)) |
 | Severity | Warning |
 | Library | `sequelize` 6.37.8 |
-| Review | Not reviewed |
+| Review | Unclear |
 
 **Problem.** Sequelize.literal() wraps its argument in a value that is not escaped, so the string is emitted into the SQL text verbatim; interpolating runtime input into it is a SQL injection sink.
 
@@ -49,7 +49,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 43 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 33 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 10 | It is added in a way that the source does not show completely. |
 | **Total** | **43** | |
 
 <details>
@@ -68,24 +69,24 @@ The following table groups the open checks by the reason that Code Assist record
 | 9 | `JWT-002` | [outline-main/server/storage/files/LocalStorage.ts:116](https://github.com/cleclair-sudo/outline-main/blob/184020b14554bfc450e6bf042d2c65dc27700d1d/outline-main/server/storage/files/LocalStorage.ts#L116) | Unresolved argument of jsonwebtoken#default.sign |
 | 10 | `JWT-002` | [outline-main/server/utils/oauthState.ts:115](https://github.com/cleclair-sudo/outline-main/blob/184020b14554bfc450e6bf042d2c65dc27700d1d/outline-main/server/utils/oauthState.ts#L115) | Unresolved argument of jsonwebtoken#default.sign |
 | 11 | `JWT-003` | [outline-main/plugins/storage/server/api/files.ts:201](https://github.com/cleclair-sudo/outline-main/blob/184020b14554bfc450e6bf042d2c65dc27700d1d/outline-main/plugins/storage/server/api/files.ts#L201) | Unresolved argument of jsonwebtoken#default.verify |
-| 12 | `JWT-003` | [outline-main/plugins/storage/server/api/files.ts:217](https://github.com/cleclair-sudo/outline-main/blob/184020b14554bfc450e6bf042d2c65dc27700d1d/outline-main/plugins/storage/server/api/files.ts#L217) | Unresolved argument of jsonwebtoken#default.verify |
+| 12 | `JWT-003` | [outline-main/plugins/storage/server/api/files.ts:217](https://github.com/cleclair-sudo/outline-main/blob/184020b14554bfc450e6bf042d2c65dc27700d1d/outline-main/plugins/storage/server/api/files.ts#L217) | A condition decides whether jsonwebtoken#default.verify runs |
 | 13 | `JWT-003` | [outline-main/server/storage/files/LocalStorage.test.ts:69](https://github.com/cleclair-sudo/outline-main/blob/184020b14554bfc450e6bf042d2c65dc27700d1d/outline-main/server/storage/files/LocalStorage.test.ts#L69) | Unresolved argument of jsonwebtoken#default.verify |
 | 14 | `JWT-003` | [outline-main/server/utils/jwt.ts:96](https://github.com/cleclair-sudo/outline-main/blob/184020b14554bfc450e6bf042d2c65dc27700d1d/outline-main/server/utils/jwt.ts#L96) | Unresolved argument of jsonwebtoken#default.verify |
 | 15 | `JWT-003` | [outline-main/server/utils/jwt.ts:142](https://github.com/cleclair-sudo/outline-main/blob/184020b14554bfc450e6bf042d2c65dc27700d1d/outline-main/server/utils/jwt.ts#L142) | Unresolved argument of jsonwebtoken#default.verify |
 | 16 | `JWT-003` | [outline-main/server/utils/jwt.ts:183](https://github.com/cleclair-sudo/outline-main/blob/184020b14554bfc450e6bf042d2c65dc27700d1d/outline-main/server/utils/jwt.ts#L183) | Unresolved argument of jsonwebtoken#default.verify |
 | 17 | `JWT-003` | [outline-main/server/utils/oauthState.ts:123](https://github.com/cleclair-sudo/outline-main/blob/184020b14554bfc450e6bf042d2c65dc27700d1d/outline-main/server/utils/oauthState.ts#L123) | Unresolved argument of jsonwebtoken#default.verify |
 | 18 | `JWT-004` | [outline-main/plugins/storage/server/api/files.ts:201](https://github.com/cleclair-sudo/outline-main/blob/184020b14554bfc450e6bf042d2c65dc27700d1d/outline-main/plugins/storage/server/api/files.ts#L201) | Unresolved argument of jsonwebtoken#default.verify |
-| 19 | `JWT-004` | [outline-main/plugins/storage/server/api/files.ts:217](https://github.com/cleclair-sudo/outline-main/blob/184020b14554bfc450e6bf042d2c65dc27700d1d/outline-main/plugins/storage/server/api/files.ts#L217) | Unresolved argument of jsonwebtoken#default.verify |
+| 19 | `JWT-004` | [outline-main/plugins/storage/server/api/files.ts:217](https://github.com/cleclair-sudo/outline-main/blob/184020b14554bfc450e6bf042d2c65dc27700d1d/outline-main/plugins/storage/server/api/files.ts#L217) | A condition decides whether jsonwebtoken#default.verify runs |
 | 20 | `JWT-004` | [outline-main/server/storage/files/LocalStorage.test.ts:69](https://github.com/cleclair-sudo/outline-main/blob/184020b14554bfc450e6bf042d2c65dc27700d1d/outline-main/server/storage/files/LocalStorage.test.ts#L69) | Unresolved argument of jsonwebtoken#default.verify |
 | 21 | `JWT-004` | [outline-main/server/utils/jwt.ts:96](https://github.com/cleclair-sudo/outline-main/blob/184020b14554bfc450e6bf042d2c65dc27700d1d/outline-main/server/utils/jwt.ts#L96) | Unresolved argument of jsonwebtoken#default.verify |
 | 22 | `JWT-004` | [outline-main/server/utils/jwt.ts:142](https://github.com/cleclair-sudo/outline-main/blob/184020b14554bfc450e6bf042d2c65dc27700d1d/outline-main/server/utils/jwt.ts#L142) | Unresolved argument of jsonwebtoken#default.verify |
 | 23 | `JWT-004` | [outline-main/server/utils/jwt.ts:183](https://github.com/cleclair-sudo/outline-main/blob/184020b14554bfc450e6bf042d2c65dc27700d1d/outline-main/server/utils/jwt.ts#L183) | Unresolved argument of jsonwebtoken#default.verify |
-| 24 | `JWT-009` | [outline-main/plugins/storage/server/api/files.ts:217](https://github.com/cleclair-sudo/outline-main/blob/184020b14554bfc450e6bf042d2c65dc27700d1d/outline-main/plugins/storage/server/api/files.ts#L217) | Cannot verify jsonwebtoken#default.verify algorithms |
-| 25 | `JWT-010` | [outline-main/plugins/storage/server/api/files.ts:217](https://github.com/cleclair-sudo/outline-main/blob/184020b14554bfc450e6bf042d2c65dc27700d1d/outline-main/plugins/storage/server/api/files.ts#L217) | Cannot verify jsonwebtoken#default.verify nonce |
-| 26 | `JWT-013` | [outline-main/plugins/storage/server/api/files.ts:217](https://github.com/cleclair-sudo/outline-main/blob/184020b14554bfc450e6bf042d2c65dc27700d1d/outline-main/plugins/storage/server/api/files.ts#L217) | Cannot verify jsonwebtoken#default.verify clockTimestamp |
-| 27 | `JWT-014` | [outline-main/plugins/storage/server/api/files.ts:217](https://github.com/cleclair-sudo/outline-main/blob/184020b14554bfc450e6bf042d2c65dc27700d1d/outline-main/plugins/storage/server/api/files.ts#L217) | Cannot verify jsonwebtoken#default.verify allowInvalidAsymmetricKeyTypes |
-| 28 | `JWT-016` | [outline-main/plugins/storage/server/api/files.ts:217](https://github.com/cleclair-sudo/outline-main/blob/184020b14554bfc450e6bf042d2c65dc27700d1d/outline-main/plugins/storage/server/api/files.ts#L217) | Cannot verify jsonwebtoken#default.verify algorithms |
-| 29 | `JWT-017` | [outline-main/plugins/storage/server/api/files.ts:217](https://github.com/cleclair-sudo/outline-main/blob/184020b14554bfc450e6bf042d2c65dc27700d1d/outline-main/plugins/storage/server/api/files.ts#L217) | Cannot verify jsonwebtoken#default.verify ignoreExpiration, ignoreNotBefore |
+| 24 | `JWT-009` | [outline-main/plugins/storage/server/api/files.ts:217](https://github.com/cleclair-sudo/outline-main/blob/184020b14554bfc450e6bf042d2c65dc27700d1d/outline-main/plugins/storage/server/api/files.ts#L217) | A condition decides whether jsonwebtoken#default.verify runs |
+| 25 | `JWT-010` | [outline-main/plugins/storage/server/api/files.ts:217](https://github.com/cleclair-sudo/outline-main/blob/184020b14554bfc450e6bf042d2c65dc27700d1d/outline-main/plugins/storage/server/api/files.ts#L217) | A condition decides whether jsonwebtoken#default.verify runs |
+| 26 | `JWT-013` | [outline-main/plugins/storage/server/api/files.ts:217](https://github.com/cleclair-sudo/outline-main/blob/184020b14554bfc450e6bf042d2c65dc27700d1d/outline-main/plugins/storage/server/api/files.ts#L217) | A condition decides whether jsonwebtoken#default.verify runs |
+| 27 | `JWT-014` | [outline-main/plugins/storage/server/api/files.ts:217](https://github.com/cleclair-sudo/outline-main/blob/184020b14554bfc450e6bf042d2c65dc27700d1d/outline-main/plugins/storage/server/api/files.ts#L217) | A condition decides whether jsonwebtoken#default.verify runs |
+| 28 | `JWT-016` | [outline-main/plugins/storage/server/api/files.ts:217](https://github.com/cleclair-sudo/outline-main/blob/184020b14554bfc450e6bf042d2c65dc27700d1d/outline-main/plugins/storage/server/api/files.ts#L217) | A condition decides whether jsonwebtoken#default.verify runs |
+| 29 | `JWT-017` | [outline-main/plugins/storage/server/api/files.ts:217](https://github.com/cleclair-sudo/outline-main/blob/184020b14554bfc450e6bf042d2c65dc27700d1d/outline-main/plugins/storage/server/api/files.ts#L217) | A condition decides whether jsonwebtoken#default.verify runs |
 | 30 | `NODEMAILER-003` | [outline-main/server/emails/mailer.tsx:61](https://github.com/cleclair-sudo/outline-main/blob/184020b14554bfc450e6bf042d2c65dc27700d1d/outline-main/server/emails/mailer.tsx#L61) | Cannot verify nodemailer#default.createTransport SES.ses |
 | 31 | `NODEMAILER-003` | [outline-main/server/emails/mailer.tsx:79](https://github.com/cleclair-sudo/outline-main/blob/184020b14554bfc450e6bf042d2c65dc27700d1d/outline-main/server/emails/mailer.tsx#L79) | Cannot verify nodemailer#default.createTransport SES.ses |
 | 32 | `NODEMAILER-004` | [outline-main/server/emails/mailer.tsx:61](https://github.com/cleclair-sudo/outline-main/blob/184020b14554bfc450e6bf042d2c65dc27700d1d/outline-main/server/emails/mailer.tsx#L61) | Cannot verify nodemailer#default.createTransport SES.sesClient |
@@ -98,8 +99,8 @@ The following table groups the open checks by the reason that Code Assist record
 | 39 | `NODEMAILER-009` | [outline-main/server/emails/mailer.tsx:79](https://github.com/cleclair-sudo/outline-main/blob/184020b14554bfc450e6bf042d2c65dc27700d1d/outline-main/server/emails/mailer.tsx#L79) | Cannot verify nodemailer#default.createTransport secure |
 | 40 | `NODEMAILER-010` | [outline-main/server/emails/mailer.tsx:61](https://github.com/cleclair-sudo/outline-main/blob/184020b14554bfc450e6bf042d2c65dc27700d1d/outline-main/server/emails/mailer.tsx#L61) | Cannot verify nodemailer#default.createTransport tls |
 | 41 | `NODEMAILER-010` | [outline-main/server/emails/mailer.tsx:79](https://github.com/cleclair-sudo/outline-main/blob/184020b14554bfc450e6bf042d2c65dc27700d1d/outline-main/server/emails/mailer.tsx#L79) | Cannot verify nodemailer#default.createTransport tls |
-| 42 | `SEQUELIZE-006` | [outline-main/plugins/search-postgres/server/PostgresSearchProvider.ts:526](https://github.com/cleclair-sudo/outline-main/blob/184020b14554bfc450e6bf042d2c65dc27700d1d/outline-main/plugins/search-postgres/server/PostgresSearchProvider.ts#L526) | Unresolved argument of sequelize#Sequelize.literal |
-| 43 | `SEQUELIZE-006` | [outline-main/plugins/search-postgres/server/PostgresSearchProvider.ts:762](https://github.com/cleclair-sudo/outline-main/blob/184020b14554bfc450e6bf042d2c65dc27700d1d/outline-main/plugins/search-postgres/server/PostgresSearchProvider.ts#L762) | Unresolved argument of sequelize#Sequelize.literal |
+| 42 | `SEQUELIZE-006` | [outline-main/plugins/search-postgres/server/PostgresSearchProvider.ts:526](https://github.com/cleclair-sudo/outline-main/blob/184020b14554bfc450e6bf042d2c65dc27700d1d/outline-main/plugins/search-postgres/server/PostgresSearchProvider.ts#L526) | A condition decides whether sequelize#Sequelize.literal runs |
+| 43 | `SEQUELIZE-006` | [outline-main/plugins/search-postgres/server/PostgresSearchProvider.ts:762](https://github.com/cleclair-sudo/outline-main/blob/184020b14554bfc450e6bf042d2c65dc27700d1d/outline-main/plugins/search-postgres/server/PostgresSearchProvider.ts#L762) | A condition decides whether sequelize#Sequelize.literal runs |
 
 </details>
 
@@ -117,9 +118,9 @@ The following table lists the libraries in this project that have a rule pack.
 | `vitest` | 4.1.11 | 0 | 0 | 0 | 47 |
 | `sequelize` | 6.37.8 | 1 | 27 | 2 | 0 |
 | `date-fns` | 3.6.0 | 0 | 0 | 0 | 27 |
-| `i18next` | 22.5.1 | 0 | 0 | 0 | 20 |
 | `nodemailer` | 10.0.0 | 0 | 3 | 12 | 0 |
-| `@vitejs/plugin-react` | 6.1.1 | 0 | 6 | 0 | 1 |
+| `i18next` | 22.5.1 | 0 | 0 | 0 | 8 |
+| `@vitejs/plugin-react` | 6.1.1 | 0 | 5 | 0 | 2 |
 | `react-dom` | 18.3.1 | 0 | 0 | 0 | 6 |
 | `@tanstack/react-table` | 8.21.3 | 0 | 0 | 0 | 3 |
 | `@sentry/node` | 10.74.0 | 0 | 0 | 0 | 2 |
@@ -129,10 +130,10 @@ The following table lists the libraries in this project that have a rule pack.
 | `pg` | 8.20.0 | 0 | 1 | 0 | 0 |
 | `socket.io` | 4.8.3 | 0 | 1 | 0 | 0 |
 | `vite` | 8.1.5 | 0 | 1 | 0 | 0 |
-| **Total** | | **1** | **1,008** | **43** | **2,730** |
+| **Total** | | **1** | **1,007** | **43** | **2,719** |
 
 <details>
-<summary>Results by rule (98 rules)</summary>
+<summary>Results by rule (97 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
@@ -146,7 +147,6 @@ The following table lists the libraries in this project that have a rule pack.
 | [`I18NEXT-004`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/ResourceStore.js#L95-L96) | 0 | 0 | 0 | 1 |
 | [`I18NEXT-006`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/package.json#L59-L61) | 0 | 0 | 0 | 1 |
 | [`I18NEXT-007`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L297-L304) | 0 | 0 | 0 | 1 |
-| [`I18NEXT-008`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L520-L534) | 0 | 0 | 0 | 12 |
 | [`I18NEXT-012`](https://www.i18next.com/misc/migration-guide.md) | 0 | 0 | 0 | 1 |
 | [`I18NEXT-013`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/CHANGELOG.md#L140-L142) | 0 | 0 | 0 | 1 |
 | [`I18NEXT-014`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L194-L200) | 0 | 0 | 0 | 1 |
@@ -216,7 +216,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`VITE-REACT-002`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L117-L119) | 0 | 1 | 0 | 0 |
 | [`VITE-REACT-003`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L500-L501) | 0 | 1 | 0 | 0 |
 | [`VITE-REACT-004`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L233-L234) | 0 | 1 | 0 | 0 |
-| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 1 | 0 | 0 |
+| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 0 | 0 | 1 |
 | [`VITE-REACT-006`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L353-L361) | 0 | 1 | 0 | 0 |
 | [`VITE-REACT-007`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L118-L146) | 0 | 0 | 0 | 1 |
 | [`VITEST-001`](https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/packages/spy/src/index.ts#L382-L394) | 0 | 0 | 0 | 23 |
@@ -251,7 +251,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/cleclair-sudo/outline-main.git

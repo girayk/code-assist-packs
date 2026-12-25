@@ -6,8 +6,8 @@ The scan reported no problems. 336 of the 7,262 checks stayed open.
 |---|---|
 | Project | [EXLS-1/boutiquecogi3](https://github.com/EXLS-1/boutiquecogi3), "E-commerce Plateform Application" |
 | Commit | [`84a0792`](https://github.com/EXLS-1/boutiquecogi3/tree/84a079241f83c03208b0fa0d915d2b1b34362518) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 808 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,10 +32,11 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 109 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | The rendered output cannot be read | 106 | It comes from other components or from a condition. |
+| A value cannot be read with certainty | 99 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | An export or result cannot be read | 64 | Another function builds it. |
 | The call cannot be followed | 57 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
+| A module or registration cannot be read | 10 | It is added in a way that the source does not show completely. |
 | **Total** | **336** | |
 
 To see all 336 open checks, filter [EXLS-1__boutiquecogi3.csv.gz](EXLS-1__boutiquecogi3.csv.gz) by the outcome `Open`.
@@ -215,7 +216,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/EXLS-1/boutiquecogi3.git

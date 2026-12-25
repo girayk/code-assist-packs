@@ -1,13 +1,13 @@
 # mahmudul-elahi/salamatinnovation-backend
 
-The scan reported 2 warnings. Nobody has reviewed the warnings yet.
+The scan reported 2 warnings. The review confirmed all of them.
 
 | | |
 |---|---|
 | Project | [mahmudul-elahi/salamatinnovation-backend](https://github.com/mahmudul-elahi/salamatinnovation-backend), "Salamat Innovation POS & ERP backend (NestJS)" |
 | Commit | [`6480a0d`](https://github.com/mahmudul-elahi/salamatinnovation-backend/tree/6480a0df5279b1aaf87be8c67723ca79a6623bc3) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 855 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -35,7 +35,7 @@ Every check is listed in [mahmudul-elahi__salamatinnovation-backend.csv.gz](mahm
 | Rule | `RXJS-011` ([source](https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/docs_app/content/guide/importing.md#L11-L30)) |
 | Severity | Warning |
 | Library | `rxjs` 7.8.2 |
-| Review | Not reviewed |
+| Review | Confirmed by a script |
 
 **Problem.** Since RxJS 7.2 the documented import site for pipeable operators is 'rxjs'; importing from 'rxjs/operators' is deprecated for almost all operators (only a few old operators such as merge/concat/zip/race/combineLatest/onErrorResumeNext/partition remain there) and the path is announced for removal in a future major. The module is still exported in 7.8.2, so the rule is advisory.
 
@@ -55,8 +55,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 138 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| A module or registration cannot be read | 87 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 130 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 95 | It is added in a way that the source does not show completely. |
 | An export or result cannot be read | 64 | Another function builds it. |
 | The call cannot be followed | 8 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
 | A configuration value cannot be read | 1 | For example, a function builds the configuration. |
@@ -322,7 +322,7 @@ The following table groups the open checks by the reason that Code Assist record
 | 253 | `NEST-MOD-007` | [src/modules/cms/definitions.ts:428](https://github.com/mahmudul-elahi/salamatinnovation-backend/blob/6480a0df5279b1aaf87be8c67723ca79a6623bc3/src/modules/cms/definitions.ts#L428) | Unresolved collection entry |
 | 254 | `NEST-MOD-008` | [src/modules/auth/auth.module.ts:66](https://github.com/mahmudul-elahi/salamatinnovation-backend/blob/6480a0df5279b1aaf87be8c67723ca79a6623bc3/src/modules/auth/auth.module.ts#L66) | Unresolved collection entry |
 | 255 | `NEST-MOD-009` | [src/modules/auth/auth.module.ts:66](https://github.com/mahmudul-elahi/salamatinnovation-backend/blob/6480a0df5279b1aaf87be8c67723ca79a6623bc3/src/modules/auth/auth.module.ts#L66) | Unresolved local export token |
-| 256 | `NEST-OAS-006` | [src/app.setup.ts:73](https://github.com/mahmudul-elahi/salamatinnovation-backend/blob/6480a0df5279b1aaf87be8c67723ca79a6623bc3/src/app.setup.ts#L73) | Cannot verify @nestjs/swagger#SwaggerModule.setup patchDocumentOnRequest |
+| 256 | `NEST-OAS-006` | [src/app.setup.ts:73](https://github.com/mahmudul-elahi/salamatinnovation-backend/blob/6480a0df5279b1aaf87be8c67723ca79a6623bc3/src/app.setup.ts#L73) | A condition decides whether @nestjs/swagger#SwaggerModule.setup runs |
 | 257 | `NEST-PASSPORT-001` | [src/modules/auth/strategies/jwt.strategy.ts:13](https://github.com/mahmudul-elahi/salamatinnovation-backend/blob/6480a0df5279b1aaf87be8c67723ca79a6623bc3/src/modules/auth/strategies/jwt.strategy.ts#L13) | Unresolved argument of @nestjs/passport#PassportStrategy |
 | 258 | `NEST-PIPE-003` | [src/modules/couriers/couriers.controllers.ts:76](https://github.com/mahmudul-elahi/salamatinnovation-backend/blob/6480a0df5279b1aaf87be8c67723ca79a6623bc3/src/modules/couriers/couriers.controllers.ts#L76) | Unresolved argument of @nestjs/common#ParseEnumPipe |
 | 259 | `NEST-PIPE-003` | [src/modules/orders/orders.controllers.ts:422](https://github.com/mahmudul-elahi/salamatinnovation-backend/blob/6480a0df5279b1aaf87be8c67723ca79a6623bc3/src/modules/orders/orders.controllers.ts#L422) | Unresolved argument of @nestjs/common#ParseEnumPipe |
@@ -347,13 +347,13 @@ The following table groups the open checks by the reason that Code Assist record
 | 278 | `NEST-SCHED-001` | [src/worker.ts:17](https://github.com/mahmudul-elahi/salamatinnovation-backend/blob/6480a0df5279b1aaf87be8c67723ca79a6623bc3/src/worker.ts#L17) | Unresolved named registration |
 | 279 | `NEST-SCHED-001` | [src/worker.ts:17](https://github.com/mahmudul-elahi/salamatinnovation-backend/blob/6480a0df5279b1aaf87be8c67723ca79a6623bc3/src/worker.ts#L17) | Unresolved named registration |
 | 280 | `NEST-SCHED-001` | [src/worker.ts:17](https://github.com/mahmudul-elahi/salamatinnovation-backend/blob/6480a0df5279b1aaf87be8c67723ca79a6623bc3/src/worker.ts#L17) | Unresolved named registration |
-| 281 | `NODEMAILER-002` | [src/infrastructure/mail/mail-transport.service.ts:126](https://github.com/mahmudul-elahi/salamatinnovation-backend/blob/6480a0df5279b1aaf87be8c67723ca79a6623bc3/src/infrastructure/mail/mail-transport.service.ts#L126) | Unresolved argument of nodemailer#default.createTransport |
-| 282 | `NODEMAILER-003` | [src/infrastructure/mail/mail-transport.service.ts:126](https://github.com/mahmudul-elahi/salamatinnovation-backend/blob/6480a0df5279b1aaf87be8c67723ca79a6623bc3/src/infrastructure/mail/mail-transport.service.ts#L126) | Cannot verify nodemailer#default.createTransport SES.ses |
-| 283 | `NODEMAILER-004` | [src/infrastructure/mail/mail-transport.service.ts:126](https://github.com/mahmudul-elahi/salamatinnovation-backend/blob/6480a0df5279b1aaf87be8c67723ca79a6623bc3/src/infrastructure/mail/mail-transport.service.ts#L126) | Cannot verify nodemailer#default.createTransport SES.sesClient |
-| 284 | `NODEMAILER-007` | [src/infrastructure/mail/mail-transport.service.ts:126](https://github.com/mahmudul-elahi/salamatinnovation-backend/blob/6480a0df5279b1aaf87be8c67723ca79a6623bc3/src/infrastructure/mail/mail-transport.service.ts#L126) | Cannot verify nodemailer#default.createTransport pool |
-| 285 | `NODEMAILER-008` | [src/infrastructure/mail/mail-transport.service.ts:126](https://github.com/mahmudul-elahi/salamatinnovation-backend/blob/6480a0df5279b1aaf87be8c67723ca79a6623bc3/src/infrastructure/mail/mail-transport.service.ts#L126) | Cannot verify nodemailer#default.createTransport sendmail, streamTransport, jsonTransport, SES |
-| 286 | `NODEMAILER-009` | [src/infrastructure/mail/mail-transport.service.ts:126](https://github.com/mahmudul-elahi/salamatinnovation-backend/blob/6480a0df5279b1aaf87be8c67723ca79a6623bc3/src/infrastructure/mail/mail-transport.service.ts#L126) | Cannot verify nodemailer#default.createTransport secure |
-| 287 | `NODEMAILER-010` | [src/infrastructure/mail/mail-transport.service.ts:126](https://github.com/mahmudul-elahi/salamatinnovation-backend/blob/6480a0df5279b1aaf87be8c67723ca79a6623bc3/src/infrastructure/mail/mail-transport.service.ts#L126) | Cannot verify nodemailer#default.createTransport tls |
+| 281 | `NODEMAILER-002` | [src/infrastructure/mail/mail-transport.service.ts:126](https://github.com/mahmudul-elahi/salamatinnovation-backend/blob/6480a0df5279b1aaf87be8c67723ca79a6623bc3/src/infrastructure/mail/mail-transport.service.ts#L126) | A condition decides whether nodemailer#default.createTransport runs |
+| 282 | `NODEMAILER-003` | [src/infrastructure/mail/mail-transport.service.ts:126](https://github.com/mahmudul-elahi/salamatinnovation-backend/blob/6480a0df5279b1aaf87be8c67723ca79a6623bc3/src/infrastructure/mail/mail-transport.service.ts#L126) | A condition decides whether nodemailer#default.createTransport runs |
+| 283 | `NODEMAILER-004` | [src/infrastructure/mail/mail-transport.service.ts:126](https://github.com/mahmudul-elahi/salamatinnovation-backend/blob/6480a0df5279b1aaf87be8c67723ca79a6623bc3/src/infrastructure/mail/mail-transport.service.ts#L126) | A condition decides whether nodemailer#default.createTransport runs |
+| 284 | `NODEMAILER-007` | [src/infrastructure/mail/mail-transport.service.ts:126](https://github.com/mahmudul-elahi/salamatinnovation-backend/blob/6480a0df5279b1aaf87be8c67723ca79a6623bc3/src/infrastructure/mail/mail-transport.service.ts#L126) | A condition decides whether nodemailer#default.createTransport runs |
+| 285 | `NODEMAILER-008` | [src/infrastructure/mail/mail-transport.service.ts:126](https://github.com/mahmudul-elahi/salamatinnovation-backend/blob/6480a0df5279b1aaf87be8c67723ca79a6623bc3/src/infrastructure/mail/mail-transport.service.ts#L126) | A condition decides whether nodemailer#default.createTransport runs |
+| 286 | `NODEMAILER-009` | [src/infrastructure/mail/mail-transport.service.ts:126](https://github.com/mahmudul-elahi/salamatinnovation-backend/blob/6480a0df5279b1aaf87be8c67723ca79a6623bc3/src/infrastructure/mail/mail-transport.service.ts#L126) | A condition decides whether nodemailer#default.createTransport runs |
+| 287 | `NODEMAILER-010` | [src/infrastructure/mail/mail-transport.service.ts:126](https://github.com/mahmudul-elahi/salamatinnovation-backend/blob/6480a0df5279b1aaf87be8c67723ca79a6623bc3/src/infrastructure/mail/mail-transport.service.ts#L126) | A condition decides whether nodemailer#default.createTransport runs |
 | 288 | `PRISMA-001` | [prisma/seeds/inventory.seed.ts:137](https://github.com/mahmudul-elahi/salamatinnovation-backend/blob/6480a0df5279b1aaf87be8c67723ca79a6623bc3/prisma/seeds/inventory.seed.ts#L137) | Unresolved argument of @prisma/client#PrismaClient |
 | 289 | `PRISMA-001` | [prisma/seeds/inventory.seed.ts:224](https://github.com/mahmudul-elahi/salamatinnovation-backend/blob/6480a0df5279b1aaf87be8c67723ca79a6623bc3/prisma/seeds/inventory.seed.ts#L224) | Unresolved argument of @prisma/client#PrismaClient |
 | 290 | `PRISMA-001` | [prisma/seeds/inventory.seed.ts:296](https://github.com/mahmudul-elahi/salamatinnovation-backend/blob/6480a0df5279b1aaf87be8c67723ca79a6623bc3/prisma/seeds/inventory.seed.ts#L296) | Unresolved argument of @prisma/client#PrismaClient |
@@ -529,7 +529,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/mahmudul-elahi/salamatinnovation-backend.git

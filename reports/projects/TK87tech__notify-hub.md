@@ -6,8 +6,8 @@ The scan reported no problems. 53 of the 1,174 checks stayed open.
 |---|---|
 | Project | [TK87tech/notify-hub](https://github.com/TK87tech/notify-hub) |
 | Commit | [`7c23f97`](https://github.com/TK87tech/notify-hub/tree/7c23f976b69b221f96a6ce253ab1e759c65dc823) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 146 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -17,9 +17,9 @@ Code Assist made 1,174 checks. A check is one rule applied to one place in the c
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
-| Passed | 1,047 | The code follows the rule |
+| Passed | 1,045 | The code follows the rule |
 | Open | 53 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 74 | The rule does not concern this place or the installed version |
+| Not applicable | 76 | The rule does not concern this place or the installed version |
 | **Total** | **1,174** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 53 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 50 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 3 | It is added in a way that the source does not show completely. |
 | **Total** | **53** | |
 
 <details>
@@ -47,9 +48,9 @@ The following table groups the open checks by the reason that Code Assist record
 | 5 | `EXPRESS-005` | [backend/src/app.ts:99](https://github.com/TK87tech/notify-hub/blob/7c23f976b69b221f96a6ce253ab1e759c65dc823/backend/src/app.ts#L99) | Unresolved condition argument of express#default |
 | 6 | `EXPRESS-005` | [backend/src/app.ts:112](https://github.com/TK87tech/notify-hub/blob/7c23f976b69b221f96a6ce253ab1e759c65dc823/backend/src/app.ts#L112) | Unresolved condition argument of express#default |
 | 7 | `EXPRESS-007` | [backend/src/api/health.ts:57](https://github.com/TK87tech/notify-hub/blob/7c23f976b69b221f96a6ce253ab1e759c65dc823/backend/src/api/health.ts#L57) | Unresolved argument of express#Router |
-| 8 | `EXPRESS-007` | [backend/src/api/notifications.ts:340](https://github.com/TK87tech/notify-hub/blob/7c23f976b69b221f96a6ce253ab1e759c65dc823/backend/src/api/notifications.ts#L340) | Unresolved argument of express#Router |
-| 9 | `EXPRESS-007` | [backend/src/api/notifications.ts:356](https://github.com/TK87tech/notify-hub/blob/7c23f976b69b221f96a6ce253ab1e759c65dc823/backend/src/api/notifications.ts#L356) | Unresolved argument of express#Router |
-| 10 | `EXPRESS-007` | [backend/src/api/operations.ts:330](https://github.com/TK87tech/notify-hub/blob/7c23f976b69b221f96a6ce253ab1e759c65dc823/backend/src/api/operations.ts#L330) | Unresolved argument of express#Router |
+| 8 | `EXPRESS-007` | [backend/src/api/notifications.ts:340](https://github.com/TK87tech/notify-hub/blob/7c23f976b69b221f96a6ce253ab1e759c65dc823/backend/src/api/notifications.ts#L340) | A condition decides whether express#Router runs |
+| 9 | `EXPRESS-007` | [backend/src/api/notifications.ts:356](https://github.com/TK87tech/notify-hub/blob/7c23f976b69b221f96a6ce253ab1e759c65dc823/backend/src/api/notifications.ts#L356) | A condition decides whether express#Router runs |
+| 10 | `EXPRESS-007` | [backend/src/api/operations.ts:330](https://github.com/TK87tech/notify-hub/blob/7c23f976b69b221f96a6ce253ab1e759c65dc823/backend/src/api/operations.ts#L330) | A condition decides whether express#Router runs |
 | 11 | `IOREDIS-009` | [backend/src/lib/queue.ts:118](https://github.com/TK87tech/notify-hub/blob/7c23f976b69b221f96a6ce253ab1e759c65dc823/backend/src/lib/queue.ts#L118) | Cannot verify ioredis#Redis protocol |
 | 12 | `IOREDIS-009` | [backend/src/lib/redis.ts:28](https://github.com/TK87tech/notify-hub/blob/7c23f976b69b221f96a6ce253ab1e759c65dc823/backend/src/lib/redis.ts#L28) | Cannot verify ioredis#Redis protocol |
 | 13 | `IOREDIS-009` | [backend/src/lib/redis.ts:57](https://github.com/TK87tech/notify-hub/blob/7c23f976b69b221f96a6ce253ab1e759c65dc823/backend/src/lib/redis.ts#L57) | Cannot verify ioredis#Redis protocol |
@@ -114,7 +115,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `ioredis` | 6.0.0 | 0 | 1 | 20 | 4 |
 | `@prisma/client` | 5.22.0 | 0 | 0 | 0 | 15 |
 | `helmet` | 8.3.0 | 0 | 0 | 0 | 15 |
-| `@vitejs/plugin-react` | 6.1.1 | 0 | 11 | 0 | 2 |
+| `@vitejs/plugin-react` | 6.1.1 | 0 | 9 | 0 | 4 |
 | `react-hook-form` | 7.89.0 | 0 | 11 | 2 | 0 |
 | `pino` | 9.14.0 | 0 | 0 | 0 | 7 |
 | `axios` | 1.20.0 | 0 | 3 | 0 | 1 |
@@ -125,7 +126,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `react-dom` | 19.3.0 | 0 | 1 | 0 | 0 |
 | `vite` | 8.3.0 | 0 | 1 | 0 | 0 |
 | `tailwindcss` | 4.3.3 | 0 | 0 | 0 | 0 |
-| **Total** | | **0** | **1,047** | **53** | **74** |
+| **Total** | | **0** | **1,045** | **53** | **76** |
 
 <details>
 <summary>Results by rule (146 rules)</summary>
@@ -263,7 +264,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`VITE-REACT-002`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L117-L119) | 0 | 2 | 0 | 0 |
 | [`VITE-REACT-003`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L500-L501) | 0 | 2 | 0 | 0 |
 | [`VITE-REACT-004`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L233-L234) | 0 | 2 | 0 | 0 |
-| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 2 | 0 | 0 |
+| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 0 | 0 | 2 |
 | [`VITE-REACT-006`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L353-L361) | 0 | 2 | 0 | 0 |
 | [`VITE-REACT-007`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L118-L146) | 0 | 0 | 0 | 2 |
 | [`VITEST-001`](https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/packages/spy/src/index.ts#L382-L394) | 0 | 3 | 0 | 0 |
@@ -296,7 +297,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/TK87tech/notify-hub.git

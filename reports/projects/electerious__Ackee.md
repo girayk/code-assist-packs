@@ -6,8 +6,8 @@ The scan reported no problems. 40 of the 607 checks stayed open.
 |---|---|
 | Project | [electerious/Ackee](https://github.com/electerious/Ackee), "Self-hosted, Node.js based analytics tool for those who care about privacy" |
 | Commit | [`bc120b9`](https://github.com/electerious/Ackee/tree/bc120b9607bbf1e39b01eda11754b52ed467f504) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 358 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 40 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 20 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 20 | It is added in a way that the source does not show completely. |
 | **Total** | **40** | |
 
 <details>
@@ -59,26 +60,26 @@ The following table groups the open checks by the reason that Code Assist record
 | 17 | `APOLLO-023` | [src/utils/create-apollo-server.js:56](https://github.com/electerious/Ackee/blob/bc120b9607bbf1e39b01eda11754b52ed467f504/src/utils/create-apollo-server.js#L56) | Cannot verify @apollo/server#ApolloServer plugins |
 | 18 | `APOLLO-026` | [src/server.js:77](https://github.com/electerious/Ackee/blob/bc120b9607bbf1e39b01eda11754b52ed467f504/src/server.js#L77) | Cannot verify @apollo/server/plugin/drainHttpServer#ApolloServerPluginDrainHttpServer httpServer |
 | 19 | `EXPRESS-005` | [src/server.js:128](https://github.com/electerious/Ackee/blob/bc120b9607bbf1e39b01eda11754b52ed467f504/src/server.js#L128) | Unresolved condition argument of express#default |
-| 20 | `EXPRESS-022` | [src/server.js:120](https://github.com/electerious/Ackee/blob/bc120b9607bbf1e39b01eda11754b52ed467f504/src/server.js#L120) | Unresolved argument of express#default |
-| 21 | `REACT-001` | [src/ui/scripts/components/cards/card-facts.js:38](https://github.com/electerious/Ackee/blob/bc120b9607bbf1e39b01eda11754b52ed467f504/src/ui/scripts/components/cards/card-facts.js#L38) | Unresolved argument of react#createElement |
-| 22 | `REACT-001` | [src/ui/scripts/components/context.js:48](https://github.com/electerious/Ackee/blob/bc120b9607bbf1e39b01eda11754b52ed467f504/src/ui/scripts/components/context.js#L48) | Unresolved argument of react#createElement |
-| 23 | `REACT-001` | [src/ui/scripts/components/context.js:50](https://github.com/electerious/Ackee/blob/bc120b9607bbf1e39b01eda11754b52ed467f504/src/ui/scripts/components/context.js#L50) | Unresolved argument of react#createElement |
-| 24 | `REACT-001` | [src/ui/scripts/components/context.js:94](https://github.com/electerious/Ackee/blob/bc120b9607bbf1e39b01eda11754b52ed467f504/src/ui/scripts/components/context.js#L94) | Unresolved argument of react#createElement |
-| 25 | `REACT-001` | [src/ui/scripts/components/context.js:100](https://github.com/electerious/Ackee/blob/bc120b9607bbf1e39b01eda11754b52ed467f504/src/ui/scripts/components/context.js#L100) | Unresolved argument of react#createElement |
-| 26 | `REACT-001` | [src/ui/scripts/components/context.js:110](https://github.com/electerious/Ackee/blob/bc120b9607bbf1e39b01eda11754b52ed467f504/src/ui/scripts/components/context.js#L110) | Unresolved argument of react#createElement |
-| 27 | `REACT-001` | [src/ui/scripts/components/error-boundary.js:19](https://github.com/electerious/Ackee/blob/bc120b9607bbf1e39b01eda11754b52ed467f504/src/ui/scripts/components/error-boundary.js#L19) | Unresolved argument of react#createElement |
-| 28 | `REACT-001` | [src/ui/scripts/components/header.js:120](https://github.com/electerious/Ackee/blob/bc120b9607bbf1e39b01eda11754b52ed467f504/src/ui/scripts/components/header.js#L120) | Unresolved argument of react#createElement |
-| 29 | `REACT-001` | [src/ui/scripts/components/header.js:130](https://github.com/electerious/Ackee/blob/bc120b9607bbf1e39b01eda11754b52ed467f504/src/ui/scripts/components/header.js#L130) | Unresolved argument of react#createElement |
-| 30 | `REACT-001` | [src/ui/scripts/components/input.js:46](https://github.com/electerious/Ackee/blob/bc120b9607bbf1e39b01eda11754b52ed467f504/src/ui/scripts/components/input.js#L46) | Unresolved argument of react#createElement |
-| 31 | `REACT-001` | [src/ui/scripts/components/link-item.js:19](https://github.com/electerious/Ackee/blob/bc120b9607bbf1e39b01eda11754b52ed467f504/src/ui/scripts/components/link-item.js#L19) | Unresolved argument of react#createElement |
-| 32 | `REACT-001` | [src/ui/scripts/components/main.js:16](https://github.com/electerious/Ackee/blob/bc120b9607bbf1e39b01eda11754b52ed467f504/src/ui/scripts/components/main.js#L16) | Unresolved argument of react#createElement |
-| 33 | `REACT-001` | [src/ui/scripts/components/main.js:22](https://github.com/electerious/Ackee/blob/bc120b9607bbf1e39b01eda11754b52ed467f504/src/ui/scripts/components/main.js#L22) | Unresolved argument of react#createElement |
-| 34 | `REACT-001` | [src/ui/scripts/components/overlays/overlay-login.js:63](https://github.com/electerious/Ackee/blob/bc120b9607bbf1e39b01eda11754b52ed467f504/src/ui/scripts/components/overlays/overlay-login.js#L63) | Unresolved argument of react#createElement |
-| 35 | `REACT-001` | [src/ui/scripts/components/presentations/presentation-icon-list.js:17](https://github.com/electerious/Ackee/blob/bc120b9607bbf1e39b01eda11754b52ed467f504/src/ui/scripts/components/presentations/presentation-icon-list.js#L17) | Unresolved argument of react#createElement |
-| 36 | `REACT-001` | [src/ui/scripts/components/presentations/presentation-icon-list.js:91](https://github.com/electerious/Ackee/blob/bc120b9607bbf1e39b01eda11754b52ed467f504/src/ui/scripts/components/presentations/presentation-icon-list.js#L91) | Unresolved argument of react#createElement |
-| 37 | `REACT-001` | [src/ui/scripts/components/renderers/renderer-list.js:31](https://github.com/electerious/Ackee/blob/bc120b9607bbf1e39b01eda11754b52ed467f504/src/ui/scripts/components/renderers/renderer-list.js#L31) | Unresolved argument of react#createElement |
-| 38 | `REACT-001` | [src/ui/scripts/components/status.js:11](https://github.com/electerious/Ackee/blob/bc120b9607bbf1e39b01eda11754b52ed467f504/src/ui/scripts/components/status.js#L11) | Unresolved argument of react#createElement |
-| 39 | `REACT-001` | [src/ui/scripts/components/textarea.js:24](https://github.com/electerious/Ackee/blob/bc120b9607bbf1e39b01eda11754b52ed467f504/src/ui/scripts/components/textarea.js#L24) | Unresolved argument of react#createElement |
+| 20 | `EXPRESS-022` | [src/server.js:120](https://github.com/electerious/Ackee/blob/bc120b9607bbf1e39b01eda11754b52ed467f504/src/server.js#L120) | A condition decides whether express#default runs |
+| 21 | `REACT-001` | [src/ui/scripts/components/cards/card-facts.js:38](https://github.com/electerious/Ackee/blob/bc120b9607bbf1e39b01eda11754b52ed467f504/src/ui/scripts/components/cards/card-facts.js#L38) | A condition decides whether react#createElement runs |
+| 22 | `REACT-001` | [src/ui/scripts/components/context.js:48](https://github.com/electerious/Ackee/blob/bc120b9607bbf1e39b01eda11754b52ed467f504/src/ui/scripts/components/context.js#L48) | A condition decides whether react#createElement runs |
+| 23 | `REACT-001` | [src/ui/scripts/components/context.js:50](https://github.com/electerious/Ackee/blob/bc120b9607bbf1e39b01eda11754b52ed467f504/src/ui/scripts/components/context.js#L50) | A condition decides whether react#createElement runs |
+| 24 | `REACT-001` | [src/ui/scripts/components/context.js:94](https://github.com/electerious/Ackee/blob/bc120b9607bbf1e39b01eda11754b52ed467f504/src/ui/scripts/components/context.js#L94) | A condition decides whether react#createElement runs |
+| 25 | `REACT-001` | [src/ui/scripts/components/context.js:100](https://github.com/electerious/Ackee/blob/bc120b9607bbf1e39b01eda11754b52ed467f504/src/ui/scripts/components/context.js#L100) | A condition decides whether react#createElement runs |
+| 26 | `REACT-001` | [src/ui/scripts/components/context.js:110](https://github.com/electerious/Ackee/blob/bc120b9607bbf1e39b01eda11754b52ed467f504/src/ui/scripts/components/context.js#L110) | A condition decides whether react#createElement runs |
+| 27 | `REACT-001` | [src/ui/scripts/components/error-boundary.js:19](https://github.com/electerious/Ackee/blob/bc120b9607bbf1e39b01eda11754b52ed467f504/src/ui/scripts/components/error-boundary.js#L19) | A condition decides whether react#createElement runs |
+| 28 | `REACT-001` | [src/ui/scripts/components/header.js:120](https://github.com/electerious/Ackee/blob/bc120b9607bbf1e39b01eda11754b52ed467f504/src/ui/scripts/components/header.js#L120) | A condition decides whether react#createElement runs |
+| 29 | `REACT-001` | [src/ui/scripts/components/header.js:130](https://github.com/electerious/Ackee/blob/bc120b9607bbf1e39b01eda11754b52ed467f504/src/ui/scripts/components/header.js#L130) | A condition decides whether react#createElement runs |
+| 30 | `REACT-001` | [src/ui/scripts/components/input.js:46](https://github.com/electerious/Ackee/blob/bc120b9607bbf1e39b01eda11754b52ed467f504/src/ui/scripts/components/input.js#L46) | A condition decides whether react#createElement runs |
+| 31 | `REACT-001` | [src/ui/scripts/components/link-item.js:19](https://github.com/electerious/Ackee/blob/bc120b9607bbf1e39b01eda11754b52ed467f504/src/ui/scripts/components/link-item.js#L19) | A condition decides whether react#createElement runs |
+| 32 | `REACT-001` | [src/ui/scripts/components/main.js:16](https://github.com/electerious/Ackee/blob/bc120b9607bbf1e39b01eda11754b52ed467f504/src/ui/scripts/components/main.js#L16) | A condition decides whether react#createElement runs |
+| 33 | `REACT-001` | [src/ui/scripts/components/main.js:22](https://github.com/electerious/Ackee/blob/bc120b9607bbf1e39b01eda11754b52ed467f504/src/ui/scripts/components/main.js#L22) | A condition decides whether react#createElement runs |
+| 34 | `REACT-001` | [src/ui/scripts/components/overlays/overlay-login.js:63](https://github.com/electerious/Ackee/blob/bc120b9607bbf1e39b01eda11754b52ed467f504/src/ui/scripts/components/overlays/overlay-login.js#L63) | A condition decides whether react#createElement runs |
+| 35 | `REACT-001` | [src/ui/scripts/components/presentations/presentation-icon-list.js:17](https://github.com/electerious/Ackee/blob/bc120b9607bbf1e39b01eda11754b52ed467f504/src/ui/scripts/components/presentations/presentation-icon-list.js#L17) | A condition decides whether react#createElement runs |
+| 36 | `REACT-001` | [src/ui/scripts/components/presentations/presentation-icon-list.js:91](https://github.com/electerious/Ackee/blob/bc120b9607bbf1e39b01eda11754b52ed467f504/src/ui/scripts/components/presentations/presentation-icon-list.js#L91) | A condition decides whether react#createElement runs |
+| 37 | `REACT-001` | [src/ui/scripts/components/renderers/renderer-list.js:31](https://github.com/electerious/Ackee/blob/bc120b9607bbf1e39b01eda11754b52ed467f504/src/ui/scripts/components/renderers/renderer-list.js#L31) | A condition decides whether react#createElement runs |
+| 38 | `REACT-001` | [src/ui/scripts/components/status.js:11](https://github.com/electerious/Ackee/blob/bc120b9607bbf1e39b01eda11754b52ed467f504/src/ui/scripts/components/status.js#L11) | A condition decides whether react#createElement runs |
+| 39 | `REACT-001` | [src/ui/scripts/components/textarea.js:24](https://github.com/electerious/Ackee/blob/bc120b9607bbf1e39b01eda11754b52ed467f504/src/ui/scripts/components/textarea.js#L24) | A condition decides whether react#createElement runs |
 | 40 | `REACT-018` | [src/ui/scripts/hooks/use-hotkey.js:40](https://github.com/electerious/Ackee/blob/bc120b9607bbf1e39b01eda11754b52ed467f504/src/ui/scripts/hooks/use-hotkey.js#L40) | Unresolved argument of react#useCallback |
 
 </details>
@@ -184,7 +185,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/electerious/Ackee.git

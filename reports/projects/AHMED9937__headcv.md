@@ -1,13 +1,13 @@
 # AHMED9937/headcv
 
-The scan reported 55 warnings. Nobody has reviewed the warnings yet.
+The scan reported no problems. 256 of the 1,840 checks stayed open.
 
 | | |
 |---|---|
 | Project | [AHMED9937/headcv](https://github.com/AHMED9937/headcv), "HeadCV is a free and open-source resume builder that simplifies the process of creating, updating, and sharing your resume." |
 | Commit | [`a9d168b`](https://github.com/AHMED9937/headcv/tree/a9d168b3e65b5c18f1e8685d341fc74e6ced98d6) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 902 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -16,108 +16,15 @@ Code Assist made 1,840 checks. A check is one rule applied to one place in the c
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 55 | Code Assist found that the code breaks the rule |
-| Passed | 1,427 | The code follows the rule |
+| Failed | 0 | Code Assist found that the code breaks the rule |
+| Passed | 1,426 | The code follows the rule |
 | Open | 256 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 102 | The rule does not concern this place or the installed version |
+| Not applicable | 158 | The rule does not concern this place or the installed version |
 | **Total** | **1,840** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
 Every check is listed in [AHMED9937__headcv.csv](AHMED9937__headcv.csv). Some rows look the same, because a rule can make several checks on one line, for example one per argument.
-
-## Findings
-
-### 1. Warning: `TQ-FORM-014`, 54 places
-
-| | |
-|---|---|
-| Rule | `TQ-FORM-014` ([source](https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/docs/framework/react/guides/reactivity.md#L31-L31)) |
-| Severity | Warning |
-| Library | `@tanstack/react-form` 1.32.0 |
-| Review | Not reviewed |
-
-**Problem.** useStore is a deprecated alias re-exported from @tanstack/react-store; the React guide tells you to replace it with useSelector.
-
-**Fix.** Import useSelector instead: useSelector(form.store, selector) or useSelector(field.store, selector).
-
-<details>
-<summary>The first 50 of 54 places</summary>
-
-- [apps/web/src/dialogs/auth/enable-two-factor.tsx:112](https://github.com/AHMED9937/headcv/blob/a9d168b3e65b5c18f1e8685d341fc74e6ced98d6/apps/web/src/dialogs/auth/enable-two-factor.tsx#L112)
-- [apps/web/src/dialogs/auth/enable-two-factor.tsx:113](https://github.com/AHMED9937/headcv/blob/a9d168b3e65b5c18f1e8685d341fc74e6ced98d6/apps/web/src/dialogs/auth/enable-two-factor.tsx#L113)
-- [apps/web/src/dialogs/auth/enable-two-factor.tsx:114](https://github.com/AHMED9937/headcv/blob/a9d168b3e65b5c18f1e8685d341fc74e6ced98d6/apps/web/src/dialogs/auth/enable-two-factor.tsx#L114)
-- [apps/web/src/dialogs/auth/enable-two-factor.tsx:115](https://github.com/AHMED9937/headcv/blob/a9d168b3e65b5c18f1e8685d341fc74e6ced98d6/apps/web/src/dialogs/auth/enable-two-factor.tsx#L115)
-- [apps/web/src/dialogs/resume/index.tsx:84](https://github.com/AHMED9937/headcv/blob/a9d168b3e65b5c18f1e8685d341fc74e6ced98d6/apps/web/src/dialogs/resume/index.tsx#L84)
-- [apps/web/src/dialogs/resume/index.tsx:214](https://github.com/AHMED9937/headcv/blob/a9d168b3e65b5c18f1e8685d341fc74e6ced98d6/apps/web/src/dialogs/resume/index.tsx#L214)
-- [apps/web/src/dialogs/resume/index.tsx:287](https://github.com/AHMED9937/headcv/blob/a9d168b3e65b5c18f1e8685d341fc74e6ced98d6/apps/web/src/dialogs/resume/index.tsx#L287)
-- [apps/web/src/dialogs/resume/sections/award.tsx:58](https://github.com/AHMED9937/headcv/blob/a9d168b3e65b5c18f1e8685d341fc74e6ced98d6/apps/web/src/dialogs/resume/sections/award.tsx#L58)
-- [apps/web/src/dialogs/resume/sections/award.tsx:110](https://github.com/AHMED9937/headcv/blob/a9d168b3e65b5c18f1e8685d341fc74e6ced98d6/apps/web/src/dialogs/resume/sections/award.tsx#L110)
-- [apps/web/src/dialogs/resume/sections/award.tsx:149](https://github.com/AHMED9937/headcv/blob/a9d168b3e65b5c18f1e8685d341fc74e6ced98d6/apps/web/src/dialogs/resume/sections/award.tsx#L149)
-- [apps/web/src/dialogs/resume/sections/certification.tsx:57](https://github.com/AHMED9937/headcv/blob/a9d168b3e65b5c18f1e8685d341fc74e6ced98d6/apps/web/src/dialogs/resume/sections/certification.tsx#L57)
-- [apps/web/src/dialogs/resume/sections/certification.tsx:109](https://github.com/AHMED9937/headcv/blob/a9d168b3e65b5c18f1e8685d341fc74e6ced98d6/apps/web/src/dialogs/resume/sections/certification.tsx#L109)
-- [apps/web/src/dialogs/resume/sections/certification.tsx:148](https://github.com/AHMED9937/headcv/blob/a9d168b3e65b5c18f1e8685d341fc74e6ced98d6/apps/web/src/dialogs/resume/sections/certification.tsx#L148)
-- [apps/web/src/dialogs/resume/sections/cover-letter.tsx:53](https://github.com/AHMED9937/headcv/blob/a9d168b3e65b5c18f1e8685d341fc74e6ced98d6/apps/web/src/dialogs/resume/sections/cover-letter.tsx#L53)
-- [apps/web/src/dialogs/resume/sections/cover-letter.tsx:110](https://github.com/AHMED9937/headcv/blob/a9d168b3e65b5c18f1e8685d341fc74e6ced98d6/apps/web/src/dialogs/resume/sections/cover-letter.tsx#L110)
-- [apps/web/src/dialogs/resume/sections/custom.tsx:85](https://github.com/AHMED9937/headcv/blob/a9d168b3e65b5c18f1e8685d341fc74e6ced98d6/apps/web/src/dialogs/resume/sections/custom.tsx#L85)
-- [apps/web/src/dialogs/resume/sections/custom.tsx:139](https://github.com/AHMED9937/headcv/blob/a9d168b3e65b5c18f1e8685d341fc74e6ced98d6/apps/web/src/dialogs/resume/sections/custom.tsx#L139)
-- [apps/web/src/dialogs/resume/sections/education.tsx:66](https://github.com/AHMED9937/headcv/blob/a9d168b3e65b5c18f1e8685d341fc74e6ced98d6/apps/web/src/dialogs/resume/sections/education.tsx#L66)
-- [apps/web/src/dialogs/resume/sections/education.tsx:120](https://github.com/AHMED9937/headcv/blob/a9d168b3e65b5c18f1e8685d341fc74e6ced98d6/apps/web/src/dialogs/resume/sections/education.tsx#L120)
-- [apps/web/src/dialogs/resume/sections/education.tsx:159](https://github.com/AHMED9937/headcv/blob/a9d168b3e65b5c18f1e8685d341fc74e6ced98d6/apps/web/src/dialogs/resume/sections/education.tsx#L159)
-- [apps/web/src/dialogs/resume/sections/experience.tsx:77](https://github.com/AHMED9937/headcv/blob/a9d168b3e65b5c18f1e8685d341fc74e6ced98d6/apps/web/src/dialogs/resume/sections/experience.tsx#L77)
-- [apps/web/src/dialogs/resume/sections/experience.tsx:135](https://github.com/AHMED9937/headcv/blob/a9d168b3e65b5c18f1e8685d341fc74e6ced98d6/apps/web/src/dialogs/resume/sections/experience.tsx#L135)
-- [apps/web/src/dialogs/resume/sections/experience.tsx:174](https://github.com/AHMED9937/headcv/blob/a9d168b3e65b5c18f1e8685d341fc74e6ced98d6/apps/web/src/dialogs/resume/sections/experience.tsx#L174)
-- [apps/web/src/dialogs/resume/sections/experience.tsx:175](https://github.com/AHMED9937/headcv/blob/a9d168b3e65b5c18f1e8685d341fc74e6ced98d6/apps/web/src/dialogs/resume/sections/experience.tsx#L175)
-- [apps/web/src/dialogs/resume/sections/interest.tsx:58](https://github.com/AHMED9937/headcv/blob/a9d168b3e65b5c18f1e8685d341fc74e6ced98d6/apps/web/src/dialogs/resume/sections/interest.tsx#L58)
-- [apps/web/src/dialogs/resume/sections/interest.tsx:110](https://github.com/AHMED9937/headcv/blob/a9d168b3e65b5c18f1e8685d341fc74e6ced98d6/apps/web/src/dialogs/resume/sections/interest.tsx#L110)
-- [apps/web/src/dialogs/resume/sections/interest.tsx:149](https://github.com/AHMED9937/headcv/blob/a9d168b3e65b5c18f1e8685d341fc74e6ced98d6/apps/web/src/dialogs/resume/sections/interest.tsx#L149)
-- [apps/web/src/dialogs/resume/sections/language.tsx:53](https://github.com/AHMED9937/headcv/blob/a9d168b3e65b5c18f1e8685d341fc74e6ced98d6/apps/web/src/dialogs/resume/sections/language.tsx#L53)
-- [apps/web/src/dialogs/resume/sections/language.tsx:105](https://github.com/AHMED9937/headcv/blob/a9d168b3e65b5c18f1e8685d341fc74e6ced98d6/apps/web/src/dialogs/resume/sections/language.tsx#L105)
-- [apps/web/src/dialogs/resume/sections/project.tsx:62](https://github.com/AHMED9937/headcv/blob/a9d168b3e65b5c18f1e8685d341fc74e6ced98d6/apps/web/src/dialogs/resume/sections/project.tsx#L62)
-- [apps/web/src/dialogs/resume/sections/project.tsx:116](https://github.com/AHMED9937/headcv/blob/a9d168b3e65b5c18f1e8685d341fc74e6ced98d6/apps/web/src/dialogs/resume/sections/project.tsx#L116)
-- [apps/web/src/dialogs/resume/sections/project.tsx:155](https://github.com/AHMED9937/headcv/blob/a9d168b3e65b5c18f1e8685d341fc74e6ced98d6/apps/web/src/dialogs/resume/sections/project.tsx#L155)
-- [apps/web/src/dialogs/resume/sections/publication.tsx:57](https://github.com/AHMED9937/headcv/blob/a9d168b3e65b5c18f1e8685d341fc74e6ced98d6/apps/web/src/dialogs/resume/sections/publication.tsx#L57)
-- [apps/web/src/dialogs/resume/sections/publication.tsx:109](https://github.com/AHMED9937/headcv/blob/a9d168b3e65b5c18f1e8685d341fc74e6ced98d6/apps/web/src/dialogs/resume/sections/publication.tsx#L109)
-- [apps/web/src/dialogs/resume/sections/publication.tsx:148](https://github.com/AHMED9937/headcv/blob/a9d168b3e65b5c18f1e8685d341fc74e6ced98d6/apps/web/src/dialogs/resume/sections/publication.tsx#L148)
-- [apps/web/src/dialogs/resume/sections/reference.tsx:56](https://github.com/AHMED9937/headcv/blob/a9d168b3e65b5c18f1e8685d341fc74e6ced98d6/apps/web/src/dialogs/resume/sections/reference.tsx#L56)
-- [apps/web/src/dialogs/resume/sections/reference.tsx:108](https://github.com/AHMED9937/headcv/blob/a9d168b3e65b5c18f1e8685d341fc74e6ced98d6/apps/web/src/dialogs/resume/sections/reference.tsx#L108)
-- [apps/web/src/dialogs/resume/sections/reference.tsx:147](https://github.com/AHMED9937/headcv/blob/a9d168b3e65b5c18f1e8685d341fc74e6ced98d6/apps/web/src/dialogs/resume/sections/reference.tsx#L147)
-- [apps/web/src/dialogs/resume/sections/skill.tsx:62](https://github.com/AHMED9937/headcv/blob/a9d168b3e65b5c18f1e8685d341fc74e6ced98d6/apps/web/src/dialogs/resume/sections/skill.tsx#L62)
-- [apps/web/src/dialogs/resume/sections/skill.tsx:114](https://github.com/AHMED9937/headcv/blob/a9d168b3e65b5c18f1e8685d341fc74e6ced98d6/apps/web/src/dialogs/resume/sections/skill.tsx#L114)
-- [apps/web/src/dialogs/resume/sections/skill.tsx:153](https://github.com/AHMED9937/headcv/blob/a9d168b3e65b5c18f1e8685d341fc74e6ced98d6/apps/web/src/dialogs/resume/sections/skill.tsx#L153)
-- [apps/web/src/dialogs/resume/sections/summary-item.tsx:55](https://github.com/AHMED9937/headcv/blob/a9d168b3e65b5c18f1e8685d341fc74e6ced98d6/apps/web/src/dialogs/resume/sections/summary-item.tsx#L55)
-- [apps/web/src/dialogs/resume/sections/summary-item.tsx:115](https://github.com/AHMED9937/headcv/blob/a9d168b3e65b5c18f1e8685d341fc74e6ced98d6/apps/web/src/dialogs/resume/sections/summary-item.tsx#L115)
-- [apps/web/src/dialogs/resume/sections/volunteer.tsx:63](https://github.com/AHMED9937/headcv/blob/a9d168b3e65b5c18f1e8685d341fc74e6ced98d6/apps/web/src/dialogs/resume/sections/volunteer.tsx#L63)
-- [apps/web/src/dialogs/resume/sections/volunteer.tsx:117](https://github.com/AHMED9937/headcv/blob/a9d168b3e65b5c18f1e8685d341fc74e6ced98d6/apps/web/src/dialogs/resume/sections/volunteer.tsx#L117)
-- [apps/web/src/dialogs/resume/sections/volunteer.tsx:156](https://github.com/AHMED9937/headcv/blob/a9d168b3e65b5c18f1e8685d341fc74e6ced98d6/apps/web/src/dialogs/resume/sections/volunteer.tsx#L156)
-- [apps/web/src/features/settings/pages/profile.tsx:100](https://github.com/AHMED9937/headcv/blob/a9d168b3e65b5c18f1e8685d341fc74e6ced98d6/apps/web/src/features/settings/pages/profile.tsx#L100)
-- [apps/web/src/hooks/use-form-blocker.tsx:57](https://github.com/AHMED9937/headcv/blob/a9d168b3e65b5c18f1e8685d341fc74e6ced98d6/apps/web/src/hooks/use-form-blocker.tsx#L57)
-- [apps/web/src/hooks/use-form-blocker.tsx:58](https://github.com/AHMED9937/headcv/blob/a9d168b3e65b5c18f1e8685d341fc74e6ced98d6/apps/web/src/hooks/use-form-blocker.tsx#L58)
-- [apps/web/src/libs/use-inline-resume-form-auto-sync.test.tsx:68](https://github.com/AHMED9937/headcv/blob/a9d168b3e65b5c18f1e8685d341fc74e6ced98d6/apps/web/src/libs/use-inline-resume-form-auto-sync.test.tsx#L68)
-
-The list of checks contains all of them.
-
-</details>
-
-### 2. Warning: `BETTER-AUTH-006`, 1 place
-
-| | |
-|---|---|
-| Rule | `BETTER-AUTH-006` ([source](https://github.com/better-auth/better-auth/blob/4428f08025f4183537a6c29fc924d994a9f974a1/docs/content/docs/guides/1-7-upgrade-guide.mdx#L211-L219)) |
-| Severity | Warning, because this version of the library was not reviewed for the rule |
-| Library | `better-auth` 1.6.11 |
-| Review | Not reviewed |
-
-**Problem.** genericOAuthClient() was removed from better-auth/client/plugins in 1.7 (absent from src/client/plugins/index.ts); use the standard social client APIs instead.
-
-**Fix.** Remove genericOAuthClient() from your client plugins and call signIn.social({ provider }) / linkSocial().
-
-<details>
-<summary>The place</summary>
-
-- [apps/web/src/libs/auth/client.ts:32](https://github.com/AHMED9937/headcv/blob/a9d168b3e65b5c18f1e8685d341fc74e6ced98d6/apps/web/src/libs/auth/client.ts#L32)
-
-</details>
 
 ## Open checks
 
@@ -125,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 256 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 253 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 3 | It is added in a way that the source does not show completely. |
 | **Total** | **256** | |
 
 <details>
@@ -142,9 +50,9 @@ The following table groups the open checks by the reason that Code Assist record
 | 7 | `AWS-S3-005` | [packages/api/src/features/storage/service.ts:270](https://github.com/AHMED9937/headcv/blob/a9d168b3e65b5c18f1e8685d341fc74e6ced98d6/packages/api/src/features/storage/service.ts#L270) | Cannot verify @aws-sdk/client-s3#PutObjectCommand Key |
 | 8 | `AWS-S3-005` | [packages/api/src/features/storage/service.ts:284](https://github.com/AHMED9937/headcv/blob/a9d168b3e65b5c18f1e8685d341fc74e6ced98d6/packages/api/src/features/storage/service.ts#L284) | Cannot verify @aws-sdk/client-s3#GetObjectCommand Key |
 | 9 | `AWS-S3-005` | [packages/api/src/features/storage/service.ts:309](https://github.com/AHMED9937/headcv/blob/a9d168b3e65b5c18f1e8685d341fc74e6ced98d6/packages/api/src/features/storage/service.ts#L309) | Cannot verify @aws-sdk/client-s3#DeleteObjectCommand Key |
-| 10 | `REACT-002` | [packages/pdf/src/templates/shared/rich-text.tsx:36](https://github.com/AHMED9937/headcv/blob/a9d168b3e65b5c18f1e8685d341fc74e6ced98d6/packages/pdf/src/templates/shared/rich-text.tsx#L36) | Unresolved argument of react#cloneElement |
+| 10 | `REACT-002` | [packages/pdf/src/templates/shared/rich-text.tsx:36](https://github.com/AHMED9937/headcv/blob/a9d168b3e65b5c18f1e8685d341fc74e6ced98d6/packages/pdf/src/templates/shared/rich-text.tsx#L36) | A condition decides whether react#cloneElement runs |
 | 11 | `REACT-013` | [packages/ui/src/hooks/use-media-query.tsx:17](https://github.com/AHMED9937/headcv/blob/a9d168b3e65b5c18f1e8685d341fc74e6ced98d6/packages/ui/src/hooks/use-media-query.tsx#L17) | Unresolved argument of react#useSyncExternalStore |
-| 12 | `REACT-DOM-001` | [apps/web/src/main.tsx:59](https://github.com/AHMED9937/headcv/blob/a9d168b3e65b5c18f1e8685d341fc74e6ced98d6/apps/web/src/main.tsx#L59) | Unresolved argument of react-dom/client#default.createRoot |
+| 12 | `REACT-DOM-001` | [apps/web/src/main.tsx:59](https://github.com/AHMED9937/headcv/blob/a9d168b3e65b5c18f1e8685d341fc74e6ced98d6/apps/web/src/main.tsx#L59) | A condition decides whether react-dom/client#default.createRoot runs |
 | 13 | `TQ-FORM-006` | [apps/web/src/libs/tanstack-form.tsx:120](https://github.com/AHMED9937/headcv/blob/a9d168b3e65b5c18f1e8685d341fc74e6ced98d6/apps/web/src/libs/tanstack-form.tsx#L120) | Cannot verify @tanstack/react-form#createFormHook fieldContext, formContext, fieldComponents, formComponents |
 | 14 | `TQ-QUERY-001` | [apps/web/src/components/input/github-stars-button.tsx:9](https://github.com/AHMED9937/headcv/blob/a9d168b3e65b5c18f1e8685d341fc74e6ced98d6/apps/web/src/components/input/github-stars-button.tsx#L9) | Unresolved argument of @tanstack/react-query#useQuery |
 | 15 | `TQ-QUERY-001` | [apps/web/src/dialogs/resume/import.tsx:61](https://github.com/AHMED9937/headcv/blob/a9d168b3e65b5c18f1e8685d341fc74e6ced98d6/apps/web/src/dialogs/resume/import.tsx#L61) | Unresolved argument of @tanstack/react-query#useMutation |
@@ -388,7 +296,7 @@ The following table groups the open checks by the reason that Code Assist record
 | 253 | `TQ-QUERY-019` | [apps/web/src/routes/dashboard/resumes/index.tsx:42](https://github.com/AHMED9937/headcv/blob/a9d168b3e65b5c18f1e8685d341fc74e6ced98d6/apps/web/src/routes/dashboard/resumes/index.tsx#L42) | Cannot verify @tanstack/react-query#useQuery isDataEqual |
 | 254 | `TQ-ROUTER-004` | [apps/web/src/router.tsx:18](https://github.com/AHMED9937/headcv/blob/a9d168b3e65b5c18f1e8685d341fc74e6ced98d6/apps/web/src/router.tsx#L18) | Cannot verify @tanstack/react-router#createRouter routeTree |
 | 255 | `TQ-ROUTER-005` | [apps/web/src/main.tsx:52](https://github.com/AHMED9937/headcv/blob/a9d168b3e65b5c18f1e8685d341fc74e6ced98d6/apps/web/src/main.tsx#L52) | Cannot verify @tanstack/react-router#RouterProvider router |
-| 256 | `TQ-ROUTER-008` | [apps/web/src/routes/$username/$slug.tsx:61](https://github.com/AHMED9937/headcv/blob/a9d168b3e65b5c18f1e8685d341fc74e6ced98d6/apps/web/src/routes/%24username/%24slug.tsx#L61) | Unresolved argument of @tanstack/react-router#redirect |
+| 256 | `TQ-ROUTER-008` | [apps/web/src/routes/$username/$slug.tsx:61](https://github.com/AHMED9937/headcv/blob/a9d168b3e65b5c18f1e8685d341fc74e6ced98d6/apps/web/src/routes/%24username/%24slug.tsx#L61) | A condition decides whether @tanstack/react-router#redirect runs |
 
 </details>
 
@@ -402,25 +310,25 @@ The following table lists the libraries in this project that have a rule pack.
 | `react` | 19.2.6 | 0 | 503 | 2 | 0 |
 | `@tanstack/react-query` | 5.100.14 | 0 | 89 | 240 | 0 |
 | `@tanstack/react-router` | 1.170.8 | 0 | 76 | 3 | 0 |
-| `@tanstack/react-form` | 1.32.0 | 54 | 2 | 1 | 0 |
+| `@tanstack/react-form` | 1.32.0 | 0 | 2 | 1 | 54 |
 | `vitest` | 4.1.7 | 0 | 0 | 0 | 37 |
 | `drizzle-orm` | 1.0.0-rc.3 | 0 | 0 | 0 | 27 |
 | `ai` | 6.0.276 | 0 | 0 | 0 | 21 |
 | `@aws-sdk/client-s3` | 3.1053.0 | 0 | 3 | 9 | 1 |
 | `nodemailer` | 8.0.8 | 0 | 0 | 0 | 7 |
-| `@vitejs/plugin-react` | 6.0.2 | 0 | 5 | 0 | 1 |
+| `@vitejs/plugin-react` | 6.0.2 | 0 | 4 | 0 | 2 |
 | `ioredis` | 5.11.1 | 0 | 0 | 0 | 6 |
 | `pg` | 8.21.0 | 0 | 2 | 0 | 2 |
 | `zustand` | 5.0.13 | 0 | 4 | 0 | 0 |
 | `react-dom` | 19.2.6 | 0 | 2 | 1 | 0 |
-| `better-auth` | 1.6.11 | 1 | 0 | 0 | 0 |
+| `better-auth` | 1.6.11 | 0 | 0 | 0 | 1 |
 | `@testing-library/react` | 16.3.2 | 0 | 0 | 0 | 0 |
 | `@testing-library/user-event` | 14.6.1 | 0 | 0 | 0 | 0 |
 | `hono` | 4.12.23 | 0 | 0 | 0 | 0 |
 | `jose` | 6.2.3 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 4.3.0 | 0 | 0 | 0 | 0 |
 | `vite` | 8.0.14 | 0 | 0 | 0 | 0 |
-| **Total** | | **55** | **1,427** | **256** | **102** |
+| **Total** | | **0** | **1,426** | **256** | **158** |
 
 <details>
 <summary>Results by rule (92 rules)</summary>
@@ -435,7 +343,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`AWS-S3-005`](https://github.com/aws/aws-sdk-js-v3/blob/4b5fe0f13db3f04d6fb8f042c0e32ba7ba21d5ae/clients/client-s3/src/schemas/schemas_0.ts#L2033-L2037) | 0 | 2 | 3 | 0 |
 | [`AWS-S3-007`](https://github.com/aws/aws-sdk-js-v3/blob/4b5fe0f13db3f04d6fb8f042c0e32ba7ba21d5ae/UPGRADING.md#L17-L235) | 0 | 1 | 0 | 0 |
 | [`AWS-S3-008`](https://github.com/aws/aws-sdk-js-v3/blob/4b5fe0f13db3f04d6fb8f042c0e32ba7ba21d5ae/supplemental-docs/CLIENTS.md#L504-L506) | 0 | 0 | 0 | 1 |
-| [`BETTER-AUTH-006`](https://github.com/better-auth/better-auth/blob/4428f08025f4183537a6c29fc924d994a9f974a1/docs/content/docs/guides/1-7-upgrade-guide.mdx#L211-L219) | 1 | 0 | 0 | 0 |
+| [`BETTER-AUTH-006`](https://github.com/better-auth/better-auth/blob/4428f08025f4183537a6c29fc924d994a9f974a1/docs/content/docs/guides/1-7-upgrade-guide.mdx#L211-L219) | 0 | 0 | 0 | 1 |
 | [`DRIZZLE-001`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/table.ts#L96-L106) | 0 | 0 | 0 | 23 |
 | [`DRIZZLE-007`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/db.ts#L636-L641) | 0 | 0 | 0 | 1 |
 | [`DRIZZLE-010`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/node-postgres/driver.ts#L91-L140) | 0 | 0 | 0 | 3 |
@@ -475,7 +383,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`TQ-FORM-005`](https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/packages/react-form/src/createFormHook.tsx#L293-L301) | 0 | 1 | 0 | 0 |
 | [`TQ-FORM-006`](https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/packages/react-form/src/createFormHook.tsx#L136-L144) | 0 | 0 | 1 | 0 |
 | [`TQ-FORM-013`](https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/packages/react-form/src/createFormHook.tsx#L293-L301) | 0 | 1 | 0 | 0 |
-| [`TQ-FORM-014`](https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/docs/framework/react/guides/reactivity.md#L31-L31) | 54 | 0 | 0 | 0 |
+| [`TQ-FORM-014`](https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/docs/framework/react/guides/reactivity.md#L31-L31) | 0 | 0 | 0 | 54 |
 | [`TQ-QUERY-001`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/migrating-to-v5.md#L10-L22) | 0 | 16 | 43 | 0 |
 | [`TQ-QUERY-002`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/reference/functions/QueryClientProvider.md#L23-L36) | 0 | 11 | 2 | 0 |
 | [`TQ-QUERY-003`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/packages/react-query/src/useSuspenseQuery.ts#L73-L95) | 0 | 0 | 1 | 0 |
@@ -503,7 +411,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`VITE-REACT-002`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L117-L119) | 0 | 1 | 0 | 0 |
 | [`VITE-REACT-003`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L500-L501) | 0 | 1 | 0 | 0 |
 | [`VITE-REACT-004`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L233-L234) | 0 | 1 | 0 | 0 |
-| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 1 | 0 | 0 |
+| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 0 | 0 | 1 |
 | [`VITE-REACT-006`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L353-L361) | 0 | 1 | 0 | 0 |
 | [`VITE-REACT-007`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L118-L146) | 0 | 0 | 0 | 1 |
 | [`VITEST-002`](https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/packages/vitest/src/runtime/runner/hooks.ts#L74-L203) | 0 | 0 | 0 | 7 |
@@ -538,7 +446,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/AHMED9937/headcv.git

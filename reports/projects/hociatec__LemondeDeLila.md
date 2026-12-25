@@ -1,13 +1,13 @@
 # hociatec/LemondeDeLila
 
-The scan reported 8 warnings. Nobody has reviewed the warnings yet.
+The scan reported no problems. 439 of the 3,964 checks stayed open.
 
 | | |
 |---|---|
 | Project | [hociatec/LemondeDeLila](https://github.com/hociatec/LemondeDeLila) |
 | Commit | [`c81e887`](https://github.com/hociatec/LemondeDeLila/tree/c81e887d8a60508d93ab6ffbcbdd253528db9a98) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 2,094 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -16,9 +16,9 @@ Code Assist made 3,964 checks. A check is one rule applied to one place in the c
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 8 | Code Assist found that the code breaks the rule |
+| Failed | 0 | Code Assist found that the code breaks the rule |
 | Passed | 3,351 | The code follows the rule |
-| Open | 431 | The source does not show enough to decide, so nothing is reported |
+| Open | 439 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 174 | The rule does not concern this place or the installed version |
 | **Total** | **3,964** | |
 
@@ -26,38 +26,21 @@ An open check is not a pass. There may or may not be a problem at that place.
 
 Every check is listed in [hociatec__LemondeDeLila.csv.gz](hociatec__LemondeDeLila.csv.gz). Some rows look the same, because a rule can make several checks on one line, for example one per argument.
 
-## Findings
-
-### 1. Warning: `MYSQL2-004`, 8 places
-
-| | |
-|---|---|
-| Rule | `MYSQL2-004` ([source](https://github.com/sidorares/node-mysql2/blob/be78792dd66536256d6eaf40c95cea1a6845d4ff/lib/promise/connection.js#L31)) |
-| Severity | Warning |
-| Library | `mysql2` 3.24.4 |
-| Review | Not reviewed |
-
-**Problem.** mysql2/promise query() and execute() send the SQL text verbatim, so interpolating runtime values bypasses placeholder binding.
-
-**Fix.** Bind values with placeholders: await conn.execute('SELECT * FROM t WHERE id = ?', [id]), or escape identifiers with escapeId().
-
-**Locations.** Withheld, because this kind of warning can point to a security weakness. It does not prove one.
-
 ## Open checks
 
 The following table groups the open checks by the reason that Code Assist recorded. We did not test these reasons by hand.
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 237 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| A module or registration cannot be read | 93 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 235 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 103 | It is added in a way that the source does not show completely. |
 | An export or result cannot be read | 46 | Another function builds it. |
 | The application object cannot be followed | 36 | Code Assist could not connect this code to the place where the application starts. |
 | A configuration value cannot be read | 16 | For example, a function builds the configuration. |
 | The call cannot be followed | 3 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
-| **Total** | **431** | |
+| **Total** | **439** | |
 
-To see all 431 open checks, filter [hociatec__LemondeDeLila.csv.gz](hociatec__LemondeDeLila.csv.gz) by the outcome `Open`.
+To see all 439 open checks, filter [hociatec__LemondeDeLila.csv.gz](hociatec__LemondeDeLila.csv.gz) by the outcome `Open`.
 
 ## Results by library
 
@@ -67,7 +50,7 @@ The following table lists the libraries in this project that have a rule pack.
 |---|---|---:|---:|---:|---:|
 | `@nestjs/core` | 12.1.2 | 0 | 3,029 | 304 | 3 |
 | `jsonwebtoken` | 9.0.3 | 0 | 91 | 27 | 3 |
-| `mysql2` | 3.24.4 | 8 | 77 | 15 | 0 |
+| `mysql2` | 3.24.4 | 0 | 77 | 23 | 0 |
 | `typeorm` | 1.1.1 | 0 | 12 | 82 | 0 |
 | `@nestjs/typeorm` | 12.0.2 | 0 | 53 | 0 | 31 |
 | `ioredis` | 5.11.1 | 0 | 0 | 0 | 79 |
@@ -83,7 +66,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `multer` | 2.4.0 | 0 | 1 | 0 | 0 |
 | `rxjs` | 7.8.2 | 0 | 1 | 0 | 0 |
 | `@nestjs/terminus` | 12.1.0 | 0 | 0 | 0 | 0 |
-| **Total** | | **8** | **3,351** | **431** | **174** |
+| **Total** | | **0** | **3,351** | **439** | **174** |
 
 <details>
 <summary>Results by rule (115 rules)</summary>
@@ -144,7 +127,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`MYSQL2-001`](https://github.com/sidorares/node-mysql2/blob/be78792dd66536256d6eaf40c95cea1a6845d4ff/package.json#L56-L58) | 0 | 1 | 0 | 0 |
 | [`MYSQL2-002`](https://github.com/sidorares/node-mysql2/blob/be78792dd66536256d6eaf40c95cea1a6845d4ff/lib/connection_config.js#L204-L212) | 0 | 11 | 3 | 0 |
 | [`MYSQL2-003`](https://github.com/sidorares/node-mysql2/blob/be78792dd66536256d6eaf40c95cea1a6845d4ff/lib/connection_config.js#L239-L242) | 0 | 11 | 3 | 0 |
-| [`MYSQL2-004`](https://github.com/sidorares/node-mysql2/blob/be78792dd66536256d6eaf40c95cea1a6845d4ff/lib/promise/connection.js#L31) | 8 | 11 | 9 | 0 |
+| [`MYSQL2-004`](https://github.com/sidorares/node-mysql2/blob/be78792dd66536256d6eaf40c95cea1a6845d4ff/lib/promise/connection.js#L31) | 0 | 11 | 17 | 0 |
 | [`MYSQL2-006`](https://github.com/sidorares/node-mysql2/blob/be78792dd66536256d6eaf40c95cea1a6845d4ff/lib/promise/connection.js#L31) | 0 | 42 | 0 | 0 |
 | [`MYSQL2-007`](https://github.com/sidorares/node-mysql2/blob/be78792dd66536256d6eaf40c95cea1a6845d4ff/lib/promise/pool.js#L21) | 0 | 1 | 0 | 0 |
 | [`NEST-ASYNC-CONTEXT-001`](https://nodejs.org/docs/latest-v22.x/api/async_context.html#asynclocalstoragerunstore-callback-args) | 0 | 1 | 3 | 0 |
@@ -223,7 +206,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/hociatec/LemondeDeLila.git

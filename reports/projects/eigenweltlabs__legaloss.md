@@ -1,26 +1,26 @@
 # eigenweltlabs/legaloss
 
-The scan reported 1 warning. Nobody has reviewed the warning yet.
+The scan reported 1 warning. The review confirmed it.
 
 | | |
 |---|---|
 | Project | [eigenweltlabs/legaloss](https://github.com/eigenweltlabs/legaloss) |
 | Commit | [`fa0ba46`](https://github.com/eigenweltlabs/legaloss/tree/fa0ba4699561b214e39963d0467a56bee51e9364) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 102 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 1,244 checks. A check is one rule applied to one place in the code.
+Code Assist made 1,222 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 1 | Code Assist found that the code breaks the rule |
-| Passed | 587 | The code follows the rule |
+| Passed | 565 | The code follows the rule |
 | Open | 66 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 590 | The rule does not concern this place or the installed version |
-| **Total** | **1,244** | |
+| **Total** | **1,222** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
@@ -35,7 +35,7 @@ Every check is listed in [eigenweltlabs__legaloss.csv](eigenweltlabs__legaloss.c
 | Rule | `CLERK-NEXT-005` ([source](https://github.com/clerk/javascript/blob/985ed9be05fb3d105bce9fd33563139ee0a60328/packages/nextjs/src/server/routeMatcher.ts#L26-L42)) |
 | Severity | Warning |
 | Library | `@clerk/nextjs` 7.5.22 |
-| Review | Not reviewed |
+| Review | Confirmed by reading the code |
 
 **Problem.** createRouteMatcher() is deprecated since 7.5.14: it emits a deprecation warning and middleware-based path matching can diverge from how Next.js routes requests.
 
@@ -50,9 +50,10 @@ The following table groups the open checks by the reason that Code Assist record
 | Cause | Checks | Explanation |
 |---|---:|---|
 | The rendered output cannot be read | 37 | It comes from other components or from a condition. |
-| A value cannot be read with certainty | 13 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 8 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | An export or result cannot be read | 8 | Another function builds it. |
 | The call cannot be followed | 8 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
+| A module or registration cannot be read | 5 | It is added in a way that the source does not show completely. |
 | **Total** | **66** | |
 
 <details>
@@ -60,12 +61,12 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `DRIZZLE-006` | [lib/projects.ts:554](https://github.com/eigenweltlabs/legaloss/blob/fa0ba4699561b214e39963d0467a56bee51e9364/lib/projects.ts#L554) | Unresolved argument of drizzle-orm/better-sqlite3#drizzle |
-| 2 | `DRIZZLE-006` | [lib/projects.ts:589](https://github.com/eigenweltlabs/legaloss/blob/fa0ba4699561b214e39963d0467a56bee51e9364/lib/projects.ts#L589) | Unresolved argument of drizzle-orm/better-sqlite3#drizzle |
-| 3 | `DRIZZLE-018` | [app/actions.ts:193](https://github.com/eigenweltlabs/legaloss/blob/fa0ba4699561b214e39963d0467a56bee51e9364/app/actions.ts#L193) | Unresolved argument of drizzle-orm/better-sqlite3#drizzle |
-| 4 | `DRIZZLE-018` | [app/actions.ts:232](https://github.com/eigenweltlabs/legaloss/blob/fa0ba4699561b214e39963d0467a56bee51e9364/app/actions.ts#L232) | Unresolved argument of drizzle-orm/better-sqlite3#drizzle |
+| 1 | `DRIZZLE-006` | [lib/projects.ts:554](https://github.com/eigenweltlabs/legaloss/blob/fa0ba4699561b214e39963d0467a56bee51e9364/lib/projects.ts#L554) | A condition decides whether drizzle-orm/better-sqlite3#drizzle runs |
+| 2 | `DRIZZLE-006` | [lib/projects.ts:589](https://github.com/eigenweltlabs/legaloss/blob/fa0ba4699561b214e39963d0467a56bee51e9364/lib/projects.ts#L589) | A condition decides whether drizzle-orm/better-sqlite3#drizzle runs |
+| 3 | `DRIZZLE-018` | [app/actions.ts:193](https://github.com/eigenweltlabs/legaloss/blob/fa0ba4699561b214e39963d0467a56bee51e9364/app/actions.ts#L193) | A condition decides whether drizzle-orm/better-sqlite3#drizzle runs |
+| 4 | `DRIZZLE-018` | [app/actions.ts:232](https://github.com/eigenweltlabs/legaloss/blob/fa0ba4699561b214e39963d0467a56bee51e9364/app/actions.ts#L232) | A condition decides whether drizzle-orm/better-sqlite3#drizzle runs |
 | 5 | `DRIZZLE-018` | [app/actions.ts:837](https://github.com/eigenweltlabs/legaloss/blob/fa0ba4699561b214e39963d0467a56bee51e9364/app/actions.ts#L837) | Unresolved argument of drizzle-orm/better-sqlite3#drizzle |
-| 6 | `DRIZZLE-018` | [app/api/admin/index-repos/route.ts:207](https://github.com/eigenweltlabs/legaloss/blob/fa0ba4699561b214e39963d0467a56bee51e9364/app/api/admin/index-repos/route.ts#L207) | Unresolved argument of drizzle-orm/better-sqlite3#drizzle |
+| 6 | `DRIZZLE-018` | [app/api/admin/index-repos/route.ts:207](https://github.com/eigenweltlabs/legaloss/blob/fa0ba4699561b214e39963d0467a56bee51e9364/app/api/admin/index-repos/route.ts#L207) | A condition decides whether drizzle-orm/better-sqlite3#drizzle runs |
 | 7 | `DRIZZLE-018` | [scripts/seed-projects.ts:108](https://github.com/eigenweltlabs/legaloss/blob/fa0ba4699561b214e39963d0467a56bee51e9364/scripts/seed-projects.ts#L108) | Unresolved argument of drizzle-orm/better-sqlite3#drizzle |
 | 8 | `DRIZZLE-022` | [lib/projects.ts:533](https://github.com/eigenweltlabs/legaloss/blob/fa0ba4699561b214e39963d0467a56bee51e9364/lib/projects.ts#L533) | Cannot verify drizzle-orm/better-sqlite3#drizzle set |
 | 9 | `NEXT-FETCH-001` | [app/admin/claims/page.tsx:1](https://github.com/eigenweltlabs/legaloss/blob/fa0ba4699561b214e39963d0467a56bee51e9364/app/admin/claims/page.tsx#L1) | Unresolved nested view calls |
@@ -136,15 +137,15 @@ The following table lists the libraries in this project that have a rule pack.
 | Library | Installed | Failed | Passed | Open | Not applicable |
 |---|---|---:|---:|---:|---:|
 | `next` | 16.2.11 | 0 | 204 | 58 | 590 |
-| `drizzle-orm` | 0.45.2 | 0 | 272 | 8 | 0 |
+| `drizzle-orm` | 0.45.2 | 0 | 250 | 8 | 0 |
 | `zod` | 4.4.3 | 0 | 53 | 0 | 0 |
 | `react` | 19.2.4 | 0 | 34 | 0 | 0 |
 | `@clerk/nextjs` | 7.5.22 | 1 | 24 | 0 | 0 |
 | `react-dom` | 19.2.4 | 0 | 0 | 0 | 0 |
-| **Total** | | **1** | **587** | **66** | **590** |
+| **Total** | | **1** | **565** | **66** | **590** |
 
 <details>
-<summary>Results by rule (45 rules)</summary>
+<summary>Results by rule (44 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
@@ -157,7 +158,6 @@ The following table lists the libraries in this project that have a rule pack.
 | [`DRIZZLE-006`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/utils.ts#L115-L132) | 0 | 11 | 2 | 0 |
 | [`DRIZZLE-012`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/query-promise.ts#L27-L34) | 0 | 204 | 0 | 0 |
 | [`DRIZZLE-018`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/insert.ts#L84-L90) | 0 | 17 | 5 | 0 |
-| [`DRIZZLE-019`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/dialect.ts#L140-L149) | 0 | 22 | 0 | 0 |
 | [`DRIZZLE-022`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sqlite-core/query-builders/insert.ts#L348-L366) | 0 | 6 | 1 | 0 |
 | [`NEXT-ACTION-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/01-directives/use-server.mdx#L48) | 0 | 18 | 0 | 227 |
 | [`NEXT-APP-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/01-getting-started/15-route-handlers.mdx#L140-L171) | 0 | 29 | 0 | 0 |
@@ -210,7 +210,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/eigenweltlabs/legaloss.git

@@ -6,8 +6,8 @@ The scan reported no problems. 22 of the 254 checks stayed open.
 |---|---|
 | Project | [Open-Trader/opentrader](https://github.com/Open-Trader/opentrader) |
 | Commit | [`8b8e245`](https://github.com/Open-Trader/opentrader/tree/8b8e24599599df214b12b4263553885854015b4b) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 482 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 22 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 21 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 1 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | **Total** | **22** | |
 
 <details>
@@ -41,27 +42,27 @@ The following table groups the open checks by the reason that Code Assist record
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
 | 1 | `TRPC-009` | [packages/trpc/src/trpc.ts:5](https://github.com/Open-Trader/opentrader/blob/8b8e24599599df214b12b4263553885854015b4b/packages/trpc/src/trpc.ts#L5) | Cannot verify @trpc/server#initTRPC.context transformer |
-| 2 | `TRPC-010` | [packages/trpc/src/routers/private/bot/create-bot/handler.ts:29](https://github.com/Open-Trader/opentrader/blob/8b8e24599599df214b12b4263553885854015b4b/packages/trpc/src/routers/private/bot/create-bot/handler.ts#L29) | Cannot verify @trpc/server#TRPCError code |
-| 3 | `TRPC-010` | [packages/trpc/src/routers/private/bot/create-bot/handler.ts:47](https://github.com/Open-Trader/opentrader/blob/8b8e24599599df214b12b4263553885854015b4b/packages/trpc/src/routers/private/bot/create-bot/handler.ts#L47) | Cannot verify @trpc/server#TRPCError code |
-| 4 | `TRPC-010` | [packages/trpc/src/routers/private/dca-bot/create-bot/handler.ts:28](https://github.com/Open-Trader/opentrader/blob/8b8e24599599df214b12b4263553885854015b4b/packages/trpc/src/routers/private/dca-bot/create-bot/handler.ts#L28) | Cannot verify @trpc/server#TRPCError code |
-| 5 | `TRPC-010` | [packages/trpc/src/routers/private/dca-bot/create-bot/handler.ts:36](https://github.com/Open-Trader/opentrader/blob/8b8e24599599df214b12b4263553885854015b4b/packages/trpc/src/routers/private/dca-bot/create-bot/handler.ts#L36) | Cannot verify @trpc/server#TRPCError code |
-| 6 | `TRPC-010` | [packages/trpc/src/routers/private/dca-bot/update-bot/handler.ts:24](https://github.com/Open-Trader/opentrader/blob/8b8e24599599df214b12b4263553885854015b4b/packages/trpc/src/routers/private/dca-bot/update-bot/handler.ts#L24) | Cannot verify @trpc/server#TRPCError code |
-| 7 | `TRPC-010` | [packages/trpc/src/routers/private/grid-bot/create-bot/handler.ts:27](https://github.com/Open-Trader/opentrader/blob/8b8e24599599df214b12b4263553885854015b4b/packages/trpc/src/routers/private/grid-bot/create-bot/handler.ts#L27) | Cannot verify @trpc/server#TRPCError code |
-| 8 | `TRPC-010` | [packages/trpc/src/routers/private/grid-bot/create-bot/handler.ts:35](https://github.com/Open-Trader/opentrader/blob/8b8e24599599df214b12b4263553885854015b4b/packages/trpc/src/routers/private/grid-bot/create-bot/handler.ts#L35) | Cannot verify @trpc/server#TRPCError code |
-| 9 | `TRPC-011` | [packages/trpc/src/routers/private/bot/create-bot/handler.ts:29](https://github.com/Open-Trader/opentrader/blob/8b8e24599599df214b12b4263553885854015b4b/packages/trpc/src/routers/private/bot/create-bot/handler.ts#L29) | Cannot verify @trpc/server#TRPCError code |
-| 10 | `TRPC-011` | [packages/trpc/src/routers/private/bot/create-bot/handler.ts:47](https://github.com/Open-Trader/opentrader/blob/8b8e24599599df214b12b4263553885854015b4b/packages/trpc/src/routers/private/bot/create-bot/handler.ts#L47) | Cannot verify @trpc/server#TRPCError code |
-| 11 | `TRPC-011` | [packages/trpc/src/routers/private/dca-bot/create-bot/handler.ts:28](https://github.com/Open-Trader/opentrader/blob/8b8e24599599df214b12b4263553885854015b4b/packages/trpc/src/routers/private/dca-bot/create-bot/handler.ts#L28) | Cannot verify @trpc/server#TRPCError code |
-| 12 | `TRPC-011` | [packages/trpc/src/routers/private/dca-bot/create-bot/handler.ts:36](https://github.com/Open-Trader/opentrader/blob/8b8e24599599df214b12b4263553885854015b4b/packages/trpc/src/routers/private/dca-bot/create-bot/handler.ts#L36) | Cannot verify @trpc/server#TRPCError code |
-| 13 | `TRPC-011` | [packages/trpc/src/routers/private/dca-bot/update-bot/handler.ts:24](https://github.com/Open-Trader/opentrader/blob/8b8e24599599df214b12b4263553885854015b4b/packages/trpc/src/routers/private/dca-bot/update-bot/handler.ts#L24) | Cannot verify @trpc/server#TRPCError code |
-| 14 | `TRPC-011` | [packages/trpc/src/routers/private/grid-bot/create-bot/handler.ts:27](https://github.com/Open-Trader/opentrader/blob/8b8e24599599df214b12b4263553885854015b4b/packages/trpc/src/routers/private/grid-bot/create-bot/handler.ts#L27) | Cannot verify @trpc/server#TRPCError code |
-| 15 | `TRPC-011` | [packages/trpc/src/routers/private/grid-bot/create-bot/handler.ts:35](https://github.com/Open-Trader/opentrader/blob/8b8e24599599df214b12b4263553885854015b4b/packages/trpc/src/routers/private/grid-bot/create-bot/handler.ts#L35) | Cannot verify @trpc/server#TRPCError code |
-| 16 | `TRPC-012` | [packages/trpc/src/routers/private/bot/create-bot/handler.ts:29](https://github.com/Open-Trader/opentrader/blob/8b8e24599599df214b12b4263553885854015b4b/packages/trpc/src/routers/private/bot/create-bot/handler.ts#L29) | Unresolved argument of @trpc/server#TRPCError |
-| 17 | `TRPC-012` | [packages/trpc/src/routers/private/bot/create-bot/handler.ts:47](https://github.com/Open-Trader/opentrader/blob/8b8e24599599df214b12b4263553885854015b4b/packages/trpc/src/routers/private/bot/create-bot/handler.ts#L47) | Unresolved argument of @trpc/server#TRPCError |
-| 18 | `TRPC-012` | [packages/trpc/src/routers/private/dca-bot/create-bot/handler.ts:28](https://github.com/Open-Trader/opentrader/blob/8b8e24599599df214b12b4263553885854015b4b/packages/trpc/src/routers/private/dca-bot/create-bot/handler.ts#L28) | Unresolved argument of @trpc/server#TRPCError |
-| 19 | `TRPC-012` | [packages/trpc/src/routers/private/dca-bot/create-bot/handler.ts:36](https://github.com/Open-Trader/opentrader/blob/8b8e24599599df214b12b4263553885854015b4b/packages/trpc/src/routers/private/dca-bot/create-bot/handler.ts#L36) | Unresolved argument of @trpc/server#TRPCError |
-| 20 | `TRPC-012` | [packages/trpc/src/routers/private/dca-bot/update-bot/handler.ts:24](https://github.com/Open-Trader/opentrader/blob/8b8e24599599df214b12b4263553885854015b4b/packages/trpc/src/routers/private/dca-bot/update-bot/handler.ts#L24) | Unresolved argument of @trpc/server#TRPCError |
-| 21 | `TRPC-012` | [packages/trpc/src/routers/private/grid-bot/create-bot/handler.ts:27](https://github.com/Open-Trader/opentrader/blob/8b8e24599599df214b12b4263553885854015b4b/packages/trpc/src/routers/private/grid-bot/create-bot/handler.ts#L27) | Unresolved argument of @trpc/server#TRPCError |
-| 22 | `TRPC-012` | [packages/trpc/src/routers/private/grid-bot/create-bot/handler.ts:35](https://github.com/Open-Trader/opentrader/blob/8b8e24599599df214b12b4263553885854015b4b/packages/trpc/src/routers/private/grid-bot/create-bot/handler.ts#L35) | Unresolved argument of @trpc/server#TRPCError |
+| 2 | `TRPC-010` | [packages/trpc/src/routers/private/bot/create-bot/handler.ts:29](https://github.com/Open-Trader/opentrader/blob/8b8e24599599df214b12b4263553885854015b4b/packages/trpc/src/routers/private/bot/create-bot/handler.ts#L29) | A condition decides whether @trpc/server#TRPCError runs |
+| 3 | `TRPC-010` | [packages/trpc/src/routers/private/bot/create-bot/handler.ts:47](https://github.com/Open-Trader/opentrader/blob/8b8e24599599df214b12b4263553885854015b4b/packages/trpc/src/routers/private/bot/create-bot/handler.ts#L47) | A condition decides whether @trpc/server#TRPCError runs |
+| 4 | `TRPC-010` | [packages/trpc/src/routers/private/dca-bot/create-bot/handler.ts:28](https://github.com/Open-Trader/opentrader/blob/8b8e24599599df214b12b4263553885854015b4b/packages/trpc/src/routers/private/dca-bot/create-bot/handler.ts#L28) | A condition decides whether @trpc/server#TRPCError runs |
+| 5 | `TRPC-010` | [packages/trpc/src/routers/private/dca-bot/create-bot/handler.ts:36](https://github.com/Open-Trader/opentrader/blob/8b8e24599599df214b12b4263553885854015b4b/packages/trpc/src/routers/private/dca-bot/create-bot/handler.ts#L36) | A condition decides whether @trpc/server#TRPCError runs |
+| 6 | `TRPC-010` | [packages/trpc/src/routers/private/dca-bot/update-bot/handler.ts:24](https://github.com/Open-Trader/opentrader/blob/8b8e24599599df214b12b4263553885854015b4b/packages/trpc/src/routers/private/dca-bot/update-bot/handler.ts#L24) | A condition decides whether @trpc/server#TRPCError runs |
+| 7 | `TRPC-010` | [packages/trpc/src/routers/private/grid-bot/create-bot/handler.ts:27](https://github.com/Open-Trader/opentrader/blob/8b8e24599599df214b12b4263553885854015b4b/packages/trpc/src/routers/private/grid-bot/create-bot/handler.ts#L27) | A condition decides whether @trpc/server#TRPCError runs |
+| 8 | `TRPC-010` | [packages/trpc/src/routers/private/grid-bot/create-bot/handler.ts:35](https://github.com/Open-Trader/opentrader/blob/8b8e24599599df214b12b4263553885854015b4b/packages/trpc/src/routers/private/grid-bot/create-bot/handler.ts#L35) | A condition decides whether @trpc/server#TRPCError runs |
+| 9 | `TRPC-011` | [packages/trpc/src/routers/private/bot/create-bot/handler.ts:29](https://github.com/Open-Trader/opentrader/blob/8b8e24599599df214b12b4263553885854015b4b/packages/trpc/src/routers/private/bot/create-bot/handler.ts#L29) | A condition decides whether @trpc/server#TRPCError runs |
+| 10 | `TRPC-011` | [packages/trpc/src/routers/private/bot/create-bot/handler.ts:47](https://github.com/Open-Trader/opentrader/blob/8b8e24599599df214b12b4263553885854015b4b/packages/trpc/src/routers/private/bot/create-bot/handler.ts#L47) | A condition decides whether @trpc/server#TRPCError runs |
+| 11 | `TRPC-011` | [packages/trpc/src/routers/private/dca-bot/create-bot/handler.ts:28](https://github.com/Open-Trader/opentrader/blob/8b8e24599599df214b12b4263553885854015b4b/packages/trpc/src/routers/private/dca-bot/create-bot/handler.ts#L28) | A condition decides whether @trpc/server#TRPCError runs |
+| 12 | `TRPC-011` | [packages/trpc/src/routers/private/dca-bot/create-bot/handler.ts:36](https://github.com/Open-Trader/opentrader/blob/8b8e24599599df214b12b4263553885854015b4b/packages/trpc/src/routers/private/dca-bot/create-bot/handler.ts#L36) | A condition decides whether @trpc/server#TRPCError runs |
+| 13 | `TRPC-011` | [packages/trpc/src/routers/private/dca-bot/update-bot/handler.ts:24](https://github.com/Open-Trader/opentrader/blob/8b8e24599599df214b12b4263553885854015b4b/packages/trpc/src/routers/private/dca-bot/update-bot/handler.ts#L24) | A condition decides whether @trpc/server#TRPCError runs |
+| 14 | `TRPC-011` | [packages/trpc/src/routers/private/grid-bot/create-bot/handler.ts:27](https://github.com/Open-Trader/opentrader/blob/8b8e24599599df214b12b4263553885854015b4b/packages/trpc/src/routers/private/grid-bot/create-bot/handler.ts#L27) | A condition decides whether @trpc/server#TRPCError runs |
+| 15 | `TRPC-011` | [packages/trpc/src/routers/private/grid-bot/create-bot/handler.ts:35](https://github.com/Open-Trader/opentrader/blob/8b8e24599599df214b12b4263553885854015b4b/packages/trpc/src/routers/private/grid-bot/create-bot/handler.ts#L35) | A condition decides whether @trpc/server#TRPCError runs |
+| 16 | `TRPC-012` | [packages/trpc/src/routers/private/bot/create-bot/handler.ts:29](https://github.com/Open-Trader/opentrader/blob/8b8e24599599df214b12b4263553885854015b4b/packages/trpc/src/routers/private/bot/create-bot/handler.ts#L29) | A condition decides whether @trpc/server#TRPCError runs |
+| 17 | `TRPC-012` | [packages/trpc/src/routers/private/bot/create-bot/handler.ts:47](https://github.com/Open-Trader/opentrader/blob/8b8e24599599df214b12b4263553885854015b4b/packages/trpc/src/routers/private/bot/create-bot/handler.ts#L47) | A condition decides whether @trpc/server#TRPCError runs |
+| 18 | `TRPC-012` | [packages/trpc/src/routers/private/dca-bot/create-bot/handler.ts:28](https://github.com/Open-Trader/opentrader/blob/8b8e24599599df214b12b4263553885854015b4b/packages/trpc/src/routers/private/dca-bot/create-bot/handler.ts#L28) | A condition decides whether @trpc/server#TRPCError runs |
+| 19 | `TRPC-012` | [packages/trpc/src/routers/private/dca-bot/create-bot/handler.ts:36](https://github.com/Open-Trader/opentrader/blob/8b8e24599599df214b12b4263553885854015b4b/packages/trpc/src/routers/private/dca-bot/create-bot/handler.ts#L36) | A condition decides whether @trpc/server#TRPCError runs |
+| 20 | `TRPC-012` | [packages/trpc/src/routers/private/dca-bot/update-bot/handler.ts:24](https://github.com/Open-Trader/opentrader/blob/8b8e24599599df214b12b4263553885854015b4b/packages/trpc/src/routers/private/dca-bot/update-bot/handler.ts#L24) | A condition decides whether @trpc/server#TRPCError runs |
+| 21 | `TRPC-012` | [packages/trpc/src/routers/private/grid-bot/create-bot/handler.ts:27](https://github.com/Open-Trader/opentrader/blob/8b8e24599599df214b12b4263553885854015b4b/packages/trpc/src/routers/private/grid-bot/create-bot/handler.ts#L27) | A condition decides whether @trpc/server#TRPCError runs |
+| 22 | `TRPC-012` | [packages/trpc/src/routers/private/grid-bot/create-bot/handler.ts:35](https://github.com/Open-Trader/opentrader/blob/8b8e24599599df214b12b4263553885854015b4b/packages/trpc/src/routers/private/grid-bot/create-bot/handler.ts#L35) | A condition decides whether @trpc/server#TRPCError runs |
 
 </details>
 
@@ -134,7 +135,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Open-Trader/opentrader.git

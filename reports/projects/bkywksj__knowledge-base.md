@@ -6,8 +6,8 @@ The scan reported no problems. 7 of the 1,639 checks stayed open.
 |---|---|
 | Project | [bkywksj/knowledge-base](https://github.com/bkywksj/knowledge-base) |
 | Commit | [`d3b1fb2`](https://github.com/bkywksj/knowledge-base/tree/d3b1fb2a6028aac2f93a46158c52ecbf86281954) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 496 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 7 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 5 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 2 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | **Total** | **7** | |
 
 <details>
@@ -40,13 +41,13 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `REACT-002` | [src/components/layout/ActivityBar.tsx:242](https://github.com/bkywksj/knowledge-base/blob/d3b1fb2a6028aac2f93a46158c52ecbf86281954/src/components/layout/ActivityBar.tsx#L242) | Unresolved argument of react#cloneElement |
-| 2 | `REACT-002` | [src/pages/settings/MobileMe.tsx:604](https://github.com/bkywksj/knowledge-base/blob/d3b1fb2a6028aac2f93a46158c52ecbf86281954/src/pages/settings/MobileMe.tsx#L604) | Unresolved argument of react#cloneElement |
-| 3 | `REACT-009` | [src/components/layout/panels/NotesPanel.tsx:1416](https://github.com/bkywksj/knowledge-base/blob/d3b1fb2a6028aac2f93a46158c52ecbf86281954/src/components/layout/panels/NotesPanel.tsx#L1416) | Unresolved argument of react#startTransition |
-| 4 | `REACT-009` | [src/components/layout/panels/NotesPanel.tsx:1479](https://github.com/bkywksj/knowledge-base/blob/d3b1fb2a6028aac2f93a46158c52ecbf86281954/src/components/layout/panels/NotesPanel.tsx#L1479) | Unresolved argument of react#startTransition |
+| 1 | `REACT-002` | [src/components/layout/ActivityBar.tsx:242](https://github.com/bkywksj/knowledge-base/blob/d3b1fb2a6028aac2f93a46158c52ecbf86281954/src/components/layout/ActivityBar.tsx#L242) | A condition decides whether react#cloneElement runs |
+| 2 | `REACT-002` | [src/pages/settings/MobileMe.tsx:604](https://github.com/bkywksj/knowledge-base/blob/d3b1fb2a6028aac2f93a46158c52ecbf86281954/src/pages/settings/MobileMe.tsx#L604) | A condition decides whether react#cloneElement runs |
+| 3 | `REACT-009` | [src/components/layout/panels/NotesPanel.tsx:1416](https://github.com/bkywksj/knowledge-base/blob/d3b1fb2a6028aac2f93a46158c52ecbf86281954/src/components/layout/panels/NotesPanel.tsx#L1416) | A condition decides whether react#startTransition runs |
+| 4 | `REACT-009` | [src/components/layout/panels/NotesPanel.tsx:1479](https://github.com/bkywksj/knowledge-base/blob/d3b1fb2a6028aac2f93a46158c52ecbf86281954/src/components/layout/panels/NotesPanel.tsx#L1479) | A condition decides whether react#startTransition runs |
 | 5 | `REACT-016` | [src/pages/notes/MobileNoteEditor.tsx:1219](https://github.com/bkywksj/knowledge-base/blob/d3b1fb2a6028aac2f93a46158c52ecbf86281954/src/pages/notes/MobileNoteEditor.tsx#L1219) | Unresolved argument of react#useEffect |
 | 6 | `REACT-DOM-003` | [src/components/editor/TableBubbleMenu.tsx:574](https://github.com/bkywksj/knowledge-base/blob/d3b1fb2a6028aac2f93a46158c52ecbf86281954/src/components/editor/TableBubbleMenu.tsx#L574) | Unresolved argument of react-dom#createPortal |
-| 7 | `REACT-DOM-003` | [src/components/editor/TiptapEditor.tsx:2648](https://github.com/bkywksj/knowledge-base/blob/d3b1fb2a6028aac2f93a46158c52ecbf86281954/src/components/editor/TiptapEditor.tsx#L2648) | Unresolved argument of react-dom#createPortal |
+| 7 | `REACT-DOM-003` | [src/components/editor/TiptapEditor.tsx:2648](https://github.com/bkywksj/knowledge-base/blob/d3b1fb2a6028aac2f93a46158c52ecbf86281954/src/components/editor/TiptapEditor.tsx#L2648) | A condition decides whether react-dom#createPortal runs |
 
 </details>
 
@@ -113,7 +114,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/bkywksj/knowledge-base.git

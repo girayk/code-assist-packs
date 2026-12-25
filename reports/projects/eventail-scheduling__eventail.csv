@@ -42,7 +42,7 @@ jose,JOSE-009,Passed,api/src/util/auth.ts,38,
 @mikro-orm/core,MIKRO-012,Passed,api/src/route/teams.ts,41,
 @mikro-orm/core,MIKRO-012,Passed,api/src/route/teams.ts,161,
 @mikro-orm/core,MIKRO-012,Open,api/src/support/sessions.ts,31,"Cannot verify @mikro-orm/postgresql#MikroORM.init fields, exclude"
-@mikro-orm/core,MIKRO-012,Open,api/src/util/auth.ts,188,"Cannot verify @mikro-orm/postgresql#MikroORM.init fields, exclude"
+@mikro-orm/core,MIKRO-012,Open,api/src/util/auth.ts,188,A condition decides whether @mikro-orm/postgresql#MikroORM.init runs
 @mikro-orm/core,MIKRO-012,Passed,api/src/worker/consumer/derive-image.ts,175,
 @mikro-orm/core,MIKRO-012,Passed,api/test/route/editions/confirm-reminders.test.ts,101,
 @mikro-orm/core,MIKRO-012,Passed,api/test/route/editions/confirm-reminders.test.ts,167,
@@ -483,6 +483,8 @@ pg,PG-003,Passed,api/package.json,1,
 pg,PG-004,Open,api/test/setup/provision-db.mjs,28,Unresolved condition argument of pg#Client
 pg,PG-004,Open,api/test/setup/provision-db.mjs,29,Unresolved condition argument of pg#Client
 pg,PG-004,Passed,api/test/worker/leader.test.ts,92,
+pg,PG-006,Open,api/test/setup/provision-db.mjs,28,Unresolved argument of pg#Client
+pg,PG-006,Open,api/test/setup/provision-db.mjs,29,Unresolved argument of pg#Client
 pg,PG-006,Passed,api/test/worker/leader.test.ts,92,
 pg,PG-008,Open,api/test/setup/provision-db.mjs,28,Cannot verify pg#Client text
 pg,PG-008,Open,api/test/setup/provision-db.mjs,29,Cannot verify pg#Client text
@@ -515,7 +517,7 @@ pg,PG-020,Passed,api/test/setup/provision-db.mjs,28,
 pg,PG-020,Passed,api/test/setup/provision-db.mjs,29,
 pg,PG-020,Passed,api/test/worker/leader.test.ts,92,
 playwright,PLAYWRIGHT-001,Passed,web/package.json,1,
-react,REACT-002,Open,web/src/routes/_user/_public/editions/$editionId/-components/EditionBreadcrumbs.tsx,100,Unresolved argument of react#cloneElement
+react,REACT-002,Open,web/src/routes/_user/_public/editions/$editionId/-components/EditionBreadcrumbs.tsx,100,A condition decides whether react#cloneElement runs
 react,REACT-005,Passed,web/src/components/FileUploadField/useFileUpload.ts,75,
 react,REACT-005,Passed,web/src/components/LocaleProvider/LocaleProvider.tsx,96,
 react,REACT-005,Passed,web/src/queries/index.tsx,57,
@@ -1950,12 +1952,12 @@ react-hook-form,RHF-012,Open,web/src/components/NumberField/RhfNumberField.tsx,3
 @tanstack/react-router,TQ-ROUTER-007,Open,web/src/components/Link/ListItemButtonLink.tsx,13,Unresolved argument of @tanstack/react-router#createLink
 @tanstack/react-router,TQ-ROUTER-007,Open,web/src/components/Link/MenuItemLink.tsx,9,Unresolved argument of @tanstack/react-router#createLink
 @tanstack/react-router,TQ-ROUTER-008,Passed,web/src/routes/_user/manage/$editionId/index.tsx,5,
-@tanstack/react-router,TQ-ROUTER-008,Open,web/src/routes/_user/manage/$editionId/schedule/$scheduleId.tsx,58,Unresolved argument of @tanstack/react-router#redirect
+@tanstack/react-router,TQ-ROUTER-008,Open,web/src/routes/_user/manage/$editionId/schedule/$scheduleId.tsx,58,A condition decides whether @tanstack/react-router#redirect runs
 @tanstack/react-router,TQ-ROUTER-008,Passed,web/src/routes/_user/manage/$editionId/submission-form/index.tsx,5,
-@tanstack/react-router,TQ-ROUTER-008,Open,web/src/routes/_user/manage/index.tsx,28,Unresolved argument of @tanstack/react-router#redirect
-@tanstack/react-router,TQ-ROUTER-008,Open,web/src/routes/_user/manage/index.tsx,35,Unresolved argument of @tanstack/react-router#redirect
+@tanstack/react-router,TQ-ROUTER-008,Open,web/src/routes/_user/manage/index.tsx,28,A condition decides whether @tanstack/react-router#redirect runs
+@tanstack/react-router,TQ-ROUTER-008,Open,web/src/routes/_user/manage/index.tsx,35,A condition decides whether @tanstack/react-router#redirect runs
 @tanstack/react-router,TQ-ROUTER-008,Passed,web/src/routes/_user/manage/index.tsx,43,
-@tanstack/react-router,TQ-ROUTER-008,Open,web/src/routes/_user/route.tsx,30,Unresolved argument of @tanstack/react-router#redirect
+@tanstack/react-router,TQ-ROUTER-008,Open,web/src/routes/_user/route.tsx,30,A condition decides whether @tanstack/react-router#redirect runs
 @tanstack/react-router,TQ-ROUTER-008,Passed,web/src/utils/route-guards.ts,43,
 @tanstack/react-router,TQ-ROUTER-008,Passed,web/src/utils/route-guards.ts,57,
 @tanstack/react-router,TQ-ROUTER-008,Passed,web/src/utils/route-guards.ts,73,
@@ -1982,7 +1984,7 @@ vite,VITE-005,Passed,web/package.json,1,
 @vitejs/plugin-react,VITE-REACT-002,Passed,web/vite.config.ts,55,
 @vitejs/plugin-react,VITE-REACT-003,Passed,web/vite.config.ts,55,
 @vitejs/plugin-react,VITE-REACT-004,Passed,web/vite.config.ts,55,
-@vitejs/plugin-react,VITE-REACT-005,Passed,web/vite.config.ts,55,
+@vitejs/plugin-react,VITE-REACT-005,Not applicable,web/vite.config.ts,55,
 @vitejs/plugin-react,VITE-REACT-006,Passed,web/vite.config.ts,55,
 @vitejs/plugin-react,VITE-REACT-007,Not applicable,web/vite.config.ts,55,
 vitest,VITEST-001,Passed,web/test/components/AvailabilityField/AvailabilityField.browser.test.tsx,321,
@@ -2276,5 +2278,3 @@ zod,ZOD-056,Passed,api/src/util/zod.ts,59,
 zod,ZOD-056,Passed,api/src/util/zod.ts,86,
 zod,ZOD-056,Passed,api/src/util/zod.ts,88,
 zod,ZOD-056,Passed,api/src/util/zod.ts,104,
-pg,PG-006,Failed,,,location withheld
-pg,PG-006,Failed,,,location withheld

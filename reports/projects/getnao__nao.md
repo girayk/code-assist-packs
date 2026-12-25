@@ -1,12 +1,12 @@
 # getnao/nao
 
-The scan reported 6 warnings. Nobody has reviewed the warnings yet.
+The scan reported 2 warnings. The review could not say for certain whether they are right.
 
 | | |
 |---|---|
 | Project | [getnao/nao](https://github.com/getnao/nao) |
 | Commit | [`50200a0`](https://github.com/getnao/nao/tree/50200a02aa1f62e27dbc42db8ff6875f28f6167d) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
 | Test date | 2026-12-24 |
 | Source files | 3,199 JavaScript and TypeScript files, not counting type declarations |
 
@@ -16,10 +16,10 @@ Code Assist made 20,973 checks. A check is one rule applied to one place in the 
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 6 | Code Assist found that the code breaks the rule |
+| Failed | 2 | Code Assist found that the code breaks the rule |
 | Passed | 10,478 | The code follows the rule |
-| Open | 5,703 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 4,786 | The rule does not concern this place or the installed version |
+| Open | 5,702 | The source does not show enough to decide, so nothing is reported |
+| Not applicable | 4,791 | The rule does not concern this place or the installed version |
 | **Total** | **20,973** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
@@ -28,14 +28,14 @@ Every check is listed in [getnao__nao.csv.gz](getnao__nao.csv.gz). Some rows loo
 
 ## Findings
 
-### 1. Warning: `DRIZZLE-008`, 5 places
+### 1. Warning: `DRIZZLE-008`, 2 places
 
 | | |
 |---|---|
 | Rule | `DRIZZLE-008` ([source](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L508-L513)) |
 | Severity | Warning |
 | Library | `drizzle-orm` 0.45.2 |
-| Review | Not reviewed |
+| Review | Unclear |
 
 **Problem.** sql.raw() embeds the string verbatim, so interpolated values bypass parameter binding.
 
@@ -43,36 +43,17 @@ Every check is listed in [getnao__nao.csv.gz](getnao__nao.csv.gz). Some rows loo
 
 **Locations.** Withheld, because this kind of warning can point to a security weakness. It does not prove one.
 
-### 2. Warning: `BETTER-AUTH-006`, 1 place
-
-| | |
-|---|---|
-| Rule | `BETTER-AUTH-006` ([source](https://github.com/better-auth/better-auth/blob/4428f08025f4183537a6c29fc924d994a9f974a1/docs/content/docs/guides/1-7-upgrade-guide.mdx#L211-L219)) |
-| Severity | Warning, because this version of the library was not reviewed for the rule |
-| Library | `better-auth` 1.6.30 |
-| Review | Not reviewed |
-
-**Problem.** genericOAuthClient() was removed from better-auth/client/plugins in 1.7 (absent from src/client/plugins/index.ts); use the standard social client APIs instead.
-
-**Fix.** Remove genericOAuthClient() from your client plugins and call signIn.social({ provider }) / linkSocial().
-
-<details>
-<summary>The place</summary>
-
-- [apps/frontend/src/lib/auth-client.ts:20](https://github.com/getnao/nao/blob/50200a02aa1f62e27dbc42db8ff6875f28f6167d/apps/frontend/src/lib/auth-client.ts#L20)
-
-</details>
-
 ## Open checks
 
 The following table groups the open checks by the reason that Code Assist recorded. We did not test these reasons by hand.
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 5,703 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| **Total** | **5,703** | |
+| A value cannot be read with certainty | 5,099 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 603 | It is added in a way that the source does not show completely. |
+| **Total** | **5,702** | |
 
-To see all 5,703 open checks, filter [getnao__nao.csv.gz](getnao__nao.csv.gz) by the outcome `Open`.
+To see all 5,702 open checks, filter [getnao__nao.csv.gz](getnao__nao.csv.gz) by the outcome `Open`.
 
 ## Results by library
 
@@ -86,7 +67,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `zod` | 4.4.3 | 0 | 3,002 | 3 | 0 |
 | `react` | 19.2.5 | 0 | 2,524 | 60 | 0 |
 | `@trpc/server` | 11.16.0 | 0 | 1,143 | 574 | 1 |
-| `drizzle-orm` | 0.45.2 | 5 | 226 | 13 | 0 |
+| `drizzle-orm` | 0.45.2 | 2 | 226 | 12 | 4 |
 | `@tanstack/react-router` | 1.168.21 | 0 | 132 | 22 | 0 |
 | `fastify` | 5.12.1 | 0 | 20 | 34 | 22 |
 | `ai` | 6.0.264 | 0 | 0 | 0 | 73 |
@@ -98,12 +79,12 @@ The following table lists the libraries in this project that have a rule pack.
 | `nodemailer` | 9.1.1 | 0 | 0 | 0 | 16 |
 | `date-fns` | 4.1.0 | 0 | 3 | 11 | 0 |
 | `react-dom` | 19.2.5 | 0 | 10 | 4 | 0 |
-| `better-auth` | 1.6.30 | 1 | 5 | 1 | 3 |
+| `better-auth` | 1.6.30 | 0 | 5 | 1 | 4 |
 | `@vitejs/plugin-react` | 5.2.0 | 0 | 0 | 0 | 6 |
 | `stripe` | 22.6.2 | 0 | 0 | 0 | 5 |
 | `tailwindcss` | 4.2.2 | 0 | 0 | 0 | 0 |
 | `vite` | 7.3.6 | 0 | 0 | 0 | 0 |
-| **Total** | | **6** | **10,478** | **5,703** | **4,786** |
+| **Total** | | **2** | **10,478** | **5,702** | **4,791** |
 
 <details>
 <summary>Results by rule (159 rules)</summary>
@@ -122,14 +103,14 @@ The following table lists the libraries in this project that have a rule pack.
 | [`BETTER-AUTH-003`](https://github.com/better-auth/better-auth/blob/4428f08025f4183537a6c29fc924d994a9f974a1/packages/better-auth/src/auth/base.ts#L14-L38) | 0 | 3 | 0 | 0 |
 | [`BETTER-AUTH-004`](https://github.com/better-auth/better-auth/blob/4428f08025f4183537a6c29fc924d994a9f974a1/packages/better-auth/src/context/create-context.ts#L62-L76) | 0 | 2 | 1 | 0 |
 | [`BETTER-AUTH-005`](https://github.com/better-auth/better-auth/blob/4428f08025f4183537a6c29fc924d994a9f974a1/packages/better-auth/src/context/secret-utils.ts#L49-L53) | 0 | 0 | 0 | 3 |
-| [`BETTER-AUTH-006`](https://github.com/better-auth/better-auth/blob/4428f08025f4183537a6c29fc924d994a9f974a1/docs/content/docs/guides/1-7-upgrade-guide.mdx#L211-L219) | 1 | 0 | 0 | 0 |
+| [`BETTER-AUTH-006`](https://github.com/better-auth/better-auth/blob/4428f08025f4183537a6c29fc924d994a9f974a1/docs/content/docs/guides/1-7-upgrade-guide.mdx#L211-L219) | 0 | 0 | 0 | 1 |
 | [`DATEFNS-008`](https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/src/format/index.ts#L346-L376) | 0 | 1 | 11 | 0 |
 | [`DATEFNS-010`](https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/src/addDays/index.ts#L53-L68) | 0 | 1 | 0 | 0 |
 | [`DATEFNS-011`](https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/src/parse/index.ts#L361-L389) | 0 | 1 | 0 | 0 |
 | [`DRIZZLE-001`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/table.ts#L96-L106) | 0 | 113 | 0 | 0 |
 | [`DRIZZLE-003`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sqlite-core/table.ts#L189-L199) | 0 | 113 | 0 | 0 |
 | [`DRIZZLE-005`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L528-L537) | 0 | 0 | 5 | 0 |
-| [`DRIZZLE-008`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L508-L513) | 5 | 0 | 8 | 0 |
+| [`DRIZZLE-008`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L508-L513) | 2 | 0 | 7 | 4 |
 | [`FASTIFY-003`](https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/fastify.js#L817-L822) | 0 | 1 | 0 | 0 |
 | [`FASTIFY-005`](https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/lib/hooks.js#L64-L70) | 0 | 2 | 0 | 0 |
 | [`FASTIFY-006`](https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/fastify.js#L619-L621) | 0 | 2 | 0 | 0 |
@@ -288,7 +269,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/getnao/nao.git

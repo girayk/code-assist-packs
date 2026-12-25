@@ -1,16 +1,16 @@
 library,rule,outcome,file,line,reason
 ioredis,IOREDIS-004,Passed,package.json,1,
-ioredis,IOREDIS-009,Open,src/drivers/redis.ts,68,Cannot verify ioredis#Redis protocol
+ioredis,IOREDIS-009,Open,src/drivers/redis.ts,68,A condition decides whether ioredis#Redis runs
 ioredis,IOREDIS-009,Not applicable,src/drivers/redis.ts,70,
-ioredis,IOREDIS-010,Open,src/drivers/redis.ts,68,Cannot verify ioredis#Redis sentinels
+ioredis,IOREDIS-010,Open,src/drivers/redis.ts,68,A condition decides whether ioredis#Redis runs
 ioredis,IOREDIS-010,Not applicable,src/drivers/redis.ts,70,
-ioredis,IOREDIS-011,Open,src/drivers/redis.ts,68,Cannot verify ioredis#Redis name
+ioredis,IOREDIS-011,Open,src/drivers/redis.ts,68,A condition decides whether ioredis#Redis runs
 ioredis,IOREDIS-011,Not applicable,src/drivers/redis.ts,70,
-ioredis,IOREDIS-016,Open,src/drivers/redis.ts,68,Cannot verify ioredis#Redis retryStrategy
+ioredis,IOREDIS-016,Open,src/drivers/redis.ts,68,A condition decides whether ioredis#Redis runs
 ioredis,IOREDIS-016,Passed,src/drivers/redis.ts,70,
-ioredis,IOREDIS-017,Open,src/drivers/redis.ts,68,Cannot verify ioredis#Redis maxRetriesPerRequest
+ioredis,IOREDIS-017,Open,src/drivers/redis.ts,68,A condition decides whether ioredis#Redis runs
 ioredis,IOREDIS-017,Passed,src/drivers/redis.ts,70,
-ioredis,IOREDIS-019,Open,src/drivers/redis.ts,68,Cannot verify ioredis#Redis himportFieldsets
+ioredis,IOREDIS-019,Open,src/drivers/redis.ts,68,A condition decides whether ioredis#Redis runs
 ioredis,IOREDIS-019,Passed,src/drivers/redis.ts,70,
 nuxt,NUXT-001,Passed,package.json,1,
 socket.io,SOCKETIO-001,Open,src/runtime/composables/useRealtimeEvents.test.ts,56,Unresolved argument of socket.io#Server
@@ -18,24 +18,24 @@ socket.io,SOCKETIO-001,Passed,src/runtime/composables/useRealtimeLock.test.ts,99
 socket.io,SOCKETIO-001,Open,src/runtime/composables/useRealtimeLockRoom.test.ts,68,Unresolved argument of socket.io#Server
 socket.io,SOCKETIO-001,Open,src/runtime/composables/useRealtimeLockRoom.test.ts,81,Unresolved argument of socket.io#Server
 socket.io,SOCKETIO-001,Open,src/runtime/composables/useRealtimeLockRoom.test.ts,91,Unresolved argument of socket.io#Server
-socket.io,SOCKETIO-001,Open,src/runtime/server/plugins/cross-server-event-sync.test.ts,58,Unresolved argument of socket.io#Server
-socket.io,SOCKETIO-001,Open,src/runtime/server/plugins/cross-server-event-sync.test.ts,81,Unresolved argument of socket.io#Server
-socket.io,SOCKETIO-001,Open,src/runtime/server/plugins/cross-server-sync.test.ts,84,Unresolved argument of socket.io#Server
+socket.io,SOCKETIO-001,Open,src/runtime/server/plugins/cross-server-event-sync.test.ts,58,A condition decides whether socket.io#Server runs
+socket.io,SOCKETIO-001,Open,src/runtime/server/plugins/cross-server-event-sync.test.ts,81,A condition decides whether socket.io#Server runs
+socket.io,SOCKETIO-001,Open,src/runtime/server/plugins/cross-server-sync.test.ts,84,A condition decides whether socket.io#Server runs
 socket.io,SOCKETIO-001,Open,src/runtime/server/plugins/socketio.ts,148,Unresolved argument of socket.io#Server
 socket.io,SOCKETIO-001,Open,src/runtime/server/plugins/socketio.ts,182,Unresolved argument of socket.io#Server
 socket.io,SOCKETIO-001,Open,src/runtime/server/plugins/socketio.ts,920,Unresolved argument of socket.io#Server
-socket.io,SOCKETIO-002,Open,src/runtime/composables/useRealtimeLock.test.ts,60,Unresolved argument of socket.io#Server
-socket.io,SOCKETIO-002,Open,src/runtime/composables/useRealtimeLock.test.ts,73,Unresolved argument of socket.io#Server
+socket.io,SOCKETIO-002,Open,src/runtime/composables/useRealtimeLock.test.ts,60,A condition decides whether socket.io#Server runs
+socket.io,SOCKETIO-002,Open,src/runtime/composables/useRealtimeLock.test.ts,73,A condition decides whether socket.io#Server runs
 socket.io,SOCKETIO-002,Passed,src/runtime/composables/useRealtimePresence.test.ts,28,
-socket.io,SOCKETIO-002,Open,src/runtime/composables/useRealtimePresence.test.ts,37,Unresolved argument of socket.io#Server
+socket.io,SOCKETIO-002,Open,src/runtime/composables/useRealtimePresence.test.ts,37,A condition decides whether socket.io#Server runs
 socket.io,SOCKETIO-002,Passed,src/runtime/composables/useRealtimeRoom.test.ts,95,
-socket.io,SOCKETIO-002,Open,src/runtime/server/plugins/cross-server-event-sync.test.ts,84,Unresolved argument of socket.io#Server
+socket.io,SOCKETIO-002,Open,src/runtime/server/plugins/cross-server-event-sync.test.ts,84,A condition decides whether socket.io#Server runs
 socket.io,SOCKETIO-002,Passed,src/runtime/server/plugins/cross-server-sync.test.ts,97,
 socket.io,SOCKETIO-002,Passed,src/runtime/server/plugins/socketio.test.ts,439,
-socket.io,SOCKETIO-002,Open,src/runtime/server/plugins/socketio.test.ts,474,Unresolved argument of socket.io#Server
-socket.io,SOCKETIO-002,Open,src/runtime/server/plugins/socketio.test.ts,490,Unresolved argument of socket.io#Server
+socket.io,SOCKETIO-002,Open,src/runtime/server/plugins/socketio.test.ts,474,A condition decides whether socket.io#Server runs
+socket.io,SOCKETIO-002,Open,src/runtime/server/plugins/socketio.test.ts,490,A condition decides whether socket.io#Server runs
 socket.io,SOCKETIO-002,Passed,src/runtime/server/plugins/socketio.test.ts,512,
-socket.io,SOCKETIO-002,Open,src/runtime/server/plugins/socketio.ts,312,Unresolved argument of socket.io#Server
+socket.io,SOCKETIO-002,Open,src/runtime/server/plugins/socketio.ts,312,A condition decides whether socket.io#Server runs
 socket.io,SOCKETIO-004,Open,src/runtime/composables/useRealtimeEvents.test.ts,33,Unresolved argument of socket.io#Server
 socket.io,SOCKETIO-004,Open,src/runtime/composables/useRealtimeLock.test.ts,46,Unresolved argument of socket.io#Server
 socket.io,SOCKETIO-004,Open,src/runtime/composables/useRealtimeLockRoom.test.ts,19,Unresolved argument of socket.io#Server

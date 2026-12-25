@@ -1,12 +1,12 @@
 # ever-co/gauzy
 
-The scan reported 578 warnings. Nobody has reviewed the warnings yet.
+The scan reported 559 warnings. The review confirmed all of them.
 
 | | |
 |---|---|
 | Project | [ever-co/gauzy](https://github.com/ever-co/gauzy), "Ever Gauzy - Business Management Platform (ERP/CRM/HRM/ATS/PM)" |
 | Commit | [`39eb3b9`](https://github.com/ever-co/gauzy/tree/39eb3b92f8bda9fb96eda2bc9f240778f7fd2d08) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
 | Test date | 2026-12-24 |
 | Source files | 11,334 JavaScript and TypeScript files, not counting type declarations |
 
@@ -16,9 +16,9 @@ Code Assist made 7,897 checks. A check is one rule applied to one place in the c
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 578 | Code Assist found that the code breaks the rule |
+| Failed | 559 | Code Assist found that the code breaks the rule |
 | Passed | 5,381 | The code follows the rule |
-| Open | 1,536 | The source does not show enough to decide, so nothing is reported |
+| Open | 1,555 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 402 | The rule does not concern this place or the installed version |
 | **Total** | **7,897** | |
 
@@ -35,7 +35,7 @@ Every check is listed in [ever-co__gauzy.csv.gz](ever-co__gauzy.csv.gz). Some ro
 | Rule | `RXJS-011` ([source](https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/docs_app/content/guide/importing.md#L11-L30)) |
 | Severity | Warning |
 | Library | `rxjs` 7.8.2 |
-| Review | Not reviewed |
+| Review | Confirmed by a script: 557, Confirmed by reading the code: 1 |
 
 **Problem.** Since RxJS 7.2 the documented import site for pipeable operators is 'rxjs'; importing from 'rxjs/operators' is deprecated for almost all operators (only a few old operators such as merge/concat/zip/race/combineLatest/onErrorResumeNext/partition remain there) and the path is announced for removal in a future major. The module is still exported in 7.8.2, so the rule is advisory.
 
@@ -99,14 +99,14 @@ The list of checks contains all of them.
 
 </details>
 
-### 2. Warning: `TYPEORM-011`, 20 places
+### 2. Warning: `TYPEORM-011`, 1 place
 
 | | |
 |---|---|
 | Rule | `TYPEORM-011` ([source](https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/packages/typeorm/src/data-source/DataSource.ts#L531-L535)) |
 | Severity | Warning |
 | Library | `typeorm` 1.1.2 |
-| Review | Not reviewed |
+| Review | Confirmed by reading the code |
 
 **Problem.** DataSource.query() forwards the SQL text to the driver verbatim, so interpolated runtime values bypass parameter binding.
 
@@ -120,13 +120,13 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 1,519 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| A module or registration cannot be read | 9 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 1,437 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 110 | It is added in a way that the source does not show completely. |
 | An export or result cannot be read | 4 | Another function builds it. |
 | A configuration value cannot be read | 4 | For example, a function builds the configuration. |
-| **Total** | **1,536** | |
+| **Total** | **1,555** | |
 
-To see all 1,536 open checks, filter [ever-co__gauzy.csv.gz](ever-co__gauzy.csv.gz) by the outcome `Open`.
+To see all 1,555 open checks, filter [ever-co__gauzy.csv.gz](ever-co__gauzy.csv.gz) by the outcome `Open`.
 
 ## Results by library
 
@@ -136,7 +136,7 @@ The following table lists the libraries in this project that have a rule pack.
 |---|---|---:|---:|---:|---:|
 | `rxjs` | 7.8.2 | 558 | 1,744 | 108 | 0 |
 | `zod` | 4.6.7 | 0 | 2,355 | 7 | 0 |
-| `typeorm` | 1.1.2 | 20 | 206 | 1,342 | 0 |
+| `typeorm` | 1.1.2 | 1 | 206 | 1,361 | 0 |
 | `@nestjs/typeorm` | 12.0.2 | 0 | 438 | 27 | 296 |
 | `react` | 19.3.0 | 0 | 359 | 5 | 0 |
 | `@nestjs/graphql` | 14.0.3 | 0 | 103 | 0 | 0 |
@@ -171,7 +171,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `@nestjs/schedule` | 12.0.2 | 0 | 0 | 0 | 0 |
 | `@nestjs/terminus` | 12.1.0 | 0 | 0 | 0 | 0 |
 | `jose` | 6.2.12 | 0 | 0 | 0 | 0 |
-| **Total** | | **578** | **5,381** | **1,536** | **402** |
+| **Total** | | **559** | **5,381** | **1,555** | **402** |
 
 <details>
 <summary>Results by rule (123 rules)</summary>
@@ -291,7 +291,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`TYPEORM-008`](https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/packages/typeorm/src/entity-manager/EntityManager.ts#L1317-L1321) | 0 | 0 | 39 | 0 |
 | [`TYPEORM-009`](https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/packages/typeorm/src/entity-manager/EntityManager.ts#L844-L848) | 0 | 0 | 206 | 0 |
 | [`TYPEORM-010`](https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/packages/typeorm/src/entity-manager/EntityManager.ts#L844-L848) | 0 | 0 | 20 | 0 |
-| [`TYPEORM-011`](https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/packages/typeorm/src/data-source/DataSource.ts#L531-L535) | 20 | 30 | 786 | 0 |
+| [`TYPEORM-011`](https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/packages/typeorm/src/data-source/DataSource.ts#L531-L535) | 1 | 30 | 805 | 0 |
 | [`TYPEORM-012`](https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/packages/typeorm/src/query-runner/QueryRunner.ts#L131) | 0 | 0 | 39 | 0 |
 | [`TYPEORM-013`](https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/packages/typeorm/src/data-source/DataSource.ts#L137-L155) | 0 | 121 | 6 | 0 |
 | [`ZOD-001`](https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/schemas.ts#L1969-L1988) | 0 | 35 | 0 | 0 |
@@ -322,7 +322,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/ever-co/gauzy.git

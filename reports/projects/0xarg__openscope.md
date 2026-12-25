@@ -6,8 +6,8 @@ The scan reported no problems. 73 of the 1,546 checks stayed open.
 |---|---|
 | Project | [0xarg/openscope](https://github.com/0xarg/openscope) |
 | Commit | [`677506d`](https://github.com/0xarg/openscope/tree/677506d47796b8e8ad0283ff6afaf6956bba9f24) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 154 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -34,7 +34,8 @@ The following table groups the open checks by the reason that Code Assist record
 |---|---:|---|
 | An export or result cannot be read | 30 | Another function builds it. |
 | The call cannot be followed | 25 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
-| A value cannot be read with certainty | 18 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 9 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 9 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | **Total** | **73** | |
 
 <details>
@@ -42,15 +43,15 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `AXIOS-006` | [app/api/issue/track/route.ts:39](https://github.com/0xarg/openscope/blob/677506d47796b8e8ad0283ff6afaf6956bba9f24/app/api/issue/track/route.ts#L39) | Cannot verify axios#default.get baseUrl, withXsrfToken |
-| 2 | `AXIOS-006` | [lib/utils/mapGithubRepo.ts:8](https://github.com/0xarg/openscope/blob/677506d47796b8e8ad0283ff6afaf6956bba9f24/lib/utils/mapGithubRepo.ts#L8) | Cannot verify axios#default.get baseUrl, withXsrfToken |
-| 3 | `AXIOS-006` | [lib/utils/mapGithubRepo.ts:17](https://github.com/0xarg/openscope/blob/677506d47796b8e8ad0283ff6afaf6956bba9f24/lib/utils/mapGithubRepo.ts#L17) | Cannot verify axios#default.get baseUrl, withXsrfToken |
-| 4 | `AXIOS-009` | [app/api/issue/track/route.ts:39](https://github.com/0xarg/openscope/blob/677506d47796b8e8ad0283ff6afaf6956bba9f24/app/api/issue/track/route.ts#L39) | Cannot verify axios#default.get transitional.silentJSONParsing, transitional.forcedJSONParsing, transitional.clarifyTimeoutError, transitional.legacyInterceptor |
-| 5 | `AXIOS-009` | [lib/utils/mapGithubRepo.ts:8](https://github.com/0xarg/openscope/blob/677506d47796b8e8ad0283ff6afaf6956bba9f24/lib/utils/mapGithubRepo.ts#L8) | Cannot verify axios#default.get transitional.silentJSONParsing, transitional.forcedJSONParsing, transitional.clarifyTimeoutError, transitional.legacyInterceptor |
-| 6 | `AXIOS-009` | [lib/utils/mapGithubRepo.ts:17](https://github.com/0xarg/openscope/blob/677506d47796b8e8ad0283ff6afaf6956bba9f24/lib/utils/mapGithubRepo.ts#L17) | Cannot verify axios#default.get transitional.silentJSONParsing, transitional.forcedJSONParsing, transitional.clarifyTimeoutError, transitional.legacyInterceptor |
-| 7 | `AXIOS-012` | [app/api/issue/track/route.ts:39](https://github.com/0xarg/openscope/blob/677506d47796b8e8ad0283ff6afaf6956bba9f24/app/api/issue/track/route.ts#L39) | Cannot verify axios#default.get validateStatus |
-| 8 | `AXIOS-012` | [lib/utils/mapGithubRepo.ts:8](https://github.com/0xarg/openscope/blob/677506d47796b8e8ad0283ff6afaf6956bba9f24/lib/utils/mapGithubRepo.ts#L8) | Cannot verify axios#default.get validateStatus |
-| 9 | `AXIOS-012` | [lib/utils/mapGithubRepo.ts:17](https://github.com/0xarg/openscope/blob/677506d47796b8e8ad0283ff6afaf6956bba9f24/lib/utils/mapGithubRepo.ts#L17) | Cannot verify axios#default.get validateStatus |
+| 1 | `AXIOS-006` | [app/api/issue/track/route.ts:39](https://github.com/0xarg/openscope/blob/677506d47796b8e8ad0283ff6afaf6956bba9f24/app/api/issue/track/route.ts#L39) | A condition decides whether axios#default.get runs |
+| 2 | `AXIOS-006` | [lib/utils/mapGithubRepo.ts:8](https://github.com/0xarg/openscope/blob/677506d47796b8e8ad0283ff6afaf6956bba9f24/lib/utils/mapGithubRepo.ts#L8) | A condition decides whether axios#default.get runs |
+| 3 | `AXIOS-006` | [lib/utils/mapGithubRepo.ts:17](https://github.com/0xarg/openscope/blob/677506d47796b8e8ad0283ff6afaf6956bba9f24/lib/utils/mapGithubRepo.ts#L17) | A condition decides whether axios#default.get runs |
+| 4 | `AXIOS-009` | [app/api/issue/track/route.ts:39](https://github.com/0xarg/openscope/blob/677506d47796b8e8ad0283ff6afaf6956bba9f24/app/api/issue/track/route.ts#L39) | A condition decides whether axios#default.get runs |
+| 5 | `AXIOS-009` | [lib/utils/mapGithubRepo.ts:8](https://github.com/0xarg/openscope/blob/677506d47796b8e8ad0283ff6afaf6956bba9f24/lib/utils/mapGithubRepo.ts#L8) | A condition decides whether axios#default.get runs |
+| 6 | `AXIOS-009` | [lib/utils/mapGithubRepo.ts:17](https://github.com/0xarg/openscope/blob/677506d47796b8e8ad0283ff6afaf6956bba9f24/lib/utils/mapGithubRepo.ts#L17) | A condition decides whether axios#default.get runs |
+| 7 | `AXIOS-012` | [app/api/issue/track/route.ts:39](https://github.com/0xarg/openscope/blob/677506d47796b8e8ad0283ff6afaf6956bba9f24/app/api/issue/track/route.ts#L39) | A condition decides whether axios#default.get runs |
+| 8 | `AXIOS-012` | [lib/utils/mapGithubRepo.ts:8](https://github.com/0xarg/openscope/blob/677506d47796b8e8ad0283ff6afaf6956bba9f24/lib/utils/mapGithubRepo.ts#L8) | A condition decides whether axios#default.get runs |
+| 9 | `AXIOS-012` | [lib/utils/mapGithubRepo.ts:17](https://github.com/0xarg/openscope/blob/677506d47796b8e8ad0283ff6afaf6956bba9f24/lib/utils/mapGithubRepo.ts#L17) | A condition decides whether axios#default.get runs |
 | 10 | `NEXT-HANDLER-001` | [app/api/auth/\[...nextauth\]/route.ts:6](https://github.com/0xarg/openscope/blob/677506d47796b8e8ad0283ff6afaf6956bba9f24/app/api/auth/%5B...nextauth%5D/route.ts#L6) | Unresolved entry GET |
 | 11 | `NEXT-HANDLER-001` | [app/api/auth/\[...nextauth\]/route.ts:6](https://github.com/0xarg/openscope/blob/677506d47796b8e8ad0283ff6afaf6956bba9f24/app/api/auth/%5B...nextauth%5D/route.ts#L6) | Unresolved entry POST |
 | 12 | `NEXT-HANDLER-001` | [app/api/githubTrending/route.ts:6](https://github.com/0xarg/openscope/blob/677506d47796b8e8ad0283ff6afaf6956bba9f24/app/api/githubTrending/route.ts#L6) | Unresolved result flow for GET |
@@ -218,7 +219,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/0xarg/openscope.git

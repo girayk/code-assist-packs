@@ -1,13 +1,13 @@
 # MaddyUnderStars/shoot
 
-The scan reported 1 warning. Nobody has reviewed the warning yet.
+The scan reported no problems. 31 of the 806 checks stayed open.
 
 | | |
 |---|---|
 | Project | [MaddyUnderStars/shoot](https://github.com/MaddyUnderStars/shoot), "Activitypub federated instant messaging server" |
 | Commit | [`ebe0691`](https://github.com/MaddyUnderStars/shoot/tree/ebe0691e73eed469dda6fe0611babfafcf8dbe69) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 252 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -16,9 +16,9 @@ Code Assist made 806 checks. A check is one rule applied to one place in the cod
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 1 | Code Assist found that the code breaks the rule |
+| Failed | 0 | Code Assist found that the code breaks the rule |
 | Passed | 697 | The code follows the rule |
-| Open | 30 | The source does not show enough to decide, so nothing is reported |
+| Open | 31 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 78 | The rule does not concern this place or the installed version |
 | **Total** | **806** | |
 
@@ -26,34 +26,18 @@ An open check is not a pass. There may or may not be a problem at that place.
 
 Every check is listed in [MaddyUnderStars__shoot.csv](MaddyUnderStars__shoot.csv). Some rows look the same, because a rule can make several checks on one line, for example one per argument.
 
-## Findings
-
-### 1. Warning: `PG-006`, 1 place
-
-| | |
-|---|---|
-| Rule | `PG-006` ([source](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698)) |
-| Severity | Warning |
-| Library | `pg` 8.23.0 |
-| Review | Not reviewed |
-
-**Problem.** Query text is sent verbatim, so interpolating runtime values into it bypasses parameter binding.
-
-**Fix.** Use parameters instead: client.query('SELECT * FROM t WHERE id = $1', [id]) or a { text, values } config object.
-
-**Locations.** Withheld, because this kind of warning can point to a security weakness. It does not prove one.
-
 ## Open checks
 
 The following table groups the open checks by the reason that Code Assist recorded. We did not test these reasons by hand.
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 30 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| **Total** | **30** | |
+| A value cannot be read with certainty | 26 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 5 | It is added in a way that the source does not show completely. |
+| **Total** | **31** | |
 
 <details>
-<summary>All 30 open checks</summary>
+<summary>All 31 open checks</summary>
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
@@ -62,10 +46,10 @@ The following table groups the open checks by the reason that Code Assist record
 | 3 | `AWS-S3-004` | [src/util/storage/s3.ts:89](https://github.com/MaddyUnderStars/shoot/blob/ebe0691e73eed469dda6fe0611babfafcf8dbe69/src/util/storage/s3.ts#L89) | Cannot verify @aws-sdk/client-s3#GetObjectCommand Bucket |
 | 4 | `AWS-S3-004` | [src/util/storage/s3.ts:101](https://github.com/MaddyUnderStars/shoot/blob/ebe0691e73eed469dda6fe0611babfafcf8dbe69/src/util/storage/s3.ts#L101) | Cannot verify @aws-sdk/client-s3#GetObjectCommand Bucket |
 | 5 | `AWS-S3-004` | [src/util/storage/s3.ts:116](https://github.com/MaddyUnderStars/shoot/blob/ebe0691e73eed469dda6fe0611babfafcf8dbe69/src/util/storage/s3.ts#L116) | Cannot verify @aws-sdk/client-s3#DeleteObjectCommand Bucket |
-| 6 | `AWS-S3-007` | [src/util/storage/s3.ts:20](https://github.com/MaddyUnderStars/shoot/blob/ebe0691e73eed469dda6fe0611babfafcf8dbe69/src/util/storage/s3.ts#L20) | Cannot verify @aws-sdk/client-s3#S3Client s3ForcePathStyle, s3BucketEndpoint, s3UseArnRegion, maxRetries, signatureVersion, httpOptions, computeChecksums, sslEn |
-| 7 | `AWS-S3-008` | [src/util/storage/s3.ts:20](https://github.com/MaddyUnderStars/shoot/blob/ebe0691e73eed469dda6fe0611babfafcf8dbe69/src/util/storage/s3.ts#L20) | Cannot verify @aws-sdk/client-s3#S3Client maxAttempts, retryMode |
-| 8 | `BULLMQ-002` | [src/push/notifications.ts:94](https://github.com/MaddyUnderStars/shoot/blob/ebe0691e73eed469dda6fe0611babfafcf8dbe69/src/push/notifications.ts#L94) | Unresolved argument of bullmq#Queue |
-| 9 | `BULLMQ-002` | [src/util/activitypub/inbox/index.ts:13](https://github.com/MaddyUnderStars/shoot/blob/ebe0691e73eed469dda6fe0611babfafcf8dbe69/src/util/activitypub/inbox/index.ts#L13) | Unresolved argument of bullmq#Queue |
+| 6 | `AWS-S3-007` | [src/util/storage/s3.ts:20](https://github.com/MaddyUnderStars/shoot/blob/ebe0691e73eed469dda6fe0611babfafcf8dbe69/src/util/storage/s3.ts#L20) | A condition decides whether @aws-sdk/client-s3#S3Client runs |
+| 7 | `AWS-S3-008` | [src/util/storage/s3.ts:20](https://github.com/MaddyUnderStars/shoot/blob/ebe0691e73eed469dda6fe0611babfafcf8dbe69/src/util/storage/s3.ts#L20) | A condition decides whether @aws-sdk/client-s3#S3Client runs |
+| 8 | `BULLMQ-002` | [src/push/notifications.ts:94](https://github.com/MaddyUnderStars/shoot/blob/ebe0691e73eed469dda6fe0611babfafcf8dbe69/src/push/notifications.ts#L94) | A condition decides whether bullmq#Queue runs |
+| 9 | `BULLMQ-002` | [src/util/activitypub/inbox/index.ts:13](https://github.com/MaddyUnderStars/shoot/blob/ebe0691e73eed469dda6fe0611babfafcf8dbe69/src/util/activitypub/inbox/index.ts#L13) | A condition decides whether bullmq#Queue runs |
 | 10 | `JWT-002` | [src/util/storage/local.ts:40](https://github.com/MaddyUnderStars/shoot/blob/ebe0691e73eed469dda6fe0611babfafcf8dbe69/src/util/storage/local.ts#L40) | Unresolved argument of jsonwebtoken#default.sign |
 | 11 | `JWT-002` | [src/util/voice.ts:93](https://github.com/MaddyUnderStars/shoot/blob/ebe0691e73eed469dda6fe0611babfafcf8dbe69/src/util/voice.ts#L93) | Unresolved argument of jsonwebtoken#default.sign |
 | 12 | `JWT-003` | [src/http/api/upload/index.ts:19](https://github.com/MaddyUnderStars/shoot/blob/ebe0691e73eed469dda6fe0611babfafcf8dbe69/src/http/api/upload/index.ts#L19) | Unresolved argument of jsonwebtoken#default.verify |
@@ -78,15 +62,16 @@ The following table groups the open checks by the reason that Code Assist record
 | 19 | `JWT-016` | [src/http/api/upload/index.ts:19](https://github.com/MaddyUnderStars/shoot/blob/ebe0691e73eed469dda6fe0611babfafcf8dbe69/src/http/api/upload/index.ts#L19) | Cannot verify jsonwebtoken#default.verify algorithms |
 | 20 | `JWT-017` | [src/http/api/upload/index.ts:19](https://github.com/MaddyUnderStars/shoot/blob/ebe0691e73eed469dda6fe0611babfafcf8dbe69/src/http/api/upload/index.ts#L19) | Cannot verify jsonwebtoken#default.verify ignoreExpiration, ignoreNotBefore |
 | 21 | `PG-004` | [test/testUtils/database.ts:12](https://github.com/MaddyUnderStars/shoot/blob/ebe0691e73eed469dda6fe0611babfafcf8dbe69/test/testUtils/database.ts#L12) | Unresolved condition argument of pg#Client |
-| 22 | `PG-008` | [test/testUtils/database.ts:12](https://github.com/MaddyUnderStars/shoot/blob/ebe0691e73eed469dda6fe0611babfafcf8dbe69/test/testUtils/database.ts#L12) | Cannot verify pg#Client text |
-| 23 | `PG-010` | [test/testUtils/database.ts:12](https://github.com/MaddyUnderStars/shoot/blob/ebe0691e73eed469dda6fe0611babfafcf8dbe69/test/testUtils/database.ts#L12) | Unresolved condition argument of pg#Client |
-| 24 | `PG-011` | [test/fixture.ts:35](https://github.com/MaddyUnderStars/shoot/blob/ebe0691e73eed469dda6fe0611babfafcf8dbe69/test/fixture.ts#L35) | Cannot verify pg#Client sslnegotiation |
-| 25 | `PG-011` | [test/http/s2s/guilds.test.ts:78](https://github.com/MaddyUnderStars/shoot/blob/ebe0691e73eed469dda6fe0611babfafcf8dbe69/test/http/s2s/guilds.test.ts#L78) | Cannot verify pg#Client sslnegotiation |
-| 26 | `PG-011` | [test/testUtils/database.ts:7](https://github.com/MaddyUnderStars/shoot/blob/ebe0691e73eed469dda6fe0611babfafcf8dbe69/test/testUtils/database.ts#L7) | Cannot verify pg#Client sslnegotiation |
-| 27 | `PG-014` | [test/fixture.ts:35](https://github.com/MaddyUnderStars/shoot/blob/ebe0691e73eed469dda6fe0611babfafcf8dbe69/test/fixture.ts#L35) | Cannot verify pg#Client ssl |
-| 28 | `PG-014` | [test/http/s2s/guilds.test.ts:78](https://github.com/MaddyUnderStars/shoot/blob/ebe0691e73eed469dda6fe0611babfafcf8dbe69/test/http/s2s/guilds.test.ts#L78) | Cannot verify pg#Client ssl |
-| 29 | `PG-014` | [test/testUtils/database.ts:7](https://github.com/MaddyUnderStars/shoot/blob/ebe0691e73eed469dda6fe0611babfafcf8dbe69/test/testUtils/database.ts#L7) | Cannot verify pg#Client ssl |
-| 30 | `SUPERTEST-001` | [test/testUtils/testfetch.ts:14](https://github.com/MaddyUnderStars/shoot/blob/ebe0691e73eed469dda6fe0611babfafcf8dbe69/test/testUtils/testfetch.ts#L14) | Unresolved argument of supertest#default |
+| 22 | `PG-006` | [test/testUtils/database.ts:12](https://github.com/MaddyUnderStars/shoot/blob/ebe0691e73eed469dda6fe0611babfafcf8dbe69/test/testUtils/database.ts#L12) | Unresolved argument of pg#Client |
+| 23 | `PG-008` | [test/testUtils/database.ts:12](https://github.com/MaddyUnderStars/shoot/blob/ebe0691e73eed469dda6fe0611babfafcf8dbe69/test/testUtils/database.ts#L12) | Cannot verify pg#Client text |
+| 24 | `PG-010` | [test/testUtils/database.ts:12](https://github.com/MaddyUnderStars/shoot/blob/ebe0691e73eed469dda6fe0611babfafcf8dbe69/test/testUtils/database.ts#L12) | Unresolved condition argument of pg#Client |
+| 25 | `PG-011` | [test/fixture.ts:35](https://github.com/MaddyUnderStars/shoot/blob/ebe0691e73eed469dda6fe0611babfafcf8dbe69/test/fixture.ts#L35) | Cannot verify pg#Client sslnegotiation |
+| 26 | `PG-011` | [test/http/s2s/guilds.test.ts:78](https://github.com/MaddyUnderStars/shoot/blob/ebe0691e73eed469dda6fe0611babfafcf8dbe69/test/http/s2s/guilds.test.ts#L78) | Cannot verify pg#Client sslnegotiation |
+| 27 | `PG-011` | [test/testUtils/database.ts:7](https://github.com/MaddyUnderStars/shoot/blob/ebe0691e73eed469dda6fe0611babfafcf8dbe69/test/testUtils/database.ts#L7) | Cannot verify pg#Client sslnegotiation |
+| 28 | `PG-014` | [test/fixture.ts:35](https://github.com/MaddyUnderStars/shoot/blob/ebe0691e73eed469dda6fe0611babfafcf8dbe69/test/fixture.ts#L35) | Cannot verify pg#Client ssl |
+| 29 | `PG-014` | [test/http/s2s/guilds.test.ts:78](https://github.com/MaddyUnderStars/shoot/blob/ebe0691e73eed469dda6fe0611babfafcf8dbe69/test/http/s2s/guilds.test.ts#L78) | Cannot verify pg#Client ssl |
+| 30 | `PG-014` | [test/testUtils/database.ts:7](https://github.com/MaddyUnderStars/shoot/blob/ebe0691e73eed469dda6fe0611babfafcf8dbe69/test/testUtils/database.ts#L7) | Cannot verify pg#Client ssl |
+| 31 | `SUPERTEST-001` | [test/testUtils/testfetch.ts:14](https://github.com/MaddyUnderStars/shoot/blob/ebe0691e73eed469dda6fe0611babfafcf8dbe69/test/testUtils/testfetch.ts#L14) | A condition decides whether supertest#default runs |
 
 </details>
 
@@ -100,7 +85,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `supertest` | 7.2.2 | 0 | 286 | 1 | 0 |
 | `express` | 4.22.2 | 0 | 0 | 0 | 72 |
 | `jsonwebtoken` | 9.0.3 | 0 | 19 | 11 | 2 |
-| `pg` | 8.23.0 | 1 | 14 | 9 | 1 |
+| `pg` | 8.23.0 | 0 | 14 | 10 | 1 |
 | `@aws-sdk/client-s3` | 3.1124.0 | 0 | 5 | 7 | 0 |
 | `bullmq` | 6.3.4 | 0 | 2 | 2 | 0 |
 | `cors` | 2.8.6 | 0 | 0 | 0 | 2 |
@@ -108,7 +93,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `vitest` | 4.1.11 | 0 | 0 | 0 | 1 |
 | `ioredis` | 5.11.1 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 4.3.3 | 0 | 0 | 0 | 0 |
-| **Total** | | **1** | **697** | **30** | **78** |
+| **Total** | | **0** | **697** | **31** | **78** |
 
 <details>
 <summary>Results by rule (51 rules)</summary>
@@ -144,7 +129,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`JWT-017`](https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/verify.js#L176-L189) | 0 | 1 | 1 | 0 |
 | [`PG-001`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L673-L675) | 0 | 2 | 0 | 0 |
 | [`PG-004`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 1 | 1 | 0 |
-| [`PG-006`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 1 | 1 | 0 | 0 |
+| [`PG-006`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 1 | 1 | 0 |
 | [`PG-008`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/query.js#L152-L155) | 0 | 0 | 1 | 1 |
 | [`PG-009`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 2 | 0 | 0 |
 | [`PG-010`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/query.js#L160-L162) | 0 | 1 | 1 | 0 |
@@ -184,7 +169,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/MaddyUnderStars/shoot.git

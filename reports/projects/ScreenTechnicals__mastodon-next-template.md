@@ -6,8 +6,8 @@ The scan reported no problems. 29 of the 356 checks stayed open.
 |---|---|
 | Project | [ScreenTechnicals/mastodon-next-template](https://github.com/ScreenTechnicals/mastodon-next-template), "mastodon-next-template is an open-source, interactive playground built with Next.js + Tailwind CSS, designed to explore, test, and visualize Mastodon API React hooks in real time. It provides a modern" |
 | Commit | [`69df022`](https://github.com/ScreenTechnicals/mastodon-next-template/tree/69df0229d4fd56c98f1762704db676362ab871e9) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 44 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,9 +32,10 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 21 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 20 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | An export or result cannot be read | 6 | Another function builds it. |
 | The call cannot be followed | 2 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
+| A module or registration cannot be read | 1 | It is added in a way that the source does not show completely. |
 | **Total** | **29** | |
 
 <details>
@@ -42,7 +43,7 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `DATEFNS-008` | [app/profile/page.tsx:33](https://github.com/ScreenTechnicals/mastodon-next-template/blob/69df0229d4fd56c98f1762704db676362ab871e9/app/profile/page.tsx#L33) | Unresolved argument of date-fns#format |
+| 1 | `DATEFNS-008` | [app/profile/page.tsx:33](https://github.com/ScreenTechnicals/mastodon-next-template/blob/69df0229d4fd56c98f1762704db676362ab871e9/app/profile/page.tsx#L33) | A condition decides whether date-fns#format runs |
 | 2 | `NEXT-HANDLER-001` | [app/api/auth/\[...nextauth\]/route.ts:90](https://github.com/ScreenTechnicals/mastodon-next-template/blob/69df0229d4fd56c98f1762704db676362ab871e9/app/api/auth/%5B...nextauth%5D/route.ts#L90) | Unresolved entry GET |
 | 3 | `NEXT-HANDLER-001` | [app/api/auth/\[...nextauth\]/route.ts:90](https://github.com/ScreenTechnicals/mastodon-next-template/blob/69df0229d4fd56c98f1762704db676362ab871e9/app/api/auth/%5B...nextauth%5D/route.ts#L90) | Unresolved entry POST |
 | 4 | `NEXT-HANDLER-001` | [app/api/masto/callback/route.ts:5](https://github.com/ScreenTechnicals/mastodon-next-template/blob/69df0229d4fd56c98f1762704db676362ab871e9/app/api/masto/callback/route.ts#L5) | Unresolved result flow for GET |
@@ -154,7 +155,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/ScreenTechnicals/mastodon-next-template.git

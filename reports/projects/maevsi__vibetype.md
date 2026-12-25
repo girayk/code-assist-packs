@@ -6,8 +6,8 @@ The scan reported no problems. 14 of the 283 checks stayed open.
 |---|---|
 | Project | [maevsi/vibetype](https://github.com/maevsi/vibetype) |
 | Commit | [`590d1ea`](https://github.com/maevsi/vibetype/tree/590d1eabdc75a060b11524cdf907603e25a76ed6) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 378 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 14 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 13 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 1 | It is added in a way that the source does not show completely. |
 | **Total** | **14** | |
 
 <details>
@@ -52,7 +53,7 @@ The following table groups the open checks by the reason that Code Assist record
 | 10 | `IOREDIS-017` | [src/server/utils/dependencies/redis.ts:9](https://github.com/maevsi/vibetype/blob/590d1eabdc75a060b11524cdf907603e25a76ed6/src/server/utils/dependencies/redis.ts#L9) | Cannot verify ioredis#default maxRetriesPerRequest |
 | 11 | `IOREDIS-019` | [src/server/utils/dependencies/redis.ts:9](https://github.com/maevsi/vibetype/blob/590d1eabdc75a060b11524cdf907603e25a76ed6/src/server/utils/dependencies/redis.ts#L9) | Cannot verify ioredis#default himportFieldsets |
 | 12 | `JOSE-005` | [src/server/middleware/i18n.ts:21](https://github.com/maevsi/vibetype/blob/590d1eabdc75a060b11524cdf907603e25a76ed6/src/server/middleware/i18n.ts#L21) | Unresolved argument of jose#decodeJwt |
-| 13 | `JOSE-011` | [src/server/utils/testingGraphql.ts:377](https://github.com/maevsi/vibetype/blob/590d1eabdc75a060b11524cdf907603e25a76ed6/src/server/utils/testingGraphql.ts#L377) | Unresolved argument of jose#SignJWT |
+| 13 | `JOSE-011` | [src/server/utils/testingGraphql.ts:377](https://github.com/maevsi/vibetype/blob/590d1eabdc75a060b11524cdf907603e25a76ed6/src/server/utils/testingGraphql.ts#L377) | A condition decides whether jose#SignJWT runs |
 | 14 | `NODEMAILER-004` | [src/server/utils/dependencies/nodemailer.ts:4](https://github.com/maevsi/vibetype/blob/590d1eabdc75a060b11524cdf907603e25a76ed6/src/server/utils/dependencies/nodemailer.ts#L4) | Cannot verify nodemailer#default.createTransport SES.sesClient |
 
 </details>
@@ -142,7 +143,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/maevsi/vibetype.git

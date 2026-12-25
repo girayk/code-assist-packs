@@ -6,8 +6,8 @@ The scan reported no problems. 36 of the 770 checks stayed open.
 |---|---|
 | Project | [awizai/nestjs-saas-start](https://github.com/awizai/nestjs-saas-start), "NestJS SaaS starter with best practices using Fastify, MikroORM, PostgreSQL, and Node/pnpm" |
 | Commit | [`918ff38`](https://github.com/awizai/nestjs-saas-start/tree/918ff382406536f16dc4f6a566a5cb961ec82694) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 702 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 36 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 33 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 3 | It is added in a way that the source does not show completely. |
 | **Total** | **36** | |
 
 <details>
@@ -40,8 +41,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `MIKRO-012` | [scripts/es-bootstrap-subscriptions.ts:40](https://github.com/awizai/nestjs-saas-start/blob/918ff382406536f16dc4f6a566a5cb961ec82694/scripts/es-bootstrap-subscriptions.ts#L40) | Cannot verify @mikro-orm/postgresql#MikroORM.init fields, exclude |
-| 2 | `MIKRO-012` | [scripts/es-bootstrap-subscriptions.ts:43](https://github.com/awizai/nestjs-saas-start/blob/918ff382406536f16dc4f6a566a5cb961ec82694/scripts/es-bootstrap-subscriptions.ts#L43) | Cannot verify @mikro-orm/postgresql#MikroORM.init fields, exclude |
+| 1 | `MIKRO-012` | [scripts/es-bootstrap-subscriptions.ts:40](https://github.com/awizai/nestjs-saas-start/blob/918ff382406536f16dc4f6a566a5cb961ec82694/scripts/es-bootstrap-subscriptions.ts#L40) | A condition decides whether @mikro-orm/postgresql#MikroORM.init runs |
+| 2 | `MIKRO-012` | [scripts/es-bootstrap-subscriptions.ts:43](https://github.com/awizai/nestjs-saas-start/blob/918ff382406536f16dc4f6a566a5cb961ec82694/scripts/es-bootstrap-subscriptions.ts#L43) | A condition decides whether @mikro-orm/postgresql#MikroORM.init runs |
 | 3 | `NEST-ASYNC-CONTEXT-001` | [libs/core/src/tenant-isolation/tenant-isolation.middleware.ts:102](https://github.com/awizai/nestjs-saas-start/blob/918ff382406536f16dc4f6a566a5cb961ec82694/libs/core/src/tenant-isolation/tenant-isolation.middleware.ts#L102) | Unresolved argument of node:async_hooks#AsyncLocalStorage |
 | 4 | `NEST-ASYNC-CONTEXT-001` | [libs/core/src/tenant-isolation/tenant-isolation.service.ts:79](https://github.com/awizai/nestjs-saas-start/blob/918ff382406536f16dc4f6a566a5cb961ec82694/libs/core/src/tenant-isolation/tenant-isolation.service.ts#L79) | Unresolved argument of node:async_hooks#AsyncLocalStorage |
 | 5 | `NEST-REFLECTOR-001` | [libs/core/src/authorization/authorization.guard.ts:59](https://github.com/awizai/nestjs-saas-start/blob/918ff382406536f16dc4f6a566a5cb961ec82694/libs/core/src/authorization/authorization.guard.ts#L59) | Unresolved argument of @nestjs/core#Reflector |
@@ -74,7 +75,7 @@ The following table groups the open checks by the reason that Code Assist record
 | 32 | `TQ-ROUTER-005` | [apps/web/src/routes/settings.invitations.test.tsx:41](https://github.com/awizai/nestjs-saas-start/blob/918ff382406536f16dc4f6a566a5cb961ec82694/apps/web/src/routes/settings.invitations.test.tsx#L41) | Cannot verify @tanstack/react-router#RouterProvider router |
 | 33 | `TQ-ROUTER-005` | [apps/web/src/routes/settings.roles.nesting.test.tsx:50](https://github.com/awizai/nestjs-saas-start/blob/918ff382406536f16dc4f6a566a5cb961ec82694/apps/web/src/routes/settings.roles.nesting.test.tsx#L50) | Cannot verify @tanstack/react-router#RouterProvider router |
 | 34 | `TQ-ROUTER-005` | [apps/web/src/testing/organization-admin-guide.test.tsx:48](https://github.com/awizai/nestjs-saas-start/blob/918ff382406536f16dc4f6a566a5cb961ec82694/apps/web/src/testing/organization-admin-guide.test.tsx#L48) | Cannot verify @tanstack/react-router#RouterProvider router |
-| 35 | `TQ-ROUTER-008` | [apps/web/src/lib/session.ts:39](https://github.com/awizai/nestjs-saas-start/blob/918ff382406536f16dc4f6a566a5cb961ec82694/apps/web/src/lib/session.ts#L39) | Unresolved argument of @tanstack/react-router#redirect |
+| 35 | `TQ-ROUTER-008` | [apps/web/src/lib/session.ts:39](https://github.com/awizai/nestjs-saas-start/blob/918ff382406536f16dc4f6a566a5cb961ec82694/apps/web/src/lib/session.ts#L39) | A condition decides whether @tanstack/react-router#redirect runs |
 | 36 | `ZOD-027` | [libs/contracts/src/strict.ts:26](https://github.com/awizai/nestjs-saas-start/blob/918ff382406536f16dc4f6a566a5cb961ec82694/libs/contracts/src/strict.ts#L26) | Unresolved argument of zod#z.object |
 
 </details>
@@ -183,7 +184,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/awizai/nestjs-saas-start.git

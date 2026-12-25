@@ -1,26 +1,26 @@
 # fiberplane/cloudflare-fullstack-agents-starter
 
-The scan reported no problems. 26 of the 224 checks stayed open.
+The scan reported no problems. 26 of the 223 checks stayed open.
 
 | | |
 |---|---|
 | Project | [fiberplane/cloudflare-fullstack-agents-starter](https://github.com/fiberplane/cloudflare-fullstack-agents-starter), "The Fiberplane Console" |
 | Commit | [`3cc21cb`](https://github.com/fiberplane/cloudflare-fullstack-agents-starter/tree/3cc21cb8597767986ca28b4b66e648f53052736a) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 112 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 224 checks. A check is one rule applied to one place in the code.
+Code Assist made 223 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
 | Passed | 167 | The code follows the rule |
 | Open | 26 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 31 | The rule does not concern this place or the installed version |
-| **Total** | **224** | |
+| Not applicable | 30 | The rule does not concern this place or the installed version |
+| **Total** | **223** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 26 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 24 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 2 | It is added in a way that the source does not show completely. |
 | **Total** | **26** | |
 
 <details>
@@ -43,7 +44,7 @@ The following table groups the open checks by the reason that Code Assist record
 | 1 | `BETTER-AUTH-004` | [worker/lib/auth/auth.ts:22](https://github.com/fiberplane/cloudflare-fullstack-agents-starter/blob/3cc21cb8597767986ca28b4b66e648f53052736a/worker/lib/auth/auth.ts#L22) | Cannot verify better-auth#betterAuth secret |
 | 2 | `REACT-013` | [app/lib/agent-state/use-agent-connection.ts:25](https://github.com/fiberplane/cloudflare-fullstack-agents-starter/blob/3cc21cb8597767986ca28b4b66e648f53052736a/app/lib/agent-state/use-agent-connection.ts#L25) | Unresolved argument of react#useSyncExternalStore |
 | 3 | `REACT-014` | [app/lib/agent-state/use-agent-connection.ts:25](https://github.com/fiberplane/cloudflare-fullstack-agents-starter/blob/3cc21cb8597767986ca28b4b66e648f53052736a/app/lib/agent-state/use-agent-connection.ts#L25) | Unresolved argument of react#useSyncExternalStore |
-| 4 | `REACT-DOM-001` | [app/main.tsx:89](https://github.com/fiberplane/cloudflare-fullstack-agents-starter/blob/3cc21cb8597767986ca28b4b66e648f53052736a/app/main.tsx#L89) | Unresolved argument of react-dom/client#default.createRoot |
+| 4 | `REACT-DOM-001` | [app/main.tsx:89](https://github.com/fiberplane/cloudflare-fullstack-agents-starter/blob/3cc21cb8597767986ca28b4b66e648f53052736a/app/main.tsx#L89) | A condition decides whether react-dom/client#default.createRoot runs |
 | 5 | `RHF-001` | [app/components/ui/form.tsx:37](https://github.com/fiberplane/cloudflare-fullstack-agents-starter/blob/3cc21cb8597767986ca28b4b66e648f53052736a/app/components/ui/form.tsx#L37) | Cannot verify react-hook-form#Controller render |
 | 6 | `RHF-010` | [app/components/ui/form.tsx:37](https://github.com/fiberplane/cloudflare-fullstack-agents-starter/blob/3cc21cb8597767986ca28b4b66e648f53052736a/app/components/ui/form.tsx#L37) | Cannot verify react-hook-form#Controller name |
 | 7 | `TQ-QUERY-001` | [app/lib/queries/personal-agents.ts:52](https://github.com/fiberplane/cloudflare-fullstack-agents-starter/blob/3cc21cb8597767986ca28b4b66e648f53052736a/app/lib/queries/personal-agents.ts#L52) | Unresolved argument of @tanstack/react-query#useQuery |
@@ -65,7 +66,7 @@ The following table groups the open checks by the reason that Code Assist record
 | 23 | `TQ-QUERY-019` | [app/lib/queries/personal-agents.ts:56](https://github.com/fiberplane/cloudflare-fullstack-agents-starter/blob/3cc21cb8597767986ca28b4b66e648f53052736a/app/lib/queries/personal-agents.ts#L56) | Cannot verify @tanstack/react-query#useQuery isDataEqual |
 | 24 | `TQ-ROUTER-004` | [app/main.tsx:27](https://github.com/fiberplane/cloudflare-fullstack-agents-starter/blob/3cc21cb8597767986ca28b4b66e648f53052736a/app/main.tsx#L27) | Cannot verify @tanstack/react-router#createRouter routeTree |
 | 25 | `TQ-ROUTER-005` | [app/main.tsx:80](https://github.com/fiberplane/cloudflare-fullstack-agents-starter/blob/3cc21cb8597767986ca28b4b66e648f53052736a/app/main.tsx#L80) | Cannot verify @tanstack/react-router#RouterProvider router |
-| 26 | `TQ-ROUTER-008` | [app/routes/\_authenticated.tsx:6](https://github.com/fiberplane/cloudflare-fullstack-agents-starter/blob/3cc21cb8597767986ca28b4b66e648f53052736a/app/routes/_authenticated.tsx#L6) | Unresolved argument of @tanstack/react-router#redirect |
+| 26 | `TQ-ROUTER-008` | [app/routes/\_authenticated.tsx:6](https://github.com/fiberplane/cloudflare-fullstack-agents-starter/blob/3cc21cb8597767986ca28b4b66e648f53052736a/app/routes/_authenticated.tsx#L6) | A condition decides whether @tanstack/react-router#redirect runs |
 
 </details>
 
@@ -79,7 +80,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `@testing-library/react` | 16.3.0 | 0 | 39 | 0 | 1 |
 | `@tanstack/react-query` | 5.90.6 | 0 | 20 | 17 | 0 |
 | `zod` | 4.1.12 | 0 | 29 | 0 | 0 |
-| `drizzle-orm` | 0.44.7 | 0 | 0 | 0 | 19 |
+| `drizzle-orm` | 0.44.7 | 0 | 0 | 0 | 18 |
 | `@tanstack/react-router` | 1.134.9 | 0 | 11 | 3 | 0 |
 | `better-auth` | 1.3.34 | 0 | 3 | 1 | 2 |
 | `vitest` | 3.2.4 | 0 | 0 | 0 | 4 |
@@ -90,10 +91,10 @@ The following table lists the libraries in this project that have a rule pack.
 | `react-dom` | 19.2.0 | 0 | 0 | 1 | 0 |
 | `tailwindcss` | 4.1.16 | 0 | 0 | 0 | 0 |
 | `vite` | 7.1.11 | 0 | 0 | 0 | 0 |
-| **Total** | | **0** | **167** | **26** | **31** |
+| **Total** | | **0** | **167** | **26** | **30** |
 
 <details>
-<summary>Results by rule (56 rules)</summary>
+<summary>Results by rule (55 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
@@ -105,7 +106,6 @@ The following table lists the libraries in this project that have a rule pack.
 | [`DRIZZLE-003`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sqlite-core/table.ts#L189-L199) | 0 | 0 | 0 | 6 |
 | [`DRIZZLE-012`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/query-promise.ts#L27-L34) | 0 | 0 | 0 | 9 |
 | [`DRIZZLE-018`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/insert.ts#L84-L90) | 0 | 0 | 0 | 3 |
-| [`DRIZZLE-019`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/dialect.ts#L140-L149) | 0 | 0 | 0 | 1 |
 | [`HONO-003`](https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/src/validator/validator.ts#L167-L174) | 0 | 0 | 0 | 2 |
 | [`REACT-003`](https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react/src/ReactMemo.js#L12-L29) | 0 | 1 | 0 | 0 |
 | [`REACT-005`](https://github.com/reactjs/react.dev/blob/3d9862bce9612a3aefb110d6e1f623e907e8bce2/src/content/reference/react/useContext.md#L35-L41) | 0 | 3 | 0 | 0 |
@@ -171,7 +171,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/fiberplane/cloudflare-fullstack-agents-starter.git

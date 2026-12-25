@@ -69,6 +69,8 @@ pg,PG-002,Passed,test/support/e2e-database.ts,58,
 pg,PG-003,Passed,package.json,1,
 pg,PG-005,Passed,test/support/e2e-database.ts,44,
 pg,PG-005,Passed,test/support/e2e-database.ts,58,
+pg,PG-006,Open,test/support/e2e-database.ts,44,Unresolved argument of pg#Pool
+pg,PG-006,Open,test/support/e2e-database.ts,58,Unresolved argument of pg#Pool
 pg,PG-008,Open,test/support/e2e-database.ts,44,Cannot verify pg#Pool text
 pg,PG-008,Open,test/support/e2e-database.ts,58,Cannot verify pg#Pool text
 pg,PG-009,Passed,test/support/e2e-database.ts,44,
@@ -1016,8 +1018,8 @@ supertest,SUPERTEST-009,Passed,test/modules/auth/change-password.e2e-suite.ts,14
 supertest,SUPERTEST-009,Passed,test/modules/auth/change-password.e2e-suite.ts,177,
 supertest,SUPERTEST-009,Passed,test/modules/auth/change-password.e2e-suite.ts,183,
 supertest,SUPERTEST-009,Passed,test/modules/auth/change-password.e2e-suite.ts,195,
-supertest,SUPERTEST-009,Open,test/modules/auth/change-password.e2e-suite.ts,227,Unresolved argument of supertest#default
-supertest,SUPERTEST-009,Open,test/modules/auth/change-password.e2e-suite.ts,231,Unresolved argument of supertest#default
+supertest,SUPERTEST-009,Open,test/modules/auth/change-password.e2e-suite.ts,227,A condition decides whether supertest#default runs
+supertest,SUPERTEST-009,Open,test/modules/auth/change-password.e2e-suite.ts,231,A condition decides whether supertest#default runs
 supertest,SUPERTEST-009,Passed,test/modules/auth/change-password.e2e-suite.ts,248,
 supertest,SUPERTEST-009,Passed,test/modules/auth/change-password.e2e-suite.ts,252,
 supertest,SUPERTEST-009,Passed,test/modules/auth/change-password.e2e-suite.ts,256,
@@ -1310,5 +1312,3 @@ zod,ZOD-056,Passed,src/modules/users/contracts/user.schema.ts,20,
 zod,ZOD-056,Passed,src/modules/users/contracts/user.schema.ts,21,
 zod,ZOD-056,Passed,test/support/e2e-request-validation.controller.ts,8,
 zod,ZOD-056,Passed,test/support/e2e-response-serialization.controller.ts,7,
-pg,PG-006,Failed,,,location withheld
-pg,PG-006,Failed,,,location withheld

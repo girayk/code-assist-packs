@@ -1,26 +1,26 @@
 # lukevella/rallly
 
-The scan reported no problems. 90 of the 2,810 checks stayed open.
+The scan reported no problems. 90 of the 2,809 checks stayed open.
 
 | | |
 |---|---|
 | Project | [lukevella/rallly](https://github.com/lukevella/rallly) |
 | Commit | [`93adfc8`](https://github.com/lukevella/rallly/tree/93adfc826bddc2ed1d06d5c76ee1676dd94e4b9c) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 1,443 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 2,810 checks. A check is one rule applied to one place in the code.
+Code Assist made 2,809 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
 | Passed | 2,412 | The code follows the rule |
 | Open | 90 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 308 | The rule does not concern this place or the installed version |
-| **Total** | **2,810** | |
+| Not applicable | 307 | The rule does not concern this place or the installed version |
+| **Total** | **2,809** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 90 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 48 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 42 | It is added in a way that the source does not show completely. |
 | **Total** | **90** | |
 
 <details>
@@ -47,66 +48,66 @@ The following table groups the open checks by the reason that Code Assist record
 | 5 | `AWS-S3-005` | [apps/web/src/app/api/storage/\[...key\]/route.ts:21](https://github.com/lukevella/rallly/blob/93adfc826bddc2ed1d06d5c76ee1676dd94e4b9c/apps/web/src/app/api/storage/%5B...key%5D/route.ts#L21) | Cannot verify @aws-sdk/client-s3#GetObjectCommand Key |
 | 6 | `AWS-S3-005` | [apps/web/src/app/api/storage/\[...key\]/route.ts:147](https://github.com/lukevella/rallly/blob/93adfc826bddc2ed1d06d5c76ee1676dd94e4b9c/apps/web/src/app/api/storage/%5B...key%5D/route.ts#L147) | Cannot verify @aws-sdk/client-s3#PutObjectCommand Key |
 | 7 | `AWS-S3-005` | [apps/web/src/lib/storage/asset-upload.ts:136](https://github.com/lukevella/rallly/blob/93adfc826bddc2ed1d06d5c76ee1676dd94e4b9c/apps/web/src/lib/storage/asset-upload.ts#L136) | Cannot verify @aws-sdk/client-s3#DeleteObjectCommand Key |
-| 8 | `DATEFNS-008` | [packages/ui/src/event-calendar/event-calendar-agenda-view.tsx:139](https://github.com/lukevella/rallly/blob/93adfc826bddc2ed1d06d5c76ee1676dd94e4b9c/packages/ui/src/event-calendar/event-calendar-agenda-view.tsx#L139) | Unresolved argument of date-fns#format |
-| 9 | `DATEFNS-008` | [packages/ui/src/event-calendar/event-calendar-agenda-view.tsx:142](https://github.com/lukevella/rallly/blob/93adfc826bddc2ed1d06d5c76ee1676dd94e4b9c/packages/ui/src/event-calendar/event-calendar-agenda-view.tsx#L142) | Unresolved argument of date-fns#format |
-| 10 | `DATEFNS-008` | [packages/ui/src/event-calendar/event-calendar-event.tsx:224](https://github.com/lukevella/rallly/blob/93adfc826bddc2ed1d06d5c76ee1676dd94e4b9c/packages/ui/src/event-calendar/event-calendar-event.tsx#L224) | Unresolved argument of date-fns#format |
-| 11 | `DATEFNS-008` | [packages/ui/src/event-calendar/event-calendar-event.tsx:261](https://github.com/lukevella/rallly/blob/93adfc826bddc2ed1d06d5c76ee1676dd94e4b9c/packages/ui/src/event-calendar/event-calendar-event.tsx#L261) | Unresolved argument of date-fns#format |
-| 12 | `DATEFNS-008` | [packages/ui/src/event-calendar/event-calendar-event.tsx:270](https://github.com/lukevella/rallly/blob/93adfc826bddc2ed1d06d5c76ee1676dd94e4b9c/packages/ui/src/event-calendar/event-calendar-event.tsx#L270) | Unresolved argument of date-fns#format |
+| 8 | `DATEFNS-008` | [packages/ui/src/event-calendar/event-calendar-agenda-view.tsx:139](https://github.com/lukevella/rallly/blob/93adfc826bddc2ed1d06d5c76ee1676dd94e4b9c/packages/ui/src/event-calendar/event-calendar-agenda-view.tsx#L139) | A condition decides whether date-fns#format runs |
+| 9 | `DATEFNS-008` | [packages/ui/src/event-calendar/event-calendar-agenda-view.tsx:142](https://github.com/lukevella/rallly/blob/93adfc826bddc2ed1d06d5c76ee1676dd94e4b9c/packages/ui/src/event-calendar/event-calendar-agenda-view.tsx#L142) | A condition decides whether date-fns#format runs |
+| 10 | `DATEFNS-008` | [packages/ui/src/event-calendar/event-calendar-event.tsx:224](https://github.com/lukevella/rallly/blob/93adfc826bddc2ed1d06d5c76ee1676dd94e4b9c/packages/ui/src/event-calendar/event-calendar-event.tsx#L224) | A condition decides whether date-fns#format runs |
+| 11 | `DATEFNS-008` | [packages/ui/src/event-calendar/event-calendar-event.tsx:261](https://github.com/lukevella/rallly/blob/93adfc826bddc2ed1d06d5c76ee1676dd94e4b9c/packages/ui/src/event-calendar/event-calendar-event.tsx#L261) | A condition decides whether date-fns#format runs |
+| 12 | `DATEFNS-008` | [packages/ui/src/event-calendar/event-calendar-event.tsx:270](https://github.com/lukevella/rallly/blob/93adfc826bddc2ed1d06d5c76ee1676dd94e4b9c/packages/ui/src/event-calendar/event-calendar-event.tsx#L270) | A condition decides whether date-fns#format runs |
 | 13 | `DATEFNS-008` | [packages/ui/src/event-calendar/event-calendar-i18n.tsx:183](https://github.com/lukevella/rallly/blob/93adfc826bddc2ed1d06d5c76ee1676dd94e4b9c/packages/ui/src/event-calendar/event-calendar-i18n.tsx#L183) | Unresolved argument of date-fns#format |
 | 14 | `DATEFNS-008` | [packages/ui/src/event-calendar/event-calendar-i18n.tsx:186](https://github.com/lukevella/rallly/blob/93adfc826bddc2ed1d06d5c76ee1676dd94e4b9c/packages/ui/src/event-calendar/event-calendar-i18n.tsx#L186) | Unresolved argument of date-fns#format |
 | 15 | `DATEFNS-008` | [packages/ui/src/event-calendar/event-calendar-i18n.tsx:193](https://github.com/lukevella/rallly/blob/93adfc826bddc2ed1d06d5c76ee1676dd94e4b9c/packages/ui/src/event-calendar/event-calendar-i18n.tsx#L193) | Unresolved argument of date-fns#format |
-| 16 | `DATEFNS-008` | [packages/ui/src/event-calendar/event-calendar-i18n.tsx:196](https://github.com/lukevella/rallly/blob/93adfc826bddc2ed1d06d5c76ee1676dd94e4b9c/packages/ui/src/event-calendar/event-calendar-i18n.tsx#L196) | Unresolved argument of date-fns#format |
-| 17 | `DATEFNS-008` | [packages/ui/src/event-calendar/event-calendar-i18n.tsx:199](https://github.com/lukevella/rallly/blob/93adfc826bddc2ed1d06d5c76ee1676dd94e4b9c/packages/ui/src/event-calendar/event-calendar-i18n.tsx#L199) | Unresolved argument of date-fns#format |
-| 18 | `DATEFNS-008` | [packages/ui/src/event-calendar/event-calendar-i18n.tsx:205](https://github.com/lukevella/rallly/blob/93adfc826bddc2ed1d06d5c76ee1676dd94e4b9c/packages/ui/src/event-calendar/event-calendar-i18n.tsx#L205) | Unresolved argument of date-fns#format |
-| 19 | `DATEFNS-008` | [packages/ui/src/event-calendar/event-calendar-i18n.tsx:205](https://github.com/lukevella/rallly/blob/93adfc826bddc2ed1d06d5c76ee1676dd94e4b9c/packages/ui/src/event-calendar/event-calendar-i18n.tsx#L205) | Unresolved argument of date-fns#format |
-| 20 | `DATEFNS-008` | [packages/ui/src/event-calendar/event-calendar-i18n.tsx:208](https://github.com/lukevella/rallly/blob/93adfc826bddc2ed1d06d5c76ee1676dd94e4b9c/packages/ui/src/event-calendar/event-calendar-i18n.tsx#L208) | Unresolved argument of date-fns#format |
-| 21 | `DATEFNS-008` | [packages/ui/src/event-calendar/event-calendar-i18n.tsx:208](https://github.com/lukevella/rallly/blob/93adfc826bddc2ed1d06d5c76ee1676dd94e4b9c/packages/ui/src/event-calendar/event-calendar-i18n.tsx#L208) | Unresolved argument of date-fns#format |
+| 16 | `DATEFNS-008` | [packages/ui/src/event-calendar/event-calendar-i18n.tsx:196](https://github.com/lukevella/rallly/blob/93adfc826bddc2ed1d06d5c76ee1676dd94e4b9c/packages/ui/src/event-calendar/event-calendar-i18n.tsx#L196) | A condition decides whether date-fns#format runs |
+| 17 | `DATEFNS-008` | [packages/ui/src/event-calendar/event-calendar-i18n.tsx:199](https://github.com/lukevella/rallly/blob/93adfc826bddc2ed1d06d5c76ee1676dd94e4b9c/packages/ui/src/event-calendar/event-calendar-i18n.tsx#L199) | A condition decides whether date-fns#format runs |
+| 18 | `DATEFNS-008` | [packages/ui/src/event-calendar/event-calendar-i18n.tsx:205](https://github.com/lukevella/rallly/blob/93adfc826bddc2ed1d06d5c76ee1676dd94e4b9c/packages/ui/src/event-calendar/event-calendar-i18n.tsx#L205) | A condition decides whether date-fns#format runs |
+| 19 | `DATEFNS-008` | [packages/ui/src/event-calendar/event-calendar-i18n.tsx:205](https://github.com/lukevella/rallly/blob/93adfc826bddc2ed1d06d5c76ee1676dd94e4b9c/packages/ui/src/event-calendar/event-calendar-i18n.tsx#L205) | A condition decides whether date-fns#format runs |
+| 20 | `DATEFNS-008` | [packages/ui/src/event-calendar/event-calendar-i18n.tsx:208](https://github.com/lukevella/rallly/blob/93adfc826bddc2ed1d06d5c76ee1676dd94e4b9c/packages/ui/src/event-calendar/event-calendar-i18n.tsx#L208) | A condition decides whether date-fns#format runs |
+| 21 | `DATEFNS-008` | [packages/ui/src/event-calendar/event-calendar-i18n.tsx:208](https://github.com/lukevella/rallly/blob/93adfc826bddc2ed1d06d5c76ee1676dd94e4b9c/packages/ui/src/event-calendar/event-calendar-i18n.tsx#L208) | A condition decides whether date-fns#format runs |
 | 22 | `DATEFNS-008` | [packages/ui/src/event-calendar/event-calendar-i18n.tsx:210](https://github.com/lukevella/rallly/blob/93adfc826bddc2ed1d06d5c76ee1676dd94e4b9c/packages/ui/src/event-calendar/event-calendar-i18n.tsx#L210) | Unresolved argument of date-fns#format |
 | 23 | `DATEFNS-008` | [packages/ui/src/event-calendar/event-calendar-i18n.tsx:210](https://github.com/lukevella/rallly/blob/93adfc826bddc2ed1d06d5c76ee1676dd94e4b9c/packages/ui/src/event-calendar/event-calendar-i18n.tsx#L210) | Unresolved argument of date-fns#format |
-| 24 | `DATEFNS-008` | [packages/ui/src/event-calendar/event-calendar-i18n.tsx:217](https://github.com/lukevella/rallly/blob/93adfc826bddc2ed1d06d5c76ee1676dd94e4b9c/packages/ui/src/event-calendar/event-calendar-i18n.tsx#L217) | Unresolved argument of date-fns#format |
-| 25 | `DATEFNS-008` | [packages/ui/src/event-calendar/event-calendar-i18n.tsx:217](https://github.com/lukevella/rallly/blob/93adfc826bddc2ed1d06d5c76ee1676dd94e4b9c/packages/ui/src/event-calendar/event-calendar-i18n.tsx#L217) | Unresolved argument of date-fns#format |
+| 24 | `DATEFNS-008` | [packages/ui/src/event-calendar/event-calendar-i18n.tsx:217](https://github.com/lukevella/rallly/blob/93adfc826bddc2ed1d06d5c76ee1676dd94e4b9c/packages/ui/src/event-calendar/event-calendar-i18n.tsx#L217) | A condition decides whether date-fns#format runs |
+| 25 | `DATEFNS-008` | [packages/ui/src/event-calendar/event-calendar-i18n.tsx:217](https://github.com/lukevella/rallly/blob/93adfc826bddc2ed1d06d5c76ee1676dd94e4b9c/packages/ui/src/event-calendar/event-calendar-i18n.tsx#L217) | A condition decides whether date-fns#format runs |
 | 26 | `DATEFNS-008` | [packages/ui/src/event-calendar/event-calendar-i18n.tsx:219](https://github.com/lukevella/rallly/blob/93adfc826bddc2ed1d06d5c76ee1676dd94e4b9c/packages/ui/src/event-calendar/event-calendar-i18n.tsx#L219) | Unresolved argument of date-fns#format |
 | 27 | `DATEFNS-008` | [packages/ui/src/event-calendar/event-calendar-i18n.tsx:219](https://github.com/lukevella/rallly/blob/93adfc826bddc2ed1d06d5c76ee1676dd94e4b9c/packages/ui/src/event-calendar/event-calendar-i18n.tsx#L219) | Unresolved argument of date-fns#format |
 | 28 | `DATEFNS-008` | [packages/ui/src/event-calendar/event-calendar-i18n.tsx:223](https://github.com/lukevella/rallly/blob/93adfc826bddc2ed1d06d5c76ee1676dd94e4b9c/packages/ui/src/event-calendar/event-calendar-i18n.tsx#L223) | Unresolved argument of date-fns#format |
 | 29 | `DATEFNS-008` | [packages/ui/src/event-calendar/event-calendar-i18n.tsx:223](https://github.com/lukevella/rallly/blob/93adfc826bddc2ed1d06d5c76ee1676dd94e4b9c/packages/ui/src/event-calendar/event-calendar-i18n.tsx#L223) | Unresolved argument of date-fns#format |
-| 30 | `DATEFNS-008` | [packages/ui/src/event-calendar/event-calendar-month-view.tsx:210](https://github.com/lukevella/rallly/blob/93adfc826bddc2ed1d06d5c76ee1676dd94e4b9c/packages/ui/src/event-calendar/event-calendar-month-view.tsx#L210) | Unresolved argument of date-fns#format |
-| 31 | `DATEFNS-008` | [packages/ui/src/event-calendar/event-calendar-month-view.tsx:217](https://github.com/lukevella/rallly/blob/93adfc826bddc2ed1d06d5c76ee1676dd94e4b9c/packages/ui/src/event-calendar/event-calendar-month-view.tsx#L217) | Unresolved argument of date-fns#format |
+| 30 | `DATEFNS-008` | [packages/ui/src/event-calendar/event-calendar-month-view.tsx:210](https://github.com/lukevella/rallly/blob/93adfc826bddc2ed1d06d5c76ee1676dd94e4b9c/packages/ui/src/event-calendar/event-calendar-month-view.tsx#L210) | A condition decides whether date-fns#format runs |
+| 31 | `DATEFNS-008` | [packages/ui/src/event-calendar/event-calendar-month-view.tsx:217](https://github.com/lukevella/rallly/blob/93adfc826bddc2ed1d06d5c76ee1676dd94e4b9c/packages/ui/src/event-calendar/event-calendar-month-view.tsx#L217) | A condition decides whether date-fns#format runs |
 | 32 | `DATEFNS-008` | [packages/ui/src/event-calendar/event-calendar-month-view.tsx:901](https://github.com/lukevella/rallly/blob/93adfc826bddc2ed1d06d5c76ee1676dd94e4b9c/packages/ui/src/event-calendar/event-calendar-month-view.tsx#L901) | Unresolved argument of date-fns#format |
 | 33 | `DATEFNS-008` | [packages/ui/src/event-calendar/event-calendar-month-view.tsx:936](https://github.com/lukevella/rallly/blob/93adfc826bddc2ed1d06d5c76ee1676dd94e4b9c/packages/ui/src/event-calendar/event-calendar-month-view.tsx#L936) | Unresolved argument of date-fns#format |
 | 34 | `DATEFNS-008` | [packages/ui/src/event-calendar/event-calendar-month-view.tsx:1109](https://github.com/lukevella/rallly/blob/93adfc826bddc2ed1d06d5c76ee1676dd94e4b9c/packages/ui/src/event-calendar/event-calendar-month-view.tsx#L1109) | Unresolved argument of date-fns#format |
 | 35 | `DATEFNS-008` | [packages/ui/src/event-calendar/event-calendar-nav.tsx:133](https://github.com/lukevella/rallly/blob/93adfc826bddc2ed1d06d5c76ee1676dd94e4b9c/packages/ui/src/event-calendar/event-calendar-nav.tsx#L133) | Unresolved argument of date-fns#format |
-| 36 | `DATEFNS-008` | [packages/ui/src/event-calendar/event-calendar-time-grid.tsx:372](https://github.com/lukevella/rallly/blob/93adfc826bddc2ed1d06d5c76ee1676dd94e4b9c/packages/ui/src/event-calendar/event-calendar-time-grid.tsx#L372) | Unresolved argument of date-fns#format |
-| 37 | `DATEFNS-008` | [packages/ui/src/event-calendar/event-calendar-time-grid.tsx:804](https://github.com/lukevella/rallly/blob/93adfc826bddc2ed1d06d5c76ee1676dd94e4b9c/packages/ui/src/event-calendar/event-calendar-time-grid.tsx#L804) | Unresolved argument of date-fns#format |
+| 36 | `DATEFNS-008` | [packages/ui/src/event-calendar/event-calendar-time-grid.tsx:372](https://github.com/lukevella/rallly/blob/93adfc826bddc2ed1d06d5c76ee1676dd94e4b9c/packages/ui/src/event-calendar/event-calendar-time-grid.tsx#L372) | A condition decides whether date-fns#format runs |
+| 37 | `DATEFNS-008` | [packages/ui/src/event-calendar/event-calendar-time-grid.tsx:804](https://github.com/lukevella/rallly/blob/93adfc826bddc2ed1d06d5c76ee1676dd94e4b9c/packages/ui/src/event-calendar/event-calendar-time-grid.tsx#L804) | A condition decides whether date-fns#format runs |
 | 38 | `DATEFNS-008` | [packages/ui/src/event-calendar/event-calendar-time-grid.tsx:1013](https://github.com/lukevella/rallly/blob/93adfc826bddc2ed1d06d5c76ee1676dd94e4b9c/packages/ui/src/event-calendar/event-calendar-time-grid.tsx#L1013) | Unresolved argument of date-fns#format |
-| 39 | `DATEFNS-010` | [packages/ui/src/event-calendar/event-calendar-dnd.tsx:380](https://github.com/lukevella/rallly/blob/93adfc826bddc2ed1d06d5c76ee1676dd94e4b9c/packages/ui/src/event-calendar/event-calendar-dnd.tsx#L380) | Unresolved argument of date-fns#addDays |
-| 40 | `DATEFNS-010` | [packages/ui/src/event-calendar/event-calendar-dnd.tsx:424](https://github.com/lukevella/rallly/blob/93adfc826bddc2ed1d06d5c76ee1676dd94e4b9c/packages/ui/src/event-calendar/event-calendar-dnd.tsx#L424) | Unresolved argument of date-fns#addDays |
-| 41 | `DATEFNS-010` | [packages/ui/src/event-calendar/event-calendar-dnd.tsx:440](https://github.com/lukevella/rallly/blob/93adfc826bddc2ed1d06d5c76ee1676dd94e4b9c/packages/ui/src/event-calendar/event-calendar-dnd.tsx#L440) | Unresolved argument of date-fns#addDays |
-| 42 | `DATEFNS-010` | [packages/ui/src/event-calendar/event-calendar-dnd.tsx:467](https://github.com/lukevella/rallly/blob/93adfc826bddc2ed1d06d5c76ee1676dd94e4b9c/packages/ui/src/event-calendar/event-calendar-dnd.tsx#L467) | Unresolved argument of date-fns#addDays |
-| 43 | `DATEFNS-010` | [packages/ui/src/event-calendar/event-calendar-dnd.tsx:468](https://github.com/lukevella/rallly/blob/93adfc826bddc2ed1d06d5c76ee1676dd94e4b9c/packages/ui/src/event-calendar/event-calendar-dnd.tsx#L468) | Unresolved argument of date-fns#addDays |
-| 44 | `DATEFNS-010` | [packages/ui/src/event-calendar/event-calendar-lib.tsx:87](https://github.com/lukevella/rallly/blob/93adfc826bddc2ed1d06d5c76ee1676dd94e4b9c/packages/ui/src/event-calendar/event-calendar-lib.tsx#L87) | Unresolved argument of date-fns#addDays |
-| 45 | `DATEFNS-010` | [packages/ui/src/event-calendar/event-calendar-lib.tsx:89](https://github.com/lukevella/rallly/blob/93adfc826bddc2ed1d06d5c76ee1676dd94e4b9c/packages/ui/src/event-calendar/event-calendar-lib.tsx#L89) | Unresolved argument of date-fns#addDays |
+| 39 | `DATEFNS-010` | [packages/ui/src/event-calendar/event-calendar-dnd.tsx:380](https://github.com/lukevella/rallly/blob/93adfc826bddc2ed1d06d5c76ee1676dd94e4b9c/packages/ui/src/event-calendar/event-calendar-dnd.tsx#L380) | A condition decides whether date-fns#addDays runs |
+| 40 | `DATEFNS-010` | [packages/ui/src/event-calendar/event-calendar-dnd.tsx:424](https://github.com/lukevella/rallly/blob/93adfc826bddc2ed1d06d5c76ee1676dd94e4b9c/packages/ui/src/event-calendar/event-calendar-dnd.tsx#L424) | A condition decides whether date-fns#addDays runs |
+| 41 | `DATEFNS-010` | [packages/ui/src/event-calendar/event-calendar-dnd.tsx:440](https://github.com/lukevella/rallly/blob/93adfc826bddc2ed1d06d5c76ee1676dd94e4b9c/packages/ui/src/event-calendar/event-calendar-dnd.tsx#L440) | A condition decides whether date-fns#addDays runs |
+| 42 | `DATEFNS-010` | [packages/ui/src/event-calendar/event-calendar-dnd.tsx:467](https://github.com/lukevella/rallly/blob/93adfc826bddc2ed1d06d5c76ee1676dd94e4b9c/packages/ui/src/event-calendar/event-calendar-dnd.tsx#L467) | A condition decides whether date-fns#addDays runs |
+| 43 | `DATEFNS-010` | [packages/ui/src/event-calendar/event-calendar-dnd.tsx:468](https://github.com/lukevella/rallly/blob/93adfc826bddc2ed1d06d5c76ee1676dd94e4b9c/packages/ui/src/event-calendar/event-calendar-dnd.tsx#L468) | A condition decides whether date-fns#addDays runs |
+| 44 | `DATEFNS-010` | [packages/ui/src/event-calendar/event-calendar-lib.tsx:87](https://github.com/lukevella/rallly/blob/93adfc826bddc2ed1d06d5c76ee1676dd94e4b9c/packages/ui/src/event-calendar/event-calendar-lib.tsx#L87) | A condition decides whether date-fns#addDays runs |
+| 45 | `DATEFNS-010` | [packages/ui/src/event-calendar/event-calendar-lib.tsx:89](https://github.com/lukevella/rallly/blob/93adfc826bddc2ed1d06d5c76ee1676dd94e4b9c/packages/ui/src/event-calendar/event-calendar-lib.tsx#L89) | A condition decides whether date-fns#addDays runs |
 | 46 | `DATEFNS-010` | [packages/ui/src/event-calendar/event-calendar-lib.tsx:112](https://github.com/lukevella/rallly/blob/93adfc826bddc2ed1d06d5c76ee1676dd94e4b9c/packages/ui/src/event-calendar/event-calendar-lib.tsx#L112) | Unresolved argument of date-fns#addDays |
 | 47 | `DATEFNS-010` | [packages/ui/src/event-calendar/event-calendar-lib.tsx:118](https://github.com/lukevella/rallly/blob/93adfc826bddc2ed1d06d5c76ee1676dd94e4b9c/packages/ui/src/event-calendar/event-calendar-lib.tsx#L118) | Unresolved argument of date-fns#addDays |
 | 48 | `DATEFNS-010` | [packages/ui/src/event-calendar/event-calendar-lib.tsx:132](https://github.com/lukevella/rallly/blob/93adfc826bddc2ed1d06d5c76ee1676dd94e4b9c/packages/ui/src/event-calendar/event-calendar-lib.tsx#L132) | Unresolved argument of date-fns#addDays |
 | 49 | `DATEFNS-010` | [packages/ui/src/event-calendar/event-calendar-lib.tsx:134](https://github.com/lukevella/rallly/blob/93adfc826bddc2ed1d06d5c76ee1676dd94e4b9c/packages/ui/src/event-calendar/event-calendar-lib.tsx#L134) | Unresolved argument of date-fns#addDays |
 | 50 | `DATEFNS-010` | [packages/ui/src/event-calendar/event-calendar-lib.tsx:135](https://github.com/lukevella/rallly/blob/93adfc826bddc2ed1d06d5c76ee1676dd94e4b9c/packages/ui/src/event-calendar/event-calendar-lib.tsx#L135) | Unresolved argument of date-fns#addDays |
 | 51 | `DATEFNS-010` | [packages/ui/src/event-calendar/event-calendar-nav.tsx:521](https://github.com/lukevella/rallly/blob/93adfc826bddc2ed1d06d5c76ee1676dd94e4b9c/packages/ui/src/event-calendar/event-calendar-nav.tsx#L521) | Unresolved argument of date-fns#addDays |
-| 52 | `DATEFNS-010` | [packages/ui/src/event-calendar/event-calendar-recurrence.tsx:307](https://github.com/lukevella/rallly/blob/93adfc826bddc2ed1d06d5c76ee1676dd94e4b9c/packages/ui/src/event-calendar/event-calendar-recurrence.tsx#L307) | Unresolved argument of date-fns#addDays |
-| 53 | `DATEFNS-010` | [packages/ui/src/event-calendar/event-calendar-recurrence.tsx:314](https://github.com/lukevella/rallly/blob/93adfc826bddc2ed1d06d5c76ee1676dd94e4b9c/packages/ui/src/event-calendar/event-calendar-recurrence.tsx#L314) | Unresolved argument of date-fns#addDays |
-| 54 | `DATEFNS-010` | [packages/ui/src/event-calendar/event-calendar-recurrence.tsx:342](https://github.com/lukevella/rallly/blob/93adfc826bddc2ed1d06d5c76ee1676dd94e4b9c/packages/ui/src/event-calendar/event-calendar-recurrence.tsx#L342) | Unresolved argument of date-fns#addDays |
-| 55 | `DATEFNS-010` | [packages/ui/src/event-calendar/event-calendar-recurrence.tsx:346](https://github.com/lukevella/rallly/blob/93adfc826bddc2ed1d06d5c76ee1676dd94e4b9c/packages/ui/src/event-calendar/event-calendar-recurrence.tsx#L346) | Unresolved argument of date-fns#addDays |
+| 52 | `DATEFNS-010` | [packages/ui/src/event-calendar/event-calendar-recurrence.tsx:307](https://github.com/lukevella/rallly/blob/93adfc826bddc2ed1d06d5c76ee1676dd94e4b9c/packages/ui/src/event-calendar/event-calendar-recurrence.tsx#L307) | A condition decides whether date-fns#addDays runs |
+| 53 | `DATEFNS-010` | [packages/ui/src/event-calendar/event-calendar-recurrence.tsx:314](https://github.com/lukevella/rallly/blob/93adfc826bddc2ed1d06d5c76ee1676dd94e4b9c/packages/ui/src/event-calendar/event-calendar-recurrence.tsx#L314) | A condition decides whether date-fns#addDays runs |
+| 54 | `DATEFNS-010` | [packages/ui/src/event-calendar/event-calendar-recurrence.tsx:342](https://github.com/lukevella/rallly/blob/93adfc826bddc2ed1d06d5c76ee1676dd94e4b9c/packages/ui/src/event-calendar/event-calendar-recurrence.tsx#L342) | A condition decides whether date-fns#addDays runs |
+| 55 | `DATEFNS-010` | [packages/ui/src/event-calendar/event-calendar-recurrence.tsx:346](https://github.com/lukevella/rallly/blob/93adfc826bddc2ed1d06d5c76ee1676dd94e4b9c/packages/ui/src/event-calendar/event-calendar-recurrence.tsx#L346) | A condition decides whether date-fns#addDays runs |
 | 56 | `NODEMAILER-004` | [packages/emails/src/transport.ts:20](https://github.com/lukevella/rallly/blob/93adfc826bddc2ed1d06d5c76ee1676dd94e4b9c/packages/emails/src/transport.ts#L20) | Cannot verify nodemailer#createTransport SES.sesClient |
 | 57 | `NODEMAILER-009` | [packages/emails/src/transport.ts:63](https://github.com/lukevella/rallly/blob/93adfc826bddc2ed1d06d5c76ee1676dd94e4b9c/packages/emails/src/transport.ts#L63) | Cannot verify nodemailer#createTransport secure |
 | 58 | `PINO-003` | [packages/logger/src/index.ts:17](https://github.com/lukevella/rallly/blob/93adfc826bddc2ed1d06d5c76ee1676dd94e4b9c/packages/logger/src/index.ts#L17) | Cannot verify pino#default transport |
 | 59 | `PINO-011` | [packages/logger/src/index.ts:17](https://github.com/lukevella/rallly/blob/93adfc826bddc2ed1d06d5c76ee1676dd94e4b9c/packages/logger/src/index.ts#L17) | Cannot verify pino#default redact.paths |
-| 60 | `PRISMA-011` | [packages/database/src/client.ts:13](https://github.com/lukevella/rallly/blob/93adfc826bddc2ed1d06d5c76ee1676dd94e4b9c/packages/database/src/client.ts#L13) | Unresolved argument of @prisma/client#PrismaClient |
-| 61 | `PRISMA-012` | [packages/database/src/client.ts:13](https://github.com/lukevella/rallly/blob/93adfc826bddc2ed1d06d5c76ee1676dd94e4b9c/packages/database/src/client.ts#L13) | Cannot verify @prisma/client#PrismaClient datasourceUrl, datasources |
-| 62 | `PRISMA-015` | [packages/database/src/client.ts:13](https://github.com/lukevella/rallly/blob/93adfc826bddc2ed1d06d5c76ee1676dd94e4b9c/packages/database/src/client.ts#L13) | Cannot verify @prisma/client#PrismaClient errorFormat, adapter, accelerateUrl, log, transactionOptions, omit, comments, queryPlanCacheMaxSize, __internal |
-| 63 | `PRISMA-016` | [packages/database/src/client.ts:13](https://github.com/lukevella/rallly/blob/93adfc826bddc2ed1d06d5c76ee1676dd94e4b9c/packages/database/src/client.ts#L13) | Cannot verify @prisma/client#PrismaClient comments |
-| 64 | `PRISMA-017` | [packages/database/src/client.ts:13](https://github.com/lukevella/rallly/blob/93adfc826bddc2ed1d06d5c76ee1676dd94e4b9c/packages/database/src/client.ts#L13) | Cannot verify @prisma/client#PrismaClient queryPlanCacheMaxSize |
-| 65 | `PRISMA-018` | [packages/database/src/client.ts:13](https://github.com/lukevella/rallly/blob/93adfc826bddc2ed1d06d5c76ee1676dd94e4b9c/packages/database/src/client.ts#L13) | Cannot verify @prisma/client#PrismaClient accelerateUrl |
-| 66 | `PRISMA-019` | [packages/database/src/client.ts:13](https://github.com/lukevella/rallly/blob/93adfc826bddc2ed1d06d5c76ee1676dd94e4b9c/packages/database/src/client.ts#L13) | Cannot verify @prisma/client#PrismaClient omit |
-| 67 | `REACT-002` | [apps/landing/src/components/home/faq.tsx:52](https://github.com/lukevella/rallly/blob/93adfc826bddc2ed1d06d5c76ee1676dd94e4b9c/apps/landing/src/components/home/faq.tsx#L52) | Unresolved argument of react#cloneElement |
+| 60 | `PRISMA-011` | [packages/database/src/client.ts:13](https://github.com/lukevella/rallly/blob/93adfc826bddc2ed1d06d5c76ee1676dd94e4b9c/packages/database/src/client.ts#L13) | A condition decides whether @prisma/client#PrismaClient runs |
+| 61 | `PRISMA-012` | [packages/database/src/client.ts:13](https://github.com/lukevella/rallly/blob/93adfc826bddc2ed1d06d5c76ee1676dd94e4b9c/packages/database/src/client.ts#L13) | A condition decides whether @prisma/client#PrismaClient runs |
+| 62 | `PRISMA-015` | [packages/database/src/client.ts:13](https://github.com/lukevella/rallly/blob/93adfc826bddc2ed1d06d5c76ee1676dd94e4b9c/packages/database/src/client.ts#L13) | A condition decides whether @prisma/client#PrismaClient runs |
+| 63 | `PRISMA-016` | [packages/database/src/client.ts:13](https://github.com/lukevella/rallly/blob/93adfc826bddc2ed1d06d5c76ee1676dd94e4b9c/packages/database/src/client.ts#L13) | A condition decides whether @prisma/client#PrismaClient runs |
+| 64 | `PRISMA-017` | [packages/database/src/client.ts:13](https://github.com/lukevella/rallly/blob/93adfc826bddc2ed1d06d5c76ee1676dd94e4b9c/packages/database/src/client.ts#L13) | A condition decides whether @prisma/client#PrismaClient runs |
+| 65 | `PRISMA-018` | [packages/database/src/client.ts:13](https://github.com/lukevella/rallly/blob/93adfc826bddc2ed1d06d5c76ee1676dd94e4b9c/packages/database/src/client.ts#L13) | A condition decides whether @prisma/client#PrismaClient runs |
+| 66 | `PRISMA-019` | [packages/database/src/client.ts:13](https://github.com/lukevella/rallly/blob/93adfc826bddc2ed1d06d5c76ee1676dd94e4b9c/packages/database/src/client.ts#L13) | A condition decides whether @prisma/client#PrismaClient runs |
+| 67 | `REACT-002` | [apps/landing/src/components/home/faq.tsx:52](https://github.com/lukevella/rallly/blob/93adfc826bddc2ed1d06d5c76ee1676dd94e4b9c/apps/landing/src/components/home/faq.tsx#L52) | A condition decides whether react#cloneElement runs |
 | 68 | `REACT-005` | [apps/web/src/features/poll/client.tsx:63](https://github.com/lukevella/rallly/blob/93adfc826bddc2ed1d06d5c76ee1676dd94e4b9c/apps/web/src/features/poll/client.tsx#L63) | Unresolved argument of react#default.useContext |
 | 69 | `REACT-013` | [packages/ui/src/event-calendar/event-calendar.tsx:895](https://github.com/lukevella/rallly/blob/93adfc826bddc2ed1d06d5c76ee1676dd94e4b9c/packages/ui/src/event-calendar/event-calendar.tsx#L895) | Unresolved argument of react#useSyncExternalStore |
 | 70 | `REACT-013` | [packages/ui/src/event-calendar/event-calendar.tsx:1151](https://github.com/lukevella/rallly/blob/93adfc826bddc2ed1d06d5c76ee1676dd94e4b9c/packages/ui/src/event-calendar/event-calendar.tsx#L1151) | Unresolved argument of react#useSyncExternalStore |
@@ -122,12 +123,12 @@ The following table groups the open checks by the reason that Code Assist record
 | 80 | `TLR-014` | [apps/web/src/test/test-utils.tsx:52](https://github.com/lukevella/rallly/blob/93adfc826bddc2ed1d06d5c76ee1676dd94e4b9c/apps/web/src/test/test-utils.tsx#L52) | Cannot verify @testing-library/react#render container, baseElement, legacyRoot, onCaughtError, onUncaughtError, onRecoverableError, queries, hydrate, wrapper, r |
 | 81 | `TQ-QUERY-002` | [apps/web/src/lib/query-provider.tsx:94](https://github.com/lukevella/rallly/blob/93adfc826bddc2ed1d06d5c76ee1676dd94e4b9c/apps/web/src/lib/query-provider.tsx#L94) | Cannot verify @tanstack/react-query#QueryClientProvider client |
 | 82 | `TRPC-009` | [apps/web/src/trpc/init.ts:6](https://github.com/lukevella/rallly/blob/93adfc826bddc2ed1d06d5c76ee1676dd94e4b9c/apps/web/src/trpc/init.ts#L6) | Cannot verify @trpc/server#initTRPC.context transformer |
-| 83 | `TRPC-010` | [apps/web/src/trpc/routers/event-types.ts:8](https://github.com/lukevella/rallly/blob/93adfc826bddc2ed1d06d5c76ee1676dd94e4b9c/apps/web/src/trpc/routers/event-types.ts#L8) | Cannot verify @trpc/server#TRPCError code |
-| 84 | `TRPC-010` | [apps/web/src/trpc/trpc.ts:103](https://github.com/lukevella/rallly/blob/93adfc826bddc2ed1d06d5c76ee1676dd94e4b9c/apps/web/src/trpc/trpc.ts#L103) | Cannot verify @trpc/server#TRPCError code |
-| 85 | `TRPC-011` | [apps/web/src/trpc/routers/event-types.ts:8](https://github.com/lukevella/rallly/blob/93adfc826bddc2ed1d06d5c76ee1676dd94e4b9c/apps/web/src/trpc/routers/event-types.ts#L8) | Cannot verify @trpc/server#TRPCError code |
-| 86 | `TRPC-011` | [apps/web/src/trpc/trpc.ts:103](https://github.com/lukevella/rallly/blob/93adfc826bddc2ed1d06d5c76ee1676dd94e4b9c/apps/web/src/trpc/trpc.ts#L103) | Cannot verify @trpc/server#TRPCError code |
-| 87 | `TRPC-012` | [apps/web/src/trpc/routers/event-types.ts:8](https://github.com/lukevella/rallly/blob/93adfc826bddc2ed1d06d5c76ee1676dd94e4b9c/apps/web/src/trpc/routers/event-types.ts#L8) | Unresolved argument of @trpc/server#TRPCError |
-| 88 | `TRPC-012` | [apps/web/src/trpc/trpc.ts:103](https://github.com/lukevella/rallly/blob/93adfc826bddc2ed1d06d5c76ee1676dd94e4b9c/apps/web/src/trpc/trpc.ts#L103) | Unresolved argument of @trpc/server#TRPCError |
+| 83 | `TRPC-010` | [apps/web/src/trpc/routers/event-types.ts:8](https://github.com/lukevella/rallly/blob/93adfc826bddc2ed1d06d5c76ee1676dd94e4b9c/apps/web/src/trpc/routers/event-types.ts#L8) | A condition decides whether @trpc/server#TRPCError runs |
+| 84 | `TRPC-010` | [apps/web/src/trpc/trpc.ts:103](https://github.com/lukevella/rallly/blob/93adfc826bddc2ed1d06d5c76ee1676dd94e4b9c/apps/web/src/trpc/trpc.ts#L103) | A condition decides whether @trpc/server#TRPCError runs |
+| 85 | `TRPC-011` | [apps/web/src/trpc/routers/event-types.ts:8](https://github.com/lukevella/rallly/blob/93adfc826bddc2ed1d06d5c76ee1676dd94e4b9c/apps/web/src/trpc/routers/event-types.ts#L8) | A condition decides whether @trpc/server#TRPCError runs |
+| 86 | `TRPC-011` | [apps/web/src/trpc/trpc.ts:103](https://github.com/lukevella/rallly/blob/93adfc826bddc2ed1d06d5c76ee1676dd94e4b9c/apps/web/src/trpc/trpc.ts#L103) | A condition decides whether @trpc/server#TRPCError runs |
+| 87 | `TRPC-012` | [apps/web/src/trpc/routers/event-types.ts:8](https://github.com/lukevella/rallly/blob/93adfc826bddc2ed1d06d5c76ee1676dd94e4b9c/apps/web/src/trpc/routers/event-types.ts#L8) | A condition decides whether @trpc/server#TRPCError runs |
+| 88 | `TRPC-012` | [apps/web/src/trpc/trpc.ts:103](https://github.com/lukevella/rallly/blob/93adfc826bddc2ed1d06d5c76ee1676dd94e4b9c/apps/web/src/trpc/trpc.ts#L103) | A condition decides whether @trpc/server#TRPCError runs |
 | 89 | `ZOD-027` | [apps/web/src/env.ts:379](https://github.com/lukevella/rallly/blob/93adfc826bddc2ed1d06d5c76ee1676dd94e4b9c/apps/web/src/env.ts#L379) | Unresolved argument of zod#object |
 | 90 | `ZOD-027` | [packages/translations/src/post-translator.ts:21](https://github.com/lukevella/rallly/blob/93adfc826bddc2ed1d06d5c76ee1676dd94e4b9c/packages/translations/src/post-translator.ts#L21) | Unresolved argument of zod#object |
 
@@ -156,7 +157,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `@aws-sdk/client-s3` | 3.1155.0 | 0 | 2 | 7 | 1 |
 | `@tanstack/react-table` | 8.21.3 | 0 | 0 | 0 | 9 |
 | `pino` | 10.3.0 | 0 | 3 | 2 | 3 |
-| `i18next` | 26.3.4 | 0 | 0 | 0 | 7 |
+| `i18next` | 26.3.4 | 0 | 0 | 0 | 6 |
 | `react-i18next` | 17.0.8 | 0 | 0 | 0 | 6 |
 | `zustand` | 5.0.14 | 0 | 4 | 0 | 0 |
 | `openai` | 7.55.0 | 0 | 2 | 0 | 1 |
@@ -164,10 +165,10 @@ The following table lists the libraries in this project that have a rule pack.
 | `react-dom` | 19.2.6 | 0 | 1 | 0 | 0 |
 | `pg` | 8.18.0 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 4.1.18 | 0 | 0 | 0 | 0 |
-| **Total** | | **0** | **2,412** | **90** | **308** |
+| **Total** | | **0** | **2,412** | **90** | **307** |
 
 <details>
-<summary>Results by rule (143 rules)</summary>
+<summary>Results by rule (142 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
@@ -183,7 +184,6 @@ The following table lists the libraries in this project that have a rule pack.
 | [`HONO-016`](https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/src/utils/cookie.ts#L261-L267) | 0 | 0 | 0 | 7 |
 | [`HONO-017`](https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/src/middleware/bearer-auth/index.ts#L85-L87) | 0 | 0 | 0 | 4 |
 | [`I18NEXT-001`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L369-L371) | 0 | 0 | 0 | 1 |
-| [`I18NEXT-008`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L520-L534) | 0 | 0 | 0 | 1 |
 | [`I18NEXT-009`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L666-L687) | 0 | 0 | 0 | 1 |
 | [`I18NEXT-015`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L810-L814) | 0 | 0 | 0 | 4 |
 | [`NODEMAILER-002`](https://github.com/nodemailer/nodemailer/blob/3b58ca545ef6fbeb01d049aaa6f6ccac52c56179/src/nodemailer.ts#L104-L111) | 0 | 2 | 0 | 0 |
@@ -333,7 +333,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/lukevella/rallly.git

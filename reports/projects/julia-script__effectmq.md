@@ -6,8 +6,8 @@ The scan reported no problems. 46 of the 168 checks stayed open.
 |---|---|
 | Project | [julia-script/effectmq](https://github.com/julia-script/effectmq), "Effect-based message queue" |
 | Commit | [`c656ceb`](https://github.com/julia-script/effectmq/tree/c656ceb5f409c001c34bf106b6a4c9c0c0619f39) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 84 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -33,10 +33,11 @@ The following table groups the open checks by the reason that Code Assist record
 | Cause | Checks | Explanation |
 |---|---:|---|
 | No separate reason recorded | 15 | Usually a project-wide gap, listed below, keeps these checks open. |
-| A value cannot be read with certainty | 10 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| An export or result cannot be read | 8 | Another function builds it. |
-| A configuration value cannot be read | 7 | For example, a function builds the configuration. |
+| A configuration value cannot be read | 12 | For example, a function builds the configuration. |
 | The rendered output cannot be read | 6 | It comes from other components or from a condition. |
+| A module or registration cannot be read | 5 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 5 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| An export or result cannot be read | 3 | Another function builds it. |
 | **Total** | **46** | |
 
 The scan also recorded these project-wide gaps:
@@ -77,20 +78,20 @@ The scan also recorded these project-wide gaps:
 | 27 | `NEXT-RSC-001` | [apps/docs/components/mdx.tsx:1](https://github.com/julia-script/effectmq/blob/c656ceb5f409c001c34bf106b6a4c9c0c0619f39/apps/docs/components/mdx.tsx#L1) | - |
 | 28 | `NEXT-RSC-001` | [apps/docs/lib/layout.shared.tsx:1](https://github.com/julia-script/effectmq/blob/c656ceb5f409c001c34bf106b6a4c9c0c0619f39/apps/docs/lib/layout.shared.tsx#L1) | - |
 | 29 | `NEXT-RSC-001` | [apps/docs/lib/source.ts:1](https://github.com/julia-script/effectmq/blob/c656ceb5f409c001c34bf106b6a4c9c0c0619f39/apps/docs/lib/source.ts#L1) | - |
-| 30 | `NEXT-RUNTIME-002` | [apps/docs/app/api/search/route.ts:1](https://github.com/julia-script/effectmq/blob/c656ceb5f409c001c34bf106b6a4c9c0c0619f39/apps/docs/app/api/search/route.ts#L1) | Unresolved file contract |
-| 31 | `NEXT-RUNTIME-002` | [apps/docs/app/docs/\[\[...slug\]\]/page.tsx:1](https://github.com/julia-script/effectmq/blob/c656ceb5f409c001c34bf106b6a4c9c0c0619f39/apps/docs/app/docs/%5B%5B...slug%5D%5D/page.tsx#L1) | Unresolved file contract |
-| 32 | `NEXT-RUNTIME-002` | [apps/docs/app/docs/layout.tsx:1](https://github.com/julia-script/effectmq/blob/c656ceb5f409c001c34bf106b6a4c9c0c0619f39/apps/docs/app/docs/layout.tsx#L1) | Unresolved file contract |
-| 33 | `NEXT-RUNTIME-002` | [apps/docs/app/layout.tsx:1](https://github.com/julia-script/effectmq/blob/c656ceb5f409c001c34bf106b6a4c9c0c0619f39/apps/docs/app/layout.tsx#L1) | Unresolved file contract |
-| 34 | `NEXT-RUNTIME-002` | [apps/docs/app/page.tsx:1](https://github.com/julia-script/effectmq/blob/c656ceb5f409c001c34bf106b6a4c9c0c0619f39/apps/docs/app/page.tsx#L1) | Unresolved file contract |
+| 30 | `NEXT-RUNTIME-002` | [apps/docs/app/api/search/route.ts:1](https://github.com/julia-script/effectmq/blob/c656ceb5f409c001c34bf106b6a4c9c0c0619f39/apps/docs/app/api/search/route.ts#L1) | Unresolved configuration field cacheComponents |
+| 31 | `NEXT-RUNTIME-002` | [apps/docs/app/docs/\[\[...slug\]\]/page.tsx:1](https://github.com/julia-script/effectmq/blob/c656ceb5f409c001c34bf106b6a4c9c0c0619f39/apps/docs/app/docs/%5B%5B...slug%5D%5D/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 32 | `NEXT-RUNTIME-002` | [apps/docs/app/docs/layout.tsx:1](https://github.com/julia-script/effectmq/blob/c656ceb5f409c001c34bf106b6a4c9c0c0619f39/apps/docs/app/docs/layout.tsx#L1) | Unresolved configuration field cacheComponents |
+| 33 | `NEXT-RUNTIME-002` | [apps/docs/app/layout.tsx:1](https://github.com/julia-script/effectmq/blob/c656ceb5f409c001c34bf106b6a4c9c0c0619f39/apps/docs/app/layout.tsx#L1) | Unresolved configuration field cacheComponents |
+| 34 | `NEXT-RUNTIME-002` | [apps/docs/app/page.tsx:1](https://github.com/julia-script/effectmq/blob/c656ceb5f409c001c34bf106b6a4c9c0c0619f39/apps/docs/app/page.tsx#L1) | Unresolved configuration field cacheComponents |
 | 35 | `NEXT-TARGET-001` | [apps/docs/next.config.mjs:1](https://github.com/julia-script/effectmq/blob/c656ceb5f409c001c34bf106b6a4c9c0c0619f39/apps/docs/next.config.mjs#L1) | Unresolved configuration field target |
 | 36 | `NEXT-WORKSPACE-001` | [apps/docs/next.config.mjs:1](https://github.com/julia-script/effectmq/blob/c656ceb5f409c001c34bf106b6a4c9c0c0619f39/apps/docs/next.config.mjs#L1) | Unresolved configuration field transpilePackages |
-| 37 | `REDIS-002` | [src/NodeRedisPool.ts:268](https://github.com/julia-script/effectmq/blob/c656ceb5f409c001c34bf106b6a4c9c0c0619f39/src/NodeRedisPool.ts#L268) | Cannot verify redis#createClientPool unstableResp3, unstableResp3Modules |
-| 38 | `REDIS-002` | [src/NodeRedisPool.ts:276](https://github.com/julia-script/effectmq/blob/c656ceb5f409c001c34bf106b6a4c9c0c0619f39/src/NodeRedisPool.ts#L276) | Cannot verify redis#createSentinel unstableResp3, unstableResp3Modules |
-| 39 | `REDIS-002` | [src/NodeRedisPool.ts:473](https://github.com/julia-script/effectmq/blob/c656ceb5f409c001c34bf106b6a4c9c0c0619f39/src/NodeRedisPool.ts#L473) | Cannot verify redis#createSentinel unstableResp3, unstableResp3Modules |
+| 37 | `REDIS-002` | [src/NodeRedisPool.ts:268](https://github.com/julia-script/effectmq/blob/c656ceb5f409c001c34bf106b6a4c9c0c0619f39/src/NodeRedisPool.ts#L268) | A condition decides whether redis#createClientPool runs |
+| 38 | `REDIS-002` | [src/NodeRedisPool.ts:276](https://github.com/julia-script/effectmq/blob/c656ceb5f409c001c34bf106b6a4c9c0c0619f39/src/NodeRedisPool.ts#L276) | A condition decides whether redis#createSentinel runs |
+| 39 | `REDIS-002` | [src/NodeRedisPool.ts:473](https://github.com/julia-script/effectmq/blob/c656ceb5f409c001c34bf106b6a4c9c0c0619f39/src/NodeRedisPool.ts#L473) | A condition decides whether redis#createSentinel runs |
 | 40 | `REDIS-002` | [src/NodeRedisPool.ts:476](https://github.com/julia-script/effectmq/blob/c656ceb5f409c001c34bf106b6a4c9c0c0619f39/src/NodeRedisPool.ts#L476) | Cannot verify redis#createClient unstableResp3, unstableResp3Modules |
 | 41 | `REDIS-003` | [src/NodeRedisPool.ts:476](https://github.com/julia-script/effectmq/blob/c656ceb5f409c001c34bf106b6a4c9c0c0619f39/src/NodeRedisPool.ts#L476) | Cannot verify redis#createClient RESP |
-| 42 | `REDIS-005` | [src/NodeRedisPool.ts:276](https://github.com/julia-script/effectmq/blob/c656ceb5f409c001c34bf106b6a4c9c0c0619f39/src/NodeRedisPool.ts#L276) | Cannot verify redis#createSentinel RESP |
-| 43 | `REDIS-005` | [src/NodeRedisPool.ts:473](https://github.com/julia-script/effectmq/blob/c656ceb5f409c001c34bf106b6a4c9c0c0619f39/src/NodeRedisPool.ts#L473) | Cannot verify redis#createSentinel RESP |
+| 42 | `REDIS-005` | [src/NodeRedisPool.ts:276](https://github.com/julia-script/effectmq/blob/c656ceb5f409c001c34bf106b6a4c9c0c0619f39/src/NodeRedisPool.ts#L276) | A condition decides whether redis#createSentinel runs |
+| 43 | `REDIS-005` | [src/NodeRedisPool.ts:473](https://github.com/julia-script/effectmq/blob/c656ceb5f409c001c34bf106b6a4c9c0c0619f39/src/NodeRedisPool.ts#L473) | A condition decides whether redis#createSentinel runs |
 | 44 | `REDIS-006` | [src/NodeRedisPool.ts:476](https://github.com/julia-script/effectmq/blob/c656ceb5f409c001c34bf106b6a4c9c0c0619f39/src/NodeRedisPool.ts#L476) | Cannot verify redis#createClient RESP |
 | 45 | `REDIS-007` | [src/NodeRedisPool.ts:476](https://github.com/julia-script/effectmq/blob/c656ceb5f409c001c34bf106b6a4c9c0c0619f39/src/NodeRedisPool.ts#L476) | Cannot verify redis#createClient emitInvalidate |
 | 46 | `REDIS-008` | [src/NodeRedisPool.ts:476](https://github.com/julia-script/effectmq/blob/c656ceb5f409c001c34bf106b6a4c9c0c0619f39/src/NodeRedisPool.ts#L476) | Cannot verify redis#createClient RESP |
@@ -180,7 +181,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/julia-script/effectmq.git

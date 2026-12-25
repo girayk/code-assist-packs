@@ -33,8 +33,8 @@ fastify,FASTIFY-021,Open,src/web.ts,65,Cannot verify fastify#default schema.body
 fastify,FASTIFY-021,Passed,src/web.ts,141,
 jose,JOSE-006,Passed,test/auth.test.ts,101,
 jose,JOSE-006,Passed,test/auth.test.ts,119,
-jose,JOSE-007,Open,src/auth.ts,53,Cannot verify jose#createRemoteJWKSet timeoutDuration
-jose,JOSE-009,Open,src/auth.ts,53,Unresolved argument of jose#createRemoteJWKSet
+jose,JOSE-007,Open,src/auth.ts,53,A condition decides whether jose#createRemoteJWKSet runs
+jose,JOSE-009,Open,src/auth.ts,53,A condition decides whether jose#createRemoteJWKSet runs
 jose,JOSE-011,Passed,test/auth.test.ts,102,
 jose,JOSE-011,Passed,test/auth.test.ts,120,
 jose,JOSE-012,Passed,src/auth.ts,58,
@@ -72,7 +72,7 @@ react,REACT-018,Passed,web/app.tsx,1001,
 react,REACT-018,Passed,web/app.tsx,1629,
 react,REACT-018,Passed,web/app.tsx,1634,
 react,REACT-018,Passed,web/app.tsx,1669,
-react-dom,REACT-DOM-001,Open,web/app.tsx,1818,Unresolved argument of react-dom/client#createRoot
+react-dom,REACT-DOM-001,Open,web/app.tsx,1818,A condition decides whether react-dom/client#createRoot runs
 @testing-library/react,TLR-001,Passed,test/web-app.test.tsx,109,
 @testing-library/react,TLR-001,Passed,test/web-app.test.tsx,216,
 @testing-library/react,TLR-001,Passed,test/web-app.test.tsx,244,

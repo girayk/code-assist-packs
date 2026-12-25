@@ -6,8 +6,8 @@ The scan reported no problems. 55 of the 600 checks stayed open.
 |---|---|
 | Project | [shiladityamajumder/healthcare-platform-nest-js](https://github.com/shiladityamajumder/healthcare-platform-nest-js), "NestJS modular monolith skeleton for a healthcare platform" |
 | Commit | [`38bcd95`](https://github.com/shiladityamajumder/healthcare-platform-nest-js/tree/38bcd95455dc057cb9b6f4fd48452fcdf73ae77d) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 846 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,8 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A module or registration cannot be read | 28 | It is added in a way that the source does not show completely. |
-| A value cannot be read with certainty | 16 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 29 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 15 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | An export or result cannot be read | 11 | Another function builds it. |
 | **Total** | **55** | |
 
@@ -94,7 +94,7 @@ The following table groups the open checks by the reason that Code Assist record
 | 50 | `NEST-MOD-006` | [libs/platform/database/src/database.module.ts:44](https://github.com/shiladityamajumder/healthcare-platform-nest-js/blob/38bcd95455dc057cb9b6f4fd48452fcdf73ae77d/libs/platform/database/src/database.module.ts#L44) | Unresolved collection entry |
 | 51 | `NEST-MOD-008` | [libs/platform/database/src/database.module.ts:62](https://github.com/shiladityamajumder/healthcare-platform-nest-js/blob/38bcd95455dc057cb9b6f4fd48452fcdf73ae77d/libs/platform/database/src/database.module.ts#L62) | Unresolved collection entry |
 | 52 | `NEST-MOD-009` | [libs/platform/database/src/database.module.ts:62](https://github.com/shiladityamajumder/healthcare-platform-nest-js/blob/38bcd95455dc057cb9b6f4fd48452fcdf73ae77d/libs/platform/database/src/database.module.ts#L62) | Unresolved local export token |
-| 53 | `NEST-OAS-006` | [apps/api/src/bootstrap/configure-application.ts:73](https://github.com/shiladityamajumder/healthcare-platform-nest-js/blob/38bcd95455dc057cb9b6f4fd48452fcdf73ae77d/apps/api/src/bootstrap/configure-application.ts#L73) | Cannot verify @nestjs/swagger#SwaggerModule.setup patchDocumentOnRequest |
+| 53 | `NEST-OAS-006` | [apps/api/src/bootstrap/configure-application.ts:73](https://github.com/shiladityamajumder/healthcare-platform-nest-js/blob/38bcd95455dc057cb9b6f4fd48452fcdf73ae77d/apps/api/src/bootstrap/configure-application.ts#L73) | A condition decides whether @nestjs/swagger#SwaggerModule.setup runs |
 | 54 | `NEST-PRV-001` | [libs/platform/database/src/database.module.ts:44](https://github.com/shiladityamajumder/healthcare-platform-nest-js/blob/38bcd95455dc057cb9b6f4fd48452fcdf73ae77d/libs/platform/database/src/database.module.ts#L44) | Unresolved registration token |
 | 55 | `NEST-REFLECTOR-001` | [libs/platform/execution/src/operation-execution.interceptor.ts:25](https://github.com/shiladityamajumder/healthcare-platform-nest-js/blob/38bcd95455dc057cb9b6f4fd48452fcdf73ae77d/libs/platform/execution/src/operation-execution.interceptor.ts#L25) | Unresolved argument of @nestjs/core#Reflector |
 
@@ -184,7 +184,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/shiladityamajumder/healthcare-platform-nest-js.git

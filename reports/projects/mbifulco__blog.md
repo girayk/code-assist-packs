@@ -6,8 +6,8 @@ The scan reported no problems. 29 of the 1,114 checks stayed open.
 |---|---|
 | Project | [mbifulco/blog](https://github.com/mbifulco/blog), "Just a place for me to put it all out into the world - mikebifulco.com" |
 | Commit | [`b16b32a`](https://github.com/mbifulco/blog/tree/b16b32a543518aac74ed77c0228e4ee933432dff) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 324 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 22 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 12 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 10 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | A configuration value cannot be read | 7 | For example, a function builds the configuration. |
 | **Total** | **29** | |
 
@@ -43,8 +44,8 @@ The following table groups the open checks by the reason that Code Assist record
 |---:|---|---|---|
 | 1 | `DATEFNS-008` | [src/components/PublishDate/PublishDate.tsx:20](https://github.com/mbifulco/blog/blob/b16b32a543518aac74ed77c0228e4ee933432dff/src/components/PublishDate/PublishDate.tsx#L20) | Unresolved argument of date-fns#format |
 | 2 | `DATEFNS-008` | [src/utils/format-date.ts:16](https://github.com/mbifulco/blog/blob/b16b32a543518aac74ed77c0228e4ee933432dff/src/utils/format-date.ts#L16) | Unresolved argument of date-fns#format |
-| 3 | `DATEFNS-009` | [scripts/sync-newsletter-to-resend.ts:69](https://github.com/mbifulco/blog/blob/b16b32a543518aac74ed77c0228e4ee933432dff/scripts/sync-newsletter-to-resend.ts#L69) | Unresolved argument of date-fns#parseISO |
-| 4 | `DATEFNS-009` | [scripts/sync-newsletter-to-resend.ts:75](https://github.com/mbifulco/blog/blob/b16b32a543518aac74ed77c0228e4ee933432dff/scripts/sync-newsletter-to-resend.ts#L75) | Unresolved argument of date-fns#parseISO |
+| 3 | `DATEFNS-009` | [scripts/sync-newsletter-to-resend.ts:69](https://github.com/mbifulco/blog/blob/b16b32a543518aac74ed77c0228e4ee933432dff/scripts/sync-newsletter-to-resend.ts#L69) | A condition decides whether date-fns#parseISO runs |
+| 4 | `DATEFNS-009` | [scripts/sync-newsletter-to-resend.ts:75](https://github.com/mbifulco/blog/blob/b16b32a543518aac74ed77c0228e4ee933432dff/scripts/sync-newsletter-to-resend.ts#L75) | A condition decides whether date-fns#parseISO runs |
 | 5 | `NEXT-CONFIG-001` | [next.config.mjs:1](https://github.com/mbifulco/blog/blob/b16b32a543518aac74ed77c0228e4ee933432dff/next.config.mjs#L1) | Unresolved configuration field pageExtensions |
 | 6 | `NEXT-CONFIG-002` | [next.config.mjs:1](https://github.com/mbifulco/blog/blob/b16b32a543518aac74ed77c0228e4ee933432dff/next.config.mjs#L1) | Unresolved configuration field distDir |
 | 7 | `NEXT-CONFIG-003` | [next.config.mjs:1](https://github.com/mbifulco/blog/blob/b16b32a543518aac74ed77c0228e4ee933432dff/next.config.mjs#L1) | Unresolved configuration field basePath |
@@ -58,18 +59,18 @@ The following table groups the open checks by the reason that Code Assist record
 | 15 | `RESEND-007` | [src/utils/resend.ts:251](https://github.com/mbifulco/blog/blob/b16b32a543518aac74ed77c0228e4ee933432dff/src/utils/resend.ts#L251) | Cannot verify resend#Resend id, email |
 | 16 | `RESEND-007` | [src/utils/resend.ts:364](https://github.com/mbifulco/blog/blob/b16b32a543518aac74ed77c0228e4ee933432dff/src/utils/resend.ts#L364) | Cannot verify resend#Resend id, email |
 | 17 | `RESEND-010` | [src/utils/resend.ts:382](https://github.com/mbifulco/blog/blob/b16b32a543518aac74ed77c0228e4ee933432dff/src/utils/resend.ts#L382) | Cannot verify resend#Resend segments, topics |
-| 18 | `RESEND-010` | [src/utils/resend.ts:402](https://github.com/mbifulco/blog/blob/b16b32a543518aac74ed77c0228e4ee933432dff/src/utils/resend.ts#L402) | Cannot verify resend#Resend segments, topics |
+| 18 | `RESEND-010` | [src/utils/resend.ts:402](https://github.com/mbifulco/blog/blob/b16b32a543518aac74ed77c0228e4ee933432dff/src/utils/resend.ts#L402) | A condition decides whether resend#Resend runs |
 | 19 | `TQ-QUERY-002` | [src/app/trpc-provider.tsx:18](https://github.com/mbifulco/blog/blob/b16b32a543518aac74ed77c0228e4ee933432dff/src/app/trpc-provider.tsx#L18) | Cannot verify @tanstack/react-query#QueryClientProvider client |
 | 20 | `TRPC-009` | [src/server/trpc.ts:10](https://github.com/mbifulco/blog/blob/b16b32a543518aac74ed77c0228e4ee933432dff/src/server/trpc.ts#L10) | Cannot verify @trpc/server#initTRPC.context transformer |
-| 21 | `TRPC-010` | [src/server/routers/mailingList.ts:199](https://github.com/mbifulco/blog/blob/b16b32a543518aac74ed77c0228e4ee933432dff/src/server/routers/mailingList.ts#L199) | Cannot verify @trpc/server#TRPCError code |
-| 22 | `TRPC-011` | [src/server/routers/mailingList.ts:199](https://github.com/mbifulco/blog/blob/b16b32a543518aac74ed77c0228e4ee933432dff/src/server/routers/mailingList.ts#L199) | Cannot verify @trpc/server#TRPCError code |
-| 23 | `TRPC-012` | [src/server/routers/mailingList.ts:199](https://github.com/mbifulco/blog/blob/b16b32a543518aac74ed77c0228e4ee933432dff/src/server/routers/mailingList.ts#L199) | Unresolved argument of @trpc/server#TRPCError |
-| 24 | `ZOD-056` | [src/utils/env.ts:33](https://github.com/mbifulco/blog/blob/b16b32a543518aac74ed77c0228e4ee933432dff/src/utils/env.ts#L33) | Cannot verify zod#z.string errorMap, invalid_type_error, required_error |
-| 25 | `ZOD-056` | [src/utils/env.ts:34](https://github.com/mbifulco/blog/blob/b16b32a543518aac74ed77c0228e4ee933432dff/src/utils/env.ts#L34) | Cannot verify zod#z.string errorMap, invalid_type_error, required_error |
-| 26 | `ZOD-056` | [src/utils/env.ts:37](https://github.com/mbifulco/blog/blob/b16b32a543518aac74ed77c0228e4ee933432dff/src/utils/env.ts#L37) | Cannot verify zod#z.string errorMap, invalid_type_error, required_error |
-| 27 | `ZOD-056` | [src/utils/env.ts:38](https://github.com/mbifulco/blog/blob/b16b32a543518aac74ed77c0228e4ee933432dff/src/utils/env.ts#L38) | Cannot verify zod#z.string errorMap, invalid_type_error, required_error |
-| 28 | `ZOD-056` | [src/utils/env.ts:53](https://github.com/mbifulco/blog/blob/b16b32a543518aac74ed77c0228e4ee933432dff/src/utils/env.ts#L53) | Cannot verify zod#z.string errorMap, invalid_type_error, required_error |
-| 29 | `ZOD-056` | [src/utils/env.ts:54](https://github.com/mbifulco/blog/blob/b16b32a543518aac74ed77c0228e4ee933432dff/src/utils/env.ts#L54) | Cannot verify zod#z.string errorMap, invalid_type_error, required_error |
+| 21 | `TRPC-010` | [src/server/routers/mailingList.ts:199](https://github.com/mbifulco/blog/blob/b16b32a543518aac74ed77c0228e4ee933432dff/src/server/routers/mailingList.ts#L199) | A condition decides whether @trpc/server#TRPCError runs |
+| 22 | `TRPC-011` | [src/server/routers/mailingList.ts:199](https://github.com/mbifulco/blog/blob/b16b32a543518aac74ed77c0228e4ee933432dff/src/server/routers/mailingList.ts#L199) | A condition decides whether @trpc/server#TRPCError runs |
+| 23 | `TRPC-012` | [src/server/routers/mailingList.ts:199](https://github.com/mbifulco/blog/blob/b16b32a543518aac74ed77c0228e4ee933432dff/src/server/routers/mailingList.ts#L199) | A condition decides whether @trpc/server#TRPCError runs |
+| 24 | `ZOD-056` | [src/utils/env.ts:33](https://github.com/mbifulco/blog/blob/b16b32a543518aac74ed77c0228e4ee933432dff/src/utils/env.ts#L33) | A condition decides whether zod#z.string runs |
+| 25 | `ZOD-056` | [src/utils/env.ts:34](https://github.com/mbifulco/blog/blob/b16b32a543518aac74ed77c0228e4ee933432dff/src/utils/env.ts#L34) | A condition decides whether zod#z.string runs |
+| 26 | `ZOD-056` | [src/utils/env.ts:37](https://github.com/mbifulco/blog/blob/b16b32a543518aac74ed77c0228e4ee933432dff/src/utils/env.ts#L37) | A condition decides whether zod#z.string runs |
+| 27 | `ZOD-056` | [src/utils/env.ts:38](https://github.com/mbifulco/blog/blob/b16b32a543518aac74ed77c0228e4ee933432dff/src/utils/env.ts#L38) | A condition decides whether zod#z.string runs |
+| 28 | `ZOD-056` | [src/utils/env.ts:53](https://github.com/mbifulco/blog/blob/b16b32a543518aac74ed77c0228e4ee933432dff/src/utils/env.ts#L53) | A condition decides whether zod#z.string runs |
+| 29 | `ZOD-056` | [src/utils/env.ts:54](https://github.com/mbifulco/blog/blob/b16b32a543518aac74ed77c0228e4ee933432dff/src/utils/env.ts#L54) | A condition decides whether zod#z.string runs |
 
 </details>
 
@@ -198,7 +199,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/mbifulco/blog.git

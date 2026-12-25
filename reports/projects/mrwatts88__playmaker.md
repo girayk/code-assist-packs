@@ -1,26 +1,26 @@
 # mrwatts88/playmaker
 
-The scan reported 1 warning. Nobody has reviewed the warning yet.
+The scan reported 1 warning. The review confirmed it.
 
 | | |
 |---|---|
 | Project | [mrwatts88/playmaker](https://github.com/mrwatts88/playmaker) |
 | Commit | [`a678a04`](https://github.com/mrwatts88/playmaker/tree/a678a04ed8fa6cb45ab075472f32130ae58756e0) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 71 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 606 checks. A check is one rule applied to one place in the code.
+Code Assist made 601 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 1 | Code Assist found that the code breaks the rule |
 | Passed | 93 | The code follows the rule |
 | Open | 15 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 497 | The rule does not concern this place or the installed version |
-| **Total** | **606** | |
+| Not applicable | 492 | The rule does not concern this place or the installed version |
+| **Total** | **601** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
@@ -35,7 +35,7 @@ Every check is listed in [mrwatts88__playmaker.csv](mrwatts88__playmaker.csv). S
 | Rule | `NEXT-HANDLER-001` ([source](https://github.com/vercel/next.js/blob/v16.5.2/packages/next/src/server/route-modules/app-route/module.ts#L504-L520)) |
 | Severity | Warning, because this version of the library was not reviewed for the rule |
 | Library | `next` 15.3.1 |
-| Review | Not reviewed |
+| Review | Confirmed by reading the code |
 
 **Problem.** Unsupported result for GET.
 
@@ -87,16 +87,16 @@ The following table lists the libraries in this project that have a rule pack.
 | Library | Installed | Failed | Passed | Open | Not applicable |
 |---|---|---:|---:|---:|---:|
 | `next` | 15.3.1 | 1 | 71 | 15 | 289 |
-| `drizzle-orm` | 0.42.0 | 0 | 0 | 0 | 188 |
+| `drizzle-orm` | 0.42.0 | 0 | 0 | 0 | 183 |
 | `react` | 19.1.0 | 0 | 22 | 0 | 0 |
 | `zod` | 3.24.3 | 0 | 0 | 0 | 20 |
 | `pg` | 8.14.1 | 0 | 0 | 0 | 0 |
 | `react-dom` | 19.1.0 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 4.1.4 | 0 | 0 | 0 | 0 |
-| **Total** | | **1** | **93** | **15** | **497** |
+| **Total** | | **1** | **93** | **15** | **492** |
 
 <details>
-<summary>Results by rule (41 rules)</summary>
+<summary>Results by rule (40 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
@@ -105,7 +105,6 @@ The following table lists the libraries in this project that have a rule pack.
 | [`DRIZZLE-006`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/utils.ts#L115-L132) | 0 | 0 | 0 | 3 |
 | [`DRIZZLE-012`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/query-promise.ts#L27-L34) | 0 | 0 | 0 | 76 |
 | [`DRIZZLE-018`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/insert.ts#L84-L90) | 0 | 0 | 0 | 28 |
-| [`DRIZZLE-019`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/dialect.ts#L140-L149) | 0 | 0 | 0 | 5 |
 | [`DRIZZLE-025`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/query.ts#L65-L67) | 0 | 0 | 0 | 57 |
 | [`NEXT-ACTION-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/01-directives/use-server.mdx#L48) | 0 | 0 | 0 | 101 |
 | [`NEXT-APP-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/01-getting-started/15-route-handlers.mdx#L140-L171) | 0 | 20 | 0 | 0 |
@@ -160,7 +159,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/mrwatts88/playmaker.git

@@ -6,8 +6,8 @@ The scan reported no problems. 14 of the 884 checks stayed open.
 |---|---|
 | Project | [aviskaar/open-context](https://github.com/aviskaar/open-context), "Convert ChatGPT conversation exports to Claude-compatible format" |
 | Commit | [`f0ddabf`](https://github.com/aviskaar/open-context/tree/f0ddabfa5654cda4767fb0c57343661ec63dcd56) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 142 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 14 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 8 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 6 | It is added in a way that the source does not show completely. |
 | **Total** | **14** | |
 
 <details>
@@ -40,16 +41,16 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `EXPRESS-001` | [src/server.ts:122](https://github.com/aviskaar/open-context/blob/f0ddabfa5654cda4767fb0c57343661ec63dcd56/src/server.ts#L122) | Unresolved argument of express#default.static |
-| 2 | `EXPRESS-005` | [src/server.ts:122](https://github.com/aviskaar/open-context/blob/f0ddabfa5654cda4767fb0c57343661ec63dcd56/src/server.ts#L122) | Unresolved argument of express#default |
+| 1 | `EXPRESS-001` | [src/server.ts:122](https://github.com/aviskaar/open-context/blob/f0ddabfa5654cda4767fb0c57343661ec63dcd56/src/server.ts#L122) | A condition decides whether express#default.static runs |
+| 2 | `EXPRESS-005` | [src/server.ts:122](https://github.com/aviskaar/open-context/blob/f0ddabfa5654cda4767fb0c57343661ec63dcd56/src/server.ts#L122) | A condition decides whether express#default runs |
 | 3 | `EXPRESS-007` | [src/server.ts:460](https://github.com/aviskaar/open-context/blob/f0ddabfa5654cda4767fb0c57343661ec63dcd56/src/server.ts#L460) | Unresolved argument of express#default |
 | 4 | `EXPRESS-007` | [src/server.ts:488](https://github.com/aviskaar/open-context/blob/f0ddabfa5654cda4767fb0c57343661ec63dcd56/src/server.ts#L488) | Unresolved argument of express#default |
 | 5 | `EXPRESS-007` | [src/server.ts:503](https://github.com/aviskaar/open-context/blob/f0ddabfa5654cda4767fb0c57343661ec63dcd56/src/server.ts#L503) | Unresolved argument of express#default |
 | 6 | `EXPRESS-007` | [src/server.ts:521](https://github.com/aviskaar/open-context/blob/f0ddabfa5654cda4767fb0c57343661ec63dcd56/src/server.ts#L521) | Unresolved argument of express#default |
-| 7 | `EXPRESS-007` | [src/server.ts:536](https://github.com/aviskaar/open-context/blob/f0ddabfa5654cda4767fb0c57343661ec63dcd56/src/server.ts#L536) | Unresolved argument of express#default |
-| 8 | `EXPRESS-014` | [src/server.ts:534](https://github.com/aviskaar/open-context/blob/f0ddabfa5654cda4767fb0c57343661ec63dcd56/src/server.ts#L534) | Unresolved argument of express#default |
-| 9 | `EXPRESS-019` | [src/server.ts:122](https://github.com/aviskaar/open-context/blob/f0ddabfa5654cda4767fb0c57343661ec63dcd56/src/server.ts#L122) | Cannot verify express#default.static setHeaders |
-| 10 | `EXPRESS-021` | [src/server.ts:534](https://github.com/aviskaar/open-context/blob/f0ddabfa5654cda4767fb0c57343661ec63dcd56/src/server.ts#L534) | Unresolved argument of express#default |
+| 7 | `EXPRESS-007` | [src/server.ts:536](https://github.com/aviskaar/open-context/blob/f0ddabfa5654cda4767fb0c57343661ec63dcd56/src/server.ts#L536) | A condition decides whether express#default runs |
+| 8 | `EXPRESS-014` | [src/server.ts:534](https://github.com/aviskaar/open-context/blob/f0ddabfa5654cda4767fb0c57343661ec63dcd56/src/server.ts#L534) | A condition decides whether express#default runs |
+| 9 | `EXPRESS-019` | [src/server.ts:122](https://github.com/aviskaar/open-context/blob/f0ddabfa5654cda4767fb0c57343661ec63dcd56/src/server.ts#L122) | A condition decides whether express#default.static runs |
+| 10 | `EXPRESS-021` | [src/server.ts:534](https://github.com/aviskaar/open-context/blob/f0ddabfa5654cda4767fb0c57343661ec63dcd56/src/server.ts#L534) | A condition decides whether express#default runs |
 | 11 | `EXPRESS-022` | [src/server.ts:157](https://github.com/aviskaar/open-context/blob/f0ddabfa5654cda4767fb0c57343661ec63dcd56/src/server.ts#L157) | Unresolved argument of express#default |
 | 12 | `TLR-005` | [ui/src/test/test-utils.tsx:26](https://github.com/aviskaar/open-context/blob/f0ddabfa5654cda4767fb0c57343661ec63dcd56/ui/src/test/test-utils.tsx#L26) | Cannot verify @testing-library/react#render onUncaughtError |
 | 13 | `TLR-007` | [ui/src/test/test-utils.tsx:26](https://github.com/aviskaar/open-context/blob/f0ddabfa5654cda4767fb0c57343661ec63dcd56/ui/src/test/test-utils.tsx#L26) | Cannot verify @testing-library/react#render legacyRoot |
@@ -160,7 +161,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/aviskaar/open-context.git

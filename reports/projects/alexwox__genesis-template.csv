@@ -50,8 +50,8 @@ drizzle-orm,DRIZZLE-006,Passed,lib/commerce/repository.ts,51,
 drizzle-orm,DRIZZLE-006,Passed,lib/commerce/repository.ts,98,
 drizzle-orm,DRIZZLE-006,Passed,lib/commerce/repository.ts,230,
 drizzle-orm,DRIZZLE-006,Passed,lib/commerce/repository.ts,245,
-drizzle-orm,DRIZZLE-006,Open,lib/payments/repository.ts,100,Unresolved argument of drizzle-orm/neon-http#drizzle
-drizzle-orm,DRIZZLE-006,Open,lib/payments/repository.ts,183,Unresolved argument of drizzle-orm/neon-http#drizzle
+drizzle-orm,DRIZZLE-006,Open,lib/payments/repository.ts,100,A condition decides whether drizzle-orm/neon-http#drizzle runs
+drizzle-orm,DRIZZLE-006,Open,lib/payments/repository.ts,183,A condition decides whether drizzle-orm/neon-http#drizzle runs
 drizzle-orm,DRIZZLE-009,Passed,lib/payments/repository.ts,40,
 drizzle-orm,DRIZZLE-009,Open,server/trpc/routers/dashboard.ts,202,"Cannot verify drizzle-orm/neon-http#drizzle target, set"
 drizzle-orm,DRIZZLE-012,Passed,lib/commerce/repository.ts,35,
@@ -129,13 +129,6 @@ drizzle-orm,DRIZZLE-018,Passed,lib/payments/repository.ts,141,
 drizzle-orm,DRIZZLE-018,Passed,lib/payments/repository.ts,194,
 drizzle-orm,DRIZZLE-018,Open,server/trpc/routers/dashboard.ts,73,Unresolved argument of drizzle-orm/neon-http#drizzle
 drizzle-orm,DRIZZLE-018,Open,server/trpc/routers/dashboard.ts,202,Unresolved argument of drizzle-orm/neon-http#drizzle
-drizzle-orm,DRIZZLE-019,Passed,lib/commerce/repository.ts,51,
-drizzle-orm,DRIZZLE-019,Passed,lib/commerce/repository.ts,98,
-drizzle-orm,DRIZZLE-019,Passed,lib/commerce/repository.ts,230,
-drizzle-orm,DRIZZLE-019,Passed,lib/commerce/repository.ts,245,
-drizzle-orm,DRIZZLE-019,Passed,lib/payments/repository.ts,100,
-drizzle-orm,DRIZZLE-019,Passed,lib/payments/repository.ts,183,
-drizzle-orm,DRIZZLE-019,Passed,server/trpc/routers/dashboard.ts,139,
 drizzle-orm,DRIZZLE-020,Passed,lib/payments/repository.ts,40,
 drizzle-orm,DRIZZLE-020,Open,server/trpc/routers/dashboard.ts,202,Cannot verify drizzle-orm/neon-http#drizzle set
 drizzle-orm,DRIZZLE-025,Passed,server/trpc/routers/dashboard.ts,19,
@@ -1185,27 +1178,27 @@ stripe,STRIPE-010,Not applicable,lib/payments/stripe/client.ts,13,
 @trpc/server,TRPC-005,Passed,server/trpc/init.ts,12,
 @trpc/server,TRPC-007,Passed,server/trpc/init.ts,12,
 @trpc/server,TRPC-009,Open,server/trpc/init.ts,12,Cannot verify @trpc/server#initTRPC.context transformer
-@trpc/server,TRPC-010,Open,server/trpc/init.ts,20,Cannot verify @trpc/server#TRPCError code
+@trpc/server,TRPC-010,Open,server/trpc/init.ts,20,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-010,Passed,server/trpc/init.ts,44,
-@trpc/server,TRPC-010,Open,server/trpc/init.ts,56,Cannot verify @trpc/server#TRPCError code
+@trpc/server,TRPC-010,Open,server/trpc/init.ts,56,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-010,Passed,server/trpc/init.ts,77,
 @trpc/server,TRPC-010,Passed,server/trpc/routers/dashboard.ts,48,
-@trpc/server,TRPC-010,Open,server/trpc/routers/dashboard.ts,180,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-010,Open,server/trpc/routers/dashboard.ts,195,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-011,Open,server/trpc/init.ts,20,Cannot verify @trpc/server#TRPCError code
+@trpc/server,TRPC-010,Open,server/trpc/routers/dashboard.ts,180,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-010,Open,server/trpc/routers/dashboard.ts,195,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-011,Open,server/trpc/init.ts,20,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-011,Passed,server/trpc/init.ts,44,
-@trpc/server,TRPC-011,Open,server/trpc/init.ts,56,Cannot verify @trpc/server#TRPCError code
+@trpc/server,TRPC-011,Open,server/trpc/init.ts,56,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-011,Passed,server/trpc/init.ts,77,
 @trpc/server,TRPC-011,Passed,server/trpc/routers/dashboard.ts,48,
-@trpc/server,TRPC-011,Open,server/trpc/routers/dashboard.ts,180,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-011,Open,server/trpc/routers/dashboard.ts,195,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-012,Open,server/trpc/init.ts,20,Unresolved argument of @trpc/server#TRPCError
+@trpc/server,TRPC-011,Open,server/trpc/routers/dashboard.ts,180,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-011,Open,server/trpc/routers/dashboard.ts,195,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-012,Open,server/trpc/init.ts,20,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-012,Passed,server/trpc/init.ts,44,
-@trpc/server,TRPC-012,Open,server/trpc/init.ts,56,Unresolved argument of @trpc/server#TRPCError
+@trpc/server,TRPC-012,Open,server/trpc/init.ts,56,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-012,Passed,server/trpc/init.ts,77,
 @trpc/server,TRPC-012,Passed,server/trpc/routers/dashboard.ts,48,
-@trpc/server,TRPC-012,Open,server/trpc/routers/dashboard.ts,180,Unresolved argument of @trpc/server#TRPCError
-@trpc/server,TRPC-012,Open,server/trpc/routers/dashboard.ts,195,Unresolved argument of @trpc/server#TRPCError
+@trpc/server,TRPC-012,Open,server/trpc/routers/dashboard.ts,180,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-012,Open,server/trpc/routers/dashboard.ts,195,A condition decides whether @trpc/server#TRPCError runs
 zod,ZOD-001,Passed,lib/commerce/api-schemas.ts,27,
 zod,ZOD-027,Passed,lib/commerce/api-schemas.ts,3,
 zod,ZOD-027,Passed,lib/commerce/api-schemas.ts,12,

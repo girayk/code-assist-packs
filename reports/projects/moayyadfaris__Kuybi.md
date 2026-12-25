@@ -1,13 +1,13 @@
 # moayyadfaris/Kuybi
 
-The scan reported 5 warnings. Nobody has reviewed the warnings yet.
+The scan reported 4 warnings. The review confirmed all of them.
 
 | | |
 |---|---|
 | Project | [moayyadfaris/Kuybi](https://github.com/moayyadfaris/Kuybi), "Enterprise-grade NestJS backend inspired by Naruto's Kuybi" |
 | Commit | [`4cf300e`](https://github.com/moayyadfaris/Kuybi/tree/4cf300e910edbf87d6a6aa81bd9b5a233969f380) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 618 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -16,9 +16,9 @@ Code Assist made 5,371 checks. A check is one rule applied to one place in the c
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 5 | Code Assist found that the code breaks the rule |
+| Failed | 4 | Code Assist found that the code breaks the rule |
 | Passed | 4,411 | The code follows the rule |
-| Open | 894 | The source does not show enough to decide, so nothing is reported |
+| Open | 895 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 61 | The rule does not concern this place or the installed version |
 | **Total** | **5,371** | |
 
@@ -35,7 +35,7 @@ Every check is listed in [moayyadfaris__Kuybi.csv.gz](moayyadfaris__Kuybi.csv.gz
 | Rule | `RXJS-011` ([source](https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/docs_app/content/guide/importing.md#L11-L30)) |
 | Severity | Warning |
 | Library | `rxjs` 7.8.2 |
-| Review | Not reviewed |
+| Review | Confirmed by a script |
 
 **Problem.** Since RxJS 7.2 the documented import site for pipeable operators is 'rxjs'; importing from 'rxjs/operators' is deprecated for almost all operators (only a few old operators such as merge/concat/zip/race/combineLatest/onErrorResumeNext/partition remain there) and the path is announced for removal in a future major. The module is still exported in 7.8.2, so the rule is advisory.
 
@@ -51,34 +51,19 @@ Every check is listed in [moayyadfaris__Kuybi.csv.gz](moayyadfaris__Kuybi.csv.gz
 
 </details>
 
-### 2. Warning: `TYPEORM-011`, 1 place
-
-| | |
-|---|---|
-| Rule | `TYPEORM-011` ([source](https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/packages/typeorm/src/data-source/DataSource.ts#L531-L535)) |
-| Severity | Warning |
-| Library | `typeorm` 1.1.1 |
-| Review | Not reviewed |
-
-**Problem.** DataSource.query() forwards the SQL text to the driver verbatim, so interpolated runtime values bypass parameter binding.
-
-**Fix.** Use parameters: dataSource.query('SELECT * FROM users WHERE id = $1', [id]), or express the query with the query builder.
-
-**Locations.** Withheld, because this kind of warning can point to a security weakness. It does not prove one.
-
 ## Open checks
 
 The following table groups the open checks by the reason that Code Assist recorded. We did not test these reasons by hand.
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 456 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| A module or registration cannot be read | 290 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 450 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 297 | It is added in a way that the source does not show completely. |
 | An export or result cannot be read | 146 | Another function builds it. |
 | The call cannot be followed | 2 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
-| **Total** | **894** | |
+| **Total** | **895** | |
 
-To see all 894 open checks, filter [moayyadfaris__Kuybi.csv.gz](moayyadfaris__Kuybi.csv.gz) by the outcome `Open`.
+To see all 895 open checks, filter [moayyadfaris__Kuybi.csv.gz](moayyadfaris__Kuybi.csv.gz) by the outcome `Open`.
 
 ## Results by library
 
@@ -88,7 +73,7 @@ The following table lists the libraries in this project that have a rule pack.
 |---|---|---:|---:|---:|---:|
 | `@nestjs/core` | 12.1.3 | 0 | 2,150 | 647 | 6 |
 | `supertest` | 7.3.1 | 0 | 1,970 | 0 | 0 |
-| `typeorm` | 1.1.1 | 1 | 20 | 124 | 0 |
+| `typeorm` | 1.1.1 | 0 | 20 | 125 | 0 |
 | `@nestjs/config` | 12.0.1 | 0 | 71 | 4 | 0 |
 | `bullmq` | 6.3.11 | 0 | 9 | 55 | 0 |
 | `@nestjs/throttler` | 6.7.1 | 0 | 55 | 0 | 0 |
@@ -114,7 +99,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `passport` | 0.7.0 | 0 | 1 | 0 | 0 |
 | `@nestjs/event-emitter` | 12.0.1 | 0 | 0 | 0 | 0 |
 | `pino` | 10.4.0 | 0 | 0 | 0 | 0 |
-| **Total** | | **5** | **4,411** | **894** | **61** |
+| **Total** | | **4** | **4,411** | **895** | **61** |
 
 <details>
 <summary>Results by rule (141 rules)</summary>
@@ -259,7 +244,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`TYPEORM-007`](https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/packages/typeorm/src/entity-manager/EntityManager.ts#L1317-L1321) | 0 | 0 | 44 | 0 |
 | [`TYPEORM-009`](https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/packages/typeorm/src/entity-manager/EntityManager.ts#L844-L848) | 0 | 0 | 31 | 0 |
 | [`TYPEORM-010`](https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/packages/typeorm/src/entity-manager/EntityManager.ts#L844-L848) | 0 | 0 | 1 | 0 |
-| [`TYPEORM-011`](https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/packages/typeorm/src/data-source/DataSource.ts#L531-L535) | 1 | 10 | 43 | 0 |
+| [`TYPEORM-011`](https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/packages/typeorm/src/data-source/DataSource.ts#L531-L535) | 0 | 10 | 44 | 0 |
 | [`TYPEORM-012`](https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/packages/typeorm/src/query-runner/QueryRunner.ts#L131) | 0 | 0 | 4 | 0 |
 | [`TYPEORM-013`](https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/packages/typeorm/src/data-source/DataSource.ts#L137-L155) | 0 | 9 | 1 | 0 |
 
@@ -280,7 +265,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/moayyadfaris/Kuybi.git

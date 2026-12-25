@@ -6,8 +6,8 @@ The scan reported no problems. 46 of the 741 checks stayed open.
 |---|---|
 | Project | [0xChris-Defi/LuckyScan](https://github.com/0xChris-Defi/LuckyScan), "A crypto divination platform combining traditional fortune-telling methods (I Ching, Tarot, Astrology) with blockchain data analysis" |
 | Commit | [`758e313`](https://github.com/0xChris-Defi/LuckyScan/tree/758e313cd23836d617cdfc100b43d84d2daaed0e) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 218 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 46 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 32 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 14 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | **Total** | **46** | |
 
 <details>
@@ -43,9 +44,9 @@ The following table groups the open checks by the reason that Code Assist record
 | 1 | `DATEFNS-008` | [client/src/components/admin/TGBotStats.tsx:137](https://github.com/0xChris-Defi/LuckyScan/blob/758e313cd23836d617cdfc100b43d84d2daaed0e/client/src/components/admin/TGBotStats.tsx#L137) | Unresolved argument of date-fns#format |
 | 2 | `DATEFNS-008` | [client/src/components/admin/TGBotStats.tsx:195](https://github.com/0xChris-Defi/LuckyScan/blob/758e313cd23836d617cdfc100b43d84d2daaed0e/client/src/components/admin/TGBotStats.tsx#L195) | Unresolved argument of date-fns#format |
 | 3 | `DATEFNS-008` | [client/src/components/admin/TGBotStats.tsx:257](https://github.com/0xChris-Defi/LuckyScan/blob/758e313cd23836d617cdfc100b43d84d2daaed0e/client/src/components/admin/TGBotStats.tsx#L257) | Unresolved argument of date-fns#format |
-| 4 | `DATEFNS-008` | [client/src/pages/ComponentShowcase.tsx:485](https://github.com/0xChris-Defi/LuckyScan/blob/758e313cd23836d617cdfc100b43d84d2daaed0e/client/src/pages/ComponentShowcase.tsx#L485) | Unresolved argument of date-fns#format |
-| 5 | `DATEFNS-008` | [client/src/pages/ComponentShowcase.tsx:508](https://github.com/0xChris-Defi/LuckyScan/blob/758e313cd23836d617cdfc100b43d84d2daaed0e/client/src/pages/ComponentShowcase.tsx#L508) | Unresolved argument of date-fns#format |
-| 6 | `DATEFNS-008` | [client/src/pages/ComponentShowcase.tsx:530](https://github.com/0xChris-Defi/LuckyScan/blob/758e313cd23836d617cdfc100b43d84d2daaed0e/client/src/pages/ComponentShowcase.tsx#L530) | Unresolved argument of date-fns#format |
+| 4 | `DATEFNS-008` | [client/src/pages/ComponentShowcase.tsx:485](https://github.com/0xChris-Defi/LuckyScan/blob/758e313cd23836d617cdfc100b43d84d2daaed0e/client/src/pages/ComponentShowcase.tsx#L485) | A condition decides whether date-fns#format runs |
+| 5 | `DATEFNS-008` | [client/src/pages/ComponentShowcase.tsx:508](https://github.com/0xChris-Defi/LuckyScan/blob/758e313cd23836d617cdfc100b43d84d2daaed0e/client/src/pages/ComponentShowcase.tsx#L508) | A condition decides whether date-fns#format runs |
+| 6 | `DATEFNS-008` | [client/src/pages/ComponentShowcase.tsx:530](https://github.com/0xChris-Defi/LuckyScan/blob/758e313cd23836d617cdfc100b43d84d2daaed0e/client/src/pages/ComponentShowcase.tsx#L530) | A condition decides whether date-fns#format runs |
 | 7 | `MYSQL2-002` | [check\_webhook.mjs:5](https://github.com/0xChris-Defi/LuckyScan/blob/758e313cd23836d617cdfc100b43d84d2daaed0e/check_webhook.mjs#L5) | Cannot verify mysql2/promise#default.createConnection ssl |
 | 8 | `MYSQL2-002` | [scripts/clean\_duplicate\_addresses.mjs:11](https://github.com/0xChris-Defi/LuckyScan/blob/758e313cd23836d617cdfc100b43d84d2daaed0e/scripts/clean_duplicate_addresses.mjs#L11) | Cannot verify mysql2/promise#default.createConnection ssl |
 | 9 | `MYSQL2-002` | [scripts/clean\_price\_cache\_duplicates.mjs:12](https://github.com/0xChris-Defi/LuckyScan/blob/758e313cd23836d617cdfc100b43d84d2daaed0e/scripts/clean_price_cache_duplicates.mjs#L12) | Cannot verify mysql2/promise#default.createConnection ssl |
@@ -54,38 +55,38 @@ The following table groups the open checks by the reason that Code Assist record
 | 12 | `MYSQL2-003` | [scripts/clean\_duplicate\_addresses.mjs:11](https://github.com/0xChris-Defi/LuckyScan/blob/758e313cd23836d617cdfc100b43d84d2daaed0e/scripts/clean_duplicate_addresses.mjs#L11) | Cannot verify mysql2/promise#default.createConnection maxPreparedStatements |
 | 13 | `MYSQL2-003` | [scripts/clean\_price\_cache\_duplicates.mjs:12](https://github.com/0xChris-Defi/LuckyScan/blob/758e313cd23836d617cdfc100b43d84d2daaed0e/scripts/clean_price_cache_duplicates.mjs#L12) | Cannot verify mysql2/promise#default.createConnection maxPreparedStatements |
 | 14 | `MYSQL2-003` | [seed-site-config.mjs:102](https://github.com/0xChris-Defi/LuckyScan/blob/758e313cd23836d617cdfc100b43d84d2daaed0e/seed-site-config.mjs#L102) | Cannot verify mysql2/promise#default.createConnection maxPreparedStatements |
-| 15 | `PASSPORT-003` | [server/oauthRouter.ts:35](https://github.com/0xChris-Defi/LuckyScan/blob/758e313cd23836d617cdfc100b43d84d2daaed0e/server/oauthRouter.ts#L35) | Unresolved argument of passport#default.use |
-| 16 | `PASSPORT-003` | [server/oauthRouter.ts:119](https://github.com/0xChris-Defi/LuckyScan/blob/758e313cd23836d617cdfc100b43d84d2daaed0e/server/oauthRouter.ts#L119) | Unresolved argument of passport#default.use |
+| 15 | `PASSPORT-003` | [server/oauthRouter.ts:35](https://github.com/0xChris-Defi/LuckyScan/blob/758e313cd23836d617cdfc100b43d84d2daaed0e/server/oauthRouter.ts#L35) | A condition decides whether passport#default.use runs |
+| 16 | `PASSPORT-003` | [server/oauthRouter.ts:119](https://github.com/0xChris-Defi/LuckyScan/blob/758e313cd23836d617cdfc100b43d84d2daaed0e/server/oauthRouter.ts#L119) | A condition decides whether passport#default.use runs |
 | 17 | `RHF-001` | [client/src/components/ui/form.tsx:40](https://github.com/0xChris-Defi/LuckyScan/blob/758e313cd23836d617cdfc100b43d84d2daaed0e/client/src/components/ui/form.tsx#L40) | Cannot verify react-hook-form#Controller render |
 | 18 | `RHF-010` | [client/src/components/ui/form.tsx:40](https://github.com/0xChris-Defi/LuckyScan/blob/758e313cd23836d617cdfc100b43d84d2daaed0e/client/src/components/ui/form.tsx#L40) | Cannot verify react-hook-form#Controller name |
 | 19 | `TRPC-009` | [server/\_core/trpc.ts:6](https://github.com/0xChris-Defi/LuckyScan/blob/758e313cd23836d617cdfc100b43d84d2daaed0e/server/_core/trpc.ts#L6) | Cannot verify @trpc/server#initTRPC.context transformer |
-| 20 | `TRPC-010` | [server/\_core/notification.ts:44](https://github.com/0xChris-Defi/LuckyScan/blob/758e313cd23836d617cdfc100b43d84d2daaed0e/server/_core/notification.ts#L44) | Cannot verify @trpc/server#TRPCError code |
-| 21 | `TRPC-010` | [server/\_core/notification.ts:51](https://github.com/0xChris-Defi/LuckyScan/blob/758e313cd23836d617cdfc100b43d84d2daaed0e/server/_core/notification.ts#L51) | Cannot verify @trpc/server#TRPCError code |
-| 22 | `TRPC-010` | [server/\_core/notification.ts:72](https://github.com/0xChris-Defi/LuckyScan/blob/758e313cd23836d617cdfc100b43d84d2daaed0e/server/_core/notification.ts#L72) | Cannot verify @trpc/server#TRPCError code |
-| 23 | `TRPC-010` | [server/\_core/notification.ts:79](https://github.com/0xChris-Defi/LuckyScan/blob/758e313cd23836d617cdfc100b43d84d2daaed0e/server/_core/notification.ts#L79) | Cannot verify @trpc/server#TRPCError code |
-| 24 | `TRPC-010` | [server/adminRouter.ts:744](https://github.com/0xChris-Defi/LuckyScan/blob/758e313cd23836d617cdfc100b43d84d2daaed0e/server/adminRouter.ts#L744) | Cannot verify @trpc/server#TRPCError code |
-| 25 | `TRPC-010` | [server/adminRouter.ts:825](https://github.com/0xChris-Defi/LuckyScan/blob/758e313cd23836d617cdfc100b43d84d2daaed0e/server/adminRouter.ts#L825) | Cannot verify @trpc/server#TRPCError code |
-| 26 | `TRPC-010` | [server/adminRouter.ts:1122](https://github.com/0xChris-Defi/LuckyScan/blob/758e313cd23836d617cdfc100b43d84d2daaed0e/server/adminRouter.ts#L1122) | Cannot verify @trpc/server#TRPCError code |
-| 27 | `TRPC-010` | [server/walletAuth.ts:89](https://github.com/0xChris-Defi/LuckyScan/blob/758e313cd23836d617cdfc100b43d84d2daaed0e/server/walletAuth.ts#L89) | Cannot verify @trpc/server#TRPCError code |
-| 28 | `TRPC-010` | [server/walletAuth.ts:111](https://github.com/0xChris-Defi/LuckyScan/blob/758e313cd23836d617cdfc100b43d84d2daaed0e/server/walletAuth.ts#L111) | Cannot verify @trpc/server#TRPCError code |
-| 29 | `TRPC-011` | [server/\_core/notification.ts:44](https://github.com/0xChris-Defi/LuckyScan/blob/758e313cd23836d617cdfc100b43d84d2daaed0e/server/_core/notification.ts#L44) | Cannot verify @trpc/server#TRPCError code |
-| 30 | `TRPC-011` | [server/\_core/notification.ts:51](https://github.com/0xChris-Defi/LuckyScan/blob/758e313cd23836d617cdfc100b43d84d2daaed0e/server/_core/notification.ts#L51) | Cannot verify @trpc/server#TRPCError code |
-| 31 | `TRPC-011` | [server/\_core/notification.ts:72](https://github.com/0xChris-Defi/LuckyScan/blob/758e313cd23836d617cdfc100b43d84d2daaed0e/server/_core/notification.ts#L72) | Cannot verify @trpc/server#TRPCError code |
-| 32 | `TRPC-011` | [server/\_core/notification.ts:79](https://github.com/0xChris-Defi/LuckyScan/blob/758e313cd23836d617cdfc100b43d84d2daaed0e/server/_core/notification.ts#L79) | Cannot verify @trpc/server#TRPCError code |
-| 33 | `TRPC-011` | [server/adminRouter.ts:744](https://github.com/0xChris-Defi/LuckyScan/blob/758e313cd23836d617cdfc100b43d84d2daaed0e/server/adminRouter.ts#L744) | Cannot verify @trpc/server#TRPCError code |
-| 34 | `TRPC-011` | [server/adminRouter.ts:825](https://github.com/0xChris-Defi/LuckyScan/blob/758e313cd23836d617cdfc100b43d84d2daaed0e/server/adminRouter.ts#L825) | Cannot verify @trpc/server#TRPCError code |
-| 35 | `TRPC-011` | [server/adminRouter.ts:1122](https://github.com/0xChris-Defi/LuckyScan/blob/758e313cd23836d617cdfc100b43d84d2daaed0e/server/adminRouter.ts#L1122) | Cannot verify @trpc/server#TRPCError code |
-| 36 | `TRPC-011` | [server/walletAuth.ts:89](https://github.com/0xChris-Defi/LuckyScan/blob/758e313cd23836d617cdfc100b43d84d2daaed0e/server/walletAuth.ts#L89) | Cannot verify @trpc/server#TRPCError code |
-| 37 | `TRPC-011` | [server/walletAuth.ts:111](https://github.com/0xChris-Defi/LuckyScan/blob/758e313cd23836d617cdfc100b43d84d2daaed0e/server/walletAuth.ts#L111) | Cannot verify @trpc/server#TRPCError code |
-| 38 | `TRPC-012` | [server/\_core/notification.ts:44](https://github.com/0xChris-Defi/LuckyScan/blob/758e313cd23836d617cdfc100b43d84d2daaed0e/server/_core/notification.ts#L44) | Unresolved argument of @trpc/server#TRPCError |
-| 39 | `TRPC-012` | [server/\_core/notification.ts:51](https://github.com/0xChris-Defi/LuckyScan/blob/758e313cd23836d617cdfc100b43d84d2daaed0e/server/_core/notification.ts#L51) | Unresolved argument of @trpc/server#TRPCError |
-| 40 | `TRPC-012` | [server/\_core/notification.ts:72](https://github.com/0xChris-Defi/LuckyScan/blob/758e313cd23836d617cdfc100b43d84d2daaed0e/server/_core/notification.ts#L72) | Unresolved argument of @trpc/server#TRPCError |
-| 41 | `TRPC-012` | [server/\_core/notification.ts:79](https://github.com/0xChris-Defi/LuckyScan/blob/758e313cd23836d617cdfc100b43d84d2daaed0e/server/_core/notification.ts#L79) | Unresolved argument of @trpc/server#TRPCError |
-| 42 | `TRPC-012` | [server/adminRouter.ts:744](https://github.com/0xChris-Defi/LuckyScan/blob/758e313cd23836d617cdfc100b43d84d2daaed0e/server/adminRouter.ts#L744) | Unresolved argument of @trpc/server#TRPCError |
-| 43 | `TRPC-012` | [server/adminRouter.ts:825](https://github.com/0xChris-Defi/LuckyScan/blob/758e313cd23836d617cdfc100b43d84d2daaed0e/server/adminRouter.ts#L825) | Unresolved argument of @trpc/server#TRPCError |
-| 44 | `TRPC-012` | [server/adminRouter.ts:1122](https://github.com/0xChris-Defi/LuckyScan/blob/758e313cd23836d617cdfc100b43d84d2daaed0e/server/adminRouter.ts#L1122) | Unresolved argument of @trpc/server#TRPCError |
-| 45 | `TRPC-012` | [server/walletAuth.ts:89](https://github.com/0xChris-Defi/LuckyScan/blob/758e313cd23836d617cdfc100b43d84d2daaed0e/server/walletAuth.ts#L89) | Unresolved argument of @trpc/server#TRPCError |
-| 46 | `TRPC-012` | [server/walletAuth.ts:111](https://github.com/0xChris-Defi/LuckyScan/blob/758e313cd23836d617cdfc100b43d84d2daaed0e/server/walletAuth.ts#L111) | Unresolved argument of @trpc/server#TRPCError |
+| 20 | `TRPC-010` | [server/\_core/notification.ts:44](https://github.com/0xChris-Defi/LuckyScan/blob/758e313cd23836d617cdfc100b43d84d2daaed0e/server/_core/notification.ts#L44) | A condition decides whether @trpc/server#TRPCError runs |
+| 21 | `TRPC-010` | [server/\_core/notification.ts:51](https://github.com/0xChris-Defi/LuckyScan/blob/758e313cd23836d617cdfc100b43d84d2daaed0e/server/_core/notification.ts#L51) | A condition decides whether @trpc/server#TRPCError runs |
+| 22 | `TRPC-010` | [server/\_core/notification.ts:72](https://github.com/0xChris-Defi/LuckyScan/blob/758e313cd23836d617cdfc100b43d84d2daaed0e/server/_core/notification.ts#L72) | A condition decides whether @trpc/server#TRPCError runs |
+| 23 | `TRPC-010` | [server/\_core/notification.ts:79](https://github.com/0xChris-Defi/LuckyScan/blob/758e313cd23836d617cdfc100b43d84d2daaed0e/server/_core/notification.ts#L79) | A condition decides whether @trpc/server#TRPCError runs |
+| 24 | `TRPC-010` | [server/adminRouter.ts:744](https://github.com/0xChris-Defi/LuckyScan/blob/758e313cd23836d617cdfc100b43d84d2daaed0e/server/adminRouter.ts#L744) | A condition decides whether @trpc/server#TRPCError runs |
+| 25 | `TRPC-010` | [server/adminRouter.ts:825](https://github.com/0xChris-Defi/LuckyScan/blob/758e313cd23836d617cdfc100b43d84d2daaed0e/server/adminRouter.ts#L825) | A condition decides whether @trpc/server#TRPCError runs |
+| 26 | `TRPC-010` | [server/adminRouter.ts:1122](https://github.com/0xChris-Defi/LuckyScan/blob/758e313cd23836d617cdfc100b43d84d2daaed0e/server/adminRouter.ts#L1122) | A condition decides whether @trpc/server#TRPCError runs |
+| 27 | `TRPC-010` | [server/walletAuth.ts:89](https://github.com/0xChris-Defi/LuckyScan/blob/758e313cd23836d617cdfc100b43d84d2daaed0e/server/walletAuth.ts#L89) | A condition decides whether @trpc/server#TRPCError runs |
+| 28 | `TRPC-010` | [server/walletAuth.ts:111](https://github.com/0xChris-Defi/LuckyScan/blob/758e313cd23836d617cdfc100b43d84d2daaed0e/server/walletAuth.ts#L111) | A condition decides whether @trpc/server#TRPCError runs |
+| 29 | `TRPC-011` | [server/\_core/notification.ts:44](https://github.com/0xChris-Defi/LuckyScan/blob/758e313cd23836d617cdfc100b43d84d2daaed0e/server/_core/notification.ts#L44) | A condition decides whether @trpc/server#TRPCError runs |
+| 30 | `TRPC-011` | [server/\_core/notification.ts:51](https://github.com/0xChris-Defi/LuckyScan/blob/758e313cd23836d617cdfc100b43d84d2daaed0e/server/_core/notification.ts#L51) | A condition decides whether @trpc/server#TRPCError runs |
+| 31 | `TRPC-011` | [server/\_core/notification.ts:72](https://github.com/0xChris-Defi/LuckyScan/blob/758e313cd23836d617cdfc100b43d84d2daaed0e/server/_core/notification.ts#L72) | A condition decides whether @trpc/server#TRPCError runs |
+| 32 | `TRPC-011` | [server/\_core/notification.ts:79](https://github.com/0xChris-Defi/LuckyScan/blob/758e313cd23836d617cdfc100b43d84d2daaed0e/server/_core/notification.ts#L79) | A condition decides whether @trpc/server#TRPCError runs |
+| 33 | `TRPC-011` | [server/adminRouter.ts:744](https://github.com/0xChris-Defi/LuckyScan/blob/758e313cd23836d617cdfc100b43d84d2daaed0e/server/adminRouter.ts#L744) | A condition decides whether @trpc/server#TRPCError runs |
+| 34 | `TRPC-011` | [server/adminRouter.ts:825](https://github.com/0xChris-Defi/LuckyScan/blob/758e313cd23836d617cdfc100b43d84d2daaed0e/server/adminRouter.ts#L825) | A condition decides whether @trpc/server#TRPCError runs |
+| 35 | `TRPC-011` | [server/adminRouter.ts:1122](https://github.com/0xChris-Defi/LuckyScan/blob/758e313cd23836d617cdfc100b43d84d2daaed0e/server/adminRouter.ts#L1122) | A condition decides whether @trpc/server#TRPCError runs |
+| 36 | `TRPC-011` | [server/walletAuth.ts:89](https://github.com/0xChris-Defi/LuckyScan/blob/758e313cd23836d617cdfc100b43d84d2daaed0e/server/walletAuth.ts#L89) | A condition decides whether @trpc/server#TRPCError runs |
+| 37 | `TRPC-011` | [server/walletAuth.ts:111](https://github.com/0xChris-Defi/LuckyScan/blob/758e313cd23836d617cdfc100b43d84d2daaed0e/server/walletAuth.ts#L111) | A condition decides whether @trpc/server#TRPCError runs |
+| 38 | `TRPC-012` | [server/\_core/notification.ts:44](https://github.com/0xChris-Defi/LuckyScan/blob/758e313cd23836d617cdfc100b43d84d2daaed0e/server/_core/notification.ts#L44) | A condition decides whether @trpc/server#TRPCError runs |
+| 39 | `TRPC-012` | [server/\_core/notification.ts:51](https://github.com/0xChris-Defi/LuckyScan/blob/758e313cd23836d617cdfc100b43d84d2daaed0e/server/_core/notification.ts#L51) | A condition decides whether @trpc/server#TRPCError runs |
+| 40 | `TRPC-012` | [server/\_core/notification.ts:72](https://github.com/0xChris-Defi/LuckyScan/blob/758e313cd23836d617cdfc100b43d84d2daaed0e/server/_core/notification.ts#L72) | A condition decides whether @trpc/server#TRPCError runs |
+| 41 | `TRPC-012` | [server/\_core/notification.ts:79](https://github.com/0xChris-Defi/LuckyScan/blob/758e313cd23836d617cdfc100b43d84d2daaed0e/server/_core/notification.ts#L79) | A condition decides whether @trpc/server#TRPCError runs |
+| 42 | `TRPC-012` | [server/adminRouter.ts:744](https://github.com/0xChris-Defi/LuckyScan/blob/758e313cd23836d617cdfc100b43d84d2daaed0e/server/adminRouter.ts#L744) | A condition decides whether @trpc/server#TRPCError runs |
+| 43 | `TRPC-012` | [server/adminRouter.ts:825](https://github.com/0xChris-Defi/LuckyScan/blob/758e313cd23836d617cdfc100b43d84d2daaed0e/server/adminRouter.ts#L825) | A condition decides whether @trpc/server#TRPCError runs |
+| 44 | `TRPC-012` | [server/adminRouter.ts:1122](https://github.com/0xChris-Defi/LuckyScan/blob/758e313cd23836d617cdfc100b43d84d2daaed0e/server/adminRouter.ts#L1122) | A condition decides whether @trpc/server#TRPCError runs |
+| 45 | `TRPC-012` | [server/walletAuth.ts:89](https://github.com/0xChris-Defi/LuckyScan/blob/758e313cd23836d617cdfc100b43d84d2daaed0e/server/walletAuth.ts#L89) | A condition decides whether @trpc/server#TRPCError runs |
+| 46 | `TRPC-012` | [server/walletAuth.ts:111](https://github.com/0xChris-Defi/LuckyScan/blob/758e313cd23836d617cdfc100b43d84d2daaed0e/server/walletAuth.ts#L111) | A condition decides whether @trpc/server#TRPCError runs |
 
 </details>
 
@@ -224,7 +225,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/0xChris-Defi/LuckyScan.git

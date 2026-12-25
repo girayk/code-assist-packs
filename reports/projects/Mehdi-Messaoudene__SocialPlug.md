@@ -6,8 +6,8 @@ The scan reported no problems. 38 of the 458 checks stayed open.
 |---|---|
 | Project | [Mehdi-Messaoudene/SocialPlug](https://github.com/Mehdi-Messaoudene/SocialPlug) |
 | Commit | [`251311c`](https://github.com/Mehdi-Messaoudene/SocialPlug/tree/251311c397277b7261d8f48571730b267e2129c6) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 127 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,9 +32,10 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 18 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 13 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | The rendered output cannot be read | 12 | It comes from other components or from a condition. |
 | An export or result cannot be read | 8 | Another function builds it. |
+| A module or registration cannot be read | 5 | It is added in a way that the source does not show completely. |
 | **Total** | **38** | |
 
 <details>
@@ -63,19 +64,19 @@ The following table groups the open checks by the reason that Code Assist record
 | 19 | `NEXT-RSC-001` | [apps/web/src/app/layout.tsx:1](https://github.com/Mehdi-Messaoudene/SocialPlug/blob/251311c397277b7261d8f48571730b267e2129c6/apps/web/src/app/layout.tsx#L1) | Unresolved nested view calls |
 | 20 | `NEXT-RSC-001` | [apps/web/src/app/login/page.tsx:1](https://github.com/Mehdi-Messaoudene/SocialPlug/blob/251311c397277b7261d8f48571730b267e2129c6/apps/web/src/app/login/page.tsx#L1) | Unresolved nested view calls |
 | 21 | `PG-001` | [scripts/prepare-tests.mjs:9](https://github.com/Mehdi-Messaoudene/SocialPlug/blob/251311c397277b7261d8f48571730b267e2129c6/scripts/prepare-tests.mjs#L9) | Unresolved argument of pg#default.Client |
-| 22 | `PG-001` | [scripts/prepare-tests.mjs:9](https://github.com/Mehdi-Messaoudene/SocialPlug/blob/251311c397277b7261d8f48571730b267e2129c6/scripts/prepare-tests.mjs#L9) | Unresolved argument of pg#default.Client |
+| 22 | `PG-001` | [scripts/prepare-tests.mjs:9](https://github.com/Mehdi-Messaoudene/SocialPlug/blob/251311c397277b7261d8f48571730b267e2129c6/scripts/prepare-tests.mjs#L9) | A condition decides whether pg#default.Client runs |
 | 23 | `PG-001` | [scripts/verify-backup.mjs:12](https://github.com/Mehdi-Messaoudene/SocialPlug/blob/251311c397277b7261d8f48571730b267e2129c6/scripts/verify-backup.mjs#L12) | Unresolved argument of pg#default.Client |
 | 24 | `PG-004` | [scripts/prepare-tests.mjs:9](https://github.com/Mehdi-Messaoudene/SocialPlug/blob/251311c397277b7261d8f48571730b267e2129c6/scripts/prepare-tests.mjs#L9) | Unresolved argument of pg#default.Client |
-| 25 | `PG-004` | [scripts/prepare-tests.mjs:9](https://github.com/Mehdi-Messaoudene/SocialPlug/blob/251311c397277b7261d8f48571730b267e2129c6/scripts/prepare-tests.mjs#L9) | Unresolved argument of pg#default.Client |
+| 25 | `PG-004` | [scripts/prepare-tests.mjs:9](https://github.com/Mehdi-Messaoudene/SocialPlug/blob/251311c397277b7261d8f48571730b267e2129c6/scripts/prepare-tests.mjs#L9) | A condition decides whether pg#default.Client runs |
 | 26 | `PG-004` | [scripts/verify-backup.mjs:12](https://github.com/Mehdi-Messaoudene/SocialPlug/blob/251311c397277b7261d8f48571730b267e2129c6/scripts/verify-backup.mjs#L12) | Unresolved argument of pg#default.Client |
 | 27 | `PG-006` | [scripts/prepare-tests.mjs:9](https://github.com/Mehdi-Messaoudene/SocialPlug/blob/251311c397277b7261d8f48571730b267e2129c6/scripts/prepare-tests.mjs#L9) | Unresolved argument of pg#default.Client |
-| 28 | `PG-006` | [scripts/prepare-tests.mjs:9](https://github.com/Mehdi-Messaoudene/SocialPlug/blob/251311c397277b7261d8f48571730b267e2129c6/scripts/prepare-tests.mjs#L9) | Unresolved argument of pg#default.Client |
+| 28 | `PG-006` | [scripts/prepare-tests.mjs:9](https://github.com/Mehdi-Messaoudene/SocialPlug/blob/251311c397277b7261d8f48571730b267e2129c6/scripts/prepare-tests.mjs#L9) | A condition decides whether pg#default.Client runs |
 | 29 | `PG-006` | [scripts/verify-backup.mjs:12](https://github.com/Mehdi-Messaoudene/SocialPlug/blob/251311c397277b7261d8f48571730b267e2129c6/scripts/verify-backup.mjs#L12) | Unresolved argument of pg#default.Client |
 | 30 | `PG-008` | [scripts/prepare-tests.mjs:9](https://github.com/Mehdi-Messaoudene/SocialPlug/blob/251311c397277b7261d8f48571730b267e2129c6/scripts/prepare-tests.mjs#L9) | Cannot verify pg#default.Client text |
-| 31 | `PG-008` | [scripts/prepare-tests.mjs:9](https://github.com/Mehdi-Messaoudene/SocialPlug/blob/251311c397277b7261d8f48571730b267e2129c6/scripts/prepare-tests.mjs#L9) | Cannot verify pg#default.Client text |
+| 31 | `PG-008` | [scripts/prepare-tests.mjs:9](https://github.com/Mehdi-Messaoudene/SocialPlug/blob/251311c397277b7261d8f48571730b267e2129c6/scripts/prepare-tests.mjs#L9) | A condition decides whether pg#default.Client runs |
 | 32 | `PG-008` | [scripts/verify-backup.mjs:12](https://github.com/Mehdi-Messaoudene/SocialPlug/blob/251311c397277b7261d8f48571730b267e2129c6/scripts/verify-backup.mjs#L12) | Cannot verify pg#default.Client text |
 | 33 | `PG-010` | [scripts/prepare-tests.mjs:9](https://github.com/Mehdi-Messaoudene/SocialPlug/blob/251311c397277b7261d8f48571730b267e2129c6/scripts/prepare-tests.mjs#L9) | Unresolved argument of pg#default.Client |
-| 34 | `PG-010` | [scripts/prepare-tests.mjs:9](https://github.com/Mehdi-Messaoudene/SocialPlug/blob/251311c397277b7261d8f48571730b267e2129c6/scripts/prepare-tests.mjs#L9) | Unresolved argument of pg#default.Client |
+| 34 | `PG-010` | [scripts/prepare-tests.mjs:9](https://github.com/Mehdi-Messaoudene/SocialPlug/blob/251311c397277b7261d8f48571730b267e2129c6/scripts/prepare-tests.mjs#L9) | A condition decides whether pg#default.Client runs |
 | 35 | `PG-010` | [scripts/verify-backup.mjs:12](https://github.com/Mehdi-Messaoudene/SocialPlug/blob/251311c397277b7261d8f48571730b267e2129c6/scripts/verify-backup.mjs#L12) | Unresolved argument of pg#default.Client |
 | 36 | `PG-011` | [scripts/prepare-tests.mjs:6](https://github.com/Mehdi-Messaoudene/SocialPlug/blob/251311c397277b7261d8f48571730b267e2129c6/scripts/prepare-tests.mjs#L6) | Cannot verify pg#default.Client sslnegotiation |
 | 37 | `PG-011` | [scripts/verify-backup.mjs:11](https://github.com/Mehdi-Messaoudene/SocialPlug/blob/251311c397277b7261d8f48571730b267e2129c6/scripts/verify-backup.mjs#L11) | Cannot verify pg#default.Client sslnegotiation |
@@ -177,7 +178,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Mehdi-Messaoudene/SocialPlug.git

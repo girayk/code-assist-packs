@@ -6,8 +6,8 @@ The scan reported no problems. 2 of the 32 checks stayed open.
 |---|---|
 | Project | [Ammaar-Alam/project-01-spatial-reasoning](https://github.com/Ammaar-Alam/project-01-spatial-reasoning) |
 | Commit | [`ce63e3f`](https://github.com/Ammaar-Alam/project-01-spatial-reasoning/tree/ce63e3f3d1ca1bcf93455d00be4639e9d0387119) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 24 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 2 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 1 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 1 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | **Total** | **2** | |
 
 <details>
@@ -40,7 +41,7 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `OPENAI-006` | [src/providers.ts:151](https://github.com/Ammaar-Alam/project-01-spatial-reasoning/blob/ce63e3f3d1ca1bcf93455d00be4639e9d0387119/src/providers.ts#L151) | Cannot verify openai#default timeout |
+| 1 | `OPENAI-006` | [src/providers.ts:151](https://github.com/Ammaar-Alam/project-01-spatial-reasoning/blob/ce63e3f3d1ca1bcf93455d00be4639e9d0387119/src/providers.ts#L151) | A condition decides whether openai#default runs |
 | 2 | `OPENAI-011` | [src/providers.ts:300](https://github.com/Ammaar-Alam/project-01-spatial-reasoning/blob/ce63e3f3d1ca1bcf93455d00be4639e9d0387119/src/providers.ts#L300) | Cannot verify openai#default include, include_obfuscation, starting_after, stream, betas, after, before, limit, order |
 
 </details>
@@ -91,7 +92,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Ammaar-Alam/project-01-spatial-reasoning.git

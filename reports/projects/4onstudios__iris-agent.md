@@ -6,8 +6,8 @@ The scan reported no problems. 23 of the 253 checks stayed open.
 |---|---|
 | Project | [4onstudios/iris-agent](https://github.com/4onstudios/iris-agent), "Standalone HTTP coding-agent service and CLI with ACP (Agent Client Protocol) support." |
 | Commit | [`fdffaf4`](https://github.com/4onstudios/iris-agent/tree/fdffaf41c500fd37662fefd18627b642f3340c37) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 172 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 23 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 14 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 9 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | **Total** | **23** | |
 
 <details>
@@ -49,20 +50,20 @@ The following table groups the open checks by the reason that Code Assist record
 | 7 | `EXPRESS-005` | [tests/agent.runLifecycle.test.ts:95](https://github.com/4onstudios/iris-agent/blob/fdffaf41c500fd37662fefd18627b642f3340c37/tests/agent.runLifecycle.test.ts#L95) | Unresolved condition argument of express#default |
 | 8 | `EXPRESS-005` | [tests/agent.slashCommand.test.ts:111](https://github.com/4onstudios/iris-agent/blob/fdffaf41c500fd37662fefd18627b642f3340c37/tests/agent.slashCommand.test.ts#L111) | Unresolved condition argument of express#default |
 | 9 | `EXPRESS-005` | [tests/agent.toolStatusPayload.test.ts:67](https://github.com/4onstudios/iris-agent/blob/fdffaf41c500fd37662fefd18627b642f3340c37/tests/agent.toolStatusPayload.test.ts#L67) | Unresolved condition argument of express#default |
-| 10 | `EXPRESS-007` | [api/agent.ts:2242](https://github.com/4onstudios/iris-agent/blob/fdffaf41c500fd37662fefd18627b642f3340c37/api/agent.ts#L2242) | Unresolved argument of express#default.Router |
-| 11 | `EXPRESS-007` | [api/agent.ts:2498](https://github.com/4onstudios/iris-agent/blob/fdffaf41c500fd37662fefd18627b642f3340c37/api/agent.ts#L2498) | Unresolved argument of express#default.Router |
-| 12 | `EXPRESS-007` | [api/agent.ts:2552](https://github.com/4onstudios/iris-agent/blob/fdffaf41c500fd37662fefd18627b642f3340c37/api/agent.ts#L2552) | Unresolved argument of express#default.Router |
-| 13 | `EXPRESS-007` | [api/agent.ts:2572](https://github.com/4onstudios/iris-agent/blob/fdffaf41c500fd37662fefd18627b642f3340c37/api/agent.ts#L2572) | Unresolved argument of express#default.Router |
-| 14 | `EXPRESS-007` | [api/agent.ts:2598](https://github.com/4onstudios/iris-agent/blob/fdffaf41c500fd37662fefd18627b642f3340c37/api/agent.ts#L2598) | Unresolved argument of express#default.Router |
-| 15 | `EXPRESS-007` | [api/agent.ts:4328](https://github.com/4onstudios/iris-agent/blob/fdffaf41c500fd37662fefd18627b642f3340c37/api/agent.ts#L4328) | Unresolved argument of express#default.Router |
-| 16 | `EXPRESS-007` | [api/agent.ts:5302](https://github.com/4onstudios/iris-agent/blob/fdffaf41c500fd37662fefd18627b642f3340c37/api/agent.ts#L5302) | Unresolved argument of express#default.Router |
-| 17 | `EXPRESS-007` | [api/agent.ts:5856](https://github.com/4onstudios/iris-agent/blob/fdffaf41c500fd37662fefd18627b642f3340c37/api/agent.ts#L5856) | Unresolved argument of express#default.Router |
-| 18 | `EXPRESS-007` | [api/agent.ts:5873](https://github.com/4onstudios/iris-agent/blob/fdffaf41c500fd37662fefd18627b642f3340c37/api/agent.ts#L5873) | Unresolved argument of express#default.Router |
-| 19 | `EXPRESS-007` | [api/agent.ts:5900](https://github.com/4onstudios/iris-agent/blob/fdffaf41c500fd37662fefd18627b642f3340c37/api/agent.ts#L5900) | Unresolved argument of express#default.Router |
-| 20 | `EXPRESS-007` | [api/agent.ts:5963](https://github.com/4onstudios/iris-agent/blob/fdffaf41c500fd37662fefd18627b642f3340c37/api/agent.ts#L5963) | Unresolved argument of express#default.Router |
-| 21 | `EXPRESS-007` | [api/agent.ts:6037](https://github.com/4onstudios/iris-agent/blob/fdffaf41c500fd37662fefd18627b642f3340c37/api/agent.ts#L6037) | Unresolved argument of express#default.Router |
-| 22 | `EXPRESS-007` | [api/agent.ts:6043](https://github.com/4onstudios/iris-agent/blob/fdffaf41c500fd37662fefd18627b642f3340c37/api/agent.ts#L6043) | Unresolved argument of express#default.Router |
-| 23 | `EXPRESS-007` | [server.ts:24](https://github.com/4onstudios/iris-agent/blob/fdffaf41c500fd37662fefd18627b642f3340c37/server.ts#L24) | Unresolved argument of express#default |
+| 10 | `EXPRESS-007` | [api/agent.ts:2242](https://github.com/4onstudios/iris-agent/blob/fdffaf41c500fd37662fefd18627b642f3340c37/api/agent.ts#L2242) | A condition decides whether express#default.Router runs |
+| 11 | `EXPRESS-007` | [api/agent.ts:2498](https://github.com/4onstudios/iris-agent/blob/fdffaf41c500fd37662fefd18627b642f3340c37/api/agent.ts#L2498) | A condition decides whether express#default.Router runs |
+| 12 | `EXPRESS-007` | [api/agent.ts:2552](https://github.com/4onstudios/iris-agent/blob/fdffaf41c500fd37662fefd18627b642f3340c37/api/agent.ts#L2552) | A condition decides whether express#default.Router runs |
+| 13 | `EXPRESS-007` | [api/agent.ts:2572](https://github.com/4onstudios/iris-agent/blob/fdffaf41c500fd37662fefd18627b642f3340c37/api/agent.ts#L2572) | A condition decides whether express#default.Router runs |
+| 14 | `EXPRESS-007` | [api/agent.ts:2598](https://github.com/4onstudios/iris-agent/blob/fdffaf41c500fd37662fefd18627b642f3340c37/api/agent.ts#L2598) | A condition decides whether express#default.Router runs |
+| 15 | `EXPRESS-007` | [api/agent.ts:4328](https://github.com/4onstudios/iris-agent/blob/fdffaf41c500fd37662fefd18627b642f3340c37/api/agent.ts#L4328) | A condition decides whether express#default.Router runs |
+| 16 | `EXPRESS-007` | [api/agent.ts:5302](https://github.com/4onstudios/iris-agent/blob/fdffaf41c500fd37662fefd18627b642f3340c37/api/agent.ts#L5302) | A condition decides whether express#default.Router runs |
+| 17 | `EXPRESS-007` | [api/agent.ts:5856](https://github.com/4onstudios/iris-agent/blob/fdffaf41c500fd37662fefd18627b642f3340c37/api/agent.ts#L5856) | A condition decides whether express#default.Router runs |
+| 18 | `EXPRESS-007` | [api/agent.ts:5873](https://github.com/4onstudios/iris-agent/blob/fdffaf41c500fd37662fefd18627b642f3340c37/api/agent.ts#L5873) | A condition decides whether express#default.Router runs |
+| 19 | `EXPRESS-007` | [api/agent.ts:5900](https://github.com/4onstudios/iris-agent/blob/fdffaf41c500fd37662fefd18627b642f3340c37/api/agent.ts#L5900) | A condition decides whether express#default.Router runs |
+| 20 | `EXPRESS-007` | [api/agent.ts:5963](https://github.com/4onstudios/iris-agent/blob/fdffaf41c500fd37662fefd18627b642f3340c37/api/agent.ts#L5963) | A condition decides whether express#default.Router runs |
+| 21 | `EXPRESS-007` | [api/agent.ts:6037](https://github.com/4onstudios/iris-agent/blob/fdffaf41c500fd37662fefd18627b642f3340c37/api/agent.ts#L6037) | A condition decides whether express#default.Router runs |
+| 22 | `EXPRESS-007` | [api/agent.ts:6043](https://github.com/4onstudios/iris-agent/blob/fdffaf41c500fd37662fefd18627b642f3340c37/api/agent.ts#L6043) | A condition decides whether express#default.Router runs |
+| 23 | `EXPRESS-007` | [server.ts:24](https://github.com/4onstudios/iris-agent/blob/fdffaf41c500fd37662fefd18627b642f3340c37/server.ts#L24) | A condition decides whether express#default runs |
 
 </details>
 
@@ -110,7 +111,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/4onstudios/iris-agent.git

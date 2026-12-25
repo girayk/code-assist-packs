@@ -1,13 +1,13 @@
 # thedackss/auth.zar.mx
 
-The scan reported 1 warning. Nobody has reviewed the warning yet.
+The scan reported 1 warning. The review confirmed it.
 
 | | |
 |---|---|
 | Project | [thedackss/auth.zar.mx](https://github.com/thedackss/auth.zar.mx) |
 | Commit | [`d9c2351`](https://github.com/thedackss/auth.zar.mx/tree/d9c2351c3a879a63721a8c7c29858bcfdce3944c) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 184 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -35,7 +35,7 @@ Every check is listed in [thedackss__auth.zar.mx.csv](thedackss__auth.zar.mx.csv
 | Rule | `RXJS-011` ([source](https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/docs_app/content/guide/importing.md#L11-L30)) |
 | Severity | Warning |
 | Library | `rxjs` 7.8.2 |
-| Review | Not reviewed |
+| Review | Confirmed by a script |
 
 **Problem.** Since RxJS 7.2 the documented import site for pipeable operators is 'rxjs'; importing from 'rxjs/operators' is deprecated for almost all operators (only a few old operators such as merge/concat/zip/race/combineLatest/onErrorResumeNext/partition remain there) and the path is announced for removal in a future major. The module is still exported in 7.8.2, so the rule is advisory.
 
@@ -54,8 +54,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A module or registration cannot be read | 22 | It is added in a way that the source does not show completely. |
-| A value cannot be read with certainty | 19 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 23 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 18 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | An export or result cannot be read | 10 | Another function builds it. |
 | The call cannot be followed | 2 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
 | **Total** | **53** | |
@@ -112,7 +112,7 @@ The following table groups the open checks by the reason that Code Assist record
 | 45 | `NEST-MOD-005` | [src/email/email.module.ts:10](https://github.com/thedackss/auth.zar.mx/blob/d9c2351c3a879a63721a8c7c29858bcfdce3944c/src/email/email.module.ts#L10) | Unresolved collection entry |
 | 46 | `NEST-PIPE-002` | [src/main.ts:70](https://github.com/thedackss/auth.zar.mx/blob/d9c2351c3a879a63721a8c7c29858bcfdce3944c/src/main.ts#L70) | Unresolved callable member transform |
 | 47 | `NEST-REFLECTOR-001` | [src/auth/guards/permissions.guard.ts:18](https://github.com/thedackss/auth.zar.mx/blob/d9c2351c3a879a63721a8c7c29858bcfdce3944c/src/auth/guards/permissions.guard.ts#L18) | Unresolved argument of @nestjs/core#Reflector |
-| 48 | `NEST-STATIC-002` | [src/app.module.ts:39](https://github.com/thedackss/auth.zar.mx/blob/d9c2351c3a879a63721a8c7c29858bcfdce3944c/src/app.module.ts#L39) | Unresolved argument of @nestjs/serve-static#ServeStaticModule.forRoot |
+| 48 | `NEST-STATIC-002` | [src/app.module.ts:39](https://github.com/thedackss/auth.zar.mx/blob/d9c2351c3a879a63721a8c7c29858bcfdce3944c/src/app.module.ts#L39) | A condition decides whether @nestjs/serve-static#ServeStaticModule.forRoot runs |
 | 49 | `NEST-TEST-001` | [src/email/email.processor.spec.ts:42](https://github.com/thedackss/auth.zar.mx/blob/d9c2351c3a879a63721a8c7c29858bcfdce3944c/src/email/email.processor.spec.ts#L42) | Unresolved lookup lifetime |
 | 50 | `NEST-TEST-001` | [src/email/email.processor.spec.ts:42](https://github.com/thedackss/auth.zar.mx/blob/d9c2351c3a879a63721a8c7c29858bcfdce3944c/src/email/email.processor.spec.ts#L42) | Unresolved lookup lifetime |
 | 51 | `RESEND-004` | [src/email/email.processor.ts:13](https://github.com/thedackss/auth.zar.mx/blob/d9c2351c3a879a63721a8c7c29858bcfdce3944c/src/email/email.processor.ts#L13) | Unresolved argument of resend#Resend |
@@ -288,7 +288,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/thedackss/auth.zar.mx.git

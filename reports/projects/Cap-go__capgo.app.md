@@ -1,13 +1,13 @@
 # Cap-go/capgo.app
 
-The scan reported 1 warning. Nobody has reviewed the warning yet.
+The scan reported 1 warning. The review confirmed it.
 
 | | |
 |---|---|
 | Project | [Cap-go/capgo.app](https://github.com/Cap-go/capgo.app) |
 | Commit | [`baf455e`](https://github.com/Cap-go/capgo.app/tree/baf455e73c007651441a4399b9457bb6e8c51ca6) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 3,141 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -35,7 +35,7 @@ Every check is listed in [Cap-go__capgo.app.csv.gz](Cap-go__capgo.app.csv.gz). S
 | Rule | `AWS-S3-006` ([source](https://github.com/aws/aws-sdk-js-v3/blob/4b5fe0f13db3f04d6fb8f042c0e32ba7ba21d5ae/clients/client-s3/README.md#L68-L83)) |
 | Severity | Warning |
 | Library | `@aws-sdk/client-s3` 3.1192.0 |
-| Review | Not reviewed |
+| Review | Confirmed by reading the code |
 
 **Problem.** client.send(command) returns a Promise for the parsed command output; the client README consumes it with await (or .then) and wraps it in try/catch. An unawaited send discards both the parsed output and any S3ServiceException it rejects with.
 
@@ -54,7 +54,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 240 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 224 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 16 | It is added in a way that the source does not show completely. |
 | **Total** | **240** | |
 
 <details>
@@ -69,15 +70,15 @@ The following table groups the open checks by the reason that Code Assist record
 | 5 | `AWS-S3-004` | [scripts/audit\_recheck.ts:106](https://github.com/Cap-go/capgo.app/blob/baf455e73c007651441a4399b9457bb6e8c51ca6/scripts/audit_recheck.ts#L106) | Cannot verify @aws-sdk/client-s3#HeadObjectCommand Bucket |
 | 6 | `AWS-S3-004` | [scripts/audit\_storage.ts:458](https://github.com/Cap-go/capgo.app/blob/baf455e73c007651441a4399b9457bb6e8c51ca6/scripts/audit_storage.ts#L458) | Cannot verify @aws-sdk/client-s3#ListObjectsV2Command Bucket |
 | 7 | `AWS-S3-004` | [scripts/audit\_storage.ts:514](https://github.com/Cap-go/capgo.app/blob/baf455e73c007651441a4399b9457bb6e8c51ca6/scripts/audit_storage.ts#L514) | Cannot verify @aws-sdk/client-s3#HeadObjectCommand Bucket |
-| 8 | `AWS-S3-004` | [scripts/check\_r2.ts:34](https://github.com/Cap-go/capgo.app/blob/baf455e73c007651441a4399b9457bb6e8c51ca6/scripts/check_r2.ts#L34) | Cannot verify @aws-sdk/client-s3#CopyObjectCommand Bucket |
-| 9 | `AWS-S3-004` | [scripts/check\_r2.ts:66](https://github.com/Cap-go/capgo.app/blob/baf455e73c007651441a4399b9457bb6e8c51ca6/scripts/check_r2.ts#L66) | Cannot verify @aws-sdk/client-s3#DeleteObjectsCommand Bucket |
+| 8 | `AWS-S3-004` | [scripts/check\_r2.ts:34](https://github.com/Cap-go/capgo.app/blob/baf455e73c007651441a4399b9457bb6e8c51ca6/scripts/check_r2.ts#L34) | A condition decides whether @aws-sdk/client-s3#CopyObjectCommand runs |
+| 9 | `AWS-S3-004` | [scripts/check\_r2.ts:66](https://github.com/Cap-go/capgo.app/blob/baf455e73c007651441a4399b9457bb6e8c51ca6/scripts/check_r2.ts#L66) | A condition decides whether @aws-sdk/client-s3#DeleteObjectsCommand runs |
 | 10 | `AWS-S3-004` | [scripts/check\_r2.ts:212](https://github.com/Cap-go/capgo.app/blob/baf455e73c007651441a4399b9457bb6e8c51ca6/scripts/check_r2.ts#L212) | Cannot verify @aws-sdk/client-s3#ListObjectsV2Command Bucket |
 | 11 | `AWS-S3-004` | [scripts/r2\_cleanup/1\_list\_r2\_files.ts:59](https://github.com/Cap-go/capgo.app/blob/baf455e73c007651441a4399b9457bb6e8c51ca6/scripts/r2_cleanup/1_list_r2_files.ts#L59) | Cannot verify @aws-sdk/client-s3#ListObjectsV2Command Bucket |
 | 12 | `AWS-S3-004` | [scripts/r2\_cleanup/1\_list\_r2\_files.ts:88](https://github.com/Cap-go/capgo.app/blob/baf455e73c007651441a4399b9457bb6e8c51ca6/scripts/r2_cleanup/1_list_r2_files.ts#L88) | Cannot verify @aws-sdk/client-s3#ListObjectsV2Command Bucket |
 | 13 | `AWS-S3-004` | [scripts/r2\_cleanup/2\_delete\_orphans.ts:45](https://github.com/Cap-go/capgo.app/blob/baf455e73c007651441a4399b9457bb6e8c51ca6/scripts/r2_cleanup/2_delete_orphans.ts#L45) | Cannot verify @aws-sdk/client-s3#ListObjectsV2Command Bucket |
 | 14 | `AWS-S3-004` | [scripts/r2\_cleanup/2\_delete\_orphans.ts:69](https://github.com/Cap-go/capgo.app/blob/baf455e73c007651441a4399b9457bb6e8c51ca6/scripts/r2_cleanup/2_delete_orphans.ts#L69) | Cannot verify @aws-sdk/client-s3#ListObjectsV2Command Bucket |
 | 15 | `AWS-S3-004` | [scripts/r2\_cleanup/2\_delete\_orphans.ts:88](https://github.com/Cap-go/capgo.app/blob/baf455e73c007651441a4399b9457bb6e8c51ca6/scripts/r2_cleanup/2_delete_orphans.ts#L88) | Cannot verify @aws-sdk/client-s3#DeleteObjectsCommand Bucket |
-| 16 | `AWS-S3-004` | [scripts/r2\_cleanup/2\_delete\_orphans.ts:107](https://github.com/Cap-go/capgo.app/blob/baf455e73c007651441a4399b9457bb6e8c51ca6/scripts/r2_cleanup/2_delete_orphans.ts#L107) | Cannot verify @aws-sdk/client-s3#DeleteObjectsCommand Bucket |
+| 16 | `AWS-S3-004` | [scripts/r2\_cleanup/2\_delete\_orphans.ts:107](https://github.com/Cap-go/capgo.app/blob/baf455e73c007651441a4399b9457bb6e8c51ca6/scripts/r2_cleanup/2_delete_orphans.ts#L107) | A condition decides whether @aws-sdk/client-s3#DeleteObjectsCommand runs |
 | 17 | `AWS-S3-004` | [scripts/r2\_cleanup/2\_delete\_orphans.ts:131](https://github.com/Cap-go/capgo.app/blob/baf455e73c007651441a4399b9457bb6e8c51ca6/scripts/r2_cleanup/2_delete_orphans.ts#L131) | Cannot verify @aws-sdk/client-s3#DeleteObjectsCommand Bucket |
 | 18 | `AWS-S3-005` | [.github/scripts/upload-r2-results.mjs:157](https://github.com/Cap-go/capgo.app/blob/baf455e73c007651441a4399b9457bb6e8c51ca6/.github/scripts/upload-r2-results.mjs#L157) | Cannot verify @aws-sdk/client-s3#PutObjectCommand Key |
 | 19 | `AWS-S3-005` | [scripts/audit\_manifest\_filename\_encoding.ts:150](https://github.com/Cap-go/capgo.app/blob/baf455e73c007651441a4399b9457bb6e8c51ca6/scripts/audit_manifest_filename_encoding.ts#L150) | Cannot verify @aws-sdk/client-s3#HeadObjectCommand Key |
@@ -85,14 +86,14 @@ The following table groups the open checks by the reason that Code Assist record
 | 21 | `AWS-S3-005` | [scripts/audit\_recheck.ts:89](https://github.com/Cap-go/capgo.app/blob/baf455e73c007651441a4399b9457bb6e8c51ca6/scripts/audit_recheck.ts#L89) | Cannot verify @aws-sdk/client-s3#HeadObjectCommand Key |
 | 22 | `AWS-S3-005` | [scripts/audit\_recheck.ts:106](https://github.com/Cap-go/capgo.app/blob/baf455e73c007651441a4399b9457bb6e8c51ca6/scripts/audit_recheck.ts#L106) | Cannot verify @aws-sdk/client-s3#HeadObjectCommand Key |
 | 23 | `AWS-S3-005` | [scripts/audit\_storage.ts:514](https://github.com/Cap-go/capgo.app/blob/baf455e73c007651441a4399b9457bb6e8c51ca6/scripts/audit_storage.ts#L514) | Cannot verify @aws-sdk/client-s3#HeadObjectCommand Key |
-| 24 | `AWS-S3-005` | [scripts/check\_r2.ts:34](https://github.com/Cap-go/capgo.app/blob/baf455e73c007651441a4399b9457bb6e8c51ca6/scripts/check_r2.ts#L34) | Cannot verify @aws-sdk/client-s3#CopyObjectCommand Key |
+| 24 | `AWS-S3-005` | [scripts/check\_r2.ts:34](https://github.com/Cap-go/capgo.app/blob/baf455e73c007651441a4399b9457bb6e8c51ca6/scripts/check_r2.ts#L34) | A condition decides whether @aws-sdk/client-s3#CopyObjectCommand runs |
 | 25 | `AWS-S3-005` | [scripts/check\_r2\_big\_files.ts:327](https://github.com/Cap-go/capgo.app/blob/baf455e73c007651441a4399b9457bb6e8c51ca6/scripts/check_r2_big_files.ts#L327) | Cannot verify @aws-sdk/client-s3#HeadObjectCommand Key |
 | 26 | `AWS-S3-005` | [scripts/check\_r2\_big\_files.ts:902](https://github.com/Cap-go/capgo.app/blob/baf455e73c007651441a4399b9457bb6e8c51ca6/scripts/check_r2_big_files.ts#L902) | Cannot verify @aws-sdk/client-s3#HeadObjectCommand Key |
 | 27 | `AWS-S3-005` | [scripts/check\_r2\_big\_files.ts:1270](https://github.com/Cap-go/capgo.app/blob/baf455e73c007651441a4399b9457bb6e8c51ca6/scripts/check_r2_big_files.ts#L1270) | Cannot verify @aws-sdk/client-s3#GetObjectCommand Key |
 | 28 | `AWS-S3-005` | [scripts/check\_r2\_big\_files.ts:1299](https://github.com/Cap-go/capgo.app/blob/baf455e73c007651441a4399b9457bb6e8c51ca6/scripts/check_r2_big_files.ts#L1299) | Cannot verify @aws-sdk/client-s3#PutObjectCommand Key |
 | 29 | `AWS-S3-005` | [scripts/check\_r2\_big\_files.ts:1435](https://github.com/Cap-go/capgo.app/blob/baf455e73c007651441a4399b9457bb6e8c51ca6/scripts/check_r2_big_files.ts#L1435) | Cannot verify @aws-sdk/client-s3#CopyObjectCommand Key |
 | 30 | `AWS-S3-005` | [scripts/check\_r2\_big\_files.ts:1566](https://github.com/Cap-go/capgo.app/blob/baf455e73c007651441a4399b9457bb6e8c51ca6/scripts/check_r2_big_files.ts#L1566) | Cannot verify @aws-sdk/client-s3#DeleteObjectCommand Key |
-| 31 | `HONO-019` | [supabase/functions/\_backend/utils/hono\_jwt.ts:103](https://github.com/Cap-go/capgo.app/blob/baf455e73c007651441a4399b9457bb6e8c51ca6/supabase/functions/_backend/utils/hono_jwt.ts#L103) | Cannot verify hono/jwt#verifyWithJwks keys, jwks_uri |
+| 31 | `HONO-019` | [supabase/functions/\_backend/utils/hono\_jwt.ts:103](https://github.com/Cap-go/capgo.app/blob/baf455e73c007651441a4399b9457bb6e8c51ca6/supabase/functions/_backend/utils/hono_jwt.ts#L103) | A condition decides whether hono/jwt#verifyWithJwks runs |
 | 32 | `JOSE-005` | [supabase/functions/\_backend/private/console\_data.ts:41](https://github.com/Cap-go/capgo.app/blob/baf455e73c007651441a4399b9457bb6e8c51ca6/supabase/functions/_backend/private/console_data.ts#L41) | Unresolved argument of jose#decodeJwt |
 | 33 | `JOSE-005` | [tests/build-logs-token.unit.test.ts:78](https://github.com/Cap-go/capgo.app/blob/baf455e73c007651441a4399b9457bb6e8c51ca6/tests/build-logs-token.unit.test.ts#L78) | Unresolved argument of jose#decodeJwt |
 | 34 | `JOSE-005` | [tests/sql-data-client.ts:274](https://github.com/Cap-go/capgo.app/blob/baf455e73c007651441a4399b9457bb6e8c51ca6/tests/sql-data-client.ts#L274) | Unresolved argument of jose#decodeJwt |
@@ -104,7 +105,7 @@ The following table groups the open checks by the reason that Code Assist record
 | 40 | `VITE-007` | [vitest.config.cloudflare.ts:57](https://github.com/Cap-go/capgo.app/blob/baf455e73c007651441a4399b9457bb6e8c51ca6/vitest.config.cloudflare.ts#L57) | Unresolved argument of vite#loadEnv |
 | 41 | `VITE-007` | [vitest.config.ts:69](https://github.com/Cap-go/capgo.app/blob/baf455e73c007651441a4399b9457bb6e8c51ca6/vitest.config.ts#L69) | Unresolved argument of vite#loadEnv |
 | 42 | `VITE-007` | [vitest.config.unit.ts:98](https://github.com/Cap-go/capgo.app/blob/baf455e73c007651441a4399b9457bb6e8c51ca6/vitest.config.unit.ts#L98) | Unresolved argument of vite#loadEnv |
-| 43 | `VUE-004` | [tests/app-onboarding-progress-integration.unit.test.ts:202](https://github.com/Cap-go/capgo.app/blob/baf455e73c007651441a4399b9457bb6e8c51ca6/tests/app-onboarding-progress-integration.unit.test.ts#L202) | Unresolved argument of vue#createApp |
+| 43 | `VUE-004` | [tests/app-onboarding-progress-integration.unit.test.ts:202](https://github.com/Cap-go/capgo.app/blob/baf455e73c007651441a4399b9457bb6e8c51ca6/tests/app-onboarding-progress-integration.unit.test.ts#L202) | A condition decides whether vue#createApp runs |
 | 44 | `VUE-004` | [tests/bundle-preview-frame.unit.test.ts:57](https://github.com/Cap-go/capgo.app/blob/baf455e73c007651441a4399b9457bb6e8c51ca6/tests/bundle-preview-frame.unit.test.ts#L57) | Unresolved argument of vue#createApp |
 | 45 | `VUE-004` | [tests/mobile-onboarding-stepper-skip.unit.test.ts:105](https://github.com/Cap-go/capgo.app/blob/baf455e73c007651441a4399b9457bb6e8c51ca6/tests/mobile-onboarding-stepper-skip.unit.test.ts#L105) | Unresolved argument of vue#createApp |
 | 46 | `VUE-004` | [tests/navigation-link.unit.test.ts:107](https://github.com/Cap-go/capgo.app/blob/baf455e73c007651441a4399b9457bb6e8c51ca6/tests/navigation-link.unit.test.ts#L107) | Unresolved argument of vue#createApp |
@@ -133,7 +134,7 @@ The following table groups the open checks by the reason that Code Assist record
 | 69 | `VUE-005` | [tests/app-onboarding-apikey-runtime.unit.test.ts:275](https://github.com/Cap-go/capgo.app/blob/baf455e73c007651441a4399b9457bb6e8c51ca6/tests/app-onboarding-apikey-runtime.unit.test.ts#L275) | Unresolved argument of vue#createApp |
 | 70 | `VUE-005` | [tests/app-onboarding-cli-progress-polling.unit.test.ts:25](https://github.com/Cap-go/capgo.app/blob/baf455e73c007651441a4399b9457bb6e8c51ca6/tests/app-onboarding-cli-progress-polling.unit.test.ts#L25) | Unresolved argument of vue#createApp |
 | 71 | `VUE-005` | [tests/app-onboarding-file-input.unit.test.ts:10](https://github.com/Cap-go/capgo.app/blob/baf455e73c007651441a4399b9457bb6e8c51ca6/tests/app-onboarding-file-input.unit.test.ts#L10) | Unresolved argument of vue#createSSRApp |
-| 72 | `VUE-005` | [tests/app-onboarding-progress-integration.unit.test.ts:202](https://github.com/Cap-go/capgo.app/blob/baf455e73c007651441a4399b9457bb6e8c51ca6/tests/app-onboarding-progress-integration.unit.test.ts#L202) | Unresolved argument of vue#createApp |
+| 72 | `VUE-005` | [tests/app-onboarding-progress-integration.unit.test.ts:202](https://github.com/Cap-go/capgo.app/blob/baf455e73c007651441a4399b9457bb6e8c51ca6/tests/app-onboarding-progress-integration.unit.test.ts#L202) | A condition decides whether vue#createApp runs |
 | 73 | `VUE-005` | [tests/app-onboarding-progress-integration.unit.test.ts:220](https://github.com/Cap-go/capgo.app/blob/baf455e73c007651441a4399b9457bb6e8c51ca6/tests/app-onboarding-progress-integration.unit.test.ts#L220) | Unresolved argument of vue#createApp |
 | 74 | `VUE-005` | [tests/app-onboarding-progress-integration.unit.test.ts:307](https://github.com/Cap-go/capgo.app/blob/baf455e73c007651441a4399b9457bb6e8c51ca6/tests/app-onboarding-progress-integration.unit.test.ts#L307) | Unresolved argument of vue#createApp |
 | 75 | `VUE-005` | [tests/app-onboarding-progress-integration.unit.test.ts:353](https://github.com/Cap-go/capgo.app/blob/baf455e73c007651441a4399b9457bb6e8c51ca6/tests/app-onboarding-progress-integration.unit.test.ts#L353) | Unresolved argument of vue#createApp |
@@ -247,7 +248,7 @@ The following table groups the open checks by the reason that Code Assist record
 | 183 | `VUE-005` | [tests/use-native-chrome.unit.test.ts:252](https://github.com/Cap-go/capgo.app/blob/baf455e73c007651441a4399b9457bb6e8c51ca6/tests/use-native-chrome.unit.test.ts#L252) | Unresolved argument of vue#createApp |
 | 184 | `VUE-005` | [tests/use-native-chrome.unit.test.ts:279](https://github.com/Cap-go/capgo.app/blob/baf455e73c007651441a4399b9457bb6e8c51ca6/tests/use-native-chrome.unit.test.ts#L279) | Unresolved argument of vue#createApp |
 | 185 | `VUE-005` | [tests/use-native-chrome.unit.test.ts:307](https://github.com/Cap-go/capgo.app/blob/baf455e73c007651441a4399b9457bb6e8c51ca6/tests/use-native-chrome.unit.test.ts#L307) | Unresolved argument of vue#createApp |
-| 186 | `VUE-006` | [tests/app-onboarding-progress-integration.unit.test.ts:205](https://github.com/Cap-go/capgo.app/blob/baf455e73c007651441a4399b9457bb6e8c51ca6/tests/app-onboarding-progress-integration.unit.test.ts#L205) | Unresolved argument of vue#createApp |
+| 186 | `VUE-006` | [tests/app-onboarding-progress-integration.unit.test.ts:205](https://github.com/Cap-go/capgo.app/blob/baf455e73c007651441a4399b9457bb6e8c51ca6/tests/app-onboarding-progress-integration.unit.test.ts#L205) | A condition decides whether vue#createApp runs |
 | 187 | `VUE-007` | [playwright/fixtures/email-verification.ts:97](https://github.com/Cap-go/capgo.app/blob/baf455e73c007651441a4399b9457bb6e8c51ca6/playwright/fixtures/email-verification.ts#L97) | Unresolved argument of vue#createApp |
 | 188 | `VUE-007` | [playwright/fixtures/email-verification.ts:98](https://github.com/Cap-go/capgo.app/blob/baf455e73c007651441a4399b9457bb6e8c51ca6/playwright/fixtures/email-verification.ts#L98) | Unresolved argument of vue#createApp |
 | 189 | `VUE-007` | [playwright/fixtures/email-verification.ts:99](https://github.com/Cap-go/capgo.app/blob/baf455e73c007651441a4399b9457bb6e8c51ca6/playwright/fixtures/email-verification.ts#L99) | Unresolved argument of vue#createApp |
@@ -281,7 +282,7 @@ The following table groups the open checks by the reason that Code Assist record
 | 217 | `VUE-007` | [tests/scan-scanner-lifecycle.unit.test.ts:78](https://github.com/Cap-go/capgo.app/blob/baf455e73c007651441a4399b9457bb6e8c51ca6/tests/scan-scanner-lifecycle.unit.test.ts#L78) | Unresolved argument of vue#createApp |
 | 218 | `VUE-007` | [tests/spinner-accessibility.unit.test.ts:19](https://github.com/Cap-go/capgo.app/blob/baf455e73c007651441a4399b9457bb6e8c51ca6/tests/spinner-accessibility.unit.test.ts#L19) | Unresolved argument of vue#createApp |
 | 219 | `VUE-007` | [tests/trial-card-form.unit.test.ts:43](https://github.com/Cap-go/capgo.app/blob/baf455e73c007651441a4399b9457bb6e8c51ca6/tests/trial-card-form.unit.test.ts#L43) | Unresolved argument of vue#createApp |
-| 220 | `VUE-008` | [src/composables/useNativeChrome.ts:486](https://github.com/Cap-go/capgo.app/blob/baf455e73c007651441a4399b9457bb6e8c51ca6/src/composables/useNativeChrome.ts#L486) | Unresolved argument of vue#watch |
+| 220 | `VUE-008` | [src/composables/useNativeChrome.ts:486](https://github.com/Cap-go/capgo.app/blob/baf455e73c007651441a4399b9457bb6e8c51ca6/src/composables/useNativeChrome.ts#L486) | A condition decides whether vue#watch runs |
 | 221 | `VUE-008` | [tests/organization-store-delete.unit.test.ts:363](https://github.com/Cap-go/capgo.app/blob/baf455e73c007651441a4399b9457bb6e8c51ca6/tests/organization-store-delete.unit.test.ts#L363) | Unresolved argument of vue#watch |
 | 222 | `VUE-008` | [tests/organization-store-delete.unit.test.ts:510](https://github.com/Cap-go/capgo.app/blob/baf455e73c007651441a4399b9457bb6e8c51ca6/tests/organization-store-delete.unit.test.ts#L510) | Unresolved argument of vue#watch |
 | 223 | `VUE-010` | [src/services/imageCache.ts:30](https://github.com/Cap-go/capgo.app/blob/baf455e73c007651441a4399b9457bb6e8c51ca6/src/services/imageCache.ts#L30) | Unresolved argument of vue#reactive |
@@ -291,17 +292,17 @@ The following table groups the open checks by the reason that Code Assist record
 | 227 | `VUE-010` | [tests/global-dashboard-loading.unit.test.ts:21](https://github.com/Cap-go/capgo.app/blob/baf455e73c007651441a4399b9457bb6e8c51ca6/tests/global-dashboard-loading.unit.test.ts#L21) | Unresolved argument of vue#reactive |
 | 228 | `VUE-010` | [tests/sidebar-navigation.unit.test.ts:21](https://github.com/Cap-go/capgo.app/blob/baf455e73c007651441a4399b9457bb6e8c51ca6/tests/sidebar-navigation.unit.test.ts#L21) | Unresolved argument of vue#reactive |
 | 229 | `VUE-010` | [tests/use-native-chrome.unit.test.ts:88](https://github.com/Cap-go/capgo.app/blob/baf455e73c007651441a4399b9457bb6e8c51ca6/tests/use-native-chrome.unit.test.ts#L88) | Unresolved argument of vue#reactive |
-| 230 | `ZOD-001` | [supabase/functions/\_backend/mcp/tools.ts:113](https://github.com/Cap-go/capgo.app/blob/baf455e73c007651441a4399b9457bb6e8c51ca6/supabase/functions/_backend/mcp/tools.ts#L113) | Unresolved argument of zod#z.record |
+| 230 | `ZOD-001` | [supabase/functions/\_backend/mcp/tools.ts:113](https://github.com/Cap-go/capgo.app/blob/baf455e73c007651441a4399b9457bb6e8c51ca6/supabase/functions/_backend/mcp/tools.ts#L113) | A condition decides whether zod#z.record runs |
 | 231 | `ZOD-001` | [tests/mcp-output-schemas.unit.test.ts:585](https://github.com/Cap-go/capgo.app/blob/baf455e73c007651441a4399b9457bb6e8c51ca6/tests/mcp-output-schemas.unit.test.ts#L585) | Unresolved argument of zod#z.record |
-| 232 | `ZOD-001` | [tests/mcp-output-schemas.unit.test.ts:599](https://github.com/Cap-go/capgo.app/blob/baf455e73c007651441a4399b9457bb6e8c51ca6/tests/mcp-output-schemas.unit.test.ts#L599) | Unresolved argument of zod#z.record |
-| 233 | `ZOD-027` | [cli/src/mcp/server.ts:247](https://github.com/Cap-go/capgo.app/blob/baf455e73c007651441a4399b9457bb6e8c51ca6/cli/src/mcp/server.ts#L247) | Unresolved argument of zod#z.object |
-| 234 | `ZOD-027` | [supabase/functions/\_backend/mcp/tools.ts:233](https://github.com/Cap-go/capgo.app/blob/baf455e73c007651441a4399b9457bb6e8c51ca6/supabase/functions/_backend/mcp/tools.ts#L233) | Unresolved argument of zod#z.object |
-| 235 | `ZOD-027` | [supabase/functions/\_backend/mcp/tools.ts:234](https://github.com/Cap-go/capgo.app/blob/baf455e73c007651441a4399b9457bb6e8c51ca6/supabase/functions/_backend/mcp/tools.ts#L234) | Unresolved argument of zod#z.object |
+| 232 | `ZOD-001` | [tests/mcp-output-schemas.unit.test.ts:599](https://github.com/Cap-go/capgo.app/blob/baf455e73c007651441a4399b9457bb6e8c51ca6/tests/mcp-output-schemas.unit.test.ts#L599) | A condition decides whether zod#z.record runs |
+| 233 | `ZOD-027` | [cli/src/mcp/server.ts:247](https://github.com/Cap-go/capgo.app/blob/baf455e73c007651441a4399b9457bb6e8c51ca6/cli/src/mcp/server.ts#L247) | A condition decides whether zod#z.object runs |
+| 234 | `ZOD-027` | [supabase/functions/\_backend/mcp/tools.ts:233](https://github.com/Cap-go/capgo.app/blob/baf455e73c007651441a4399b9457bb6e8c51ca6/supabase/functions/_backend/mcp/tools.ts#L233) | A condition decides whether zod#z.object runs |
+| 235 | `ZOD-027` | [supabase/functions/\_backend/mcp/tools.ts:234](https://github.com/Cap-go/capgo.app/blob/baf455e73c007651441a4399b9457bb6e8c51ca6/supabase/functions/_backend/mcp/tools.ts#L234) | A condition decides whether zod#z.object runs |
 | 236 | `ZOD-027` | [supabase/functions/\_backend/mcp/tools.ts:1418](https://github.com/Cap-go/capgo.app/blob/baf455e73c007651441a4399b9457bb6e8c51ca6/supabase/functions/_backend/mcp/tools.ts#L1418) | Unresolved argument of zod#z.object |
 | 237 | `ZOD-029` | [scripts/deploy-state.ts:157](https://github.com/Cap-go/capgo.app/blob/baf455e73c007651441a4399b9457bb6e8c51ca6/scripts/deploy-state.ts#L157) | Unresolved argument of zod#z.enum |
-| 238 | `ZOD-056` | [supabase/functions/\_backend/mcp/tools.ts:113](https://github.com/Cap-go/capgo.app/blob/baf455e73c007651441a4399b9457bb6e8c51ca6/supabase/functions/_backend/mcp/tools.ts#L113) | Cannot verify zod#z.string errorMap, invalid_type_error, required_error |
+| 238 | `ZOD-056` | [supabase/functions/\_backend/mcp/tools.ts:113](https://github.com/Cap-go/capgo.app/blob/baf455e73c007651441a4399b9457bb6e8c51ca6/supabase/functions/_backend/mcp/tools.ts#L113) | A condition decides whether zod#z.string runs |
 | 239 | `ZOD-056` | [tests/mcp-output-schemas.unit.test.ts:585](https://github.com/Cap-go/capgo.app/blob/baf455e73c007651441a4399b9457bb6e8c51ca6/tests/mcp-output-schemas.unit.test.ts#L585) | Cannot verify zod#z.string errorMap, invalid_type_error, required_error |
-| 240 | `ZOD-056` | [tests/mcp-output-schemas.unit.test.ts:599](https://github.com/Cap-go/capgo.app/blob/baf455e73c007651441a4399b9457bb6e8c51ca6/tests/mcp-output-schemas.unit.test.ts#L599) | Cannot verify zod#z.string errorMap, invalid_type_error, required_error |
+| 240 | `ZOD-056` | [tests/mcp-output-schemas.unit.test.ts:599](https://github.com/Cap-go/capgo.app/blob/baf455e73c007651441a4399b9457bb6e8c51ca6/tests/mcp-output-schemas.unit.test.ts#L599) | A condition decides whether zod#z.string runs |
 
 </details>
 
@@ -415,7 +416,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Cap-go/capgo.app.git

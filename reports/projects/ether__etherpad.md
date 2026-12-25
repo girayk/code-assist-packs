@@ -1,13 +1,13 @@
 # ether/etherpad
 
-The scan reported 3 warnings. Nobody has reviewed the warnings yet.
+The scan reported 1 warning. The review confirmed it.
 
 | | |
 |---|---|
 | Project | [ether/etherpad](https://github.com/ether/etherpad), "A free and open source realtime collaborative editor" |
 | Commit | [`2a1f2d5`](https://github.com/ether/etherpad/tree/2a1f2d524ea3aa8511a61aa8e9cf7188f541ba64) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 676 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -16,8 +16,8 @@ Code Assist made 489 checks. A check is one rule applied to one place in the cod
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 3 | Code Assist found that the code breaks the rule |
-| Passed | 463 | The code follows the rule |
+| Failed | 1 | Code Assist found that the code breaks the rule |
+| Passed | 465 | The code follows the rule |
 | Open | 12 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 11 | The rule does not concern this place or the installed version |
 | **Total** | **489** | |
@@ -28,35 +28,14 @@ Every check is listed in [ether__etherpad.csv](ether__etherpad.csv). Some rows l
 
 ## Findings
 
-### 1. Warning: `I18NEXT-007`, 2 places
-
-| | |
-|---|---|
-| Rule | `I18NEXT-007` ([source](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L297-L304)) |
-| Severity | Warning |
-| Library | `i18next` 27.2.16 |
-| Review | Not reviewed |
-
-**Problem.** i18next.init() returns a promise that settles once the resources are loaded; a bare call discards it.
-
-**Fix.** Await the init() promise (or pass its finished callback) before the first t() call.
-
-<details>
-<summary>All 2 places</summary>
-
-- [admin/src/components/settings/\_\_tests\_\_/fillableSettings.test.tsx:12](https://github.com/ether/etherpad/blob/2a1f2d524ea3aa8511a61aa8e9cf7188f541ba64/admin/src/components/settings/__tests__/fillableSettings.test.tsx#L12)
-- [admin/src/components/settings/widgets/\_\_tests\_\_/EnvPill.test.tsx:10](https://github.com/ether/etherpad/blob/2a1f2d524ea3aa8511a61aa8e9cf7188f541ba64/admin/src/components/settings/widgets/__tests__/EnvPill.test.tsx#L10)
-
-</details>
-
-### 2. Warning: `VITE-REACT-002`, 1 place
+### 1. Warning: `VITE-REACT-002`, 1 place
 
 | | |
 |---|---|
 | Rule | `VITE-REACT-002` ([source](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L117-L119)) |
 | Severity | Warning |
 | Library | `@vitejs/plugin-react` 6.3.1 |
-| Review | Not reviewed |
+| Review | Confirmed by reading the code |
 
 **Problem.** `babel` was removed from the react() options in @vitejs/plugin-react 6.0.0: babel is no longer a dependency and every transform now runs through Oxc, so the key is never read.
 
@@ -75,7 +54,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 12 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 8 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 4 | It is added in a way that the source does not show completely. |
 | **Total** | **12** | |
 
 <details>
@@ -83,11 +63,11 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `EXPRESS-005` | [src/node/hooks/express.ts:189](https://github.com/ether/etherpad/blob/2a1f2d524ea3aa8511a61aa8e9cf7188f541ba64/src/node/hooks/express.ts#L189) | Unresolved argument of express#default |
+| 1 | `EXPRESS-005` | [src/node/hooks/express.ts:189](https://github.com/ether/etherpad/blob/2a1f2d524ea3aa8511a61aa8e9cf7188f541ba64/src/node/hooks/express.ts#L189) | A condition decides whether express#default runs |
 | 2 | `EXPRESS-013` | [src/node/hooks/express.ts:137](https://github.com/ether/etherpad/blob/2a1f2d524ea3aa8511a61aa8e9cf7188f541ba64/src/node/hooks/express.ts#L137) | Unresolved condition argument of express#default |
-| 3 | `EXPRESS-013` | [src/node/hooks/express.ts:142](https://github.com/ether/etherpad/blob/2a1f2d524ea3aa8511a61aa8e9cf7188f541ba64/src/node/hooks/express.ts#L142) | Unresolved argument of express#default |
-| 4 | `EXPRESS-013` | [src/node/hooks/express.ts:160](https://github.com/ether/etherpad/blob/2a1f2d524ea3aa8511a61aa8e9cf7188f541ba64/src/node/hooks/express.ts#L160) | Unresolved argument of express#default |
-| 5 | `REACT-007` | [admin/src/api/QueryProvider.tsx:10](https://github.com/ether/etherpad/blob/2a1f2d524ea3aa8511a61aa8e9cf7188f541ba64/admin/src/api/QueryProvider.tsx#L10) | Unresolved argument of react#lazy |
+| 3 | `EXPRESS-013` | [src/node/hooks/express.ts:142](https://github.com/ether/etherpad/blob/2a1f2d524ea3aa8511a61aa8e9cf7188f541ba64/src/node/hooks/express.ts#L142) | A condition decides whether express#default runs |
+| 4 | `EXPRESS-013` | [src/node/hooks/express.ts:160](https://github.com/ether/etherpad/blob/2a1f2d524ea3aa8511a61aa8e9cf7188f541ba64/src/node/hooks/express.ts#L160) | A condition decides whether express#default runs |
+| 5 | `REACT-007` | [admin/src/api/QueryProvider.tsx:10](https://github.com/ether/etherpad/blob/2a1f2d524ea3aa8511a61aa8e9cf7188f541ba64/admin/src/api/QueryProvider.tsx#L10) | A condition decides whether react#lazy runs |
 | 6 | `REACT-018` | [admin/src/utils/useDebounce.ts:14](https://github.com/ether/etherpad/blob/2a1f2d524ea3aa8511a61aa8e9cf7188f541ba64/admin/src/utils/useDebounce.ts#L14) | Unresolved argument of react#useMemo |
 | 7 | `REACT-I18NEXT-001` | [admin/src/main.tsx:41](https://github.com/ether/etherpad/blob/2a1f2d524ea3aa8511a61aa8e9cf7188f541ba64/admin/src/main.tsx#L41) | Cannot verify react-i18next#I18nextProvider i18n |
 | 8 | `SOCKETIO-004` | [src/node/hooks/express/socketio.ts:218](https://github.com/ether/etherpad/blob/2a1f2d524ea3aa8511a61aa8e9cf7188f541ba64/src/node/hooks/express/socketio.ts#L218) | Unresolved argument of socket.io#Server |
@@ -111,7 +91,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `express` | 5.3.0 | 0 | 8 | 4 | 4 |
 | `jose` | 6.3.1 | 0 | 11 | 0 | 0 |
 | `react-hook-form` | 7.94.0 | 0 | 10 | 0 | 0 |
-| `i18next` | 27.2.16 | 2 | 7 | 0 | 0 |
+| `i18next` | 27.2.16 | 0 | 9 | 0 | 0 |
 | `openapi-fetch` | 0.17.0 | 0 | 2 | 0 | 6 |
 | `@vitejs/plugin-react` | 6.3.1 | 1 | 4 | 0 | 1 |
 | `@tanstack/react-query` | 5.108.9 | 0 | 2 | 1 | 0 |
@@ -126,7 +106,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `react-dom` | 19.3.1 | 0 | 1 | 0 | 0 |
 | `redis` | 6.4.0 | 0 | 1 | 0 | 0 |
 | `vite` | 8.4.5 | 0 | 0 | 0 | 0 |
-| **Total** | | **3** | **463** | **12** | **11** |
+| **Total** | | **1** | **465** | **12** | **11** |
 
 <details>
 <summary>Results by rule (63 rules)</summary>
@@ -141,7 +121,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`EXPRESS-017`](https://github.com/expressjs/body-parser/blob/b4744d739e1e2e5257f2ddac31eed191aa5152a4/lib/utils.js#L57-L59) | 0 | 0 | 0 | 2 |
 | [`EXPRESS-019`](https://github.com/expressjs/serve-static/blob/76312e12c2754c226a685201ff43d785455d0590/index.js#L58-L60) | 0 | 1 | 0 | 0 |
 | [`I18NEXT-001`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L369-L371) | 0 | 1 | 0 | 0 |
-| [`I18NEXT-007`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L297-L304) | 2 | 0 | 0 | 0 |
+| [`I18NEXT-007`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L297-L304) | 0 | 2 | 0 | 0 |
 | [`I18NEXT-012`](https://www.i18next.com/misc/migration-guide.md) | 0 | 2 | 0 | 0 |
 | [`I18NEXT-013`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/CHANGELOG.md#L140-L142) | 0 | 2 | 0 | 0 |
 | [`I18NEXT-014`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L194-L200) | 0 | 2 | 0 | 0 |
@@ -214,7 +194,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/ether/etherpad.git

@@ -5,33 +5,33 @@ library,rule,outcome,file,line,reason
 @aws-sdk/client-s3,AWS-S3-007,Passed,src/pool/pool.service.ts,490,
 @aws-sdk/client-s3,AWS-S3-008,Not applicable,src/pool/pool.service.ts,490,
 jsonwebtoken,JWT-001,Passed,src/auth/auth.service.ts,22,
-jsonwebtoken,JWT-001,Open,src/auth/auth.service.ts,44,Unresolved argument of jsonwebtoken#sign
+jsonwebtoken,JWT-001,Open,src/auth/auth.service.ts,44,A condition decides whether jsonwebtoken#sign runs
 jsonwebtoken,JWT-002,Open,src/auth/auth.service.ts,22,Unresolved argument of jsonwebtoken#sign
-jsonwebtoken,JWT-002,Open,src/auth/auth.service.ts,44,Unresolved argument of jsonwebtoken#sign
+jsonwebtoken,JWT-002,Open,src/auth/auth.service.ts,44,A condition decides whether jsonwebtoken#sign runs
 jsonwebtoken,JWT-003,Open,src/auth/auth.middleware.ts,27,Unresolved argument of jsonwebtoken#verify
 jsonwebtoken,JWT-003,Open,src/auth/auth.service.ts,30,Unresolved argument of jsonwebtoken#verify
 jsonwebtoken,JWT-004,Not applicable,src/auth/auth.middleware.ts,27,
 jsonwebtoken,JWT-004,Not applicable,src/auth/auth.service.ts,30,
 jsonwebtoken,JWT-006,Passed,src/auth/auth.service.ts,22,
-jsonwebtoken,JWT-006,Open,src/auth/auth.service.ts,44,Cannot verify jsonwebtoken#sign expiresInSeconds
+jsonwebtoken,JWT-006,Open,src/auth/auth.service.ts,44,A condition decides whether jsonwebtoken#sign runs
 jsonwebtoken,JWT-007,Passed,src/auth/auth.service.ts,22,
-jsonwebtoken,JWT-007,Open,src/auth/auth.service.ts,44,"Cannot verify jsonwebtoken#sign expiresInMinutes, notBeforeInMinutes, notBeforeInSeconds, headers"
+jsonwebtoken,JWT-007,Open,src/auth/auth.service.ts,44,A condition decides whether jsonwebtoken#sign runs
 jsonwebtoken,JWT-008,Passed,src/auth/auth.service.ts,22,
-jsonwebtoken,JWT-008,Open,src/auth/auth.service.ts,44,Cannot verify jsonwebtoken#sign algorithm
+jsonwebtoken,JWT-008,Open,src/auth/auth.service.ts,44,A condition decides whether jsonwebtoken#sign runs
 jsonwebtoken,JWT-009,Passed,src/auth/auth.middleware.ts,27,
 jsonwebtoken,JWT-009,Passed,src/auth/auth.service.ts,30,
 jsonwebtoken,JWT-010,Not applicable,src/auth/auth.middleware.ts,27,
 jsonwebtoken,JWT-010,Not applicable,src/auth/auth.service.ts,30,
 jsonwebtoken,JWT-011,Passed,src/auth/auth.service.ts,22,
-jsonwebtoken,JWT-011,Open,src/auth/auth.service.ts,44,Cannot verify jsonwebtoken#sign noTimestamp
+jsonwebtoken,JWT-011,Open,src/auth/auth.service.ts,44,A condition decides whether jsonwebtoken#sign runs
 jsonwebtoken,JWT-012,Passed,src/auth/auth.service.ts,22,
-jsonwebtoken,JWT-012,Open,src/auth/auth.service.ts,44,"Cannot verify jsonwebtoken#sign mutatePayload, allowInsecureKeySizes, allowInvalidAsymmetricKeyTypes"
+jsonwebtoken,JWT-012,Open,src/auth/auth.service.ts,44,A condition decides whether jsonwebtoken#sign runs
 jsonwebtoken,JWT-013,Passed,src/auth/auth.middleware.ts,27,
 jsonwebtoken,JWT-013,Passed,src/auth/auth.service.ts,30,
 jsonwebtoken,JWT-014,Passed,src/auth/auth.middleware.ts,27,
 jsonwebtoken,JWT-014,Passed,src/auth/auth.service.ts,30,
 jsonwebtoken,JWT-015,Passed,src/auth/auth.service.ts,22,
-jsonwebtoken,JWT-015,Open,src/auth/auth.service.ts,44,Cannot verify jsonwebtoken#sign header
+jsonwebtoken,JWT-015,Open,src/auth/auth.service.ts,44,A condition decides whether jsonwebtoken#sign runs
 jsonwebtoken,JWT-016,Passed,src/auth/auth.middleware.ts,27,
 jsonwebtoken,JWT-016,Passed,src/auth/auth.service.ts,30,
 jsonwebtoken,JWT-017,Passed,src/auth/auth.middleware.ts,27,

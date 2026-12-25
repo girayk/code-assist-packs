@@ -6,8 +6,8 @@ The scan reported no problems. 104 of the 1,035 checks stayed open.
 |---|---|
 | Project | [YinFengWindy/Shiori-Agent](https://github.com/YinFengWindy/Shiori-Agent) |
 | Commit | [`7869e1d`](https://github.com/YinFengWindy/Shiori-Agent/tree/7869e1d6168413b41b47b7e1849daabd48168964) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 1,916 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 104 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 100 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 4 | It is added in a way that the source does not show completely. |
 | **Total** | **104** | |
 
 <details>
@@ -140,10 +141,10 @@ The following table groups the open checks by the reason that Code Assist record
 | 98 | `REACT-014` | [plugins/herdr/ui/useTaskDetail.ts:28](https://github.com/YinFengWindy/Shiori-Agent/blob/7869e1d6168413b41b47b7e1849daabd48168964/plugins/herdr/ui/useTaskDetail.ts#L28) | Unresolved argument of react#useSyncExternalStore |
 | 99 | `REACT-022` | [apps/client/src/chat/useChatComposerPopover.ts:42](https://github.com/YinFengWindy/Shiori-Agent/blob/7869e1d6168413b41b47b7e1849daabd48168964/apps/client/src/chat/useChatComposerPopover.ts#L42) | Unresolved argument of react#useEffectEvent |
 | 100 | `REACT-022` | [apps/desktop/renderer/src/shared/adv/useFrameTicker.ts:11](https://github.com/YinFengWindy/Shiori-Agent/blob/7869e1d6168413b41b47b7e1849daabd48168964/apps/desktop/renderer/src/shared/adv/useFrameTicker.ts#L11) | Unresolved argument of react#useEffectEvent |
-| 101 | `REACT-DOM-003` | [apps/client/src/chat/ChatContextRing.tsx:46](https://github.com/YinFengWindy/Shiori-Agent/blob/7869e1d6168413b41b47b7e1849daabd48168964/apps/client/src/chat/ChatContextRing.tsx#L46) | Unresolved argument of react-dom#createPortal |
-| 102 | `REACT-DOM-003` | [apps/client/src/chat/ChatEmojiPicker.tsx:87](https://github.com/YinFengWindy/Shiori-Agent/blob/7869e1d6168413b41b47b7e1849daabd48168964/apps/client/src/chat/ChatEmojiPicker.tsx#L87) | Unresolved argument of react-dom#createPortal |
-| 103 | `REACT-DOM-003` | [apps/client/src/chat/ChatModelMenu.tsx:88](https://github.com/YinFengWindy/Shiori-Agent/blob/7869e1d6168413b41b47b7e1849daabd48168964/apps/client/src/chat/ChatModelMenu.tsx#L88) | Unresolved argument of react-dom#createPortal |
-| 104 | `REACT-DOM-003` | [apps/client/src/settings/SettingsStatusSlot.tsx:18](https://github.com/YinFengWindy/Shiori-Agent/blob/7869e1d6168413b41b47b7e1849daabd48168964/apps/client/src/settings/SettingsStatusSlot.tsx#L18) | Unresolved argument of react-dom#createPortal |
+| 101 | `REACT-DOM-003` | [apps/client/src/chat/ChatContextRing.tsx:46](https://github.com/YinFengWindy/Shiori-Agent/blob/7869e1d6168413b41b47b7e1849daabd48168964/apps/client/src/chat/ChatContextRing.tsx#L46) | A condition decides whether react-dom#createPortal runs |
+| 102 | `REACT-DOM-003` | [apps/client/src/chat/ChatEmojiPicker.tsx:87](https://github.com/YinFengWindy/Shiori-Agent/blob/7869e1d6168413b41b47b7e1849daabd48168964/apps/client/src/chat/ChatEmojiPicker.tsx#L87) | A condition decides whether react-dom#createPortal runs |
+| 103 | `REACT-DOM-003` | [apps/client/src/chat/ChatModelMenu.tsx:88](https://github.com/YinFengWindy/Shiori-Agent/blob/7869e1d6168413b41b47b7e1849daabd48168964/apps/client/src/chat/ChatModelMenu.tsx#L88) | A condition decides whether react-dom#createPortal runs |
+| 104 | `REACT-DOM-003` | [apps/client/src/settings/SettingsStatusSlot.tsx:18](https://github.com/YinFengWindy/Shiori-Agent/blob/7869e1d6168413b41b47b7e1849daabd48168964/apps/client/src/settings/SettingsStatusSlot.tsx#L18) | A condition decides whether react-dom#createPortal runs |
 
 </details>
 
@@ -218,7 +219,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/YinFengWindy/Shiori-Agent.git

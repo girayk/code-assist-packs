@@ -1,0 +1,1874 @@
+library,rule,outcome,file,line,reason
+bullmq,BULLMQ-005,Open,backend/src/modules/parse/embedding-job-dispatcher.service.ts,73,Cannot verify bullmq#Queue debounce
+bullmq,BULLMQ-006,Open,backend/src/modules/parse/embedding-job-dispatcher.service.ts,73,"Cannot verify bullmq#Queue failParentOnFailure, continueParentOnFailure, ignoreDependencyOnFailure"
+bullmq,BULLMQ-007,Open,backend/src/modules/parse/embedding-job-dispatcher.service.ts,73,Cannot verify bullmq#Queue priority
+bullmq,BULLMQ-008,Open,backend/src/modules/parse/embedding-job-dispatcher.service.ts,73,Cannot verify bullmq#Queue repeat
+bullmq,BULLMQ-016,Open,backend/src/modules/parse/embedding-job-dispatcher.service.ts,73,"Cannot verify bullmq#Queue continueParentOnFailure, ignoreDependencyOnFailure"
+bullmq,BULLMQ-017,Open,backend/src/modules/parse/embedding-job-dispatcher.service.ts,73,Cannot verify bullmq#Queue ignoreDependencyOnFailure
+ioredis,IOREDIS-009,Not applicable,backend/src/redis/redis.service.ts,21,
+ioredis,IOREDIS-010,Not applicable,backend/src/redis/redis.service.ts,21,
+ioredis,IOREDIS-011,Not applicable,backend/src/redis/redis.service.ts,21,
+ioredis,IOREDIS-012,Not applicable,backend/src/redis/redis.service.ts,43,
+ioredis,IOREDIS-012,Not applicable,backend/src/redis/redis.service.ts,45,
+ioredis,IOREDIS-012,Not applicable,backend/src/redis/redis.service.ts,50,
+ioredis,IOREDIS-012,Not applicable,backend/src/redis/redis.service.ts,59,
+ioredis,IOREDIS-016,Not applicable,backend/src/redis/redis.service.ts,21,
+ioredis,IOREDIS-017,Not applicable,backend/src/redis/redis.service.ts,21,
+ioredis,IOREDIS-019,Not applicable,backend/src/redis/redis.service.ts,21,
+@nestjs/core,NEST-CIRC-002,Open,backend/src/parser/parser.module.ts,16,Unresolved factory cycle
+@nestjs/core,NEST-CIRC-003,Open,backend/src/parser/parser.module.ts,16,Unresolved factory cycle
+@nestjs/cli,NEST-CLI-001,Passed,backend/nest-cli.json,1,
+@nestjs/config,NEST-CONFIG-001,Passed,backend/src/app.module.ts,39,
+@nestjs/config,NEST-CONFIG-004,Passed,backend/src/app.module.ts,39,
+@nestjs/config,NEST-CONFIG-005,Open,backend/src/app.module.ts,39,Unresolved argument of @nestjs/config#ConfigModule.forRoot
+@nestjs/core,NEST-CTRL-002,Passed,backend/src/app.controller.ts,4,
+@nestjs/core,NEST-CTRL-002,Passed,backend/src/modules/admin/api-key/platform-api-key.controller.ts,49,
+@nestjs/core,NEST-CTRL-002,Passed,backend/src/modules/admin/audit/audit.controller.ts,29,
+@nestjs/core,NEST-CTRL-002,Passed,backend/src/modules/admin/queue/queue-admin.controller.ts,23,
+@nestjs/core,NEST-CTRL-002,Passed,backend/src/modules/admin/settings/system-setting.controller.ts,22,
+@nestjs/core,NEST-CTRL-002,Passed,backend/src/modules/admin/settings/system-setting.controller.ts,40,
+@nestjs/core,NEST-CTRL-002,Passed,backend/src/modules/auth/auth.controller.ts,28,
+@nestjs/core,NEST-CTRL-002,Passed,backend/src/modules/chat/chat-history.controller.ts,21,
+@nestjs/core,NEST-CTRL-002,Passed,backend/src/modules/chat/session.controller.ts,51,
+@nestjs/core,NEST-CTRL-002,Passed,backend/src/modules/chunk/chunk.controller.ts,28,
+@nestjs/core,NEST-CTRL-002,Passed,backend/src/modules/graph/graph.controller.ts,16,
+@nestjs/core,NEST-CTRL-002,Passed,backend/src/modules/invitations/invitations.controller.ts,20,
+@nestjs/core,NEST-CTRL-002,Passed,backend/src/modules/kb-share/kb-share.controller.ts,24,
+@nestjs/core,NEST-CTRL-002,Passed,backend/src/modules/kb/kb.controller.ts,43,
+@nestjs/core,NEST-CTRL-002,Passed,backend/src/modules/knowledge/knowledge.controller.ts,60,
+@nestjs/core,NEST-CTRL-002,Passed,backend/src/modules/model/model.controller.ts,29,
+@nestjs/core,NEST-CTRL-002,Passed,backend/src/modules/usage/usage.controller.ts,10,
+@nestjs/core,NEST-CTRL-002,Passed,backend/src/modules/users/profile.controller.ts,13,
+@nestjs/core,NEST-CTRL-002,Passed,backend/src/modules/users/users.controller.ts,26,
+@nestjs/core,NEST-CTRL-002,Passed,backend/src/modules/vector/embedding.controller.ts,13,
+@nestjs/core,NEST-CTRL-002,Passed,backend/src/parser/parser-file.controller.ts,61,
+@nestjs/core,NEST-DI-001,Open,backend/src/parser/parser.module.ts,28,unavailable value ConfigService at backend/src/parser/parser.module.ts:28
+@nestjs/core,NEST-DI-002,Open,backend/src/main.ts,11,Unresolved lookup lifetime
+@nestjs/core,NEST-DI-003,Open,backend/src/main.ts,11,Unresolved lookup lifetime
+@nestjs/core,NEST-DI-006,Open,backend/src/common/guards/jwt-auth.guard.ts,12,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/common/guards/roles.guard.ts,20,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/database/database.module.ts,38,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,backend/src/modules/admin/api-key/platform-api-key.controller.ts,51,
+@nestjs/core,NEST-DI-006,Passed,backend/src/modules/admin/api-key/platform-api-key.guard.ts,22,
+@nestjs/core,NEST-DI-006,Open,backend/src/modules/admin/api-key/platform-api-key.service.ts,62,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,backend/src/modules/admin/api-key/platform-api-key.service.ts,65,
+@nestjs/core,NEST-DI-006,Passed,backend/src/modules/admin/audit/audit.controller.ts,32,
+@nestjs/core,NEST-DI-006,Open,backend/src/modules/admin/audit/audit.service.ts,21,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,backend/src/modules/admin/queue/queue-admin.controller.ts,26,
+@nestjs/core,NEST-DI-006,Open,backend/src/modules/admin/queue/queue-admin.service.ts,69,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/modules/admin/queue/queue-admin.service.ts,70,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/modules/admin/queue/queue-admin.service.ts,71,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/modules/admin/queue/queue-admin.service.ts,72,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/modules/admin/queue/queue-admin.service.ts,73,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/modules/admin/settings/system-info.service.ts,41,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,backend/src/modules/admin/settings/system-info.service.ts,42,
+@nestjs/core,NEST-DI-006,Passed,backend/src/modules/admin/settings/system-info.service.ts,43,
+@nestjs/core,NEST-DI-006,Passed,backend/src/modules/admin/settings/system-setting.controller.ts,25,
+@nestjs/core,NEST-DI-006,Passed,backend/src/modules/admin/settings/system-setting.controller.ts,43,
+@nestjs/core,NEST-DI-006,Open,backend/src/modules/admin/settings/system-setting.service.ts,43,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,backend/src/modules/auth/auth.controller.ts,31,
+@nestjs/core,NEST-DI-006,Passed,backend/src/modules/auth/auth.controller.ts,32,
+@nestjs/core,NEST-DI-006,Open,backend/src/modules/auth/auth.controller.ts,33,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,backend/src/modules/auth/auth.service.ts,70,
+@nestjs/core,NEST-DI-006,Open,backend/src/modules/auth/auth.service.ts,71,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/modules/auth/auth.service.ts,72,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,backend/src/modules/auth/auth.service.ts,73,
+@nestjs/core,NEST-DI-006,Passed,backend/src/modules/auth/auth.service.ts,74,
+@nestjs/core,NEST-DI-006,Open,backend/src/modules/auth/auth.service.ts,75,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,backend/src/modules/auth/auth.service.ts,78,
+@nestjs/core,NEST-DI-006,Passed,backend/src/modules/auth/jwt.strategy.ts,23,
+@nestjs/core,NEST-DI-006,Open,backend/src/modules/auth/jwt.strategy.ts,24,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,backend/src/modules/chat/agent/agent-orchestrator.service.ts,116,
+@nestjs/core,NEST-DI-006,Open,backend/src/modules/chat/agent/agent-orchestrator.service.ts,119,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,backend/src/modules/chat/agent/agent-orchestrator.service.ts,122,
+@nestjs/core,NEST-DI-006,Passed,backend/src/modules/chat/agent/agent-orchestrator.service.ts,126,
+@nestjs/core,NEST-DI-006,Passed,backend/src/modules/chat/agent/agent-orchestrator.service.ts,127,
+@nestjs/core,NEST-DI-006,Passed,backend/src/modules/chat/agent/agent-orchestrator.service.ts,129,
+@nestjs/core,NEST-DI-006,Passed,backend/src/modules/chat/agent/agent-orchestrator.service.ts,131,
+@nestjs/core,NEST-DI-006,Passed,backend/src/modules/chat/agent/agent-orchestrator.service.ts,133,
+@nestjs/core,NEST-DI-006,Passed,backend/src/modules/chat/agent/tools/graph-search.tool.ts,57,
+@nestjs/core,NEST-DI-006,Open,backend/src/modules/chat/agent/tools/graph-search.tool.ts,58,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,backend/src/modules/chat/agent/tools/graph-search.tool.ts,60,
+@nestjs/core,NEST-DI-006,Passed,backend/src/modules/chat/agent/tools/kb-search.tool.ts,109,
+@nestjs/core,NEST-DI-006,Open,backend/src/modules/chat/agent/tools/kb-search.tool.ts,111,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/modules/chat/agent/tools/kb-search.tool.ts,115,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,backend/src/modules/chat/agent/tools/kb-search.tool.ts,118,
+@nestjs/core,NEST-DI-006,Open,backend/src/modules/chat/agent/tools/kb-search.tool.ts,120,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,backend/src/modules/chat/agent/tools/kb-search.tool.ts,124,
+@nestjs/core,NEST-DI-006,Passed,backend/src/modules/chat/agent/tools/kb-search.tool.ts,127,
+@nestjs/core,NEST-DI-006,Passed,backend/src/modules/chat/agent/tools/kb-search.tool.ts,129,
+@nestjs/core,NEST-DI-006,Passed,backend/src/modules/chat/chat-history.controller.ts,23,
+@nestjs/core,NEST-DI-006,Open,backend/src/modules/chat/chat-history.service.ts,94,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/modules/chat/chat-history.service.ts,95,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/modules/chat/chat-history.service.ts,97,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/modules/chat/chat-history.service.ts,100,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,backend/src/modules/chat/chat-orchestrator.service.ts,121,
+@nestjs/core,NEST-DI-006,Passed,backend/src/modules/chat/chat-orchestrator.service.ts,125,
+@nestjs/core,NEST-DI-006,Passed,backend/src/modules/chat/chat-orchestrator.service.ts,129,
+@nestjs/core,NEST-DI-006,Passed,backend/src/modules/chat/chat-orchestrator.service.ts,133,
+@nestjs/core,NEST-DI-006,Passed,backend/src/modules/chat/chat-orchestrator.service.ts,135,
+@nestjs/core,NEST-DI-006,Passed,backend/src/modules/chat/chat-orchestrator.service.ts,137,
+@nestjs/core,NEST-DI-006,Passed,backend/src/modules/chat/chat-orchestrator.service.ts,139,
+@nestjs/core,NEST-DI-006,Open,backend/src/modules/chat/message.service.ts,48,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/modules/chat/message.service.ts,51,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/modules/chat/message.service.ts,53,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,backend/src/modules/chat/session.controller.ts,54,
+@nestjs/core,NEST-DI-006,Passed,backend/src/modules/chat/session.controller.ts,56,
+@nestjs/core,NEST-DI-006,Passed,backend/src/modules/chat/session.controller.ts,59,
+@nestjs/core,NEST-DI-006,Open,backend/src/modules/chat/session.service.ts,48,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/modules/chat/session.service.ts,50,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/modules/chat/session.service.ts,54,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/modules/chat/title.processor.ts,60,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/modules/chat/title.processor.ts,62,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,backend/src/modules/chat/title.processor.ts,66,
+@nestjs/core,NEST-DI-006,Passed,backend/src/modules/chunk/chunk.controller.ts,30,
+@nestjs/core,NEST-DI-006,Open,backend/src/modules/chunk/chunk.service.ts,46,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/modules/chunk/chunk.service.ts,50,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/modules/chunk/chunk.service.ts,53,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/modules/chunk/chunk.service.ts,56,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/modules/graph/extract.processor.ts,43,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/modules/graph/extract.processor.ts,45,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/modules/graph/extract.processor.ts,47,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,backend/src/modules/graph/extract.processor.ts,49,
+@nestjs/core,NEST-DI-006,Passed,backend/src/modules/graph/extract.processor.ts,50,
+@nestjs/core,NEST-DI-006,Passed,backend/src/modules/graph/extract.processor.ts,51,
+@nestjs/core,NEST-DI-006,Passed,backend/src/modules/graph/graph-extraction.service.ts,107,
+@nestjs/core,NEST-DI-006,Open,backend/src/modules/graph/graph-extraction.service.ts,108,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,backend/src/modules/graph/graph-search.service.ts,25,
+@nestjs/core,NEST-DI-006,Passed,backend/src/modules/graph/graph.controller.ts,18,
+@nestjs/core,NEST-DI-006,Passed,backend/src/modules/graph/graph.repository.ts,54,
+@nestjs/core,NEST-DI-006,Passed,backend/src/modules/graph/graph.service.ts,90,
+@nestjs/core,NEST-DI-006,Open,backend/src/modules/graph/graph.service.ts,94,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,backend/src/modules/invitations/invitations.controller.ts,22,
+@nestjs/core,NEST-DI-006,Open,backend/src/modules/invitations/invitations.service.ts,45,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,backend/src/modules/invitations/invitations.service.ts,47,
+@nestjs/core,NEST-DI-006,Open,backend/src/modules/invitations/invitations.service.ts,48,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,backend/src/modules/invitations/invitations.service.ts,50,
+@nestjs/core,NEST-DI-006,Open,backend/src/modules/kb-share/kb-access.guard.ts,32,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/modules/kb-share/kb-access.guard.ts,32,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,backend/src/modules/kb-share/kb-access.guard.ts,33,
+@nestjs/core,NEST-DI-006,Passed,backend/src/modules/kb-share/kb-access.guard.ts,33,
+@nestjs/core,NEST-DI-006,Open,backend/src/modules/kb-share/kb-access.guard.ts,35,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/modules/kb-share/kb-access.guard.ts,35,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/modules/kb-share/kb-access.service.ts,45,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/modules/kb-share/kb-access.service.ts,47,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,backend/src/modules/kb-share/kb-share.controller.ts,26,
+@nestjs/core,NEST-DI-006,Open,backend/src/modules/kb-share/kb-share.service.ts,26,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/modules/kb-share/kb-share.service.ts,28,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,backend/src/modules/kb-share/kb-share.service.ts,30,
+@nestjs/core,NEST-DI-006,Passed,backend/src/modules/kb-share/kb-share.service.ts,32,
+@nestjs/core,NEST-DI-006,Passed,backend/src/modules/kb/kb.controller.ts,47,
+@nestjs/core,NEST-DI-006,Passed,backend/src/modules/kb/kb.controller.ts,51,
+@nestjs/core,NEST-DI-006,Passed,backend/src/modules/kb/kb.controller.ts,54,
+@nestjs/core,NEST-DI-006,Open,backend/src/modules/kb/kb.service.ts,73,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/modules/kb/kb.service.ts,75,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/modules/kb/kb.service.ts,78,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/modules/kb/kb.service.ts,80,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/modules/kb/kb.service.ts,84,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,backend/src/modules/kb/kb.service.ts,88,
+@nestjs/core,NEST-DI-006,Passed,backend/src/modules/kb/kb.service.ts,92,
+@nestjs/core,NEST-DI-006,Passed,backend/src/modules/kb/kb.service.ts,94,
+@nestjs/core,NEST-DI-006,Passed,backend/src/modules/kb/kb.service.ts,97,
+@nestjs/core,NEST-DI-006,Passed,backend/src/modules/kb/kb.service.ts,99,
+@nestjs/core,NEST-DI-006,Passed,backend/src/modules/kb/kb.service.ts,100,
+@nestjs/core,NEST-DI-006,Open,backend/src/modules/knowledge/knowledge-progress.service.ts,58,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,backend/src/modules/knowledge/knowledge.controller.ts,64,
+@nestjs/core,NEST-DI-006,Passed,backend/src/modules/knowledge/knowledge.controller.ts,66,
+@nestjs/core,NEST-DI-006,Open,backend/src/modules/knowledge/knowledge.service.ts,183,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/modules/knowledge/knowledge.service.ts,185,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/modules/knowledge/knowledge.service.ts,187,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/modules/knowledge/knowledge.service.ts,189,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,backend/src/modules/knowledge/knowledge.service.ts,191,
+@nestjs/core,NEST-DI-006,Open,backend/src/modules/knowledge/knowledge.service.ts,194,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/modules/knowledge/knowledge.service.ts,197,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/modules/knowledge/knowledge.service.ts,203,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,backend/src/modules/knowledge/knowledge.service.ts,207,
+@nestjs/core,NEST-DI-006,Passed,backend/src/modules/knowledge/knowledge.service.ts,212,
+@nestjs/core,NEST-DI-006,Passed,backend/src/modules/model/chat-model.service.ts,26,
+@nestjs/core,NEST-DI-006,Passed,backend/src/modules/model/chat-model.service.ts,27,
+@nestjs/core,NEST-DI-006,Open,backend/src/modules/model/crypto.service.ts,43,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/modules/model/embedding-profile.service.ts,26,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,backend/src/modules/model/embedding-profile.service.ts,27,
+@nestjs/core,NEST-DI-006,Passed,backend/src/modules/model/model.controller.ts,31,
+@nestjs/core,NEST-DI-006,Open,backend/src/modules/model/model.service.ts,83,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/modules/model/model.service.ts,85,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,backend/src/modules/model/model.service.ts,86,
+@nestjs/core,NEST-DI-006,Passed,backend/src/modules/model/model.service.ts,87,
+@nestjs/core,NEST-DI-006,Passed,backend/src/modules/model/model.service.ts,90,
+@nestjs/core,NEST-DI-006,Passed,backend/src/modules/model/providers/llm-provider.factory.ts,25,
+@nestjs/core,NEST-DI-006,Passed,backend/src/modules/model/providers/llm-provider.factory.ts,26,
+@nestjs/core,NEST-DI-006,Passed,backend/src/modules/model/providers/llm-provider.factory.ts,27,
+@nestjs/core,NEST-DI-006,Open,backend/src/modules/model/providers/ollama.provider.ts,69,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/modules/model/providers/openai-compatible.provider.ts,148,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,backend/src/modules/model/rerank.service.ts,27,
+@nestjs/core,NEST-DI-006,Passed,backend/src/modules/model/rerank.service.ts,28,
+@nestjs/core,NEST-DI-006,Open,backend/src/modules/observability/langfuse.service.ts,25,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/modules/parse/embed.processor.ts,13,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,backend/src/modules/parse/embed.processor.ts,14,
+@nestjs/core,NEST-DI-006,Passed,backend/src/modules/parse/embed.processor.ts,15,
+@nestjs/core,NEST-DI-006,Open,backend/src/modules/parse/embedding-job-dispatcher.service.ts,21,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/modules/parse/embedding-job-dispatcher.service.ts,22,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/modules/parse/parse.processor.ts,70,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/modules/parse/parse.processor.ts,72,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,backend/src/modules/parse/parse.processor.ts,74,
+@nestjs/core,NEST-DI-006,Passed,backend/src/modules/parse/parse.processor.ts,75,
+@nestjs/core,NEST-DI-006,Passed,backend/src/modules/parse/parse.processor.ts,76,
+@nestjs/core,NEST-DI-006,Open,backend/src/modules/parse/parse.processor.ts,77,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/modules/parse/parse.processor.ts,78,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,backend/src/modules/parse/parse.processor.ts,79,
+@nestjs/core,NEST-DI-006,Passed,backend/src/modules/parse/parse.processor.ts,80,
+@nestjs/core,NEST-DI-006,Open,backend/src/modules/parse/parse.processor.ts,86,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/modules/parse/parse.processor.ts,92,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/modules/parse/summary.processor.ts,44,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,backend/src/modules/parse/summary.processor.ts,46,
+@nestjs/core,NEST-DI-006,Open,backend/src/modules/parse/summary.processor.ts,47,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,backend/src/modules/parse/summary.processor.ts,50,
+@nestjs/core,NEST-DI-006,Open,backend/src/modules/storage/storage.service.ts,25,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/modules/usage/model-usage.service.ts,26,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/modules/usage/model-usage.service.ts,28,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/modules/usage/model-usage.service.ts,30,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,backend/src/modules/usage/usage.controller.ts,12,
+@nestjs/core,NEST-DI-006,Passed,backend/src/modules/users/profile.controller.ts,15,
+@nestjs/core,NEST-DI-006,Passed,backend/src/modules/users/users.controller.ts,28,
+@nestjs/core,NEST-DI-006,Open,backend/src/modules/users/users.service.ts,25,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/modules/users/users.service.ts,28,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,backend/src/modules/users/users.service.ts,30,
+@nestjs/core,NEST-DI-006,Open,backend/src/modules/vector/embedding-binding.service.ts,57,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,backend/src/modules/vector/embedding-binding.service.ts,58,
+@nestjs/core,NEST-DI-006,Passed,backend/src/modules/vector/embedding-binding.service.ts,59,
+@nestjs/core,NEST-DI-006,Open,backend/src/modules/vector/embedding-index.service.ts,14,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/modules/vector/embedding-indexing.service.ts,43,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,backend/src/modules/vector/embedding-indexing.service.ts,44,
+@nestjs/core,NEST-DI-006,Passed,backend/src/modules/vector/embedding-indexing.service.ts,45,
+@nestjs/core,NEST-DI-006,Passed,backend/src/modules/vector/embedding-indexing.service.ts,46,
+@nestjs/core,NEST-DI-006,Passed,backend/src/modules/vector/embedding.controller.ts,15,
+@nestjs/core,NEST-DI-006,Open,backend/src/modules/vector/search-scope.service.ts,22,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/modules/vector/vector.service.ts,48,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,backend/src/modules/vector/vector.service.ts,49,
+@nestjs/core,NEST-DI-006,Passed,backend/src/modules/vector/vector.service.ts,50,
+@nestjs/core,NEST-DI-006,Open,backend/src/neo4j/neo4j.service.ts,10,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/parser/parser-file.controller.ts,17,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,backend/src/parser/parser-file.controller.ts,64,
+@nestjs/core,NEST-DI-006,Open,backend/src/parser/parser-file.controller.ts,65,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,backend/src/parser/parser-file.controller.ts,66,
+@nestjs/core,NEST-DI-006,Open,backend/src/parser/parser.module.ts,28,unavailable value ConfigService at backend/src/parser/parser.module.ts:28
+@nestjs/core,NEST-DI-006,Open,backend/src/redis/redis.service.ts,14,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Open,backend/src/common/guards/jwt-auth.guard.ts,12,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Open,backend/src/common/guards/roles.guard.ts,20,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Passed,backend/src/database/database.module.ts,38,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/admin/api-key/platform-api-key.controller.ts,51,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/admin/api-key/platform-api-key.guard.ts,22,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/admin/api-key/platform-api-key.service.ts,62,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/admin/api-key/platform-api-key.service.ts,65,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/admin/audit/audit.controller.ts,32,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/admin/audit/audit.service.ts,21,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/admin/queue/queue-admin.controller.ts,26,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/admin/queue/queue-admin.service.ts,69,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/admin/queue/queue-admin.service.ts,70,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/admin/queue/queue-admin.service.ts,71,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/admin/queue/queue-admin.service.ts,72,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/admin/queue/queue-admin.service.ts,73,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/admin/settings/system-info.service.ts,41,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/admin/settings/system-info.service.ts,42,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/admin/settings/system-info.service.ts,43,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/admin/settings/system-setting.controller.ts,25,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/admin/settings/system-setting.controller.ts,43,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/admin/settings/system-setting.service.ts,43,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/auth/auth.controller.ts,31,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/auth/auth.controller.ts,32,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/auth/auth.controller.ts,33,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/auth/auth.service.ts,70,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/auth/auth.service.ts,71,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/auth/auth.service.ts,72,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/auth/auth.service.ts,73,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/auth/auth.service.ts,74,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/auth/auth.service.ts,75,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/auth/auth.service.ts,78,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/auth/jwt.strategy.ts,23,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/auth/jwt.strategy.ts,24,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/chat/agent/agent-orchestrator.service.ts,116,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/chat/agent/agent-orchestrator.service.ts,119,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/chat/agent/agent-orchestrator.service.ts,122,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/chat/agent/agent-orchestrator.service.ts,126,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/chat/agent/agent-orchestrator.service.ts,127,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/chat/agent/agent-orchestrator.service.ts,129,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/chat/agent/agent-orchestrator.service.ts,131,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/chat/agent/agent-orchestrator.service.ts,133,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/chat/agent/tools/graph-search.tool.ts,57,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/chat/agent/tools/graph-search.tool.ts,58,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/chat/agent/tools/graph-search.tool.ts,60,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/chat/agent/tools/kb-search.tool.ts,109,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/chat/agent/tools/kb-search.tool.ts,111,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/chat/agent/tools/kb-search.tool.ts,115,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/chat/agent/tools/kb-search.tool.ts,118,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/chat/agent/tools/kb-search.tool.ts,120,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/chat/agent/tools/kb-search.tool.ts,124,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/chat/agent/tools/kb-search.tool.ts,127,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/chat/agent/tools/kb-search.tool.ts,129,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/chat/chat-history.controller.ts,23,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/chat/chat-history.service.ts,94,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/chat/chat-history.service.ts,95,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/chat/chat-history.service.ts,97,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/chat/chat-history.service.ts,100,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/chat/chat-orchestrator.service.ts,121,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/chat/chat-orchestrator.service.ts,125,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/chat/chat-orchestrator.service.ts,129,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/chat/chat-orchestrator.service.ts,133,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/chat/chat-orchestrator.service.ts,135,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/chat/chat-orchestrator.service.ts,137,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/chat/chat-orchestrator.service.ts,139,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/chat/message.service.ts,48,
+@nestjs/core,NEST-DI-009,Open,backend/src/modules/chat/message.service.ts,51,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/chat/message.service.ts,53,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/chat/session.controller.ts,54,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/chat/session.controller.ts,56,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/chat/session.controller.ts,59,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/chat/session.service.ts,48,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/chat/session.service.ts,50,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/chat/session.service.ts,54,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/chat/title.processor.ts,60,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/chat/title.processor.ts,62,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/chat/title.processor.ts,66,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/chunk/chunk.controller.ts,30,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/chunk/chunk.service.ts,46,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/chunk/chunk.service.ts,50,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/chunk/chunk.service.ts,53,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/chunk/chunk.service.ts,56,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/graph/extract.processor.ts,43,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/graph/extract.processor.ts,45,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/graph/extract.processor.ts,47,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/graph/extract.processor.ts,49,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/graph/extract.processor.ts,50,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/graph/extract.processor.ts,51,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/graph/graph-extraction.service.ts,107,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/graph/graph-extraction.service.ts,108,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/graph/graph-search.service.ts,25,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/graph/graph.controller.ts,18,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/graph/graph.repository.ts,54,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/graph/graph.service.ts,90,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/graph/graph.service.ts,94,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/invitations/invitations.controller.ts,22,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/invitations/invitations.service.ts,45,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/invitations/invitations.service.ts,47,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/invitations/invitations.service.ts,48,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/invitations/invitations.service.ts,50,
+@nestjs/core,NEST-DI-009,Open,backend/src/modules/kb-share/kb-access.guard.ts,32,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/kb-share/kb-access.guard.ts,32,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/kb-share/kb-access.guard.ts,33,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/kb-share/kb-access.guard.ts,33,
+@nestjs/core,NEST-DI-009,Open,backend/src/modules/kb-share/kb-access.guard.ts,35,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/kb-share/kb-access.guard.ts,35,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/kb-share/kb-access.service.ts,45,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/kb-share/kb-access.service.ts,47,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/kb-share/kb-share.controller.ts,26,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/kb-share/kb-share.service.ts,26,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/kb-share/kb-share.service.ts,28,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/kb-share/kb-share.service.ts,30,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/kb-share/kb-share.service.ts,32,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/kb/kb.controller.ts,47,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/kb/kb.controller.ts,51,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/kb/kb.controller.ts,54,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/kb/kb.service.ts,73,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/kb/kb.service.ts,75,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/kb/kb.service.ts,78,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/kb/kb.service.ts,80,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/kb/kb.service.ts,84,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/kb/kb.service.ts,88,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/kb/kb.service.ts,92,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/kb/kb.service.ts,94,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/kb/kb.service.ts,97,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/kb/kb.service.ts,99,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/kb/kb.service.ts,100,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/knowledge/knowledge-progress.service.ts,58,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/knowledge/knowledge.controller.ts,64,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/knowledge/knowledge.controller.ts,66,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/knowledge/knowledge.service.ts,183,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/knowledge/knowledge.service.ts,185,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/knowledge/knowledge.service.ts,187,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/knowledge/knowledge.service.ts,189,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/knowledge/knowledge.service.ts,191,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/knowledge/knowledge.service.ts,194,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/knowledge/knowledge.service.ts,197,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/knowledge/knowledge.service.ts,203,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/knowledge/knowledge.service.ts,207,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/knowledge/knowledge.service.ts,212,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/model/chat-model.service.ts,26,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/model/chat-model.service.ts,27,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/model/crypto.service.ts,43,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/model/embedding-profile.service.ts,26,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/model/embedding-profile.service.ts,27,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/model/model.controller.ts,31,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/model/model.service.ts,83,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/model/model.service.ts,85,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/model/model.service.ts,86,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/model/model.service.ts,87,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/model/model.service.ts,90,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/model/providers/llm-provider.factory.ts,25,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/model/providers/llm-provider.factory.ts,26,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/model/providers/llm-provider.factory.ts,27,
+@nestjs/core,NEST-DI-009,Open,backend/src/modules/model/providers/ollama.provider.ts,69,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Open,backend/src/modules/model/providers/openai-compatible.provider.ts,148,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/model/rerank.service.ts,27,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/model/rerank.service.ts,28,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/observability/langfuse.service.ts,25,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/parse/embed.processor.ts,13,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/parse/embed.processor.ts,14,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/parse/embed.processor.ts,15,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/parse/embedding-job-dispatcher.service.ts,21,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/parse/embedding-job-dispatcher.service.ts,22,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/parse/parse.processor.ts,70,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/parse/parse.processor.ts,72,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/parse/parse.processor.ts,74,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/parse/parse.processor.ts,75,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/parse/parse.processor.ts,76,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/parse/parse.processor.ts,77,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/parse/parse.processor.ts,78,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/parse/parse.processor.ts,79,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/parse/parse.processor.ts,80,
+@nestjs/core,NEST-DI-009,Open,backend/src/modules/parse/parse.processor.ts,86,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Open,backend/src/modules/parse/parse.processor.ts,92,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/parse/summary.processor.ts,44,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/parse/summary.processor.ts,46,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/parse/summary.processor.ts,47,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/parse/summary.processor.ts,50,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/storage/storage.service.ts,25,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/usage/model-usage.service.ts,26,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/usage/model-usage.service.ts,28,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/usage/model-usage.service.ts,30,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/usage/usage.controller.ts,12,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/users/profile.controller.ts,15,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/users/users.controller.ts,28,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/users/users.service.ts,25,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/users/users.service.ts,28,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/users/users.service.ts,30,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/vector/embedding-binding.service.ts,57,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/vector/embedding-binding.service.ts,58,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/vector/embedding-binding.service.ts,59,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/vector/embedding-index.service.ts,14,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/vector/embedding-indexing.service.ts,43,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/vector/embedding-indexing.service.ts,44,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/vector/embedding-indexing.service.ts,45,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/vector/embedding-indexing.service.ts,46,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/vector/embedding.controller.ts,15,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/vector/search-scope.service.ts,22,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/vector/vector.service.ts,48,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/vector/vector.service.ts,49,
+@nestjs/core,NEST-DI-009,Passed,backend/src/modules/vector/vector.service.ts,50,
+@nestjs/core,NEST-DI-009,Passed,backend/src/neo4j/neo4j.service.ts,10,
+@nestjs/core,NEST-DI-009,Passed,backend/src/parser/parser-file.controller.ts,17,
+@nestjs/core,NEST-DI-009,Passed,backend/src/parser/parser-file.controller.ts,64,
+@nestjs/core,NEST-DI-009,Passed,backend/src/parser/parser-file.controller.ts,65,
+@nestjs/core,NEST-DI-009,Passed,backend/src/parser/parser-file.controller.ts,66,
+@nestjs/core,NEST-DI-009,Open,backend/src/parser/parser.module.ts,28,unavailable value ConfigService at backend/src/parser/parser.module.ts:28
+@nestjs/core,NEST-DI-009,Passed,backend/src/redis/redis.service.ts,14,
+@nestjs/core,NEST-GLOBAL-001,Open,backend/src/app.module.ts,117,Unresolved shared registration
+@nestjs/core,NEST-GLOBAL-001,Not applicable,backend/src/app.module.ts,124,
+@nestjs/core,NEST-GLOBAL-001,Not applicable,backend/src/app.module.ts,131,
+@nestjs/core,NEST-GLOBAL-002,Open,backend/src/app.module.ts,117,Unresolved shared registration
+@nestjs/core,NEST-GLOBAL-002,Not applicable,backend/src/app.module.ts,124,
+@nestjs/core,NEST-GLOBAL-002,Not applicable,backend/src/app.module.ts,131,
+@nestjs/core,NEST-GLOBAL-003,Open,backend/src/app.module.ts,117,Unresolved shared registration
+@nestjs/core,NEST-GLOBAL-003,Passed,backend/src/app.module.ts,124,
+@nestjs/core,NEST-GLOBAL-003,Passed,backend/src/app.module.ts,131,
+@nestjs/core,NEST-GUARD-001,Open,backend/src/modules/auth/auth.controller.ts,42,Unresolved callable member canActivate
+@nestjs/core,NEST-GUARD-001,Open,backend/src/modules/auth/auth.controller.ts,52,Unresolved callable member canActivate
+@nestjs/core,NEST-GUARD-001,Open,backend/src/modules/auth/auth.controller.ts,66,Unresolved callable member canActivate
+@nestjs/core,NEST-GUARD-001,Open,backend/src/modules/auth/auth.controller.ts,76,Unresolved callable member canActivate
+@nestjs/core,NEST-GUARD-001,Open,backend/src/modules/auth/auth.controller.ts,85,Unresolved callable member canActivate
+@nestjs/core,NEST-GUARD-001,Open,backend/src/modules/auth/auth.controller.ts,93,Unresolved callable member canActivate
+@nestjs/core,NEST-GUARD-001,Open,backend/src/modules/auth/auth.controller.ts,101,Unresolved callable member canActivate
+@nestjs/core,NEST-INT-001,Open,backend/src/modules/knowledge/knowledge.controller.ts,73,Unresolved callable member intercept
+@nestjs/jwt,NEST-JWT-001,Open,backend/src/modules/auth/auth.service.ts,269,Unresolved payload or options
+@nestjs/jwt,NEST-JWT-001,Open,backend/src/modules/auth/auth.service.ts,274,Unresolved payload or options
+@nestjs/jwt,NEST-JWT-003,Passed,backend/src/modules/auth/auth.module.ts,24,
+@nestjs/jwt,NEST-JWT-004,Not applicable,backend/src/modules/auth/auth.service.ts,269,
+@nestjs/jwt,NEST-JWT-004,Not applicable,backend/src/modules/auth/auth.service.ts,274,
+@nestjs/jwt,NEST-JWT-004,Not applicable,backend/src/modules/auth/auth.service.ts,294,
+@nestjs/jwt,NEST-JWT-005,Passed,backend/src/modules/auth/auth.module.ts,24,
+@nestjs/core,NEST-MOD-001,Open,backend/src/app.module.ts,39,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,backend/src/app.module.ts,52,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,backend/src/app.module.ts,56,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,backend/src/app.module.ts,65,
+@nestjs/core,NEST-MOD-001,Passed,backend/src/app.module.ts,68,
+@nestjs/core,NEST-MOD-001,Passed,backend/src/app.module.ts,69,
+@nestjs/core,NEST-MOD-001,Passed,backend/src/app.module.ts,73,
+@nestjs/core,NEST-MOD-001,Passed,backend/src/app.module.ts,76,
+@nestjs/core,NEST-MOD-001,Passed,backend/src/app.module.ts,77,
+@nestjs/core,NEST-MOD-001,Passed,backend/src/app.module.ts,78,
+@nestjs/core,NEST-MOD-001,Passed,backend/src/app.module.ts,79,
+@nestjs/core,NEST-MOD-001,Passed,backend/src/app.module.ts,81,
+@nestjs/core,NEST-MOD-001,Passed,backend/src/app.module.ts,83,
+@nestjs/core,NEST-MOD-001,Passed,backend/src/app.module.ts,86,
+@nestjs/core,NEST-MOD-001,Passed,backend/src/app.module.ts,89,
+@nestjs/core,NEST-MOD-001,Passed,backend/src/app.module.ts,91,
+@nestjs/core,NEST-MOD-001,Passed,backend/src/app.module.ts,93,
+@nestjs/core,NEST-MOD-001,Passed,backend/src/app.module.ts,97,
+@nestjs/core,NEST-MOD-001,Passed,backend/src/app.module.ts,100,
+@nestjs/core,NEST-MOD-001,Passed,backend/src/app.module.ts,105,
+@nestjs/core,NEST-MOD-001,Passed,backend/src/app.module.ts,108,
+@nestjs/core,NEST-MOD-001,Passed,backend/src/app.module.ts,112,
+@nestjs/core,NEST-MOD-001,Open,backend/src/database/database.module.ts,11,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,backend/src/database/database.module.ts,33,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,backend/src/modules/admin/admin.module.ts,15,
+@nestjs/core,NEST-MOD-001,Passed,backend/src/modules/admin/admin.module.ts,15,
+@nestjs/core,NEST-MOD-001,Passed,backend/src/modules/admin/admin.module.ts,15,
+@nestjs/core,NEST-MOD-001,Passed,backend/src/modules/admin/admin.module.ts,15,
+@nestjs/core,NEST-MOD-001,Open,backend/src/modules/admin/api-key/platform-api-key.module.ts,13,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,backend/src/modules/admin/audit/audit.module.ts,18,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,backend/src/modules/admin/queue/queue.module.ts,17,
+@nestjs/core,NEST-MOD-001,Passed,backend/src/modules/admin/queue/queue.module.ts,18,
+@nestjs/core,NEST-MOD-001,Passed,backend/src/modules/admin/queue/queue.module.ts,19,
+@nestjs/core,NEST-MOD-001,Passed,backend/src/modules/admin/queue/queue.module.ts,20,
+@nestjs/core,NEST-MOD-001,Passed,backend/src/modules/admin/queue/queue.module.ts,21,
+@nestjs/core,NEST-MOD-001,Open,backend/src/modules/admin/settings/settings.module.ts,21,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,backend/src/modules/admin/settings/settings.module.ts,22,
+@nestjs/core,NEST-MOD-001,Passed,backend/src/modules/admin/settings/settings.module.ts,23,
+@nestjs/core,NEST-MOD-001,Passed,backend/src/modules/auth/auth.module.ts,17,
+@nestjs/core,NEST-MOD-001,Passed,backend/src/modules/auth/auth.module.ts,19,
+@nestjs/core,NEST-MOD-001,Passed,backend/src/modules/auth/auth.module.ts,20,
+@nestjs/core,NEST-MOD-001,Open,backend/src/modules/auth/auth.module.ts,22,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,backend/src/modules/auth/auth.module.ts,24,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,backend/src/modules/chat/chat.module.ts,63,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,backend/src/modules/chat/chat.module.ts,72,
+@nestjs/core,NEST-MOD-001,Passed,backend/src/modules/chat/chat.module.ts,74,
+@nestjs/core,NEST-MOD-001,Passed,backend/src/modules/chat/chat.module.ts,76,
+@nestjs/core,NEST-MOD-001,Passed,backend/src/modules/chat/chat.module.ts,78,
+@nestjs/core,NEST-MOD-001,Passed,backend/src/modules/chat/chat.module.ts,81,
+@nestjs/core,NEST-MOD-001,Passed,backend/src/modules/chat/chat.module.ts,83,
+@nestjs/core,NEST-MOD-001,Passed,backend/src/modules/chat/chat.module.ts,85,
+@nestjs/core,NEST-MOD-001,Open,backend/src/modules/chat/title-queue.module.ts,19,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,backend/src/modules/chunk/chunk.module.ts,22,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,backend/src/modules/chunk/chunk.module.ts,24,
+@nestjs/core,NEST-MOD-001,Open,backend/src/modules/graph/graph-queue.module.ts,23,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,backend/src/modules/graph/graph.module.ts,42,
+@nestjs/core,NEST-MOD-001,Passed,backend/src/modules/graph/graph.module.ts,45,
+@nestjs/core,NEST-MOD-001,Passed,backend/src/modules/graph/graph.module.ts,47,
+@nestjs/core,NEST-MOD-001,Passed,backend/src/modules/graph/graph.module.ts,51,
+@nestjs/core,NEST-MOD-001,Open,backend/src/modules/graph/graph.module.ts,53,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,backend/src/modules/invitations/invitations.module.ts,12,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,backend/src/modules/invitations/invitations.module.ts,12,
+@nestjs/core,NEST-MOD-001,Open,backend/src/modules/kb-share/kb-share.module.ts,19,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,backend/src/modules/kb/kb.module.ts,26,
+@nestjs/core,NEST-MOD-001,Open,backend/src/modules/kb/kb.module.ts,27,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,backend/src/modules/kb/kb.module.ts,33,
+@nestjs/core,NEST-MOD-001,Passed,backend/src/modules/kb/kb.module.ts,34,
+@nestjs/core,NEST-MOD-001,Passed,backend/src/modules/kb/kb.module.ts,38,
+@nestjs/core,NEST-MOD-001,Passed,backend/src/modules/kb/kb.module.ts,40,
+@nestjs/core,NEST-MOD-001,Passed,backend/src/modules/kb/kb.module.ts,44,
+@nestjs/core,NEST-MOD-001,Open,backend/src/modules/knowledge/knowledge.module.ts,36,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,backend/src/modules/knowledge/knowledge.module.ts,38,
+@nestjs/core,NEST-MOD-001,Passed,backend/src/modules/knowledge/knowledge.module.ts,39,
+@nestjs/core,NEST-MOD-001,Passed,backend/src/modules/knowledge/knowledge.module.ts,44,
+@nestjs/core,NEST-MOD-001,Passed,backend/src/modules/knowledge/knowledge.module.ts,46,
+@nestjs/core,NEST-MOD-001,Passed,backend/src/modules/knowledge/knowledge.module.ts,48,
+@nestjs/core,NEST-MOD-001,Open,backend/src/modules/model/model.module.ts,24,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,backend/src/modules/parse/embed-queue.module.ts,23,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,backend/src/modules/parse/parse-queue.module.ts,22,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,backend/src/modules/parse/parse.module.ts,38,
+@nestjs/core,NEST-MOD-001,Passed,backend/src/modules/parse/parse.module.ts,39,
+@nestjs/core,NEST-MOD-001,Passed,backend/src/modules/parse/parse.module.ts,41,
+@nestjs/core,NEST-MOD-001,Passed,backend/src/modules/parse/parse.module.ts,43,
+@nestjs/core,NEST-MOD-001,Passed,backend/src/modules/parse/parse.module.ts,45,
+@nestjs/core,NEST-MOD-001,Passed,backend/src/modules/parse/parse.module.ts,46,
+@nestjs/core,NEST-MOD-001,Passed,backend/src/modules/parse/parse.module.ts,52,
+@nestjs/core,NEST-MOD-001,Passed,backend/src/modules/parse/parse.module.ts,53,
+@nestjs/core,NEST-MOD-001,Passed,backend/src/modules/parse/parse.module.ts,57,
+@nestjs/core,NEST-MOD-001,Open,backend/src/modules/parse/parse.module.ts,61,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,backend/src/modules/parse/summary-queue.module.ts,25,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,backend/src/modules/usage/usage.module.ts,13,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,backend/src/modules/users/users.module.ts,11,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,backend/src/modules/vector/vector.module.ts,15,
+@nestjs/core,NEST-MOD-001,Passed,backend/src/parser/parser.module.ts,12,
+@nestjs/core,NEST-MOD-002,Open,backend/src/app.module.ts,39,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,backend/src/app.module.ts,52,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,backend/src/app.module.ts,56,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,backend/src/app.module.ts,65,
+@nestjs/core,NEST-MOD-002,Passed,backend/src/app.module.ts,68,
+@nestjs/core,NEST-MOD-002,Passed,backend/src/app.module.ts,69,
+@nestjs/core,NEST-MOD-002,Passed,backend/src/app.module.ts,73,
+@nestjs/core,NEST-MOD-002,Passed,backend/src/app.module.ts,76,
+@nestjs/core,NEST-MOD-002,Passed,backend/src/app.module.ts,77,
+@nestjs/core,NEST-MOD-002,Passed,backend/src/app.module.ts,78,
+@nestjs/core,NEST-MOD-002,Passed,backend/src/app.module.ts,79,
+@nestjs/core,NEST-MOD-002,Passed,backend/src/app.module.ts,81,
+@nestjs/core,NEST-MOD-002,Passed,backend/src/app.module.ts,83,
+@nestjs/core,NEST-MOD-002,Passed,backend/src/app.module.ts,86,
+@nestjs/core,NEST-MOD-002,Passed,backend/src/app.module.ts,89,
+@nestjs/core,NEST-MOD-002,Passed,backend/src/app.module.ts,91,
+@nestjs/core,NEST-MOD-002,Passed,backend/src/app.module.ts,93,
+@nestjs/core,NEST-MOD-002,Passed,backend/src/app.module.ts,97,
+@nestjs/core,NEST-MOD-002,Passed,backend/src/app.module.ts,100,
+@nestjs/core,NEST-MOD-002,Passed,backend/src/app.module.ts,105,
+@nestjs/core,NEST-MOD-002,Passed,backend/src/app.module.ts,108,
+@nestjs/core,NEST-MOD-002,Passed,backend/src/app.module.ts,112,
+@nestjs/core,NEST-MOD-002,Open,backend/src/database/database.module.ts,11,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,backend/src/database/database.module.ts,33,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,backend/src/modules/admin/admin.module.ts,15,
+@nestjs/core,NEST-MOD-002,Passed,backend/src/modules/admin/admin.module.ts,15,
+@nestjs/core,NEST-MOD-002,Passed,backend/src/modules/admin/admin.module.ts,15,
+@nestjs/core,NEST-MOD-002,Passed,backend/src/modules/admin/admin.module.ts,15,
+@nestjs/core,NEST-MOD-002,Open,backend/src/modules/admin/api-key/platform-api-key.module.ts,13,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,backend/src/modules/admin/audit/audit.module.ts,18,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,backend/src/modules/admin/queue/queue.module.ts,17,
+@nestjs/core,NEST-MOD-002,Passed,backend/src/modules/admin/queue/queue.module.ts,18,
+@nestjs/core,NEST-MOD-002,Passed,backend/src/modules/admin/queue/queue.module.ts,19,
+@nestjs/core,NEST-MOD-002,Passed,backend/src/modules/admin/queue/queue.module.ts,20,
+@nestjs/core,NEST-MOD-002,Passed,backend/src/modules/admin/queue/queue.module.ts,21,
+@nestjs/core,NEST-MOD-002,Open,backend/src/modules/admin/settings/settings.module.ts,21,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,backend/src/modules/admin/settings/settings.module.ts,22,
+@nestjs/core,NEST-MOD-002,Passed,backend/src/modules/admin/settings/settings.module.ts,23,
+@nestjs/core,NEST-MOD-002,Passed,backend/src/modules/auth/auth.module.ts,17,
+@nestjs/core,NEST-MOD-002,Passed,backend/src/modules/auth/auth.module.ts,19,
+@nestjs/core,NEST-MOD-002,Passed,backend/src/modules/auth/auth.module.ts,20,
+@nestjs/core,NEST-MOD-002,Open,backend/src/modules/auth/auth.module.ts,22,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,backend/src/modules/auth/auth.module.ts,24,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,backend/src/modules/chat/chat.module.ts,63,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,backend/src/modules/chat/chat.module.ts,72,
+@nestjs/core,NEST-MOD-002,Passed,backend/src/modules/chat/chat.module.ts,74,
+@nestjs/core,NEST-MOD-002,Passed,backend/src/modules/chat/chat.module.ts,76,
+@nestjs/core,NEST-MOD-002,Passed,backend/src/modules/chat/chat.module.ts,78,
+@nestjs/core,NEST-MOD-002,Passed,backend/src/modules/chat/chat.module.ts,81,
+@nestjs/core,NEST-MOD-002,Passed,backend/src/modules/chat/chat.module.ts,83,
+@nestjs/core,NEST-MOD-002,Passed,backend/src/modules/chat/chat.module.ts,85,
+@nestjs/core,NEST-MOD-002,Open,backend/src/modules/chat/title-queue.module.ts,19,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,backend/src/modules/chunk/chunk.module.ts,22,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,backend/src/modules/chunk/chunk.module.ts,24,
+@nestjs/core,NEST-MOD-002,Open,backend/src/modules/graph/graph-queue.module.ts,23,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,backend/src/modules/graph/graph.module.ts,42,
+@nestjs/core,NEST-MOD-002,Passed,backend/src/modules/graph/graph.module.ts,45,
+@nestjs/core,NEST-MOD-002,Passed,backend/src/modules/graph/graph.module.ts,47,
+@nestjs/core,NEST-MOD-002,Passed,backend/src/modules/graph/graph.module.ts,51,
+@nestjs/core,NEST-MOD-002,Open,backend/src/modules/graph/graph.module.ts,53,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,backend/src/modules/invitations/invitations.module.ts,12,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,backend/src/modules/invitations/invitations.module.ts,12,
+@nestjs/core,NEST-MOD-002,Open,backend/src/modules/kb-share/kb-share.module.ts,19,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,backend/src/modules/kb/kb.module.ts,26,
+@nestjs/core,NEST-MOD-002,Open,backend/src/modules/kb/kb.module.ts,27,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,backend/src/modules/kb/kb.module.ts,33,
+@nestjs/core,NEST-MOD-002,Passed,backend/src/modules/kb/kb.module.ts,34,
+@nestjs/core,NEST-MOD-002,Passed,backend/src/modules/kb/kb.module.ts,38,
+@nestjs/core,NEST-MOD-002,Passed,backend/src/modules/kb/kb.module.ts,40,
+@nestjs/core,NEST-MOD-002,Passed,backend/src/modules/kb/kb.module.ts,44,
+@nestjs/core,NEST-MOD-002,Open,backend/src/modules/knowledge/knowledge.module.ts,36,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,backend/src/modules/knowledge/knowledge.module.ts,38,
+@nestjs/core,NEST-MOD-002,Passed,backend/src/modules/knowledge/knowledge.module.ts,39,
+@nestjs/core,NEST-MOD-002,Passed,backend/src/modules/knowledge/knowledge.module.ts,44,
+@nestjs/core,NEST-MOD-002,Passed,backend/src/modules/knowledge/knowledge.module.ts,46,
+@nestjs/core,NEST-MOD-002,Passed,backend/src/modules/knowledge/knowledge.module.ts,48,
+@nestjs/core,NEST-MOD-002,Open,backend/src/modules/model/model.module.ts,24,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,backend/src/modules/parse/embed-queue.module.ts,23,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,backend/src/modules/parse/parse-queue.module.ts,22,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,backend/src/modules/parse/parse.module.ts,38,
+@nestjs/core,NEST-MOD-002,Passed,backend/src/modules/parse/parse.module.ts,39,
+@nestjs/core,NEST-MOD-002,Passed,backend/src/modules/parse/parse.module.ts,41,
+@nestjs/core,NEST-MOD-002,Passed,backend/src/modules/parse/parse.module.ts,43,
+@nestjs/core,NEST-MOD-002,Passed,backend/src/modules/parse/parse.module.ts,45,
+@nestjs/core,NEST-MOD-002,Passed,backend/src/modules/parse/parse.module.ts,46,
+@nestjs/core,NEST-MOD-002,Passed,backend/src/modules/parse/parse.module.ts,52,
+@nestjs/core,NEST-MOD-002,Passed,backend/src/modules/parse/parse.module.ts,53,
+@nestjs/core,NEST-MOD-002,Passed,backend/src/modules/parse/parse.module.ts,57,
+@nestjs/core,NEST-MOD-002,Open,backend/src/modules/parse/parse.module.ts,61,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,backend/src/modules/parse/summary-queue.module.ts,25,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,backend/src/modules/usage/usage.module.ts,13,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,backend/src/modules/users/users.module.ts,11,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,backend/src/modules/vector/vector.module.ts,15,
+@nestjs/core,NEST-MOD-002,Passed,backend/src/parser/parser.module.ts,12,
+@nestjs/core,NEST-MOD-003,Open,backend/src/app.module.ts,39,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,backend/src/app.module.ts,52,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,backend/src/app.module.ts,56,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,backend/src/app.module.ts,65,
+@nestjs/core,NEST-MOD-003,Passed,backend/src/app.module.ts,68,
+@nestjs/core,NEST-MOD-003,Passed,backend/src/app.module.ts,69,
+@nestjs/core,NEST-MOD-003,Passed,backend/src/app.module.ts,73,
+@nestjs/core,NEST-MOD-003,Passed,backend/src/app.module.ts,76,
+@nestjs/core,NEST-MOD-003,Passed,backend/src/app.module.ts,77,
+@nestjs/core,NEST-MOD-003,Passed,backend/src/app.module.ts,78,
+@nestjs/core,NEST-MOD-003,Passed,backend/src/app.module.ts,79,
+@nestjs/core,NEST-MOD-003,Passed,backend/src/app.module.ts,81,
+@nestjs/core,NEST-MOD-003,Passed,backend/src/app.module.ts,83,
+@nestjs/core,NEST-MOD-003,Passed,backend/src/app.module.ts,86,
+@nestjs/core,NEST-MOD-003,Passed,backend/src/app.module.ts,89,
+@nestjs/core,NEST-MOD-003,Passed,backend/src/app.module.ts,91,
+@nestjs/core,NEST-MOD-003,Passed,backend/src/app.module.ts,93,
+@nestjs/core,NEST-MOD-003,Passed,backend/src/app.module.ts,97,
+@nestjs/core,NEST-MOD-003,Passed,backend/src/app.module.ts,100,
+@nestjs/core,NEST-MOD-003,Passed,backend/src/app.module.ts,105,
+@nestjs/core,NEST-MOD-003,Passed,backend/src/app.module.ts,108,
+@nestjs/core,NEST-MOD-003,Passed,backend/src/app.module.ts,112,
+@nestjs/core,NEST-MOD-003,Open,backend/src/database/database.module.ts,11,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,backend/src/database/database.module.ts,33,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,backend/src/modules/admin/admin.module.ts,15,
+@nestjs/core,NEST-MOD-003,Passed,backend/src/modules/admin/admin.module.ts,15,
+@nestjs/core,NEST-MOD-003,Passed,backend/src/modules/admin/admin.module.ts,15,
+@nestjs/core,NEST-MOD-003,Passed,backend/src/modules/admin/admin.module.ts,15,
+@nestjs/core,NEST-MOD-003,Open,backend/src/modules/admin/api-key/platform-api-key.module.ts,13,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,backend/src/modules/admin/audit/audit.module.ts,18,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,backend/src/modules/admin/queue/queue.module.ts,17,
+@nestjs/core,NEST-MOD-003,Passed,backend/src/modules/admin/queue/queue.module.ts,18,
+@nestjs/core,NEST-MOD-003,Passed,backend/src/modules/admin/queue/queue.module.ts,19,
+@nestjs/core,NEST-MOD-003,Passed,backend/src/modules/admin/queue/queue.module.ts,20,
+@nestjs/core,NEST-MOD-003,Passed,backend/src/modules/admin/queue/queue.module.ts,21,
+@nestjs/core,NEST-MOD-003,Open,backend/src/modules/admin/settings/settings.module.ts,21,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,backend/src/modules/admin/settings/settings.module.ts,22,
+@nestjs/core,NEST-MOD-003,Passed,backend/src/modules/admin/settings/settings.module.ts,23,
+@nestjs/core,NEST-MOD-003,Passed,backend/src/modules/auth/auth.module.ts,17,
+@nestjs/core,NEST-MOD-003,Passed,backend/src/modules/auth/auth.module.ts,19,
+@nestjs/core,NEST-MOD-003,Passed,backend/src/modules/auth/auth.module.ts,20,
+@nestjs/core,NEST-MOD-003,Open,backend/src/modules/auth/auth.module.ts,22,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,backend/src/modules/auth/auth.module.ts,24,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,backend/src/modules/chat/chat.module.ts,63,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,backend/src/modules/chat/chat.module.ts,72,
+@nestjs/core,NEST-MOD-003,Passed,backend/src/modules/chat/chat.module.ts,74,
+@nestjs/core,NEST-MOD-003,Passed,backend/src/modules/chat/chat.module.ts,76,
+@nestjs/core,NEST-MOD-003,Passed,backend/src/modules/chat/chat.module.ts,78,
+@nestjs/core,NEST-MOD-003,Passed,backend/src/modules/chat/chat.module.ts,81,
+@nestjs/core,NEST-MOD-003,Passed,backend/src/modules/chat/chat.module.ts,83,
+@nestjs/core,NEST-MOD-003,Passed,backend/src/modules/chat/chat.module.ts,85,
+@nestjs/core,NEST-MOD-003,Open,backend/src/modules/chat/title-queue.module.ts,19,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,backend/src/modules/chunk/chunk.module.ts,22,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,backend/src/modules/chunk/chunk.module.ts,24,
+@nestjs/core,NEST-MOD-003,Open,backend/src/modules/graph/graph-queue.module.ts,23,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,backend/src/modules/graph/graph.module.ts,42,
+@nestjs/core,NEST-MOD-003,Passed,backend/src/modules/graph/graph.module.ts,45,
+@nestjs/core,NEST-MOD-003,Passed,backend/src/modules/graph/graph.module.ts,47,
+@nestjs/core,NEST-MOD-003,Passed,backend/src/modules/graph/graph.module.ts,51,
+@nestjs/core,NEST-MOD-003,Open,backend/src/modules/graph/graph.module.ts,53,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,backend/src/modules/invitations/invitations.module.ts,12,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,backend/src/modules/invitations/invitations.module.ts,12,
+@nestjs/core,NEST-MOD-003,Open,backend/src/modules/kb-share/kb-share.module.ts,19,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,backend/src/modules/kb/kb.module.ts,26,
+@nestjs/core,NEST-MOD-003,Open,backend/src/modules/kb/kb.module.ts,27,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,backend/src/modules/kb/kb.module.ts,33,
+@nestjs/core,NEST-MOD-003,Passed,backend/src/modules/kb/kb.module.ts,34,
+@nestjs/core,NEST-MOD-003,Passed,backend/src/modules/kb/kb.module.ts,38,
+@nestjs/core,NEST-MOD-003,Passed,backend/src/modules/kb/kb.module.ts,40,
+@nestjs/core,NEST-MOD-003,Passed,backend/src/modules/kb/kb.module.ts,44,
+@nestjs/core,NEST-MOD-003,Open,backend/src/modules/knowledge/knowledge.module.ts,36,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,backend/src/modules/knowledge/knowledge.module.ts,38,
+@nestjs/core,NEST-MOD-003,Passed,backend/src/modules/knowledge/knowledge.module.ts,39,
+@nestjs/core,NEST-MOD-003,Passed,backend/src/modules/knowledge/knowledge.module.ts,44,
+@nestjs/core,NEST-MOD-003,Passed,backend/src/modules/knowledge/knowledge.module.ts,46,
+@nestjs/core,NEST-MOD-003,Passed,backend/src/modules/knowledge/knowledge.module.ts,48,
+@nestjs/core,NEST-MOD-003,Open,backend/src/modules/model/model.module.ts,24,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,backend/src/modules/parse/embed-queue.module.ts,23,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,backend/src/modules/parse/parse-queue.module.ts,22,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,backend/src/modules/parse/parse.module.ts,38,
+@nestjs/core,NEST-MOD-003,Passed,backend/src/modules/parse/parse.module.ts,39,
+@nestjs/core,NEST-MOD-003,Passed,backend/src/modules/parse/parse.module.ts,41,
+@nestjs/core,NEST-MOD-003,Passed,backend/src/modules/parse/parse.module.ts,43,
+@nestjs/core,NEST-MOD-003,Passed,backend/src/modules/parse/parse.module.ts,45,
+@nestjs/core,NEST-MOD-003,Passed,backend/src/modules/parse/parse.module.ts,46,
+@nestjs/core,NEST-MOD-003,Passed,backend/src/modules/parse/parse.module.ts,52,
+@nestjs/core,NEST-MOD-003,Passed,backend/src/modules/parse/parse.module.ts,53,
+@nestjs/core,NEST-MOD-003,Passed,backend/src/modules/parse/parse.module.ts,57,
+@nestjs/core,NEST-MOD-003,Open,backend/src/modules/parse/parse.module.ts,61,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,backend/src/modules/parse/summary-queue.module.ts,25,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,backend/src/modules/usage/usage.module.ts,13,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,backend/src/modules/users/users.module.ts,11,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,backend/src/modules/vector/vector.module.ts,15,
+@nestjs/core,NEST-MOD-003,Passed,backend/src/parser/parser.module.ts,12,
+@nestjs/core,NEST-MOD-004,Open,backend/src/app.module.ts,39,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,backend/src/app.module.ts,52,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,backend/src/app.module.ts,56,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,backend/src/app.module.ts,65,
+@nestjs/core,NEST-MOD-004,Passed,backend/src/app.module.ts,68,
+@nestjs/core,NEST-MOD-004,Passed,backend/src/app.module.ts,69,
+@nestjs/core,NEST-MOD-004,Passed,backend/src/app.module.ts,73,
+@nestjs/core,NEST-MOD-004,Passed,backend/src/app.module.ts,76,
+@nestjs/core,NEST-MOD-004,Passed,backend/src/app.module.ts,77,
+@nestjs/core,NEST-MOD-004,Passed,backend/src/app.module.ts,78,
+@nestjs/core,NEST-MOD-004,Passed,backend/src/app.module.ts,79,
+@nestjs/core,NEST-MOD-004,Passed,backend/src/app.module.ts,81,
+@nestjs/core,NEST-MOD-004,Passed,backend/src/app.module.ts,83,
+@nestjs/core,NEST-MOD-004,Passed,backend/src/app.module.ts,86,
+@nestjs/core,NEST-MOD-004,Passed,backend/src/app.module.ts,89,
+@nestjs/core,NEST-MOD-004,Passed,backend/src/app.module.ts,91,
+@nestjs/core,NEST-MOD-004,Passed,backend/src/app.module.ts,93,
+@nestjs/core,NEST-MOD-004,Passed,backend/src/app.module.ts,97,
+@nestjs/core,NEST-MOD-004,Passed,backend/src/app.module.ts,100,
+@nestjs/core,NEST-MOD-004,Passed,backend/src/app.module.ts,105,
+@nestjs/core,NEST-MOD-004,Passed,backend/src/app.module.ts,108,
+@nestjs/core,NEST-MOD-004,Passed,backend/src/app.module.ts,112,
+@nestjs/core,NEST-MOD-004,Open,backend/src/database/database.module.ts,11,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,backend/src/database/database.module.ts,33,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,backend/src/modules/admin/admin.module.ts,15,
+@nestjs/core,NEST-MOD-004,Passed,backend/src/modules/admin/admin.module.ts,15,
+@nestjs/core,NEST-MOD-004,Passed,backend/src/modules/admin/admin.module.ts,15,
+@nestjs/core,NEST-MOD-004,Passed,backend/src/modules/admin/admin.module.ts,15,
+@nestjs/core,NEST-MOD-004,Open,backend/src/modules/admin/api-key/platform-api-key.module.ts,13,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,backend/src/modules/admin/audit/audit.module.ts,18,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,backend/src/modules/admin/queue/queue.module.ts,17,
+@nestjs/core,NEST-MOD-004,Passed,backend/src/modules/admin/queue/queue.module.ts,18,
+@nestjs/core,NEST-MOD-004,Passed,backend/src/modules/admin/queue/queue.module.ts,19,
+@nestjs/core,NEST-MOD-004,Passed,backend/src/modules/admin/queue/queue.module.ts,20,
+@nestjs/core,NEST-MOD-004,Passed,backend/src/modules/admin/queue/queue.module.ts,21,
+@nestjs/core,NEST-MOD-004,Open,backend/src/modules/admin/settings/settings.module.ts,21,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,backend/src/modules/admin/settings/settings.module.ts,22,
+@nestjs/core,NEST-MOD-004,Passed,backend/src/modules/admin/settings/settings.module.ts,23,
+@nestjs/core,NEST-MOD-004,Passed,backend/src/modules/auth/auth.module.ts,17,
+@nestjs/core,NEST-MOD-004,Passed,backend/src/modules/auth/auth.module.ts,19,
+@nestjs/core,NEST-MOD-004,Passed,backend/src/modules/auth/auth.module.ts,20,
+@nestjs/core,NEST-MOD-004,Open,backend/src/modules/auth/auth.module.ts,22,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,backend/src/modules/auth/auth.module.ts,24,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,backend/src/modules/chat/chat.module.ts,63,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,backend/src/modules/chat/chat.module.ts,72,
+@nestjs/core,NEST-MOD-004,Passed,backend/src/modules/chat/chat.module.ts,74,
+@nestjs/core,NEST-MOD-004,Passed,backend/src/modules/chat/chat.module.ts,76,
+@nestjs/core,NEST-MOD-004,Passed,backend/src/modules/chat/chat.module.ts,78,
+@nestjs/core,NEST-MOD-004,Passed,backend/src/modules/chat/chat.module.ts,81,
+@nestjs/core,NEST-MOD-004,Passed,backend/src/modules/chat/chat.module.ts,83,
+@nestjs/core,NEST-MOD-004,Passed,backend/src/modules/chat/chat.module.ts,85,
+@nestjs/core,NEST-MOD-004,Open,backend/src/modules/chat/title-queue.module.ts,19,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,backend/src/modules/chunk/chunk.module.ts,22,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,backend/src/modules/chunk/chunk.module.ts,24,
+@nestjs/core,NEST-MOD-004,Open,backend/src/modules/graph/graph-queue.module.ts,23,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,backend/src/modules/graph/graph.module.ts,42,
+@nestjs/core,NEST-MOD-004,Passed,backend/src/modules/graph/graph.module.ts,45,
+@nestjs/core,NEST-MOD-004,Passed,backend/src/modules/graph/graph.module.ts,47,
+@nestjs/core,NEST-MOD-004,Passed,backend/src/modules/graph/graph.module.ts,51,
+@nestjs/core,NEST-MOD-004,Open,backend/src/modules/graph/graph.module.ts,53,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,backend/src/modules/invitations/invitations.module.ts,12,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,backend/src/modules/invitations/invitations.module.ts,12,
+@nestjs/core,NEST-MOD-004,Open,backend/src/modules/kb-share/kb-share.module.ts,19,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,backend/src/modules/kb/kb.module.ts,26,
+@nestjs/core,NEST-MOD-004,Open,backend/src/modules/kb/kb.module.ts,27,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,backend/src/modules/kb/kb.module.ts,33,
+@nestjs/core,NEST-MOD-004,Passed,backend/src/modules/kb/kb.module.ts,34,
+@nestjs/core,NEST-MOD-004,Passed,backend/src/modules/kb/kb.module.ts,38,
+@nestjs/core,NEST-MOD-004,Passed,backend/src/modules/kb/kb.module.ts,40,
+@nestjs/core,NEST-MOD-004,Passed,backend/src/modules/kb/kb.module.ts,44,
+@nestjs/core,NEST-MOD-004,Open,backend/src/modules/knowledge/knowledge.module.ts,36,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,backend/src/modules/knowledge/knowledge.module.ts,38,
+@nestjs/core,NEST-MOD-004,Passed,backend/src/modules/knowledge/knowledge.module.ts,39,
+@nestjs/core,NEST-MOD-004,Passed,backend/src/modules/knowledge/knowledge.module.ts,44,
+@nestjs/core,NEST-MOD-004,Passed,backend/src/modules/knowledge/knowledge.module.ts,46,
+@nestjs/core,NEST-MOD-004,Passed,backend/src/modules/knowledge/knowledge.module.ts,48,
+@nestjs/core,NEST-MOD-004,Open,backend/src/modules/model/model.module.ts,24,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,backend/src/modules/parse/embed-queue.module.ts,23,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,backend/src/modules/parse/parse-queue.module.ts,22,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,backend/src/modules/parse/parse.module.ts,38,
+@nestjs/core,NEST-MOD-004,Passed,backend/src/modules/parse/parse.module.ts,39,
+@nestjs/core,NEST-MOD-004,Passed,backend/src/modules/parse/parse.module.ts,41,
+@nestjs/core,NEST-MOD-004,Passed,backend/src/modules/parse/parse.module.ts,43,
+@nestjs/core,NEST-MOD-004,Passed,backend/src/modules/parse/parse.module.ts,45,
+@nestjs/core,NEST-MOD-004,Passed,backend/src/modules/parse/parse.module.ts,46,
+@nestjs/core,NEST-MOD-004,Passed,backend/src/modules/parse/parse.module.ts,52,
+@nestjs/core,NEST-MOD-004,Passed,backend/src/modules/parse/parse.module.ts,53,
+@nestjs/core,NEST-MOD-004,Passed,backend/src/modules/parse/parse.module.ts,57,
+@nestjs/core,NEST-MOD-004,Open,backend/src/modules/parse/parse.module.ts,61,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,backend/src/modules/parse/summary-queue.module.ts,25,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,backend/src/modules/usage/usage.module.ts,13,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,backend/src/modules/users/users.module.ts,11,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,backend/src/modules/vector/vector.module.ts,15,
+@nestjs/core,NEST-MOD-004,Passed,backend/src/parser/parser.module.ts,12,
+@nestjs/core,NEST-MOD-005,Open,backend/src/app.module.ts,39,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,backend/src/app.module.ts,52,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,backend/src/app.module.ts,56,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,backend/src/app.module.ts,65,
+@nestjs/core,NEST-MOD-005,Passed,backend/src/app.module.ts,68,
+@nestjs/core,NEST-MOD-005,Passed,backend/src/app.module.ts,69,
+@nestjs/core,NEST-MOD-005,Passed,backend/src/app.module.ts,73,
+@nestjs/core,NEST-MOD-005,Passed,backend/src/app.module.ts,76,
+@nestjs/core,NEST-MOD-005,Passed,backend/src/app.module.ts,77,
+@nestjs/core,NEST-MOD-005,Passed,backend/src/app.module.ts,78,
+@nestjs/core,NEST-MOD-005,Passed,backend/src/app.module.ts,79,
+@nestjs/core,NEST-MOD-005,Passed,backend/src/app.module.ts,81,
+@nestjs/core,NEST-MOD-005,Passed,backend/src/app.module.ts,83,
+@nestjs/core,NEST-MOD-005,Passed,backend/src/app.module.ts,86,
+@nestjs/core,NEST-MOD-005,Passed,backend/src/app.module.ts,89,
+@nestjs/core,NEST-MOD-005,Passed,backend/src/app.module.ts,91,
+@nestjs/core,NEST-MOD-005,Passed,backend/src/app.module.ts,93,
+@nestjs/core,NEST-MOD-005,Passed,backend/src/app.module.ts,97,
+@nestjs/core,NEST-MOD-005,Passed,backend/src/app.module.ts,100,
+@nestjs/core,NEST-MOD-005,Passed,backend/src/app.module.ts,105,
+@nestjs/core,NEST-MOD-005,Passed,backend/src/app.module.ts,108,
+@nestjs/core,NEST-MOD-005,Passed,backend/src/app.module.ts,112,
+@nestjs/core,NEST-MOD-005,Open,backend/src/database/database.module.ts,11,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,backend/src/database/database.module.ts,33,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,backend/src/modules/admin/admin.module.ts,15,
+@nestjs/core,NEST-MOD-005,Passed,backend/src/modules/admin/admin.module.ts,15,
+@nestjs/core,NEST-MOD-005,Passed,backend/src/modules/admin/admin.module.ts,15,
+@nestjs/core,NEST-MOD-005,Passed,backend/src/modules/admin/admin.module.ts,15,
+@nestjs/core,NEST-MOD-005,Open,backend/src/modules/admin/api-key/platform-api-key.module.ts,13,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,backend/src/modules/admin/audit/audit.module.ts,18,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,backend/src/modules/admin/queue/queue.module.ts,17,
+@nestjs/core,NEST-MOD-005,Passed,backend/src/modules/admin/queue/queue.module.ts,18,
+@nestjs/core,NEST-MOD-005,Passed,backend/src/modules/admin/queue/queue.module.ts,19,
+@nestjs/core,NEST-MOD-005,Passed,backend/src/modules/admin/queue/queue.module.ts,20,
+@nestjs/core,NEST-MOD-005,Passed,backend/src/modules/admin/queue/queue.module.ts,21,
+@nestjs/core,NEST-MOD-005,Open,backend/src/modules/admin/settings/settings.module.ts,21,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,backend/src/modules/admin/settings/settings.module.ts,22,
+@nestjs/core,NEST-MOD-005,Passed,backend/src/modules/admin/settings/settings.module.ts,23,
+@nestjs/core,NEST-MOD-005,Passed,backend/src/modules/auth/auth.module.ts,17,
+@nestjs/core,NEST-MOD-005,Passed,backend/src/modules/auth/auth.module.ts,19,
+@nestjs/core,NEST-MOD-005,Passed,backend/src/modules/auth/auth.module.ts,20,
+@nestjs/core,NEST-MOD-005,Open,backend/src/modules/auth/auth.module.ts,22,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,backend/src/modules/auth/auth.module.ts,24,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,backend/src/modules/chat/chat.module.ts,63,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,backend/src/modules/chat/chat.module.ts,72,
+@nestjs/core,NEST-MOD-005,Passed,backend/src/modules/chat/chat.module.ts,74,
+@nestjs/core,NEST-MOD-005,Passed,backend/src/modules/chat/chat.module.ts,76,
+@nestjs/core,NEST-MOD-005,Passed,backend/src/modules/chat/chat.module.ts,78,
+@nestjs/core,NEST-MOD-005,Passed,backend/src/modules/chat/chat.module.ts,81,
+@nestjs/core,NEST-MOD-005,Passed,backend/src/modules/chat/chat.module.ts,83,
+@nestjs/core,NEST-MOD-005,Passed,backend/src/modules/chat/chat.module.ts,85,
+@nestjs/core,NEST-MOD-005,Open,backend/src/modules/chat/title-queue.module.ts,19,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,backend/src/modules/chunk/chunk.module.ts,22,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,backend/src/modules/chunk/chunk.module.ts,24,
+@nestjs/core,NEST-MOD-005,Open,backend/src/modules/graph/graph-queue.module.ts,23,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,backend/src/modules/graph/graph.module.ts,42,
+@nestjs/core,NEST-MOD-005,Passed,backend/src/modules/graph/graph.module.ts,45,
+@nestjs/core,NEST-MOD-005,Passed,backend/src/modules/graph/graph.module.ts,47,
+@nestjs/core,NEST-MOD-005,Passed,backend/src/modules/graph/graph.module.ts,51,
+@nestjs/core,NEST-MOD-005,Open,backend/src/modules/graph/graph.module.ts,53,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,backend/src/modules/invitations/invitations.module.ts,12,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,backend/src/modules/invitations/invitations.module.ts,12,
+@nestjs/core,NEST-MOD-005,Open,backend/src/modules/kb-share/kb-share.module.ts,19,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,backend/src/modules/kb/kb.module.ts,26,
+@nestjs/core,NEST-MOD-005,Open,backend/src/modules/kb/kb.module.ts,27,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,backend/src/modules/kb/kb.module.ts,33,
+@nestjs/core,NEST-MOD-005,Passed,backend/src/modules/kb/kb.module.ts,34,
+@nestjs/core,NEST-MOD-005,Passed,backend/src/modules/kb/kb.module.ts,38,
+@nestjs/core,NEST-MOD-005,Passed,backend/src/modules/kb/kb.module.ts,40,
+@nestjs/core,NEST-MOD-005,Passed,backend/src/modules/kb/kb.module.ts,44,
+@nestjs/core,NEST-MOD-005,Open,backend/src/modules/knowledge/knowledge.module.ts,36,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,backend/src/modules/knowledge/knowledge.module.ts,38,
+@nestjs/core,NEST-MOD-005,Passed,backend/src/modules/knowledge/knowledge.module.ts,39,
+@nestjs/core,NEST-MOD-005,Passed,backend/src/modules/knowledge/knowledge.module.ts,44,
+@nestjs/core,NEST-MOD-005,Passed,backend/src/modules/knowledge/knowledge.module.ts,46,
+@nestjs/core,NEST-MOD-005,Passed,backend/src/modules/knowledge/knowledge.module.ts,48,
+@nestjs/core,NEST-MOD-005,Open,backend/src/modules/model/model.module.ts,24,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,backend/src/modules/parse/embed-queue.module.ts,23,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,backend/src/modules/parse/parse-queue.module.ts,22,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,backend/src/modules/parse/parse.module.ts,38,
+@nestjs/core,NEST-MOD-005,Passed,backend/src/modules/parse/parse.module.ts,39,
+@nestjs/core,NEST-MOD-005,Passed,backend/src/modules/parse/parse.module.ts,41,
+@nestjs/core,NEST-MOD-005,Passed,backend/src/modules/parse/parse.module.ts,43,
+@nestjs/core,NEST-MOD-005,Passed,backend/src/modules/parse/parse.module.ts,45,
+@nestjs/core,NEST-MOD-005,Passed,backend/src/modules/parse/parse.module.ts,46,
+@nestjs/core,NEST-MOD-005,Passed,backend/src/modules/parse/parse.module.ts,52,
+@nestjs/core,NEST-MOD-005,Passed,backend/src/modules/parse/parse.module.ts,53,
+@nestjs/core,NEST-MOD-005,Passed,backend/src/modules/parse/parse.module.ts,57,
+@nestjs/core,NEST-MOD-005,Open,backend/src/modules/parse/parse.module.ts,61,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,backend/src/modules/parse/summary-queue.module.ts,25,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,backend/src/modules/usage/usage.module.ts,13,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,backend/src/modules/users/users.module.ts,11,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,backend/src/modules/vector/vector.module.ts,15,
+@nestjs/core,NEST-MOD-005,Passed,backend/src/parser/parser.module.ts,12,
+@nestjs/core,NEST-MOD-006,Passed,backend/src/app.module.ts,117,
+@nestjs/core,NEST-MOD-006,Passed,backend/src/app.module.ts,124,
+@nestjs/core,NEST-MOD-006,Passed,backend/src/app.module.ts,131,
+@nestjs/core,NEST-MOD-006,Passed,backend/src/modules/admin/api-key/platform-api-key.module.ts,15,
+@nestjs/core,NEST-MOD-006,Passed,backend/src/modules/admin/api-key/platform-api-key.module.ts,15,
+@nestjs/core,NEST-MOD-006,Passed,backend/src/modules/admin/audit/audit.module.ts,20,
+@nestjs/core,NEST-MOD-006,Passed,backend/src/modules/admin/queue/queue.module.ts,24,
+@nestjs/core,NEST-MOD-006,Passed,backend/src/modules/admin/settings/settings.module.ts,26,
+@nestjs/core,NEST-MOD-006,Passed,backend/src/modules/admin/settings/settings.module.ts,26,
+@nestjs/core,NEST-MOD-006,Passed,backend/src/modules/auth/auth.module.ts,33,
+@nestjs/core,NEST-MOD-006,Passed,backend/src/modules/auth/auth.module.ts,33,
+@nestjs/core,NEST-MOD-006,Passed,backend/src/modules/chat/chat.module.ts,89,
+@nestjs/core,NEST-MOD-006,Passed,backend/src/modules/chat/chat.module.ts,90,
+@nestjs/core,NEST-MOD-006,Passed,backend/src/modules/chat/chat.module.ts,91,
+@nestjs/core,NEST-MOD-006,Passed,backend/src/modules/chat/chat.module.ts,93,
+@nestjs/core,NEST-MOD-006,Passed,backend/src/modules/chat/chat.module.ts,95,
+@nestjs/core,NEST-MOD-006,Passed,backend/src/modules/chat/chat.module.ts,99,
+@nestjs/core,NEST-MOD-006,Passed,backend/src/modules/chat/chat.module.ts,101,
+@nestjs/core,NEST-MOD-006,Passed,backend/src/modules/chat/chat.module.ts,102,
+@nestjs/core,NEST-MOD-006,Passed,backend/src/modules/chat/chat.module.ts,103,
+@nestjs/core,NEST-MOD-006,Passed,backend/src/modules/chat/chat.module.ts,107,
+@nestjs/core,NEST-MOD-006,Passed,backend/src/modules/chat/chat.module.ts,110,
+@nestjs/core,NEST-MOD-006,Passed,backend/src/modules/chunk/chunk.module.ts,27,
+@nestjs/core,NEST-MOD-006,Passed,backend/src/modules/chunk/chunk.module.ts,27,
+@nestjs/core,NEST-MOD-006,Passed,backend/src/modules/graph/graph.module.ts,56,
+@nestjs/core,NEST-MOD-006,Passed,backend/src/modules/graph/graph.module.ts,57,
+@nestjs/core,NEST-MOD-006,Passed,backend/src/modules/graph/graph.module.ts,59,
+@nestjs/core,NEST-MOD-006,Passed,backend/src/modules/graph/graph.module.ts,61,
+@nestjs/core,NEST-MOD-006,Passed,backend/src/modules/graph/graph.module.ts,63,
+@nestjs/core,NEST-MOD-006,Passed,backend/src/modules/invitations/invitations.module.ts,14,
+@nestjs/core,NEST-MOD-006,Passed,backend/src/modules/kb-share/kb-share.module.ts,27,
+@nestjs/core,NEST-MOD-006,Passed,backend/src/modules/kb-share/kb-share.module.ts,27,
+@nestjs/core,NEST-MOD-006,Passed,backend/src/modules/kb-share/kb-share.module.ts,27,
+@nestjs/core,NEST-MOD-006,Passed,backend/src/modules/kb/kb.module.ts,47,
+@nestjs/core,NEST-MOD-006,Passed,backend/src/modules/knowledge/knowledge.module.ts,51,
+@nestjs/core,NEST-MOD-006,Passed,backend/src/modules/knowledge/knowledge.module.ts,51,
+@nestjs/core,NEST-MOD-006,Passed,backend/src/modules/model/model.module.ts,27,
+@nestjs/core,NEST-MOD-006,Passed,backend/src/modules/model/model.module.ts,28,
+@nestjs/core,NEST-MOD-006,Passed,backend/src/modules/model/model.module.ts,30,
+@nestjs/core,NEST-MOD-006,Passed,backend/src/modules/model/model.module.ts,31,
+@nestjs/core,NEST-MOD-006,Passed,backend/src/modules/model/model.module.ts,34,
+@nestjs/core,NEST-MOD-006,Passed,backend/src/modules/model/model.module.ts,35,
+@nestjs/core,NEST-MOD-006,Passed,backend/src/modules/model/model.module.ts,36,
+@nestjs/core,NEST-MOD-006,Passed,backend/src/modules/model/model.module.ts,38,
+@nestjs/core,NEST-MOD-006,Passed,backend/src/modules/observability/observability.module.ts,8,
+@nestjs/core,NEST-MOD-006,Passed,backend/src/modules/parse/parse.module.ts,64,
+@nestjs/core,NEST-MOD-006,Passed,backend/src/modules/parse/parse.module.ts,65,
+@nestjs/core,NEST-MOD-006,Passed,backend/src/modules/parse/parse.module.ts,66,
+@nestjs/core,NEST-MOD-006,Passed,backend/src/modules/parse/parse.module.ts,67,
+@nestjs/core,NEST-MOD-006,Passed,backend/src/modules/storage/storage.module.ts,7,
+@nestjs/core,NEST-MOD-006,Passed,backend/src/modules/usage/usage.module.ts,15,
+@nestjs/core,NEST-MOD-006,Passed,backend/src/modules/users/users.module.ts,13,
+@nestjs/core,NEST-MOD-006,Passed,backend/src/modules/vector/vector.module.ts,17,
+@nestjs/core,NEST-MOD-006,Passed,backend/src/modules/vector/vector.module.ts,18,
+@nestjs/core,NEST-MOD-006,Passed,backend/src/modules/vector/vector.module.ts,19,
+@nestjs/core,NEST-MOD-006,Passed,backend/src/modules/vector/vector.module.ts,20,
+@nestjs/core,NEST-MOD-006,Passed,backend/src/modules/vector/vector.module.ts,21,
+@nestjs/core,NEST-MOD-006,Passed,backend/src/neo4j/neo4j.module.ts,7,
+@nestjs/core,NEST-MOD-006,Passed,backend/src/parser/parser.module.ts,15,
+@nestjs/core,NEST-MOD-006,Passed,backend/src/parser/parser.module.ts,16,
+@nestjs/core,NEST-MOD-006,Passed,backend/src/redis/redis.module.ts,7,
+@nestjs/core,NEST-MOD-007,Passed,backend/src/app.module.ts,114,
+@nestjs/core,NEST-MOD-007,Passed,backend/src/modules/admin/api-key/platform-api-key.module.ts,14,
+@nestjs/core,NEST-MOD-007,Passed,backend/src/modules/admin/audit/audit.module.ts,19,
+@nestjs/core,NEST-MOD-007,Passed,backend/src/modules/admin/queue/queue.module.ts,23,
+@nestjs/core,NEST-MOD-007,Passed,backend/src/modules/admin/settings/settings.module.ts,25,
+@nestjs/core,NEST-MOD-007,Passed,backend/src/modules/admin/settings/settings.module.ts,25,
+@nestjs/core,NEST-MOD-007,Passed,backend/src/modules/auth/auth.module.ts,32,
+@nestjs/core,NEST-MOD-007,Passed,backend/src/modules/chat/chat.module.ts,87,
+@nestjs/core,NEST-MOD-007,Passed,backend/src/modules/chat/chat.module.ts,87,
+@nestjs/core,NEST-MOD-007,Passed,backend/src/modules/chunk/chunk.module.ts,26,
+@nestjs/core,NEST-MOD-007,Passed,backend/src/modules/graph/graph.module.ts,66,
+@nestjs/core,NEST-MOD-007,Passed,backend/src/modules/invitations/invitations.module.ts,13,
+@nestjs/core,NEST-MOD-007,Passed,backend/src/modules/kb-share/kb-share.module.ts,26,
+@nestjs/core,NEST-MOD-007,Passed,backend/src/modules/kb/kb.module.ts,46,
+@nestjs/core,NEST-MOD-007,Passed,backend/src/modules/knowledge/knowledge.module.ts,50,
+@nestjs/core,NEST-MOD-007,Passed,backend/src/modules/model/model.module.ts,25,
+@nestjs/core,NEST-MOD-007,Passed,backend/src/modules/usage/usage.module.ts,14,
+@nestjs/core,NEST-MOD-007,Passed,backend/src/modules/users/users.module.ts,12,
+@nestjs/core,NEST-MOD-007,Passed,backend/src/modules/users/users.module.ts,12,
+@nestjs/core,NEST-MOD-007,Passed,backend/src/modules/vector/vector.module.ts,23,
+@nestjs/core,NEST-MOD-007,Passed,backend/src/parser/parser.module.ts,13,
+@nestjs/core,NEST-MOD-008,Open,backend/src/database/database.module.ts,35,Unresolved collection entry
+@nestjs/core,NEST-MOD-008,Passed,backend/src/modules/admin/api-key/platform-api-key.module.ts,16,
+@nestjs/core,NEST-MOD-008,Passed,backend/src/modules/admin/api-key/platform-api-key.module.ts,16,
+@nestjs/core,NEST-MOD-008,Passed,backend/src/modules/admin/audit/audit.module.ts,21,
+@nestjs/core,NEST-MOD-008,Passed,backend/src/modules/admin/settings/settings.module.ts,27,
+@nestjs/core,NEST-MOD-008,Passed,backend/src/modules/auth/auth.module.ts,34,
+@nestjs/core,NEST-MOD-008,Passed,backend/src/modules/chat/chat.module.ts,112,
+@nestjs/core,NEST-MOD-008,Passed,backend/src/modules/chat/chat.module.ts,112,
+@nestjs/core,NEST-MOD-008,Open,backend/src/modules/chat/title-queue.module.ts,20,Unresolved collection entry
+@nestjs/core,NEST-MOD-008,Passed,backend/src/modules/chunk/chunk.module.ts,28,
+@nestjs/core,NEST-MOD-008,Passed,backend/src/modules/chunk/chunk.module.ts,28,
+@nestjs/core,NEST-MOD-008,Open,backend/src/modules/graph/graph-queue.module.ts,24,Unresolved collection entry
+@nestjs/core,NEST-MOD-008,Passed,backend/src/modules/graph/graph.module.ts,67,
+@nestjs/core,NEST-MOD-008,Passed,backend/src/modules/graph/graph.module.ts,67,
+@nestjs/core,NEST-MOD-008,Passed,backend/src/modules/invitations/invitations.module.ts,15,
+@nestjs/core,NEST-MOD-008,Passed,backend/src/modules/kb-share/kb-share.module.ts,28,
+@nestjs/core,NEST-MOD-008,Passed,backend/src/modules/kb-share/kb-share.module.ts,28,
+@nestjs/core,NEST-MOD-008,Passed,backend/src/modules/kb/kb.module.ts,48,
+@nestjs/core,NEST-MOD-008,Passed,backend/src/modules/knowledge/knowledge.module.ts,52,
+@nestjs/core,NEST-MOD-008,Passed,backend/src/modules/knowledge/knowledge.module.ts,52,
+@nestjs/core,NEST-MOD-008,Passed,backend/src/modules/model/model.module.ts,41,
+@nestjs/core,NEST-MOD-008,Passed,backend/src/modules/model/model.module.ts,42,
+@nestjs/core,NEST-MOD-008,Passed,backend/src/modules/model/model.module.ts,43,
+@nestjs/core,NEST-MOD-008,Passed,backend/src/modules/model/model.module.ts,44,
+@nestjs/core,NEST-MOD-008,Passed,backend/src/modules/model/model.module.ts,45,
+@nestjs/core,NEST-MOD-008,Passed,backend/src/modules/observability/observability.module.ts,9,
+@nestjs/core,NEST-MOD-008,Open,backend/src/modules/parse/embed-queue.module.ts,24,Unresolved collection entry
+@nestjs/core,NEST-MOD-008,Open,backend/src/modules/parse/parse-queue.module.ts,23,Unresolved collection entry
+@nestjs/core,NEST-MOD-008,Open,backend/src/modules/parse/summary-queue.module.ts,26,Unresolved collection entry
+@nestjs/core,NEST-MOD-008,Passed,backend/src/modules/storage/storage.module.ts,8,
+@nestjs/core,NEST-MOD-008,Passed,backend/src/modules/usage/usage.module.ts,16,
+@nestjs/core,NEST-MOD-008,Passed,backend/src/modules/users/users.module.ts,14,
+@nestjs/core,NEST-MOD-008,Passed,backend/src/modules/vector/vector.module.ts,25,
+@nestjs/core,NEST-MOD-008,Passed,backend/src/modules/vector/vector.module.ts,26,
+@nestjs/core,NEST-MOD-008,Passed,backend/src/modules/vector/vector.module.ts,27,
+@nestjs/core,NEST-MOD-008,Passed,backend/src/modules/vector/vector.module.ts,28,
+@nestjs/core,NEST-MOD-008,Passed,backend/src/neo4j/neo4j.module.ts,8,
+@nestjs/core,NEST-MOD-008,Passed,backend/src/parser/parser.module.ts,31,
+@nestjs/core,NEST-MOD-008,Passed,backend/src/parser/parser.module.ts,31,
+@nestjs/core,NEST-MOD-008,Passed,backend/src/redis/redis.module.ts,8,
+@nestjs/core,NEST-MOD-009,Open,backend/src/database/database.module.ts,35,Unresolved local export token
+@nestjs/core,NEST-MOD-009,Open,backend/src/modules/chat/title-queue.module.ts,20,Unresolved local export token
+@nestjs/core,NEST-MOD-009,Open,backend/src/modules/graph/graph-queue.module.ts,24,Unresolved local export token
+@nestjs/core,NEST-MOD-009,Open,backend/src/modules/parse/embed-queue.module.ts,24,Unresolved local export token
+@nestjs/core,NEST-MOD-009,Open,backend/src/modules/parse/parse-queue.module.ts,23,Unresolved local export token
+@nestjs/core,NEST-MOD-009,Open,backend/src/modules/parse/summary-queue.module.ts,26,Unresolved local export token
+@nestjs/passport,NEST-PASSPORT-001,Open,backend/src/modules/auth/jwt.strategy.ts,21,Unresolved argument of @nestjs/passport#PassportStrategy
+@nestjs/core,NEST-PRV-001,Passed,backend/src/app.module.ts,117,
+@nestjs/core,NEST-PRV-001,Passed,backend/src/app.module.ts,124,
+@nestjs/core,NEST-PRV-001,Passed,backend/src/app.module.ts,131,
+@nestjs/core,NEST-PRV-001,Passed,backend/src/modules/model/model.module.ts,38,
+@nestjs/core,NEST-PRV-001,Passed,backend/src/parser/parser.module.ts,16,
+@nestjs/bullmq,NEST-QUEUE-001,Open,backend/src/modules/chat/title.processor.ts,54,Unresolved participant shape
+@nestjs/bullmq,NEST-QUEUE-001,Open,backend/src/modules/graph/extract.processor.ts,37,Unresolved participant shape
+@nestjs/bullmq,NEST-QUEUE-001,Open,backend/src/modules/parse/embed.processor.ts,10,Unresolved participant shape
+@nestjs/bullmq,NEST-QUEUE-001,Open,backend/src/modules/parse/parse.processor.ts,61,Unresolved participant shape
+@nestjs/bullmq,NEST-QUEUE-001,Open,backend/src/modules/parse/summary.processor.ts,38,Unresolved participant shape
+@nestjs/bullmq,NEST-QUEUE-004,Passed,backend/src/modules/admin/queue/queue-admin.service.ts,69,
+@nestjs/bullmq,NEST-QUEUE-004,Passed,backend/src/modules/admin/queue/queue-admin.service.ts,70,
+@nestjs/bullmq,NEST-QUEUE-004,Passed,backend/src/modules/admin/queue/queue-admin.service.ts,71,
+@nestjs/bullmq,NEST-QUEUE-004,Passed,backend/src/modules/admin/queue/queue-admin.service.ts,72,
+@nestjs/bullmq,NEST-QUEUE-004,Passed,backend/src/modules/admin/queue/queue-admin.service.ts,73,
+@nestjs/bullmq,NEST-QUEUE-004,Passed,backend/src/modules/chat/message.service.ts,51,
+@nestjs/bullmq,NEST-QUEUE-004,Passed,backend/src/modules/knowledge/knowledge.service.ts,197,
+@nestjs/bullmq,NEST-QUEUE-004,Passed,backend/src/modules/knowledge/knowledge.service.ts,203,
+@nestjs/bullmq,NEST-QUEUE-004,Passed,backend/src/modules/parse/embedding-job-dispatcher.service.ts,22,
+@nestjs/bullmq,NEST-QUEUE-004,Passed,backend/src/modules/parse/parse.processor.ts,86,
+@nestjs/bullmq,NEST-QUEUE-004,Passed,backend/src/modules/parse/parse.processor.ts,92,
+@nestjs/bullmq,NEST-QUEUE-005,Passed,backend/src/modules/chat/title-queue.module.ts,14,
+@nestjs/bullmq,NEST-QUEUE-005,Passed,backend/src/modules/graph/graph-queue.module.ts,18,
+@nestjs/bullmq,NEST-QUEUE-005,Passed,backend/src/modules/parse/embed-queue.module.ts,18,
+@nestjs/bullmq,NEST-QUEUE-005,Passed,backend/src/modules/parse/parse-queue.module.ts,17,
+@nestjs/bullmq,NEST-QUEUE-005,Passed,backend/src/modules/parse/summary-queue.module.ts,20,
+@nestjs/bullmq,NEST-QUEUE-006,Passed,backend/src/app.module.ts,56,
+@nestjs/core,NEST-REFLECTOR-001,Open,backend/src/common/guards/jwt-auth.guard.ts,18,Unresolved argument of @nestjs/core#Reflector
+@nestjs/core,NEST-REFLECTOR-001,Open,backend/src/common/guards/roles.guard.ts,24,Unresolved argument of @nestjs/core#Reflector
+@nestjs/core,NEST-REFLECTOR-001,Open,backend/src/modules/kb-share/kb-access.guard.ts,41,Unresolved argument of @nestjs/core#Reflector
+@nestjs/core,NEST-RESP-001,Open,backend/src/modules/auth/auth.controller.ts,115,Unresolved application route settings
+@nestjs/core,NEST-RESP-001,Open,backend/src/modules/chat/chat-history.controller.ts,27,Unresolved application route settings
+@nestjs/core,NEST-RESP-001,Open,backend/src/modules/chat/chat-history.controller.ts,39,Unresolved application route settings
+@nestjs/core,NEST-RESP-001,Open,backend/src/modules/chat/session.controller.ts,70,Unresolved application route settings
+@nestjs/core,NEST-RESP-001,Open,backend/src/modules/chat/session.controller.ts,76,Unresolved application route settings
+@nestjs/core,NEST-RESP-001,Open,backend/src/modules/chat/session.controller.ts,82,Unresolved application route settings
+@nestjs/core,NEST-RESP-001,Open,backend/src/modules/chat/session.controller.ts,116,Unresolved application route settings
+@nestjs/core,NEST-RESP-001,Open,backend/src/modules/chat/session.controller.ts,173,Unresolved application route settings
+@nestjs/core,NEST-RESP-001,Open,backend/src/modules/graph/graph.controller.ts,25,Unresolved application route settings
+@nestjs/core,NEST-RESP-001,Open,backend/src/modules/graph/graph.controller.ts,34,Unresolved application route settings
+@nestjs/core,NEST-RESP-001,Open,backend/src/modules/graph/graph.controller.ts,44,Unresolved application route settings
+@nestjs/core,NEST-RESP-001,Open,backend/src/modules/graph/graph.controller.ts,57,Unresolved application route settings
+@nestjs/core,NEST-RESP-001,Open,backend/src/modules/invitations/invitations.controller.ts,32,Unresolved application route settings
+@nestjs/core,NEST-RESP-001,Open,backend/src/modules/kb/kb.controller.ts,66,Unresolved application route settings
+@nestjs/core,NEST-RESP-001,Open,backend/src/modules/kb/kb.controller.ts,75,Unresolved application route settings
+@nestjs/core,NEST-RESP-001,Open,backend/src/modules/kb/kb.controller.ts,126,Unresolved application route settings
+@nestjs/core,NEST-RESP-001,Open,backend/src/modules/kb/kb.controller.ts,132,Unresolved application route settings
+@nestjs/core,NEST-RESP-001,Open,backend/src/modules/model/model.controller.ts,41,Unresolved application route settings
+@nestjs/core,NEST-RESP-001,Open,backend/src/modules/model/model.controller.ts,47,Unresolved application route settings
+@nestjs/core,NEST-RESP-001,Open,backend/src/modules/model/model.controller.ts,53,Unresolved application route settings
+@nestjs/core,NEST-RESP-001,Open,backend/src/modules/model/model.controller.ts,66,Unresolved application route settings
+@nestjs/core,NEST-RESP-001,Open,backend/src/modules/usage/usage.controller.ts,15,Unresolved application route settings
+@nestjs/core,NEST-RESP-001,Open,backend/src/modules/usage/usage.controller.ts,26,Unresolved application route settings
+@nestjs/core,NEST-RESP-001,Open,backend/src/modules/users/profile.controller.ts,18,Unresolved application route settings
+@nestjs/core,NEST-RESP-001,Open,backend/src/modules/users/profile.controller.ts,24,Unresolved application route settings
+@nestjs/core,NEST-RESP-002,Open,backend/src/modules/auth/auth.controller.ts,115,Unresolved application route settings
+@nestjs/core,NEST-RESP-002,Open,backend/src/modules/chat/chat-history.controller.ts,27,Unresolved application route settings
+@nestjs/core,NEST-RESP-002,Open,backend/src/modules/chat/chat-history.controller.ts,39,Unresolved application route settings
+@nestjs/core,NEST-RESP-002,Open,backend/src/modules/chat/session.controller.ts,70,Unresolved application route settings
+@nestjs/core,NEST-RESP-002,Open,backend/src/modules/chat/session.controller.ts,76,Unresolved application route settings
+@nestjs/core,NEST-RESP-002,Open,backend/src/modules/chat/session.controller.ts,82,Unresolved application route settings
+@nestjs/core,NEST-RESP-002,Open,backend/src/modules/chat/session.controller.ts,116,Unresolved application route settings
+@nestjs/core,NEST-RESP-002,Open,backend/src/modules/chat/session.controller.ts,173,Unresolved application route settings
+@nestjs/core,NEST-RESP-002,Open,backend/src/modules/graph/graph.controller.ts,25,Unresolved application route settings
+@nestjs/core,NEST-RESP-002,Open,backend/src/modules/graph/graph.controller.ts,34,Unresolved application route settings
+@nestjs/core,NEST-RESP-002,Open,backend/src/modules/graph/graph.controller.ts,44,Unresolved application route settings
+@nestjs/core,NEST-RESP-002,Open,backend/src/modules/graph/graph.controller.ts,57,Unresolved application route settings
+@nestjs/core,NEST-RESP-002,Open,backend/src/modules/invitations/invitations.controller.ts,32,Unresolved application route settings
+@nestjs/core,NEST-RESP-002,Open,backend/src/modules/kb/kb.controller.ts,66,Unresolved application route settings
+@nestjs/core,NEST-RESP-002,Open,backend/src/modules/kb/kb.controller.ts,75,Unresolved application route settings
+@nestjs/core,NEST-RESP-002,Open,backend/src/modules/kb/kb.controller.ts,126,Unresolved application route settings
+@nestjs/core,NEST-RESP-002,Open,backend/src/modules/kb/kb.controller.ts,132,Unresolved application route settings
+@nestjs/core,NEST-RESP-002,Open,backend/src/modules/model/model.controller.ts,41,Unresolved application route settings
+@nestjs/core,NEST-RESP-002,Open,backend/src/modules/model/model.controller.ts,47,Unresolved application route settings
+@nestjs/core,NEST-RESP-002,Open,backend/src/modules/model/model.controller.ts,53,Unresolved application route settings
+@nestjs/core,NEST-RESP-002,Open,backend/src/modules/model/model.controller.ts,66,Unresolved application route settings
+@nestjs/core,NEST-RESP-002,Open,backend/src/modules/usage/usage.controller.ts,15,Unresolved application route settings
+@nestjs/core,NEST-RESP-002,Open,backend/src/modules/usage/usage.controller.ts,26,Unresolved application route settings
+@nestjs/core,NEST-RESP-002,Open,backend/src/modules/users/profile.controller.ts,18,Unresolved application route settings
+@nestjs/core,NEST-RESP-002,Open,backend/src/modules/users/profile.controller.ts,24,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-001,Open,backend/src/modules/auth/auth.controller.ts,115,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-001,Open,backend/src/modules/chat/chat-history.controller.ts,27,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-001,Open,backend/src/modules/chat/chat-history.controller.ts,39,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-001,Open,backend/src/modules/chat/session.controller.ts,70,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-001,Open,backend/src/modules/chat/session.controller.ts,76,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-001,Open,backend/src/modules/chat/session.controller.ts,82,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-001,Open,backend/src/modules/chat/session.controller.ts,116,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-001,Open,backend/src/modules/chat/session.controller.ts,173,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-001,Open,backend/src/modules/graph/graph.controller.ts,25,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-001,Open,backend/src/modules/graph/graph.controller.ts,34,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-001,Open,backend/src/modules/graph/graph.controller.ts,44,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-001,Open,backend/src/modules/graph/graph.controller.ts,57,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-001,Open,backend/src/modules/invitations/invitations.controller.ts,32,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-001,Open,backend/src/modules/kb/kb.controller.ts,66,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-001,Open,backend/src/modules/kb/kb.controller.ts,75,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-001,Open,backend/src/modules/kb/kb.controller.ts,126,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-001,Open,backend/src/modules/kb/kb.controller.ts,132,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-001,Open,backend/src/modules/model/model.controller.ts,41,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-001,Open,backend/src/modules/model/model.controller.ts,47,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-001,Open,backend/src/modules/model/model.controller.ts,53,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-001,Open,backend/src/modules/model/model.controller.ts,66,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-001,Open,backend/src/modules/usage/usage.controller.ts,15,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-001,Open,backend/src/modules/usage/usage.controller.ts,26,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-001,Open,backend/src/modules/users/profile.controller.ts,18,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-001,Open,backend/src/modules/users/profile.controller.ts,24,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-002,Open,backend/src/modules/auth/auth.controller.ts,115,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-002,Open,backend/src/modules/chat/chat-history.controller.ts,27,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-002,Open,backend/src/modules/chat/chat-history.controller.ts,39,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-002,Open,backend/src/modules/chat/session.controller.ts,70,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-002,Open,backend/src/modules/chat/session.controller.ts,76,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-002,Open,backend/src/modules/chat/session.controller.ts,82,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-002,Open,backend/src/modules/chat/session.controller.ts,116,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-002,Open,backend/src/modules/chat/session.controller.ts,173,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-002,Open,backend/src/modules/graph/graph.controller.ts,25,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-002,Open,backend/src/modules/graph/graph.controller.ts,34,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-002,Open,backend/src/modules/graph/graph.controller.ts,44,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-002,Open,backend/src/modules/graph/graph.controller.ts,57,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-002,Open,backend/src/modules/invitations/invitations.controller.ts,32,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-002,Open,backend/src/modules/kb/kb.controller.ts,66,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-002,Open,backend/src/modules/kb/kb.controller.ts,75,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-002,Open,backend/src/modules/kb/kb.controller.ts,126,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-002,Open,backend/src/modules/kb/kb.controller.ts,132,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-002,Open,backend/src/modules/model/model.controller.ts,41,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-002,Open,backend/src/modules/model/model.controller.ts,47,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-002,Open,backend/src/modules/model/model.controller.ts,53,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-002,Open,backend/src/modules/model/model.controller.ts,66,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-002,Open,backend/src/modules/usage/usage.controller.ts,15,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-002,Open,backend/src/modules/usage/usage.controller.ts,26,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-002,Open,backend/src/modules/users/profile.controller.ts,18,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-002,Open,backend/src/modules/users/profile.controller.ts,24,Unresolved application route settings
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,backend/src/app.module.ts,52,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-005,Passed,backend/src/modules/auth/auth.controller.ts,43,
+@nestjs/throttler,NEST-THROTTLE-005,Passed,backend/src/modules/auth/auth.controller.ts,53,
+@nestjs/throttler,NEST-THROTTLE-005,Passed,backend/src/modules/auth/auth.controller.ts,67,
+@nestjs/throttler,NEST-THROTTLE-005,Passed,backend/src/modules/auth/auth.controller.ts,77,
+@nestjs/throttler,NEST-THROTTLE-005,Passed,backend/src/modules/auth/auth.controller.ts,86,
+@nestjs/throttler,NEST-THROTTLE-005,Passed,backend/src/modules/auth/auth.controller.ts,94,
+@nestjs/throttler,NEST-THROTTLE-005,Passed,backend/src/modules/auth/auth.controller.ts,102,
+@nestjs/throttler,NEST-THROTTLE-006,Passed,backend/src/modules/auth/auth.controller.ts,43,
+@nestjs/throttler,NEST-THROTTLE-006,Passed,backend/src/modules/auth/auth.controller.ts,53,
+@nestjs/throttler,NEST-THROTTLE-006,Passed,backend/src/modules/auth/auth.controller.ts,67,
+@nestjs/throttler,NEST-THROTTLE-006,Passed,backend/src/modules/auth/auth.controller.ts,77,
+@nestjs/throttler,NEST-THROTTLE-006,Passed,backend/src/modules/auth/auth.controller.ts,86,
+@nestjs/throttler,NEST-THROTTLE-006,Passed,backend/src/modules/auth/auth.controller.ts,94,
+@nestjs/throttler,NEST-THROTTLE-006,Passed,backend/src/modules/auth/auth.controller.ts,102,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,backend/src/modules/admin/api-key/platform-api-key.service.ts,62,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,backend/src/modules/admin/audit/audit.service.ts,21,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,backend/src/modules/admin/settings/system-setting.service.ts,43,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,backend/src/modules/chat/agent/agent-orchestrator.service.ts,119,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,backend/src/modules/chat/agent/tools/graph-search.tool.ts,58,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,backend/src/modules/chat/agent/tools/kb-search.tool.ts,111,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,backend/src/modules/chat/agent/tools/kb-search.tool.ts,115,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,backend/src/modules/chat/agent/tools/kb-search.tool.ts,120,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,backend/src/modules/chat/chat-history.service.ts,95,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,backend/src/modules/chat/chat-history.service.ts,97,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,backend/src/modules/chat/chat-history.service.ts,100,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,backend/src/modules/chat/message.service.ts,53,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,backend/src/modules/chat/session.service.ts,48,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,backend/src/modules/chat/session.service.ts,50,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,backend/src/modules/chat/title.processor.ts,60,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,backend/src/modules/chat/title.processor.ts,62,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,backend/src/modules/chunk/chunk.service.ts,46,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,backend/src/modules/chunk/chunk.service.ts,50,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,backend/src/modules/chunk/chunk.service.ts,53,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,backend/src/modules/graph/extract.processor.ts,43,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,backend/src/modules/graph/extract.processor.ts,45,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,backend/src/modules/graph/extract.processor.ts,47,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,backend/src/modules/invitations/invitations.service.ts,45,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,backend/src/modules/kb-share/kb-access.guard.ts,35,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,backend/src/modules/kb-share/kb-access.service.ts,45,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,backend/src/modules/kb-share/kb-access.service.ts,47,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,backend/src/modules/kb-share/kb-share.service.ts,26,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,backend/src/modules/kb-share/kb-share.service.ts,28,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,backend/src/modules/kb/kb.service.ts,73,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,backend/src/modules/kb/kb.service.ts,75,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,backend/src/modules/kb/kb.service.ts,78,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,backend/src/modules/kb/kb.service.ts,80,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,backend/src/modules/knowledge/knowledge-progress.service.ts,58,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,backend/src/modules/knowledge/knowledge.service.ts,183,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,backend/src/modules/knowledge/knowledge.service.ts,185,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,backend/src/modules/knowledge/knowledge.service.ts,187,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,backend/src/modules/knowledge/knowledge.service.ts,189,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,backend/src/modules/model/model.service.ts,83,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,backend/src/modules/parse/parse.processor.ts,70,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,backend/src/modules/parse/parse.processor.ts,72,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,backend/src/modules/parse/summary.processor.ts,44,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,backend/src/modules/usage/model-usage.service.ts,26,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,backend/src/modules/usage/model-usage.service.ts,28,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,backend/src/modules/usage/model-usage.service.ts,30,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,backend/src/modules/users/users.service.ts,25,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,backend/src/modules/admin/api-key/platform-api-key.service.ts,62,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,backend/src/modules/admin/audit/audit.service.ts,21,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,backend/src/modules/admin/settings/system-setting.service.ts,43,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,backend/src/modules/chat/agent/agent-orchestrator.service.ts,119,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,backend/src/modules/chat/agent/tools/graph-search.tool.ts,58,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,backend/src/modules/chat/agent/tools/kb-search.tool.ts,111,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,backend/src/modules/chat/agent/tools/kb-search.tool.ts,115,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,backend/src/modules/chat/agent/tools/kb-search.tool.ts,120,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,backend/src/modules/chat/chat-history.service.ts,95,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,backend/src/modules/chat/chat-history.service.ts,97,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,backend/src/modules/chat/chat-history.service.ts,100,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,backend/src/modules/chat/message.service.ts,53,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,backend/src/modules/chat/session.service.ts,48,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,backend/src/modules/chat/session.service.ts,50,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,backend/src/modules/chat/title.processor.ts,60,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,backend/src/modules/chat/title.processor.ts,62,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,backend/src/modules/chunk/chunk.service.ts,46,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,backend/src/modules/chunk/chunk.service.ts,50,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,backend/src/modules/chunk/chunk.service.ts,53,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,backend/src/modules/graph/extract.processor.ts,43,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,backend/src/modules/graph/extract.processor.ts,45,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,backend/src/modules/graph/extract.processor.ts,47,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,backend/src/modules/invitations/invitations.service.ts,45,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,backend/src/modules/kb-share/kb-access.guard.ts,35,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,backend/src/modules/kb-share/kb-access.service.ts,45,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,backend/src/modules/kb-share/kb-access.service.ts,47,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,backend/src/modules/kb-share/kb-share.service.ts,26,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,backend/src/modules/kb-share/kb-share.service.ts,28,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,backend/src/modules/kb/kb.service.ts,73,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,backend/src/modules/kb/kb.service.ts,75,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,backend/src/modules/kb/kb.service.ts,78,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,backend/src/modules/kb/kb.service.ts,80,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,backend/src/modules/knowledge/knowledge-progress.service.ts,58,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,backend/src/modules/knowledge/knowledge.service.ts,183,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,backend/src/modules/knowledge/knowledge.service.ts,185,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,backend/src/modules/knowledge/knowledge.service.ts,187,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,backend/src/modules/knowledge/knowledge.service.ts,189,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,backend/src/modules/model/model.service.ts,83,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,backend/src/modules/parse/parse.processor.ts,70,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,backend/src/modules/parse/parse.processor.ts,72,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,backend/src/modules/parse/summary.processor.ts,44,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,backend/src/modules/usage/model-usage.service.ts,26,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,backend/src/modules/usage/model-usage.service.ts,28,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,backend/src/modules/usage/model-usage.service.ts,30,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,backend/src/modules/users/users.service.ts,25,
+@nestjs/typeorm,NEST-TYPEORM-005,Passed,backend/src/database/database.module.ts,11,
+@nestjs/core,NEST-VALIDATE-002,Passed,backend/src/app.setup.ts,13,
+react,REACT-005,Passed,frontend/src/store/auth.tsx,135,
+react,REACT-008,Passed,frontend/src/components/ui.tsx,10,
+react,REACT-008,Passed,frontend/src/components/ui.tsx,42,
+react,REACT-016,Passed,frontend/src/components/PdfReader.tsx,27,
+react,REACT-016,Passed,frontend/src/components/PdfReader.tsx,42,
+react,REACT-016,Passed,frontend/src/components/PdfReader.tsx,56,
+react,REACT-016,Passed,frontend/src/components/PdfReader.tsx,78,
+react,REACT-016,Passed,frontend/src/components/graph/GraphCanvas.tsx,126,
+react,REACT-016,Passed,frontend/src/components/ui.tsx,114,
+react,REACT-016,Passed,frontend/src/store/auth.tsx,55,
+react,REACT-016,Passed,frontend/src/store/auth.tsx,84,
+react,REACT-016,Passed,frontend/src/views/chat/ChatView.tsx,112,
+react,REACT-016,Passed,frontend/src/views/chat/ChatView.tsx,137,
+react,REACT-016,Passed,frontend/src/views/chat/ChatView.tsx,163,
+react,REACT-016,Passed,frontend/src/views/kb/EmbeddingSettings.tsx,42,
+react,REACT-016,Passed,frontend/src/views/kb/EmbeddingSettings.tsx,54,
+react,REACT-016,Passed,frontend/src/views/kb/EmbeddingSettings.tsx,76,
+react,REACT-016,Passed,frontend/src/views/kb/KnowledgeBaseDetailView.tsx,66,
+react,REACT-016,Passed,frontend/src/views/kb/KnowledgeBaseDetailView.tsx,85,
+react,REACT-016,Passed,frontend/src/views/kb/KnowledgeBaseDetailView.tsx,232,
+react,REACT-016,Passed,frontend/src/views/kb/KnowledgeBaseDetailView.tsx,235,
+react,REACT-016,Passed,frontend/src/views/kb/KnowledgeBaseDetailView.tsx,421,
+react,REACT-016,Passed,frontend/src/views/kb/KnowledgeBaseDetailView.tsx,440,
+react,REACT-016,Passed,frontend/src/views/kb/KnowledgeBaseDetailView.tsx,470,
+react,REACT-016,Passed,frontend/src/views/kb/KnowledgeBaseDetailView.tsx,478,
+react,REACT-016,Passed,frontend/src/views/kb/KnowledgeBaseDetailView.tsx,1055,
+react,REACT-016,Passed,frontend/src/views/kb/KnowledgeBaseDetailView.tsx,1319,
+react,REACT-016,Passed,frontend/src/views/kb/KnowledgeBaseDetailView.tsx,1348,
+react,REACT-016,Passed,frontend/src/views/kb/KnowledgeBaseDetailView.tsx,1817,
+react,REACT-016,Passed,frontend/src/views/kb/KnowledgeBaseDetailView.tsx,2408,
+react,REACT-016,Passed,frontend/src/views/kb/KnowledgeBasesView.tsx,73,
+react,REACT-016,Passed,frontend/src/views/kb/KnowledgeBasesView.tsx,124,
+react,REACT-016,Passed,frontend/src/views/settings/SettingsView.tsx,151,
+react,REACT-016,Passed,frontend/src/views/settings/SettingsView.tsx,277,
+react,REACT-016,Passed,frontend/src/views/settings/SettingsView.tsx,516,
+react,REACT-016,Open,frontend/src/views/settings/SettingsView.tsx,806,Unresolved argument of react#useEffect
+react,REACT-016,Passed,frontend/src/views/settings/SettingsView.tsx,939,
+react,REACT-016,Passed,frontend/src/views/settings/SettingsView.tsx,1092,
+react,REACT-016,Passed,frontend/src/views/settings/SettingsView.tsx,1107,
+react,REACT-016,Passed,frontend/src/views/settings/SettingsView.tsx,1267,
+react,REACT-016,Passed,frontend/src/views/settings/SettingsView.tsx,1347,
+react,REACT-016,Passed,frontend/src/views/settings/SettingsView.tsx,1430,
+react,REACT-016,Passed,frontend/src/views/settings/SettingsView.tsx,1595,
+react,REACT-016,Passed,frontend/src/views/settings/UsageTrendChart.tsx,58,
+react,REACT-017,Passed,frontend/src/components/graph/GraphCanvas.tsx,137,
+react,REACT-017,Passed,frontend/src/store/auth.tsx,126,
+react,REACT-017,Passed,frontend/src/views/auth/RegisterView.tsx,28,
+react,REACT-017,Passed,frontend/src/views/auth/RegisterView.tsx,40,
+react,REACT-017,Passed,frontend/src/views/kb/KnowledgeBaseDetailView.tsx,260,
+react,REACT-017,Passed,frontend/src/views/kb/KnowledgeBaseDetailView.tsx,633,
+react,REACT-017,Passed,frontend/src/views/kb/KnowledgeBaseDetailView.tsx,1374,
+react,REACT-017,Passed,frontend/src/views/kb/KnowledgeBaseDetailView.tsx,1381,
+react,REACT-017,Passed,frontend/src/views/kb/KnowledgeBasesView.tsx,129,
+react,REACT-017,Passed,frontend/src/views/kb/KnowledgeBasesView.tsx,140,
+react,REACT-017,Passed,frontend/src/views/settings/UsageTrendChart.tsx,94,
+react,REACT-018,Passed,frontend/src/components/PdfReader.tsx,27,
+react,REACT-018,Passed,frontend/src/components/PdfReader.tsx,42,
+react,REACT-018,Passed,frontend/src/components/PdfReader.tsx,56,
+react,REACT-018,Passed,frontend/src/components/PdfReader.tsx,78,
+react,REACT-018,Passed,frontend/src/components/graph/GraphCanvas.tsx,126,
+react,REACT-018,Passed,frontend/src/components/graph/GraphCanvas.tsx,137,
+react,REACT-018,Passed,frontend/src/components/ui.tsx,114,
+react,REACT-018,Passed,frontend/src/hooks/useChatStream.ts,210,
+react,REACT-018,Passed,frontend/src/hooks/useChatStream.ts,258,
+react,REACT-018,Passed,frontend/src/store/auth.tsx,55,
+react,REACT-018,Passed,frontend/src/store/auth.tsx,84,
+react,REACT-018,Passed,frontend/src/store/auth.tsx,95,
+react,REACT-018,Passed,frontend/src/store/auth.tsx,102,
+react,REACT-018,Passed,frontend/src/store/auth.tsx,117,
+react,REACT-018,Passed,frontend/src/store/auth.tsx,126,
+react,REACT-018,Passed,frontend/src/views/auth/RegisterView.tsx,28,
+react,REACT-018,Passed,frontend/src/views/auth/RegisterView.tsx,40,
+react,REACT-018,Passed,frontend/src/views/chat/ChatView.tsx,112,
+react,REACT-018,Passed,frontend/src/views/chat/ChatView.tsx,137,
+react,REACT-018,Passed,frontend/src/views/chat/ChatView.tsx,163,
+react,REACT-018,Passed,frontend/src/views/chat/ChatView.tsx,167,
+react,REACT-018,Passed,frontend/src/views/kb/EmbeddingSettings.tsx,28,
+react,REACT-018,Passed,frontend/src/views/kb/EmbeddingSettings.tsx,42,
+react,REACT-018,Passed,frontend/src/views/kb/EmbeddingSettings.tsx,54,
+react,REACT-018,Passed,frontend/src/views/kb/EmbeddingSettings.tsx,76,
+react,REACT-018,Passed,frontend/src/views/kb/KnowledgeBaseDetailView.tsx,66,
+react,REACT-018,Passed,frontend/src/views/kb/KnowledgeBaseDetailView.tsx,85,
+react,REACT-018,Passed,frontend/src/views/kb/KnowledgeBaseDetailView.tsx,216,
+react,REACT-018,Passed,frontend/src/views/kb/KnowledgeBaseDetailView.tsx,232,
+react,REACT-018,Passed,frontend/src/views/kb/KnowledgeBaseDetailView.tsx,235,
+react,REACT-018,Passed,frontend/src/views/kb/KnowledgeBaseDetailView.tsx,248,
+react,REACT-018,Passed,frontend/src/views/kb/KnowledgeBaseDetailView.tsx,260,
+react,REACT-018,Passed,frontend/src/views/kb/KnowledgeBaseDetailView.tsx,421,
+react,REACT-018,Passed,frontend/src/views/kb/KnowledgeBaseDetailView.tsx,427,
+react,REACT-018,Passed,frontend/src/views/kb/KnowledgeBaseDetailView.tsx,440,
+react,REACT-018,Passed,frontend/src/views/kb/KnowledgeBaseDetailView.tsx,446,
+react,REACT-018,Passed,frontend/src/views/kb/KnowledgeBaseDetailView.tsx,470,
+react,REACT-018,Passed,frontend/src/views/kb/KnowledgeBaseDetailView.tsx,478,
+react,REACT-018,Passed,frontend/src/views/kb/KnowledgeBaseDetailView.tsx,633,
+react,REACT-018,Passed,frontend/src/views/kb/KnowledgeBaseDetailView.tsx,1055,
+react,REACT-018,Passed,frontend/src/views/kb/KnowledgeBaseDetailView.tsx,1319,
+react,REACT-018,Passed,frontend/src/views/kb/KnowledgeBaseDetailView.tsx,1348,
+react,REACT-018,Passed,frontend/src/views/kb/KnowledgeBaseDetailView.tsx,1374,
+react,REACT-018,Passed,frontend/src/views/kb/KnowledgeBaseDetailView.tsx,1381,
+react,REACT-018,Passed,frontend/src/views/kb/KnowledgeBaseDetailView.tsx,1817,
+react,REACT-018,Passed,frontend/src/views/kb/KnowledgeBaseDetailView.tsx,2397,
+react,REACT-018,Passed,frontend/src/views/kb/KnowledgeBaseDetailView.tsx,2408,
+react,REACT-018,Passed,frontend/src/views/kb/KnowledgeBasesView.tsx,73,
+react,REACT-018,Passed,frontend/src/views/kb/KnowledgeBasesView.tsx,110,
+react,REACT-018,Passed,frontend/src/views/kb/KnowledgeBasesView.tsx,124,
+react,REACT-018,Passed,frontend/src/views/kb/KnowledgeBasesView.tsx,129,
+react,REACT-018,Passed,frontend/src/views/kb/KnowledgeBasesView.tsx,140,
+react,REACT-018,Passed,frontend/src/views/settings/SettingsView.tsx,151,
+react,REACT-018,Passed,frontend/src/views/settings/SettingsView.tsx,261,
+react,REACT-018,Passed,frontend/src/views/settings/SettingsView.tsx,277,
+react,REACT-018,Passed,frontend/src/views/settings/SettingsView.tsx,505,
+react,REACT-018,Passed,frontend/src/views/settings/SettingsView.tsx,516,
+react,REACT-018,Passed,frontend/src/views/settings/SettingsView.tsx,803,
+react,REACT-018,Passed,frontend/src/views/settings/SettingsView.tsx,806,
+react,REACT-018,Passed,frontend/src/views/settings/SettingsView.tsx,929,
+react,REACT-018,Passed,frontend/src/views/settings/SettingsView.tsx,939,
+react,REACT-018,Passed,frontend/src/views/settings/SettingsView.tsx,1079,
+react,REACT-018,Passed,frontend/src/views/settings/SettingsView.tsx,1092,
+react,REACT-018,Passed,frontend/src/views/settings/SettingsView.tsx,1094,
+react,REACT-018,Passed,frontend/src/views/settings/SettingsView.tsx,1107,
+react,REACT-018,Passed,frontend/src/views/settings/SettingsView.tsx,1254,
+react,REACT-018,Passed,frontend/src/views/settings/SettingsView.tsx,1267,
+react,REACT-018,Passed,frontend/src/views/settings/SettingsView.tsx,1347,
+react,REACT-018,Passed,frontend/src/views/settings/SettingsView.tsx,1430,
+react,REACT-018,Passed,frontend/src/views/settings/SettingsView.tsx,1595,
+react,REACT-018,Passed,frontend/src/views/settings/UsageTrendChart.tsx,58,
+react,REACT-018,Passed,frontend/src/views/settings/UsageTrendChart.tsx,94,
+react-dom,REACT-DOM-001,Passed,frontend/src/main.tsx,6,
+typeorm,TYPEORM-007,Open,backend/src/modules/admin/api-key/platform-api-key.service.ts,132,Cannot verify typeorm#Repository where
+typeorm,TYPEORM-007,Open,backend/src/modules/admin/api-key/platform-api-key.service.ts,158,Cannot verify typeorm#Repository where
+typeorm,TYPEORM-007,Open,backend/src/modules/admin/audit/audit.service.ts,78,Cannot verify typeorm#Repository where
+typeorm,TYPEORM-007,Open,backend/src/modules/admin/settings/system-setting.service.ts,62,Cannot verify typeorm#Repository where
+typeorm,TYPEORM-007,Open,backend/src/modules/admin/settings/system-setting.service.ts,79,Cannot verify typeorm#Repository where
+typeorm,TYPEORM-007,Open,backend/src/modules/chat/agent/agent-orchestrator.service.ts,242,Cannot verify typeorm#Repository where
+typeorm,TYPEORM-007,Open,backend/src/modules/chat/agent/agent-orchestrator.service.ts,704,Cannot verify typeorm#Repository where
+typeorm,TYPEORM-007,Open,backend/src/modules/chat/agent/tools/kb-search.tool.ts,363,Cannot verify typeorm#Repository where
+typeorm,TYPEORM-007,Open,backend/src/modules/chat/session.service.ts,135,Cannot verify typeorm#Repository where
+typeorm,TYPEORM-007,Open,backend/src/modules/chat/title.processor.ts,80,Cannot verify typeorm#Repository where
+typeorm,TYPEORM-007,Open,backend/src/modules/chat/title.processor.ts,98,Cannot verify typeorm#Repository where
+typeorm,TYPEORM-007,Open,backend/src/modules/chunk/chunk.service.ts,346,Cannot verify typeorm#Repository where
+typeorm,TYPEORM-007,Open,backend/src/modules/graph/extract.processor.ts,67,Cannot verify typeorm#Repository where
+typeorm,TYPEORM-007,Open,backend/src/modules/graph/extract.processor.ts,80,Cannot verify typeorm#Repository where
+typeorm,TYPEORM-007,Open,backend/src/modules/graph/extract.processor.ts,107,Cannot verify typeorm#Repository where
+typeorm,TYPEORM-007,Open,backend/src/modules/invitations/invitations.service.ts,64,Cannot verify typeorm#Repository where
+typeorm,TYPEORM-007,Open,backend/src/modules/invitations/invitations.service.ts,188,Cannot verify typeorm#Repository where
+typeorm,TYPEORM-007,Open,backend/src/modules/kb-share/kb-access.guard.ts,72,Cannot verify typeorm#Repository where
+typeorm,TYPEORM-007,Open,backend/src/modules/kb-share/kb-access.service.ts,61,Cannot verify typeorm#Repository where
+typeorm,TYPEORM-007,Open,backend/src/modules/kb-share/kb-share.service.ts,45,Cannot verify typeorm#Repository where
+typeorm,TYPEORM-007,Open,backend/src/modules/kb-share/kb-share.service.ts,108,Cannot verify typeorm#Repository where
+typeorm,TYPEORM-007,Open,backend/src/modules/kb-share/kb-share.service.ts,126,Cannot verify typeorm#Repository where
+typeorm,TYPEORM-007,Open,backend/src/modules/kb/kb.service.ts,300,Cannot verify typeorm#Repository where
+typeorm,TYPEORM-007,Open,backend/src/modules/kb/kb.service.ts,418,Cannot verify typeorm#Repository where
+typeorm,TYPEORM-007,Open,backend/src/modules/knowledge/knowledge.service.ts,437,Cannot verify typeorm#Repository where
+typeorm,TYPEORM-007,Open,backend/src/modules/knowledge/knowledge.service.ts,739,Cannot verify typeorm#Repository where
+typeorm,TYPEORM-007,Open,backend/src/modules/knowledge/knowledge.service.ts,761,Cannot verify typeorm#Repository where
+typeorm,TYPEORM-007,Open,backend/src/modules/knowledge/knowledge.service.ts,873,Cannot verify typeorm#Repository where
+typeorm,TYPEORM-007,Open,backend/src/modules/knowledge/knowledge.service.ts,900,Cannot verify typeorm#Repository where
+typeorm,TYPEORM-007,Open,backend/src/modules/model/embedding-profile.service.ts,34,Cannot verify typeorm#DataSource.getRepository where
+typeorm,TYPEORM-007,Open,backend/src/modules/model/embedding-profile.service.ts,72,Cannot verify typeorm#DataSource.getRepository where
+typeorm,TYPEORM-007,Open,backend/src/modules/model/embedding-profile.service.ts,81,Cannot verify typeorm#DataSource.getRepository where
+typeorm,TYPEORM-007,Open,backend/src/modules/model/embedding-profile.service.ts,125,Cannot verify typeorm#DataSource.getRepository where
+typeorm,TYPEORM-007,Open,backend/src/modules/model/model.service.ts,106,Cannot verify typeorm#Repository where
+typeorm,TYPEORM-007,Open,backend/src/modules/model/model.service.ts,212,Cannot verify typeorm#Repository where
+typeorm,TYPEORM-007,Open,backend/src/modules/model/model.service.ts,320,Cannot verify typeorm#Repository where
+typeorm,TYPEORM-007,Open,backend/src/modules/parse/parse.processor.ts,126,Cannot verify typeorm#Repository where
+typeorm,TYPEORM-007,Open,backend/src/modules/parse/parse.processor.ts,251,Cannot verify typeorm#Repository where
+typeorm,TYPEORM-007,Open,backend/src/modules/parse/summary.processor.ts,63,Cannot verify typeorm#Repository where
+typeorm,TYPEORM-007,Open,backend/src/modules/users/users.service.ts,47,Cannot verify typeorm#Repository where
+typeorm,TYPEORM-007,Open,backend/src/modules/users/users.service.ts,164,Cannot verify typeorm#Repository where
+typeorm,TYPEORM-008,Open,backend/src/modules/chunk/chunk.service.ts,327,Cannot verify typeorm#EntityManager where
+typeorm,TYPEORM-009,Open,backend/src/modules/admin/api-key/platform-api-key.service.ts,146,Unresolved argument of typeorm#Repository
+typeorm,TYPEORM-009,Open,backend/src/modules/admin/api-key/platform-api-key.service.ts,165,Unresolved argument of typeorm#Repository
+typeorm,TYPEORM-009,Open,backend/src/modules/chat/agent/agent-orchestrator.service.ts,737,Unresolved argument of typeorm#Repository
+typeorm,TYPEORM-009,Open,backend/src/modules/chat/session.service.ts,240,Unresolved argument of typeorm#Repository
+typeorm,TYPEORM-009,Open,backend/src/modules/chunk/chunk.service.ts,365,Unresolved argument of typeorm#Repository
+typeorm,TYPEORM-009,Open,backend/src/modules/invitations/invitations.service.ts,167,Unresolved argument of typeorm#Repository
+typeorm,TYPEORM-009,Open,backend/src/modules/kb-share/kb-share.service.ts,130,Unresolved argument of typeorm#Repository
+typeorm,TYPEORM-009,Open,backend/src/modules/kb/kb.service.ts,420,Unresolved argument of typeorm#Repository
+typeorm,TYPEORM-009,Open,backend/src/modules/knowledge/knowledge.service.ts,1161,Unresolved argument of typeorm#Repository
+typeorm,TYPEORM-009,Open,backend/src/modules/model/model.service.ts,242,Unresolved argument of typeorm#Repository
+typeorm,TYPEORM-009,Open,backend/src/modules/parse/parse.processor.ts,235,Unresolved argument of typeorm#Repository
+typeorm,TYPEORM-009,Open,backend/src/scripts/backfill-chunk-keywords.ts,45,A condition decides whether typeorm#DataSource.getRepository runs
+typeorm,TYPEORM-010,Open,backend/src/modules/chunk/chunk.service.ts,124,Unresolved argument of typeorm#EntityManager
+typeorm,TYPEORM-010,Open,backend/src/modules/chunk/chunk.service.ts,267,Unresolved argument of typeorm#EntityManager
+typeorm,TYPEORM-010,Open,backend/src/modules/chunk/chunk.service.ts,375,Unresolved argument of typeorm#EntityManager
+typeorm,TYPEORM-010,Open,backend/src/modules/chunk/chunk.service.ts,380,Unresolved argument of typeorm#EntityManager
+typeorm,TYPEORM-010,Open,backend/src/modules/knowledge/knowledge.service.ts,527,Unresolved argument of typeorm#EntityManager
+typeorm,TYPEORM-010,Open,backend/src/modules/knowledge/knowledge.service.ts,531,Unresolved argument of typeorm#EntityManager
+typeorm,TYPEORM-010,Open,backend/src/modules/knowledge/knowledge.service.ts,533,Unresolved argument of typeorm#EntityManager
+typeorm,TYPEORM-010,Open,backend/src/modules/knowledge/knowledge.service.ts,534,Unresolved argument of typeorm#EntityManager
+typeorm,TYPEORM-011,Open,backend/src/database/database.module.ts,52,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,backend/src/modules/admin/settings/system-info.service.ts,78,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,backend/src/modules/chat/chat-history.service.ts,174,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,backend/src/modules/graph/graph-extraction.service.ts,163,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,backend/src/modules/graph/graph-extraction.service.ts,176,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,backend/src/modules/kb/kb.service.ts,126,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,backend/src/modules/model/model.service.ts,333,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,backend/src/modules/parse/embed.processor.ts,25,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,backend/src/modules/parse/embed.processor.ts,29,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,backend/src/modules/parse/embed.processor.ts,35,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,backend/src/modules/parse/embed.processor.ts,45,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,backend/src/modules/parse/embedding-job-dispatcher.service.ts,43,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,backend/src/modules/parse/embedding-job-dispatcher.service.ts,61,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,backend/src/modules/parse/embedding-job-dispatcher.service.ts,69,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,backend/src/modules/parse/embedding-job-dispatcher.service.ts,85,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,backend/src/modules/parse/summary.processor.ts,114,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,backend/src/modules/parse/summary.processor.ts,139,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,backend/src/modules/vector/embedding-binding.service.ts,228,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,backend/src/modules/vector/embedding-index.service.ts,18,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,backend/src/modules/vector/embedding-indexing.service.ts,53,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,backend/src/modules/vector/embedding-indexing.service.ts,60,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,backend/src/modules/vector/embedding-indexing.service.ts,147,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,backend/src/modules/vector/search-scope.service.ts,43,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,backend/src/modules/vector/search-scope.service.ts,51,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,backend/src/modules/vector/vector.service.ts,123,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-012,Open,backend/src/modules/vector/embedding-index.service.ts,34,Unresolved argument of typeorm#DataSource.createQueryRunner
+typeorm,TYPEORM-012,Open,backend/src/modules/vector/embedding-index.service.ts,37,Unresolved argument of typeorm#DataSource.createQueryRunner
+typeorm,TYPEORM-012,Open,backend/src/modules/vector/embedding-index.service.ts,38,Unresolved argument of typeorm#DataSource.createQueryRunner
+typeorm,TYPEORM-012,Open,backend/src/modules/vector/embedding-index.service.ts,42,Unresolved argument of typeorm#DataSource.createQueryRunner
+typeorm,TYPEORM-013,Passed,backend/src/database/data-source.ts,13,
+typeorm,TYPEORM-013,Passed,backend/src/database/run-migrations.ts,9,
+typeorm,TYPEORM-013,Passed,backend/src/scripts/backfill-chunk-keywords.ts,16,
+@vitejs/plugin-react,VITE-REACT-002,Passed,frontend/vite.config.ts,9,
+@vitejs/plugin-react,VITE-REACT-003,Passed,frontend/vite.config.ts,9,
+@vitejs/plugin-react,VITE-REACT-004,Passed,frontend/vite.config.ts,9,
+@vitejs/plugin-react,VITE-REACT-005,Not applicable,frontend/vite.config.ts,9,
+@vitejs/plugin-react,VITE-REACT-006,Passed,frontend/vite.config.ts,9,
+@vitejs/plugin-react,VITE-REACT-007,Not applicable,frontend/vite.config.ts,9,

@@ -1,26 +1,26 @@
 # JoanRoucoux/react-starter-web
 
-The scan reported no problems. 18 of the 217 checks stayed open.
+The scan reported no problems. 18 of the 216 checks stayed open.
 
 | | |
 |---|---|
 | Project | [JoanRoucoux/react-starter-web](https://github.com/JoanRoucoux/react-starter-web), "Ready-to-use React 19 starter with TanStack Query, React Router, i18next, Tailwind CSS, Orval, Vitest, Playwright and Sheriff." |
 | Commit | [`308ab14`](https://github.com/JoanRoucoux/react-starter-web/tree/308ab140fa1b128592a5cbb98f1abfbec0f10daf) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 89 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 217 checks. A check is one rule applied to one place in the code.
+Code Assist made 216 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
-| Passed | 194 | The code follows the rule |
+| Passed | 193 | The code follows the rule |
 | Open | 18 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 5 | The rule does not concern this place or the installed version |
-| **Total** | **217** | |
+| **Total** | **216** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 15 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 9 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 6 | It is added in a way that the source does not show completely. |
 | No separate reason recorded | 3 | Usually a project-wide gap, listed below, keeps these checks open. |
 | **Total** | **18** | |
 
@@ -58,19 +59,19 @@ The scan also recorded these project-wide gaps:
 | 1 | `REACT-I18NEXT-001` | [src/app/core/i18n/page-title.spec.tsx:48](https://github.com/JoanRoucoux/react-starter-web/blob/308ab140fa1b128592a5cbb98f1abfbec0f10daf/src/app/core/i18n/page-title.spec.tsx#L48) | Cannot verify react-i18next#I18nextProvider i18n |
 | 2 | `REACT-I18NEXT-001` | [src/app/testing/render-with-providers.tsx:25](https://github.com/JoanRoucoux/react-starter-web/blob/308ab140fa1b128592a5cbb98f1abfbec0f10daf/src/app/testing/render-with-providers.tsx#L25) | Cannot verify react-i18next#I18nextProvider i18n |
 | 3 | `REACT-I18NEXT-007` | [.generator/templates/src/app/features/\_\_feature\_\_/\_\_feature\_\_-page.tsx:4](https://github.com/JoanRoucoux/react-starter-web/blob/308ab140fa1b128592a5cbb98f1abfbec0f10daf/.generator/templates/src/app/features/__feature__/__feature__-page.tsx#L4) | - |
-| 4 | `REACT-ROUTER-005` | [src/app/testing/render-with-providers.tsx:30](https://github.com/JoanRoucoux/react-starter-web/blob/308ab140fa1b128592a5cbb98f1abfbec0f10daf/src/app/testing/render-with-providers.tsx#L30) | Unresolved argument of react-router#createMemoryRouter |
+| 4 | `REACT-ROUTER-005` | [src/app/testing/render-with-providers.tsx:30](https://github.com/JoanRoucoux/react-starter-web/blob/308ab140fa1b128592a5cbb98f1abfbec0f10daf/src/app/testing/render-with-providers.tsx#L30) | A condition decides whether react-router#createMemoryRouter runs |
 | 5 | `REACT-ROUTER-008` | [src/app/features/users/users-access-guard.ts:11](https://github.com/JoanRoucoux/react-starter-web/blob/308ab140fa1b128592a5cbb98f1abfbec0f10daf/src/app/features/users/users-access-guard.ts#L11) | Unresolved argument of react-router#redirect |
 | 6 | `REACT-ROUTER-010` | [src/app/core/i18n/page-title.spec.tsx:49](https://github.com/JoanRoucoux/react-starter-web/blob/308ab140fa1b128592a5cbb98f1abfbec0f10daf/src/app/core/i18n/page-title.spec.tsx#L49) | Cannot verify react-router#RouterProvider router |
 | 7 | `REACT-ROUTER-010` | [src/app/testing/render-with-providers.tsx:34](https://github.com/JoanRoucoux/react-starter-web/blob/308ab140fa1b128592a5cbb98f1abfbec0f10daf/src/app/testing/render-with-providers.tsx#L34) | Cannot verify react-router#RouterProvider router |
 | 8 | `REACT-ROUTER-010` | [src/main.tsx:28](https://github.com/JoanRoucoux/react-starter-web/blob/308ab140fa1b128592a5cbb98f1abfbec0f10daf/src/main.tsx#L28) | Cannot verify react-router#RouterProvider router |
-| 9 | `REACT-ROUTER-013` | [src/app/testing/render-with-providers.tsx:30](https://github.com/JoanRoucoux/react-starter-web/blob/308ab140fa1b128592a5cbb98f1abfbec0f10daf/src/app/testing/render-with-providers.tsx#L30) | Cannot verify react-router#createMemoryRouter basename, getContext, future, hydrationData, initialEntries, initialIndex, instrumentations, dataStrategy, patchRo |
+| 9 | `REACT-ROUTER-013` | [src/app/testing/render-with-providers.tsx:30](https://github.com/JoanRoucoux/react-starter-web/blob/308ab140fa1b128592a5cbb98f1abfbec0f10daf/src/app/testing/render-with-providers.tsx#L30) | A condition decides whether react-router#createMemoryRouter runs |
 | 10 | `TLR-001` | [src/app/app-root-route.spec.tsx:13](https://github.com/JoanRoucoux/react-starter-web/blob/308ab140fa1b128592a5cbb98f1abfbec0f10daf/src/app/app-root-route.spec.tsx#L13) | Unresolved argument of @testing-library/react#render |
-| 11 | `TLR-001` | [src/app/testing/render-with-providers.tsx:34](https://github.com/JoanRoucoux/react-starter-web/blob/308ab140fa1b128592a5cbb98f1abfbec0f10daf/src/app/testing/render-with-providers.tsx#L34) | Unresolved argument of @testing-library/react#render |
-| 12 | `TLR-005` | [src/app/testing/render-with-providers.tsx:34](https://github.com/JoanRoucoux/react-starter-web/blob/308ab140fa1b128592a5cbb98f1abfbec0f10daf/src/app/testing/render-with-providers.tsx#L34) | Cannot verify @testing-library/react#render onUncaughtError |
-| 13 | `TLR-007` | [src/app/testing/render-with-providers.tsx:34](https://github.com/JoanRoucoux/react-starter-web/blob/308ab140fa1b128592a5cbb98f1abfbec0f10daf/src/app/testing/render-with-providers.tsx#L34) | Cannot verify @testing-library/react#render legacyRoot |
+| 11 | `TLR-001` | [src/app/testing/render-with-providers.tsx:34](https://github.com/JoanRoucoux/react-starter-web/blob/308ab140fa1b128592a5cbb98f1abfbec0f10daf/src/app/testing/render-with-providers.tsx#L34) | A condition decides whether @testing-library/react#render runs |
+| 12 | `TLR-005` | [src/app/testing/render-with-providers.tsx:34](https://github.com/JoanRoucoux/react-starter-web/blob/308ab140fa1b128592a5cbb98f1abfbec0f10daf/src/app/testing/render-with-providers.tsx#L34) | A condition decides whether @testing-library/react#render runs |
+| 13 | `TLR-007` | [src/app/testing/render-with-providers.tsx:34](https://github.com/JoanRoucoux/react-starter-web/blob/308ab140fa1b128592a5cbb98f1abfbec0f10daf/src/app/testing/render-with-providers.tsx#L34) | A condition decides whether @testing-library/react#render runs |
 | 14 | `TLR-011` | [.generator/templates/src/app/app.spec.tsx:11](https://github.com/JoanRoucoux/react-starter-web/blob/308ab140fa1b128592a5cbb98f1abfbec0f10daf/.generator/templates/src/app/app.spec.tsx#L11) | - |
 | 15 | `TLR-011` | [.generator/templates/src/app/app.spec.tsx:18](https://github.com/JoanRoucoux/react-starter-web/blob/308ab140fa1b128592a5cbb98f1abfbec0f10daf/.generator/templates/src/app/app.spec.tsx#L18) | - |
-| 16 | `TLR-014` | [src/app/testing/render-with-providers.tsx:34](https://github.com/JoanRoucoux/react-starter-web/blob/308ab140fa1b128592a5cbb98f1abfbec0f10daf/src/app/testing/render-with-providers.tsx#L34) | Cannot verify @testing-library/react#render container, baseElement, legacyRoot, onCaughtError, onUncaughtError, onRecoverableError, queries, hydrate, wrapper, r |
+| 16 | `TLR-014` | [src/app/testing/render-with-providers.tsx:34](https://github.com/JoanRoucoux/react-starter-web/blob/308ab140fa1b128592a5cbb98f1abfbec0f10daf/src/app/testing/render-with-providers.tsx#L34) | A condition decides whether @testing-library/react#render runs |
 | 17 | `TQ-QUERY-002` | [src/app/testing/render-with-providers.tsx:24](https://github.com/JoanRoucoux/react-starter-web/blob/308ab140fa1b128592a5cbb98f1abfbec0f10daf/src/app/testing/render-with-providers.tsx#L24) | Cannot verify @tanstack/react-query#QueryClientProvider client |
 | 18 | `TQ-QUERY-002` | [src/main.tsx:27](https://github.com/JoanRoucoux/react-starter-web/blob/308ab140fa1b128592a5cbb98f1abfbec0f10daf/src/main.tsx#L27) | Cannot verify @tanstack/react-query#QueryClientProvider client |
 
@@ -88,24 +89,23 @@ The following table lists the libraries in this project that have a rule pack.
 | `react-i18next` | 18.0.4 | 0 | 10 | 3 | 0 |
 | `@vitejs/plugin-react` | 6.3.1 | 0 | 6 | 0 | 1 |
 | `vitest` | 5.1.2 | 0 | 7 | 0 | 0 |
-| `i18next` | 27.2.16 | 0 | 6 | 0 | 0 |
 | `react-hook-form` | 7.94.0 | 0 | 6 | 0 | 0 |
 | `@tanstack/react-query` | 5.108.9 | 0 | 3 | 2 | 0 |
+| `i18next` | 27.2.16 | 0 | 5 | 0 | 0 |
 | `@testing-library/user-event` | 14.6.15 | 0 | 3 | 0 | 0 |
 | `react-dom` | 19.3.1 | 0 | 1 | 0 | 0 |
 | `vite` | 8.4.4 | 0 | 1 | 0 | 0 |
 | `tailwindcss` | 4.3.5 | 0 | 0 | 0 | 0 |
 | `zod` | 4.6.7 | 0 | 0 | 0 | 0 |
-| **Total** | | **0** | **194** | **18** | **5** |
+| **Total** | | **0** | **193** | **18** | **5** |
 
 <details>
-<summary>Results by rule (54 rules)</summary>
+<summary>Results by rule (53 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
 | [`I18NEXT-001`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L369-L371) | 0 | 1 | 0 | 0 |
 | [`I18NEXT-006`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/package.json#L59-L61) | 0 | 1 | 0 | 0 |
-| [`I18NEXT-008`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L520-L534) | 0 | 1 | 0 | 0 |
 | [`I18NEXT-009`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L666-L687) | 0 | 1 | 0 | 0 |
 | [`I18NEXT-015`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L810-L814) | 0 | 1 | 0 | 0 |
 | [`I18NEXT-016`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/EventEmitter.js#L17-L24) | 0 | 1 | 0 | 0 |
@@ -174,7 +174,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/JoanRoucoux/react-starter-web.git

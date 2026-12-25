@@ -6,8 +6,8 @@ The scan reported no problems. 191 of the 1,357 checks stayed open.
 |---|---|
 | Project | [Danielchipilica43/vercel-pensador](https://github.com/Danielchipilica43/vercel-pensador) |
 | Commit | [`3fd4486`](https://github.com/Danielchipilica43/vercel-pensador/tree/3fd4486c57d6f7cc561f6beabad7e189612027ba) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 135 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -34,7 +34,8 @@ The following table groups the open checks by the reason that Code Assist record
 |---|---:|---|
 | An export or result cannot be read | 84 | Another function builds it. |
 | The call cannot be followed | 84 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
-| A value cannot be read with certainty | 21 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 12 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 9 | It is added in a way that the source does not show completely. |
 | The rendered output cannot be read | 2 | It comes from other components or from a condition. |
 | **Total** | **191** | |
 
@@ -44,8 +45,8 @@ The following table groups the open checks by the reason that Code Assist record
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
 | 1 | `DATEFNS-008` | [app/adm/pages/email-logs/page.tsx:33](https://github.com/Danielchipilica43/vercel-pensador/blob/3fd4486c57d6f7cc561f6beabad7e189612027ba/app/adm/pages/email-logs/page.tsx#L33) | Unresolved argument of date-fns#format |
-| 2 | `DATEFNS-008` | [app/adm/pages/relatorio/page.tsx:293](https://github.com/Danielchipilica43/vercel-pensador/blob/3fd4486c57d6f7cc561f6beabad7e189612027ba/app/adm/pages/relatorio/page.tsx#L293) | Unresolved argument of date-fns#format |
-| 3 | `DATEFNS-008` | [app/adm/pages/relatorio/page.tsx:316](https://github.com/Danielchipilica43/vercel-pensador/blob/3fd4486c57d6f7cc561f6beabad7e189612027ba/app/adm/pages/relatorio/page.tsx#L316) | Unresolved argument of date-fns#format |
+| 2 | `DATEFNS-008` | [app/adm/pages/relatorio/page.tsx:293](https://github.com/Danielchipilica43/vercel-pensador/blob/3fd4486c57d6f7cc561f6beabad7e189612027ba/app/adm/pages/relatorio/page.tsx#L293) | A condition decides whether date-fns#format runs |
+| 3 | `DATEFNS-008` | [app/adm/pages/relatorio/page.tsx:316](https://github.com/Danielchipilica43/vercel-pensador/blob/3fd4486c57d6f7cc561f6beabad7e189612027ba/app/adm/pages/relatorio/page.tsx#L316) | A condition decides whether date-fns#format runs |
 | 4 | `JWT-002` | [app/api/auth/login/route.ts:49](https://github.com/Danielchipilica43/vercel-pensador/blob/3fd4486c57d6f7cc561f6beabad7e189612027ba/app/api/auth/login/route.ts#L49) | Unresolved argument of jsonwebtoken#sign |
 | 5 | `JWT-003` | [app/api/auth/me/route.ts:54](https://github.com/Danielchipilica43/vercel-pensador/blob/3fd4486c57d6f7cc561f6beabad7e189612027ba/app/api/auth/me/route.ts#L54) | Unresolved argument of jsonwebtoken#verify |
 | 6 | `JWT-003` | [proxy.ts:208](https://github.com/Danielchipilica43/vercel-pensador/blob/3fd4486c57d6f7cc561f6beabad7e189612027ba/proxy.ts#L208) | Unresolved argument of jsonwebtoken#verify |
@@ -225,13 +226,13 @@ The following table groups the open checks by the reason that Code Assist record
 | 180 | `NEXT-ISR-001` | [app/api/usuarios/route.ts:40](https://github.com/Danielchipilica43/vercel-pensador/blob/3fd4486c57d6f7cc561f6beabad7e189612027ba/app/api/usuarios/route.ts#L40) | Unsupported invocation path |
 | 181 | `NEXT-LINK-001` | [app/adm/components/sidebar.tsx:164](https://github.com/Danielchipilica43/vercel-pensador/blob/3fd4486c57d6f7cc561f6beabad7e189612027ba/app/adm/components/sidebar.tsx#L164) | Cannot verify next/link#default href, as |
 | 182 | `NEXT-RSC-001` | [app/adm/usuarios/page.tsx:1](https://github.com/Danielchipilica43/vercel-pensador/blob/3fd4486c57d6f7cc561f6beabad7e189612027ba/app/adm/usuarios/page.tsx#L1) | Unresolved nested view calls |
-| 183 | `PRISMA-011` | [lib/db.ts:12](https://github.com/Danielchipilica43/vercel-pensador/blob/3fd4486c57d6f7cc561f6beabad7e189612027ba/lib/db.ts#L12) | Unresolved argument of @prisma/client#PrismaClient |
-| 184 | `PRISMA-012` | [lib/db.ts:12](https://github.com/Danielchipilica43/vercel-pensador/blob/3fd4486c57d6f7cc561f6beabad7e189612027ba/lib/db.ts#L12) | Cannot verify @prisma/client#PrismaClient datasourceUrl, datasources |
-| 185 | `PRISMA-015` | [lib/db.ts:12](https://github.com/Danielchipilica43/vercel-pensador/blob/3fd4486c57d6f7cc561f6beabad7e189612027ba/lib/db.ts#L12) | Cannot verify @prisma/client#PrismaClient errorFormat, adapter, accelerateUrl, log, transactionOptions, omit, comments, queryPlanCacheMaxSize, __internal |
-| 186 | `PRISMA-016` | [lib/db.ts:12](https://github.com/Danielchipilica43/vercel-pensador/blob/3fd4486c57d6f7cc561f6beabad7e189612027ba/lib/db.ts#L12) | Cannot verify @prisma/client#PrismaClient comments |
-| 187 | `PRISMA-017` | [lib/db.ts:12](https://github.com/Danielchipilica43/vercel-pensador/blob/3fd4486c57d6f7cc561f6beabad7e189612027ba/lib/db.ts#L12) | Cannot verify @prisma/client#PrismaClient queryPlanCacheMaxSize |
-| 188 | `PRISMA-018` | [lib/db.ts:12](https://github.com/Danielchipilica43/vercel-pensador/blob/3fd4486c57d6f7cc561f6beabad7e189612027ba/lib/db.ts#L12) | Cannot verify @prisma/client#PrismaClient accelerateUrl |
-| 189 | `PRISMA-019` | [lib/db.ts:12](https://github.com/Danielchipilica43/vercel-pensador/blob/3fd4486c57d6f7cc561f6beabad7e189612027ba/lib/db.ts#L12) | Cannot verify @prisma/client#PrismaClient omit |
+| 183 | `PRISMA-011` | [lib/db.ts:12](https://github.com/Danielchipilica43/vercel-pensador/blob/3fd4486c57d6f7cc561f6beabad7e189612027ba/lib/db.ts#L12) | A condition decides whether @prisma/client#PrismaClient runs |
+| 184 | `PRISMA-012` | [lib/db.ts:12](https://github.com/Danielchipilica43/vercel-pensador/blob/3fd4486c57d6f7cc561f6beabad7e189612027ba/lib/db.ts#L12) | A condition decides whether @prisma/client#PrismaClient runs |
+| 185 | `PRISMA-015` | [lib/db.ts:12](https://github.com/Danielchipilica43/vercel-pensador/blob/3fd4486c57d6f7cc561f6beabad7e189612027ba/lib/db.ts#L12) | A condition decides whether @prisma/client#PrismaClient runs |
+| 186 | `PRISMA-016` | [lib/db.ts:12](https://github.com/Danielchipilica43/vercel-pensador/blob/3fd4486c57d6f7cc561f6beabad7e189612027ba/lib/db.ts#L12) | A condition decides whether @prisma/client#PrismaClient runs |
+| 187 | `PRISMA-017` | [lib/db.ts:12](https://github.com/Danielchipilica43/vercel-pensador/blob/3fd4486c57d6f7cc561f6beabad7e189612027ba/lib/db.ts#L12) | A condition decides whether @prisma/client#PrismaClient runs |
+| 188 | `PRISMA-018` | [lib/db.ts:12](https://github.com/Danielchipilica43/vercel-pensador/blob/3fd4486c57d6f7cc561f6beabad7e189612027ba/lib/db.ts#L12) | A condition decides whether @prisma/client#PrismaClient runs |
+| 189 | `PRISMA-019` | [lib/db.ts:12](https://github.com/Danielchipilica43/vercel-pensador/blob/3fd4486c57d6f7cc561f6beabad7e189612027ba/lib/db.ts#L12) | A condition decides whether @prisma/client#PrismaClient runs |
 | 190 | `RHF-001` | [components/ui/form.tsx:40](https://github.com/Danielchipilica43/vercel-pensador/blob/3fd4486c57d6f7cc561f6beabad7e189612027ba/components/ui/form.tsx#L40) | Cannot verify react-hook-form#Controller render |
 | 191 | `RHF-010` | [components/ui/form.tsx:40](https://github.com/Danielchipilica43/vercel-pensador/blob/3fd4486c57d6f7cc561f6beabad7e189612027ba/components/ui/form.tsx#L40) | Cannot verify react-hook-form#Controller name |
 
@@ -345,7 +346,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Danielchipilica43/vercel-pensador.git

@@ -1,13 +1,13 @@
 # Sync-in/server
 
-The scan reported 37 warnings. Nobody has reviewed the warnings yet.
+The scan reported 37 warnings. The review confirmed all of them.
 
 | | |
 |---|---|
 | Project | [Sync-in/server](https://github.com/Sync-in/server), "The sovereign platform for file storage, sharing, synchronization, and collaboration" |
 | Commit | [`f179239`](https://github.com/Sync-in/server/tree/f17923906d69961c387ea2a4c2759ca3154b6120) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 1,051 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -35,7 +35,7 @@ Every check is listed in [Sync-in__server.csv](Sync-in__server.csv). Some rows l
 | Rule | `RXJS-011` ([source](https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/docs_app/content/guide/importing.md#L11-L30)) |
 | Severity | Warning |
 | Library | `rxjs` 7.8.2 |
-| Review | Not reviewed |
+| Review | Confirmed by a script: 36, Confirmed by reading the code: 1 |
 
 **Problem.** Since RxJS 7.2 the documented import site for pipeable operators is 'rxjs'; importing from 'rxjs/operators' is deprecated for almost all operators (only a few old operators such as merge/concat/zip/race/combineLatest/onErrorResumeNext/partition remain there) and the path is announced for removal in a future major. The module is still exported in 7.8.2, so the rule is advisory.
 
@@ -90,9 +90,9 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 94 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 84 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 12 | It is added in a way that the source does not show completely. |
 | The call cannot be followed | 12 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
-| A module or registration cannot be read | 2 | It is added in a way that the source does not show completely. |
 | **Total** | **108** | |
 
 <details>
@@ -116,7 +116,7 @@ The following table groups the open checks by the reason that Code Assist record
 | 14 | `DRIZZLE-008` | [backend/src/applications/users/services/users-queries.service.ts:932](https://github.com/Sync-in/server/blob/f17923906d69961c387ea2a4c2759ca3154b6120/backend/src/applications/users/services/users-queries.service.ts#L932) | Unresolved argument of drizzle-orm#sql.raw |
 | 15 | `DRIZZLE-008` | [backend/src/applications/users/services/users-queries.service.ts:969](https://github.com/Sync-in/server/blob/f17923906d69961c387ea2a4c2759ca3154b6120/backend/src/applications/users/services/users-queries.service.ts#L969) | Unresolved argument of drizzle-orm#sql.raw |
 | 16 | `DRIZZLE-008` | [backend/src/infrastructure/database/scripts/migrate.ts:12](https://github.com/Sync-in/server/blob/f17923906d69961c387ea2a4c2759ca3154b6120/backend/src/infrastructure/database/scripts/migrate.ts#L12) | Unresolved argument of drizzle-orm#sql.raw |
-| 17 | `DRIZZLE-018` | [backend/src/infrastructure/database/scripts/create-user.ts:32](https://github.com/Sync-in/server/blob/f17923906d69961c387ea2a4c2759ca3154b6120/backend/src/infrastructure/database/scripts/create-user.ts#L32) | Unresolved argument of drizzle-orm/mysql2#drizzle |
+| 17 | `DRIZZLE-018` | [backend/src/infrastructure/database/scripts/create-user.ts:32](https://github.com/Sync-in/server/blob/f17923906d69961c387ea2a4c2759ca3154b6120/backend/src/infrastructure/database/scripts/create-user.ts#L32) | A condition decides whether drizzle-orm/mysql2#drizzle runs |
 | 18 | `DRIZZLE-018` | [backend/src/infrastructure/database/scripts/seed/usersgroups.ts:63](https://github.com/Sync-in/server/blob/f17923906d69961c387ea2a4c2759ca3154b6120/backend/src/infrastructure/database/scripts/seed/usersgroups.ts#L63) | Unresolved argument of drizzle-orm/mysql2#drizzle |
 | 19 | `DRIZZLE-018` | [backend/src/infrastructure/database/scripts/seed/usersgroups.ts:65](https://github.com/Sync-in/server/blob/f17923906d69961c387ea2a4c2759ca3154b6120/backend/src/infrastructure/database/scripts/seed/usersgroups.ts#L65) | Unresolved argument of drizzle-orm/mysql2#drizzle |
 | 20 | `DRIZZLE-018` | [backend/src/infrastructure/database/scripts/seed/usersgroups.ts:71](https://github.com/Sync-in/server/blob/f17923906d69961c387ea2a4c2759ca3154b6120/backend/src/infrastructure/database/scripts/seed/usersgroups.ts#L71) | Unresolved argument of drizzle-orm/mysql2#drizzle |
@@ -192,15 +192,15 @@ The following table groups the open checks by the reason that Code Assist record
 | 90 | `NEST-TEST-001` | [backend/src/applications/webdav/filters/webdav.filter.spec.ts:32](https://github.com/Sync-in/server/blob/f17923906d69961c387ea2a4c2759ca3154b6120/backend/src/applications/webdav/filters/webdav.filter.spec.ts#L32) | Unresolved lookup lifetime |
 | 91 | `NEST-TEST-001` | [backend/src/applications/webdav/filters/webdav.filter.spec.ts:32](https://github.com/Sync-in/server/blob/f17923906d69961c387ea2a4c2759ca3154b6120/backend/src/applications/webdav/filters/webdav.filter.spec.ts#L32) | Unresolved lookup lifetime |
 | 92 | `NEST-WS-006` | [backend/src/applications/users/users.gateway.ts:72](https://github.com/Sync-in/server/blob/f17923906d69961c387ea2a4c2759ca3154b6120/backend/src/applications/users/users.gateway.ts#L72) | Unresolved argument of @nestjs/websockets#SubscribeMessage |
-| 93 | `RXJS-006` | [frontend/src/app/applications/files/components/viewers/files-viewer-drawio.component.ts:361](https://github.com/Sync-in/server/blob/f17923906d69961c387ea2a4c2759ca3154b6120/frontend/src/app/applications/files/components/viewers/files-viewer-drawio.component.ts#L361) | Unresolved argument of rxjs#firstValueFrom |
-| 94 | `RXJS-006` | [frontend/src/app/applications/files/components/viewers/files-viewer-drawio.component.ts:364](https://github.com/Sync-in/server/blob/f17923906d69961c387ea2a4c2759ca3154b6120/frontend/src/app/applications/files/components/viewers/files-viewer-drawio.component.ts#L364) | Unresolved argument of rxjs#firstValueFrom |
-| 95 | `RXJS-006` | [frontend/src/app/applications/files/services/files.service.ts:540](https://github.com/Sync-in/server/blob/f17923906d69961c387ea2a4c2759ca3154b6120/frontend/src/app/applications/files/services/files.service.ts#L540) | Unresolved argument of rxjs#firstValueFrom |
-| 96 | `RXJS-006` | [frontend/src/app/applications/files/services/files.service.ts:558](https://github.com/Sync-in/server/blob/f17923906d69961c387ea2a4c2759ca3154b6120/frontend/src/app/applications/files/services/files.service.ts#L558) | Unresolved argument of rxjs#firstValueFrom |
-| 97 | `RXJS-008` | [frontend/src/app/applications/links/services/links.service.ts:142](https://github.com/Sync-in/server/blob/f17923906d69961c387ea2a4c2759ca3154b6120/frontend/src/app/applications/links/services/links.service.ts#L142) | Unresolved argument of rxjs#throwError |
-| 98 | `RXJS-008` | [frontend/src/app/applications/versions/components/sidebar/versions-selection.component.ts:315](https://github.com/Sync-in/server/blob/f17923906d69961c387ea2a4c2759ca3154b6120/frontend/src/app/applications/versions/components/sidebar/versions-selection.component.ts#L315) | Unresolved argument of rxjs#throwError |
-| 99 | `RXJS-008` | [frontend/src/app/auth/auth.interceptor.ts:45](https://github.com/Sync-in/server/blob/f17923906d69961c387ea2a4c2759ca3154b6120/frontend/src/app/auth/auth.interceptor.ts#L45) | Unresolved argument of rxjs#throwError |
-| 100 | `RXJS-008` | [frontend/src/app/auth/auth.interceptor.ts:58](https://github.com/Sync-in/server/blob/f17923906d69961c387ea2a4c2759ca3154b6120/frontend/src/app/auth/auth.interceptor.ts#L58) | Unresolved argument of rxjs#throwError |
-| 101 | `RXJS-008` | [frontend/src/app/auth/auth.service.ts:149](https://github.com/Sync-in/server/blob/f17923906d69961c387ea2a4c2759ca3154b6120/frontend/src/app/auth/auth.service.ts#L149) | Unresolved argument of rxjs#throwError |
+| 93 | `RXJS-006` | [frontend/src/app/applications/files/components/viewers/files-viewer-drawio.component.ts:361](https://github.com/Sync-in/server/blob/f17923906d69961c387ea2a4c2759ca3154b6120/frontend/src/app/applications/files/components/viewers/files-viewer-drawio.component.ts#L361) | A condition decides whether rxjs#firstValueFrom runs |
+| 94 | `RXJS-006` | [frontend/src/app/applications/files/components/viewers/files-viewer-drawio.component.ts:364](https://github.com/Sync-in/server/blob/f17923906d69961c387ea2a4c2759ca3154b6120/frontend/src/app/applications/files/components/viewers/files-viewer-drawio.component.ts#L364) | A condition decides whether rxjs#firstValueFrom runs |
+| 95 | `RXJS-006` | [frontend/src/app/applications/files/services/files.service.ts:540](https://github.com/Sync-in/server/blob/f17923906d69961c387ea2a4c2759ca3154b6120/frontend/src/app/applications/files/services/files.service.ts#L540) | A condition decides whether rxjs#firstValueFrom runs |
+| 96 | `RXJS-006` | [frontend/src/app/applications/files/services/files.service.ts:558](https://github.com/Sync-in/server/blob/f17923906d69961c387ea2a4c2759ca3154b6120/frontend/src/app/applications/files/services/files.service.ts#L558) | A condition decides whether rxjs#firstValueFrom runs |
+| 97 | `RXJS-008` | [frontend/src/app/applications/links/services/links.service.ts:142](https://github.com/Sync-in/server/blob/f17923906d69961c387ea2a4c2759ca3154b6120/frontend/src/app/applications/links/services/links.service.ts#L142) | A condition decides whether rxjs#throwError runs |
+| 98 | `RXJS-008` | [frontend/src/app/applications/versions/components/sidebar/versions-selection.component.ts:315](https://github.com/Sync-in/server/blob/f17923906d69961c387ea2a4c2759ca3154b6120/frontend/src/app/applications/versions/components/sidebar/versions-selection.component.ts#L315) | A condition decides whether rxjs#throwError runs |
+| 99 | `RXJS-008` | [frontend/src/app/auth/auth.interceptor.ts:45](https://github.com/Sync-in/server/blob/f17923906d69961c387ea2a4c2759ca3154b6120/frontend/src/app/auth/auth.interceptor.ts#L45) | A condition decides whether rxjs#throwError runs |
+| 100 | `RXJS-008` | [frontend/src/app/auth/auth.interceptor.ts:58](https://github.com/Sync-in/server/blob/f17923906d69961c387ea2a4c2759ca3154b6120/frontend/src/app/auth/auth.interceptor.ts#L58) | A condition decides whether rxjs#throwError runs |
+| 101 | `RXJS-008` | [frontend/src/app/auth/auth.service.ts:149](https://github.com/Sync-in/server/blob/f17923906d69961c387ea2a4c2759ca3154b6120/frontend/src/app/auth/auth.service.ts#L149) | A condition decides whether rxjs#throwError runs |
 | 102 | `SOCKETIO-001` | [backend/src/applications/notifications/notifications.gateway.ts:12](https://github.com/Sync-in/server/blob/f17923906d69961c387ea2a4c2759ca3154b6120/backend/src/applications/notifications/notifications.gateway.ts#L12) | Unresolved argument of socket.io#Server |
 | 103 | `SOCKETIO-001` | [backend/src/applications/users/users.gateway.ts:83](https://github.com/Sync-in/server/blob/f17923906d69961c387ea2a4c2759ca3154b6120/backend/src/applications/users/users.gateway.ts#L83) | Unresolved argument of socket.io#Server |
 | 104 | `SOCKETIO-003` | [backend/src/applications/users/users.gateway.ts:153](https://github.com/Sync-in/server/blob/f17923906d69961c387ea2a4c2759ca3154b6120/backend/src/applications/users/users.gateway.ts#L153) | Unresolved argument of socket.io#Server |
@@ -314,7 +314,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Sync-in/server.git

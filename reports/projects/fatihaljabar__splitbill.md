@@ -1,26 +1,26 @@
 # fatihaljabar/splitbill
 
-The scan reported no problems. 3 of the 32 checks stayed open.
+The scan reported no problems. 3 of the 30 checks stayed open.
 
 | | |
 |---|---|
 | Project | [fatihaljabar/splitbill](https://github.com/fatihaljabar/splitbill) |
 | Commit | [`86a0803`](https://github.com/fatihaljabar/splitbill/tree/86a0803558f04c22319d8c9a284b7eb5f38e89c9) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 27 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 32 checks. A check is one rule applied to one place in the code.
+Code Assist made 30 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
-| Passed | 27 | The code follows the rule |
+| Passed | 25 | The code follows the rule |
 | Open | 3 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 2 | The rule does not concern this place or the installed version |
-| **Total** | **32** | |
+| **Total** | **30** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
@@ -52,16 +52,16 @@ The following table lists the libraries in this project that have a rule pack.
 
 | Library | Installed | Failed | Passed | Open | Not applicable |
 |---|---|---:|---:|---:|---:|
-| `drizzle-orm` | 0.45.2 | 0 | 22 | 1 | 0 |
+| `drizzle-orm` | 0.45.2 | 0 | 20 | 1 | 0 |
 | `vue` | 3.5.44 | 0 | 5 | 2 | 0 |
 | `vite` | 7.3.7 | 0 | 0 | 0 | 2 |
 | `hono` | 4.13.14 | 0 | 0 | 0 | 0 |
 | `mysql2` | 3.23.3 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 4.2.1 | 0 | 0 | 0 | 0 |
-| **Total** | | **0** | **27** | **3** | **2** |
+| **Total** | | **0** | **25** | **3** | **2** |
 
 <details>
-<summary>Results by rule (17 rules)</summary>
+<summary>Results by rule (16 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
@@ -70,7 +70,6 @@ The following table lists the libraries in this project that have a rule pack.
 | [`DRIZZLE-011`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/mysql2/driver.ts#L80-L86) | 0 | 0 | 1 | 0 |
 | [`DRIZZLE-012`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/query-promise.ts#L27-L34) | 0 | 11 | 0 | 0 |
 | [`DRIZZLE-018`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/insert.ts#L84-L90) | 0 | 2 | 0 | 0 |
-| [`DRIZZLE-019`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/dialect.ts#L140-L149) | 0 | 2 | 0 | 0 |
 | [`DRIZZLE-021`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/mysql-core/query-builders/insert.ts#L273-L279) | 0 | 1 | 0 | 0 |
 | [`DRIZZLE-023`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/mysql-core/columns/enum.ts#L110-L135) | 0 | 1 | 0 | 0 |
 | [`DRIZZLE-024`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/mysql-core/columns/enum.ts#L110-L135) | 0 | 1 | 0 | 0 |
@@ -101,7 +100,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/fatihaljabar/splitbill.git

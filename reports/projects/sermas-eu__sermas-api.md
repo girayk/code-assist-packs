@@ -6,8 +6,8 @@ The scan reported no problems. 154 of the 383 checks stayed open.
 |---|---|
 | Project | [sermas-eu/sermas-api](https://github.com/sermas-eu/sermas-api), "SERMAS Toolkit API" |
 | Commit | [`777bde8`](https://github.com/sermas-eu/sermas-api/tree/777bde8339c85fef184738b5886b5ce1d09ac0c8) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 412 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,9 +32,9 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A module or registration cannot be read | 77 | It is added in a way that the source does not show completely. |
+| A module or registration cannot be read | 83 | It is added in a way that the source does not show completely. |
 | An export or result cannot be read | 42 | Another function builds it. |
-| A value cannot be read with certainty | 27 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 21 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | The call cannot be followed | 8 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
 | **Total** | **154** | |
 
@@ -43,12 +43,12 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `AXIOS-005` | [apps/dialogue/src/tools/trigger/dialogue.tools.trigger.service.ts:147](https://github.com/sermas-eu/sermas-api/blob/777bde8339c85fef184738b5886b5ce1d09ac0c8/apps/dialogue/src/tools/trigger/dialogue.tools.trigger.service.ts#L147) | Cannot verify axios#default baseUrl, withXsrfToken |
-| 2 | `AXIOS-006` | [apps/platform/src/mod/mod.service.ts:399](https://github.com/sermas-eu/sermas-api/blob/777bde8339c85fef184738b5886b5ce1d09ac0c8/apps/platform/src/mod/mod.service.ts#L399) | Cannot verify axios#default.get baseUrl, withXsrfToken |
-| 3 | `AXIOS-008` | [apps/dialogue/src/tools/trigger/dialogue.tools.trigger.service.ts:147](https://github.com/sermas-eu/sermas-api/blob/777bde8339c85fef184738b5886b5ce1d09ac0c8/apps/dialogue/src/tools/trigger/dialogue.tools.trigger.service.ts#L147) | Cannot verify axios#default transitional.silentJSONParsing, transitional.forcedJSONParsing, transitional.clarifyTimeoutError, transitional.legacyInterceptorReqR |
-| 4 | `AXIOS-009` | [apps/platform/src/mod/mod.service.ts:399](https://github.com/sermas-eu/sermas-api/blob/777bde8339c85fef184738b5886b5ce1d09ac0c8/apps/platform/src/mod/mod.service.ts#L399) | Cannot verify axios#default.get transitional.silentJSONParsing, transitional.forcedJSONParsing, transitional.clarifyTimeoutError, transitional.legacyInterceptor |
-| 5 | `AXIOS-011` | [apps/dialogue/src/tools/trigger/dialogue.tools.trigger.service.ts:147](https://github.com/sermas-eu/sermas-api/blob/777bde8339c85fef184738b5886b5ce1d09ac0c8/apps/dialogue/src/tools/trigger/dialogue.tools.trigger.service.ts#L147) | Cannot verify axios#default validateStatus |
-| 6 | `AXIOS-012` | [apps/platform/src/mod/mod.service.ts:399](https://github.com/sermas-eu/sermas-api/blob/777bde8339c85fef184738b5886b5ce1d09ac0c8/apps/platform/src/mod/mod.service.ts#L399) | Cannot verify axios#default.get validateStatus |
+| 1 | `AXIOS-005` | [apps/dialogue/src/tools/trigger/dialogue.tools.trigger.service.ts:147](https://github.com/sermas-eu/sermas-api/blob/777bde8339c85fef184738b5886b5ce1d09ac0c8/apps/dialogue/src/tools/trigger/dialogue.tools.trigger.service.ts#L147) | A condition decides whether axios#default runs |
+| 2 | `AXIOS-006` | [apps/platform/src/mod/mod.service.ts:399](https://github.com/sermas-eu/sermas-api/blob/777bde8339c85fef184738b5886b5ce1d09ac0c8/apps/platform/src/mod/mod.service.ts#L399) | A condition decides whether axios#default.get runs |
+| 3 | `AXIOS-008` | [apps/dialogue/src/tools/trigger/dialogue.tools.trigger.service.ts:147](https://github.com/sermas-eu/sermas-api/blob/777bde8339c85fef184738b5886b5ce1d09ac0c8/apps/dialogue/src/tools/trigger/dialogue.tools.trigger.service.ts#L147) | A condition decides whether axios#default runs |
+| 4 | `AXIOS-009` | [apps/platform/src/mod/mod.service.ts:399](https://github.com/sermas-eu/sermas-api/blob/777bde8339c85fef184738b5886b5ce1d09ac0c8/apps/platform/src/mod/mod.service.ts#L399) | A condition decides whether axios#default.get runs |
+| 5 | `AXIOS-011` | [apps/dialogue/src/tools/trigger/dialogue.tools.trigger.service.ts:147](https://github.com/sermas-eu/sermas-api/blob/777bde8339c85fef184738b5886b5ce1d09ac0c8/apps/dialogue/src/tools/trigger/dialogue.tools.trigger.service.ts#L147) | A condition decides whether axios#default runs |
+| 6 | `AXIOS-012` | [apps/platform/src/mod/mod.service.ts:399](https://github.com/sermas-eu/sermas-api/blob/777bde8339c85fef184738b5886b5ce1d09ac0c8/apps/platform/src/mod/mod.service.ts#L399) | A condition decides whether axios#default.get runs |
 | 7 | `NEST-DI-006` | [apps/api/src/app.service.ts:8](https://github.com/sermas-eu/sermas-api/blob/777bde8339c85fef184738b5886b5ce1d09ac0c8/apps/api/src/app.service.ts#L8) | Unsupported or implicit key |
 | 8 | `NEST-GUARD-001` | [apps/auth/src/mqtt/mqtt.controller.ts:19](https://github.com/sermas-eu/sermas-api/blob/777bde8339c85fef184738b5886b5ce1d09ac0c8/apps/auth/src/mqtt/mqtt.controller.ts#L19) | Unresolved callable member canActivate |
 | 9 | `NEST-GUARD-001` | [apps/platform/src/mod/mod.proxy.controller.ts:13](https://github.com/sermas-eu/sermas-api/blob/777bde8339c85fef184738b5886b5ce1d09ac0c8/apps/platform/src/mod/mod.proxy.controller.ts#L13) | Unresolved callable member canActivate |
@@ -291,7 +291,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/sermas-eu/sermas-api.git

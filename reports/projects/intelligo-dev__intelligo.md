@@ -1,13 +1,13 @@
 # intelligo-dev/intelligo
 
-The scan reported 4 warnings. Nobody has reviewed the warnings yet.
+The scan reported no problems. 1,029 of the 10,489 checks stayed open.
 
 | | |
 |---|---|
 | Project | [intelligo-dev/intelligo](https://github.com/intelligo-dev/intelligo) |
 | Commit | [`409f51a`](https://github.com/intelligo-dev/intelligo/tree/409f51a64ecbf4e88231b19c5b2d01a1c8d4bdca) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 2,188 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -16,47 +16,15 @@ Code Assist made 10,489 checks. A check is one rule applied to one place in the 
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 4 | Code Assist found that the code breaks the rule |
+| Failed | 0 | Code Assist found that the code breaks the rule |
 | Passed | 3,106 | The code follows the rule |
-| Open | 1,025 | The source does not show enough to decide, so nothing is reported |
+| Open | 1,029 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 6,354 | The rule does not concern this place or the installed version |
 | **Total** | **10,489** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
 Every check is listed in [intelligo-dev__intelligo.csv.gz](intelligo-dev__intelligo.csv.gz). Some rows look the same, because a rule can make several checks on one line, for example one per argument.
-
-## Findings
-
-### 1. Warning: `PG-006`, 3 places
-
-| | |
-|---|---|
-| Rule | `PG-006` ([source](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698)) |
-| Severity | Warning |
-| Library | `pg` 8.23.1 |
-| Review | Not reviewed |
-
-**Problem.** Query text is sent verbatim, so interpolating runtime values into it bypasses parameter binding.
-
-**Fix.** Use parameters instead: client.query('SELECT * FROM t WHERE id = $1', [id]) or a { text, values } config object.
-
-**Locations.** Withheld, because this kind of warning can point to a security weakness. It does not prove one.
-
-### 2. Warning: `DRIZZLE-008`, 1 place
-
-| | |
-|---|---|
-| Rule | `DRIZZLE-008` ([source](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L508-L513)) |
-| Severity | Warning |
-| Library | `drizzle-orm` 0.45.4 |
-| Review | Not reviewed |
-
-**Problem.** sql.raw() embeds the string verbatim, so interpolated values bypass parameter binding.
-
-**Fix.** Use sql`...` with bound parameters or sql.placeholder() instead of interpolating values into sql.raw().
-
-**Locations.** Withheld, because this kind of warning can point to a security weakness. It does not prove one.
 
 ## Open checks
 
@@ -65,14 +33,14 @@ The following table groups the open checks by the reason that Code Assist record
 | Cause | Checks | Explanation |
 |---|---:|---|
 | No separate reason recorded | 551 | Usually a project-wide gap, listed below, keeps these checks open. |
-| An export or result cannot be read | 183 | Another function builds it. |
 | The rendered output cannot be read | 150 | It comes from other components or from a condition. |
-| A value cannot be read with certainty | 101 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| A configuration value cannot be read | 14 | For example, a function builds the configuration. |
+| A configuration value cannot be read | 117 | For example, a function builds the configuration. |
+| A value cannot be read with certainty | 90 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| An export or result cannot be read | 82 | Another function builds it. |
+| A module or registration cannot be read | 15 | It is added in a way that the source does not show completely. |
 | The code may not run | 12 | It depends on a condition that the source does not settle. |
 | The call cannot be followed | 12 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
-| A module or registration cannot be read | 2 | It is added in a way that the source does not show completely. |
-| **Total** | **1,025** | |
+| **Total** | **1,029** | |
 
 The scan also recorded these project-wide gaps:
 
@@ -80,7 +48,7 @@ The scan also recorded these project-wide gaps:
 - Cannot resolve configuration ([apps/app/next.config.mjs:1](https://github.com/intelligo-dev/intelligo/blob/409f51a64ecbf4e88231b19c5b2d01a1c8d4bdca/apps/app/next.config.mjs#L1))
 - Cannot resolve configuration ([apps/showcase/next.config.mjs:1](https://github.com/intelligo-dev/intelligo/blob/409f51a64ecbf4e88231b19c5b2d01a1c8d4bdca/apps/showcase/next.config.mjs#L1))
 
-To see all 1,025 open checks, filter [intelligo-dev__intelligo.csv.gz](intelligo-dev__intelligo.csv.gz) by the outcome `Open`.
+To see all 1,029 open checks, filter [intelligo-dev__intelligo.csv.gz](intelligo-dev__intelligo.csv.gz) by the outcome `Open`.
 
 ## Results by library
 
@@ -90,9 +58,9 @@ The following table lists the libraries in this project that have a rule pack.
 |---|---|---:|---:|---:|---:|
 | `next` | 16.4.5 | 0 | 2 | 924 | 6,132 |
 | `react` | 19.3.1 | 0 | 1,851 | 56 | 0 |
-| `pg` | 8.23.1 | 3 | 1,075 | 35 | 191 |
+| `pg` | 8.23.1 | 0 | 1,075 | 38 | 191 |
 | `react-hook-form` | 7.90.0 | 0 | 82 | 0 | 0 |
-| `drizzle-orm` | 0.45.4 | 1 | 50 | 0 | 0 |
+| `drizzle-orm` | 0.45.4 | 0 | 50 | 1 | 0 |
 | `ai` | 7.0.163 | 0 | 19 | 1 | 0 |
 | `stripe` | 22.6.2, 23.0.0 | 0 | 10 | 1 | 6 |
 | `pino` | 10.4.0 | 0 | 8 | 1 | 7 |
@@ -104,7 +72,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `@testing-library/react` | 16.3.0 | 0 | 1 | 0 | 0 |
 | `@testing-library/user-event` | 14.6.1 | 0 | 1 | 0 | 0 |
 | `tailwindcss` | 4.3.5 | 0 | 0 | 0 | 0 |
-| **Total** | | **4** | **3,106** | **1,025** | **6,354** |
+| **Total** | | **0** | **3,106** | **1,029** | **6,354** |
 
 <details>
 <summary>Results by rule (99 rules)</summary>
@@ -124,7 +92,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`BETTER-AUTH-004`](https://github.com/better-auth/better-auth/blob/4428f08025f4183537a6c29fc924d994a9f974a1/packages/better-auth/src/context/create-context.ts#L62-L76) | 0 | 0 | 1 | 0 |
 | [`BETTER-AUTH-005`](https://github.com/better-auth/better-auth/blob/4428f08025f4183537a6c29fc924d994a9f974a1/packages/better-auth/src/context/secret-utils.ts#L49-L53) | 0 | 0 | 0 | 1 |
 | [`DRIZZLE-001`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/table.ts#L96-L106) | 0 | 48 | 0 | 0 |
-| [`DRIZZLE-008`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L508-L513) | 1 | 1 | 0 | 0 |
+| [`DRIZZLE-008`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L508-L513) | 0 | 1 | 1 | 0 |
 | [`DRIZZLE-010`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/node-postgres/driver.ts#L91-L140) | 0 | 1 | 0 | 0 |
 | [`NEXT-ACTION-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/01-directives/use-server.mdx#L48) | 0 | 0 | 125 | 2,863 |
 | [`NEXT-APP-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/01-getting-started/15-route-handlers.mdx#L140-L171) | 0 | 0 | 88 | 0 |
@@ -158,7 +126,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`PG-001`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L673-L675) | 0 | 173 | 1 | 0 |
 | [`PG-003`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/package.json#L72-L74) | 0 | 6 | 0 | 0 |
 | [`PG-004`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 170 | 4 | 0 |
-| [`PG-006`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 3 | 170 | 1 | 0 |
+| [`PG-006`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 170 | 4 | 0 |
 | [`PG-008`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/query.js#L152-L155) | 0 | 0 | 4 | 170 |
 | [`PG-009`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 174 | 0 | 0 |
 | [`PG-010`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/query.js#L160-L162) | 0 | 170 | 4 | 0 |
@@ -229,7 +197,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/intelligo-dev/intelligo.git

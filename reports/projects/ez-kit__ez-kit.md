@@ -1,26 +1,26 @@
 # ez-kit/ez-kit
 
-The scan reported no problems. 1,228 of the 4,106 checks stayed open.
+The scan reported no problems. 1,227 of the 4,100 checks stayed open.
 
 | | |
 |---|---|
 | Project | [ez-kit/ez-kit](https://github.com/ez-kit/ez-kit), "Monorepo for ez-kit npm UI helper libraries." |
 | Commit | [`6c964fe`](https://github.com/ez-kit/ez-kit/tree/6c964feec999844917b9cc64b7523772ea703189) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 1,810 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 4,106 checks. A check is one rule applied to one place in the code.
+Code Assist made 4,100 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
-| Passed | 1,533 | The code follows the rule |
-| Open | 1,228 | The source does not show enough to decide, so nothing is reported |
+| Passed | 1,528 | The code follows the rule |
+| Open | 1,227 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 1,345 | The rule does not concern this place or the installed version |
-| **Total** | **4,106** | |
+| **Total** | **4,100** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
@@ -33,19 +33,20 @@ The following table groups the open checks by the reason that Code Assist record
 | Cause | Checks | Explanation |
 |---|---:|---|
 | The code may not run | 822 | It depends on a condition that the source does not settle. |
-| A value cannot be read with certainty | 219 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 205 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | No separate reason recorded | 118 | Usually a project-wide gap, listed below, keeps these checks open. |
-| An export or result cannot be read | 40 | Another function builds it. |
+| A configuration value cannot be read | 34 | For example, a function builds the configuration. |
+| A module or registration cannot be read | 13 | It is added in a way that the source does not show completely. |
+| An export or result cannot be read | 13 | Another function builds it. |
 | The rendered output cannot be read | 12 | It comes from other components or from a condition. |
 | The call cannot be followed | 10 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
-| A configuration value cannot be read | 7 | For example, a function builds the configuration. |
-| **Total** | **1,228** | |
+| **Total** | **1,227** | |
 
 The scan also recorded these project-wide gaps:
 
 - Cannot resolve configuration ([apps/docs/next.config.mjs:1](https://github.com/ez-kit/ez-kit/blob/6c964feec999844917b9cc64b7523772ea703189/apps/docs/next.config.mjs#L1))
 
-To see all 1,228 open checks, filter [ez-kit__ez-kit.csv.gz](ez-kit__ez-kit.csv.gz) by the outcome `Open`.
+To see all 1,227 open checks, filter [ez-kit__ez-kit.csv.gz](ez-kit__ez-kit.csv.gz) by the outcome `Open`.
 
 ## Results by library
 
@@ -55,7 +56,7 @@ The following table lists the libraries in this project that have a rule pack.
 |---|---|---:|---:|---:|---:|
 | `next` | 16.4.5 | 0 | 7 | 1,013 | 1,343 |
 | `react` | 18.3.1, 19.3.1 | 0 | 870 | 32 | 0 |
-| `@tanstack/react-query` | 5.105.3 | 0 | 292 | 149 | 0 |
+| `@tanstack/react-query` | 5.105.3 | 0 | 287 | 148 | 0 |
 | `zustand` | 5.0.16 | 0 | 173 | 3 | 0 |
 | `zod` | 4.6.7 | 0 | 149 | 0 | 0 |
 | `react-router` | 8.5.1 | 0 | 24 | 9 | 0 |
@@ -68,7 +69,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `@testing-library/user-event` | 14.6.8 | 0 | 1 | 0 | 0 |
 | `vite` | 8.3.5 | 0 | 1 | 0 | 0 |
 | `tailwindcss` | 4.3.4 | 0 | 0 | 0 | 0 |
-| **Total** | | **0** | **1,533** | **1,228** | **1,345** |
+| **Total** | | **0** | **1,528** | **1,227** | **1,345** |
 
 <details>
 <summary>Results by rule (90 rules)</summary>
@@ -138,7 +139,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`TQ-QUERY-003`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/packages/react-query/src/useSuspenseQuery.ts#L73-L95) | 0 | 1 | 4 | 0 |
 | [`TQ-QUERY-005`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/packages/react-query/src/queryOptions.ts#L241-L252) | 0 | 22 | 5 | 0 |
 | [`TQ-QUERY-006`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/query-keys.md#L6-L13) | 0 | 23 | 17 | 0 |
-| [`TQ-QUERY-008`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/migrating-to-v5.md#L371-L377) | 0 | 5 | 4 | 0 |
+| [`TQ-QUERY-008`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/migrating-to-v5.md#L371-L377) | 0 | 0 | 3 | 0 |
 | [`TQ-QUERY-012`](https://github.com/TanStack/query/blob/40991b1632e48d50b43c0016fdf4253bd78bc62e/packages/query-core/src/queryObserver.ts#L203-L213) | 0 | 1 | 7 | 0 |
 | [`TQ-QUERY-013`](https://github.com/TanStack/query/blob/40991b1632e48d50b43c0016fdf4253bd78bc62e/packages/query-core/src/queryClient.ts#L91-L98) | 0 | 66 | 0 | 0 |
 | [`TQ-QUERY-014`](https://tanstack.com/query/latest/docs/framework/react/guides/migrating-to-v5) | 0 | 21 | 19 | 0 |
@@ -183,7 +184,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/ez-kit/ez-kit.git

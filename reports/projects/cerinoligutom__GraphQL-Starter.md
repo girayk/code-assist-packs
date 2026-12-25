@@ -1,13 +1,13 @@
 # cerinoligutom/GraphQL-Starter
 
-The scan reported 3 warnings. Nobody has reviewed the warnings yet.
+The scan reported no problems. 30 of the 197 checks stayed open.
 
 | | |
 |---|---|
 | Project | [cerinoligutom/GraphQL-Starter](https://github.com/cerinoligutom/GraphQL-Starter) |
 | Commit | [`ea30488`](https://github.com/cerinoligutom/GraphQL-Starter/tree/ea30488c2c0d5eff57907facb52cccecde37fbb4) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 119 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -16,9 +16,9 @@ Code Assist made 197 checks. A check is one rule applied to one place in the cod
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 3 | Code Assist found that the code breaks the rule |
+| Failed | 0 | Code Assist found that the code breaks the rule |
 | Passed | 164 | The code follows the rule |
-| Open | 27 | The source does not show enough to decide, so nothing is reported |
+| Open | 30 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 3 | The rule does not concern this place or the installed version |
 | **Total** | **197** | |
 
@@ -26,34 +26,18 @@ An open check is not a pass. There may or may not be a problem at that place.
 
 Every check is listed in [cerinoligutom__GraphQL-Starter.csv](cerinoligutom__GraphQL-Starter.csv). Some rows look the same, because a rule can make several checks on one line, for example one per argument.
 
-## Findings
-
-### 1. Warning: `PG-006`, 3 places
-
-| | |
-|---|---|
-| Rule | `PG-006` ([source](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698)) |
-| Severity | Warning |
-| Library | `pg` 8.23.1 |
-| Review | Not reviewed |
-
-**Problem.** Query text is sent verbatim, so interpolating runtime values into it bypasses parameter binding.
-
-**Fix.** Use parameters instead: client.query('SELECT * FROM t WHERE id = $1', [id]) or a { text, values } config object.
-
-**Locations.** Withheld, because this kind of warning can point to a security weakness. It does not prove one.
-
 ## Open checks
 
 The following table groups the open checks by the reason that Code Assist recorded. We did not test these reasons by hand.
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 27 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| **Total** | **27** | |
+| A value cannot be read with certainty | 28 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 2 | It is added in a way that the source does not show completely. |
+| **Total** | **30** | |
 
 <details>
-<summary>All 27 open checks</summary>
+<summary>All 30 open checks</summary>
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
@@ -62,8 +46,8 @@ The following table groups the open checks by the reason that Code Assist record
 | 3 | `APOLLO-026` | [src/graphql/index.ts:170](https://github.com/cerinoligutom/GraphQL-Starter/blob/ea30488c2c0d5eff57907facb52cccecde37fbb4/src/graphql/index.ts#L170) | Cannot verify @apollo/server/plugin/drainHttpServer#ApolloServerPluginDrainHttpServer httpServer |
 | 4 | `CORS-002` | [src/middlewares/cors.middleware.ts:21](https://github.com/cerinoligutom/GraphQL-Starter/blob/ea30488c2c0d5eff57907facb52cccecde37fbb4/src/middlewares/cors.middleware.ts#L21) | Cannot verify cors#default origin |
 | 5 | `EXPRESS-005` | [src/create-app.ts:41](https://github.com/cerinoligutom/GraphQL-Starter/blob/ea30488c2c0d5eff57907facb52cccecde37fbb4/src/create-app.ts#L41) | Unresolved condition argument of express#default |
-| 6 | `EXPRESS-022` | [src/modules/auth/routes/index.ts:15](https://github.com/cerinoligutom/GraphQL-Starter/blob/ea30488c2c0d5eff57907facb52cccecde37fbb4/src/modules/auth/routes/index.ts#L15) | Unresolved argument of express#default.Router |
-| 7 | `EXPRESS-022` | [src/modules/auth/routes/index.ts:17](https://github.com/cerinoligutom/GraphQL-Starter/blob/ea30488c2c0d5eff57907facb52cccecde37fbb4/src/modules/auth/routes/index.ts#L17) | Unresolved argument of express#default.Router |
+| 6 | `EXPRESS-022` | [src/modules/auth/routes/index.ts:15](https://github.com/cerinoligutom/GraphQL-Starter/blob/ea30488c2c0d5eff57907facb52cccecde37fbb4/src/modules/auth/routes/index.ts#L15) | A condition decides whether express#default.Router runs |
+| 7 | `EXPRESS-022` | [src/modules/auth/routes/index.ts:17](https://github.com/cerinoligutom/GraphQL-Starter/blob/ea30488c2c0d5eff57907facb52cccecde37fbb4/src/modules/auth/routes/index.ts#L17) | A condition decides whether express#default.Router runs |
 | 8 | `IOREDIS-009` | [src/redis/index.ts:12](https://github.com/cerinoligutom/GraphQL-Starter/blob/ea30488c2c0d5eff57907facb52cccecde37fbb4/src/redis/index.ts#L12) | Cannot verify ioredis#Redis protocol |
 | 9 | `IOREDIS-010` | [src/redis/index.ts:12](https://github.com/cerinoligutom/GraphQL-Starter/blob/ea30488c2c0d5eff57907facb52cccecde37fbb4/src/redis/index.ts#L12) | Cannot verify ioredis#Redis sentinels |
 | 10 | `IOREDIS-011` | [src/redis/index.ts:12](https://github.com/cerinoligutom/GraphQL-Starter/blob/ea30488c2c0d5eff57907facb52cccecde37fbb4/src/redis/index.ts#L12) | Cannot verify ioredis#Redis name |
@@ -73,17 +57,20 @@ The following table groups the open checks by the reason that Code Assist record
 | 14 | `PG-004` | [tests/integration/global-setup.ts:60](https://github.com/cerinoligutom/GraphQL-Starter/blob/ea30488c2c0d5eff57907facb52cccecde37fbb4/tests/integration/global-setup.ts#L60) | Unresolved condition argument of pg#default.Client |
 | 15 | `PG-004` | [tests/integration/setup.ts:16](https://github.com/cerinoligutom/GraphQL-Starter/blob/ea30488c2c0d5eff57907facb52cccecde37fbb4/tests/integration/setup.ts#L16) | Unresolved condition argument of pg#default.Client |
 | 16 | `PG-004` | [tests/integration/setup.ts:17](https://github.com/cerinoligutom/GraphQL-Starter/blob/ea30488c2c0d5eff57907facb52cccecde37fbb4/tests/integration/setup.ts#L17) | Unresolved condition argument of pg#default.Client |
-| 17 | `PG-008` | [tests/integration/global-setup.ts:60](https://github.com/cerinoligutom/GraphQL-Starter/blob/ea30488c2c0d5eff57907facb52cccecde37fbb4/tests/integration/global-setup.ts#L60) | Cannot verify pg#default.Client text |
-| 18 | `PG-008` | [tests/integration/setup.ts:16](https://github.com/cerinoligutom/GraphQL-Starter/blob/ea30488c2c0d5eff57907facb52cccecde37fbb4/tests/integration/setup.ts#L16) | Cannot verify pg#default.Client text |
-| 19 | `PG-008` | [tests/integration/setup.ts:17](https://github.com/cerinoligutom/GraphQL-Starter/blob/ea30488c2c0d5eff57907facb52cccecde37fbb4/tests/integration/setup.ts#L17) | Cannot verify pg#default.Client text |
-| 20 | `PG-010` | [tests/integration/global-setup.ts:60](https://github.com/cerinoligutom/GraphQL-Starter/blob/ea30488c2c0d5eff57907facb52cccecde37fbb4/tests/integration/global-setup.ts#L60) | Unresolved condition argument of pg#default.Client |
-| 21 | `PG-010` | [tests/integration/setup.ts:16](https://github.com/cerinoligutom/GraphQL-Starter/blob/ea30488c2c0d5eff57907facb52cccecde37fbb4/tests/integration/setup.ts#L16) | Unresolved condition argument of pg#default.Client |
-| 22 | `PG-010` | [tests/integration/setup.ts:17](https://github.com/cerinoligutom/GraphQL-Starter/blob/ea30488c2c0d5eff57907facb52cccecde37fbb4/tests/integration/setup.ts#L17) | Unresolved condition argument of pg#default.Client |
-| 23 | `PG-011` | [tests/integration/global-setup.ts:57](https://github.com/cerinoligutom/GraphQL-Starter/blob/ea30488c2c0d5eff57907facb52cccecde37fbb4/tests/integration/global-setup.ts#L57) | Cannot verify pg#default.Client sslnegotiation |
-| 24 | `PG-011` | [tests/integration/setup.ts:14](https://github.com/cerinoligutom/GraphQL-Starter/blob/ea30488c2c0d5eff57907facb52cccecde37fbb4/tests/integration/setup.ts#L14) | Cannot verify pg#default.Client sslnegotiation |
-| 25 | `PG-014` | [tests/integration/global-setup.ts:57](https://github.com/cerinoligutom/GraphQL-Starter/blob/ea30488c2c0d5eff57907facb52cccecde37fbb4/tests/integration/global-setup.ts#L57) | Cannot verify pg#default.Client ssl |
-| 26 | `PG-014` | [tests/integration/setup.ts:14](https://github.com/cerinoligutom/GraphQL-Starter/blob/ea30488c2c0d5eff57907facb52cccecde37fbb4/tests/integration/setup.ts#L14) | Cannot verify pg#default.Client ssl |
-| 27 | `VITEST-002` | [tests/integration/helpers/start-app.ts:18](https://github.com/cerinoligutom/GraphQL-Starter/blob/ea30488c2c0d5eff57907facb52cccecde37fbb4/tests/integration/helpers/start-app.ts#L18) | Unresolved argument of vitest#afterAll |
+| 17 | `PG-006` | [tests/integration/global-setup.ts:60](https://github.com/cerinoligutom/GraphQL-Starter/blob/ea30488c2c0d5eff57907facb52cccecde37fbb4/tests/integration/global-setup.ts#L60) | Unresolved argument of pg#default.Client |
+| 18 | `PG-006` | [tests/integration/setup.ts:16](https://github.com/cerinoligutom/GraphQL-Starter/blob/ea30488c2c0d5eff57907facb52cccecde37fbb4/tests/integration/setup.ts#L16) | Unresolved argument of pg#default.Client |
+| 19 | `PG-006` | [tests/integration/setup.ts:17](https://github.com/cerinoligutom/GraphQL-Starter/blob/ea30488c2c0d5eff57907facb52cccecde37fbb4/tests/integration/setup.ts#L17) | Unresolved argument of pg#default.Client |
+| 20 | `PG-008` | [tests/integration/global-setup.ts:60](https://github.com/cerinoligutom/GraphQL-Starter/blob/ea30488c2c0d5eff57907facb52cccecde37fbb4/tests/integration/global-setup.ts#L60) | Cannot verify pg#default.Client text |
+| 21 | `PG-008` | [tests/integration/setup.ts:16](https://github.com/cerinoligutom/GraphQL-Starter/blob/ea30488c2c0d5eff57907facb52cccecde37fbb4/tests/integration/setup.ts#L16) | Cannot verify pg#default.Client text |
+| 22 | `PG-008` | [tests/integration/setup.ts:17](https://github.com/cerinoligutom/GraphQL-Starter/blob/ea30488c2c0d5eff57907facb52cccecde37fbb4/tests/integration/setup.ts#L17) | Cannot verify pg#default.Client text |
+| 23 | `PG-010` | [tests/integration/global-setup.ts:60](https://github.com/cerinoligutom/GraphQL-Starter/blob/ea30488c2c0d5eff57907facb52cccecde37fbb4/tests/integration/global-setup.ts#L60) | Unresolved condition argument of pg#default.Client |
+| 24 | `PG-010` | [tests/integration/setup.ts:16](https://github.com/cerinoligutom/GraphQL-Starter/blob/ea30488c2c0d5eff57907facb52cccecde37fbb4/tests/integration/setup.ts#L16) | Unresolved condition argument of pg#default.Client |
+| 25 | `PG-010` | [tests/integration/setup.ts:17](https://github.com/cerinoligutom/GraphQL-Starter/blob/ea30488c2c0d5eff57907facb52cccecde37fbb4/tests/integration/setup.ts#L17) | Unresolved condition argument of pg#default.Client |
+| 26 | `PG-011` | [tests/integration/global-setup.ts:57](https://github.com/cerinoligutom/GraphQL-Starter/blob/ea30488c2c0d5eff57907facb52cccecde37fbb4/tests/integration/global-setup.ts#L57) | Cannot verify pg#default.Client sslnegotiation |
+| 27 | `PG-011` | [tests/integration/setup.ts:14](https://github.com/cerinoligutom/GraphQL-Starter/blob/ea30488c2c0d5eff57907facb52cccecde37fbb4/tests/integration/setup.ts#L14) | Cannot verify pg#default.Client sslnegotiation |
+| 28 | `PG-014` | [tests/integration/global-setup.ts:57](https://github.com/cerinoligutom/GraphQL-Starter/blob/ea30488c2c0d5eff57907facb52cccecde37fbb4/tests/integration/global-setup.ts#L57) | Cannot verify pg#default.Client ssl |
+| 29 | `PG-014` | [tests/integration/setup.ts:14](https://github.com/cerinoligutom/GraphQL-Starter/blob/ea30488c2c0d5eff57907facb52cccecde37fbb4/tests/integration/setup.ts#L14) | Cannot verify pg#default.Client ssl |
+| 30 | `VITEST-002` | [tests/integration/helpers/start-app.ts:18](https://github.com/cerinoligutom/GraphQL-Starter/blob/ea30488c2c0d5eff57907facb52cccecde37fbb4/tests/integration/helpers/start-app.ts#L18) | Unresolved argument of vitest#afterAll |
 
 </details>
 
@@ -94,7 +81,7 @@ The following table lists the libraries in this project that have a rule pack.
 | Library | Installed | Failed | Passed | Open | Not applicable |
 |---|---|---:|---:|---:|---:|
 | `kysely` | 0.29.10 | 0 | 46 | 0 | 0 |
-| `pg` | 8.23.1 | 3 | 14 | 13 | 0 |
+| `pg` | 8.23.1 | 0 | 14 | 16 | 0 |
 | `express` | 5.3.0 | 0 | 19 | 3 | 3 |
 | `zod` | 4.6.7 | 0 | 25 | 0 | 0 |
 | `@apollo/server` | 6.0.1 | 0 | 18 | 3 | 0 |
@@ -104,7 +91,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `ioredis` | 6.2.0 | 0 | 1 | 6 | 0 |
 | `cors` | 2.8.6 | 0 | 2 | 1 | 0 |
 | `cookie-parser` | 1.4.7 | 0 | 1 | 0 | 0 |
-| **Total** | | **3** | **164** | **27** | **3** |
+| **Total** | | **0** | **164** | **30** | **3** |
 
 <details>
 <summary>Results by rule (82 rules)</summary>
@@ -177,7 +164,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`PG-001`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L673-L675) | 0 | 3 | 0 | 0 |
 | [`PG-003`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/package.json#L72-L74) | 0 | 1 | 0 | 0 |
 | [`PG-004`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 0 | 3 | 0 |
-| [`PG-006`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 3 | 0 | 0 | 0 |
+| [`PG-006`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 0 | 3 | 0 |
 | [`PG-008`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/query.js#L152-L155) | 0 | 0 | 3 | 0 |
 | [`PG-009`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 3 | 0 | 0 |
 | [`PG-010`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/query.js#L160-L162) | 0 | 0 | 3 | 0 |
@@ -209,7 +196,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/cerinoligutom/GraphQL-Starter.git

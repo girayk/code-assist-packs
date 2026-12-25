@@ -4,7 +4,7 @@ library,rule,outcome,file,line,reason
 @aws-sdk/client-s3,AWS-S3-004,Open,packages/activestorage/lib/service/s3-service.ts,159,Cannot verify @aws-sdk/client-s3#GetObjectCommand Bucket
 @aws-sdk/client-s3,AWS-S3-004,Open,packages/activestorage/lib/service/s3-service.ts,174,Cannot verify @aws-sdk/client-s3#DeleteObjectCommand Bucket
 @aws-sdk/client-s3,AWS-S3-004,Open,packages/activestorage/lib/service/s3-service.ts,183,Cannot verify @aws-sdk/client-s3#ListObjectsV2Command Bucket
-@aws-sdk/client-s3,AWS-S3-004,Open,packages/activestorage/lib/service/s3-service.ts,191,Cannot verify @aws-sdk/client-s3#DeleteObjectsCommand Bucket
+@aws-sdk/client-s3,AWS-S3-004,Open,packages/activestorage/lib/service/s3-service.ts,191,A condition decides whether @aws-sdk/client-s3#DeleteObjectsCommand runs
 @aws-sdk/client-s3,AWS-S3-004,Open,packages/activestorage/lib/service/s3-service.ts,213,Cannot verify @aws-sdk/client-s3#HeadObjectCommand Bucket
 @aws-sdk/client-s3,AWS-S3-004,Open,packages/activestorage/lib/service/s3-service.ts,243,Cannot verify @aws-sdk/client-s3#PutObjectCommand Bucket
 @aws-sdk/client-s3,AWS-S3-004,Open,packages/activestorage/lib/service/s3-service.ts,413,Cannot verify @aws-sdk/client-s3#GetObjectCommand Bucket
@@ -66,6 +66,7 @@ mysql2,MYSQL2-003,Passed,packages/activerecord/test/support/test-setup-worker-db
 mysql2,MYSQL2-003,Open,packages/mysql2/lib/client.ts,1017,Cannot verify mysql2/promise#default.createConnection maxPreparedStatements
 mysql2,MYSQL2-003,Open,packages/mysql2/lib/client.ts,1019,Cannot verify mysql2#default.createConnection maxPreparedStatements
 mysql2,MYSQL2-003,Passed,packages/mysql2/test/client.trails.test.ts,802,
+mysql2,MYSQL2-004,Open,packages/activerecord/test/support/template-global-setup.ts,251,Unresolved argument of mysql2/promise#default.createConnection
 mysql2,MYSQL2-004,Passed,packages/activerecord/test/support/test-setup-worker-db.ts,93,
 mysql2,MYSQL2-006,Passed,packages/activerecord/test/support/template-global-setup.ts,251,
 mysql2,MYSQL2-006,Passed,packages/activerecord/test/support/template-global-setup.ts,255,
@@ -102,6 +103,8 @@ pg,PG-006,Passed,packages/activerecord/test/cases/support/pg-template.trails.tes
 pg,PG-006,Open,packages/activerecord/test/cases/tasks/database-tasks-initialize-database.trails.test.ts,14,Unresolved argument of pg#default.Client
 pg,PG-006,Passed,packages/activerecord/test/support/describe-if-pg.ts,30,
 pg,PG-006,Passed,packages/activerecord/test/support/describe-if-pg.ts,33,
+pg,PG-006,Open,packages/activerecord/test/support/template-global-setup.ts,169,Unresolved argument of pg#default.Client
+pg,PG-006,Open,packages/activerecord/test/support/template-global-setup.ts,191,Unresolved argument of pg#default.Client
 pg,PG-006,Passed,packages/activerecord/test/support/test-setup-worker-db.ts,52,
 pg,PG-008,Not applicable,packages/activerecord/test/cases/adapters/postgresql/bytea.test.ts,113,
 pg,PG-008,Not applicable,packages/activerecord/test/cases/adapters/postgresql/bytea.test.ts,114,
@@ -1178,6 +1181,3 @@ vitest,VITEST-007,Passed,packages/dotenv/package.json,1,
 vitest,VITEST-007,Passed,packages/omniauth/package.json,1,
 vitest,VITEST-007,Passed,packages/vitest-matchers/package.json,1,
 vitest,VITEST-008,Passed,packages/actionpack/test/action-controller/controller/rate-limiting.test.ts,116,
-mysql2,MYSQL2-004,Failed,,,location withheld
-pg,PG-006,Failed,,,location withheld
-pg,PG-006,Failed,,,location withheld

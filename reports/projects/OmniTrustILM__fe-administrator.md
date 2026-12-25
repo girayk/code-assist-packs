@@ -1,13 +1,13 @@
 # OmniTrustILM/fe-administrator
 
-The scan reported 120 warnings. Nobody has reviewed the warnings yet.
+The scan reported 120 warnings. The review confirmed all of them.
 
 | | |
 |---|---|
 | Project | [OmniTrustILM/fe-administrator](https://github.com/OmniTrustILM/fe-administrator) |
 | Commit | [`65228b1`](https://github.com/OmniTrustILM/fe-administrator/tree/65228b12ed0fa7677c53d4f73c8a3cd5f0ed4287) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 2,593 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -35,7 +35,7 @@ Every check is listed in [OmniTrustILM__fe-administrator.csv.gz](OmniTrustILM__f
 | Rule | `RXJS-011` ([source](https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/docs_app/content/guide/importing.md#L11-L30)) |
 | Severity | Warning |
 | Library | `rxjs` 7.8.2 |
-| Review | Not reviewed |
+| Review | Confirmed by a script: 119, Confirmed by reading the code: 1 |
 
 **Problem.** Since RxJS 7.2 the documented import site for pipeable operators is 'rxjs'; importing from 'rxjs/operators' is deprecated for almost all operators (only a few old operators such as merge/concat/zip/race/combineLatest/onErrorResumeNext/partition remain there) and the path is announced for removal in a future major. The module is still exported in 7.8.2, so the rule is advisory.
 
@@ -105,7 +105,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 183 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 169 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 14 | It is added in a way that the source does not show completely. |
 | **Total** | **183** | |
 
 <details>
@@ -113,13 +114,13 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `REACT-001` | [src/ducks/paged-list.spec.ts:24](https://github.com/OmniTrustILM/fe-administrator/blob/65228b12ed0fa7677c53d4f73c8a3cd5f0ed4287/src/ducks/paged-list.spec.ts#L24) | Unresolved argument of react#default.createElement |
-| 2 | `REACT-001` | [src/ducks/paged-list.spec.ts:27](https://github.com/OmniTrustILM/fe-administrator/blob/65228b12ed0fa7677c53d4f73c8a3cd5f0ed4287/src/ducks/paged-list.spec.ts#L27) | Unresolved argument of react#default.createElement |
-| 3 | `REACT-001` | [src/ducks/paged-list.spec.ts:51](https://github.com/OmniTrustILM/fe-administrator/blob/65228b12ed0fa7677c53d4f73c8a3cd5f0ed4287/src/ducks/paged-list.spec.ts#L51) | Unresolved argument of react#default.createElement |
+| 1 | `REACT-001` | [src/ducks/paged-list.spec.ts:24](https://github.com/OmniTrustILM/fe-administrator/blob/65228b12ed0fa7677c53d4f73c8a3cd5f0ed4287/src/ducks/paged-list.spec.ts#L24) | A condition decides whether react#default.createElement runs |
+| 2 | `REACT-001` | [src/ducks/paged-list.spec.ts:27](https://github.com/OmniTrustILM/fe-administrator/blob/65228b12ed0fa7677c53d4f73c8a3cd5f0ed4287/src/ducks/paged-list.spec.ts#L27) | A condition decides whether react#default.createElement runs |
+| 3 | `REACT-001` | [src/ducks/paged-list.spec.ts:51](https://github.com/OmniTrustILM/fe-administrator/blob/65228b12ed0fa7677c53d4f73c8a3cd5f0ed4287/src/ducks/paged-list.spec.ts#L51) | A condition decides whether react#default.createElement runs |
 | 4 | `REACT-001` | [src/utils/dashboard.spec.ts:188](https://github.com/OmniTrustILM/fe-administrator/blob/65228b12ed0fa7677c53d4f73c8a3cd5f0ed4287/src/utils/dashboard.spec.ts#L188) | Unresolved argument of react#createElement |
 | 5 | `REACT-001` | [src/utils/dashboard.spec.ts:232](https://github.com/OmniTrustILM/fe-administrator/blob/65228b12ed0fa7677c53d4f73c8a3cd5f0ed4287/src/utils/dashboard.spec.ts#L232) | Unresolved argument of react#createElement |
 | 6 | `REACT-001` | [src/utils/secret.spec.ts:35](https://github.com/OmniTrustILM/fe-administrator/blob/65228b12ed0fa7677c53d4f73c8a3cd5f0ed4287/src/utils/secret.spec.ts#L35) | Unresolved argument of react#createElement |
-| 7 | `REACT-002` | [src/components/Tooltip/index.tsx:69](https://github.com/OmniTrustILM/fe-administrator/blob/65228b12ed0fa7677c53d4f73c8a3cd5f0ed4287/src/components/Tooltip/index.tsx#L69) | Unresolved argument of react#cloneElement |
+| 7 | `REACT-002` | [src/components/Tooltip/index.tsx:69](https://github.com/OmniTrustILM/fe-administrator/blob/65228b12ed0fa7677c53d4f73c8a3cd5f0ed4287/src/components/Tooltip/index.tsx#L69) | A condition decides whether react#cloneElement runs |
 | 8 | `REACT-017` | [src/components/\_pages/approval-profiles/form/index.tsx:205](https://github.com/OmniTrustILM/fe-administrator/blob/65228b12ed0fa7677c53d4f73c8a3cd5f0ed4287/src/components/_pages/approval-profiles/form/index.tsx#L205) | Unresolved argument of react#useMemo |
 | 9 | `REACT-017` | [src/components/\_pages/time-quality-configurations/list/TimeQualityConfigurationsList.tsx:109](https://github.com/OmniTrustILM/fe-administrator/blob/65228b12ed0fa7677c53d4f73c8a3cd5f0ed4287/src/components/_pages/time-quality-configurations/list/TimeQualityConfigurationsList.tsx#L109) | Unresolved argument of react#useMemo |
 | 10 | `REACT-017` | [src/components/\_pages/tsp-profiles/list/TspProfilesList.tsx:154](https://github.com/OmniTrustILM/fe-administrator/blob/65228b12ed0fa7677c53d4f73c8a3cd5f0ed4287/src/components/_pages/tsp-profiles/list/TspProfilesList.tsx#L154) | Unresolved argument of react#useMemo |
@@ -143,8 +144,8 @@ The following table groups the open checks by the reason that Code Assist record
 | 28 | `REACT-018` | [src/components/\_pages/tsp-profiles/list/TspProfilesList.tsx:154](https://github.com/OmniTrustILM/fe-administrator/blob/65228b12ed0fa7677c53d4f73c8a3cd5f0ed4287/src/components/_pages/tsp-profiles/list/TspProfilesList.tsx#L154) | Unresolved argument of react#useMemo |
 | 29 | `REACT-018` | [src/components/\_pages/vault-profiles/list/index.tsx:141](https://github.com/OmniTrustILM/fe-administrator/blob/65228b12ed0fa7677c53d4f73c8a3cd5f0ed4287/src/components/_pages/vault-profiles/list/index.tsx#L141) | Unresolved argument of react#useCallback |
 | 30 | `REACT-018` | [src/components/\_pages/vaults/list/index.tsx:110](https://github.com/OmniTrustILM/fe-administrator/blob/65228b12ed0fa7677c53d4f73c8a3cd5f0ed4287/src/components/_pages/vaults/list/index.tsx#L110) | Unresolved argument of react#useCallback |
-| 31 | `REACT-DOM-003` | [src/components/ColumnDragHandle/index.tsx:174](https://github.com/OmniTrustILM/fe-administrator/blob/65228b12ed0fa7677c53d4f73c8a3cd5f0ed4287/src/components/ColumnDragHandle/index.tsx#L174) | Unresolved argument of react-dom#createPortal |
-| 32 | `REACT-DOM-003` | [src/components/DatePicker/index.tsx:350](https://github.com/OmniTrustILM/fe-administrator/blob/65228b12ed0fa7677c53d4f73c8a3cd5f0ed4287/src/components/DatePicker/index.tsx#L350) | Unresolved argument of react-dom#createPortal |
+| 31 | `REACT-DOM-003` | [src/components/ColumnDragHandle/index.tsx:174](https://github.com/OmniTrustILM/fe-administrator/blob/65228b12ed0fa7677c53d4f73c8a3cd5f0ed4287/src/components/ColumnDragHandle/index.tsx#L174) | A condition decides whether react-dom#createPortal runs |
+| 32 | `REACT-DOM-003` | [src/components/DatePicker/index.tsx:350](https://github.com/OmniTrustILM/fe-administrator/blob/65228b12ed0fa7677c53d4f73c8a3cd5f0ed4287/src/components/DatePicker/index.tsx#L350) | A condition decides whether react-dom#createPortal runs |
 | 33 | `REACT-DOM-003` | [src/components/Layout/ChristmasMode/index.tsx:129](https://github.com/OmniTrustILM/fe-administrator/blob/65228b12ed0fa7677c53d4f73c8a3cd5f0ed4287/src/components/Layout/ChristmasMode/index.tsx#L129) | Unresolved argument of react-dom#createPortal |
 | 34 | `RHF-005` | [src/components/Attributes/AttributeEditor/Attribute/AttributeFieldFileTestWrapper.tsx:35](https://github.com/OmniTrustILM/fe-administrator/blob/65228b12ed0fa7677c53d4f73c8a3cd5f0ed4287/src/components/Attributes/AttributeEditor/Attribute/AttributeFieldFileTestWrapper.tsx#L35) | Cannot verify react-hook-form#useForm mode |
 | 35 | `RHF-005` | [src/components/Attributes/AttributeEditor/Attribute/AttributeFieldSelectTestWrapper.tsx:33](https://github.com/OmniTrustILM/fe-administrator/blob/65228b12ed0fa7677c53d4f73c8a3cd5f0ed4287/src/components/Attributes/AttributeEditor/Attribute/AttributeFieldSelectTestWrapper.tsx#L33) | Cannot verify react-hook-form#useForm mode |
@@ -288,14 +289,14 @@ The following table groups the open checks by the reason that Code Assist record
 | 173 | `RTK-009` | [src/ducks/vault-profiles.ts:46](https://github.com/OmniTrustILM/fe-administrator/blob/65228b12ed0fa7677c53d4f73c8a3cd5f0ed4287/src/ducks/vault-profiles.ts#L46) | Cannot verify @reduxjs/toolkit#createSlice initialState |
 | 174 | `RTK-009` | [src/ducks/vaults.ts:43](https://github.com/OmniTrustILM/fe-administrator/blob/65228b12ed0fa7677c53d4f73c8a3cd5f0ed4287/src/ducks/vaults.ts#L43) | Cannot verify @reduxjs/toolkit#createSlice initialState |
 | 175 | `RTK-015` | [src/store.ts:18](https://github.com/OmniTrustILM/fe-administrator/blob/65228b12ed0fa7677c53d4f73c8a3cd5f0ed4287/src/store.ts#L18) | Cannot verify @reduxjs/toolkit#configureStore devTools |
-| 176 | `RXJS-008` | [src/ducks/authorities-epics.ts:82](https://github.com/OmniTrustILM/fe-administrator/blob/65228b12ed0fa7677c53d4f73c8a3cd5f0ed4287/src/ducks/authorities-epics.ts#L82) | Unresolved argument of rxjs#throwError |
-| 177 | `RXJS-008` | [src/ducks/authorities-epics.ts:100](https://github.com/OmniTrustILM/fe-administrator/blob/65228b12ed0fa7677c53d4f73c8a3cd5f0ed4287/src/ducks/authorities-epics.ts#L100) | Unresolved argument of rxjs#throwError |
-| 178 | `RXJS-008` | [src/ducks/customAttributes-epics.spec.ts:579](https://github.com/OmniTrustILM/fe-administrator/blob/65228b12ed0fa7677c53d4f73c8a3cd5f0ed4287/src/ducks/customAttributes-epics.spec.ts#L579) | Unresolved argument of rxjs#throwError |
-| 179 | `RXJS-008` | [src/ducks/customAttributes-epics.spec.ts:580](https://github.com/OmniTrustILM/fe-administrator/blob/65228b12ed0fa7677c53d4f73c8a3cd5f0ed4287/src/ducks/customAttributes-epics.spec.ts#L580) | Unresolved argument of rxjs#throwError |
-| 180 | `RXJS-008` | [src/ducks/customAttributes-epics.spec.ts:711](https://github.com/OmniTrustILM/fe-administrator/blob/65228b12ed0fa7677c53d4f73c8a3cd5f0ed4287/src/ducks/customAttributes-epics.spec.ts#L711) | Unresolved argument of rxjs#throwError |
-| 181 | `RXJS-008` | [src/ducks/customAttributes-epics.spec.ts:712](https://github.com/OmniTrustILM/fe-administrator/blob/65228b12ed0fa7677c53d4f73c8a3cd5f0ed4287/src/ducks/customAttributes-epics.spec.ts#L712) | Unresolved argument of rxjs#throwError |
-| 182 | `RXJS-008` | [src/ducks/discoveries-epics.ts:122](https://github.com/OmniTrustILM/fe-administrator/blob/65228b12ed0fa7677c53d4f73c8a3cd5f0ed4287/src/ducks/discoveries-epics.ts#L122) | Unresolved argument of rxjs#throwError |
-| 183 | `RXJS-008` | [src/ducks/tokens-epics.ts:106](https://github.com/OmniTrustILM/fe-administrator/blob/65228b12ed0fa7677c53d4f73c8a3cd5f0ed4287/src/ducks/tokens-epics.ts#L106) | Unresolved argument of rxjs#throwError |
+| 176 | `RXJS-008` | [src/ducks/authorities-epics.ts:82](https://github.com/OmniTrustILM/fe-administrator/blob/65228b12ed0fa7677c53d4f73c8a3cd5f0ed4287/src/ducks/authorities-epics.ts#L82) | A condition decides whether rxjs#throwError runs |
+| 177 | `RXJS-008` | [src/ducks/authorities-epics.ts:100](https://github.com/OmniTrustILM/fe-administrator/blob/65228b12ed0fa7677c53d4f73c8a3cd5f0ed4287/src/ducks/authorities-epics.ts#L100) | A condition decides whether rxjs#throwError runs |
+| 178 | `RXJS-008` | [src/ducks/customAttributes-epics.spec.ts:579](https://github.com/OmniTrustILM/fe-administrator/blob/65228b12ed0fa7677c53d4f73c8a3cd5f0ed4287/src/ducks/customAttributes-epics.spec.ts#L579) | A condition decides whether rxjs#throwError runs |
+| 179 | `RXJS-008` | [src/ducks/customAttributes-epics.spec.ts:580](https://github.com/OmniTrustILM/fe-administrator/blob/65228b12ed0fa7677c53d4f73c8a3cd5f0ed4287/src/ducks/customAttributes-epics.spec.ts#L580) | A condition decides whether rxjs#throwError runs |
+| 180 | `RXJS-008` | [src/ducks/customAttributes-epics.spec.ts:711](https://github.com/OmniTrustILM/fe-administrator/blob/65228b12ed0fa7677c53d4f73c8a3cd5f0ed4287/src/ducks/customAttributes-epics.spec.ts#L711) | A condition decides whether rxjs#throwError runs |
+| 181 | `RXJS-008` | [src/ducks/customAttributes-epics.spec.ts:712](https://github.com/OmniTrustILM/fe-administrator/blob/65228b12ed0fa7677c53d4f73c8a3cd5f0ed4287/src/ducks/customAttributes-epics.spec.ts#L712) | A condition decides whether rxjs#throwError runs |
+| 182 | `RXJS-008` | [src/ducks/discoveries-epics.ts:122](https://github.com/OmniTrustILM/fe-administrator/blob/65228b12ed0fa7677c53d4f73c8a3cd5f0ed4287/src/ducks/discoveries-epics.ts#L122) | A condition decides whether rxjs#throwError runs |
+| 183 | `RXJS-008` | [src/ducks/tokens-epics.ts:106](https://github.com/OmniTrustILM/fe-administrator/blob/65228b12ed0fa7677c53d4f73c8a3cd5f0ed4287/src/ducks/tokens-epics.ts#L106) | A condition decides whether rxjs#throwError runs |
 
 </details>
 
@@ -386,7 +387,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/OmniTrustILM/fe-administrator.git

@@ -6,8 +6,8 @@ The scan reported no problems. 25 of the 296 checks stayed open.
 |---|---|
 | Project | [ahmedsaturki/ORBIT-MARKETING-OS](https://github.com/ahmedsaturki/ORBIT-MARKETING-OS) |
 | Commit | [`298c762`](https://github.com/ahmedsaturki/ORBIT-MARKETING-OS/tree/298c7627b7a7e29422dc02d6b5db2fae886f23d4) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 255 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -17,9 +17,9 @@ Code Assist made 296 checks. A check is one rule applied to one place in the cod
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
-| Passed | 124 | The code follows the rule |
+| Passed | 123 | The code follows the rule |
 | Open | 25 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 147 | The rule does not concern this place or the installed version |
+| Not applicable | 148 | The rule does not concern this place or the installed version |
 | **Total** | **296** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
@@ -32,10 +32,11 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 13 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 12 | It is added in a way that the source does not show completely. |
 | The rendered output cannot be read | 4 | It comes from other components or from a condition. |
 | An export or result cannot be read | 4 | Another function builds it. |
 | The call cannot be followed | 4 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
+| A value cannot be read with certainty | 1 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | **Total** | **25** | |
 
 <details>
@@ -43,18 +44,18 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `EXPRESS-001` | [server.ts:558](https://github.com/ahmedsaturki/ORBIT-MARKETING-OS/blob/298c7627b7a7e29422dc02d6b5db2fae886f23d4/server.ts#L558) | Unresolved argument of express#default.static |
-| 2 | `EXPRESS-005` | [server.ts:558](https://github.com/ahmedsaturki/ORBIT-MARKETING-OS/blob/298c7627b7a7e29422dc02d6b5db2fae886f23d4/server.ts#L558) | Unresolved argument of express#default |
-| 3 | `EXPRESS-007` | [server.ts:298](https://github.com/ahmedsaturki/ORBIT-MARKETING-OS/blob/298c7627b7a7e29422dc02d6b5db2fae886f23d4/server.ts#L298) | Unresolved argument of express#default |
-| 4 | `EXPRESS-007` | [server.ts:315](https://github.com/ahmedsaturki/ORBIT-MARKETING-OS/blob/298c7627b7a7e29422dc02d6b5db2fae886f23d4/server.ts#L315) | Unresolved argument of express#default |
-| 5 | `EXPRESS-007` | [server.ts:325](https://github.com/ahmedsaturki/ORBIT-MARKETING-OS/blob/298c7627b7a7e29422dc02d6b5db2fae886f23d4/server.ts#L325) | Unresolved argument of express#default |
-| 6 | `EXPRESS-007` | [server.ts:430](https://github.com/ahmedsaturki/ORBIT-MARKETING-OS/blob/298c7627b7a7e29422dc02d6b5db2fae886f23d4/server.ts#L430) | Unresolved argument of express#default |
-| 7 | `EXPRESS-007` | [server.ts:562](https://github.com/ahmedsaturki/ORBIT-MARKETING-OS/blob/298c7627b7a7e29422dc02d6b5db2fae886f23d4/server.ts#L562) | Unresolved argument of express#default |
-| 8 | `EXPRESS-014` | [server.ts:560](https://github.com/ahmedsaturki/ORBIT-MARKETING-OS/blob/298c7627b7a7e29422dc02d6b5db2fae886f23d4/server.ts#L560) | Unresolved argument of express#default |
-| 9 | `EXPRESS-019` | [server.ts:558](https://github.com/ahmedsaturki/ORBIT-MARKETING-OS/blob/298c7627b7a7e29422dc02d6b5db2fae886f23d4/server.ts#L558) | Cannot verify express#default.static setHeaders |
-| 10 | `EXPRESS-021` | [server.ts:560](https://github.com/ahmedsaturki/ORBIT-MARKETING-OS/blob/298c7627b7a7e29422dc02d6b5db2fae886f23d4/server.ts#L560) | Unresolved argument of express#default |
-| 11 | `EXPRESS-022` | [server.ts:559](https://github.com/ahmedsaturki/ORBIT-MARKETING-OS/blob/298c7627b7a7e29422dc02d6b5db2fae886f23d4/server.ts#L559) | Unresolved argument of express#default |
-| 12 | `EXPRESS-022` | [server.ts:570](https://github.com/ahmedsaturki/ORBIT-MARKETING-OS/blob/298c7627b7a7e29422dc02d6b5db2fae886f23d4/server.ts#L570) | Unresolved argument of express#default |
+| 1 | `EXPRESS-001` | [server.ts:558](https://github.com/ahmedsaturki/ORBIT-MARKETING-OS/blob/298c7627b7a7e29422dc02d6b5db2fae886f23d4/server.ts#L558) | A condition decides whether express#default.static runs |
+| 2 | `EXPRESS-005` | [server.ts:558](https://github.com/ahmedsaturki/ORBIT-MARKETING-OS/blob/298c7627b7a7e29422dc02d6b5db2fae886f23d4/server.ts#L558) | A condition decides whether express#default runs |
+| 3 | `EXPRESS-007` | [server.ts:298](https://github.com/ahmedsaturki/ORBIT-MARKETING-OS/blob/298c7627b7a7e29422dc02d6b5db2fae886f23d4/server.ts#L298) | A condition decides whether express#default runs |
+| 4 | `EXPRESS-007` | [server.ts:315](https://github.com/ahmedsaturki/ORBIT-MARKETING-OS/blob/298c7627b7a7e29422dc02d6b5db2fae886f23d4/server.ts#L315) | A condition decides whether express#default runs |
+| 5 | `EXPRESS-007` | [server.ts:325](https://github.com/ahmedsaturki/ORBIT-MARKETING-OS/blob/298c7627b7a7e29422dc02d6b5db2fae886f23d4/server.ts#L325) | A condition decides whether express#default runs |
+| 6 | `EXPRESS-007` | [server.ts:430](https://github.com/ahmedsaturki/ORBIT-MARKETING-OS/blob/298c7627b7a7e29422dc02d6b5db2fae886f23d4/server.ts#L430) | A condition decides whether express#default runs |
+| 7 | `EXPRESS-007` | [server.ts:562](https://github.com/ahmedsaturki/ORBIT-MARKETING-OS/blob/298c7627b7a7e29422dc02d6b5db2fae886f23d4/server.ts#L562) | A condition decides whether express#default runs |
+| 8 | `EXPRESS-014` | [server.ts:560](https://github.com/ahmedsaturki/ORBIT-MARKETING-OS/blob/298c7627b7a7e29422dc02d6b5db2fae886f23d4/server.ts#L560) | A condition decides whether express#default runs |
+| 9 | `EXPRESS-019` | [server.ts:558](https://github.com/ahmedsaturki/ORBIT-MARKETING-OS/blob/298c7627b7a7e29422dc02d6b5db2fae886f23d4/server.ts#L558) | A condition decides whether express#default.static runs |
+| 10 | `EXPRESS-021` | [server.ts:560](https://github.com/ahmedsaturki/ORBIT-MARKETING-OS/blob/298c7627b7a7e29422dc02d6b5db2fae886f23d4/server.ts#L560) | A condition decides whether express#default runs |
+| 11 | `EXPRESS-022` | [server.ts:559](https://github.com/ahmedsaturki/ORBIT-MARKETING-OS/blob/298c7627b7a7e29422dc02d6b5db2fae886f23d4/server.ts#L559) | A condition decides whether express#default runs |
+| 12 | `EXPRESS-022` | [server.ts:570](https://github.com/ahmedsaturki/ORBIT-MARKETING-OS/blob/298c7627b7a7e29422dc02d6b5db2fae886f23d4/server.ts#L570) | A condition decides whether express#default runs |
 | 13 | `NEXT-FETCH-001` | [packages/web/src/app/page.tsx:1](https://github.com/ahmedsaturki/ORBIT-MARKETING-OS/blob/298c7627b7a7e29422dc02d6b5db2fae886f23d4/packages/web/src/app/page.tsx#L1) | Unresolved nested view calls |
 | 14 | `NEXT-FETCH-001` | [packages/web/src/app/pricing/page.tsx:1](https://github.com/ahmedsaturki/ORBIT-MARKETING-OS/blob/298c7627b7a7e29422dc02d6b5db2fae886f23d4/packages/web/src/app/pricing/page.tsx#L1) | Unresolved nested view calls |
 | 15 | `NEXT-HANDLER-001` | [packages/web/src/app/api/health.json/route.ts:9](https://github.com/ahmedsaturki/ORBIT-MARKETING-OS/blob/298c7627b7a7e29422dc02d6b5db2fae886f23d4/packages/web/src/app/api/health.json/route.ts#L9) | Unresolved result for GET |
@@ -80,11 +81,11 @@ The following table lists the libraries in this project that have a rule pack.
 | `next` | 16.3.6 | 0 | 51 | 13 | 145 |
 | `react` | 19.2.8 | 0 | 40 | 0 | 0 |
 | `express` | 5.2.1 | 0 | 21 | 12 | 1 |
-| `@vitejs/plugin-react` | 6.1.1 | 0 | 6 | 0 | 1 |
+| `@vitejs/plugin-react` | 6.1.1 | 0 | 5 | 0 | 2 |
 | `vitest` | 5.0.1 | 0 | 4 | 0 | 0 |
 | `react-dom` | 19.2.8 | 0 | 1 | 0 | 0 |
 | `vite` | 8.3.0 | 0 | 1 | 0 | 0 |
-| **Total** | | **0** | **124** | **25** | **147** |
+| **Total** | | **0** | **123** | **25** | **148** |
 
 <details>
 <summary>Results by rule (48 rules)</summary>
@@ -134,7 +135,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`VITE-REACT-002`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L117-L119) | 0 | 1 | 0 | 0 |
 | [`VITE-REACT-003`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L500-L501) | 0 | 1 | 0 | 0 |
 | [`VITE-REACT-004`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L233-L234) | 0 | 1 | 0 | 0 |
-| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 1 | 0 | 0 |
+| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 0 | 0 | 1 |
 | [`VITE-REACT-006`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L353-L361) | 0 | 1 | 0 | 0 |
 | [`VITE-REACT-007`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L118-L146) | 0 | 0 | 0 | 1 |
 | [`VITEST-002`](https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/packages/vitest/src/runtime/runner/hooks.ts#L74-L203) | 0 | 3 | 0 | 0 |
@@ -155,7 +156,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/ahmedsaturki/ORBIT-MARKETING-OS.git

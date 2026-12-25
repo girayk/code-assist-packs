@@ -6,8 +6,8 @@ The scan reported no problems. 16 of the 295 checks stayed open.
 |---|---|
 | Project | [mechane-ai/mechane](https://github.com/mechane-ai/mechane) |
 | Commit | [`d61cd77`](https://github.com/mechane-ai/mechane/tree/d61cd77dc30a84ea7430331eb69759e1bc4972f0) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 2,250 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 16 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 15 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 1 | It is added in a way that the source does not show completely. |
 | **Total** | **16** | |
 
 <details>
@@ -45,7 +46,7 @@ The following table groups the open checks by the reason that Code Assist record
 | 3 | `ANTHROPIC-008` | [workspaces/core/packages/node/smoke/src/managed-agents/recover-worker-effect.ts:96](https://github.com/mechane-ai/mechane/blob/d61cd77dc30a84ea7430331eb69759e1bc4972f0/workspaces/core/packages/node/smoke/src/managed-agents/recover-worker-effect.ts#L96) | Cannot verify @anthropic-ai/sdk/tools/agent-toolset/node#betaAgentToolset20260401 unrestrictedPaths |
 | 4 | `ANTHROPIC-008` | [workspaces/core/packages/node/smoke/src/managed-agents/scoped-worker-delivers-tool-result.ts:126](https://github.com/mechane-ai/mechane/blob/d61cd77dc30a84ea7430331eb69759e1bc4972f0/workspaces/core/packages/node/smoke/src/managed-agents/scoped-worker-delivers-tool-result.ts#L126) | Cannot verify @anthropic-ai/sdk/tools/agent-toolset/node#betaAgentToolset20260401 unrestrictedPaths |
 | 5 | `JOSE-005` | [workspaces/core/packages/worker/server/src/oidc/verification.ts:88](https://github.com/mechane-ai/mechane/blob/d61cd77dc30a84ea7430331eb69759e1bc4972f0/workspaces/core/packages/worker/server/src/oidc/verification.ts#L88) | Unresolved argument of jose#decodeJwt |
-| 6 | `JOSE-006` | [workspaces/core/packages/worker/server/src/oidc/verification.ts:71](https://github.com/mechane-ai/mechane/blob/d61cd77dc30a84ea7430331eb69759e1bc4972f0/workspaces/core/packages/worker/server/src/oidc/verification.ts#L71) | Cannot verify jose#createLocalJWKSet keys |
+| 6 | `JOSE-006` | [workspaces/core/packages/worker/server/src/oidc/verification.ts:71](https://github.com/mechane-ai/mechane/blob/d61cd77dc30a84ea7430331eb69759e1bc4972f0/workspaces/core/packages/worker/server/src/oidc/verification.ts#L71) | A condition decides whether jose#createLocalJWKSet runs |
 | 7 | `JOSE-006` | [workspaces/core/packages/worker/server/src/oidc/verification.ts:80](https://github.com/mechane-ai/mechane/blob/d61cd77dc30a84ea7430331eb69759e1bc4972f0/workspaces/core/packages/worker/server/src/oidc/verification.ts#L80) | Cannot verify jose#createLocalJWKSet keys |
 | 8 | `REACT-013` | [workspaces/core/packages/browser/console/src/reads.ts:68](https://github.com/mechane-ai/mechane/blob/d61cd77dc30a84ea7430331eb69759e1bc4972f0/workspaces/core/packages/browser/console/src/reads.ts#L68) | Unresolved argument of react#useSyncExternalStore |
 | 9 | `REACT-013` | [workspaces/core/packages/browser/console/src/reads.ts:74](https://github.com/mechane-ai/mechane/blob/d61cd77dc30a84ea7430331eb69759e1bc4972f0/workspaces/core/packages/browser/console/src/reads.ts#L74) | Unresolved argument of react#useSyncExternalStore |
@@ -143,7 +144,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/mechane-ai/mechane.git

@@ -6,8 +6,8 @@ The scan reported no problems. 179 of the 1,428 checks stayed open.
 |---|---|
 | Project | [Twisuki/resumic](https://github.com/Twisuki/resumic) |
 | Commit | [`d62ef2e`](https://github.com/Twisuki/resumic/tree/d62ef2e9e405eee681d12cd1efe276912d737288) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 263 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -33,10 +33,10 @@ The following table groups the open checks by the reason that Code Assist record
 | Cause | Checks | Explanation |
 |---|---:|---|
 | No separate reason recorded | 84 | Usually a project-wide gap, listed below, keeps these checks open. |
-| An export or result cannot be read | 46 | Another function builds it. |
+| An export or result cannot be read | 28 | Another function builds it. |
 | The call cannot be followed | 28 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
+| A configuration value cannot be read | 25 | For example, a function builds the configuration. |
 | A value cannot be read with certainty | 14 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| A configuration value cannot be read | 7 | For example, a function builds the configuration. |
 | **Total** | **179** | |
 
 The scan also recorded these project-wide gaps:
@@ -198,24 +198,24 @@ The scan also recorded these project-wide gaps:
 | 148 | `NEXT-RSC-001` | [src/server/service/index.ts:1](https://github.com/Twisuki/resumic/blob/d62ef2e9e405eee681d12cd1efe276912d737288/src/server/service/index.ts#L1) | - |
 | 149 | `NEXT-RSC-001` | [src/server/service/resume.ts:1](https://github.com/Twisuki/resumic/blob/d62ef2e9e405eee681d12cd1efe276912d737288/src/server/service/resume.ts#L1) | - |
 | 150 | `NEXT-RSC-001` | [src/shared/error-code.ts:1](https://github.com/Twisuki/resumic/blob/d62ef2e9e405eee681d12cd1efe276912d737288/src/shared/error-code.ts#L1) | - |
-| 151 | `NEXT-RUNTIME-002` | [src/app/(main)/page.tsx:1](https://github.com/Twisuki/resumic/blob/d62ef2e9e405eee681d12cd1efe276912d737288/src/app/%28main%29/page.tsx#L1) | Unresolved file contract |
-| 152 | `NEXT-RUNTIME-002` | [src/app/api/ai/\[...path\]/route.ts:1](https://github.com/Twisuki/resumic/blob/d62ef2e9e405eee681d12cd1efe276912d737288/src/app/api/ai/%5B...path%5D/route.ts#L1) | Unresolved file contract |
-| 153 | `NEXT-RUNTIME-002` | [src/app/api/ai/config/\[id\]/route.ts:1](https://github.com/Twisuki/resumic/blob/d62ef2e9e405eee681d12cd1efe276912d737288/src/app/api/ai/config/%5Bid%5D/route.ts#L1) | Unresolved file contract |
-| 154 | `NEXT-RUNTIME-002` | [src/app/api/ai/config/route.ts:1](https://github.com/Twisuki/resumic/blob/d62ef2e9e405eee681d12cd1efe276912d737288/src/app/api/ai/config/route.ts#L1) | Unresolved file contract |
-| 155 | `NEXT-RUNTIME-002` | [src/app/api/auth/github/callback/route.ts:1](https://github.com/Twisuki/resumic/blob/d62ef2e9e405eee681d12cd1efe276912d737288/src/app/api/auth/github/callback/route.ts#L1) | Unresolved file contract |
-| 156 | `NEXT-RUNTIME-002` | [src/app/api/auth/github/route.ts:1](https://github.com/Twisuki/resumic/blob/d62ef2e9e405eee681d12cd1efe276912d737288/src/app/api/auth/github/route.ts#L1) | Unresolved file contract |
-| 157 | `NEXT-RUNTIME-002` | [src/app/api/auth/logout/route.ts:1](https://github.com/Twisuki/resumic/blob/d62ef2e9e405eee681d12cd1efe276912d737288/src/app/api/auth/logout/route.ts#L1) | Unresolved file contract |
-| 158 | `NEXT-RUNTIME-002` | [src/app/api/auth/route.ts:1](https://github.com/Twisuki/resumic/blob/d62ef2e9e405eee681d12cd1efe276912d737288/src/app/api/auth/route.ts#L1) | Unresolved file contract |
-| 159 | `NEXT-RUNTIME-002` | [src/app/api/avatar/\[id\]/route.ts:1](https://github.com/Twisuki/resumic/blob/d62ef2e9e405eee681d12cd1efe276912d737288/src/app/api/avatar/%5Bid%5D/route.ts#L1) | Unresolved file contract |
-| 160 | `NEXT-RUNTIME-002` | [src/app/api/avatar/route.ts:1](https://github.com/Twisuki/resumic/blob/d62ef2e9e405eee681d12cd1efe276912d737288/src/app/api/avatar/route.ts#L1) | Unresolved file contract |
-| 161 | `NEXT-RUNTIME-002` | [src/app/api/health/route.ts:1](https://github.com/Twisuki/resumic/blob/d62ef2e9e405eee681d12cd1efe276912d737288/src/app/api/health/route.ts#L1) | Unresolved file contract |
-| 162 | `NEXT-RUNTIME-002` | [src/app/api/resume/\[id\]/route.ts:1](https://github.com/Twisuki/resumic/blob/d62ef2e9e405eee681d12cd1efe276912d737288/src/app/api/resume/%5Bid%5D/route.ts#L1) | Unresolved file contract |
-| 163 | `NEXT-RUNTIME-002` | [src/app/api/resume/route.ts:1](https://github.com/Twisuki/resumic/blob/d62ef2e9e405eee681d12cd1efe276912d737288/src/app/api/resume/route.ts#L1) | Unresolved file contract |
-| 164 | `NEXT-RUNTIME-002` | [src/app/api/route.ts:1](https://github.com/Twisuki/resumic/blob/d62ef2e9e405eee681d12cd1efe276912d737288/src/app/api/route.ts#L1) | Unresolved file contract |
-| 165 | `NEXT-RUNTIME-002` | [src/app/layout.tsx:1](https://github.com/Twisuki/resumic/blob/d62ef2e9e405eee681d12cd1efe276912d737288/src/app/layout.tsx#L1) | Unresolved file contract |
-| 166 | `NEXT-RUNTIME-002` | [src/app/me/page.tsx:1](https://github.com/Twisuki/resumic/blob/d62ef2e9e405eee681d12cd1efe276912d737288/src/app/me/page.tsx#L1) | Unresolved file contract |
-| 167 | `NEXT-RUNTIME-002` | [src/app/print/\[id\]/page.tsx:1](https://github.com/Twisuki/resumic/blob/d62ef2e9e405eee681d12cd1efe276912d737288/src/app/print/%5Bid%5D/page.tsx#L1) | Unresolved file contract |
-| 168 | `NEXT-RUNTIME-002` | [src/app/twis/page.tsx:1](https://github.com/Twisuki/resumic/blob/d62ef2e9e405eee681d12cd1efe276912d737288/src/app/twis/page.tsx#L1) | Unresolved file contract |
+| 151 | `NEXT-RUNTIME-002` | [src/app/(main)/page.tsx:1](https://github.com/Twisuki/resumic/blob/d62ef2e9e405eee681d12cd1efe276912d737288/src/app/%28main%29/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 152 | `NEXT-RUNTIME-002` | [src/app/api/ai/\[...path\]/route.ts:1](https://github.com/Twisuki/resumic/blob/d62ef2e9e405eee681d12cd1efe276912d737288/src/app/api/ai/%5B...path%5D/route.ts#L1) | Unresolved configuration field cacheComponents |
+| 153 | `NEXT-RUNTIME-002` | [src/app/api/ai/config/\[id\]/route.ts:1](https://github.com/Twisuki/resumic/blob/d62ef2e9e405eee681d12cd1efe276912d737288/src/app/api/ai/config/%5Bid%5D/route.ts#L1) | Unresolved configuration field cacheComponents |
+| 154 | `NEXT-RUNTIME-002` | [src/app/api/ai/config/route.ts:1](https://github.com/Twisuki/resumic/blob/d62ef2e9e405eee681d12cd1efe276912d737288/src/app/api/ai/config/route.ts#L1) | Unresolved configuration field cacheComponents |
+| 155 | `NEXT-RUNTIME-002` | [src/app/api/auth/github/callback/route.ts:1](https://github.com/Twisuki/resumic/blob/d62ef2e9e405eee681d12cd1efe276912d737288/src/app/api/auth/github/callback/route.ts#L1) | Unresolved configuration field cacheComponents |
+| 156 | `NEXT-RUNTIME-002` | [src/app/api/auth/github/route.ts:1](https://github.com/Twisuki/resumic/blob/d62ef2e9e405eee681d12cd1efe276912d737288/src/app/api/auth/github/route.ts#L1) | Unresolved configuration field cacheComponents |
+| 157 | `NEXT-RUNTIME-002` | [src/app/api/auth/logout/route.ts:1](https://github.com/Twisuki/resumic/blob/d62ef2e9e405eee681d12cd1efe276912d737288/src/app/api/auth/logout/route.ts#L1) | Unresolved configuration field cacheComponents |
+| 158 | `NEXT-RUNTIME-002` | [src/app/api/auth/route.ts:1](https://github.com/Twisuki/resumic/blob/d62ef2e9e405eee681d12cd1efe276912d737288/src/app/api/auth/route.ts#L1) | Unresolved configuration field cacheComponents |
+| 159 | `NEXT-RUNTIME-002` | [src/app/api/avatar/\[id\]/route.ts:1](https://github.com/Twisuki/resumic/blob/d62ef2e9e405eee681d12cd1efe276912d737288/src/app/api/avatar/%5Bid%5D/route.ts#L1) | Unresolved configuration field cacheComponents |
+| 160 | `NEXT-RUNTIME-002` | [src/app/api/avatar/route.ts:1](https://github.com/Twisuki/resumic/blob/d62ef2e9e405eee681d12cd1efe276912d737288/src/app/api/avatar/route.ts#L1) | Unresolved configuration field cacheComponents |
+| 161 | `NEXT-RUNTIME-002` | [src/app/api/health/route.ts:1](https://github.com/Twisuki/resumic/blob/d62ef2e9e405eee681d12cd1efe276912d737288/src/app/api/health/route.ts#L1) | Unresolved configuration field cacheComponents |
+| 162 | `NEXT-RUNTIME-002` | [src/app/api/resume/\[id\]/route.ts:1](https://github.com/Twisuki/resumic/blob/d62ef2e9e405eee681d12cd1efe276912d737288/src/app/api/resume/%5Bid%5D/route.ts#L1) | Unresolved configuration field cacheComponents |
+| 163 | `NEXT-RUNTIME-002` | [src/app/api/resume/route.ts:1](https://github.com/Twisuki/resumic/blob/d62ef2e9e405eee681d12cd1efe276912d737288/src/app/api/resume/route.ts#L1) | Unresolved configuration field cacheComponents |
+| 164 | `NEXT-RUNTIME-002` | [src/app/api/route.ts:1](https://github.com/Twisuki/resumic/blob/d62ef2e9e405eee681d12cd1efe276912d737288/src/app/api/route.ts#L1) | Unresolved configuration field cacheComponents |
+| 165 | `NEXT-RUNTIME-002` | [src/app/layout.tsx:1](https://github.com/Twisuki/resumic/blob/d62ef2e9e405eee681d12cd1efe276912d737288/src/app/layout.tsx#L1) | Unresolved configuration field cacheComponents |
+| 166 | `NEXT-RUNTIME-002` | [src/app/me/page.tsx:1](https://github.com/Twisuki/resumic/blob/d62ef2e9e405eee681d12cd1efe276912d737288/src/app/me/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 167 | `NEXT-RUNTIME-002` | [src/app/print/\[id\]/page.tsx:1](https://github.com/Twisuki/resumic/blob/d62ef2e9e405eee681d12cd1efe276912d737288/src/app/print/%5Bid%5D/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 168 | `NEXT-RUNTIME-002` | [src/app/twis/page.tsx:1](https://github.com/Twisuki/resumic/blob/d62ef2e9e405eee681d12cd1efe276912d737288/src/app/twis/page.tsx#L1) | Unresolved configuration field cacheComponents |
 | 169 | `NEXT-SCRIPT-001` | [src/app/twis/page.tsx:1](https://github.com/Twisuki/resumic/blob/d62ef2e9e405eee681d12cd1efe276912d737288/src/app/twis/page.tsx#L1) | - |
 | 170 | `NEXT-TARGET-001` | [next.config.ts:1](https://github.com/Twisuki/resumic/blob/d62ef2e9e405eee681d12cd1efe276912d737288/next.config.ts#L1) | Unresolved configuration field target |
 | 171 | `NEXT-WORKSPACE-001` | [next.config.ts:1](https://github.com/Twisuki/resumic/blob/d62ef2e9e405eee681d12cd1efe276912d737288/next.config.ts#L1) | Unresolved configuration field transpilePackages |
@@ -327,7 +327,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Twisuki/resumic.git

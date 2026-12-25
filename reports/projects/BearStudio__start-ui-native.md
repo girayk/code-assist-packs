@@ -1,77 +1,30 @@
 # BearStudio/start-ui-native
 
-The scan reported 7 warnings. Nobody has reviewed the warnings yet.
+The scan reported no problems. 44 of the 182 checks stayed open.
 
 | | |
 |---|---|
 | Project | [BearStudio/start-ui-native](https://github.com/BearStudio/start-ui-native) |
 | Commit | [`1a9160a`](https://github.com/BearStudio/start-ui-native/tree/1a9160a2f2d29ceaa11a42d0ee4d6507a17a42f8) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 198 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 186 checks. A check is one rule applied to one place in the code.
+Code Assist made 182 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 7 | Code Assist found that the code breaks the rule |
+| Failed | 0 | Code Assist found that the code breaks the rule |
 | Passed | 115 | The code follows the rule |
 | Open | 44 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 20 | The rule does not concern this place or the installed version |
-| **Total** | **186** | |
+| Not applicable | 23 | The rule does not concern this place or the installed version |
+| **Total** | **182** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
 Every check is listed in [BearStudio__start-ui-native.csv](BearStudio__start-ui-native.csv).
-
-## Findings
-
-### 1. Warning: `TQ-QUERY-008`, 4 places
-
-| | |
-|---|---|
-| Rule | `TQ-QUERY-008` ([source](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/migrating-to-v5.md#L371-L377)) |
-| Severity | Warning |
-| Library | `@tanstack/react-query` 5.90.21 |
-| Review | Not reviewed |
-
-**Problem.** @tanstack/react-query#infiniteQueryOptions requires getNextPageParam.
-
-**Fix.** Supply a callback that returns the next page parameter or null or undefined at the end.
-
-<details>
-<summary>All 4 places</summary>
-
-- [src/lib/hey-api/generated/@tanstack/react-query.gen.ts:116](https://github.com/BearStudio/start-ui-native/blob/1a9160a2f2d29ceaa11a42d0ee4d6507a17a42f8/src/lib/hey-api/generated/%40tanstack/react-query.gen.ts#L116)
-- [src/lib/hey-api/generated/@tanstack/react-query.gen.ts:212](https://github.com/BearStudio/start-ui-native/blob/1a9160a2f2d29ceaa11a42d0ee4d6507a17a42f8/src/lib/hey-api/generated/%40tanstack/react-query.gen.ts#L212)
-- [src/lib/hey-api/generated/@tanstack/react-query.gen.ts:251](https://github.com/BearStudio/start-ui-native/blob/1a9160a2f2d29ceaa11a42d0ee4d6507a17a42f8/src/lib/hey-api/generated/%40tanstack/react-query.gen.ts#L251)
-- [src/lib/hey-api/generated/@tanstack/react-query.gen.ts:347](https://github.com/BearStudio/start-ui-native/blob/1a9160a2f2d29ceaa11a42d0ee4d6507a17a42f8/src/lib/hey-api/generated/%40tanstack/react-query.gen.ts#L347)
-
-</details>
-
-### 2. Warning: `TQ-FORM-014`, 3 places
-
-| | |
-|---|---|
-| Rule | `TQ-FORM-014` ([source](https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/docs/framework/react/guides/reactivity.md#L31-L31)) |
-| Severity | Warning |
-| Library | `@tanstack/react-form` 1.28.4 |
-| Review | Not reviewed |
-
-**Problem.** useStore is a deprecated alias re-exported from @tanstack/react-store; the React guide tells you to replace it with useSelector.
-
-**Fix.** Import useSelector instead: useSelector(form.store, selector) or useSelector(field.store, selector).
-
-<details>
-<summary>All 3 places</summary>
-
-- [src/components/form/field-otp.tsx:21](https://github.com/BearStudio/start-ui-native/blob/1a9160a2f2d29ceaa11a42d0ee4d6507a17a42f8/src/components/form/field-otp.tsx#L21)
-- [src/components/form/field-text.tsx:17](https://github.com/BearStudio/start-ui-native/blob/1a9160a2f2d29ceaa11a42d0ee4d6507a17a42f8/src/components/form/field-text.tsx#L17)
-- [src/lib/tanstack-form/components/form-field-error.tsx:14](https://github.com/BearStudio/start-ui-native/blob/1a9160a2f2d29ceaa11a42d0ee4d6507a17a42f8/src/lib/tanstack-form/components/form-field-error.tsx#L14)
-
-</details>
 
 ## Open checks
 
@@ -140,17 +93,17 @@ The following table lists the libraries in this project that have a rule pack.
 
 | Library | Installed | Failed | Passed | Open | Not applicable |
 |---|---|---:|---:|---:|---:|
-| `@tanstack/react-query` | 5.90.21 | 4 | 69 | 43 | 0 |
+| `@tanstack/react-query` | 5.90.21 | 0 | 69 | 43 | 0 |
 | `react` | 19.3.0 | 0 | 31 | 0 | 0 |
 | `react-i18next` | 16.5.8 | 0 | 0 | 0 | 17 |
 | `zod` | 4.3.6 | 0 | 10 | 0 | 0 |
-| `@tanstack/react-form` | 1.28.4 | 3 | 2 | 1 | 0 |
+| `@tanstack/react-form` | 1.28.4 | 0 | 2 | 1 | 3 |
 | `i18next` | 25.8.18 | 0 | 0 | 0 | 3 |
 | `zustand` | 5.0.11 | 0 | 3 | 0 | 0 |
 | `better-auth` | 1.5.5 | 0 | 0 | 0 | 0 |
 | `react-dom` | 19.3.0 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 4.2.1 | 0 | 0 | 0 | 0 |
-| **Total** | | **7** | **115** | **44** | **20** |
+| **Total** | | **0** | **115** | **44** | **23** |
 
 <details>
 <summary>Results by rule (34 rules)</summary>
@@ -171,12 +124,12 @@ The following table lists the libraries in this project that have a rule pack.
 | [`TQ-FORM-005`](https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/packages/react-form/src/createFormHook.tsx#L293-L301) | 0 | 1 | 0 | 0 |
 | [`TQ-FORM-006`](https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/packages/react-form/src/createFormHook.tsx#L136-L144) | 0 | 0 | 1 | 0 |
 | [`TQ-FORM-013`](https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/packages/react-form/src/createFormHook.tsx#L293-L301) | 0 | 1 | 0 | 0 |
-| [`TQ-FORM-014`](https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/docs/framework/react/guides/reactivity.md#L31-L31) | 3 | 0 | 0 | 0 |
+| [`TQ-FORM-014`](https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/docs/framework/react/guides/reactivity.md#L31-L31) | 0 | 0 | 0 | 3 |
 | [`TQ-QUERY-001`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/migrating-to-v5.md#L10-L22) | 0 | 3 | 3 | 0 |
 | [`TQ-QUERY-002`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/reference/functions/QueryClientProvider.md#L23-L36) | 0 | 1 | 0 | 0 |
 | [`TQ-QUERY-005`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/packages/react-query/src/queryOptions.ts#L241-L252) | 0 | 12 | 0 | 0 |
 | [`TQ-QUERY-006`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/query-keys.md#L6-L13) | 0 | 0 | 16 | 0 |
-| [`TQ-QUERY-008`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/migrating-to-v5.md#L371-L377) | 4 | 1 | 0 | 0 |
+| [`TQ-QUERY-008`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/migrating-to-v5.md#L371-L377) | 0 | 1 | 0 | 0 |
 | [`TQ-QUERY-012`](https://github.com/TanStack/query/blob/40991b1632e48d50b43c0016fdf4253bd78bc62e/packages/query-core/src/queryObserver.ts#L203-L213) | 0 | 0 | 4 | 0 |
 | [`TQ-QUERY-013`](https://github.com/TanStack/query/blob/40991b1632e48d50b43c0016fdf4253bd78bc62e/packages/query-core/src/queryClient.ts#L91-L98) | 0 | 1 | 0 | 0 |
 | [`TQ-QUERY-014`](https://tanstack.com/query/latest/docs/framework/react/guides/migrating-to-v5) | 0 | 12 | 4 | 0 |
@@ -209,7 +162,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/BearStudio/start-ui-native.git

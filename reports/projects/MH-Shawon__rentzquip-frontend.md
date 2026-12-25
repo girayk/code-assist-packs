@@ -6,8 +6,8 @@ The scan reported no problems. 20 of the 1,217 checks stayed open.
 |---|---|
 | Project | [MH-Shawon/rentzquip-frontend](https://github.com/MH-Shawon/rentzquip-frontend) |
 | Commit | [`980b8a1`](https://github.com/MH-Shawon/rentzquip-frontend/tree/980b8a1010aba342ca02b9f8fac7ac117480b48f) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 142 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 15 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 11 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 4 | It is added in a way that the source does not show completely. |
 | The rendered output cannot be read | 4 | It comes from other components or from a condition. |
 | An export or result cannot be read | 1 | Another function builds it. |
 | **Total** | **20** | |
@@ -42,11 +43,11 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `DATEFNS-008` | [src/components/form/make-booking-form.tsx:88](https://github.com/MH-Shawon/rentzquip-frontend/blob/980b8a1010aba342ca02b9f8fac7ac117480b48f/src/components/form/make-booking-form.tsx#L88) | Unresolved argument of date-fns#format |
-| 2 | `DATEFNS-008` | [src/components/form/make-booking-form.tsx:124](https://github.com/MH-Shawon/rentzquip-frontend/blob/980b8a1010aba342ca02b9f8fac7ac117480b48f/src/components/form/make-booking-form.tsx#L124) | Unresolved argument of date-fns#format |
+| 1 | `DATEFNS-008` | [src/components/form/make-booking-form.tsx:88](https://github.com/MH-Shawon/rentzquip-frontend/blob/980b8a1010aba342ca02b9f8fac7ac117480b48f/src/components/form/make-booking-form.tsx#L88) | A condition decides whether date-fns#format runs |
+| 2 | `DATEFNS-008` | [src/components/form/make-booking-form.tsx:124](https://github.com/MH-Shawon/rentzquip-frontend/blob/980b8a1010aba342ca02b9f8fac7ac117480b48f/src/components/form/make-booking-form.tsx#L124) | A condition decides whether date-fns#format runs |
 | 3 | `DATEFNS-008` | [src/components/modules/admin-control/admin-control-review-sheet.tsx:111](https://github.com/MH-Shawon/rentzquip-frontend/blob/980b8a1010aba342ca02b9f8fac7ac117480b48f/src/components/modules/admin-control/admin-control-review-sheet.tsx#L111) | Unresolved argument of date-fns#format |
-| 4 | `DATEFNS-008` | [src/components/modules/manage-equipment/manage-equipment-details.tsx:87](https://github.com/MH-Shawon/rentzquip-frontend/blob/980b8a1010aba342ca02b9f8fac7ac117480b48f/src/components/modules/manage-equipment/manage-equipment-details.tsx#L87) | Unresolved argument of date-fns#format |
-| 5 | `DATEFNS-008` | [src/components/modules/provider-approval/provider-approval-review-sheet.tsx:100](https://github.com/MH-Shawon/rentzquip-frontend/blob/980b8a1010aba342ca02b9f8fac7ac117480b48f/src/components/modules/provider-approval/provider-approval-review-sheet.tsx#L100) | Unresolved argument of date-fns#format |
+| 4 | `DATEFNS-008` | [src/components/modules/manage-equipment/manage-equipment-details.tsx:87](https://github.com/MH-Shawon/rentzquip-frontend/blob/980b8a1010aba342ca02b9f8fac7ac117480b48f/src/components/modules/manage-equipment/manage-equipment-details.tsx#L87) | A condition decides whether date-fns#format runs |
+| 5 | `DATEFNS-008` | [src/components/modules/provider-approval/provider-approval-review-sheet.tsx:100](https://github.com/MH-Shawon/rentzquip-frontend/blob/980b8a1010aba342ca02b9f8fac7ac117480b48f/src/components/modules/provider-approval/provider-approval-review-sheet.tsx#L100) | A condition decides whether date-fns#format runs |
 | 6 | `DATEFNS-008` | [src/components/modules/user-manage-rental/user-manage-rental-table.tsx:61](https://github.com/MH-Shawon/rentzquip-frontend/blob/980b8a1010aba342ca02b9f8fac7ac117480b48f/src/components/modules/user-manage-rental/user-manage-rental-table.tsx#L61) | Unresolved argument of date-fns#format |
 | 7 | `DATEFNS-008` | [src/components/modules/user-manage-rental/user-manage-rental-table.tsx:62](https://github.com/MH-Shawon/rentzquip-frontend/blob/980b8a1010aba342ca02b9f8fac7ac117480b48f/src/components/modules/user-manage-rental/user-manage-rental-table.tsx#L62) | Unresolved argument of date-fns#format |
 | 8 | `NEXT-FETCH-001` | [src/app/(public)/(marketing)/contact-us/page.tsx:1](https://github.com/MH-Shawon/rentzquip-frontend/blob/980b8a1010aba342ca02b9f8fac7ac117480b48f/src/app/%28public%29/%28marketing%29/contact-us/page.tsx#L1) | Unresolved nested view calls |
@@ -150,7 +151,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/MH-Shawon/rentzquip-frontend.git

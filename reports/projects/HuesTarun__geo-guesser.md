@@ -6,8 +6,8 @@ The scan reported no problems. 47 of the 417 checks stayed open.
 |---|---|
 | Project | [HuesTarun/geo-guesser](https://github.com/HuesTarun/geo-guesser) |
 | Commit | [`9090ced`](https://github.com/HuesTarun/geo-guesser/tree/9090ced4e5796020190fc5030a1d7e35a4f53ab2) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 125 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 47 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 43 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 4 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | **Total** | **47** | |
 
 <details>
@@ -42,51 +43,51 @@ The following table groups the open checks by the reason that Code Assist record
 |---:|---|---|---|
 | 1 | `RHF-001` | [src/components/ui/form.tsx:40](https://github.com/HuesTarun/geo-guesser/blob/9090ced4e5796020190fc5030a1d7e35a4f53ab2/src/components/ui/form.tsx#L40) | Cannot verify react-hook-form#Controller render |
 | 2 | `RHF-010` | [src/components/ui/form.tsx:40](https://github.com/HuesTarun/geo-guesser/blob/9090ced4e5796020190fc5030a1d7e35a4f53ab2/src/components/ui/form.tsx#L40) | Cannot verify react-hook-form#Controller name |
-| 3 | `SOCKETIO-001` | [api/socket-server.ts:70](https://github.com/HuesTarun/geo-guesser/blob/9090ced4e5796020190fc5030a1d7e35a4f53ab2/api/socket-server.ts#L70) | Unresolved argument of socket.io#Server |
-| 4 | `SOCKETIO-001` | [api/socket-server.ts:132](https://github.com/HuesTarun/geo-guesser/blob/9090ced4e5796020190fc5030a1d7e35a4f53ab2/api/socket-server.ts#L132) | Unresolved argument of socket.io#Server |
-| 5 | `SOCKETIO-001` | [api/socket-server.ts:277](https://github.com/HuesTarun/geo-guesser/blob/9090ced4e5796020190fc5030a1d7e35a4f53ab2/api/socket-server.ts#L277) | Unresolved argument of socket.io#Server |
-| 6 | `SOCKETIO-001` | [api/socket-server.ts:288](https://github.com/HuesTarun/geo-guesser/blob/9090ced4e5796020190fc5030a1d7e35a4f53ab2/api/socket-server.ts#L288) | Unresolved argument of socket.io#Server |
-| 7 | `SOCKETIO-001` | [api/socket-server.ts:298](https://github.com/HuesTarun/geo-guesser/blob/9090ced4e5796020190fc5030a1d7e35a4f53ab2/api/socket-server.ts#L298) | Unresolved argument of socket.io#Server |
-| 8 | `SOCKETIO-001` | [api/socket-server.ts:469](https://github.com/HuesTarun/geo-guesser/blob/9090ced4e5796020190fc5030a1d7e35a4f53ab2/api/socket-server.ts#L469) | Unresolved argument of socket.io#Server |
-| 9 | `SOCKETIO-002` | [api/socket-server.ts:113](https://github.com/HuesTarun/geo-guesser/blob/9090ced4e5796020190fc5030a1d7e35a4f53ab2/api/socket-server.ts#L113) | Unresolved argument of socket.io#Server |
-| 10 | `SOCKETIO-002` | [api/socket-server.ts:126](https://github.com/HuesTarun/geo-guesser/blob/9090ced4e5796020190fc5030a1d7e35a4f53ab2/api/socket-server.ts#L126) | Unresolved argument of socket.io#Server |
-| 11 | `SOCKETIO-002` | [api/socket-server.ts:127](https://github.com/HuesTarun/geo-guesser/blob/9090ced4e5796020190fc5030a1d7e35a4f53ab2/api/socket-server.ts#L127) | Unresolved argument of socket.io#Server |
-| 12 | `SOCKETIO-002` | [api/socket-server.ts:152](https://github.com/HuesTarun/geo-guesser/blob/9090ced4e5796020190fc5030a1d7e35a4f53ab2/api/socket-server.ts#L152) | Unresolved argument of socket.io#Server |
-| 13 | `SOCKETIO-002` | [api/socket-server.ts:310](https://github.com/HuesTarun/geo-guesser/blob/9090ced4e5796020190fc5030a1d7e35a4f53ab2/api/socket-server.ts#L310) | Unresolved argument of socket.io#Server |
-| 14 | `SOCKETIO-002` | [api/socket-server.ts:321](https://github.com/HuesTarun/geo-guesser/blob/9090ced4e5796020190fc5030a1d7e35a4f53ab2/api/socket-server.ts#L321) | Unresolved argument of socket.io#Server |
-| 15 | `SOCKETIO-002` | [api/socket-server.ts:453](https://github.com/HuesTarun/geo-guesser/blob/9090ced4e5796020190fc5030a1d7e35a4f53ab2/api/socket-server.ts#L453) | Unresolved argument of socket.io#Server |
+| 3 | `SOCKETIO-001` | [api/socket-server.ts:70](https://github.com/HuesTarun/geo-guesser/blob/9090ced4e5796020190fc5030a1d7e35a4f53ab2/api/socket-server.ts#L70) | A condition decides whether socket.io#Server runs |
+| 4 | `SOCKETIO-001` | [api/socket-server.ts:132](https://github.com/HuesTarun/geo-guesser/blob/9090ced4e5796020190fc5030a1d7e35a4f53ab2/api/socket-server.ts#L132) | A condition decides whether socket.io#Server runs |
+| 5 | `SOCKETIO-001` | [api/socket-server.ts:277](https://github.com/HuesTarun/geo-guesser/blob/9090ced4e5796020190fc5030a1d7e35a4f53ab2/api/socket-server.ts#L277) | A condition decides whether socket.io#Server runs |
+| 6 | `SOCKETIO-001` | [api/socket-server.ts:288](https://github.com/HuesTarun/geo-guesser/blob/9090ced4e5796020190fc5030a1d7e35a4f53ab2/api/socket-server.ts#L288) | A condition decides whether socket.io#Server runs |
+| 7 | `SOCKETIO-001` | [api/socket-server.ts:298](https://github.com/HuesTarun/geo-guesser/blob/9090ced4e5796020190fc5030a1d7e35a4f53ab2/api/socket-server.ts#L298) | A condition decides whether socket.io#Server runs |
+| 8 | `SOCKETIO-001` | [api/socket-server.ts:469](https://github.com/HuesTarun/geo-guesser/blob/9090ced4e5796020190fc5030a1d7e35a4f53ab2/api/socket-server.ts#L469) | A condition decides whether socket.io#Server runs |
+| 9 | `SOCKETIO-002` | [api/socket-server.ts:113](https://github.com/HuesTarun/geo-guesser/blob/9090ced4e5796020190fc5030a1d7e35a4f53ab2/api/socket-server.ts#L113) | A condition decides whether socket.io#Server runs |
+| 10 | `SOCKETIO-002` | [api/socket-server.ts:126](https://github.com/HuesTarun/geo-guesser/blob/9090ced4e5796020190fc5030a1d7e35a4f53ab2/api/socket-server.ts#L126) | A condition decides whether socket.io#Server runs |
+| 11 | `SOCKETIO-002` | [api/socket-server.ts:127](https://github.com/HuesTarun/geo-guesser/blob/9090ced4e5796020190fc5030a1d7e35a4f53ab2/api/socket-server.ts#L127) | A condition decides whether socket.io#Server runs |
+| 12 | `SOCKETIO-002` | [api/socket-server.ts:152](https://github.com/HuesTarun/geo-guesser/blob/9090ced4e5796020190fc5030a1d7e35a4f53ab2/api/socket-server.ts#L152) | A condition decides whether socket.io#Server runs |
+| 13 | `SOCKETIO-002` | [api/socket-server.ts:310](https://github.com/HuesTarun/geo-guesser/blob/9090ced4e5796020190fc5030a1d7e35a4f53ab2/api/socket-server.ts#L310) | A condition decides whether socket.io#Server runs |
+| 14 | `SOCKETIO-002` | [api/socket-server.ts:321](https://github.com/HuesTarun/geo-guesser/blob/9090ced4e5796020190fc5030a1d7e35a4f53ab2/api/socket-server.ts#L321) | A condition decides whether socket.io#Server runs |
+| 15 | `SOCKETIO-002` | [api/socket-server.ts:453](https://github.com/HuesTarun/geo-guesser/blob/9090ced4e5796020190fc5030a1d7e35a4f53ab2/api/socket-server.ts#L453) | A condition decides whether socket.io#Server runs |
 | 16 | `SOCKETIO-004` | [api/socket-server.ts:41](https://github.com/HuesTarun/geo-guesser/blob/9090ced4e5796020190fc5030a1d7e35a4f53ab2/api/socket-server.ts#L41) | Unresolved argument of socket.io#Server |
 | 17 | `TRPC-009` | [api/middleware.ts:6](https://github.com/HuesTarun/geo-guesser/blob/9090ced4e5796020190fc5030a1d7e35a4f53ab2/api/middleware.ts#L6) | Cannot verify @trpc/server#initTRPC.context transformer |
-| 18 | `TRPC-010` | [api/local-auth-router.ts:52](https://github.com/HuesTarun/geo-guesser/blob/9090ced4e5796020190fc5030a1d7e35a4f53ab2/api/local-auth-router.ts#L52) | Cannot verify @trpc/server#TRPCError code |
-| 19 | `TRPC-010` | [api/local-auth-router.ts:65](https://github.com/HuesTarun/geo-guesser/blob/9090ced4e5796020190fc5030a1d7e35a4f53ab2/api/local-auth-router.ts#L65) | Cannot verify @trpc/server#TRPCError code |
-| 20 | `TRPC-010` | [api/local-auth-router.ts:107](https://github.com/HuesTarun/geo-guesser/blob/9090ced4e5796020190fc5030a1d7e35a4f53ab2/api/local-auth-router.ts#L107) | Cannot verify @trpc/server#TRPCError code |
-| 21 | `TRPC-010` | [api/local-auth-router.ts:116](https://github.com/HuesTarun/geo-guesser/blob/9090ced4e5796020190fc5030a1d7e35a4f53ab2/api/local-auth-router.ts#L116) | Cannot verify @trpc/server#TRPCError code |
-| 22 | `TRPC-010` | [api/local-auth-router.ts:124](https://github.com/HuesTarun/geo-guesser/blob/9090ced4e5796020190fc5030a1d7e35a4f53ab2/api/local-auth-router.ts#L124) | Cannot verify @trpc/server#TRPCError code |
-| 23 | `TRPC-010` | [api/routers/challenge.ts:50](https://github.com/HuesTarun/geo-guesser/blob/9090ced4e5796020190fc5030a1d7e35a4f53ab2/api/routers/challenge.ts#L50) | Cannot verify @trpc/server#TRPCError code |
-| 24 | `TRPC-010` | [api/routers/challenge.ts:79](https://github.com/HuesTarun/geo-guesser/blob/9090ced4e5796020190fc5030a1d7e35a4f53ab2/api/routers/challenge.ts#L79) | Cannot verify @trpc/server#TRPCError code |
-| 25 | `TRPC-010` | [api/routers/challenge.ts:116](https://github.com/HuesTarun/geo-guesser/blob/9090ced4e5796020190fc5030a1d7e35a4f53ab2/api/routers/challenge.ts#L116) | Cannot verify @trpc/server#TRPCError code |
-| 26 | `TRPC-010` | [api/routers/game.ts:398](https://github.com/HuesTarun/geo-guesser/blob/9090ced4e5796020190fc5030a1d7e35a4f53ab2/api/routers/game.ts#L398) | Cannot verify @trpc/server#TRPCError code |
-| 27 | `TRPC-010` | [api/routers/user.ts:145](https://github.com/HuesTarun/geo-guesser/blob/9090ced4e5796020190fc5030a1d7e35a4f53ab2/api/routers/user.ts#L145) | Cannot verify @trpc/server#TRPCError code |
-| 28 | `TRPC-011` | [api/local-auth-router.ts:52](https://github.com/HuesTarun/geo-guesser/blob/9090ced4e5796020190fc5030a1d7e35a4f53ab2/api/local-auth-router.ts#L52) | Cannot verify @trpc/server#TRPCError code |
-| 29 | `TRPC-011` | [api/local-auth-router.ts:65](https://github.com/HuesTarun/geo-guesser/blob/9090ced4e5796020190fc5030a1d7e35a4f53ab2/api/local-auth-router.ts#L65) | Cannot verify @trpc/server#TRPCError code |
-| 30 | `TRPC-011` | [api/local-auth-router.ts:107](https://github.com/HuesTarun/geo-guesser/blob/9090ced4e5796020190fc5030a1d7e35a4f53ab2/api/local-auth-router.ts#L107) | Cannot verify @trpc/server#TRPCError code |
-| 31 | `TRPC-011` | [api/local-auth-router.ts:116](https://github.com/HuesTarun/geo-guesser/blob/9090ced4e5796020190fc5030a1d7e35a4f53ab2/api/local-auth-router.ts#L116) | Cannot verify @trpc/server#TRPCError code |
-| 32 | `TRPC-011` | [api/local-auth-router.ts:124](https://github.com/HuesTarun/geo-guesser/blob/9090ced4e5796020190fc5030a1d7e35a4f53ab2/api/local-auth-router.ts#L124) | Cannot verify @trpc/server#TRPCError code |
-| 33 | `TRPC-011` | [api/routers/challenge.ts:50](https://github.com/HuesTarun/geo-guesser/blob/9090ced4e5796020190fc5030a1d7e35a4f53ab2/api/routers/challenge.ts#L50) | Cannot verify @trpc/server#TRPCError code |
-| 34 | `TRPC-011` | [api/routers/challenge.ts:79](https://github.com/HuesTarun/geo-guesser/blob/9090ced4e5796020190fc5030a1d7e35a4f53ab2/api/routers/challenge.ts#L79) | Cannot verify @trpc/server#TRPCError code |
-| 35 | `TRPC-011` | [api/routers/challenge.ts:116](https://github.com/HuesTarun/geo-guesser/blob/9090ced4e5796020190fc5030a1d7e35a4f53ab2/api/routers/challenge.ts#L116) | Cannot verify @trpc/server#TRPCError code |
-| 36 | `TRPC-011` | [api/routers/game.ts:398](https://github.com/HuesTarun/geo-guesser/blob/9090ced4e5796020190fc5030a1d7e35a4f53ab2/api/routers/game.ts#L398) | Cannot verify @trpc/server#TRPCError code |
-| 37 | `TRPC-011` | [api/routers/user.ts:145](https://github.com/HuesTarun/geo-guesser/blob/9090ced4e5796020190fc5030a1d7e35a4f53ab2/api/routers/user.ts#L145) | Cannot verify @trpc/server#TRPCError code |
-| 38 | `TRPC-012` | [api/local-auth-router.ts:52](https://github.com/HuesTarun/geo-guesser/blob/9090ced4e5796020190fc5030a1d7e35a4f53ab2/api/local-auth-router.ts#L52) | Unresolved argument of @trpc/server#TRPCError |
-| 39 | `TRPC-012` | [api/local-auth-router.ts:65](https://github.com/HuesTarun/geo-guesser/blob/9090ced4e5796020190fc5030a1d7e35a4f53ab2/api/local-auth-router.ts#L65) | Unresolved argument of @trpc/server#TRPCError |
-| 40 | `TRPC-012` | [api/local-auth-router.ts:107](https://github.com/HuesTarun/geo-guesser/blob/9090ced4e5796020190fc5030a1d7e35a4f53ab2/api/local-auth-router.ts#L107) | Unresolved argument of @trpc/server#TRPCError |
-| 41 | `TRPC-012` | [api/local-auth-router.ts:116](https://github.com/HuesTarun/geo-guesser/blob/9090ced4e5796020190fc5030a1d7e35a4f53ab2/api/local-auth-router.ts#L116) | Unresolved argument of @trpc/server#TRPCError |
-| 42 | `TRPC-012` | [api/local-auth-router.ts:124](https://github.com/HuesTarun/geo-guesser/blob/9090ced4e5796020190fc5030a1d7e35a4f53ab2/api/local-auth-router.ts#L124) | Unresolved argument of @trpc/server#TRPCError |
-| 43 | `TRPC-012` | [api/routers/challenge.ts:50](https://github.com/HuesTarun/geo-guesser/blob/9090ced4e5796020190fc5030a1d7e35a4f53ab2/api/routers/challenge.ts#L50) | Unresolved argument of @trpc/server#TRPCError |
-| 44 | `TRPC-012` | [api/routers/challenge.ts:79](https://github.com/HuesTarun/geo-guesser/blob/9090ced4e5796020190fc5030a1d7e35a4f53ab2/api/routers/challenge.ts#L79) | Unresolved argument of @trpc/server#TRPCError |
-| 45 | `TRPC-012` | [api/routers/challenge.ts:116](https://github.com/HuesTarun/geo-guesser/blob/9090ced4e5796020190fc5030a1d7e35a4f53ab2/api/routers/challenge.ts#L116) | Unresolved argument of @trpc/server#TRPCError |
-| 46 | `TRPC-012` | [api/routers/game.ts:398](https://github.com/HuesTarun/geo-guesser/blob/9090ced4e5796020190fc5030a1d7e35a4f53ab2/api/routers/game.ts#L398) | Unresolved argument of @trpc/server#TRPCError |
-| 47 | `TRPC-012` | [api/routers/user.ts:145](https://github.com/HuesTarun/geo-guesser/blob/9090ced4e5796020190fc5030a1d7e35a4f53ab2/api/routers/user.ts#L145) | Unresolved argument of @trpc/server#TRPCError |
+| 18 | `TRPC-010` | [api/local-auth-router.ts:52](https://github.com/HuesTarun/geo-guesser/blob/9090ced4e5796020190fc5030a1d7e35a4f53ab2/api/local-auth-router.ts#L52) | A condition decides whether @trpc/server#TRPCError runs |
+| 19 | `TRPC-010` | [api/local-auth-router.ts:65](https://github.com/HuesTarun/geo-guesser/blob/9090ced4e5796020190fc5030a1d7e35a4f53ab2/api/local-auth-router.ts#L65) | A condition decides whether @trpc/server#TRPCError runs |
+| 20 | `TRPC-010` | [api/local-auth-router.ts:107](https://github.com/HuesTarun/geo-guesser/blob/9090ced4e5796020190fc5030a1d7e35a4f53ab2/api/local-auth-router.ts#L107) | A condition decides whether @trpc/server#TRPCError runs |
+| 21 | `TRPC-010` | [api/local-auth-router.ts:116](https://github.com/HuesTarun/geo-guesser/blob/9090ced4e5796020190fc5030a1d7e35a4f53ab2/api/local-auth-router.ts#L116) | A condition decides whether @trpc/server#TRPCError runs |
+| 22 | `TRPC-010` | [api/local-auth-router.ts:124](https://github.com/HuesTarun/geo-guesser/blob/9090ced4e5796020190fc5030a1d7e35a4f53ab2/api/local-auth-router.ts#L124) | A condition decides whether @trpc/server#TRPCError runs |
+| 23 | `TRPC-010` | [api/routers/challenge.ts:50](https://github.com/HuesTarun/geo-guesser/blob/9090ced4e5796020190fc5030a1d7e35a4f53ab2/api/routers/challenge.ts#L50) | A condition decides whether @trpc/server#TRPCError runs |
+| 24 | `TRPC-010` | [api/routers/challenge.ts:79](https://github.com/HuesTarun/geo-guesser/blob/9090ced4e5796020190fc5030a1d7e35a4f53ab2/api/routers/challenge.ts#L79) | A condition decides whether @trpc/server#TRPCError runs |
+| 25 | `TRPC-010` | [api/routers/challenge.ts:116](https://github.com/HuesTarun/geo-guesser/blob/9090ced4e5796020190fc5030a1d7e35a4f53ab2/api/routers/challenge.ts#L116) | A condition decides whether @trpc/server#TRPCError runs |
+| 26 | `TRPC-010` | [api/routers/game.ts:398](https://github.com/HuesTarun/geo-guesser/blob/9090ced4e5796020190fc5030a1d7e35a4f53ab2/api/routers/game.ts#L398) | A condition decides whether @trpc/server#TRPCError runs |
+| 27 | `TRPC-010` | [api/routers/user.ts:145](https://github.com/HuesTarun/geo-guesser/blob/9090ced4e5796020190fc5030a1d7e35a4f53ab2/api/routers/user.ts#L145) | A condition decides whether @trpc/server#TRPCError runs |
+| 28 | `TRPC-011` | [api/local-auth-router.ts:52](https://github.com/HuesTarun/geo-guesser/blob/9090ced4e5796020190fc5030a1d7e35a4f53ab2/api/local-auth-router.ts#L52) | A condition decides whether @trpc/server#TRPCError runs |
+| 29 | `TRPC-011` | [api/local-auth-router.ts:65](https://github.com/HuesTarun/geo-guesser/blob/9090ced4e5796020190fc5030a1d7e35a4f53ab2/api/local-auth-router.ts#L65) | A condition decides whether @trpc/server#TRPCError runs |
+| 30 | `TRPC-011` | [api/local-auth-router.ts:107](https://github.com/HuesTarun/geo-guesser/blob/9090ced4e5796020190fc5030a1d7e35a4f53ab2/api/local-auth-router.ts#L107) | A condition decides whether @trpc/server#TRPCError runs |
+| 31 | `TRPC-011` | [api/local-auth-router.ts:116](https://github.com/HuesTarun/geo-guesser/blob/9090ced4e5796020190fc5030a1d7e35a4f53ab2/api/local-auth-router.ts#L116) | A condition decides whether @trpc/server#TRPCError runs |
+| 32 | `TRPC-011` | [api/local-auth-router.ts:124](https://github.com/HuesTarun/geo-guesser/blob/9090ced4e5796020190fc5030a1d7e35a4f53ab2/api/local-auth-router.ts#L124) | A condition decides whether @trpc/server#TRPCError runs |
+| 33 | `TRPC-011` | [api/routers/challenge.ts:50](https://github.com/HuesTarun/geo-guesser/blob/9090ced4e5796020190fc5030a1d7e35a4f53ab2/api/routers/challenge.ts#L50) | A condition decides whether @trpc/server#TRPCError runs |
+| 34 | `TRPC-011` | [api/routers/challenge.ts:79](https://github.com/HuesTarun/geo-guesser/blob/9090ced4e5796020190fc5030a1d7e35a4f53ab2/api/routers/challenge.ts#L79) | A condition decides whether @trpc/server#TRPCError runs |
+| 35 | `TRPC-011` | [api/routers/challenge.ts:116](https://github.com/HuesTarun/geo-guesser/blob/9090ced4e5796020190fc5030a1d7e35a4f53ab2/api/routers/challenge.ts#L116) | A condition decides whether @trpc/server#TRPCError runs |
+| 36 | `TRPC-011` | [api/routers/game.ts:398](https://github.com/HuesTarun/geo-guesser/blob/9090ced4e5796020190fc5030a1d7e35a4f53ab2/api/routers/game.ts#L398) | A condition decides whether @trpc/server#TRPCError runs |
+| 37 | `TRPC-011` | [api/routers/user.ts:145](https://github.com/HuesTarun/geo-guesser/blob/9090ced4e5796020190fc5030a1d7e35a4f53ab2/api/routers/user.ts#L145) | A condition decides whether @trpc/server#TRPCError runs |
+| 38 | `TRPC-012` | [api/local-auth-router.ts:52](https://github.com/HuesTarun/geo-guesser/blob/9090ced4e5796020190fc5030a1d7e35a4f53ab2/api/local-auth-router.ts#L52) | A condition decides whether @trpc/server#TRPCError runs |
+| 39 | `TRPC-012` | [api/local-auth-router.ts:65](https://github.com/HuesTarun/geo-guesser/blob/9090ced4e5796020190fc5030a1d7e35a4f53ab2/api/local-auth-router.ts#L65) | A condition decides whether @trpc/server#TRPCError runs |
+| 40 | `TRPC-012` | [api/local-auth-router.ts:107](https://github.com/HuesTarun/geo-guesser/blob/9090ced4e5796020190fc5030a1d7e35a4f53ab2/api/local-auth-router.ts#L107) | A condition decides whether @trpc/server#TRPCError runs |
+| 41 | `TRPC-012` | [api/local-auth-router.ts:116](https://github.com/HuesTarun/geo-guesser/blob/9090ced4e5796020190fc5030a1d7e35a4f53ab2/api/local-auth-router.ts#L116) | A condition decides whether @trpc/server#TRPCError runs |
+| 42 | `TRPC-012` | [api/local-auth-router.ts:124](https://github.com/HuesTarun/geo-guesser/blob/9090ced4e5796020190fc5030a1d7e35a4f53ab2/api/local-auth-router.ts#L124) | A condition decides whether @trpc/server#TRPCError runs |
+| 43 | `TRPC-012` | [api/routers/challenge.ts:50](https://github.com/HuesTarun/geo-guesser/blob/9090ced4e5796020190fc5030a1d7e35a4f53ab2/api/routers/challenge.ts#L50) | A condition decides whether @trpc/server#TRPCError runs |
+| 44 | `TRPC-012` | [api/routers/challenge.ts:79](https://github.com/HuesTarun/geo-guesser/blob/9090ced4e5796020190fc5030a1d7e35a4f53ab2/api/routers/challenge.ts#L79) | A condition decides whether @trpc/server#TRPCError runs |
+| 45 | `TRPC-012` | [api/routers/challenge.ts:116](https://github.com/HuesTarun/geo-guesser/blob/9090ced4e5796020190fc5030a1d7e35a4f53ab2/api/routers/challenge.ts#L116) | A condition decides whether @trpc/server#TRPCError runs |
+| 46 | `TRPC-012` | [api/routers/game.ts:398](https://github.com/HuesTarun/geo-guesser/blob/9090ced4e5796020190fc5030a1d7e35a4f53ab2/api/routers/game.ts#L398) | A condition decides whether @trpc/server#TRPCError runs |
+| 47 | `TRPC-012` | [api/routers/user.ts:145](https://github.com/HuesTarun/geo-guesser/blob/9090ced4e5796020190fc5030a1d7e35a4f53ab2/api/routers/user.ts#L145) | A condition decides whether @trpc/server#TRPCError runs |
 
 </details>
 
@@ -176,7 +177,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/HuesTarun/geo-guesser.git

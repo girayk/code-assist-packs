@@ -1,52 +1,30 @@
 # CarlosZiegler/fullstack-start-template
 
-The scan reported 1 warning. Nobody has reviewed the warning yet.
+The scan reported no problems. 40 of the 476 checks stayed open.
 
 | | |
 |---|---|
 | Project | [CarlosZiegler/fullstack-start-template](https://github.com/CarlosZiegler/fullstack-start-template) |
 | Commit | [`6bc1749`](https://github.com/CarlosZiegler/fullstack-start-template/tree/6bc17495b6619bc784f87dcf890623cf940357ec) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 184 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 480 checks. A check is one rule applied to one place in the code.
+Code Assist made 476 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 1 | Code Assist found that the code breaks the rule |
+| Failed | 0 | Code Assist found that the code breaks the rule |
 | Passed | 367 | The code follows the rule |
 | Open | 40 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 72 | The rule does not concern this place or the installed version |
-| **Total** | **480** | |
+| Not applicable | 69 | The rule does not concern this place or the installed version |
+| **Total** | **476** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
 Every check is listed in [CarlosZiegler__fullstack-start-template.csv](CarlosZiegler__fullstack-start-template.csv). Some rows look the same, because a rule can make several checks on one line, for example one per argument.
-
-## Findings
-
-### 1. Warning: `BETTER-AUTH-002`, 1 place
-
-| | |
-|---|---|
-| Rule | `BETTER-AUTH-002` ([source](https://github.com/better-auth/better-auth/blob/4428f08025f4183537a6c29fc924d994a9f974a1/docs/content/docs/guides/1-7-upgrade-guide.mdx#L479-L481)) |
-| Severity | Warning, because this version of the library was not reviewed for the rule |
-| Library | `better-auth` 1.3.28 |
-| Review | Not reviewed |
-
-**Problem.** The in-core mcp plugin moved from better-auth to @better-auth/mcp in 1.7 (absent from src/plugins/index.ts).
-
-**Fix.** Install @better-auth/mcp and import the MCP helpers from @better-auth/mcp alongside @better-auth/oauth-provider.
-
-<details>
-<summary>The place</summary>
-
-- [src/lib/auth/auth.ts:106](https://github.com/CarlosZiegler/fullstack-start-template/blob/6bc17495b6619bc784f87dcf890623cf940357ec/src/lib/auth/auth.ts#L106)
-
-</details>
 
 ## Open checks
 
@@ -54,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 40 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 36 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 4 | It is added in a way that the source does not show completely. |
 | **Total** | **40** | |
 
 <details>
@@ -64,7 +43,7 @@ The following table groups the open checks by the reason that Code Assist record
 |---:|---|---|---|
 | 1 | `BETTER-AUTH-004` | [src/lib/auth/auth.ts:19](https://github.com/CarlosZiegler/fullstack-start-template/blob/6bc17495b6619bc784f87dcf890623cf940357ec/src/lib/auth/auth.ts#L19) | Cannot verify better-auth#betterAuth secret |
 | 2 | `DATEFNS-008` | [src/features/admin/user-details-drawer.tsx:533](https://github.com/CarlosZiegler/fullstack-start-template/blob/6bc17495b6619bc784f87dcf890623cf940357ec/src/features/admin/user-details-drawer.tsx#L533) | Unresolved argument of date-fns#format |
-| 3 | `DATEFNS-008` | [src/features/user/admin.tsx:324](https://github.com/CarlosZiegler/fullstack-start-template/blob/6bc17495b6619bc784f87dcf890623cf940357ec/src/features/user/admin.tsx#L324) | Unresolved argument of date-fns#format |
+| 3 | `DATEFNS-008` | [src/features/user/admin.tsx:324](https://github.com/CarlosZiegler/fullstack-start-template/blob/6bc17495b6619bc784f87dcf890623cf940357ec/src/features/user/admin.tsx#L324) | A condition decides whether date-fns#format runs |
 | 4 | `RESEND-004` | [src/lib/resend.ts:7](https://github.com/CarlosZiegler/fullstack-start-template/blob/6bc17495b6619bc784f87dcf890623cf940357ec/src/lib/resend.ts#L7) | Unresolved argument of resend#Resend |
 | 5 | `RHF-001` | [src/components/ui/form.tsx:40](https://github.com/CarlosZiegler/fullstack-start-template/blob/6bc17495b6619bc784f87dcf890623cf940357ec/src/components/ui/form.tsx#L40) | Cannot verify react-hook-form#Controller render |
 | 6 | `RHF-010` | [src/components/ui/form.tsx:40](https://github.com/CarlosZiegler/fullstack-start-template/blob/6bc17495b6619bc784f87dcf890623cf940357ec/src/components/ui/form.tsx#L40) | Cannot verify react-hook-form#Controller name |
@@ -99,9 +78,9 @@ The following table groups the open checks by the reason that Code Assist record
 | 35 | `TQ-QUERY-019` | [src/routes/dashboard/tanstack-db-example.tsx:37](https://github.com/CarlosZiegler/fullstack-start-template/blob/6bc17495b6619bc784f87dcf890623cf940357ec/src/routes/dashboard/tanstack-db-example.tsx#L37) | Cannot verify @tanstack/react-query#useQuery isDataEqual |
 | 36 | `TQ-ROUTER-004` | [src/router.tsx:19](https://github.com/CarlosZiegler/fullstack-start-template/blob/6bc17495b6619bc784f87dcf890623cf940357ec/src/router.tsx#L19) | Cannot verify @tanstack/react-router#createRouter routeTree |
 | 37 | `TRPC-009` | [src/lib/trpc/init.ts:23](https://github.com/CarlosZiegler/fullstack-start-template/blob/6bc17495b6619bc784f87dcf890623cf940357ec/src/lib/trpc/init.ts#L23) | Cannot verify @trpc/server#initTRPC.context transformer |
-| 38 | `TRPC-010` | [src/server/routes/resources.ts:28](https://github.com/CarlosZiegler/fullstack-start-template/blob/6bc17495b6619bc784f87dcf890623cf940357ec/src/server/routes/resources.ts#L28) | Cannot verify @trpc/server/unstable-core-do-not-import#TRPCError code |
-| 39 | `TRPC-011` | [src/server/routes/resources.ts:28](https://github.com/CarlosZiegler/fullstack-start-template/blob/6bc17495b6619bc784f87dcf890623cf940357ec/src/server/routes/resources.ts#L28) | Cannot verify @trpc/server/unstable-core-do-not-import#TRPCError code |
-| 40 | `TRPC-012` | [src/server/routes/resources.ts:28](https://github.com/CarlosZiegler/fullstack-start-template/blob/6bc17495b6619bc784f87dcf890623cf940357ec/src/server/routes/resources.ts#L28) | Unresolved argument of @trpc/server/unstable-core-do-not-import#TRPCError |
+| 38 | `TRPC-010` | [src/server/routes/resources.ts:28](https://github.com/CarlosZiegler/fullstack-start-template/blob/6bc17495b6619bc784f87dcf890623cf940357ec/src/server/routes/resources.ts#L28) | A condition decides whether @trpc/server/unstable-core-do-not-import#TRPCError runs |
+| 39 | `TRPC-011` | [src/server/routes/resources.ts:28](https://github.com/CarlosZiegler/fullstack-start-template/blob/6bc17495b6619bc784f87dcf890623cf940357ec/src/server/routes/resources.ts#L28) | A condition decides whether @trpc/server/unstable-core-do-not-import#TRPCError runs |
+| 40 | `TRPC-012` | [src/server/routes/resources.ts:28](https://github.com/CarlosZiegler/fullstack-start-template/blob/6bc17495b6619bc784f87dcf890623cf940357ec/src/server/routes/resources.ts#L28) | A condition decides whether @trpc/server/unstable-core-do-not-import#TRPCError runs |
 
 </details>
 
@@ -115,17 +94,17 @@ The following table lists the libraries in this project that have a rule pack.
 | `zod` | 4.1.12 | 0 | 77 | 0 | 0 |
 | `react-hook-form` | 7.65.0 | 0 | 65 | 2 | 0 |
 | `react` | 19.2.0 | 0 | 64 | 0 | 0 |
-| `drizzle-orm` | 0.44.6 | 0 | 0 | 0 | 39 |
+| `drizzle-orm` | 0.44.6 | 0 | 0 | 0 | 37 |
 | `@tanstack/react-router` | 1.133.15 | 0 | 19 | 1 | 0 |
 | `ai` | 5.0.76 | 0 | 0 | 0 | 14 |
 | `@trpc/server` | 11.6.0 | 0 | 5 | 4 | 0 |
 | `react-i18next` | 16.1.0 | 0 | 0 | 0 | 8 |
 | `@vitejs/plugin-react` | 5.0.4 | 0 | 0 | 0 | 6 |
 | `@tanstack/react-form` | 1.23.7 | 0 | 4 | 0 | 0 |
-| `better-auth` | 1.3.28 | 1 | 1 | 1 | 1 |
-| `i18next` | 25.6.0 | 0 | 0 | 0 | 4 |
+| `better-auth` | 1.3.28 | 0 | 1 | 1 | 2 |
 | `resend` | 6.2.0 | 0 | 2 | 1 | 0 |
 | `date-fns` | 4.1.0 | 0 | 0 | 2 | 0 |
+| `i18next` | 25.6.0 | 0 | 0 | 0 | 2 |
 | `@sentry/node` | 10.20.0 | 0 | 0 | 0 | 0 |
 | `@tanstack/react-table` | 8.21.3 | 0 | 0 | 0 | 0 |
 | `@testing-library/react` | 16.3.0 | 0 | 0 | 0 | 0 |
@@ -133,10 +112,10 @@ The following table lists the libraries in this project that have a rule pack.
 | `react-dom` | 19.2.0 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 4.1.14 | 0 | 0 | 0 | 0 |
 | `vitest` | 3.2.4 | 0 | 0 | 0 | 0 |
-| **Total** | | **1** | **367** | **40** | **72** |
+| **Total** | | **0** | **367** | **40** | **69** |
 
 <details>
-<summary>Results by rule (67 rules)</summary>
+<summary>Results by rule (65 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
@@ -144,7 +123,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`AI-SDK-006`](https://github.com/vercel/ai/blob/2c0eaadde765c073535dfe668dbcea3e1dc56c0c/packages/ai/src/generate-text/generate-text.ts#L258-L267) | 0 | 0 | 0 | 6 |
 | [`AI-SDK-008`](https://github.com/vercel/ai/blob/2c0eaadde765c073535dfe668dbcea3e1dc56c0c/content/docs/08-migration-guides/26-migration-guide-5-0.mdx#L516-L546) | 0 | 0 | 0 | 3 |
 | [`AI-SDK-009`](https://github.com/vercel/ai/blob/2c0eaadde765c073535dfe668dbcea3e1dc56c0c/packages/ai/src/generate-text/generate-text.ts#L199-L201) | 0 | 0 | 0 | 4 |
-| [`BETTER-AUTH-002`](https://github.com/better-auth/better-auth/blob/4428f08025f4183537a6c29fc924d994a9f974a1/docs/content/docs/guides/1-7-upgrade-guide.mdx#L479-L481) | 1 | 0 | 0 | 0 |
+| [`BETTER-AUTH-002`](https://github.com/better-auth/better-auth/blob/4428f08025f4183537a6c29fc924d994a9f974a1/docs/content/docs/guides/1-7-upgrade-guide.mdx#L479-L481) | 0 | 0 | 0 | 1 |
 | [`BETTER-AUTH-003`](https://github.com/better-auth/better-auth/blob/4428f08025f4183537a6c29fc924d994a9f974a1/packages/better-auth/src/auth/base.ts#L14-L38) | 0 | 1 | 0 | 0 |
 | [`BETTER-AUTH-004`](https://github.com/better-auth/better-auth/blob/4428f08025f4183537a6c29fc924d994a9f974a1/packages/better-auth/src/context/create-context.ts#L62-L76) | 0 | 0 | 1 | 0 |
 | [`BETTER-AUTH-005`](https://github.com/better-auth/better-auth/blob/4428f08025f4183537a6c29fc924d994a9f974a1/packages/better-auth/src/context/secret-utils.ts#L49-L53) | 0 | 0 | 0 | 1 |
@@ -153,10 +132,8 @@ The following table lists the libraries in this project that have a rule pack.
 | [`DRIZZLE-006`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/utils.ts#L115-L132) | 0 | 0 | 0 | 1 |
 | [`DRIZZLE-012`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/query-promise.ts#L27-L34) | 0 | 0 | 0 | 16 |
 | [`DRIZZLE-018`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/insert.ts#L84-L90) | 0 | 0 | 0 | 3 |
-| [`DRIZZLE-019`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/dialect.ts#L140-L149) | 0 | 0 | 0 | 2 |
 | [`DRIZZLE-025`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/query.ts#L65-L67) | 0 | 0 | 0 | 2 |
 | [`I18NEXT-001`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L369-L371) | 0 | 0 | 0 | 1 |
-| [`I18NEXT-008`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L520-L534) | 0 | 0 | 0 | 2 |
 | [`I18NEXT-016`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/EventEmitter.js#L17-L24) | 0 | 0 | 0 | 1 |
 | [`REACT-003`](https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react/src/ReactMemo.js#L12-L29) | 0 | 4 | 0 | 0 |
 | [`REACT-005`](https://github.com/reactjs/react.dev/blob/3d9862bce9612a3aefb110d6e1f623e907e8bce2/src/content/reference/react/useContext.md#L35-L41) | 0 | 7 | 0 | 0 |
@@ -226,7 +203,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/CarlosZiegler/fullstack-start-template.git

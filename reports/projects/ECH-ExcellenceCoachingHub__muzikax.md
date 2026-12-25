@@ -6,8 +6,8 @@ The scan reported no problems. 78 of the 1,406 checks stayed open.
 |---|---|
 | Project | [ECH-ExcellenceCoachingHub/muzikax](https://github.com/ECH-ExcellenceCoachingHub/muzikax) |
 | Commit | [`708a4d9`](https://github.com/ECH-ExcellenceCoachingHub/muzikax/tree/708a4d994fb498e2ca2ac511b4fa9e269948a113) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 571 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,9 +32,10 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 58 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 54 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | A configuration value cannot be read | 14 | For example, a function builds the configuration. |
 | No separate reason recorded | 6 | Usually a project-wide gap, listed below, keeps these checks open. |
+| A module or registration cannot be read | 4 | It is added in a way that the source does not show completely. |
 | **Total** | **78** | |
 
 The scan also recorded these project-wide gaps:
@@ -67,11 +68,11 @@ The scan also recorded these project-wide gaps:
 | 10 | `AWS-S3-005` | [backend/src/utils/s3.ts:147](https://github.com/ECH-ExcellenceCoachingHub/muzikax/blob/708a4d994fb498e2ca2ac511b4fa9e269948a113/backend/src/utils/s3.ts#L147) | Cannot verify @aws-sdk/client-s3#DeleteObjectCommand Key |
 | 11 | `AWS-S3-005` | [backend/src/utils/s3.ts:165](https://github.com/ECH-ExcellenceCoachingHub/muzikax/blob/708a4d994fb498e2ca2ac511b4fa9e269948a113/backend/src/utils/s3.ts#L165) | Cannot verify @aws-sdk/client-s3#PutObjectCommand Key |
 | 12 | `AXIOS-005` | [backend/test-email-notifications-and-2fa.js:52](https://github.com/ECH-ExcellenceCoachingHub/muzikax/blob/708a4d994fb498e2ca2ac511b4fa9e269948a113/backend/test-email-notifications-and-2fa.js#L52) | Cannot verify axios#default baseUrl, withXsrfToken |
-| 13 | `AXIOS-006` | [backend/src/controllers/stemController.js:160](https://github.com/ECH-ExcellenceCoachingHub/muzikax/blob/708a4d994fb498e2ca2ac511b4fa9e269948a113/backend/src/controllers/stemController.js#L160) | Cannot verify axios#default.get baseUrl, withXsrfToken |
+| 13 | `AXIOS-006` | [backend/src/controllers/stemController.js:160](https://github.com/ECH-ExcellenceCoachingHub/muzikax/blob/708a4d994fb498e2ca2ac511b4fa9e269948a113/backend/src/controllers/stemController.js#L160) | A condition decides whether axios#default.get runs |
 | 14 | `AXIOS-008` | [backend/test-email-notifications-and-2fa.js:52](https://github.com/ECH-ExcellenceCoachingHub/muzikax/blob/708a4d994fb498e2ca2ac511b4fa9e269948a113/backend/test-email-notifications-and-2fa.js#L52) | Cannot verify axios#default transitional.silentJSONParsing, transitional.forcedJSONParsing, transitional.clarifyTimeoutError, transitional.legacyInterceptorReqR |
-| 15 | `AXIOS-009` | [backend/src/controllers/stemController.js:160](https://github.com/ECH-ExcellenceCoachingHub/muzikax/blob/708a4d994fb498e2ca2ac511b4fa9e269948a113/backend/src/controllers/stemController.js#L160) | Cannot verify axios#default.get transitional.silentJSONParsing, transitional.forcedJSONParsing, transitional.clarifyTimeoutError, transitional.legacyInterceptor |
+| 15 | `AXIOS-009` | [backend/src/controllers/stemController.js:160](https://github.com/ECH-ExcellenceCoachingHub/muzikax/blob/708a4d994fb498e2ca2ac511b4fa9e269948a113/backend/src/controllers/stemController.js#L160) | A condition decides whether axios#default.get runs |
 | 16 | `AXIOS-011` | [backend/test-email-notifications-and-2fa.js:52](https://github.com/ECH-ExcellenceCoachingHub/muzikax/blob/708a4d994fb498e2ca2ac511b4fa9e269948a113/backend/test-email-notifications-and-2fa.js#L52) | Cannot verify axios#default validateStatus |
-| 17 | `AXIOS-012` | [backend/src/controllers/stemController.js:160](https://github.com/ECH-ExcellenceCoachingHub/muzikax/blob/708a4d994fb498e2ca2ac511b4fa9e269948a113/backend/src/controllers/stemController.js#L160) | Cannot verify axios#default.get validateStatus |
+| 17 | `AXIOS-012` | [backend/src/controllers/stemController.js:160](https://github.com/ECH-ExcellenceCoachingHub/muzikax/blob/708a4d994fb498e2ca2ac511b4fa9e269948a113/backend/src/controllers/stemController.js#L160) | A condition decides whether axios#default.get runs |
 | 18 | `JWT-002` | [backend/src/utils/jwt.ts:25](https://github.com/ECH-ExcellenceCoachingHub/muzikax/blob/708a4d994fb498e2ca2ac511b4fa9e269948a113/backend/src/utils/jwt.ts#L25) | Unresolved argument of jsonwebtoken#sign |
 | 19 | `JWT-002` | [backend/src/utils/jwt.ts:40](https://github.com/ECH-ExcellenceCoachingHub/muzikax/blob/708a4d994fb498e2ca2ac511b4fa9e269948a113/backend/src/utils/jwt.ts#L40) | Unresolved argument of jsonwebtoken#sign |
 | 20 | `JWT-002` | [backend/test-admin-api.js:62](https://github.com/ECH-ExcellenceCoachingHub/muzikax/blob/708a4d994fb498e2ca2ac511b4fa9e269948a113/backend/test-admin-api.js#L62) | Unresolved argument of jsonwebtoken#default.sign |
@@ -131,7 +132,7 @@ The scan also recorded these project-wide gaps:
 | 74 | `REACT-018` | [frontend/src/app/beats/page.js:66](https://github.com/ECH-ExcellenceCoachingHub/muzikax/blob/708a4d994fb498e2ca2ac511b4fa9e269948a113/frontend/src/app/beats/page.js#L66) | - |
 | 75 | `REACT-018` | [frontend/src/app/beats/page.js:76](https://github.com/ECH-ExcellenceCoachingHub/muzikax/blob/708a4d994fb498e2ca2ac511b4fa9e269948a113/frontend/src/app/beats/page.js#L76) | - |
 | 76 | `REACT-018` | [frontend/src/app/beats/page.js:119](https://github.com/ECH-ExcellenceCoachingHub/muzikax/blob/708a4d994fb498e2ca2ac511b4fa9e269948a113/frontend/src/app/beats/page.js#L119) | - |
-| 77 | `SOCKETIO-001` | [backend/src/server.js:63](https://github.com/ECH-ExcellenceCoachingHub/muzikax/blob/708a4d994fb498e2ca2ac511b4fa9e269948a113/backend/src/server.js#L63) | Unresolved argument of socket.io#Server |
+| 77 | `SOCKETIO-001` | [backend/src/server.js:63](https://github.com/ECH-ExcellenceCoachingHub/muzikax/blob/708a4d994fb498e2ca2ac511b4fa9e269948a113/backend/src/server.js#L63) | A condition decides whether socket.io#Server runs |
 | 78 | `SOCKETIO-004` | [backend/src/server.js:32](https://github.com/ECH-ExcellenceCoachingHub/muzikax/blob/708a4d994fb498e2ca2ac511b4fa9e269948a113/backend/src/server.js#L32) | Unresolved argument of socket.io#Server |
 
 </details>
@@ -269,7 +270,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/ECH-ExcellenceCoachingHub/muzikax.git

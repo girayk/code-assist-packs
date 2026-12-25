@@ -1,26 +1,26 @@
 # HussienALfajer/vertex-digital
 
-The scan reported 13 warnings. Nobody has reviewed the warnings yet.
+The scan reported 9 warnings. The review confirmed all of them.
 
 | | |
 |---|---|
 | Project | [HussienALfajer/vertex-digital](https://github.com/HussienALfajer/vertex-digital) |
 | Commit | [`0ee2085`](https://github.com/HussienALfajer/vertex-digital/tree/0ee20855ac757d4abd9b2773d777835728e2e7e6) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
 | Test date | 2026-12-24 |
 | Source files | 1,723 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 12,010 checks. A check is one rule applied to one place in the code.
+Code Assist made 11,988 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 13 | Code Assist found that the code breaks the rule |
-| Passed | 6,940 | The code follows the rule |
-| Open | 2,454 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 2,603 | The rule does not concern this place or the installed version |
-| **Total** | **12,010** | |
+| Failed | 9 | Code Assist found that the code breaks the rule |
+| Passed | 6,922 | The code follows the rule |
+| Open | 2,446 | The source does not show enough to decide, so nothing is reported |
+| Not applicable | 2,611 | The rule does not concern this place or the installed version |
+| **Total** | **11,988** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
@@ -28,33 +28,18 @@ Every check is listed in [HussienALfajer__vertex-digital.csv.gz](HussienALfajer_
 
 ## Findings
 
-### 1. Warning: `DRIZZLE-008`, 11 places
+### 1. Warning: `DRIZZLE-008`, 9 places
 
 | | |
 |---|---|
 | Rule | `DRIZZLE-008` ([source](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L508-L513)) |
 | Severity | Warning |
 | Library | `drizzle-orm` 0.45.3 |
-| Review | Not reviewed |
+| Review | Confirmed by reading the code |
 
 **Problem.** sql.raw() embeds the string verbatim, so interpolated values bypass parameter binding.
 
 **Fix.** Use sql`...` with bound parameters or sql.placeholder() instead of interpolating values into sql.raw().
-
-**Locations.** Withheld, because this kind of warning can point to a security weakness. It does not prove one.
-
-### 2. Warning: `PG-006`, 2 places
-
-| | |
-|---|---|
-| Rule | `PG-006` ([source](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698)) |
-| Severity | Warning |
-| Library | `pg` 8.23.1 |
-| Review | Not reviewed |
-
-**Problem.** Query text is sent verbatim, so interpolating runtime values into it bypasses parameter binding.
-
-**Fix.** Use parameters instead: client.query('SELECT * FROM t WHERE id = $1', [id]) or a { text, values } config object.
 
 **Locations.** Withheld, because this kind of warning can point to a security weakness. It does not prove one.
 
@@ -64,15 +49,15 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 2,232 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 2,209 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | The code may not run | 130 | It depends on a condition that the source does not settle. |
 | The rendered output cannot be read | 42 | It comes from other components or from a condition. |
+| A module or registration cannot be read | 31 | It is added in a way that the source does not show completely. |
 | The call cannot be followed | 21 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
-| A module or registration cannot be read | 16 | It is added in a way that the source does not show completely. |
 | An export or result cannot be read | 13 | Another function builds it. |
-| **Total** | **2,454** | |
+| **Total** | **2,446** | |
 
-To see all 2,454 open checks, filter [HussienALfajer__vertex-digital.csv.gz](HussienALfajer__vertex-digital.csv.gz) by the outcome `Open`.
+To see all 2,446 open checks, filter [HussienALfajer__vertex-digital.csv.gz](HussienALfajer__vertex-digital.csv.gz) by the outcome `Open`.
 
 ## Results by library
 
@@ -82,14 +67,14 @@ The following table lists the libraries in this project that have a rule pack.
 |---|---|---:|---:|---:|---:|
 | `zod` | 4.6.7 | 0 | 3,020 | 3 | 0 |
 | `next` | 16.4.3 | 0 | 608 | 207 | 2,079 |
-| `@tanstack/react-query` | 5.104.1 | 0 | 850 | 1,436 | 0 |
+| `@tanstack/react-query` | 5.104.1 | 0 | 828 | 1,436 | 0 |
 | `@nestjs/core` | 12.1.2 | 0 | 1,321 | 731 | 4 |
 | `react-i18next` | 17.0.15 | 0 | 0 | 0 | 496 |
 | `react` | 19.3.0 | 0 | 484 | 3 | 0 |
 | `openapi-fetch` | 0.17.0 | 0 | 288 | 0 | 3 |
-| `drizzle-orm` | 0.45.3 | 11 | 137 | 18 | 0 |
+| `drizzle-orm` | 0.45.3 | 9 | 139 | 10 | 8 |
 | `@tanstack/react-router` | 1.170.41 | 0 | 144 | 10 | 0 |
-| `pg` | 8.23.1 | 2 | 24 | 32 | 5 |
+| `pg` | 8.23.1 | 0 | 26 | 32 | 5 |
 | `react-hook-form` | 7.89.0 | 0 | 22 | 0 | 0 |
 | `pino` | 10.4.0 | 0 | 9 | 3 | 9 |
 | `nodemailer` | 10.3.1 | 0 | 4 | 7 | 3 |
@@ -104,7 +89,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `rxjs` | 7.8.2 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 4.3.3 | 0 | 0 | 0 | 0 |
 | `vite` | 8.3.4 | 0 | 0 | 0 | 0 |
-| **Total** | | **13** | **6,940** | **2,454** | **2,603** |
+| **Total** | | **9** | **6,922** | **2,446** | **2,611** |
 
 <details>
 <summary>Results by rule (150 rules)</summary>
@@ -116,7 +101,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`BETTER-AUTH-005`](https://github.com/better-auth/better-auth/blob/4428f08025f4183537a6c29fc924d994a9f974a1/packages/better-auth/src/context/secret-utils.ts#L49-L53) | 0 | 0 | 0 | 3 |
 | [`DRIZZLE-001`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/table.ts#L96-L106) | 0 | 134 | 0 | 0 |
 | [`DRIZZLE-005`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L528-L537) | 0 | 0 | 8 | 0 |
-| [`DRIZZLE-008`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L508-L513) | 11 | 2 | 10 | 0 |
+| [`DRIZZLE-008`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L508-L513) | 9 | 4 | 2 | 8 |
 | [`DRIZZLE-010`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/node-postgres/driver.ts#L91-L140) | 0 | 1 | 0 | 0 |
 | [`I18NEXT-001`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L369-L371) | 0 | 0 | 0 | 1 |
 | [`NEST-ASYNC-CONTEXT-001`](https://nodejs.org/docs/latest-v22.x/api/async_context.html#asynclocalstoragerunstore-callback-args) | 0 | 0 | 1 | 0 |
@@ -191,7 +176,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`OPENAPI-FETCH-008`](https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-fetch/src/index.js#L24-L35) | 0 | 1 | 0 | 0 |
 | [`PG-001`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L673-L675) | 0 | 2 | 4 | 0 |
 | [`PG-004`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 0 | 6 | 0 |
-| [`PG-006`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 2 | 0 | 4 | 0 |
+| [`PG-006`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 2 | 4 | 0 |
 | [`PG-008`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/query.js#L152-L155) | 0 | 0 | 6 | 0 |
 | [`PG-009`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 6 | 0 | 0 |
 | [`PG-010`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/query.js#L160-L162) | 0 | 0 | 6 | 0 |
@@ -233,7 +218,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`TQ-QUERY-005`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/packages/react-query/src/queryOptions.ts#L241-L252) | 0 | 114 | 0 | 0 |
 | [`TQ-QUERY-006`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/query-keys.md#L6-L13) | 0 | 111 | 181 | 0 |
 | [`TQ-QUERY-007`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/parallel-queries.md#L31-L45) | 0 | 0 | 4 | 0 |
-| [`TQ-QUERY-008`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/migrating-to-v5.md#L371-L377) | 0 | 22 | 28 | 0 |
+| [`TQ-QUERY-008`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/migrating-to-v5.md#L371-L377) | 0 | 0 | 28 | 0 |
 | [`TQ-QUERY-011`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/parallel-queries.md#L31-L45) | 0 | 4 | 0 | 0 |
 | [`TQ-QUERY-012`](https://github.com/TanStack/query/blob/40991b1632e48d50b43c0016fdf4253bd78bc62e/packages/query-core/src/queryObserver.ts#L203-L213) | 0 | 0 | 178 | 0 |
 | [`TQ-QUERY-013`](https://github.com/TanStack/query/blob/40991b1632e48d50b43c0016fdf4253bd78bc62e/packages/query-core/src/queryClient.ts#L91-L98) | 0 | 2 | 0 | 0 |
@@ -280,7 +265,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/HussienALfajer/vertex-digital.git

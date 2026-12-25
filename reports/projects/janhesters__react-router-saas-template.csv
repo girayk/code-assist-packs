@@ -8,8 +8,8 @@ library,rule,outcome,file,line,reason
 @aws-sdk/client-s3,AWS-S3-008,Not applicable,app/utils/s3.server.ts,10,
 date-fns,DATEFNS-008,Passed,app/features/billing/billing-sidebar-card.test.tsx,64,
 date-fns,DATEFNS-008,Passed,app/features/billing/billing-sidebar-card.test.tsx,91,
-date-fns,DATEFNS-008,Open,app/features/billing/billing-sidebar-card.tsx,69,Unresolved argument of date-fns#format
-date-fns,DATEFNS-008,Open,app/features/billing/billing-sidebar-card.tsx,74,Unresolved argument of date-fns#format
+date-fns,DATEFNS-008,Open,app/features/billing/billing-sidebar-card.tsx,69,A condition decides whether date-fns#format runs
+date-fns,DATEFNS-008,Open,app/features/billing/billing-sidebar-card.tsx,74,A condition decides whether date-fns#format runs
 date-fns,DATEFNS-010,Open,app/features/organizations/organizations-factories.server.ts,36,Unresolved argument of date-fns#addDays
 date-fns,DATEFNS-010,Open,app/features/organizations/organizations-factories.server.ts,62,Unresolved argument of date-fns#addDays
 date-fns,DATEFNS-010,Open,app/features/organizations/organizations-factories.server.ts,128,Unresolved argument of date-fns#addDays
@@ -24,26 +24,26 @@ i18next,I18NEXT-006,Passed,package.json,1,
 pg,PG-003,Passed,package.json,1,
 @prisma/client,PRISMA-006,Passed,package.json,1,
 @prisma/client,PRISMA-011,Passed,app/utils/database.server.ts,77,
-@prisma/client,PRISMA-011,Open,app/utils/database.server.ts,99,Unresolved argument of @prisma/client#PrismaClient
-@prisma/client,PRISMA-011,Open,app/utils/database.server.ts,104,Unresolved argument of @prisma/client#PrismaClient
+@prisma/client,PRISMA-011,Open,app/utils/database.server.ts,99,A condition decides whether @prisma/client#PrismaClient runs
+@prisma/client,PRISMA-011,Open,app/utils/database.server.ts,104,A condition decides whether @prisma/client#PrismaClient runs
 @prisma/client,PRISMA-012,Passed,app/utils/database.server.ts,77,
-@prisma/client,PRISMA-012,Open,app/utils/database.server.ts,99,"Cannot verify @prisma/client#PrismaClient datasourceUrl, datasources"
-@prisma/client,PRISMA-012,Open,app/utils/database.server.ts,104,"Cannot verify @prisma/client#PrismaClient datasourceUrl, datasources"
+@prisma/client,PRISMA-012,Open,app/utils/database.server.ts,99,A condition decides whether @prisma/client#PrismaClient runs
+@prisma/client,PRISMA-012,Open,app/utils/database.server.ts,104,A condition decides whether @prisma/client#PrismaClient runs
 @prisma/client,PRISMA-015,Passed,app/utils/database.server.ts,77,
-@prisma/client,PRISMA-015,Open,app/utils/database.server.ts,99,"Cannot verify @prisma/client#PrismaClient errorFormat, adapter, accelerateUrl, log, transactionOptions, omit, comments, queryPlanCacheMaxSize, __internal"
-@prisma/client,PRISMA-015,Open,app/utils/database.server.ts,104,"Cannot verify @prisma/client#PrismaClient errorFormat, adapter, accelerateUrl, log, transactionOptions, omit, comments, queryPlanCacheMaxSize, __internal"
+@prisma/client,PRISMA-015,Open,app/utils/database.server.ts,99,A condition decides whether @prisma/client#PrismaClient runs
+@prisma/client,PRISMA-015,Open,app/utils/database.server.ts,104,A condition decides whether @prisma/client#PrismaClient runs
 @prisma/client,PRISMA-016,Passed,app/utils/database.server.ts,77,
-@prisma/client,PRISMA-016,Open,app/utils/database.server.ts,99,Cannot verify @prisma/client#PrismaClient comments
-@prisma/client,PRISMA-016,Open,app/utils/database.server.ts,104,Cannot verify @prisma/client#PrismaClient comments
+@prisma/client,PRISMA-016,Open,app/utils/database.server.ts,99,A condition decides whether @prisma/client#PrismaClient runs
+@prisma/client,PRISMA-016,Open,app/utils/database.server.ts,104,A condition decides whether @prisma/client#PrismaClient runs
 @prisma/client,PRISMA-017,Passed,app/utils/database.server.ts,77,
-@prisma/client,PRISMA-017,Open,app/utils/database.server.ts,99,Cannot verify @prisma/client#PrismaClient queryPlanCacheMaxSize
-@prisma/client,PRISMA-017,Open,app/utils/database.server.ts,104,Cannot verify @prisma/client#PrismaClient queryPlanCacheMaxSize
+@prisma/client,PRISMA-017,Open,app/utils/database.server.ts,99,A condition decides whether @prisma/client#PrismaClient runs
+@prisma/client,PRISMA-017,Open,app/utils/database.server.ts,104,A condition decides whether @prisma/client#PrismaClient runs
 @prisma/client,PRISMA-018,Passed,app/utils/database.server.ts,77,
-@prisma/client,PRISMA-018,Open,app/utils/database.server.ts,99,Cannot verify @prisma/client#PrismaClient accelerateUrl
-@prisma/client,PRISMA-018,Open,app/utils/database.server.ts,104,Cannot verify @prisma/client#PrismaClient accelerateUrl
+@prisma/client,PRISMA-018,Open,app/utils/database.server.ts,99,A condition decides whether @prisma/client#PrismaClient runs
+@prisma/client,PRISMA-018,Open,app/utils/database.server.ts,104,A condition decides whether @prisma/client#PrismaClient runs
 @prisma/client,PRISMA-019,Passed,app/utils/database.server.ts,77,
-@prisma/client,PRISMA-019,Open,app/utils/database.server.ts,99,Cannot verify @prisma/client#PrismaClient omit
-@prisma/client,PRISMA-019,Open,app/utils/database.server.ts,104,Cannot verify @prisma/client#PrismaClient omit
+@prisma/client,PRISMA-019,Open,app/utils/database.server.ts,99,A condition decides whether @prisma/client#PrismaClient runs
+@prisma/client,PRISMA-019,Open,app/utils/database.server.ts,104,A condition decides whether @prisma/client#PrismaClient runs
 react,REACT-005,Passed,app/components/avatar-upload.tsx,121,
 react,REACT-005,Passed,app/components/ui/input-otp.tsx,48,
 react,REACT-005,Passed,app/components/ui/sidebar.tsx,48,
@@ -231,14 +231,14 @@ react-router,REACT-ROUTER-008,Open,app/features/billing/billing-action.server.ts
 react-router,REACT-ROUTER-008,Open,app/features/billing/billing-action.server.ts,166,Unresolved argument of react-router#redirect
 react-router,REACT-ROUTER-008,Open,app/features/billing/billing-action.server.ts,236,Unresolved argument of react-router#redirect
 react-router,REACT-ROUTER-008,Open,app/features/billing/billing-action.server.ts,278,Unresolved argument of react-router#redirect
-react-router,REACT-ROUTER-008,Open,app/features/onboarding/onboarding-helpers.server.ts,72,Unresolved argument of react-router#redirect
+react-router,REACT-ROUTER-008,Open,app/features/onboarding/onboarding-helpers.server.ts,72,A condition decides whether react-router#redirect runs
 react-router,REACT-ROUTER-008,Open,app/features/onboarding/onboarding-helpers.server.ts,79,Unresolved argument of react-router#redirect
 react-router,REACT-ROUTER-008,Open,app/features/onboarding/onboarding-helpers.server.ts,102,Unresolved argument of react-router#redirect
 react-router,REACT-ROUTER-008,Open,app/features/onboarding/onboarding-helpers.server.ts,110,Unresolved argument of react-router#redirect
 react-router,REACT-ROUTER-008,Open,app/features/onboarding/onboarding-helpers.server.ts,160,Unresolved argument of react-router#redirect
 react-router,REACT-ROUTER-008,Open,app/features/onboarding/organization/onboarding-organization-action.server.ts,56,Unresolved argument of react-router#redirect
-react-router,REACT-ROUTER-008,Open,app/features/onboarding/user-account/onboarding-user-account-action.server.ts,133,Unresolved argument of react-router#redirect
-react-router,REACT-ROUTER-008,Open,app/features/onboarding/user-account/onboarding-user-account-action.server.ts,139,Unresolved argument of react-router#redirect
+react-router,REACT-ROUTER-008,Open,app/features/onboarding/user-account/onboarding-user-account-action.server.ts,133,A condition decides whether react-router#redirect runs
+react-router,REACT-ROUTER-008,Open,app/features/onboarding/user-account/onboarding-user-account-action.server.ts,139,A condition decides whether react-router#redirect runs
 react-router,REACT-ROUTER-008,Open,app/features/onboarding/user-account/onboarding-user-account-action.server.ts,142,Unresolved argument of react-router#redirect
 react-router,REACT-ROUTER-008,Open,app/features/organizations/create-organization/create-organization-action.server.ts,54,Unresolved argument of react-router#redirect
 react-router,REACT-ROUTER-008,Open,app/features/organizations/layout/sidebar-layout-action.server.ts,71,Unresolved argument of react-router#redirect
@@ -248,20 +248,20 @@ react-router,REACT-ROUTER-008,Open,app/features/user-accounts/settings/account/a
 react-router,REACT-ROUTER-008,Open,app/features/user-authentication/login/login-action.server.ts,95,Unresolved argument of react-router#redirect
 react-router,REACT-ROUTER-008,Open,app/features/user-authentication/registration/register-action.server.ts,144,Unresolved argument of react-router#redirect
 react-router,REACT-ROUTER-008,Open,app/features/user-authentication/user-authentication-helpers.server.ts,16,Unresolved argument of react-router#redirect
-react-router,REACT-ROUTER-008,Open,app/features/user-authentication/user-authentication-middleware.server.ts,27,Unresolved argument of react-router#redirect
-react-router,REACT-ROUTER-008,Open,app/features/user-authentication/user-authentication-middleware.server.ts,58,Unresolved argument of react-router#redirect
+react-router,REACT-ROUTER-008,Open,app/features/user-authentication/user-authentication-middleware.server.ts,27,A condition decides whether react-router#redirect runs
+react-router,REACT-ROUTER-008,Open,app/features/user-authentication/user-authentication-middleware.server.ts,58,A condition decides whether react-router#redirect runs
 react-router,REACT-ROUTER-008,Open,app/routes/_authenticated-routes+/onboarding+/_index.tsx,4,Unresolved argument of react-router#redirect
-react-router,REACT-ROUTER-008,Open,app/routes/_authenticated-routes+/organizations_+/$organizationSlug+/_sidebar-layout.tsx,52,Unresolved argument of react-router#redirect
+react-router,REACT-ROUTER-008,Open,app/routes/_authenticated-routes+/organizations_+/$organizationSlug+/_sidebar-layout.tsx,52,A condition decides whether react-router#redirect runs
 react-router,REACT-ROUTER-008,Open,app/routes/_authenticated-routes+/organizations_+/$organizationSlug+/settings+/_index.tsx,13,Unresolved argument of react-router#redirect
-react-router,REACT-ROUTER-008,Open,app/routes/_authenticated-routes+/organizations_+/_index.tsx,31,Unresolved argument of react-router#redirect
-react-router,REACT-ROUTER-008,Open,app/routes/_user-authentication+/_anonymous-routes+/auth.callback.ts,93,Unresolved argument of react-router#redirect
-react-router,REACT-ROUTER-008,Open,app/routes/_user-authentication+/_anonymous-routes+/auth.callback.ts,133,Unresolved argument of react-router#redirect
-react-router,REACT-ROUTER-008,Open,app/routes/_user-authentication+/_anonymous-routes+/auth.callback.ts,213,Unresolved argument of react-router#redirect
-react-router,REACT-ROUTER-008,Open,app/routes/_user-authentication+/_anonymous-routes+/auth.callback.ts,233,Unresolved argument of react-router#redirect
+react-router,REACT-ROUTER-008,Open,app/routes/_authenticated-routes+/organizations_+/_index.tsx,31,A condition decides whether react-router#redirect runs
+react-router,REACT-ROUTER-008,Open,app/routes/_user-authentication+/_anonymous-routes+/auth.callback.ts,93,A condition decides whether react-router#redirect runs
+react-router,REACT-ROUTER-008,Open,app/routes/_user-authentication+/_anonymous-routes+/auth.callback.ts,133,A condition decides whether react-router#redirect runs
+react-router,REACT-ROUTER-008,Open,app/routes/_user-authentication+/_anonymous-routes+/auth.callback.ts,213,A condition decides whether react-router#redirect runs
+react-router,REACT-ROUTER-008,Open,app/routes/_user-authentication+/_anonymous-routes+/auth.callback.ts,233,A condition decides whether react-router#redirect runs
 react-router,REACT-ROUTER-008,Open,app/routes/_user-authentication+/_anonymous-routes+/auth.callback.ts,277,Unresolved argument of react-router#redirect
-react-router,REACT-ROUTER-008,Open,app/routes/_user-authentication+/_anonymous-routes+/login.confirm.ts,125,Unresolved argument of react-router#redirect
-react-router,REACT-ROUTER-008,Open,app/routes/_user-authentication+/_anonymous-routes+/login.confirm.ts,139,Unresolved argument of react-router#redirect
-react-router,REACT-ROUTER-008,Open,app/routes/_user-authentication+/_anonymous-routes+/login.confirm.ts,187,Unresolved argument of react-router#redirect
+react-router,REACT-ROUTER-008,Open,app/routes/_user-authentication+/_anonymous-routes+/login.confirm.ts,125,A condition decides whether react-router#redirect runs
+react-router,REACT-ROUTER-008,Open,app/routes/_user-authentication+/_anonymous-routes+/login.confirm.ts,139,A condition decides whether react-router#redirect runs
+react-router,REACT-ROUTER-008,Open,app/routes/_user-authentication+/_anonymous-routes+/login.confirm.ts,187,A condition decides whether react-router#redirect runs
 react-router,REACT-ROUTER-008,Open,app/routes/_user-authentication+/_anonymous-routes+/login.confirm.ts,191,Unresolved argument of react-router#redirect
 react-router,REACT-ROUTER-008,Open,app/routes/_user-authentication+/_anonymous-routes+/register.confirm.ts,103,Unresolved argument of react-router#redirect
 react-router,REACT-ROUTER-008,Passed,app/routes/_user-authentication+/logout.ts,7,
@@ -271,17 +271,17 @@ react-router,REACT-ROUTER-009,Passed,app/features/billing/billing-action.server.
 react-router,REACT-ROUTER-009,Passed,app/features/billing/billing-action.server.ts,201,
 react-router,REACT-ROUTER-009,Passed,app/features/billing/billing-action.server.ts,264,
 react-router,REACT-ROUTER-009,Passed,app/features/color-scheme/color-scheme.server.ts,43,
-react-router,REACT-ROUTER-009,Open,app/features/onboarding/user-account/onboarding-user-account-action.server.ts,61,Unresolved argument of react-router#data
+react-router,REACT-ROUTER-009,Open,app/features/onboarding/user-account/onboarding-user-account-action.server.ts,61,A condition decides whether react-router#data runs
 react-router,REACT-ROUTER-009,Passed,app/features/organizations/layout/sidebar-layout-action.server.ts,112,
-react-router,REACT-ROUTER-009,Open,app/features/organizations/settings/general/general-organization-settings-action.server.ts,122,Unresolved argument of react-router#data
+react-router,REACT-ROUTER-009,Open,app/features/organizations/settings/general/general-organization-settings-action.server.ts,122,A condition decides whether react-router#data runs
 react-router,REACT-ROUTER-009,Passed,app/features/organizations/settings/general/general-organization-settings-action.server.ts,176,
-react-router,REACT-ROUTER-009,Open,app/features/organizations/settings/team-members/team-members-action.server.tsx,220,Unresolved argument of react-router#data
+react-router,REACT-ROUTER-009,Open,app/features/organizations/settings/team-members/team-members-action.server.tsx,220,A condition decides whether react-router#data runs
 react-router,REACT-ROUTER-009,Passed,app/features/organizations/settings/team-members/team-members-action.server.tsx,340,
 react-router,REACT-ROUTER-009,Passed,app/features/organizations/settings/team-members/team-members-action.server.tsx,472,
-react-router,REACT-ROUTER-009,Open,app/features/user-accounts/settings/account/account-settings-action.server.ts,91,Unresolved argument of react-router#data
+react-router,REACT-ROUTER-009,Open,app/features/user-accounts/settings/account/account-settings-action.server.ts,91,A condition decides whether react-router#data runs
 react-router,REACT-ROUTER-009,Passed,app/features/user-accounts/settings/account/account-settings-action.server.ts,120,
 react-router,REACT-ROUTER-009,Passed,app/features/user-authentication/registration/register-action.server.ts,42,
-react-router,REACT-ROUTER-009,Open,app/features/user-authentication/registration/register-action.server.ts,69,Unresolved argument of react-router#data
+react-router,REACT-ROUTER-009,Open,app/features/user-authentication/registration/register-action.server.ts,69,A condition decides whether react-router#data runs
 react-router,REACT-ROUTER-009,Passed,app/features/user-authentication/registration/register-action.server.ts,127,
 react-router,REACT-ROUTER-009,Passed,app/root.tsx,75,
 react-router,REACT-ROUTER-009,Passed,app/routes/_authenticated-routes+/organizations_+/$organizationSlug+/_sidebar-layout.spec.ts,411,
@@ -318,7 +318,7 @@ stripe,STRIPE-010,Passed,app/features/billing/stripe-admin.server.ts,43,
 stripe,STRIPE-011,Open,app/routes/api+/v1+/stripe.webhooks.ts,56,Unresolved argument of stripe#default
 stripe,STRIPE-012,Open,app/routes/api+/v1+/stripe.webhooks.ts,56,Unresolved argument of stripe#default
 stripe,STRIPE-013,Open,app/routes/api+/v1+/stripe.webhooks.ts,56,Unresolved argument of stripe#default
-stripe,STRIPE-015,Open,app/features/billing/stripe-helpers.server.ts,57,Unresolved argument of stripe#default
+stripe,STRIPE-015,Open,app/features/billing/stripe-helpers.server.ts,57,A condition decides whether stripe#default runs
 stripe,STRIPE-015,Passed,app/features/billing/stripe-helpers.server.ts,77,
 stripe,STRIPE-015,Passed,app/features/billing/stripe-helpers.server.ts,144,
 stripe,STRIPE-015,Passed,app/features/billing/stripe-helpers.server.ts,190,

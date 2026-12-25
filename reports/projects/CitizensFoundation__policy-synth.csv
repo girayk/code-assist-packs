@@ -1,6 +1,6 @@
 library,rule,outcome,file,line,reason
-@anthropic-ai/sdk,ANTHROPIC-001,Open,agents/src/aiModels/claudeChat.ts,380,"Cannot verify @anthropic-ai/sdk#default apiKey, authToken, credentials, config, profile"
-@anthropic-ai/sdk,ANTHROPIC-002,Open,agents/src/aiModels/claudeChat.ts,380,Cannot verify @anthropic-ai/sdk#default maxRetries
+@anthropic-ai/sdk,ANTHROPIC-001,Open,agents/src/aiModels/claudeChat.ts,380,A condition decides whether @anthropic-ai/sdk#default runs
+@anthropic-ai/sdk,ANTHROPIC-002,Open,agents/src/aiModels/claudeChat.ts,380,A condition decides whether @anthropic-ai/sdk#default runs
 axios,AXIOS-003,Passed,agents/src/connectors/collaboration/allOurIdeasConnector.ts,111,
 axios,AXIOS-003,Passed,agents/src/connectors/collaboration/allOurIdeasConnector.ts,145,
 axios,AXIOS-003,Passed,agents/src/connectors/collaboration/yourPrioritiesConnector.ts,220,
@@ -26,7 +26,7 @@ axios,AXIOS-006,Passed,agents/src/deepResearch/webScraper.ts,75,
 axios,AXIOS-006,Passed,engineer/src/agent.ts,102,
 axios,AXIOS-007,Passed,agents/src/connectors/collaboration/allOurIdeasConnector.ts,111,
 axios,AXIOS-007,Passed,agents/src/connectors/collaboration/allOurIdeasConnector.ts,145,
-axios,AXIOS-007,Open,agents/src/connectors/collaboration/yourPrioritiesConnector.ts,220,"Cannot verify axios#default.post baseUrl, withXsrfToken"
+axios,AXIOS-007,Open,agents/src/connectors/collaboration/yourPrioritiesConnector.ts,220,A condition decides whether axios#default.post runs
 axios,AXIOS-007,Passed,agents/src/connectors/collaboration/yourPrioritiesConnector.ts,319,
 axios,AXIOS-007,Passed,agents/src/connectors/collaboration/yourPrioritiesConnector.ts,348,
 axios,AXIOS-007,Passed,agents/src/connectors/collaboration/yourPrioritiesConnector.ts,401,
@@ -42,7 +42,7 @@ axios,AXIOS-009,Passed,agents/src/deepResearch/webScraper.ts,75,
 axios,AXIOS-009,Not applicable,engineer/src/agent.ts,102,
 axios,AXIOS-010,Passed,agents/src/connectors/collaboration/allOurIdeasConnector.ts,111,
 axios,AXIOS-010,Passed,agents/src/connectors/collaboration/allOurIdeasConnector.ts,145,
-axios,AXIOS-010,Open,agents/src/connectors/collaboration/yourPrioritiesConnector.ts,220,"Cannot verify axios#default.post transitional.silentJSONParsing, transitional.forcedJSONParsing, transitional.clarifyTimeoutError, transitional.legacyInterceptorReqResOrdering, transitional.advertiseZstdAcceptEncoding, transitional.validateStatusUndefinedResolves, transitional.encodeBasicAuthUsername"
+axios,AXIOS-010,Open,agents/src/connectors/collaboration/yourPrioritiesConnector.ts,220,A condition decides whether axios#default.post runs
 axios,AXIOS-010,Passed,agents/src/connectors/collaboration/yourPrioritiesConnector.ts,319,
 axios,AXIOS-010,Passed,agents/src/connectors/collaboration/yourPrioritiesConnector.ts,348,
 axios,AXIOS-010,Passed,agents/src/connectors/collaboration/yourPrioritiesConnector.ts,401,
@@ -58,7 +58,7 @@ axios,AXIOS-012,Not applicable,agents/src/deepResearch/webScraper.ts,75,
 axios,AXIOS-012,Not applicable,engineer/src/agent.ts,102,
 axios,AXIOS-013,Not applicable,agents/src/connectors/collaboration/allOurIdeasConnector.ts,111,
 axios,AXIOS-013,Not applicable,agents/src/connectors/collaboration/allOurIdeasConnector.ts,145,
-axios,AXIOS-013,Open,agents/src/connectors/collaboration/yourPrioritiesConnector.ts,220,Cannot verify axios#default.post validateStatus
+axios,AXIOS-013,Open,agents/src/connectors/collaboration/yourPrioritiesConnector.ts,220,A condition decides whether axios#default.post runs
 axios,AXIOS-013,Not applicable,agents/src/connectors/collaboration/yourPrioritiesConnector.ts,319,
 axios,AXIOS-013,Not applicable,agents/src/connectors/collaboration/yourPrioritiesConnector.ts,348,
 axios,AXIOS-013,Not applicable,agents/src/connectors/collaboration/yourPrioritiesConnector.ts,401,
@@ -85,15 +85,15 @@ express,EXPRESS-019,Not applicable,api/src/app.ts,93,
 express,EXPRESS-019,Not applicable,api/src/app.ts,98,
 express,EXPRESS-019,Not applicable,api/src/app.ts,103,
 ioredis,IOREDIS-004,Passed,agents/package.json,1,
-ioredis,IOREDIS-009,Open,agents/src/aiModels/openAiResponsesCleanup.ts,969,Cannot verify ioredis#default protocol
+ioredis,IOREDIS-009,Open,agents/src/aiModels/openAiResponsesCleanup.ts,969,A condition decides whether ioredis#default runs
 ioredis,IOREDIS-009,Open,agents/src/base/redisClient.ts,2,Cannot verify ioredis#default protocol
 ioredis,IOREDIS-009,Open,agents/src/base/simpleAgent.ts,17,Cannot verify ioredis#default protocol
 ioredis,IOREDIS-009,Not applicable,projects/skillsFirst/agents/src/jobDescriptions/triggerAgentQueue.ts,4,
-ioredis,IOREDIS-010,Open,agents/src/aiModels/openAiResponsesCleanup.ts,969,Cannot verify ioredis#default sentinels
+ioredis,IOREDIS-010,Open,agents/src/aiModels/openAiResponsesCleanup.ts,969,A condition decides whether ioredis#default runs
 ioredis,IOREDIS-010,Open,agents/src/base/redisClient.ts,2,Cannot verify ioredis#default sentinels
 ioredis,IOREDIS-010,Open,agents/src/base/simpleAgent.ts,17,Cannot verify ioredis#default sentinels
 ioredis,IOREDIS-010,Not applicable,projects/skillsFirst/agents/src/jobDescriptions/triggerAgentQueue.ts,4,
-ioredis,IOREDIS-011,Open,agents/src/aiModels/openAiResponsesCleanup.ts,969,Cannot verify ioredis#default name
+ioredis,IOREDIS-011,Open,agents/src/aiModels/openAiResponsesCleanup.ts,969,A condition decides whether ioredis#default runs
 ioredis,IOREDIS-011,Not applicable,agents/src/base/redisClient.ts,2,
 ioredis,IOREDIS-011,Not applicable,agents/src/base/simpleAgent.ts,17,
 ioredis,IOREDIS-011,Not applicable,projects/skillsFirst/agents/src/jobDescriptions/triggerAgentQueue.ts,4,
@@ -103,15 +103,15 @@ ioredis,IOREDIS-012,Not applicable,agents/src/base/agentQueue.ts,330,
 ioredis,IOREDIS-012,Passed,agents/src/base/simpleAgent.ts,386,
 ioredis,IOREDIS-012,Not applicable,agents/src/operations/agentQueueManager.ts,268,
 ioredis,IOREDIS-012,Not applicable,agents/src/operations/agentQueueManager.ts,300,
-ioredis,IOREDIS-016,Open,agents/src/aiModels/openAiResponsesCleanup.ts,969,Cannot verify ioredis#default retryStrategy
+ioredis,IOREDIS-016,Open,agents/src/aiModels/openAiResponsesCleanup.ts,969,A condition decides whether ioredis#default runs
 ioredis,IOREDIS-016,Open,agents/src/base/redisClient.ts,2,Cannot verify ioredis#default retryStrategy
 ioredis,IOREDIS-016,Open,agents/src/base/simpleAgent.ts,17,Cannot verify ioredis#default retryStrategy
 ioredis,IOREDIS-016,Not applicable,projects/skillsFirst/agents/src/jobDescriptions/triggerAgentQueue.ts,4,
-ioredis,IOREDIS-017,Open,agents/src/aiModels/openAiResponsesCleanup.ts,969,Cannot verify ioredis#default maxRetriesPerRequest
+ioredis,IOREDIS-017,Open,agents/src/aiModels/openAiResponsesCleanup.ts,969,A condition decides whether ioredis#default runs
 ioredis,IOREDIS-017,Open,agents/src/base/redisClient.ts,2,Cannot verify ioredis#default maxRetriesPerRequest
 ioredis,IOREDIS-017,Open,agents/src/base/simpleAgent.ts,17,Cannot verify ioredis#default maxRetriesPerRequest
 ioredis,IOREDIS-017,Not applicable,projects/skillsFirst/agents/src/jobDescriptions/triggerAgentQueue.ts,4,
-ioredis,IOREDIS-019,Open,agents/src/aiModels/openAiResponsesCleanup.ts,969,Cannot verify ioredis#default himportFieldsets
+ioredis,IOREDIS-019,Open,agents/src/aiModels/openAiResponsesCleanup.ts,969,A condition decides whether ioredis#default runs
 ioredis,IOREDIS-019,Open,agents/src/base/redisClient.ts,2,Cannot verify ioredis#default himportFieldsets
 ioredis,IOREDIS-019,Open,agents/src/base/simpleAgent.ts,17,Cannot verify ioredis#default himportFieldsets
 ioredis,IOREDIS-019,Not applicable,projects/skillsFirst/agents/src/jobDescriptions/triggerAgentQueue.ts,4,
@@ -167,9 +167,9 @@ openai,OPENAI-001,Passed,agents/package.json,1,
 openai,OPENAI-002,Passed,agents/src/aiModels/openAiChat.ts,78,
 openai,OPENAI-002,Passed,agents/src/aiModels/openAiDecisions.ts,119,
 openai,OPENAI-002,Passed,agents/src/aiModels/openAiRealtime.ts,193,
-openai,OPENAI-002,Open,agents/src/aiModels/openAiResponses.ts,410,Unresolved argument of openai#default
-openai,OPENAI-002,Open,agents/src/aiModels/openAiResponses.ts,458,Unresolved argument of openai#default
-openai,OPENAI-002,Open,agents/src/aiModels/openAiResponses.ts,493,Unresolved argument of openai#default
+openai,OPENAI-002,Open,agents/src/aiModels/openAiResponses.ts,410,A condition decides whether openai#default runs
+openai,OPENAI-002,Open,agents/src/aiModels/openAiResponses.ts,458,A condition decides whether openai#default runs
+openai,OPENAI-002,Open,agents/src/aiModels/openAiResponses.ts,493,A condition decides whether openai#default runs
 openai,OPENAI-002,Passed,agents/src/aiModels/openAiResponsesCleanup.ts,908,
 openai,OPENAI-002,Passed,agents/src/tests/aiModels/openAiDecisions.test.ts,85,
 openai,OPENAI-002,Open,agents/src/tools/generateDocumentation.ts,111,Unresolved argument of openai#OpenAI
@@ -186,9 +186,9 @@ openai,OPENAI-003,Passed,agents/src/aiModels/azureOpenAiChat.ts,39,
 openai,OPENAI-003,Passed,agents/src/aiModels/openAiChat.ts,78,
 openai,OPENAI-003,Passed,agents/src/aiModels/openAiDecisions.ts,119,
 openai,OPENAI-003,Passed,agents/src/aiModels/openAiRealtime.ts,193,
-openai,OPENAI-003,Open,agents/src/aiModels/openAiResponses.ts,410,Cannot verify openai#default httpAgent
-openai,OPENAI-003,Open,agents/src/aiModels/openAiResponses.ts,458,Cannot verify openai#default httpAgent
-openai,OPENAI-003,Open,agents/src/aiModels/openAiResponses.ts,493,Cannot verify openai#default httpAgent
+openai,OPENAI-003,Open,agents/src/aiModels/openAiResponses.ts,410,A condition decides whether openai#default runs
+openai,OPENAI-003,Open,agents/src/aiModels/openAiResponses.ts,458,A condition decides whether openai#default runs
+openai,OPENAI-003,Open,agents/src/aiModels/openAiResponses.ts,493,A condition decides whether openai#default runs
 openai,OPENAI-003,Passed,agents/src/aiModels/openAiResponsesCleanup.ts,908,
 openai,OPENAI-003,Passed,agents/src/tests/aiModels/openAiDecisions.test.ts,85,
 openai,OPENAI-003,Open,agents/src/tools/generateDocumentation.ts,111,Cannot verify openai#OpenAI httpAgent
@@ -240,28 +240,28 @@ redis,REDIS-008,Not applicable,api/src/app.ts,38,
 redis,REDIS-008,Not applicable,api/src/controllers/analyticsController.ts,9,
 redis,REDIS-008,Not applicable,api/src/controllers/analyticsController.ts,16,
 sequelize,SEQUELIZE-001,Passed,agents/package.json,1,
-sequelize,SEQUELIZE-005,Open,agents/src/dbModels/sequelize.ts,48,Cannot verify sequelize#Sequelize operatorsAliases
-sequelize,SEQUELIZE-005,Open,agents/src/dbModels/sequelize.ts,56,Cannot verify sequelize#Sequelize operatorsAliases
-sequelize,SEQUELIZE-005,Open,agents/src/dbModels/sequelize.ts,85,Cannot verify sequelize#Sequelize operatorsAliases
-sequelize,SEQUELIZE-005,Open,projects/ecasEric/webApi/dist/src/models/index.js,14,Cannot verify sequelize#Sequelize operatorsAliases
-sequelize,SEQUELIZE-005,Open,projects/ecasEric/webApi/dist/src/models/index.js,21,Cannot verify sequelize#Sequelize operatorsAliases
-sequelize,SEQUELIZE-005,Open,projects/ecasEric/webApi/src/models/index.ts,18,Cannot verify sequelize#Sequelize operatorsAliases
-sequelize,SEQUELIZE-005,Open,projects/ecasEric/webApi/src/models/index.ts,24,Cannot verify sequelize#Sequelize operatorsAliases
+sequelize,SEQUELIZE-005,Open,agents/src/dbModels/sequelize.ts,48,A condition decides whether sequelize#Sequelize runs
+sequelize,SEQUELIZE-005,Open,agents/src/dbModels/sequelize.ts,56,A condition decides whether sequelize#Sequelize runs
+sequelize,SEQUELIZE-005,Open,agents/src/dbModels/sequelize.ts,85,A condition decides whether sequelize#Sequelize runs
+sequelize,SEQUELIZE-005,Open,projects/ecasEric/webApi/dist/src/models/index.js,14,A condition decides whether sequelize#Sequelize runs
+sequelize,SEQUELIZE-005,Open,projects/ecasEric/webApi/dist/src/models/index.js,21,A condition decides whether sequelize#Sequelize runs
+sequelize,SEQUELIZE-005,Open,projects/ecasEric/webApi/src/models/index.ts,18,A condition decides whether sequelize#Sequelize runs
+sequelize,SEQUELIZE-005,Open,projects/ecasEric/webApi/src/models/index.ts,24,A condition decides whether sequelize#Sequelize runs
 sequelize,SEQUELIZE-006,Passed,agents/src/operations/agentRegistryManager.ts,48,
 sequelize,SEQUELIZE-006,Passed,agents/src/operations/agentRegistryManager.ts,51,
 sequelize,SEQUELIZE-006,Passed,agents/src/operations/agentRegistryManager.ts,52,
-sequelize,SEQUELIZE-009,Open,agents/src/dbModels/sequelize.ts,48,Cannot verify sequelize#Sequelize dialect
-sequelize,SEQUELIZE-009,Open,agents/src/dbModels/sequelize.ts,56,Cannot verify sequelize#Sequelize dialect
-sequelize,SEQUELIZE-009,Open,agents/src/dbModels/sequelize.ts,85,Cannot verify sequelize#Sequelize dialect
-sequelize,SEQUELIZE-009,Open,projects/ecasEric/webApi/dist/src/models/index.js,14,Cannot verify sequelize#Sequelize dialect
-sequelize,SEQUELIZE-009,Open,projects/ecasEric/webApi/dist/src/models/index.js,21,Cannot verify sequelize#Sequelize dialect
-sequelize,SEQUELIZE-009,Open,projects/ecasEric/webApi/src/models/index.ts,18,Cannot verify sequelize#Sequelize dialect
-sequelize,SEQUELIZE-009,Open,projects/ecasEric/webApi/src/models/index.ts,24,Cannot verify sequelize#Sequelize dialect
-sequelize,SEQUELIZE-010,Open,agents/src/dbModels/sequelize.ts,48,Cannot verify sequelize#Sequelize timezone
-sequelize,SEQUELIZE-010,Open,agents/src/dbModels/sequelize.ts,56,Cannot verify sequelize#Sequelize timezone
-sequelize,SEQUELIZE-010,Open,agents/src/dbModels/sequelize.ts,85,Cannot verify sequelize#Sequelize timezone
-sequelize,SEQUELIZE-010,Open,projects/ecasEric/webApi/dist/src/models/index.js,14,Cannot verify sequelize#Sequelize timezone
-sequelize,SEQUELIZE-010,Open,projects/ecasEric/webApi/dist/src/models/index.js,21,Cannot verify sequelize#Sequelize timezone
-sequelize,SEQUELIZE-010,Open,projects/ecasEric/webApi/src/models/index.ts,18,Cannot verify sequelize#Sequelize timezone
-sequelize,SEQUELIZE-010,Open,projects/ecasEric/webApi/src/models/index.ts,24,Cannot verify sequelize#Sequelize timezone
+sequelize,SEQUELIZE-009,Open,agents/src/dbModels/sequelize.ts,48,A condition decides whether sequelize#Sequelize runs
+sequelize,SEQUELIZE-009,Open,agents/src/dbModels/sequelize.ts,56,A condition decides whether sequelize#Sequelize runs
+sequelize,SEQUELIZE-009,Open,agents/src/dbModels/sequelize.ts,85,A condition decides whether sequelize#Sequelize runs
+sequelize,SEQUELIZE-009,Open,projects/ecasEric/webApi/dist/src/models/index.js,14,A condition decides whether sequelize#Sequelize runs
+sequelize,SEQUELIZE-009,Open,projects/ecasEric/webApi/dist/src/models/index.js,21,A condition decides whether sequelize#Sequelize runs
+sequelize,SEQUELIZE-009,Open,projects/ecasEric/webApi/src/models/index.ts,18,A condition decides whether sequelize#Sequelize runs
+sequelize,SEQUELIZE-009,Open,projects/ecasEric/webApi/src/models/index.ts,24,A condition decides whether sequelize#Sequelize runs
+sequelize,SEQUELIZE-010,Open,agents/src/dbModels/sequelize.ts,48,A condition decides whether sequelize#Sequelize runs
+sequelize,SEQUELIZE-010,Open,agents/src/dbModels/sequelize.ts,56,A condition decides whether sequelize#Sequelize runs
+sequelize,SEQUELIZE-010,Open,agents/src/dbModels/sequelize.ts,85,A condition decides whether sequelize#Sequelize runs
+sequelize,SEQUELIZE-010,Open,projects/ecasEric/webApi/dist/src/models/index.js,14,A condition decides whether sequelize#Sequelize runs
+sequelize,SEQUELIZE-010,Open,projects/ecasEric/webApi/dist/src/models/index.js,21,A condition decides whether sequelize#Sequelize runs
+sequelize,SEQUELIZE-010,Open,projects/ecasEric/webApi/src/models/index.ts,18,A condition decides whether sequelize#Sequelize runs
+sequelize,SEQUELIZE-010,Open,projects/ecasEric/webApi/src/models/index.ts,24,A condition decides whether sequelize#Sequelize runs
 sequelize,SEQUELIZE-006,Failed,,,location withheld

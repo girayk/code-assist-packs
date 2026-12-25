@@ -100,7 +100,7 @@ multer,MULTER-006,Passed,sever/server.js,18,
 multer,MULTER-007,Passed,sever/server.js,18,
 multer,MULTER-008,Passed,sever/server.js,18,
 multer,MULTER-009,Passed,sever/server.js,18,
-mysql2,MYSQL2-002,Open,server/db.js,76,Cannot verify mysql2/promise#default.createPool ssl
+mysql2,MYSQL2-002,Open,server/db.js,76,A condition decides whether mysql2/promise#default.createPool runs
 mysql2,MYSQL2-002,Open,server/mysqlAdapter.js,39,Cannot verify mysql2/promise#default.createConnection ssl
 mysql2,MYSQL2-002,Open,src/lib/mysqlAdapter.js,30,Cannot verify mysql2/promise#default.createPool ssl
 mysql2,MYSQL2-002,Open,test-planetscale.js,55,Cannot verify mysql2/promise#default.createConnection ssl
@@ -108,7 +108,7 @@ mysql2,MYSQL2-002,Passed,tools/add-sync-columns.js,4,
 mysql2,MYSQL2-002,Passed,tools/db-inspect.js,5,
 mysql2,MYSQL2-002,Passed,tools/sync-local-simulate.js,4,
 mysql2,MYSQL2-002,Passed,tools/sync-to-central.js,14,
-mysql2,MYSQL2-003,Open,server/db.js,76,Cannot verify mysql2/promise#default.createPool maxPreparedStatements
+mysql2,MYSQL2-003,Open,server/db.js,76,A condition decides whether mysql2/promise#default.createPool runs
 mysql2,MYSQL2-003,Passed,server/mysqlAdapter.js,39,
 mysql2,MYSQL2-003,Open,src/lib/mysqlAdapter.js,30,Cannot verify mysql2/promise#default.createPool maxPreparedStatements
 mysql2,MYSQL2-003,Open,test-planetscale.js,55,Cannot verify mysql2/promise#default.createConnection maxPreparedStatements
@@ -125,6 +125,7 @@ mysql2,MYSQL2-004,Passed,server/server.js,48,
 mysql2,MYSQL2-004,Open,server/server.js,1264,Unresolved argument of mysql2/promise#default.createPool
 mysql2,MYSQL2-004,Passed,server/server.js,1286,
 mysql2,MYSQL2-004,Passed,server/server.js,1300,
+mysql2,MYSQL2-004,Open,server/server.js,1341,Unresolved argument of mysql2/promise#default.createPool
 mysql2,MYSQL2-004,Passed,server/server.js,1347,
 mysql2,MYSQL2-004,Passed,server/server.js,1358,
 mysql2,MYSQL2-004,Open,server/server.js,1455,Unresolved argument of mysql2/promise#default.createPool
@@ -133,6 +134,8 @@ mysql2,MYSQL2-004,Passed,server/server.js,1501,
 mysql2,MYSQL2-004,Passed,server/server.js,1504,
 mysql2,MYSQL2-004,Passed,server/server.js,1519,
 mysql2,MYSQL2-004,Open,server/server.js,1537,Unresolved argument of mysql2/promise#default.createPool
+mysql2,MYSQL2-004,Passed,server/server.js,1639,
+mysql2,MYSQL2-004,Passed,server/server.js,1642,
 mysql2,MYSQL2-004,Passed,server/server.js,1662,
 mysql2,MYSQL2-004,Passed,server/server.js,1726,
 mysql2,MYSQL2-004,Passed,server/server.js,1739,
@@ -383,6 +386,3 @@ react-dom,REACT-DOM-001,Not applicable,src/lib/printUtils.jsx,95,
 react-dom,REACT-DOM-001,Not applicable,src/lib/printUtils.jsx,203,
 react-dom,REACT-DOM-001,Not applicable,src/lib/printUtils.jsx,500,
 react-dom,REACT-DOM-001,Not applicable,src/lib/printUtils.jsx,630,
-mysql2,MYSQL2-004,Failed,,,location withheld
-mysql2,MYSQL2-004,Failed,,,location withheld
-mysql2,MYSQL2-004,Failed,,,location withheld

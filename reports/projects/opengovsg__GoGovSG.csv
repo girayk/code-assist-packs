@@ -6,11 +6,11 @@ library,rule,outcome,file,line,reason
 @aws-sdk/client-s3,AWS-S3-005,Open,src/server/services/aws.ts,76,Cannot verify @aws-sdk/client-s3#PutObjectCommand Key
 @aws-sdk/client-s3,AWS-S3-006,Not applicable,src/server/services/aws.ts,60,
 @aws-sdk/client-s3,AWS-S3-006,Not applicable,src/server/services/aws.ts,76,
-@aws-sdk/client-s3,AWS-S3-007,Open,src/server/inversify.config.ts,214,"Cannot verify @aws-sdk/client-s3#S3Client s3ForcePathStyle, s3BucketEndpoint, s3UseArnRegion, maxRetries, signatureVersion, httpOptions, computeChecksums, sslEnabled, convertResponseTypes, correctClockSkew, hostPrefixEnabled, endpointDiscoveryEnabled"
-@aws-sdk/client-s3,AWS-S3-007,Open,src/server/inversify.config.ts,246,"Cannot verify @aws-sdk/client-s3#S3Client s3ForcePathStyle, s3BucketEndpoint, s3UseArnRegion, maxRetries, signatureVersion, httpOptions, computeChecksums, sslEnabled, convertResponseTypes, correctClockSkew, hostPrefixEnabled, endpointDiscoveryEnabled"
+@aws-sdk/client-s3,AWS-S3-007,Open,src/server/inversify.config.ts,214,A condition decides whether @aws-sdk/client-s3#S3Client runs
+@aws-sdk/client-s3,AWS-S3-007,Open,src/server/inversify.config.ts,246,A condition decides whether @aws-sdk/client-s3#S3Client runs
 @aws-sdk/client-s3,AWS-S3-007,Passed,test/server/repositories/UrlRepository.test.ts,60,
-@aws-sdk/client-s3,AWS-S3-008,Open,src/server/inversify.config.ts,214,"Cannot verify @aws-sdk/client-s3#S3Client maxAttempts, retryMode"
-@aws-sdk/client-s3,AWS-S3-008,Open,src/server/inversify.config.ts,246,"Cannot verify @aws-sdk/client-s3#S3Client maxAttempts, retryMode"
+@aws-sdk/client-s3,AWS-S3-008,Open,src/server/inversify.config.ts,214,A condition decides whether @aws-sdk/client-s3#S3Client runs
+@aws-sdk/client-s3,AWS-S3-008,Open,src/server/inversify.config.ts,246,A condition decides whether @aws-sdk/client-s3#S3Client runs
 @aws-sdk/client-s3,AWS-S3-008,Passed,test/server/repositories/UrlRepository.test.ts,60,
 cookie-parser,COOKIE-PARSER-003,Passed,package.json,1,
 express,EXPRESS-001,Passed,src/server/index.ts,184,
@@ -52,12 +52,12 @@ express,EXPRESS-007,Passed,src/server/modules/redirect/__tests__/shortUrlRouteGu
 express,EXPRESS-007,Passed,src/server/util/__tests__/handleUriError.test.ts,16,
 express,EXPRESS-007,Passed,src/server/util/__tests__/handleUriError.test.ts,21,
 express,EXPRESS-007,Passed,src/server/util/__tests__/handleUriError.test.ts,24,
-express,EXPRESS-010,Open,src/server/index.ts,188,Unresolved argument of express#default
+express,EXPRESS-010,Open,src/server/index.ts,188,A condition decides whether express#default runs
 express,EXPRESS-010,Not applicable,src/server/index.ts,191,
 express,EXPRESS-010,Not applicable,src/server/index.ts,192,
 express,EXPRESS-010,Not applicable,test/server/util/errorHandler.test.ts,12,
 express,EXPRESS-010,Not applicable,test/server/util/errorHandler.test.ts,13,
-express,EXPRESS-011,Open,src/server/index.ts,188,Unresolved argument of express#default
+express,EXPRESS-011,Open,src/server/index.ts,188,A condition decides whether express#default runs
 express,EXPRESS-011,Not applicable,src/server/index.ts,191,
 express,EXPRESS-011,Not applicable,src/server/index.ts,192,
 express,EXPRESS-011,Not applicable,test/server/util/errorHandler.test.ts,12,
@@ -85,8 +85,8 @@ express,EXPRESS-022,Open,src/server/api/login/index.ts,51,Unresolved argument of
 express,EXPRESS-022,Open,src/server/api/logout.ts,11,Unresolved argument of express#default.Router
 express,EXPRESS-022,Open,src/server/api/qrcode.ts,43,Unresolved argument of express#default.Router
 express,EXPRESS-022,Passed,src/server/api/sso/index.ts,17,
-express,EXPRESS-022,Open,src/server/api/sso/index.ts,27,Unresolved argument of express#default.Router
-express,EXPRESS-022,Open,src/server/api/sso/index.ts,32,Unresolved argument of express#default.Router
+express,EXPRESS-022,Open,src/server/api/sso/index.ts,27,A condition decides whether express#default.Router runs
+express,EXPRESS-022,Open,src/server/api/sso/index.ts,32,A condition decides whether express#default.Router runs
 express,EXPRESS-022,Open,src/server/api/statistics.ts,15,Unresolved argument of express#default.Router
 express,EXPRESS-022,Open,src/server/api/user/index.ts,99,Unresolved argument of express#default.Router
 express,EXPRESS-022,Open,src/server/api/user/index.ts,117,Unresolved argument of express#default.Router

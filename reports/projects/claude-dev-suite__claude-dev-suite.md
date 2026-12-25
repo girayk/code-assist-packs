@@ -1,13 +1,13 @@
 # claude-dev-suite/claude-dev-suite
 
-The scan reported 3 warnings. Nobody has reviewed the warnings yet.
+The scan reported 3 warnings. The review confirmed all of them.
 
 | | |
 |---|---|
 | Project | [claude-dev-suite/claude-dev-suite](https://github.com/claude-dev-suite/claude-dev-suite) |
 | Commit | [`522d405`](https://github.com/claude-dev-suite/claude-dev-suite/tree/522d40571fb34a2863f3bf92164e0f54046226e9) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 1,043 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -35,7 +35,7 @@ Every check is listed in [claude-dev-suite__claude-dev-suite.csv.gz](claude-dev-
 | Rule | `TLUE-029` ([source](https://github.com/testing-library/user-event/blob/166517a3d457b9e5a2a348aaf258e7f290fd4c8b/src/utility/type.ts#L6-L23)) |
 | Severity | Warning |
 | Library | `@testing-library/user-event` 14.6.7 |
-| Review | Not reviewed |
+| Review | Confirmed by reading the code |
 
 **Problem.** `type(element, text, options)` on a `setup()` instance destructures only `skipClick`, `skipAutoClose`, `initialSelectionStart` and `initialSelectionEnd`; every other option in that object, notably `delay`, is silently ignored.
 
@@ -56,7 +56,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 107 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 97 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 10 | It is added in a way that the source does not show completely. |
 | **Total** | **107** | |
 
 <details>
@@ -81,15 +82,15 @@ The following table groups the open checks by the reason that Code Assist record
 | 15 | `EXPRESS-005` | [configurator/dashboard/server/tests/security-findings-2025.test.ts:96](https://github.com/claude-dev-suite/claude-dev-suite/blob/522d40571fb34a2863f3bf92164e0f54046226e9/configurator/dashboard/server/tests/security-findings-2025.test.ts#L96) | Unresolved condition argument of express#default |
 | 16 | `EXPRESS-005` | [configurator/dashboard/server/tests/security-hardening.test.ts:57](https://github.com/claude-dev-suite/claude-dev-suite/blob/522d40571fb34a2863f3bf92164e0f54046226e9/configurator/dashboard/server/tests/security-hardening.test.ts#L57) | Unresolved condition argument of express#default |
 | 17 | `EXPRESS-005` | [configurator/dashboard/server/tests/security-hardening.test.ts:64](https://github.com/claude-dev-suite/claude-dev-suite/blob/522d40571fb34a2863f3bf92164e0f54046226e9/configurator/dashboard/server/tests/security-hardening.test.ts#L64) | Unresolved condition argument of express#default |
-| 18 | `EXPRESS-007` | [configurator/dashboard/server/src/routes/agents.routes.ts:52](https://github.com/claude-dev-suite/claude-dev-suite/blob/522d40571fb34a2863f3bf92164e0f54046226e9/configurator/dashboard/server/src/routes/agents.routes.ts#L52) | Unresolved argument of express#Router |
+| 18 | `EXPRESS-007` | [configurator/dashboard/server/src/routes/agents.routes.ts:52](https://github.com/claude-dev-suite/claude-dev-suite/blob/522d40571fb34a2863f3bf92164e0f54046226e9/configurator/dashboard/server/src/routes/agents.routes.ts#L52) | A condition decides whether express#Router runs |
 | 19 | `EXPRESS-007` | [configurator/dashboard/server/src/routes/analytics.routes.ts:312](https://github.com/claude-dev-suite/claude-dev-suite/blob/522d40571fb34a2863f3bf92164e0f54046226e9/configurator/dashboard/server/src/routes/analytics.routes.ts#L312) | Unresolved argument of express#Router |
-| 20 | `EXPRESS-007` | [configurator/dashboard/server/src/routes/code-review.routes.ts:290](https://github.com/claude-dev-suite/claude-dev-suite/blob/522d40571fb34a2863f3bf92164e0f54046226e9/configurator/dashboard/server/src/routes/code-review.routes.ts#L290) | Unresolved argument of express#Router |
-| 21 | `EXPRESS-007` | [configurator/dashboard/server/src/routes/custom-agents.routes.ts:831](https://github.com/claude-dev-suite/claude-dev-suite/blob/522d40571fb34a2863f3bf92164e0f54046226e9/configurator/dashboard/server/src/routes/custom-agents.routes.ts#L831) | Unresolved argument of express#Router |
-| 22 | `EXPRESS-007` | [configurator/dashboard/server/src/routes/hooks.routes.ts:259](https://github.com/claude-dev-suite/claude-dev-suite/blob/522d40571fb34a2863f3bf92164e0f54046226e9/configurator/dashboard/server/src/routes/hooks.routes.ts#L259) | Unresolved argument of express#Router |
-| 23 | `EXPRESS-007` | [configurator/dashboard/server/src/routes/live-performance.routes.ts:379](https://github.com/claude-dev-suite/claude-dev-suite/blob/522d40571fb34a2863f3bf92164e0f54046226e9/configurator/dashboard/server/src/routes/live-performance.routes.ts#L379) | Unresolved argument of express#Router |
-| 24 | `EXPRESS-007` | [configurator/dashboard/server/src/routes/management.routes.ts:126](https://github.com/claude-dev-suite/claude-dev-suite/blob/522d40571fb34a2863f3bf92164e0f54046226e9/configurator/dashboard/server/src/routes/management.routes.ts#L126) | Unresolved argument of express#Router |
-| 25 | `EXPRESS-007` | [configurator/dashboard/server/src/routes/templates.routes.ts:78](https://github.com/claude-dev-suite/claude-dev-suite/blob/522d40571fb34a2863f3bf92164e0f54046226e9/configurator/dashboard/server/src/routes/templates.routes.ts#L78) | Unresolved argument of express#Router |
-| 26 | `EXPRESS-007` | [configurator/dashboard/server/tests/security-findings-2025.test.ts:244](https://github.com/claude-dev-suite/claude-dev-suite/blob/522d40571fb34a2863f3bf92164e0f54046226e9/configurator/dashboard/server/tests/security-findings-2025.test.ts#L244) | Unresolved argument of express#default |
+| 20 | `EXPRESS-007` | [configurator/dashboard/server/src/routes/code-review.routes.ts:290](https://github.com/claude-dev-suite/claude-dev-suite/blob/522d40571fb34a2863f3bf92164e0f54046226e9/configurator/dashboard/server/src/routes/code-review.routes.ts#L290) | A condition decides whether express#Router runs |
+| 21 | `EXPRESS-007` | [configurator/dashboard/server/src/routes/custom-agents.routes.ts:831](https://github.com/claude-dev-suite/claude-dev-suite/blob/522d40571fb34a2863f3bf92164e0f54046226e9/configurator/dashboard/server/src/routes/custom-agents.routes.ts#L831) | A condition decides whether express#Router runs |
+| 22 | `EXPRESS-007` | [configurator/dashboard/server/src/routes/hooks.routes.ts:259](https://github.com/claude-dev-suite/claude-dev-suite/blob/522d40571fb34a2863f3bf92164e0f54046226e9/configurator/dashboard/server/src/routes/hooks.routes.ts#L259) | A condition decides whether express#Router runs |
+| 23 | `EXPRESS-007` | [configurator/dashboard/server/src/routes/live-performance.routes.ts:379](https://github.com/claude-dev-suite/claude-dev-suite/blob/522d40571fb34a2863f3bf92164e0f54046226e9/configurator/dashboard/server/src/routes/live-performance.routes.ts#L379) | A condition decides whether express#Router runs |
+| 24 | `EXPRESS-007` | [configurator/dashboard/server/src/routes/management.routes.ts:126](https://github.com/claude-dev-suite/claude-dev-suite/blob/522d40571fb34a2863f3bf92164e0f54046226e9/configurator/dashboard/server/src/routes/management.routes.ts#L126) | A condition decides whether express#Router runs |
+| 25 | `EXPRESS-007` | [configurator/dashboard/server/src/routes/templates.routes.ts:78](https://github.com/claude-dev-suite/claude-dev-suite/blob/522d40571fb34a2863f3bf92164e0f54046226e9/configurator/dashboard/server/src/routes/templates.routes.ts#L78) | A condition decides whether express#Router runs |
+| 26 | `EXPRESS-007` | [configurator/dashboard/server/tests/security-findings-2025.test.ts:244](https://github.com/claude-dev-suite/claude-dev-suite/blob/522d40571fb34a2863f3bf92164e0f54046226e9/configurator/dashboard/server/tests/security-findings-2025.test.ts#L244) | A condition decides whether express#default runs |
 | 27 | `EXPRESS-022` | [configurator/dashboard/server/src/routes/codegen.routes.ts:122](https://github.com/claude-dev-suite/claude-dev-suite/blob/522d40571fb34a2863f3bf92164e0f54046226e9/configurator/dashboard/server/src/routes/codegen.routes.ts#L122) | Unresolved argument of express#Router |
 | 28 | `EXPRESS-022` | [configurator/dashboard/server/src/routes/codegen.routes.ts:166](https://github.com/claude-dev-suite/claude-dev-suite/blob/522d40571fb34a2863f3bf92164e0f54046226e9/configurator/dashboard/server/src/routes/codegen.routes.ts#L166) | Unresolved argument of express#Router |
 | 29 | `EXPRESS-022` | [configurator/dashboard/server/src/routes/codegen.routes.ts:187](https://github.com/claude-dev-suite/claude-dev-suite/blob/522d40571fb34a2863f3bf92164e0f54046226e9/configurator/dashboard/server/src/routes/codegen.routes.ts#L187) | Unresolved argument of express#Router |
@@ -169,8 +170,8 @@ The following table groups the open checks by the reason that Code Assist record
 | 103 | `MULTER-004` | [configurator/dashboard/server/src/routes/custom-agents.routes.ts:48](https://github.com/claude-dev-suite/claude-dev-suite/blob/522d40571fb34a2863f3bf92164e0f54046226e9/configurator/dashboard/server/src/routes/custom-agents.routes.ts#L48) | Cannot verify multer#default limits.fileSize |
 | 104 | `MULTER-004` | [configurator/dashboard/server/src/routes/custom-agents.routes.ts:123](https://github.com/claude-dev-suite/claude-dev-suite/blob/522d40571fb34a2863f3bf92164e0f54046226e9/configurator/dashboard/server/src/routes/custom-agents.routes.ts#L123) | Cannot verify multer#default limits.fileSize |
 | 105 | `REACT-DOM-003` | [configurator/dashboard/src/components/tutorial/TutorialProvider.tsx:310](https://github.com/claude-dev-suite/claude-dev-suite/blob/522d40571fb34a2863f3bf92164e0f54046226e9/configurator/dashboard/src/components/tutorial/TutorialProvider.tsx#L310) | Unresolved argument of react-dom#createPortal |
-| 106 | `TLUE-011` | [configurator/dashboard/src/components/common/\_\_tests\_\_/Modal.test.tsx:91](https://github.com/claude-dev-suite/claude-dev-suite/blob/522d40571fb34a2863f3bf92164e0f54046226e9/configurator/dashboard/src/components/common/__tests__/Modal.test.tsx#L91) | Unresolved argument of @testing-library/user-event#default.setup |
-| 107 | `TLUE-030` | [configurator/dashboard/src/components/common/\_\_tests\_\_/Modal.test.tsx:91](https://github.com/claude-dev-suite/claude-dev-suite/blob/522d40571fb34a2863f3bf92164e0f54046226e9/configurator/dashboard/src/components/common/__tests__/Modal.test.tsx#L91) | Cannot verify @testing-library/user-event#default.setup ctrlKey, shiftKey, altKey, metaKey, skipHover, skipClick, delay, advanceTimers, applyAccept, autoModify, |
+| 106 | `TLUE-011` | [configurator/dashboard/src/components/common/\_\_tests\_\_/Modal.test.tsx:91](https://github.com/claude-dev-suite/claude-dev-suite/blob/522d40571fb34a2863f3bf92164e0f54046226e9/configurator/dashboard/src/components/common/__tests__/Modal.test.tsx#L91) | A condition decides whether @testing-library/user-event#default.setup runs |
+| 107 | `TLUE-030` | [configurator/dashboard/src/components/common/\_\_tests\_\_/Modal.test.tsx:91](https://github.com/claude-dev-suite/claude-dev-suite/blob/522d40571fb34a2863f3bf92164e0f54046226e9/configurator/dashboard/src/components/common/__tests__/Modal.test.tsx#L91) | A condition decides whether @testing-library/user-event#default.setup runs |
 
 </details>
 
@@ -303,7 +304,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/claude-dev-suite/claude-dev-suite.git

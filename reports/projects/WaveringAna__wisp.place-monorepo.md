@@ -6,8 +6,8 @@ The scan reported no problems. 56 of the 339 checks stayed open.
 |---|---|
 | Project | [WaveringAna/wisp.place-monorepo](https://github.com/WaveringAna/wisp.place-monorepo) |
 | Commit | [`4e57652`](https://github.com/WaveringAna/wisp.place-monorepo/tree/4e57652b16a3532a0696a040170bdb15111e75b5) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 677 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 56 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 55 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 1 | It is added in a way that the source does not show completely. |
 | **Total** | **56** | |
 
 <details>
@@ -62,7 +63,7 @@ The following table groups the open checks by the reason that Code Assist record
 | 20 | `REACT-014` | [apps/dashboard/src/store.ts:32](https://github.com/WaveringAna/wisp.place-monorepo/blob/4e57652b16a3532a0696a040170bdb15111e75b5/apps/dashboard/src/store.ts#L32) | Unresolved argument of react#useSyncExternalStore |
 | 21 | `REACT-014` | [apps/main-app/public/editor/store.ts:25](https://github.com/WaveringAna/wisp.place-monorepo/blob/4e57652b16a3532a0696a040170bdb15111e75b5/apps/main-app/public/editor/store.ts#L25) | Unresolved argument of react#useSyncExternalStore |
 | 22 | `REACT-022` | [apps/main-app/public/editor/upload-progress.ts:120](https://github.com/WaveringAna/wisp.place-monorepo/blob/4e57652b16a3532a0696a040170bdb15111e75b5/apps/main-app/public/editor/upload-progress.ts#L120) | Unresolved argument of react#useEffectEvent |
-| 23 | `REACT-DOM-001` | [apps/labeler/src/ui/app.tsx:684](https://github.com/WaveringAna/wisp.place-monorepo/blob/4e57652b16a3532a0696a040170bdb15111e75b5/apps/labeler/src/ui/app.tsx#L684) | Unresolved argument of react-dom/client#createRoot |
+| 23 | `REACT-DOM-001` | [apps/labeler/src/ui/app.tsx:684](https://github.com/WaveringAna/wisp.place-monorepo/blob/4e57652b16a3532a0696a040170bdb15111e75b5/apps/labeler/src/ui/app.tsx#L684) | A condition decides whether react-dom/client#createRoot runs |
 | 24 | `TQ-QUERY-001` | [apps/main-app/public/editor/queries.ts:109](https://github.com/WaveringAna/wisp.place-monorepo/blob/4e57652b16a3532a0696a040170bdb15111e75b5/apps/main-app/public/editor/queries.ts#L109) | Unresolved argument of @tanstack/react-query#useQuery |
 | 25 | `TQ-QUERY-002` | [apps/dashboard/src/app.tsx:104](https://github.com/WaveringAna/wisp.place-monorepo/blob/4e57652b16a3532a0696a040170bdb15111e75b5/apps/dashboard/src/app.tsx#L104) | Cannot verify @tanstack/react-query#QueryClientProvider client |
 | 26 | `TQ-QUERY-006` | [apps/dashboard/src/data/account.ts:36](https://github.com/WaveringAna/wisp.place-monorepo/blob/4e57652b16a3532a0696a040170bdb15111e75b5/apps/dashboard/src/data/account.ts#L36) | Cannot verify @tanstack/react-query#queryOptions queryKey |
@@ -182,7 +183,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/WaveringAna/wisp.place-monorepo.git

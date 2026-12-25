@@ -1,26 +1,26 @@
 # Skill-Issue-Studios-LLC/starpod
 
-The scan reported no problems. 208 of the 643 checks stayed open.
+The scan reported no problems. 208 of the 629 checks stayed open.
 
 | | |
 |---|---|
 | Project | [Skill-Issue-Studios-LLC/starpod](https://github.com/Skill-Issue-Studios-LLC/starpod) |
 | Commit | [`3c06180`](https://github.com/Skill-Issue-Studios-LLC/starpod/tree/3c06180019f4d8a05825523aa2c0b924ee873862) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 389 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 643 checks. A check is one rule applied to one place in the code.
+Code Assist made 629 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
-| Passed | 226 | The code follows the rule |
+| Passed | 212 | The code follows the rule |
 | Open | 208 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 209 | The rule does not concern this place or the installed version |
-| **Total** | **643** | |
+| **Total** | **629** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 208 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 205 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 3 | It is added in a way that the source does not show completely. |
 | **Total** | **208** | |
 
 <details>
@@ -40,8 +41,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `ASTRO-003` | [packages/starpod/src/lib/episode-cues.ts:41](https://github.com/Skill-Issue-Studios-LLC/starpod/blob/3c06180019f4d8a05825523aa2c0b924ee873862/packages/starpod/src/lib/episode-cues.ts#L41) | Unresolved argument of astro:content#getCollection |
-| 2 | `ASTRO-003` | [packages/starpod/src/lib/episode-cues.ts:42](https://github.com/Skill-Issue-Studios-LLC/starpod/blob/3c06180019f4d8a05825523aa2c0b924ee873862/packages/starpod/src/lib/episode-cues.ts#L42) | Unresolved argument of astro:content#getCollection |
+| 1 | `ASTRO-003` | [packages/starpod/src/lib/episode-cues.ts:41](https://github.com/Skill-Issue-Studios-LLC/starpod/blob/3c06180019f4d8a05825523aa2c0b924ee873862/packages/starpod/src/lib/episode-cues.ts#L41) | A condition decides whether astro:content#getCollection runs |
+| 2 | `ASTRO-003` | [packages/starpod/src/lib/episode-cues.ts:42](https://github.com/Skill-Issue-Studios-LLC/starpod/blob/3c06180019f4d8a05825523aa2c0b924ee873862/packages/starpod/src/lib/episode-cues.ts#L42) | A condition decides whether astro:content#getCollection runs |
 | 3 | `ASTRO-011` | [packages/starpod/src/lib/remote-image.ts:59](https://github.com/Skill-Issue-Studios-LLC/starpod/blob/3c06180019f4d8a05825523aa2c0b924ee873862/packages/starpod/src/lib/remote-image.ts#L59) | Unresolved argument of astro:assets#getImage |
 | 4 | `ASTRO-012` | [packages/starpod/src/lib/remote-image.ts:59](https://github.com/Skill-Issue-Studios-LLC/starpod/blob/3c06180019f4d8a05825523aa2c0b924ee873862/packages/starpod/src/lib/remote-image.ts#L59) | Cannot verify astro:assets#getImage src |
 | 5 | `DRIZZLE-006` | [apps/starpod.dev/src/server/db/store.ts:112](https://github.com/Skill-Issue-Studios-LLC/starpod/blob/3c06180019f4d8a05825523aa2c0b924ee873862/apps/starpod.dev/src/server/db/store.ts#L112) | Unresolved argument of drizzle-orm/libsql#drizzle |
@@ -55,7 +56,7 @@ The following table groups the open checks by the reason that Code Assist record
 | 13 | `VALIBOT-006` | [apps/starpod.dev/src/pages/api/shows/\[id\]/domains/index.ts:22](https://github.com/Skill-Issue-Studios-LLC/starpod/blob/3c06180019f4d8a05825523aa2c0b924ee873862/apps/starpod.dev/src/pages/api/shows/%5Bid%5D/domains/index.ts#L22) | Cannot verify valibot#safeParse ~run |
 | 14 | `VALIBOT-006` | [apps/starpod.dev/src/server/db/store.ts:25](https://github.com/Skill-Issue-Studios-LLC/starpod/blob/3c06180019f4d8a05825523aa2c0b924ee873862/apps/starpod.dev/src/server/db/store.ts#L25) | Cannot verify valibot#parse ~run |
 | 15 | `VALIBOT-006` | [apps/starpod.dev/src/server/db/store.ts:32](https://github.com/Skill-Issue-Studios-LLC/starpod/blob/3c06180019f4d8a05825523aa2c0b924ee873862/apps/starpod.dev/src/server/db/store.ts#L32) | Cannot verify valibot#parse ~run |
-| 16 | `VALIBOT-006` | [apps/starpod.dev/src/server/db/store.ts:35](https://github.com/Skill-Issue-Studios-LLC/starpod/blob/3c06180019f4d8a05825523aa2c0b924ee873862/apps/starpod.dev/src/server/db/store.ts#L35) | Cannot verify valibot#parse ~run |
+| 16 | `VALIBOT-006` | [apps/starpod.dev/src/server/db/store.ts:35](https://github.com/Skill-Issue-Studios-LLC/starpod/blob/3c06180019f4d8a05825523aa2c0b924ee873862/apps/starpod.dev/src/server/db/store.ts#L35) | A condition decides whether valibot#parse runs |
 | 17 | `VALIBOT-006` | [apps/starpod.dev/src/server/db/store.ts:37](https://github.com/Skill-Issue-Studios-LLC/starpod/blob/3c06180019f4d8a05825523aa2c0b924ee873862/apps/starpod.dev/src/server/db/store.ts#L37) | Cannot verify valibot#parse ~run |
 | 18 | `VALIBOT-006` | [apps/starpod.dev/src/server/db/store.ts:192](https://github.com/Skill-Issue-Studios-LLC/starpod/blob/3c06180019f4d8a05825523aa2c0b924ee873862/apps/starpod.dev/src/server/db/store.ts#L192) | Cannot verify valibot#parse ~run |
 | 19 | `VALIBOT-006` | [apps/starpod.dev/src/server/db/store.ts:224](https://github.com/Skill-Issue-Studios-LLC/starpod/blob/3c06180019f4d8a05825523aa2c0b924ee873862/apps/starpod.dev/src/server/db/store.ts#L224) | Cannot verify valibot#parse ~run |
@@ -259,7 +260,7 @@ The following table lists the libraries in this project that have a rule pack.
 |---|---|---:|---:|---:|---:|
 | `valibot` | 1.4.1 | 0 | 94 | 196 | 0 |
 | `vitest` | 4.1.7 | 0 | 0 | 0 | 207 |
-| `drizzle-orm` | 0.45.2 | 0 | 108 | 6 | 0 |
+| `drizzle-orm` | 0.45.2 | 0 | 94 | 6 | 0 |
 | `astro` | 7.4.14 | 0 | 15 | 4 | 0 |
 | `better-auth` | 1.7.30 | 0 | 4 | 0 | 2 |
 | `resend` | 6.44.0 | 0 | 2 | 2 | 0 |
@@ -267,10 +268,10 @@ The following table lists the libraries in this project that have a rule pack.
 | `vite` | 8.4.1 | 0 | 1 | 0 | 0 |
 | `react-dom` | 19.2.0 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 4.3.0 | 0 | 0 | 0 | 0 |
-| **Total** | | **0** | **226** | **208** | **209** |
+| **Total** | | **0** | **212** | **208** | **209** |
 
 <details>
-<summary>Results by rule (38 rules)</summary>
+<summary>Results by rule (37 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
@@ -289,7 +290,6 @@ The following table lists the libraries in this project that have a rule pack.
 | [`DRIZZLE-006`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/utils.ts#L115-L132) | 0 | 6 | 5 | 0 |
 | [`DRIZZLE-012`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/query-promise.ts#L27-L34) | 0 | 57 | 0 | 0 |
 | [`DRIZZLE-018`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/insert.ts#L84-L90) | 0 | 3 | 0 | 0 |
-| [`DRIZZLE-019`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/dialect.ts#L140-L149) | 0 | 14 | 0 | 0 |
 | [`DRIZZLE-022`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sqlite-core/query-builders/insert.ts#L348-L366) | 0 | 1 | 1 | 0 |
 | [`DRIZZLE-025`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/query.ts#L65-L67) | 0 | 14 | 0 | 0 |
 | [`REACT-016`](https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react-reconciler/src/ReactFiberCommitEffects.js#L173-L176) | 0 | 1 | 0 | 0 |
@@ -332,7 +332,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Skill-Issue-Studios-LLC/starpod.git

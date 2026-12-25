@@ -6,8 +6,8 @@ The scan reported no problems. 87 of the 300 checks stayed open.
 |---|---|
 | Project | [Amund211/prism](https://github.com/Amund211/prism) |
 | Commit | [`97db4fb`](https://github.com/Amund211/prism/tree/97db4fb838a7754709d13012c83440ac158fcd24) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 157 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 87 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 85 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 2 | It is added in a way that the source does not show completely. |
 | **Total** | **87** | |
 
 <details>
@@ -40,8 +41,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `REACT-007` | [rainbow/src/routes/\_\_root.tsx:10](https://github.com/Amund211/prism/blob/97db4fb838a7754709d13012c83440ac158fcd24/rainbow/src/routes/__root.tsx#L10) | Unresolved argument of react#default.lazy |
-| 2 | `REACT-007` | [rainbow/src/routes/\_\_root.tsx:21](https://github.com/Amund211/prism/blob/97db4fb838a7754709d13012c83440ac158fcd24/rainbow/src/routes/__root.tsx#L21) | Unresolved argument of react#default.lazy |
+| 1 | `REACT-007` | [rainbow/src/routes/\_\_root.tsx:10](https://github.com/Amund211/prism/blob/97db4fb838a7754709d13012c83440ac158fcd24/rainbow/src/routes/__root.tsx#L10) | A condition decides whether react#default.lazy runs |
+| 2 | `REACT-007` | [rainbow/src/routes/\_\_root.tsx:21](https://github.com/Amund211/prism/blob/97db4fb838a7754709d13012c83440ac158fcd24/rainbow/src/routes/__root.tsx#L21) | A condition decides whether react#default.lazy runs |
 | 3 | `REACT-013` | [rainbow/src/hooks/useLocalStorage.ts:82](https://github.com/Amund211/prism/blob/97db4fb838a7754709d13012c83440ac158fcd24/rainbow/src/hooks/useLocalStorage.ts#L82) | Unresolved argument of react#default.useSyncExternalStore |
 | 4 | `REACT-013` | [rainbow/src/hooks/useNow.ts:111](https://github.com/Amund211/prism/blob/97db4fb838a7754709d13012c83440ac158fcd24/rainbow/src/hooks/useNow.ts#L111) | Unresolved argument of react#default.useSyncExternalStore |
 | 5 | `REACT-014` | [rainbow/src/hooks/useLocalStorage.ts:82](https://github.com/Amund211/prism/blob/97db4fb838a7754709d13012c83440ac158fcd24/rainbow/src/hooks/useLocalStorage.ts#L82) | Unresolved argument of react#default.useSyncExternalStore |
@@ -214,7 +215,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Amund211/prism.git

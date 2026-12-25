@@ -1,13 +1,13 @@
 # comvi-io/comvi-js
 
-The scan reported 3 warnings. Nobody has reviewed the warnings yet.
+The scan reported 3 warnings. The review confirmed all of them.
 
 | | |
 |---|---|
 | Project | [comvi-io/comvi-js](https://github.com/comvi-io/comvi-js), "Type-safe i18n library for JavaScript — Vue, React, Svelte, SolidJS, Next.js, Nuxt" |
 | Commit | [`9088bee`](https://github.com/comvi-io/comvi-js/tree/9088bee22be72dfd08fabb42b26e43f1962a7df0) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 1,852 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -35,7 +35,7 @@ Every check is listed in [comvi-io__comvi-js.csv.gz](comvi-io__comvi-js.csv.gz).
 | Rule | `NUXT-006` ([source](https://github.com/nuxt/nuxt/blob/da381c44540ad418531867068abdc872d22f0b78/packages/nuxt/src/app/error.ts#L57-L70)) |
 | Severity | Warning |
 | Library | `nuxt` 4.7.1 |
-| Review | Not reviewed |
+| Review | Confirmed by reading the code |
 
 **Problem.** createError() reads status and statusText; statusCode and statusMessage are deprecated aliases kept only until Nuxt 5.
 
@@ -57,11 +57,11 @@ The following table groups the open checks by the reason that Code Assist record
 | Cause | Checks | Explanation |
 |---|---:|---|
 | No separate reason recorded | 334 | Usually a project-wide gap, listed below, keeps these checks open. |
-| A value cannot be read with certainty | 214 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| An export or result cannot be read | 58 | Another function builds it. |
+| A value cannot be read with certainty | 198 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A configuration value cannot be read | 66 | For example, a function builds the configuration. |
 | The rendered output cannot be read | 34 | It comes from other components or from a condition. |
-| A configuration value cannot be read | 20 | For example, a function builds the configuration. |
-| A module or registration cannot be read | 2 | It is added in a way that the source does not show completely. |
+| A module or registration cannot be read | 18 | It is added in a way that the source does not show completely. |
+| An export or result cannot be read | 12 | Another function builds it. |
 | The call cannot be followed | 2 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
 | **Total** | **664** | |
 
@@ -235,7 +235,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/comvi-io/comvi-js.git

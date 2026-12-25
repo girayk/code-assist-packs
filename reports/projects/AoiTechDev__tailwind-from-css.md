@@ -6,8 +6,8 @@ The scan reported no problems. 4 of the 38 checks stayed open.
 |---|---|
 | Project | [AoiTechDev/tailwind-from-css](https://github.com/AoiTechDev/tailwind-from-css), "Convert CSS and computed styles to Tailwind CSS v4 classes, exactly. Verified against your own Tailwind theme." |
 | Commit | [`74815cf`](https://github.com/AoiTechDev/tailwind-from-css/tree/74815cf85eec2be66fd469abae7a293ef398e923) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 111 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,7 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 4 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 4 | It is added in a way that the source does not show completely. |
 | **Total** | **4** | |
 
 <details>
@@ -40,10 +40,10 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `TAILWIND-002` | [test/helpers/oracle.ts:31](https://github.com/AoiTechDev/tailwind-from-css/blob/74815cf85eec2be66fd469abae7a293ef398e923/test/helpers/oracle.ts#L31) | Unresolved argument of tailwindcss#__unstable__loadDesignSystem |
-| 2 | `TAILWIND-004` | [test/helpers/oracle.ts:31](https://github.com/AoiTechDev/tailwind-from-css/blob/74815cf85eec2be66fd469abae7a293ef398e923/test/helpers/oracle.ts#L31) | Cannot verify tailwindcss#__unstable__loadDesignSystem base, from, polyfills, loadModule, loadStylesheet |
-| 3 | `TAILWIND-005` | [test/helpers/oracle.ts:31](https://github.com/AoiTechDev/tailwind-from-css/blob/74815cf85eec2be66fd469abae7a293ef398e923/test/helpers/oracle.ts#L31) | Cannot verify tailwindcss#__unstable__loadDesignSystem loadModule |
-| 4 | `TAILWIND-006` | [test/helpers/oracle.ts:31](https://github.com/AoiTechDev/tailwind-from-css/blob/74815cf85eec2be66fd469abae7a293ef398e923/test/helpers/oracle.ts#L31) | Cannot verify tailwindcss#__unstable__loadDesignSystem loadStylesheet |
+| 1 | `TAILWIND-002` | [test/helpers/oracle.ts:31](https://github.com/AoiTechDev/tailwind-from-css/blob/74815cf85eec2be66fd469abae7a293ef398e923/test/helpers/oracle.ts#L31) | A condition decides whether tailwindcss#__unstable__loadDesignSystem runs |
+| 2 | `TAILWIND-004` | [test/helpers/oracle.ts:31](https://github.com/AoiTechDev/tailwind-from-css/blob/74815cf85eec2be66fd469abae7a293ef398e923/test/helpers/oracle.ts#L31) | A condition decides whether tailwindcss#__unstable__loadDesignSystem runs |
+| 3 | `TAILWIND-005` | [test/helpers/oracle.ts:31](https://github.com/AoiTechDev/tailwind-from-css/blob/74815cf85eec2be66fd469abae7a293ef398e923/test/helpers/oracle.ts#L31) | A condition decides whether tailwindcss#__unstable__loadDesignSystem runs |
+| 4 | `TAILWIND-006` | [test/helpers/oracle.ts:31](https://github.com/AoiTechDev/tailwind-from-css/blob/74815cf85eec2be66fd469abae7a293ef398e923/test/helpers/oracle.ts#L31) | A condition decides whether tailwindcss#__unstable__loadDesignSystem runs |
 
 </details>
 
@@ -85,7 +85,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/AoiTechDev/tailwind-from-css.git

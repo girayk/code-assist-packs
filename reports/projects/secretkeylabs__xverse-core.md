@@ -6,8 +6,8 @@ The scan reported no problems. 40 of the 284 checks stayed open.
 |---|---|
 | Project | [secretkeylabs/xverse-core](https://github.com/secretkeylabs/xverse-core) |
 | Commit | [`ec24922`](https://github.com/secretkeylabs/xverse-core/tree/ec24922ea6e9f870f80017da48182832fed29a78) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 279 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 40 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 34 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 6 | It is added in a way that the source does not show completely. |
 | **Total** | **40** | |
 
 <details>
@@ -40,18 +41,18 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `AXIOS-005` | [api/esplora/esploraAPiProvider.ts:84](https://github.com/secretkeylabs/xverse-core/blob/ec24922ea6e9f870f80017da48182832fed29a78/api/esplora/esploraAPiProvider.ts#L84) | Cannot verify axios#default.create baseUrl, withXsrfToken |
+| 1 | `AXIOS-005` | [api/esplora/esploraAPiProvider.ts:84](https://github.com/secretkeylabs/xverse-core/blob/ec24922ea6e9f870f80017da48182832fed29a78/api/esplora/esploraAPiProvider.ts#L84) | A condition decides whether axios#default.create runs |
 | 2 | `AXIOS-005` | [api/xverse/authenticatedClient.ts:98](https://github.com/secretkeylabs/xverse-core/blob/ec24922ea6e9f870f80017da48182832fed29a78/api/xverse/authenticatedClient.ts#L98) | Cannot verify axios#default.create baseUrl, withXsrfToken |
 | 3 | `AXIOS-005` | [api/xverse/authenticatedClient.ts:108](https://github.com/secretkeylabs/xverse-core/blob/ec24922ea6e9f870f80017da48182832fed29a78/api/xverse/authenticatedClient.ts#L108) | Cannot verify axios#default.create baseUrl, withXsrfToken |
-| 4 | `AXIOS-005` | [api/xverseInscribe.ts:27](https://github.com/secretkeylabs/xverse-core/blob/ec24922ea6e9f870f80017da48182832fed29a78/api/xverseInscribe.ts#L27) | Cannot verify axios#default.create baseUrl, withXsrfToken |
-| 5 | `AXIOS-008` | [api/esplora/esploraAPiProvider.ts:84](https://github.com/secretkeylabs/xverse-core/blob/ec24922ea6e9f870f80017da48182832fed29a78/api/esplora/esploraAPiProvider.ts#L84) | Cannot verify axios#default.create transitional.silentJSONParsing, transitional.forcedJSONParsing, transitional.clarifyTimeoutError, transitional.legacyIntercep |
+| 4 | `AXIOS-005` | [api/xverseInscribe.ts:27](https://github.com/secretkeylabs/xverse-core/blob/ec24922ea6e9f870f80017da48182832fed29a78/api/xverseInscribe.ts#L27) | A condition decides whether axios#default.create runs |
+| 5 | `AXIOS-008` | [api/esplora/esploraAPiProvider.ts:84](https://github.com/secretkeylabs/xverse-core/blob/ec24922ea6e9f870f80017da48182832fed29a78/api/esplora/esploraAPiProvider.ts#L84) | A condition decides whether axios#default.create runs |
 | 6 | `AXIOS-008` | [api/xverse/authenticatedClient.ts:98](https://github.com/secretkeylabs/xverse-core/blob/ec24922ea6e9f870f80017da48182832fed29a78/api/xverse/authenticatedClient.ts#L98) | Cannot verify axios#default.create transitional.silentJSONParsing, transitional.forcedJSONParsing, transitional.clarifyTimeoutError, transitional.legacyIntercep |
 | 7 | `AXIOS-008` | [api/xverse/authenticatedClient.ts:108](https://github.com/secretkeylabs/xverse-core/blob/ec24922ea6e9f870f80017da48182832fed29a78/api/xverse/authenticatedClient.ts#L108) | Cannot verify axios#default.create transitional.silentJSONParsing, transitional.forcedJSONParsing, transitional.clarifyTimeoutError, transitional.legacyIntercep |
-| 8 | `AXIOS-008` | [api/xverseInscribe.ts:27](https://github.com/secretkeylabs/xverse-core/blob/ec24922ea6e9f870f80017da48182832fed29a78/api/xverseInscribe.ts#L27) | Cannot verify axios#default.create transitional.silentJSONParsing, transitional.forcedJSONParsing, transitional.clarifyTimeoutError, transitional.legacyIntercep |
-| 9 | `AXIOS-011` | [api/esplora/esploraAPiProvider.ts:84](https://github.com/secretkeylabs/xverse-core/blob/ec24922ea6e9f870f80017da48182832fed29a78/api/esplora/esploraAPiProvider.ts#L84) | Cannot verify axios#default.create validateStatus |
+| 8 | `AXIOS-008` | [api/xverseInscribe.ts:27](https://github.com/secretkeylabs/xverse-core/blob/ec24922ea6e9f870f80017da48182832fed29a78/api/xverseInscribe.ts#L27) | A condition decides whether axios#default.create runs |
+| 9 | `AXIOS-011` | [api/esplora/esploraAPiProvider.ts:84](https://github.com/secretkeylabs/xverse-core/blob/ec24922ea6e9f870f80017da48182832fed29a78/api/esplora/esploraAPiProvider.ts#L84) | A condition decides whether axios#default.create runs |
 | 10 | `AXIOS-011` | [api/xverse/authenticatedClient.ts:98](https://github.com/secretkeylabs/xverse-core/blob/ec24922ea6e9f870f80017da48182832fed29a78/api/xverse/authenticatedClient.ts#L98) | Cannot verify axios#default.create validateStatus |
 | 11 | `AXIOS-011` | [api/xverse/authenticatedClient.ts:108](https://github.com/secretkeylabs/xverse-core/blob/ec24922ea6e9f870f80017da48182832fed29a78/api/xverse/authenticatedClient.ts#L108) | Cannot verify axios#default.create validateStatus |
-| 12 | `AXIOS-011` | [api/xverseInscribe.ts:27](https://github.com/secretkeylabs/xverse-core/blob/ec24922ea6e9f870f80017da48182832fed29a78/api/xverseInscribe.ts#L27) | Cannot verify axios#default.create validateStatus |
+| 12 | `AXIOS-011` | [api/xverseInscribe.ts:27](https://github.com/secretkeylabs/xverse-core/blob/ec24922ea6e9f870f80017da48182832fed29a78/api/xverseInscribe.ts#L27) | A condition decides whether axios#default.create runs |
 | 13 | `VALIBOT-006` | [permissions/resources/account.ts:27](https://github.com/secretkeylabs/xverse-core/blob/ec24922ea6e9f870f80017da48182832fed29a78/permissions/resources/account.ts#L27) | Cannot verify valibot#parse ~run |
 | 14 | `VALIBOT-006` | [permissions/utils/accountId.ts:25](https://github.com/secretkeylabs/xverse-core/blob/ec24922ea6e9f870f80017da48182832fed29a78/permissions/utils/accountId.ts#L25) | Cannot verify valibot#parse ~run |
 | 15 | `VALIBOT-006` | [permissions/utils/store/utils.ts:6](https://github.com/secretkeylabs/xverse-core/blob/ec24922ea6e9f870f80017da48182832fed29a78/permissions/utils/store/utils.ts#L6) | Cannot verify valibot#safeParse ~run |
@@ -153,7 +154,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/secretkeylabs/xverse-core.git

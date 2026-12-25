@@ -1,13 +1,13 @@
 # Lokeshchowdary11-ux/tomato-live
 
-The scan reported 2 warnings. Nobody has reviewed the warnings yet.
+The scan reported 2 warnings. The review confirmed all of them.
 
 | | |
 |---|---|
 | Project | [Lokeshchowdary11-ux/tomato-live](https://github.com/Lokeshchowdary11-ux/tomato-live) |
 | Commit | [`7b1a334`](https://github.com/Lokeshchowdary11-ux/tomato-live/tree/7b1a334e58307cff4c55c88a26014f58728e0f89) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 49 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -35,7 +35,7 @@ Every check is listed in [Lokeshchowdary11-ux__tomato-live.csv](Lokeshchowdary11
 | Rule | `BULLMQ-010` ([source](https://github.com/taskforcesh/bullmq/blob/ee008a781fbed509c7ae3392f196eff5acde1b1a/docs/gitbook/changelog.md#L440-L440)) |
 | Severity | Warning |
 | Library | `bullmq` 6.9.0 |
-| Review | Not reviewed |
+| Review | Confirmed by reading the code |
 
 **Problem.** Worker#resume() became asynchronous in BullMQ v6 and returns Promise&lt;void>; a non-awaited call does not wait for the worker to resume processing.
 
@@ -55,7 +55,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 15 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 11 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 4 | It is added in a way that the source does not show completely. |
 | **Total** | **15** | |
 
 <details>
@@ -67,8 +68,8 @@ The following table groups the open checks by the reason that Code Assist record
 | 2 | `BULLMQ-002` | [server/modules/dispatch/dispatch.queue.ts:64](https://github.com/Lokeshchowdary11-ux/tomato-live/blob/7b1a334e58307cff4c55c88a26014f58728e0f89/server/modules/dispatch/dispatch.queue.ts#L64) | Unresolved argument of bullmq#Queue |
 | 3 | `BULLMQ-003` | [server/modules/dispatch/dispatch.worker.ts:577](https://github.com/Lokeshchowdary11-ux/tomato-live/blob/7b1a334e58307cff4c55c88a26014f58728e0f89/server/modules/dispatch/dispatch.worker.ts#L577) | Unresolved argument of bullmq#Worker |
 | 4 | `BULLMQ-003` | [server/modules/dispatch/dispatch.worker.ts:584](https://github.com/Lokeshchowdary11-ux/tomato-live/blob/7b1a334e58307cff4c55c88a26014f58728e0f89/server/modules/dispatch/dispatch.worker.ts#L584) | Unresolved argument of bullmq#Worker |
-| 5 | `CORS-002` | [server/app.ts:41](https://github.com/Lokeshchowdary11-ux/tomato-live/blob/7b1a334e58307cff4c55c88a26014f58728e0f89/server/app.ts#L41) | Cannot verify cors#default origin |
-| 6 | `CORS-003` | [server/app.ts:41](https://github.com/Lokeshchowdary11-ux/tomato-live/blob/7b1a334e58307cff4c55c88a26014f58728e0f89/server/app.ts#L41) | Cannot verify cors#default origin, methods, allowedHeaders, exposedHeaders, credentials, maxAge, preflightContinue, optionsSuccessStatus, headers |
+| 5 | `CORS-002` | [server/app.ts:41](https://github.com/Lokeshchowdary11-ux/tomato-live/blob/7b1a334e58307cff4c55c88a26014f58728e0f89/server/app.ts#L41) | A condition decides whether cors#default runs |
+| 6 | `CORS-003` | [server/app.ts:41](https://github.com/Lokeshchowdary11-ux/tomato-live/blob/7b1a334e58307cff4c55c88a26014f58728e0f89/server/app.ts#L41) | A condition decides whether cors#default runs |
 | 7 | `IOREDIS-009` | [server/lib/redis.ts:113](https://github.com/Lokeshchowdary11-ux/tomato-live/blob/7b1a334e58307cff4c55c88a26014f58728e0f89/server/lib/redis.ts#L113) | Cannot verify ioredis#default protocol |
 | 8 | `IOREDIS-010` | [server/lib/redis.ts:113](https://github.com/Lokeshchowdary11-ux/tomato-live/blob/7b1a334e58307cff4c55c88a26014f58728e0f89/server/lib/redis.ts#L113) | Cannot verify ioredis#default sentinels |
 | 9 | `IOREDIS-011` | [server/lib/redis.ts:113](https://github.com/Lokeshchowdary11-ux/tomato-live/blob/7b1a334e58307cff4c55c88a26014f58728e0f89/server/lib/redis.ts#L113) | Cannot verify ioredis#default name |
@@ -76,8 +77,8 @@ The following table groups the open checks by the reason that Code Assist record
 | 11 | `IOREDIS-019` | [server/lib/redis.ts:113](https://github.com/Lokeshchowdary11-ux/tomato-live/blob/7b1a334e58307cff4c55c88a26014f58728e0f89/server/lib/redis.ts#L113) | Cannot verify ioredis#default himportFieldsets |
 | 12 | `JWT-002` | [server/middleware/auth.ts:32](https://github.com/Lokeshchowdary11-ux/tomato-live/blob/7b1a334e58307cff4c55c88a26014f58728e0f89/server/middleware/auth.ts#L32) | Unresolved argument of jsonwebtoken#default.sign |
 | 13 | `JWT-003` | [server/middleware/auth.ts:39](https://github.com/Lokeshchowdary11-ux/tomato-live/blob/7b1a334e58307cff4c55c88a26014f58728e0f89/server/middleware/auth.ts#L39) | Unresolved argument of jsonwebtoken#default.verify |
-| 14 | `SUPERTEST-001` | [tests/integration.test.ts:63](https://github.com/Lokeshchowdary11-ux/tomato-live/blob/7b1a334e58307cff4c55c88a26014f58728e0f89/tests/integration.test.ts#L63) | Unresolved argument of supertest#default |
-| 15 | `SUPERTEST-007` | [tests/integration.test.ts:63](https://github.com/Lokeshchowdary11-ux/tomato-live/blob/7b1a334e58307cff4c55c88a26014f58728e0f89/tests/integration.test.ts#L63) | Unresolved argument of supertest#default |
+| 14 | `SUPERTEST-001` | [tests/integration.test.ts:63](https://github.com/Lokeshchowdary11-ux/tomato-live/blob/7b1a334e58307cff4c55c88a26014f58728e0f89/tests/integration.test.ts#L63) | A condition decides whether supertest#default runs |
+| 15 | `SUPERTEST-007` | [tests/integration.test.ts:63](https://github.com/Lokeshchowdary11-ux/tomato-live/blob/7b1a334e58307cff4c55c88a26014f58728e0f89/tests/integration.test.ts#L63) | A condition decides whether supertest#default runs |
 
 </details>
 
@@ -214,7 +215,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Lokeshchowdary11-ux/tomato-live.git

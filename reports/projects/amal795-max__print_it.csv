@@ -749,31 +749,31 @@ ioredis,IOREDIS-019,Not applicable,src/orders/notifications/order-notification.p
 @nestjs/typeorm,NEST-TYPEORM-003,Passed,src/users/users.service.ts,33,
 @nestjs/typeorm,NEST-TYPEORM-005,Passed,src/app.module.ts,40,
 @nestjs/core,NEST-VALIDATE-002,Passed,src/authentication/dto/register.dto.spec.ts,11,
-nodemailer,NODEMAILER-002,Open,src/orders/notifications/order-notification.worker.ts,50,Unresolved argument of nodemailer#default.createTransport
-nodemailer,NODEMAILER-003,Open,src/orders/notifications/order-notification.worker.ts,50,Cannot verify nodemailer#default.createTransport SES.ses
-nodemailer,NODEMAILER-004,Open,src/orders/notifications/order-notification.worker.ts,50,Cannot verify nodemailer#default.createTransport SES.sesClient
-nodemailer,NODEMAILER-007,Open,src/orders/notifications/order-notification.worker.ts,50,Cannot verify nodemailer#default.createTransport pool
-nodemailer,NODEMAILER-008,Open,src/orders/notifications/order-notification.worker.ts,50,"Cannot verify nodemailer#default.createTransport sendmail, streamTransport, jsonTransport, SES"
-nodemailer,NODEMAILER-009,Open,src/orders/notifications/order-notification.worker.ts,50,Cannot verify nodemailer#default.createTransport secure
-nodemailer,NODEMAILER-010,Open,src/orders/notifications/order-notification.worker.ts,50,Cannot verify nodemailer#default.createTransport tls
-redis,REDIS-002,Open,src/admin-analytics/admin-analytics-cache.service.ts,37,"Cannot verify redis#createClient unstableResp3, unstableResp3Modules"
-redis,REDIS-002,Open,src/config/session.config.ts,32,"Cannot verify redis#createClient unstableResp3, unstableResp3Modules"
+nodemailer,NODEMAILER-002,Open,src/orders/notifications/order-notification.worker.ts,50,A condition decides whether nodemailer#default.createTransport runs
+nodemailer,NODEMAILER-003,Open,src/orders/notifications/order-notification.worker.ts,50,A condition decides whether nodemailer#default.createTransport runs
+nodemailer,NODEMAILER-004,Open,src/orders/notifications/order-notification.worker.ts,50,A condition decides whether nodemailer#default.createTransport runs
+nodemailer,NODEMAILER-007,Open,src/orders/notifications/order-notification.worker.ts,50,A condition decides whether nodemailer#default.createTransport runs
+nodemailer,NODEMAILER-008,Open,src/orders/notifications/order-notification.worker.ts,50,A condition decides whether nodemailer#default.createTransport runs
+nodemailer,NODEMAILER-009,Open,src/orders/notifications/order-notification.worker.ts,50,A condition decides whether nodemailer#default.createTransport runs
+nodemailer,NODEMAILER-010,Open,src/orders/notifications/order-notification.worker.ts,50,A condition decides whether nodemailer#default.createTransport runs
+redis,REDIS-002,Open,src/admin-analytics/admin-analytics-cache.service.ts,37,A condition decides whether redis#createClient runs
+redis,REDIS-002,Open,src/config/session.config.ts,32,A condition decides whether redis#createClient runs
 redis,REDIS-002,Passed,test/admin-analytics-cache.e2e-spec.ts,23,
 redis,REDIS-002,Passed,test/realtime.e2e-spec.ts,549,
-redis,REDIS-003,Open,src/admin-analytics/admin-analytics-cache.service.ts,37,Cannot verify redis#createClient RESP
-redis,REDIS-003,Open,src/config/session.config.ts,32,Cannot verify redis#createClient RESP
+redis,REDIS-003,Open,src/admin-analytics/admin-analytics-cache.service.ts,37,A condition decides whether redis#createClient runs
+redis,REDIS-003,Open,src/config/session.config.ts,32,A condition decides whether redis#createClient runs
 redis,REDIS-003,Not applicable,test/admin-analytics-cache.e2e-spec.ts,23,
 redis,REDIS-003,Not applicable,test/realtime.e2e-spec.ts,549,
-redis,REDIS-006,Open,src/admin-analytics/admin-analytics-cache.service.ts,37,Cannot verify redis#createClient RESP
-redis,REDIS-006,Open,src/config/session.config.ts,32,Cannot verify redis#createClient RESP
+redis,REDIS-006,Open,src/admin-analytics/admin-analytics-cache.service.ts,37,A condition decides whether redis#createClient runs
+redis,REDIS-006,Open,src/config/session.config.ts,32,A condition decides whether redis#createClient runs
 redis,REDIS-006,Not applicable,test/admin-analytics-cache.e2e-spec.ts,23,
 redis,REDIS-006,Not applicable,test/realtime.e2e-spec.ts,549,
-redis,REDIS-007,Open,src/admin-analytics/admin-analytics-cache.service.ts,37,Cannot verify redis#createClient emitInvalidate
-redis,REDIS-007,Open,src/config/session.config.ts,32,Cannot verify redis#createClient emitInvalidate
+redis,REDIS-007,Open,src/admin-analytics/admin-analytics-cache.service.ts,37,A condition decides whether redis#createClient runs
+redis,REDIS-007,Open,src/config/session.config.ts,32,A condition decides whether redis#createClient runs
 redis,REDIS-007,Not applicable,test/admin-analytics-cache.e2e-spec.ts,23,
 redis,REDIS-007,Not applicable,test/realtime.e2e-spec.ts,549,
-redis,REDIS-008,Open,src/admin-analytics/admin-analytics-cache.service.ts,37,Cannot verify redis#createClient RESP
-redis,REDIS-008,Open,src/config/session.config.ts,32,Cannot verify redis#createClient RESP
+redis,REDIS-008,Open,src/admin-analytics/admin-analytics-cache.service.ts,37,A condition decides whether redis#createClient runs
+redis,REDIS-008,Open,src/config/session.config.ts,32,A condition decides whether redis#createClient runs
 redis,REDIS-008,Not applicable,test/admin-analytics-cache.e2e-spec.ts,23,
 redis,REDIS-008,Not applicable,test/realtime.e2e-spec.ts,549,
 redis,REDIS-010,Passed,src/config/session.config.ts,47,

@@ -6,8 +6,8 @@ The scan reported no problems. 43 of the 4,878 checks stayed open.
 |---|---|
 | Project | [DigitalHerencia/FleetFusion](https://github.com/DigitalHerencia/FleetFusion) |
 | Commit | [`c212c45`](https://github.com/DigitalHerencia/FleetFusion/tree/c212c4556bb4b53746210f66edfa72bd5af47132) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 521 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 31 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 20 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 11 | It is added in a way that the source does not show completely. |
 | The rendered output cannot be read | 4 | It comes from other components or from a condition. |
 | An export or result cannot be read | 4 | Another function builds it. |
 | The call cannot be followed | 4 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
@@ -43,8 +44,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `DATEFNS-008` | [components/ui/date-picker.tsx:61](https://github.com/DigitalHerencia/FleetFusion/blob/c212c4556bb4b53746210f66edfa72bd5af47132/components/ui/date-picker.tsx#L61) | Unresolved argument of date-fns#format |
-| 2 | `DATEFNS-008` | [components/ui/date-range-picker.tsx:125](https://github.com/DigitalHerencia/FleetFusion/blob/c212c4556bb4b53746210f66edfa72bd5af47132/components/ui/date-range-picker.tsx#L125) | Unresolved argument of date-fns#format |
+| 1 | `DATEFNS-008` | [components/ui/date-picker.tsx:61](https://github.com/DigitalHerencia/FleetFusion/blob/c212c4556bb4b53746210f66edfa72bd5af47132/components/ui/date-picker.tsx#L61) | A condition decides whether date-fns#format runs |
+| 2 | `DATEFNS-008` | [components/ui/date-range-picker.tsx:125](https://github.com/DigitalHerencia/FleetFusion/blob/c212c4556bb4b53746210f66edfa72bd5af47132/components/ui/date-range-picker.tsx#L125) | A condition decides whether date-fns#format runs |
 | 3 | `DATEFNS-008` | [components/ui/date-range-picker.tsx:126](https://github.com/DigitalHerencia/FleetFusion/blob/c212c4556bb4b53746210f66edfa72bd5af47132/components/ui/date-range-picker.tsx#L126) | Unresolved argument of date-fns#format |
 | 4 | `DATEFNS-008` | [components/ui/date-range-picker.tsx:126](https://github.com/DigitalHerencia/FleetFusion/blob/c212c4556bb4b53746210f66edfa72bd5af47132/components/ui/date-range-picker.tsx#L126) | Unresolved argument of date-fns#format |
 | 5 | `NEXT-FETCH-001` | [app/(setup)/layout.tsx:1](https://github.com/DigitalHerencia/FleetFusion/blob/c212c4556bb4b53746210f66edfa72bd5af47132/app/%28setup%29/layout.tsx#L1) | Unresolved nested view calls |
@@ -76,15 +77,15 @@ The following table groups the open checks by the reason that Code Assist record
 | 31 | `NEXT-LINK-001` | [components/ui/tree-view.tsx:251](https://github.com/DigitalHerencia/FleetFusion/blob/c212c4556bb4b53746210f66edfa72bd5af47132/components/ui/tree-view.tsx#L251) | Cannot verify next/link#default href, as |
 | 32 | `NEXT-RSC-001` | [app/(setup)/layout.tsx:1](https://github.com/DigitalHerencia/FleetFusion/blob/c212c4556bb4b53746210f66edfa72bd5af47132/app/%28setup%29/layout.tsx#L1) | Unresolved nested view calls |
 | 33 | `NEXT-RSC-001` | [app/(tenant)/layout.tsx:1](https://github.com/DigitalHerencia/FleetFusion/blob/c212c4556bb4b53746210f66edfa72bd5af47132/app/%28tenant%29/layout.tsx#L1) | Unresolved nested view calls |
-| 34 | `PRISMA-011` | [lib/db/client.ts:46](https://github.com/DigitalHerencia/FleetFusion/blob/c212c4556bb4b53746210f66edfa72bd5af47132/lib/db/client.ts#L46) | Unresolved argument of @prisma/client#PrismaClient |
-| 35 | `PRISMA-012` | [lib/db/client.ts:46](https://github.com/DigitalHerencia/FleetFusion/blob/c212c4556bb4b53746210f66edfa72bd5af47132/lib/db/client.ts#L46) | Cannot verify @prisma/client#PrismaClient datasourceUrl, datasources |
-| 36 | `PRISMA-015` | [lib/db/client.ts:46](https://github.com/DigitalHerencia/FleetFusion/blob/c212c4556bb4b53746210f66edfa72bd5af47132/lib/db/client.ts#L46) | Cannot verify @prisma/client#PrismaClient errorFormat, adapter, accelerateUrl, log, transactionOptions, omit, comments, queryPlanCacheMaxSize, __internal |
-| 37 | `PRISMA-016` | [lib/db/client.ts:46](https://github.com/DigitalHerencia/FleetFusion/blob/c212c4556bb4b53746210f66edfa72bd5af47132/lib/db/client.ts#L46) | Cannot verify @prisma/client#PrismaClient comments |
-| 38 | `PRISMA-017` | [lib/db/client.ts:46](https://github.com/DigitalHerencia/FleetFusion/blob/c212c4556bb4b53746210f66edfa72bd5af47132/lib/db/client.ts#L46) | Cannot verify @prisma/client#PrismaClient queryPlanCacheMaxSize |
-| 39 | `PRISMA-018` | [lib/db/client.ts:46](https://github.com/DigitalHerencia/FleetFusion/blob/c212c4556bb4b53746210f66edfa72bd5af47132/lib/db/client.ts#L46) | Cannot verify @prisma/client#PrismaClient accelerateUrl |
-| 40 | `PRISMA-019` | [lib/db/client.ts:46](https://github.com/DigitalHerencia/FleetFusion/blob/c212c4556bb4b53746210f66edfa72bd5af47132/lib/db/client.ts#L46) | Cannot verify @prisma/client#PrismaClient omit |
-| 41 | `REACT-002` | [components/ui/empty-state.tsx:141](https://github.com/DigitalHerencia/FleetFusion/blob/c212c4556bb4b53746210f66edfa72bd5af47132/components/ui/empty-state.tsx#L141) | Unresolved argument of react#cloneElement |
-| 42 | `REACT-DOM-003` | [components/ui/tour.tsx:420](https://github.com/DigitalHerencia/FleetFusion/blob/c212c4556bb4b53746210f66edfa72bd5af47132/components/ui/tour.tsx#L420) | Unresolved argument of react-dom#createPortal |
+| 34 | `PRISMA-011` | [lib/db/client.ts:46](https://github.com/DigitalHerencia/FleetFusion/blob/c212c4556bb4b53746210f66edfa72bd5af47132/lib/db/client.ts#L46) | A condition decides whether @prisma/client#PrismaClient runs |
+| 35 | `PRISMA-012` | [lib/db/client.ts:46](https://github.com/DigitalHerencia/FleetFusion/blob/c212c4556bb4b53746210f66edfa72bd5af47132/lib/db/client.ts#L46) | A condition decides whether @prisma/client#PrismaClient runs |
+| 36 | `PRISMA-015` | [lib/db/client.ts:46](https://github.com/DigitalHerencia/FleetFusion/blob/c212c4556bb4b53746210f66edfa72bd5af47132/lib/db/client.ts#L46) | A condition decides whether @prisma/client#PrismaClient runs |
+| 37 | `PRISMA-016` | [lib/db/client.ts:46](https://github.com/DigitalHerencia/FleetFusion/blob/c212c4556bb4b53746210f66edfa72bd5af47132/lib/db/client.ts#L46) | A condition decides whether @prisma/client#PrismaClient runs |
+| 38 | `PRISMA-017` | [lib/db/client.ts:46](https://github.com/DigitalHerencia/FleetFusion/blob/c212c4556bb4b53746210f66edfa72bd5af47132/lib/db/client.ts#L46) | A condition decides whether @prisma/client#PrismaClient runs |
+| 39 | `PRISMA-018` | [lib/db/client.ts:46](https://github.com/DigitalHerencia/FleetFusion/blob/c212c4556bb4b53746210f66edfa72bd5af47132/lib/db/client.ts#L46) | A condition decides whether @prisma/client#PrismaClient runs |
+| 40 | `PRISMA-019` | [lib/db/client.ts:46](https://github.com/DigitalHerencia/FleetFusion/blob/c212c4556bb4b53746210f66edfa72bd5af47132/lib/db/client.ts#L46) | A condition decides whether @prisma/client#PrismaClient runs |
+| 41 | `REACT-002` | [components/ui/empty-state.tsx:141](https://github.com/DigitalHerencia/FleetFusion/blob/c212c4556bb4b53746210f66edfa72bd5af47132/components/ui/empty-state.tsx#L141) | A condition decides whether react#cloneElement runs |
+| 42 | `REACT-DOM-003` | [components/ui/tour.tsx:420](https://github.com/DigitalHerencia/FleetFusion/blob/c212c4556bb4b53746210f66edfa72bd5af47132/components/ui/tour.tsx#L420) | A condition decides whether react-dom#createPortal runs |
 | 43 | `TQ-TABLE-002` | [components/ui/data-table.tsx:355](https://github.com/DigitalHerencia/FleetFusion/blob/c212c4556bb4b53746210f66edfa72bd5af47132/components/ui/data-table.tsx#L355) | Cannot verify @tanstack/react-table#useTable features |
 
 </details>
@@ -214,7 +215,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/DigitalHerencia/FleetFusion.git

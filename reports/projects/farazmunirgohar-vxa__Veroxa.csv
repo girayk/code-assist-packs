@@ -1286,10 +1286,10 @@ next,NEXT-SCRIPT-001,Not applicable,artifacts/veroxa-sites/app/page.tsx,1,
 next,NEXT-TARGET-001,Not applicable,artifacts/veroxa-sites/next.config.ts,1,
 next,NEXT-WORKSPACE-001,Not applicable,artifacts/veroxa-sites/next.config.ts,1,
 openai,OPENAI-001,Passed,artifacts/veroxa-sites/package.json,1,
-openai,OPENAI-002,Open,artifacts/veroxa-sites/app/api/internal/momo/content-ai/recover/route.ts,21,Unresolved argument of openai#default
-openai,OPENAI-002,Open,artifacts/veroxa-sites/app/api/openai/webhook/route.ts,14,Unresolved argument of openai#default
-openai,OPENAI-003,Open,artifacts/veroxa-sites/app/api/internal/momo/content-ai/recover/route.ts,21,Cannot verify openai#default httpAgent
-openai,OPENAI-003,Open,artifacts/veroxa-sites/app/api/openai/webhook/route.ts,14,Cannot verify openai#default httpAgent
+openai,OPENAI-002,Open,artifacts/veroxa-sites/app/api/internal/momo/content-ai/recover/route.ts,21,A condition decides whether openai#default runs
+openai,OPENAI-002,Open,artifacts/veroxa-sites/app/api/openai/webhook/route.ts,14,A condition decides whether openai#default runs
+openai,OPENAI-003,Open,artifacts/veroxa-sites/app/api/internal/momo/content-ai/recover/route.ts,21,A condition decides whether openai#default runs
+openai,OPENAI-003,Open,artifacts/veroxa-sites/app/api/openai/webhook/route.ts,14,A condition decides whether openai#default runs
 pino,PINO-001,Not applicable,artifacts/api-server/src/lib/logger.ts,5,
 pino,PINO-002,Not applicable,artifacts/api-server/src/lib/logger.ts,5,
 pino,PINO-003,Not applicable,artifacts/api-server/src/lib/logger.ts,5,
@@ -1385,28 +1385,28 @@ react,REACT-018,Passed,artifacts/veroxa-sites/app/page.tsx,193,
 react,REACT-018,Passed,artifacts/veroxa-sites/app/page.tsx,203,
 react,REACT-018,Passed,artifacts/veroxa-sites/app/page.tsx,558,
 @supabase/supabase-js,SUPABASE-001,Passed,artifacts/veroxa-sites/package.json,1,
-@supabase/supabase-js,SUPABASE-002,Open,artifacts/veroxa-sites/app/api/internal/momo/media/recover/route.ts,35,Unresolved argument of @supabase/supabase-js#createClient
-@supabase/supabase-js,SUPABASE-002,Open,artifacts/veroxa-sites/app/api/internal/veroxa/acceptance-auth-proof/route.ts,108,Unresolved argument of @supabase/supabase-js#createClient
-@supabase/supabase-js,SUPABASE-002,Open,artifacts/veroxa-sites/app/api/internal/veroxa/acceptance-auth-proof/route.ts,127,Unresolved argument of @supabase/supabase-js#createClient
-@supabase/supabase-js,SUPABASE-002,Open,artifacts/veroxa-sites/app/api/internal/veroxa/media/inspection-preflight/route.ts,51,Unresolved argument of @supabase/supabase-js#createClient
+@supabase/supabase-js,SUPABASE-002,Open,artifacts/veroxa-sites/app/api/internal/momo/media/recover/route.ts,35,A condition decides whether @supabase/supabase-js#createClient runs
+@supabase/supabase-js,SUPABASE-002,Open,artifacts/veroxa-sites/app/api/internal/veroxa/acceptance-auth-proof/route.ts,108,A condition decides whether @supabase/supabase-js#createClient runs
+@supabase/supabase-js,SUPABASE-002,Open,artifacts/veroxa-sites/app/api/internal/veroxa/acceptance-auth-proof/route.ts,127,A condition decides whether @supabase/supabase-js#createClient runs
+@supabase/supabase-js,SUPABASE-002,Open,artifacts/veroxa-sites/app/api/internal/veroxa/media/inspection-preflight/route.ts,51,A condition decides whether @supabase/supabase-js#createClient runs
 @supabase/supabase-js,SUPABASE-002,Open,artifacts/veroxa-sites/app/api/team/restaurant-audits/research/route.ts,68,Unresolved argument of @supabase/supabase-js#createClient
 @supabase/supabase-js,SUPABASE-002,Open,scripts/src/provision-approved-momo-client-identity.ts,22,Unresolved argument of @supabase/supabase-js#createClient
 @supabase/supabase-js,SUPABASE-002,Open,scripts/src/provision-approved-team-identity.ts,22,Unresolved argument of @supabase/supabase-js#createClient
 @supabase/supabase-js,SUPABASE-002,Open,scripts/src/smoke-approved-team-auth.ts,41,Unresolved argument of @supabase/supabase-js#createClient
 @supabase/supabase-js,SUPABASE-002,Open,scripts/src/smoke-approved-team-auth.ts,56,Unresolved argument of @supabase/supabase-js#createClient
-@supabase/supabase-js,SUPABASE-003,Open,artifacts/veroxa-sites/app/api/internal/momo/media/recover/route.ts,35,Unresolved argument of @supabase/supabase-js#createClient
-@supabase/supabase-js,SUPABASE-003,Open,artifacts/veroxa-sites/app/api/internal/veroxa/acceptance-auth-proof/route.ts,108,Unresolved argument of @supabase/supabase-js#createClient
-@supabase/supabase-js,SUPABASE-003,Open,artifacts/veroxa-sites/app/api/internal/veroxa/acceptance-auth-proof/route.ts,127,Unresolved argument of @supabase/supabase-js#createClient
-@supabase/supabase-js,SUPABASE-003,Open,artifacts/veroxa-sites/app/api/internal/veroxa/media/inspection-preflight/route.ts,51,Unresolved argument of @supabase/supabase-js#createClient
+@supabase/supabase-js,SUPABASE-003,Open,artifacts/veroxa-sites/app/api/internal/momo/media/recover/route.ts,35,A condition decides whether @supabase/supabase-js#createClient runs
+@supabase/supabase-js,SUPABASE-003,Open,artifacts/veroxa-sites/app/api/internal/veroxa/acceptance-auth-proof/route.ts,108,A condition decides whether @supabase/supabase-js#createClient runs
+@supabase/supabase-js,SUPABASE-003,Open,artifacts/veroxa-sites/app/api/internal/veroxa/acceptance-auth-proof/route.ts,127,A condition decides whether @supabase/supabase-js#createClient runs
+@supabase/supabase-js,SUPABASE-003,Open,artifacts/veroxa-sites/app/api/internal/veroxa/media/inspection-preflight/route.ts,51,A condition decides whether @supabase/supabase-js#createClient runs
 @supabase/supabase-js,SUPABASE-003,Open,artifacts/veroxa-sites/app/api/team/restaurant-audits/research/route.ts,68,Unresolved argument of @supabase/supabase-js#createClient
 @supabase/supabase-js,SUPABASE-003,Open,scripts/src/provision-approved-momo-client-identity.ts,22,Unresolved argument of @supabase/supabase-js#createClient
 @supabase/supabase-js,SUPABASE-003,Open,scripts/src/provision-approved-team-identity.ts,22,Unresolved argument of @supabase/supabase-js#createClient
 @supabase/supabase-js,SUPABASE-003,Open,scripts/src/smoke-approved-team-auth.ts,41,Unresolved argument of @supabase/supabase-js#createClient
 @supabase/supabase-js,SUPABASE-003,Open,scripts/src/smoke-approved-team-auth.ts,56,Unresolved argument of @supabase/supabase-js#createClient
-@supabase/supabase-js,SUPABASE-006,Open,artifacts/veroxa-sites/app/api/internal/momo/media/recover/route.ts,35,Cannot verify @supabase/supabase-js#createClient schema
-@supabase/supabase-js,SUPABASE-006,Open,artifacts/veroxa-sites/app/api/internal/veroxa/acceptance-auth-proof/route.ts,108,Cannot verify @supabase/supabase-js#createClient schema
-@supabase/supabase-js,SUPABASE-006,Open,artifacts/veroxa-sites/app/api/internal/veroxa/acceptance-auth-proof/route.ts,127,Cannot verify @supabase/supabase-js#createClient schema
-@supabase/supabase-js,SUPABASE-006,Open,artifacts/veroxa-sites/app/api/internal/veroxa/media/inspection-preflight/route.ts,51,Cannot verify @supabase/supabase-js#createClient schema
+@supabase/supabase-js,SUPABASE-006,Open,artifacts/veroxa-sites/app/api/internal/momo/media/recover/route.ts,35,A condition decides whether @supabase/supabase-js#createClient runs
+@supabase/supabase-js,SUPABASE-006,Open,artifacts/veroxa-sites/app/api/internal/veroxa/acceptance-auth-proof/route.ts,108,A condition decides whether @supabase/supabase-js#createClient runs
+@supabase/supabase-js,SUPABASE-006,Open,artifacts/veroxa-sites/app/api/internal/veroxa/acceptance-auth-proof/route.ts,127,A condition decides whether @supabase/supabase-js#createClient runs
+@supabase/supabase-js,SUPABASE-006,Open,artifacts/veroxa-sites/app/api/internal/veroxa/media/inspection-preflight/route.ts,51,A condition decides whether @supabase/supabase-js#createClient runs
 @supabase/supabase-js,SUPABASE-006,Passed,artifacts/veroxa-sites/app/api/team/restaurant-audits/research/route.ts,68,
 @supabase/supabase-js,SUPABASE-006,Passed,scripts/src/provision-approved-momo-client-identity.ts,22,
 @supabase/supabase-js,SUPABASE-006,Passed,scripts/src/provision-approved-team-identity.ts,22,

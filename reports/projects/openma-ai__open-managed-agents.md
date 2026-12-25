@@ -1,13 +1,13 @@
 # openma-ai/open-managed-agents
 
-The scan reported 4 warnings. Nobody has reviewed the warnings yet.
+The scan reported no problems. 86 of the 5,984 checks stayed open.
 
 | | |
 |---|---|
 | Project | [openma-ai/open-managed-agents](https://github.com/openma-ai/open-managed-agents), "Self-host AI agents with Claude Managed Agents and OpenAI Agents API support. Sessions, tools, subagents and recovery on your infrastructure." |
 | Commit | [`6d2ca70`](https://github.com/openma-ai/open-managed-agents/tree/6d2ca70da244daabaf072609548b2c6a40c87179) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 4,071 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -16,52 +16,15 @@ Code Assist made 5,984 checks. A check is one rule applied to one place in the c
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 4 | Code Assist found that the code breaks the rule |
+| Failed | 0 | Code Assist found that the code breaks the rule |
 | Passed | 5,706 | The code follows the rule |
-| Open | 83 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 191 | The rule does not concern this place or the installed version |
+| Open | 86 | The source does not show enough to decide, so nothing is reported |
+| Not applicable | 192 | The rule does not concern this place or the installed version |
 | **Total** | **5,984** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
 Every check is listed in [openma-ai__open-managed-agents.csv.gz](openma-ai__open-managed-agents.csv.gz). Some rows look the same, because a rule can make several checks on one line, for example one per argument.
-
-## Findings
-
-### 1. Warning: `MYSQL2-004`, 3 places
-
-| | |
-|---|---|
-| Rule | `MYSQL2-004` ([source](https://github.com/sidorares/node-mysql2/blob/be78792dd66536256d6eaf40c95cea1a6845d4ff/lib/promise/connection.js#L31)) |
-| Severity | Warning |
-| Library | `mysql2` 3.24.6 |
-| Review | Not reviewed |
-
-**Problem.** mysql2/promise query() and execute() send the SQL text verbatim, so interpolating runtime values bypasses placeholder binding.
-
-**Fix.** Bind values with placeholders: await conn.execute('SELECT * FROM t WHERE id = ?', [id]), or escape identifiers with escapeId().
-
-**Locations.** Withheld, because this kind of warning can point to a security weakness. It does not prove one.
-
-### 2. Warning: `BETTER-AUTH-006`, 1 place
-
-| | |
-|---|---|
-| Rule | `BETTER-AUTH-006` ([source](https://github.com/better-auth/better-auth/blob/4428f08025f4183537a6c29fc924d994a9f974a1/docs/content/docs/guides/1-7-upgrade-guide.mdx#L211-L219)) |
-| Severity | Warning, because this version of the library was not reviewed for the rule |
-| Library | `better-auth` 1.6.3 |
-| Review | Not reviewed |
-
-**Problem.** genericOAuthClient() was removed from better-auth/client/plugins in 1.7 (absent from src/client/plugins/index.ts); use the standard social client APIs instead.
-
-**Fix.** Remove genericOAuthClient() from your client plugins and call signIn.social({ provider }) / linkSocial().
-
-<details>
-<summary>The place</summary>
-
-- [apps/console/src/lib/auth-client.ts:7](https://github.com/openma-ai/open-managed-agents/blob/6d2ca70da244daabaf072609548b2c6a40c87179/apps/console/src/lib/auth-client.ts#L7)
-
-</details>
 
 ## Open checks
 
@@ -69,34 +32,36 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 83 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| **Total** | **83** | |
+| A value cannot be read with certainty | 50 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 35 | It is added in a way that the source does not show completely. |
+| An export or result cannot be read | 1 | Another function builds it. |
+| **Total** | **86** | |
 
 <details>
-<summary>All 83 open checks</summary>
+<summary>All 86 open checks</summary>
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `AI-SDK-008` | [packages/agent-harness/src/harness-session.ts:522](https://github.com/openma-ai/open-managed-agents/blob/6d2ca70da244daabaf072609548b2c6a40c87179/packages/agent-harness/src/harness-session.ts#L522) | Cannot verify ai#tool inputSchema, outputSchema, contextSchema, execute, description, title, type, strict, inputExamples, needsApproval, toModelOutput, onInputS |
-| 2 | `AI-SDK-008` | [packages/agent-harness/src/tools.ts:918](https://github.com/openma-ai/open-managed-agents/blob/6d2ca70da244daabaf072609548b2c6a40c87179/packages/agent-harness/src/tools.ts#L918) | Cannot verify ai#tool inputSchema, outputSchema, contextSchema, execute, description, title, type, strict, inputExamples, needsApproval, toModelOutput, onInputS |
-| 3 | `AI-SDK-008` | [packages/agent-harness/src/tools.ts:1103](https://github.com/openma-ai/open-managed-agents/blob/6d2ca70da244daabaf072609548b2c6a40c87179/packages/agent-harness/src/tools.ts#L1103) | Cannot verify ai#tool inputSchema, outputSchema, contextSchema, execute, description, title, type, strict, inputExamples, needsApproval, toModelOutput, onInputS |
-| 4 | `AI-SDK-008` | [packages/agent-harness/src/tools.ts:1146](https://github.com/openma-ai/open-managed-agents/blob/6d2ca70da244daabaf072609548b2c6a40c87179/packages/agent-harness/src/tools.ts#L1146) | Cannot verify ai#tool inputSchema, outputSchema, contextSchema, execute, description, title, type, strict, inputExamples, needsApproval, toModelOutput, onInputS |
-| 5 | `AI-SDK-008` | [packages/agent-harness/src/tools.ts:1158](https://github.com/openma-ai/open-managed-agents/blob/6d2ca70da244daabaf072609548b2c6a40c87179/packages/agent-harness/src/tools.ts#L1158) | Cannot verify ai#tool inputSchema, outputSchema, contextSchema, execute, description, title, type, strict, inputExamples, needsApproval, toModelOutput, onInputS |
-| 6 | `AI-SDK-008` | [packages/agent-harness/src/tools.ts:1189](https://github.com/openma-ai/open-managed-agents/blob/6d2ca70da244daabaf072609548b2c6a40c87179/packages/agent-harness/src/tools.ts#L1189) | Cannot verify ai#tool inputSchema, outputSchema, contextSchema, execute, description, title, type, strict, inputExamples, needsApproval, toModelOutput, onInputS |
-| 7 | `AI-SDK-008` | [packages/agent-harness/src/tools.ts:1282](https://github.com/openma-ai/open-managed-agents/blob/6d2ca70da244daabaf072609548b2c6a40c87179/packages/agent-harness/src/tools.ts#L1282) | Cannot verify ai#tool inputSchema, outputSchema, contextSchema, execute, description, title, type, strict, inputExamples, needsApproval, toModelOutput, onInputS |
-| 8 | `AI-SDK-008` | [packages/agent-harness/src/tools.ts:1341](https://github.com/openma-ai/open-managed-agents/blob/6d2ca70da244daabaf072609548b2c6a40c87179/packages/agent-harness/src/tools.ts#L1341) | Cannot verify ai#tool inputSchema, outputSchema, contextSchema, execute, description, title, type, strict, inputExamples, needsApproval, toModelOutput, onInputS |
-| 9 | `AI-SDK-008` | [packages/agent-harness/src/tools.ts:1428](https://github.com/openma-ai/open-managed-agents/blob/6d2ca70da244daabaf072609548b2c6a40c87179/packages/agent-harness/src/tools.ts#L1428) | Cannot verify ai#tool inputSchema, outputSchema, contextSchema, execute, description, title, type, strict, inputExamples, needsApproval, toModelOutput, onInputS |
-| 10 | `AI-SDK-008` | [packages/agent-harness/src/tools.ts:1624](https://github.com/openma-ai/open-managed-agents/blob/6d2ca70da244daabaf072609548b2c6a40c87179/packages/agent-harness/src/tools.ts#L1624) | Cannot verify ai#tool inputSchema, outputSchema, contextSchema, execute, description, title, type, strict, inputExamples, needsApproval, toModelOutput, onInputS |
-| 11 | `AI-SDK-008` | [packages/agent-harness/src/tools.ts:1646](https://github.com/openma-ai/open-managed-agents/blob/6d2ca70da244daabaf072609548b2c6a40c87179/packages/agent-harness/src/tools.ts#L1646) | Cannot verify ai#tool inputSchema, outputSchema, contextSchema, execute, description, title, type, strict, inputExamples, needsApproval, toModelOutput, onInputS |
-| 12 | `AI-SDK-008` | [packages/agent-harness/src/tools.ts:1760](https://github.com/openma-ai/open-managed-agents/blob/6d2ca70da244daabaf072609548b2c6a40c87179/packages/agent-harness/src/tools.ts#L1760) | Cannot verify ai#tool inputSchema, outputSchema, contextSchema, execute, description, title, type, strict, inputExamples, needsApproval, toModelOutput, onInputS |
-| 13 | `AI-SDK-009` | [packages/agent-harness/src/tools.ts:1027](https://github.com/openma-ai/open-managed-agents/blob/6d2ca70da244daabaf072609548b2c6a40c87179/packages/agent-harness/src/tools.ts#L1027) | Cannot verify ai#generateText prompt, messages |
+| 1 | `AI-SDK-008` | [packages/agent-harness/src/harness-session.ts:522](https://github.com/openma-ai/open-managed-agents/blob/6d2ca70da244daabaf072609548b2c6a40c87179/packages/agent-harness/src/harness-session.ts#L522) | A condition decides whether ai#tool runs |
+| 2 | `AI-SDK-008` | [packages/agent-harness/src/tools.ts:918](https://github.com/openma-ai/open-managed-agents/blob/6d2ca70da244daabaf072609548b2c6a40c87179/packages/agent-harness/src/tools.ts#L918) | A condition decides whether ai#tool runs |
+| 3 | `AI-SDK-008` | [packages/agent-harness/src/tools.ts:1103](https://github.com/openma-ai/open-managed-agents/blob/6d2ca70da244daabaf072609548b2c6a40c87179/packages/agent-harness/src/tools.ts#L1103) | A condition decides whether ai#tool runs |
+| 4 | `AI-SDK-008` | [packages/agent-harness/src/tools.ts:1146](https://github.com/openma-ai/open-managed-agents/blob/6d2ca70da244daabaf072609548b2c6a40c87179/packages/agent-harness/src/tools.ts#L1146) | A condition decides whether ai#tool runs |
+| 5 | `AI-SDK-008` | [packages/agent-harness/src/tools.ts:1158](https://github.com/openma-ai/open-managed-agents/blob/6d2ca70da244daabaf072609548b2c6a40c87179/packages/agent-harness/src/tools.ts#L1158) | A condition decides whether ai#tool runs |
+| 6 | `AI-SDK-008` | [packages/agent-harness/src/tools.ts:1189](https://github.com/openma-ai/open-managed-agents/blob/6d2ca70da244daabaf072609548b2c6a40c87179/packages/agent-harness/src/tools.ts#L1189) | A condition decides whether ai#tool runs |
+| 7 | `AI-SDK-008` | [packages/agent-harness/src/tools.ts:1282](https://github.com/openma-ai/open-managed-agents/blob/6d2ca70da244daabaf072609548b2c6a40c87179/packages/agent-harness/src/tools.ts#L1282) | A condition decides whether ai#tool runs |
+| 8 | `AI-SDK-008` | [packages/agent-harness/src/tools.ts:1341](https://github.com/openma-ai/open-managed-agents/blob/6d2ca70da244daabaf072609548b2c6a40c87179/packages/agent-harness/src/tools.ts#L1341) | A condition decides whether ai#tool runs |
+| 9 | `AI-SDK-008` | [packages/agent-harness/src/tools.ts:1428](https://github.com/openma-ai/open-managed-agents/blob/6d2ca70da244daabaf072609548b2c6a40c87179/packages/agent-harness/src/tools.ts#L1428) | A condition decides whether ai#tool runs |
+| 10 | `AI-SDK-008` | [packages/agent-harness/src/tools.ts:1624](https://github.com/openma-ai/open-managed-agents/blob/6d2ca70da244daabaf072609548b2c6a40c87179/packages/agent-harness/src/tools.ts#L1624) | A condition decides whether ai#tool runs |
+| 11 | `AI-SDK-008` | [packages/agent-harness/src/tools.ts:1646](https://github.com/openma-ai/open-managed-agents/blob/6d2ca70da244daabaf072609548b2c6a40c87179/packages/agent-harness/src/tools.ts#L1646) | A condition decides whether ai#tool runs |
+| 12 | `AI-SDK-008` | [packages/agent-harness/src/tools.ts:1760](https://github.com/openma-ai/open-managed-agents/blob/6d2ca70da244daabaf072609548b2c6a40c87179/packages/agent-harness/src/tools.ts#L1760) | A condition decides whether ai#tool runs |
+| 13 | `AI-SDK-009` | [packages/agent-harness/src/tools.ts:1027](https://github.com/openma-ai/open-managed-agents/blob/6d2ca70da244daabaf072609548b2c6a40c87179/packages/agent-harness/src/tools.ts#L1027) | A condition decides whether ai#generateText runs |
 | 14 | `ANTHROPIC-001` | [apps/main-node/test/managed-agents-route.test.ts:40](https://github.com/openma-ai/open-managed-agents/blob/6d2ca70da244daabaf072609548b2c6a40c87179/apps/main-node/test/managed-agents-route.test.ts#L40) | Cannot verify @anthropic-ai/sdk#default apiKey, authToken, credentials, config, profile |
 | 15 | `ANTHROPIC-001` | [packages/sdk/src/index.ts:198](https://github.com/openma-ai/open-managed-agents/blob/6d2ca70da244daabaf072609548b2c6a40c87179/packages/sdk/src/index.ts#L198) | Cannot verify @anthropic-ai/sdk#default apiKey, authToken, credentials, config, profile |
 | 16 | `ANTHROPIC-002` | [packages/sdk/src/index.ts:198](https://github.com/openma-ai/open-managed-agents/blob/6d2ca70da244daabaf072609548b2c6a40c87179/packages/sdk/src/index.ts#L198) | Cannot verify @anthropic-ai/sdk#default maxRetries |
 | 17 | `AWS-S3-004` | [apps/main-node/test/persistence.mysql.integration.ts:49](https://github.com/openma-ai/open-managed-agents/blob/6d2ca70da244daabaf072609548b2c6a40c87179/apps/main-node/test/persistence.mysql.integration.ts#L49) | Cannot verify @aws-sdk/client-s3#CreateBucketCommand Bucket |
-| 18 | `AWS-S3-004` | [packages/managed-runtime-cloudflare/test/cloudflare.live.test.ts:157](https://github.com/openma-ai/open-managed-agents/blob/6d2ca70da244daabaf072609548b2c6a40c87179/packages/managed-runtime-cloudflare/test/cloudflare.live.test.ts#L157) | Cannot verify @aws-sdk/client-s3#ListObjectsV2Command Bucket |
-| 19 | `AWS-S3-004` | [packages/managed-runtime-cloudflare/test/cloudflare.live.test.ts:165](https://github.com/openma-ai/open-managed-agents/blob/6d2ca70da244daabaf072609548b2c6a40c87179/packages/managed-runtime-cloudflare/test/cloudflare.live.test.ts#L165) | Cannot verify @aws-sdk/client-s3#DeleteObjectsCommand Bucket |
-| 20 | `AWS-S3-004` | [packages/managed-runtime-cloudflare/test/cloudflare.live.test.ts:175](https://github.com/openma-ai/open-managed-agents/blob/6d2ca70da244daabaf072609548b2c6a40c87179/packages/managed-runtime-cloudflare/test/cloudflare.live.test.ts#L175) | Cannot verify @aws-sdk/client-s3#DeleteObjectsCommand Bucket |
+| 18 | `AWS-S3-004` | [packages/managed-runtime-cloudflare/test/cloudflare.live.test.ts:157](https://github.com/openma-ai/open-managed-agents/blob/6d2ca70da244daabaf072609548b2c6a40c87179/packages/managed-runtime-cloudflare/test/cloudflare.live.test.ts#L157) | A condition decides whether @aws-sdk/client-s3#ListObjectsV2Command runs |
+| 19 | `AWS-S3-004` | [packages/managed-runtime-cloudflare/test/cloudflare.live.test.ts:165](https://github.com/openma-ai/open-managed-agents/blob/6d2ca70da244daabaf072609548b2c6a40c87179/packages/managed-runtime-cloudflare/test/cloudflare.live.test.ts#L165) | A condition decides whether @aws-sdk/client-s3#DeleteObjectsCommand runs |
+| 20 | `AWS-S3-004` | [packages/managed-runtime-cloudflare/test/cloudflare.live.test.ts:175](https://github.com/openma-ai/open-managed-agents/blob/6d2ca70da244daabaf072609548b2c6a40c87179/packages/managed-runtime-cloudflare/test/cloudflare.live.test.ts#L175) | A condition decides whether @aws-sdk/client-s3#DeleteObjectsCommand runs |
 | 21 | `AWS-S3-004` | [test/storage-global-setup.ts:108](https://github.com/openma-ai/open-managed-agents/blob/6d2ca70da244daabaf072609548b2c6a40c87179/test/storage-global-setup.ts#L108) | Cannot verify @aws-sdk/client-s3#CreateBucketCommand Bucket |
 | 22 | `BETTER-AUTH-004` | [packages/auth-config/src/index.ts:204](https://github.com/openma-ai/open-managed-agents/blob/6d2ca70da244daabaf072609548b2c6a40c87179/packages/auth-config/src/index.ts#L204) | Cannot verify better-auth#betterAuth secret |
 | 23 | `MYSQL2-002` | [apps/main-node/test/execution-claim-deadlock.mysql.integration.ts:49](https://github.com/openma-ai/open-managed-agents/blob/6d2ca70da244daabaf072609548b2c6a40c87179/apps/main-node/test/execution-claim-deadlock.mysql.integration.ts#L49) | Cannot verify mysql2/promise#default.createConnection ssl |
@@ -129,37 +94,40 @@ The following table groups the open checks by the reason that Code Assist record
 | 50 | `MYSQL2-003` | [packages/node-database-mysql/src/index.ts:20](https://github.com/openma-ai/open-managed-agents/blob/6d2ca70da244daabaf072609548b2c6a40c87179/packages/node-database-mysql/src/index.ts#L20) | Cannot verify mysql2/promise#default.createPool maxPreparedStatements |
 | 51 | `MYSQL2-003` | [packages/sql-client/test/session-skip-locked.integration.ts:70](https://github.com/openma-ai/open-managed-agents/blob/6d2ca70da244daabaf072609548b2c6a40c87179/packages/sql-client/test/session-skip-locked.integration.ts#L70) | Cannot verify mysql2/promise#default.createPool maxPreparedStatements |
 | 52 | `MYSQL2-004` | [apps/matter/src/persistence.ts:967](https://github.com/openma-ai/open-managed-agents/blob/6d2ca70da244daabaf072609548b2c6a40c87179/apps/matter/src/persistence.ts#L967) | Unresolved argument of mysql2/promise#createPool |
-| 53 | `MYSQL2-004` | [apps/matter/test/replicas.test.ts:98](https://github.com/openma-ai/open-managed-agents/blob/6d2ca70da244daabaf072609548b2c6a40c87179/apps/matter/test/replicas.test.ts#L98) | Unresolved argument of mysql2/promise#createConnection |
-| 54 | `REACT-002` | [apps/console/src/components/Field.tsx:62](https://github.com/openma-ai/open-managed-agents/blob/6d2ca70da244daabaf072609548b2c6a40c87179/apps/console/src/components/Field.tsx#L62) | Unresolved argument of react#cloneElement |
-| 55 | `REACT-DOM-003` | [apps/console/src/components/ConsoleShell.chrome.test.tsx:42](https://github.com/openma-ai/open-managed-agents/blob/6d2ca70da244daabaf072609548b2c6a40c87179/apps/console/src/components/ConsoleShell.chrome.test.tsx#L42) | Unresolved argument of react-dom#createPortal |
-| 56 | `REACT-DOM-003` | [apps/console/src/components/ConsoleShell.chrome.test.tsx:48](https://github.com/openma-ai/open-managed-agents/blob/6d2ca70da244daabaf072609548b2c6a40c87179/apps/console/src/components/ConsoleShell.chrome.test.tsx#L48) | Unresolved argument of react-dom#createPortal |
-| 57 | `TLUE-012` | [apps/console/src/pages/Deployments.test.tsx:646](https://github.com/openma-ai/open-managed-agents/blob/6d2ca70da244daabaf072609548b2c6a40c87179/apps/console/src/pages/Deployments.test.tsx#L646) | Unresolved argument of @testing-library/user-event#default.setup |
-| 58 | `TLUE-023` | [apps/console/src/pages/Deployments.test.tsx:646](https://github.com/openma-ai/open-managed-agents/blob/6d2ca70da244daabaf072609548b2c6a40c87179/apps/console/src/pages/Deployments.test.tsx#L646) | Unresolved argument of @testing-library/user-event#default.setup |
-| 59 | `TLUE-029` | [apps/console/src/pages/Deployments.test.tsx:646](https://github.com/openma-ai/open-managed-agents/blob/6d2ca70da244daabaf072609548b2c6a40c87179/apps/console/src/pages/Deployments.test.tsx#L646) | Cannot verify @testing-library/user-event#default.setup delay, advanceTimers, applyAccept, autoModify, document, keyboardMap, pointerMap, pointerEventsCheck, sk |
-| 60 | `TQ-QUERY-008` | [apps/console/src/lib/useApiQuery.ts:160](https://github.com/openma-ai/open-managed-agents/blob/6d2ca70da244daabaf072609548b2c6a40c87179/apps/console/src/lib/useApiQuery.ts#L160) | Cannot verify @tanstack/react-query#useInfiniteQuery getNextPageParam |
-| 61 | `TQ-QUERY-012` | [apps/console/src/components/Combobox.tsx:168](https://github.com/openma-ai/open-managed-agents/blob/6d2ca70da244daabaf072609548b2c6a40c87179/apps/console/src/components/Combobox.tsx#L168) | Cannot verify @tanstack/react-query#useInfiniteQuery enabled |
-| 62 | `TQ-QUERY-012` | [apps/console/src/lib/useApiQuery.ts:85](https://github.com/openma-ai/open-managed-agents/blob/6d2ca70da244daabaf072609548b2c6a40c87179/apps/console/src/lib/useApiQuery.ts#L85) | Cannot verify @tanstack/react-query#useQuery enabled |
-| 63 | `TQ-QUERY-012` | [apps/console/src/lib/useApiQuery.ts:160](https://github.com/openma-ai/open-managed-agents/blob/6d2ca70da244daabaf072609548b2c6a40c87179/apps/console/src/lib/useApiQuery.ts#L160) | Cannot verify @tanstack/react-query#useInfiniteQuery enabled |
-| 64 | `TQ-QUERY-013` | [apps/console/src/pages/agents/AgentFormDialog.acpPermissions.test.tsx:31](https://github.com/openma-ai/open-managed-agents/blob/6d2ca70da244daabaf072609548b2c6a40c87179/apps/console/src/pages/agents/AgentFormDialog.acpPermissions.test.tsx#L31) | Cannot verify @tanstack/react-query#QueryClient queryCache, mutationCache, defaultOptions |
-| 65 | `TQ-QUERY-015` | [apps/console/src/lib/useApiQuery.ts:295](https://github.com/openma-ai/open-managed-agents/blob/6d2ca70da244daabaf072609548b2c6a40c87179/apps/console/src/lib/useApiQuery.ts#L295) | Cannot verify @tanstack/react-query#useMutation useErrorBoundary |
-| 66 | `ZOD-001` | [packages/agent-harness/src/tools.ts:437](https://github.com/openma-ai/open-managed-agents/blob/6d2ca70da244daabaf072609548b2c6a40c87179/packages/agent-harness/src/tools.ts#L437) | Unresolved argument of zod#z.record |
-| 67 | `ZOD-027` | [packages/agent-harness/src/tools.ts:452](https://github.com/openma-ai/open-managed-agents/blob/6d2ca70da244daabaf072609548b2c6a40c87179/packages/agent-harness/src/tools.ts#L452) | Unresolved argument of zod#z.object |
-| 68 | `ZOD-027` | [packages/agent-harness/src/tools.ts:1192](https://github.com/openma-ai/open-managed-agents/blob/6d2ca70da244daabaf072609548b2c6a40c87179/packages/agent-harness/src/tools.ts#L1192) | Unresolved argument of zod#z.object |
-| 69 | `ZOD-027` | [packages/agent-harness/src/tools.ts:1285](https://github.com/openma-ai/open-managed-agents/blob/6d2ca70da244daabaf072609548b2c6a40c87179/packages/agent-harness/src/tools.ts#L1285) | Unresolved argument of zod#z.object |
-| 70 | `ZOD-027` | [packages/agent-harness/src/tools.ts:1344](https://github.com/openma-ai/open-managed-agents/blob/6d2ca70da244daabaf072609548b2c6a40c87179/packages/agent-harness/src/tools.ts#L1344) | Unresolved argument of zod#z.object |
-| 71 | `ZOD-027` | [packages/agent-harness/src/tools.ts:1427](https://github.com/openma-ai/open-managed-agents/blob/6d2ca70da244daabaf072609548b2c6a40c87179/packages/agent-harness/src/tools.ts#L1427) | Unresolved argument of zod#z.object |
-| 72 | `ZOD-027` | [packages/control-plane-node/src/kimi-kha/index.ts:22](https://github.com/openma-ai/open-managed-agents/blob/6d2ca70da244daabaf072609548b2c6a40c87179/packages/control-plane-node/src/kimi-kha/index.ts#L22) | Unresolved argument of zod#z.object |
-| 73 | `ZOD-029` | [packages/agent-harness/src/tools.ts:460](https://github.com/openma-ai/open-managed-agents/blob/6d2ca70da244daabaf072609548b2c6a40c87179/packages/agent-harness/src/tools.ts#L460) | Unresolved argument of zod#z.enum |
-| 74 | `ZOD-031` | [packages/agent-harness/src/tools.ts:474](https://github.com/openma-ai/open-managed-agents/blob/6d2ca70da244daabaf072609548b2c6a40c87179/packages/agent-harness/src/tools.ts#L474) | Unresolved argument of zod#z.array |
-| 75 | `ZOD-031` | [packages/control-plane-node/src/kimi-kha/index.ts:130](https://github.com/openma-ai/open-managed-agents/blob/6d2ca70da244daabaf072609548b2c6a40c87179/packages/control-plane-node/src/kimi-kha/index.ts#L130) | Unresolved argument of zod#z.array |
-| 76 | `ZOD-031` | [packages/control-plane-node/src/kimi-kha/index.ts:276](https://github.com/openma-ai/open-managed-agents/blob/6d2ca70da244daabaf072609548b2c6a40c87179/packages/control-plane-node/src/kimi-kha/index.ts#L276) | Unresolved argument of zod#z.array |
-| 77 | `ZOD-056` | [packages/agent-harness/src/tools.ts:437](https://github.com/openma-ai/open-managed-agents/blob/6d2ca70da244daabaf072609548b2c6a40c87179/packages/agent-harness/src/tools.ts#L437) | Cannot verify zod#z.string errorMap, invalid_type_error, required_error |
-| 78 | `ZOD-056` | [packages/agent-harness/src/tools.ts:1193](https://github.com/openma-ai/open-managed-agents/blob/6d2ca70da244daabaf072609548b2c6a40c87179/packages/agent-harness/src/tools.ts#L1193) | Cannot verify zod#z.string errorMap, invalid_type_error, required_error |
-| 79 | `ZOD-056` | [packages/agent-harness/src/tools.ts:1286](https://github.com/openma-ai/open-managed-agents/blob/6d2ca70da244daabaf072609548b2c6a40c87179/packages/agent-harness/src/tools.ts#L1286) | Cannot verify zod#z.string errorMap, invalid_type_error, required_error |
-| 80 | `ZOD-056` | [packages/agent-harness/src/tools.ts:1287](https://github.com/openma-ai/open-managed-agents/blob/6d2ca70da244daabaf072609548b2c6a40c87179/packages/agent-harness/src/tools.ts#L1287) | Cannot verify zod#z.number errorMap, invalid_type_error, required_error |
-| 81 | `ZOD-056` | [packages/agent-harness/src/tools.ts:1345](https://github.com/openma-ai/open-managed-agents/blob/6d2ca70da244daabaf072609548b2c6a40c87179/packages/agent-harness/src/tools.ts#L1345) | Cannot verify zod#z.string errorMap, invalid_type_error, required_error |
-| 82 | `ZOD-056` | [packages/agent-harness/src/tools.ts:1346](https://github.com/openma-ai/open-managed-agents/blob/6d2ca70da244daabaf072609548b2c6a40c87179/packages/agent-harness/src/tools.ts#L1346) | Cannot verify zod#z.number errorMap, invalid_type_error, required_error |
-| 83 | `ZOD-056` | [packages/control-plane-node/src/kimi-kha/index.ts:298](https://github.com/openma-ai/open-managed-agents/blob/6d2ca70da244daabaf072609548b2c6a40c87179/packages/control-plane-node/src/kimi-kha/index.ts#L298) | Cannot verify zod#z.string errorMap, invalid_type_error, required_error |
+| 53 | `MYSQL2-004` | [apps/matter/src/persistence.ts:976](https://github.com/openma-ai/open-managed-agents/blob/6d2ca70da244daabaf072609548b2c6a40c87179/apps/matter/src/persistence.ts#L976) | Unresolved argument of mysql2/promise#createPool |
+| 54 | `MYSQL2-004` | [apps/matter/test/replicas.test.ts:80](https://github.com/openma-ai/open-managed-agents/blob/6d2ca70da244daabaf072609548b2c6a40c87179/apps/matter/test/replicas.test.ts#L80) | Unresolved argument of mysql2/promise#createConnection |
+| 55 | `MYSQL2-004` | [apps/matter/test/replicas.test.ts:90](https://github.com/openma-ai/open-managed-agents/blob/6d2ca70da244daabaf072609548b2c6a40c87179/apps/matter/test/replicas.test.ts#L90) | Unresolved argument of mysql2/promise#createConnection |
+| 56 | `MYSQL2-004` | [apps/matter/test/replicas.test.ts:98](https://github.com/openma-ai/open-managed-agents/blob/6d2ca70da244daabaf072609548b2c6a40c87179/apps/matter/test/replicas.test.ts#L98) | A condition decides whether mysql2/promise#createConnection runs |
+| 57 | `REACT-002` | [apps/console/src/components/Field.tsx:62](https://github.com/openma-ai/open-managed-agents/blob/6d2ca70da244daabaf072609548b2c6a40c87179/apps/console/src/components/Field.tsx#L62) | A condition decides whether react#cloneElement runs |
+| 58 | `REACT-DOM-003` | [apps/console/src/components/ConsoleShell.chrome.test.tsx:42](https://github.com/openma-ai/open-managed-agents/blob/6d2ca70da244daabaf072609548b2c6a40c87179/apps/console/src/components/ConsoleShell.chrome.test.tsx#L42) | Unresolved argument of react-dom#createPortal |
+| 59 | `REACT-DOM-003` | [apps/console/src/components/ConsoleShell.chrome.test.tsx:48](https://github.com/openma-ai/open-managed-agents/blob/6d2ca70da244daabaf072609548b2c6a40c87179/apps/console/src/components/ConsoleShell.chrome.test.tsx#L48) | Unresolved argument of react-dom#createPortal |
+| 60 | `TLUE-012` | [apps/console/src/pages/Deployments.test.tsx:646](https://github.com/openma-ai/open-managed-agents/blob/6d2ca70da244daabaf072609548b2c6a40c87179/apps/console/src/pages/Deployments.test.tsx#L646) | A condition decides whether @testing-library/user-event#default.setup runs |
+| 61 | `TLUE-023` | [apps/console/src/pages/Deployments.test.tsx:646](https://github.com/openma-ai/open-managed-agents/blob/6d2ca70da244daabaf072609548b2c6a40c87179/apps/console/src/pages/Deployments.test.tsx#L646) | A condition decides whether @testing-library/user-event#default.setup runs |
+| 62 | `TLUE-029` | [apps/console/src/pages/Deployments.test.tsx:646](https://github.com/openma-ai/open-managed-agents/blob/6d2ca70da244daabaf072609548b2c6a40c87179/apps/console/src/pages/Deployments.test.tsx#L646) | A condition decides whether @testing-library/user-event#default.setup runs |
+| 63 | `TQ-QUERY-008` | [apps/console/src/lib/useApiQuery.ts:160](https://github.com/openma-ai/open-managed-agents/blob/6d2ca70da244daabaf072609548b2c6a40c87179/apps/console/src/lib/useApiQuery.ts#L160) | Cannot verify @tanstack/react-query#useInfiniteQuery getNextPageParam |
+| 64 | `TQ-QUERY-012` | [apps/console/src/components/Combobox.tsx:168](https://github.com/openma-ai/open-managed-agents/blob/6d2ca70da244daabaf072609548b2c6a40c87179/apps/console/src/components/Combobox.tsx#L168) | Cannot verify @tanstack/react-query#useInfiniteQuery enabled |
+| 65 | `TQ-QUERY-012` | [apps/console/src/lib/useApiQuery.ts:85](https://github.com/openma-ai/open-managed-agents/blob/6d2ca70da244daabaf072609548b2c6a40c87179/apps/console/src/lib/useApiQuery.ts#L85) | Cannot verify @tanstack/react-query#useQuery enabled |
+| 66 | `TQ-QUERY-012` | [apps/console/src/lib/useApiQuery.ts:160](https://github.com/openma-ai/open-managed-agents/blob/6d2ca70da244daabaf072609548b2c6a40c87179/apps/console/src/lib/useApiQuery.ts#L160) | Cannot verify @tanstack/react-query#useInfiniteQuery enabled |
+| 67 | `TQ-QUERY-013` | [apps/console/src/pages/agents/AgentFormDialog.acpPermissions.test.tsx:31](https://github.com/openma-ai/open-managed-agents/blob/6d2ca70da244daabaf072609548b2c6a40c87179/apps/console/src/pages/agents/AgentFormDialog.acpPermissions.test.tsx#L31) | Cannot verify @tanstack/react-query#QueryClient queryCache, mutationCache, defaultOptions |
+| 68 | `TQ-QUERY-015` | [apps/console/src/lib/useApiQuery.ts:295](https://github.com/openma-ai/open-managed-agents/blob/6d2ca70da244daabaf072609548b2c6a40c87179/apps/console/src/lib/useApiQuery.ts#L295) | Cannot verify @tanstack/react-query#useMutation useErrorBoundary |
+| 69 | `ZOD-001` | [packages/agent-harness/src/tools.ts:437](https://github.com/openma-ai/open-managed-agents/blob/6d2ca70da244daabaf072609548b2c6a40c87179/packages/agent-harness/src/tools.ts#L437) | A condition decides whether zod#z.record runs |
+| 70 | `ZOD-027` | [packages/agent-harness/src/tools.ts:452](https://github.com/openma-ai/open-managed-agents/blob/6d2ca70da244daabaf072609548b2c6a40c87179/packages/agent-harness/src/tools.ts#L452) | Unresolved argument of zod#z.object |
+| 71 | `ZOD-027` | [packages/agent-harness/src/tools.ts:1192](https://github.com/openma-ai/open-managed-agents/blob/6d2ca70da244daabaf072609548b2c6a40c87179/packages/agent-harness/src/tools.ts#L1192) | A condition decides whether zod#z.object runs |
+| 72 | `ZOD-027` | [packages/agent-harness/src/tools.ts:1285](https://github.com/openma-ai/open-managed-agents/blob/6d2ca70da244daabaf072609548b2c6a40c87179/packages/agent-harness/src/tools.ts#L1285) | A condition decides whether zod#z.object runs |
+| 73 | `ZOD-027` | [packages/agent-harness/src/tools.ts:1344](https://github.com/openma-ai/open-managed-agents/blob/6d2ca70da244daabaf072609548b2c6a40c87179/packages/agent-harness/src/tools.ts#L1344) | A condition decides whether zod#z.object runs |
+| 74 | `ZOD-027` | [packages/agent-harness/src/tools.ts:1427](https://github.com/openma-ai/open-managed-agents/blob/6d2ca70da244daabaf072609548b2c6a40c87179/packages/agent-harness/src/tools.ts#L1427) | A condition decides whether zod#z.object runs |
+| 75 | `ZOD-027` | [packages/control-plane-node/src/kimi-kha/index.ts:22](https://github.com/openma-ai/open-managed-agents/blob/6d2ca70da244daabaf072609548b2c6a40c87179/packages/control-plane-node/src/kimi-kha/index.ts#L22) | Unresolved argument of zod#z.object |
+| 76 | `ZOD-029` | [packages/agent-harness/src/tools.ts:460](https://github.com/openma-ai/open-managed-agents/blob/6d2ca70da244daabaf072609548b2c6a40c87179/packages/agent-harness/src/tools.ts#L460) | A condition decides whether zod#z.enum runs |
+| 77 | `ZOD-031` | [packages/agent-harness/src/tools.ts:474](https://github.com/openma-ai/open-managed-agents/blob/6d2ca70da244daabaf072609548b2c6a40c87179/packages/agent-harness/src/tools.ts#L474) | A condition decides whether zod#z.array runs |
+| 78 | `ZOD-031` | [packages/control-plane-node/src/kimi-kha/index.ts:130](https://github.com/openma-ai/open-managed-agents/blob/6d2ca70da244daabaf072609548b2c6a40c87179/packages/control-plane-node/src/kimi-kha/index.ts#L130) | A condition decides whether zod#z.array runs |
+| 79 | `ZOD-031` | [packages/control-plane-node/src/kimi-kha/index.ts:276](https://github.com/openma-ai/open-managed-agents/blob/6d2ca70da244daabaf072609548b2c6a40c87179/packages/control-plane-node/src/kimi-kha/index.ts#L276) | Unresolved argument of zod#z.array |
+| 80 | `ZOD-056` | [packages/agent-harness/src/tools.ts:437](https://github.com/openma-ai/open-managed-agents/blob/6d2ca70da244daabaf072609548b2c6a40c87179/packages/agent-harness/src/tools.ts#L437) | A condition decides whether zod#z.string runs |
+| 81 | `ZOD-056` | [packages/agent-harness/src/tools.ts:1193](https://github.com/openma-ai/open-managed-agents/blob/6d2ca70da244daabaf072609548b2c6a40c87179/packages/agent-harness/src/tools.ts#L1193) | A condition decides whether zod#z.string runs |
+| 82 | `ZOD-056` | [packages/agent-harness/src/tools.ts:1286](https://github.com/openma-ai/open-managed-agents/blob/6d2ca70da244daabaf072609548b2c6a40c87179/packages/agent-harness/src/tools.ts#L1286) | A condition decides whether zod#z.string runs |
+| 83 | `ZOD-056` | [packages/agent-harness/src/tools.ts:1287](https://github.com/openma-ai/open-managed-agents/blob/6d2ca70da244daabaf072609548b2c6a40c87179/packages/agent-harness/src/tools.ts#L1287) | A condition decides whether zod#z.number runs |
+| 84 | `ZOD-056` | [packages/agent-harness/src/tools.ts:1345](https://github.com/openma-ai/open-managed-agents/blob/6d2ca70da244daabaf072609548b2c6a40c87179/packages/agent-harness/src/tools.ts#L1345) | A condition decides whether zod#z.string runs |
+| 85 | `ZOD-056` | [packages/agent-harness/src/tools.ts:1346](https://github.com/openma-ai/open-managed-agents/blob/6d2ca70da244daabaf072609548b2c6a40c87179/packages/agent-harness/src/tools.ts#L1346) | A condition decides whether zod#z.number runs |
+| 86 | `ZOD-056` | [packages/control-plane-node/src/kimi-kha/index.ts:298](https://github.com/openma-ai/open-managed-agents/blob/6d2ca70da244daabaf072609548b2c6a40c87179/packages/control-plane-node/src/kimi-kha/index.ts#L298) | A condition decides whether zod#z.string runs |
 
 </details>
 
@@ -176,7 +144,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `react` | 19.2.8 | 0 | 514 | 1 | 0 |
 | `@anthropic-ai/sdk` | 1.17.0 | 0 | 257 | 3 | 0 |
 | `drizzle-orm` | 0.45.2 | 0 | 183 | 0 | 1 |
-| `mysql2` | 3.24.6 | 3 | 68 | 31 | 0 |
+| `mysql2` | 3.24.6 | 0 | 68 | 34 | 0 |
 | `ai` | 7.1.15 | 0 | 52 | 13 | 0 |
 | `@tanstack/react-query` | 5.100.10 | 0 | 46 | 6 | 0 |
 | `openai` | 7.15.0 | 0 | 40 | 0 | 0 |
@@ -186,14 +154,14 @@ The following table lists the libraries in this project that have a rule pack.
 | `react-hook-form` | 7.94.0 | 0 | 13 | 0 | 0 |
 | `astro` | 7.5.2 | 0 | 9 | 0 | 0 |
 | `react-dom` | 19.2.8 | 0 | 3 | 2 | 0 |
-| `better-auth` | 1.6.3 | 1 | 1 | 1 | 1 |
+| `better-auth` | 1.6.3 | 0 | 1 | 1 | 2 |
 | `@tanstack/react-table` | 8.21.3 | 0 | 0 | 0 | 2 |
 | `pg` | 8.20.0 | 0 | 2 | 0 | 0 |
 | `hono` | 4.12.12, 4.12.16 | 0 | 0 | 0 | 1 |
 | `vite` | 7.3.8 | 0 | 0 | 0 | 1 |
 | `pino` | 9.14.0 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 4.2.2 | 0 | 0 | 0 | 0 |
-| **Total** | | **4** | **5,706** | **83** | **191** |
+| **Total** | | **0** | **5,706** | **86** | **192** |
 
 <details>
 <summary>Results by rule (123 rules)</summary>
@@ -218,14 +186,14 @@ The following table lists the libraries in this project that have a rule pack.
 | [`BETTER-AUTH-003`](https://github.com/better-auth/better-auth/blob/4428f08025f4183537a6c29fc924d994a9f974a1/packages/better-auth/src/auth/base.ts#L14-L38) | 0 | 1 | 0 | 0 |
 | [`BETTER-AUTH-004`](https://github.com/better-auth/better-auth/blob/4428f08025f4183537a6c29fc924d994a9f974a1/packages/better-auth/src/context/create-context.ts#L62-L76) | 0 | 0 | 1 | 0 |
 | [`BETTER-AUTH-005`](https://github.com/better-auth/better-auth/blob/4428f08025f4183537a6c29fc924d994a9f974a1/packages/better-auth/src/context/secret-utils.ts#L49-L53) | 0 | 0 | 0 | 1 |
-| [`BETTER-AUTH-006`](https://github.com/better-auth/better-auth/blob/4428f08025f4183537a6c29fc924d994a9f974a1/docs/content/docs/guides/1-7-upgrade-guide.mdx#L211-L219) | 1 | 0 | 0 | 0 |
+| [`BETTER-AUTH-006`](https://github.com/better-auth/better-auth/blob/4428f08025f4183537a6c29fc924d994a9f974a1/docs/content/docs/guides/1-7-upgrade-guide.mdx#L211-L219) | 0 | 0 | 0 | 1 |
 | [`DRIZZLE-001`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/table.ts#L96-L106) | 0 | 91 | 0 | 0 |
 | [`DRIZZLE-003`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sqlite-core/table.ts#L189-L199) | 0 | 92 | 0 | 0 |
 | [`DRIZZLE-011`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/mysql2/driver.ts#L80-L86) | 0 | 0 | 0 | 1 |
 | [`HONO-001`](https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/package.json#L373-L375) | 0 | 0 | 0 | 1 |
 | [`MYSQL2-002`](https://github.com/sidorares/node-mysql2/blob/be78792dd66536256d6eaf40c95cea1a6845d4ff/lib/connection_config.js#L204-L212) | 0 | 3 | 13 | 0 |
 | [`MYSQL2-003`](https://github.com/sidorares/node-mysql2/blob/be78792dd66536256d6eaf40c95cea1a6845d4ff/lib/connection_config.js#L239-L242) | 0 | 0 | 16 | 0 |
-| [`MYSQL2-004`](https://github.com/sidorares/node-mysql2/blob/be78792dd66536256d6eaf40c95cea1a6845d4ff/lib/promise/connection.js#L31) | 3 | 18 | 2 | 0 |
+| [`MYSQL2-004`](https://github.com/sidorares/node-mysql2/blob/be78792dd66536256d6eaf40c95cea1a6845d4ff/lib/promise/connection.js#L31) | 0 | 18 | 5 | 0 |
 | [`MYSQL2-006`](https://github.com/sidorares/node-mysql2/blob/be78792dd66536256d6eaf40c95cea1a6845d4ff/lib/promise/connection.js#L31) | 0 | 47 | 0 | 0 |
 | [`OPENAI-002`](https://github.com/openai/openai-node/blob/a4bb9e2f1ce4f078cd607d6eacd3f525520b7a61/src/client.ts#L637-L638) | 0 | 20 | 0 | 0 |
 | [`OPENAI-003`](https://github.com/openai/openai-node/blob/a4bb9e2f1ce4f078cd607d6eacd3f525520b7a61/MIGRATION.md#L247-L279) | 0 | 20 | 0 | 0 |
@@ -342,7 +310,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/openma-ai/open-managed-agents.git

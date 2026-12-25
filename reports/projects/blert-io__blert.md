@@ -6,8 +6,8 @@ The scan reported no problems. 227 of the 6,743 checks stayed open.
 |---|---|
 | Project | [blert-io/blert](https://github.com/blert-io/blert) |
 | Commit | [`8246e34`](https://github.com/blert-io/blert/tree/8246e34e0d01fbdf47ce70b938824c013e491a94) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 971 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,10 +32,11 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 85 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 73 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | The rendered output cannot be read | 52 | It comes from other components or from a condition. |
 | An export or result cannot be read | 46 | Another function builds it. |
 | The call cannot be followed | 42 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
+| A module or registration cannot be read | 12 | It is added in a way that the source does not show completely. |
 | The code may not run | 2 | It depends on a condition that the source does not settle. |
 | **Total** | **227** | |
 
@@ -47,16 +48,16 @@ The following table groups the open checks by the reason that Code Assist record
 | 1 | `AWS-S3-004` | [common/data-repository/data-repository.ts:880](https://github.com/blert-io/blert/blob/8246e34e0d01fbdf47ce70b938824c013e491a94/common/data-repository/data-repository.ts#L880) | Cannot verify @aws-sdk/client-s3#GetObjectCommand Bucket |
 | 2 | `AWS-S3-004` | [common/data-repository/data-repository.ts:905](https://github.com/blert-io/blert/blob/8246e34e0d01fbdf47ce70b938824c013e491a94/common/data-repository/data-repository.ts#L905) | Cannot verify @aws-sdk/client-s3#PutObjectCommand Bucket |
 | 3 | `AWS-S3-004` | [common/data-repository/data-repository.ts:916](https://github.com/blert-io/blert/blob/8246e34e0d01fbdf47ce70b938824c013e491a94/common/data-repository/data-repository.ts#L916) | Cannot verify @aws-sdk/client-s3#DeleteObjectsCommand Bucket |
-| 4 | `AWS-S3-004` | [common/data-repository/data-repository.ts:935](https://github.com/blert-io/blert/blob/8246e34e0d01fbdf47ce70b938824c013e491a94/common/data-repository/data-repository.ts#L935) | Cannot verify @aws-sdk/client-s3#DeleteObjectsCommand Bucket |
+| 4 | `AWS-S3-004` | [common/data-repository/data-repository.ts:935](https://github.com/blert-io/blert/blob/8246e34e0d01fbdf47ce70b938824c013e491a94/common/data-repository/data-repository.ts#L935) | A condition decides whether @aws-sdk/client-s3#DeleteObjectsCommand runs |
 | 5 | `AWS-S3-004` | [common/data-repository/data-repository.ts:951](https://github.com/blert-io/blert/blob/8246e34e0d01fbdf47ce70b938824c013e491a94/common/data-repository/data-repository.ts#L951) | Cannot verify @aws-sdk/client-s3#ListObjectsV2Command Bucket |
 | 6 | `AWS-S3-005` | [common/data-repository/data-repository.ts:880](https://github.com/blert-io/blert/blob/8246e34e0d01fbdf47ce70b938824c013e491a94/common/data-repository/data-repository.ts#L880) | Cannot verify @aws-sdk/client-s3#GetObjectCommand Key |
 | 7 | `AWS-S3-005` | [common/data-repository/data-repository.ts:905](https://github.com/blert-io/blert/blob/8246e34e0d01fbdf47ce70b938824c013e491a94/common/data-repository/data-repository.ts#L905) | Cannot verify @aws-sdk/client-s3#PutObjectCommand Key |
-| 8 | `AWS-S3-007` | [common/migrations/script-helpers.ts:33](https://github.com/blert-io/blert/blob/8246e34e0d01fbdf47ce70b938824c013e491a94/common/migrations/script-helpers.ts#L33) | Cannot verify @aws-sdk/client-s3#S3Client s3ForcePathStyle, s3BucketEndpoint, s3UseArnRegion, maxRetries, signatureVersion, httpOptions, computeChecksums, sslEn |
-| 9 | `AWS-S3-007` | [socket-server/app.ts:367](https://github.com/blert-io/blert/blob/8246e34e0d01fbdf47ce70b938824c013e491a94/socket-server/app.ts#L367) | Cannot verify @aws-sdk/client-s3#S3Client s3ForcePathStyle, s3BucketEndpoint, s3UseArnRegion, maxRetries, signatureVersion, httpOptions, computeChecksums, sslEn |
-| 10 | `AWS-S3-007` | [web/app/actions/data-repository.ts:16](https://github.com/blert-io/blert/blob/8246e34e0d01fbdf47ce70b938824c013e491a94/web/app/actions/data-repository.ts#L16) | Cannot verify @aws-sdk/client-s3#S3Client s3ForcePathStyle, s3BucketEndpoint, s3UseArnRegion, maxRetries, signatureVersion, httpOptions, computeChecksums, sslEn |
-| 11 | `AWS-S3-008` | [common/migrations/script-helpers.ts:33](https://github.com/blert-io/blert/blob/8246e34e0d01fbdf47ce70b938824c013e491a94/common/migrations/script-helpers.ts#L33) | Cannot verify @aws-sdk/client-s3#S3Client maxAttempts, retryMode |
-| 12 | `AWS-S3-008` | [socket-server/app.ts:367](https://github.com/blert-io/blert/blob/8246e34e0d01fbdf47ce70b938824c013e491a94/socket-server/app.ts#L367) | Cannot verify @aws-sdk/client-s3#S3Client maxAttempts, retryMode |
-| 13 | `AWS-S3-008` | [web/app/actions/data-repository.ts:16](https://github.com/blert-io/blert/blob/8246e34e0d01fbdf47ce70b938824c013e491a94/web/app/actions/data-repository.ts#L16) | Cannot verify @aws-sdk/client-s3#S3Client maxAttempts, retryMode |
+| 8 | `AWS-S3-007` | [common/migrations/script-helpers.ts:33](https://github.com/blert-io/blert/blob/8246e34e0d01fbdf47ce70b938824c013e491a94/common/migrations/script-helpers.ts#L33) | A condition decides whether @aws-sdk/client-s3#S3Client runs |
+| 9 | `AWS-S3-007` | [socket-server/app.ts:367](https://github.com/blert-io/blert/blob/8246e34e0d01fbdf47ce70b938824c013e491a94/socket-server/app.ts#L367) | A condition decides whether @aws-sdk/client-s3#S3Client runs |
+| 10 | `AWS-S3-007` | [web/app/actions/data-repository.ts:16](https://github.com/blert-io/blert/blob/8246e34e0d01fbdf47ce70b938824c013e491a94/web/app/actions/data-repository.ts#L16) | A condition decides whether @aws-sdk/client-s3#S3Client runs |
+| 11 | `AWS-S3-008` | [common/migrations/script-helpers.ts:33](https://github.com/blert-io/blert/blob/8246e34e0d01fbdf47ce70b938824c013e491a94/common/migrations/script-helpers.ts#L33) | A condition decides whether @aws-sdk/client-s3#S3Client runs |
+| 12 | `AWS-S3-008` | [socket-server/app.ts:367](https://github.com/blert-io/blert/blob/8246e34e0d01fbdf47ce70b938824c013e491a94/socket-server/app.ts#L367) | A condition decides whether @aws-sdk/client-s3#S3Client runs |
+| 13 | `AWS-S3-008` | [web/app/actions/data-repository.ts:16](https://github.com/blert-io/blert/blob/8246e34e0d01fbdf47ce70b938824c013e491a94/web/app/actions/data-repository.ts#L16) | A condition decides whether @aws-sdk/client-s3#S3Client runs |
 | 14 | `BETTER-AUTH-004` | [web/app/auth.ts:165](https://github.com/blert-io/blert/blob/8246e34e0d01fbdf47ce70b938824c013e491a94/web/app/auth.ts#L165) | Cannot verify better-auth#betterAuth secret |
 | 15 | `BETTER-AUTH-005` | [web/app/auth.ts:165](https://github.com/blert-io/blert/blob/8246e34e0d01fbdf47ce70b938824c013e491a94/web/app/auth.ts#L165) | Cannot verify better-auth#betterAuth secrets |
 | 16 | `NEXT-ACTION-001` | [web/app/network/components/network-graph.tsx:298](https://github.com/blert-io/blert/blob/8246e34e0d01fbdf47ce70b938824c013e491a94/web/app/network/components/network-graph.tsx#L298) | Conditional module reachability |
@@ -261,16 +262,16 @@ The following table groups the open checks by the reason that Code Assist record
 | 215 | `NEXT-SCRIPT-001` | [web/app/search/challenges/page.tsx:1](https://github.com/blert-io/blert/blob/8246e34e0d01fbdf47ce70b938824c013e491a94/web/app/search/challenges/page.tsx#L1) | Unsupported view flow |
 | 216 | `NEXT-SCRIPT-001` | [web/app/search/sessions/page.tsx:1](https://github.com/blert-io/blert/blob/8246e34e0d01fbdf47ce70b938824c013e491a94/web/app/search/sessions/page.tsx#L1) | Unsupported view flow |
 | 217 | `REACT-020` | [web/app/components/radio-input/radio-input.tsx:59](https://github.com/blert-io/blert/blob/8246e34e0d01fbdf47ce70b938824c013e491a94/web/app/components/radio-input/radio-input.tsx#L59) | Unresolved argument of react#default.Children.map |
-| 218 | `REACT-DOM-003` | [web/app/charts/editor/action-drag.tsx:159](https://github.com/blert-io/blert/blob/8246e34e0d01fbdf47ce70b938824c013e491a94/web/app/charts/editor/action-drag.tsx#L159) | Unresolved argument of react-dom#createPortal |
-| 219 | `REACT-DOM-003` | [web/app/components/challenge-nav/challenge-nav.tsx:1411](https://github.com/blert-io/blert/blob/8246e34e0d01fbdf47ce70b938824c013e491a94/web/app/components/challenge-nav/challenge-nav.tsx#L1411) | Unresolved argument of react-dom#createPortal |
-| 220 | `REACT-DOM-003` | [web/app/leaderboards/\[challenge\]/\[\[...options\]\]/leaderboard.tsx:210](https://github.com/blert-io/blert/blob/8246e34e0d01fbdf47ce70b938824c013e491a94/web/app/leaderboards/%5Bchallenge%5D/%5B%5B...options%5D%5D/leaderboard.tsx#L210) | Unresolved argument of react-dom#createPortal |
-| 221 | `REACT-DOM-003` | [web/app/setups/\[id\]/edit/item-selector.tsx:197](https://github.com/blert-io/blert/blob/8246e34e0d01fbdf47ce70b938824c013e491a94/web/app/setups/%5Bid%5D/edit/item-selector.tsx#L197) | Unresolved argument of react-dom#createPortal |
+| 218 | `REACT-DOM-003` | [web/app/charts/editor/action-drag.tsx:159](https://github.com/blert-io/blert/blob/8246e34e0d01fbdf47ce70b938824c013e491a94/web/app/charts/editor/action-drag.tsx#L159) | A condition decides whether react-dom#createPortal runs |
+| 219 | `REACT-DOM-003` | [web/app/components/challenge-nav/challenge-nav.tsx:1411](https://github.com/blert-io/blert/blob/8246e34e0d01fbdf47ce70b938824c013e491a94/web/app/components/challenge-nav/challenge-nav.tsx#L1411) | A condition decides whether react-dom#createPortal runs |
+| 220 | `REACT-DOM-003` | [web/app/leaderboards/\[challenge\]/\[\[...options\]\]/leaderboard.tsx:210](https://github.com/blert-io/blert/blob/8246e34e0d01fbdf47ce70b938824c013e491a94/web/app/leaderboards/%5Bchallenge%5D/%5B%5B...options%5D%5D/leaderboard.tsx#L210) | A condition decides whether react-dom#createPortal runs |
+| 221 | `REACT-DOM-003` | [web/app/setups/\[id\]/edit/item-selector.tsx:197](https://github.com/blert-io/blert/blob/8246e34e0d01fbdf47ce70b938824c013e491a94/web/app/setups/%5Bid%5D/edit/item-selector.tsx#L197) | A condition decides whether react-dom#createPortal runs |
 | 222 | `REDIS-002` | [web/app/actions/redis.ts:9](https://github.com/blert-io/blert/blob/8246e34e0d01fbdf47ce70b938824c013e491a94/web/app/actions/redis.ts#L9) | Cannot verify redis#createClient unstableResp3, unstableResp3Modules |
 | 223 | `REDIS-003` | [web/app/actions/redis.ts:9](https://github.com/blert-io/blert/blob/8246e34e0d01fbdf47ce70b938824c013e491a94/web/app/actions/redis.ts#L9) | Cannot verify redis#createClient RESP |
 | 224 | `REDIS-006` | [web/app/actions/redis.ts:9](https://github.com/blert-io/blert/blob/8246e34e0d01fbdf47ce70b938824c013e491a94/web/app/actions/redis.ts#L9) | Cannot verify redis#createClient RESP |
 | 225 | `REDIS-007` | [web/app/actions/redis.ts:9](https://github.com/blert-io/blert/blob/8246e34e0d01fbdf47ce70b938824c013e491a94/web/app/actions/redis.ts#L9) | Cannot verify redis#createClient emitInvalidate |
 | 226 | `REDIS-008` | [web/app/actions/redis.ts:9](https://github.com/blert-io/blert/blob/8246e34e0d01fbdf47ce70b938824c013e491a94/web/app/actions/redis.ts#L9) | Cannot verify redis#createClient RESP |
-| 227 | `RESEND-004` | [web/app/email/client.ts:11](https://github.com/blert-io/blert/blob/8246e34e0d01fbdf47ce70b938824c013e491a94/web/app/email/client.ts#L11) | Unresolved argument of resend#Resend |
+| 227 | `RESEND-004` | [web/app/email/client.ts:11](https://github.com/blert-io/blert/blob/8246e34e0d01fbdf47ce70b938824c013e491a94/web/app/email/client.ts#L11) | A condition decides whether resend#Resend runs |
 
 </details>
 
@@ -397,7 +398,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/blert-io/blert.git

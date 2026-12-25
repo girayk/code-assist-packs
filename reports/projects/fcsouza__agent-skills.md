@@ -6,8 +6,8 @@ The scan reported no problems. 23 of the 73 checks stayed open.
 |---|---|
 | Project | [fcsouza/agent-skills](https://github.com/fcsouza/agent-skills) |
 | Commit | [`8504c4a`](https://github.com/fcsouza/agent-skills/tree/8504c4a26faeba7f513fed63ced2237a8226ea73) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 126 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 23 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 12 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 11 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | **Total** | **23** | |
 
 <details>
@@ -51,18 +52,18 @@ The following table groups the open checks by the reason that Code Assist record
 | 9 | `BULLMQ-003` | [skills/bullmq-game-queues/boilerplate/workers.ts:193](https://github.com/fcsouza/agent-skills/blob/8504c4a26faeba7f513fed63ced2237a8226ea73/skills/bullmq-game-queues/boilerplate/workers.ts#L193) | Unresolved argument of bullmq#Worker |
 | 10 | `BULLMQ-003` | [skills/bullmq-game-queues/boilerplate/workers.ts:233](https://github.com/fcsouza/agent-skills/blob/8504c4a26faeba7f513fed63ced2237a8226ea73/skills/bullmq-game-queues/boilerplate/workers.ts#L233) | Unresolved argument of bullmq#Worker |
 | 11 | `BULLMQ-004` | [skills/bullmq-game-queues/boilerplate/queues.ts:87](https://github.com/fcsouza/agent-skills/blob/8504c4a26faeba7f513fed63ced2237a8226ea73/skills/bullmq-game-queues/boilerplate/queues.ts#L87) | Unresolved argument of bullmq#QueueEvents |
-| 12 | `BULLMQ-005` | [skills/matchmaking-system/boilerplate/matchmaker.ts:424](https://github.com/fcsouza/agent-skills/blob/8504c4a26faeba7f513fed63ced2237a8226ea73/skills/matchmaking-system/boilerplate/matchmaker.ts#L424) | Cannot verify bullmq#Queue debounce |
-| 13 | `BULLMQ-005` | [skills/matchmaking-system/boilerplate/matchmaker.ts:436](https://github.com/fcsouza/agent-skills/blob/8504c4a26faeba7f513fed63ced2237a8226ea73/skills/matchmaking-system/boilerplate/matchmaker.ts#L436) | Cannot verify bullmq#Queue debounce |
-| 14 | `BULLMQ-006` | [skills/matchmaking-system/boilerplate/matchmaker.ts:424](https://github.com/fcsouza/agent-skills/blob/8504c4a26faeba7f513fed63ced2237a8226ea73/skills/matchmaking-system/boilerplate/matchmaker.ts#L424) | Cannot verify bullmq#Queue failParentOnFailure, continueParentOnFailure, ignoreDependencyOnFailure |
-| 15 | `BULLMQ-006` | [skills/matchmaking-system/boilerplate/matchmaker.ts:436](https://github.com/fcsouza/agent-skills/blob/8504c4a26faeba7f513fed63ced2237a8226ea73/skills/matchmaking-system/boilerplate/matchmaker.ts#L436) | Cannot verify bullmq#Queue failParentOnFailure, continueParentOnFailure, ignoreDependencyOnFailure |
-| 16 | `BULLMQ-007` | [skills/matchmaking-system/boilerplate/matchmaker.ts:424](https://github.com/fcsouza/agent-skills/blob/8504c4a26faeba7f513fed63ced2237a8226ea73/skills/matchmaking-system/boilerplate/matchmaker.ts#L424) | Cannot verify bullmq#Queue priority |
-| 17 | `BULLMQ-007` | [skills/matchmaking-system/boilerplate/matchmaker.ts:436](https://github.com/fcsouza/agent-skills/blob/8504c4a26faeba7f513fed63ced2237a8226ea73/skills/matchmaking-system/boilerplate/matchmaker.ts#L436) | Cannot verify bullmq#Queue priority |
-| 18 | `BULLMQ-008` | [skills/matchmaking-system/boilerplate/matchmaker.ts:424](https://github.com/fcsouza/agent-skills/blob/8504c4a26faeba7f513fed63ced2237a8226ea73/skills/matchmaking-system/boilerplate/matchmaker.ts#L424) | Cannot verify bullmq#Queue repeat |
-| 19 | `BULLMQ-008` | [skills/matchmaking-system/boilerplate/matchmaker.ts:436](https://github.com/fcsouza/agent-skills/blob/8504c4a26faeba7f513fed63ced2237a8226ea73/skills/matchmaking-system/boilerplate/matchmaker.ts#L436) | Cannot verify bullmq#Queue repeat |
-| 20 | `BULLMQ-016` | [skills/matchmaking-system/boilerplate/matchmaker.ts:424](https://github.com/fcsouza/agent-skills/blob/8504c4a26faeba7f513fed63ced2237a8226ea73/skills/matchmaking-system/boilerplate/matchmaker.ts#L424) | Cannot verify bullmq#Queue continueParentOnFailure, ignoreDependencyOnFailure |
-| 21 | `BULLMQ-016` | [skills/matchmaking-system/boilerplate/matchmaker.ts:436](https://github.com/fcsouza/agent-skills/blob/8504c4a26faeba7f513fed63ced2237a8226ea73/skills/matchmaking-system/boilerplate/matchmaker.ts#L436) | Cannot verify bullmq#Queue continueParentOnFailure, ignoreDependencyOnFailure |
-| 22 | `BULLMQ-017` | [skills/matchmaking-system/boilerplate/matchmaker.ts:424](https://github.com/fcsouza/agent-skills/blob/8504c4a26faeba7f513fed63ced2237a8226ea73/skills/matchmaking-system/boilerplate/matchmaker.ts#L424) | Cannot verify bullmq#Queue ignoreDependencyOnFailure |
-| 23 | `BULLMQ-017` | [skills/matchmaking-system/boilerplate/matchmaker.ts:436](https://github.com/fcsouza/agent-skills/blob/8504c4a26faeba7f513fed63ced2237a8226ea73/skills/matchmaking-system/boilerplate/matchmaker.ts#L436) | Cannot verify bullmq#Queue ignoreDependencyOnFailure |
+| 12 | `BULLMQ-005` | [skills/matchmaking-system/boilerplate/matchmaker.ts:424](https://github.com/fcsouza/agent-skills/blob/8504c4a26faeba7f513fed63ced2237a8226ea73/skills/matchmaking-system/boilerplate/matchmaker.ts#L424) | A condition decides whether bullmq#Queue runs |
+| 13 | `BULLMQ-005` | [skills/matchmaking-system/boilerplate/matchmaker.ts:436](https://github.com/fcsouza/agent-skills/blob/8504c4a26faeba7f513fed63ced2237a8226ea73/skills/matchmaking-system/boilerplate/matchmaker.ts#L436) | A condition decides whether bullmq#Queue runs |
+| 14 | `BULLMQ-006` | [skills/matchmaking-system/boilerplate/matchmaker.ts:424](https://github.com/fcsouza/agent-skills/blob/8504c4a26faeba7f513fed63ced2237a8226ea73/skills/matchmaking-system/boilerplate/matchmaker.ts#L424) | A condition decides whether bullmq#Queue runs |
+| 15 | `BULLMQ-006` | [skills/matchmaking-system/boilerplate/matchmaker.ts:436](https://github.com/fcsouza/agent-skills/blob/8504c4a26faeba7f513fed63ced2237a8226ea73/skills/matchmaking-system/boilerplate/matchmaker.ts#L436) | A condition decides whether bullmq#Queue runs |
+| 16 | `BULLMQ-007` | [skills/matchmaking-system/boilerplate/matchmaker.ts:424](https://github.com/fcsouza/agent-skills/blob/8504c4a26faeba7f513fed63ced2237a8226ea73/skills/matchmaking-system/boilerplate/matchmaker.ts#L424) | A condition decides whether bullmq#Queue runs |
+| 17 | `BULLMQ-007` | [skills/matchmaking-system/boilerplate/matchmaker.ts:436](https://github.com/fcsouza/agent-skills/blob/8504c4a26faeba7f513fed63ced2237a8226ea73/skills/matchmaking-system/boilerplate/matchmaker.ts#L436) | A condition decides whether bullmq#Queue runs |
+| 18 | `BULLMQ-008` | [skills/matchmaking-system/boilerplate/matchmaker.ts:424](https://github.com/fcsouza/agent-skills/blob/8504c4a26faeba7f513fed63ced2237a8226ea73/skills/matchmaking-system/boilerplate/matchmaker.ts#L424) | A condition decides whether bullmq#Queue runs |
+| 19 | `BULLMQ-008` | [skills/matchmaking-system/boilerplate/matchmaker.ts:436](https://github.com/fcsouza/agent-skills/blob/8504c4a26faeba7f513fed63ced2237a8226ea73/skills/matchmaking-system/boilerplate/matchmaker.ts#L436) | A condition decides whether bullmq#Queue runs |
+| 20 | `BULLMQ-016` | [skills/matchmaking-system/boilerplate/matchmaker.ts:424](https://github.com/fcsouza/agent-skills/blob/8504c4a26faeba7f513fed63ced2237a8226ea73/skills/matchmaking-system/boilerplate/matchmaker.ts#L424) | A condition decides whether bullmq#Queue runs |
+| 21 | `BULLMQ-016` | [skills/matchmaking-system/boilerplate/matchmaker.ts:436](https://github.com/fcsouza/agent-skills/blob/8504c4a26faeba7f513fed63ced2237a8226ea73/skills/matchmaking-system/boilerplate/matchmaker.ts#L436) | A condition decides whether bullmq#Queue runs |
+| 22 | `BULLMQ-017` | [skills/matchmaking-system/boilerplate/matchmaker.ts:424](https://github.com/fcsouza/agent-skills/blob/8504c4a26faeba7f513fed63ced2237a8226ea73/skills/matchmaking-system/boilerplate/matchmaker.ts#L424) | A condition decides whether bullmq#Queue runs |
+| 23 | `BULLMQ-017` | [skills/matchmaking-system/boilerplate/matchmaker.ts:436](https://github.com/fcsouza/agent-skills/blob/8504c4a26faeba7f513fed63ced2237a8226ea73/skills/matchmaking-system/boilerplate/matchmaker.ts#L436) | A condition decides whether bullmq#Queue runs |
 
 </details>
 
@@ -117,7 +118,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/fcsouza/agent-skills.git

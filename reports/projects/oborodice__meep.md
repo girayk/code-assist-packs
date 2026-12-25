@@ -1,53 +1,30 @@
 # oborodice/meep
 
-The scan reported 2 warnings. Nobody has reviewed the warnings yet.
+The scan reported no problems. 4 of the 407 checks stayed open.
 
 | | |
 |---|---|
 | Project | [oborodice/meep](https://github.com/oborodice/meep) |
 | Commit | [`0977ba2`](https://github.com/oborodice/meep/tree/0977ba2161ed8e9982069f7be4fec669e962301f) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 352 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 412 checks. A check is one rule applied to one place in the code.
+Code Assist made 407 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 2 | Code Assist found that the code breaks the rule |
-| Passed | 406 | The code follows the rule |
+| Failed | 0 | Code Assist found that the code breaks the rule |
+| Passed | 403 | The code follows the rule |
 | Open | 4 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 0 | The rule does not concern this place or the installed version |
-| **Total** | **412** | |
+| **Total** | **407** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
 Every check is listed in [oborodice__meep.csv](oborodice__meep.csv). Some rows look the same, because a rule can make several checks on one line, for example one per argument.
-
-## Findings
-
-### 1. Warning: `DRIZZLE-019`, 2 places
-
-| | |
-|---|---|
-| Rule | `DRIZZLE-019` ([source](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/dialect.ts#L140-L149)) |
-| Severity | Warning |
-| Library | `drizzle-orm` 0.45.4 |
-| Review | Not reviewed |
-
-**Problem.** update() and delete() without a .where() clause mutate every row in the table.
-
-**Fix.** Chain .where(...) to scope the mutation, for example db.delete(users).where(eq(users.id, id)).
-
-<details>
-<summary>All 2 places</summary>
-
-- [worker/app/auth.integration.test.ts:82](https://github.com/oborodice/meep/blob/0977ba2161ed8e9982069f7be4fec669e962301f/worker/app/auth.integration.test.ts#L82)
-- [worker/sign-in-throttle.integration.test.ts:38](https://github.com/oborodice/meep/blob/0977ba2161ed8e9982069f7be4fec669e962301f/worker/sign-in-throttle.integration.test.ts#L38)
-
-</details>
 
 ## Open checks
 
@@ -77,24 +54,23 @@ The following table lists the libraries in this project that have a rule pack.
 | Library | Installed | Failed | Passed | Open | Not applicable |
 |---|---|---:|---:|---:|---:|
 | `vitest` | 5.1.2 | 0 | 353 | 0 | 0 |
-| `drizzle-orm` | 0.45.4 | 2 | 28 | 0 | 0 |
+| `drizzle-orm` | 0.45.4 | 0 | 25 | 0 | 0 |
 | `zod` | 4.6.7 | 0 | 17 | 0 | 0 |
 | `svelte` | 5.61.1 | 0 | 2 | 3 | 0 |
 | `playwright` | 1.66.0 | 0 | 4 | 0 | 0 |
 | `hono` | 5.0.3 | 0 | 2 | 1 | 0 |
 | `tailwindcss` | 4.3.5 | 0 | 0 | 0 | 0 |
 | `vite` | 8.4.4 | 0 | 0 | 0 | 0 |
-| **Total** | | **2** | **406** | **4** | **0** |
+| **Total** | | **0** | **403** | **4** | **0** |
 
 <details>
-<summary>Results by rule (21 rules)</summary>
+<summary>Results by rule (20 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
 | [`DRIZZLE-003`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sqlite-core/table.ts#L189-L199) | 0 | 5 | 0 | 0 |
 | [`DRIZZLE-006`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/utils.ts#L115-L132) | 0 | 2 | 0 | 0 |
 | [`DRIZZLE-012`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/query-promise.ts#L27-L34) | 0 | 18 | 0 | 0 |
-| [`DRIZZLE-019`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/dialect.ts#L140-L149) | 2 | 3 | 0 | 0 |
 | [`HONO-011`](https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/docs/MIGRATION.md#L153-L153) | 0 | 1 | 0 | 0 |
 | [`HONO-016`](https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/src/utils/cookie.ts#L261-L267) | 0 | 0 | 1 | 0 |
 | [`HONO-017`](https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/src/middleware/bearer-auth/index.ts#L85-L87) | 0 | 1 | 0 | 0 |
@@ -129,7 +105,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/oborodice/meep.git

@@ -42,9 +42,9 @@ nuxt,NUXT-004,Passed,apps/tailwind-components/app/composables/useSchemaPermissio
 nuxt,NUXT-004,Passed,apps/tailwind-components/app/composables/useSession.ts,8,
 nuxt,NUXT-004,Open,apps/tailwind-components/tests/vitest/composables/useSchemaPermissions.test.ts,53,Unresolved argument of nuxt/app#useState
 nuxt,NUXT-004,Passed,apps/ui/app/util/shaclUtils.ts,7,
-nuxt,NUXT-006,Open,apps/catalogue/app/composables/fetchMetadata.ts,28,"Cannot verify #app#createError statusCode, statusMessage"
-nuxt,NUXT-006,Open,apps/tailwind-components/app/composables/fetchTableData.ts,67,"Cannot verify nuxt/app#createError statusCode, statusMessage"
-nuxt,NUXT-006,Open,apps/tailwind-components/app/composables/fetchTableMetadata.ts,18,"Cannot verify nuxt/app#createError statusCode, statusMessage"
+nuxt,NUXT-006,Open,apps/catalogue/app/composables/fetchMetadata.ts,28,A condition decides whether #app#createError runs
+nuxt,NUXT-006,Open,apps/tailwind-components/app/composables/fetchTableData.ts,67,A condition decides whether nuxt/app#createError runs
+nuxt,NUXT-006,Open,apps/tailwind-components/app/composables/fetchTableMetadata.ts,18,A condition decides whether nuxt/app#createError runs
 nuxt,NUXT-006,Passed,apps/tailwind-components/app/utils/fetchErrorToNuxtError.ts,6,
 nuxt,NUXT-007,Passed,apps/catalogue/nuxt.config.ts,4,
 nuxt,NUXT-007,Passed,apps/tailwind-components/nuxt.config.ts,12,
@@ -247,7 +247,7 @@ vue,VUE-007,Open,apps/projectmanager/src/main.js,31,Unresolved argument of vue#c
 vue,VUE-007,Open,apps/schema/src/main.js,23,Unresolved argument of vue#createApp
 vue,VUE-007,Open,apps/schema/src/main.js,24,Unresolved argument of vue#createApp
 vue,VUE-007,Open,apps/settings/src/main.js,54,Unresolved argument of vue#createApp
-vue,VUE-008,Open,apps/catalogue/app/stores/useCartStore.ts,66,Unresolved argument of vue#watch
+vue,VUE-008,Open,apps/catalogue/app/stores/useCartStore.ts,66,A condition decides whether vue#watch runs
 vue,VUE-008,Passed,apps/directory/src/stores/checkoutStore.ts,56,
 vue,VUE-008,Passed,apps/directory/src/stores/checkoutStore.ts,67,
 vue,VUE-008,Passed,apps/directory/src/stores/filtersStore.ts,51,
@@ -264,8 +264,8 @@ vue,VUE-008,Passed,apps/tailwind-components/app/composables/useFilters.ts,742,
 vue,VUE-008,Passed,apps/tailwind-components/app/composables/useFilters.ts,752,
 vue,VUE-008,Passed,apps/tailwind-components/app/composables/useFilters.ts,757,
 vue,VUE-008,Passed,apps/tailwind-components/app/composables/useFilters.ts,785,
-vue,VUE-008,Open,apps/tailwind-components/app/composables/useForm.ts,36,Unresolved argument of vue#watch
-vue,VUE-008,Open,apps/tailwind-components/app/composables/useForm.ts,57,Unresolved argument of vue#watch
+vue,VUE-008,Open,apps/tailwind-components/app/composables/useForm.ts,36,A condition decides whether vue#watch runs
+vue,VUE-008,Open,apps/tailwind-components/app/composables/useForm.ts,57,A condition decides whether vue#watch runs
 vue,VUE-008,Passed,apps/tailwind-components/app/composables/useForm.ts,453,
 vue,VUE-008,Passed,apps/tailwind-components/app/composables/useLayoutState.ts,18,
 vue,VUE-008,Passed,apps/tailwind-components/app/composables/useMenu.ts,59,
@@ -302,10 +302,10 @@ vue,VUE-009,Passed,apps/tailwind-components/app/composables/useFilters.ts,174,
 vue,VUE-009,Passed,apps/tailwind-components/app/composables/useFilters.ts,178,
 vue,VUE-009,Passed,apps/tailwind-components/app/composables/useFilters.ts,203,
 vue,VUE-009,Passed,apps/tailwind-components/app/composables/useFilters.ts,218,
-vue,VUE-009,Open,apps/tailwind-components/app/composables/useFilters.ts,405,Unresolved argument of vue#computed
-vue,VUE-009,Open,apps/tailwind-components/app/composables/useFilters.ts,419,Unresolved argument of vue#computed
-vue,VUE-009,Open,apps/tailwind-components/app/composables/useFilters.ts,428,Unresolved argument of vue#computed
-vue,VUE-009,Open,apps/tailwind-components/app/composables/useFilters.ts,437,Unresolved argument of vue#computed
+vue,VUE-009,Open,apps/tailwind-components/app/composables/useFilters.ts,405,A condition decides whether vue#computed runs
+vue,VUE-009,Open,apps/tailwind-components/app/composables/useFilters.ts,419,A condition decides whether vue#computed runs
+vue,VUE-009,Open,apps/tailwind-components/app/composables/useFilters.ts,428,A condition decides whether vue#computed runs
+vue,VUE-009,Open,apps/tailwind-components/app/composables/useFilters.ts,437,A condition decides whether vue#computed runs
 vue,VUE-009,Passed,apps/tailwind-components/app/composables/useFilters.ts,573,
 vue,VUE-009,Passed,apps/tailwind-components/app/composables/useFilters.ts,607,
 vue,VUE-009,Passed,apps/tailwind-components/app/composables/useFilters.ts,617,
@@ -313,17 +313,17 @@ vue,VUE-009,Passed,apps/tailwind-components/app/composables/useFilters.ts,634,
 vue,VUE-009,Passed,apps/tailwind-components/app/composables/useForm.ts,108,
 vue,VUE-009,Passed,apps/tailwind-components/app/composables/useForm.ts,111,
 vue,VUE-009,Passed,apps/tailwind-components/app/composables/useForm.ts,157,
-vue,VUE-009,Open,apps/tailwind-components/app/composables/useForm.ts,166,Unresolved argument of vue#computed
-vue,VUE-009,Open,apps/tailwind-components/app/composables/useForm.ts,172,Unresolved argument of vue#computed
-vue,VUE-009,Open,apps/tailwind-components/app/composables/useForm.ts,185,Unresolved argument of vue#computed
+vue,VUE-009,Open,apps/tailwind-components/app/composables/useForm.ts,166,A condition decides whether vue#computed runs
+vue,VUE-009,Open,apps/tailwind-components/app/composables/useForm.ts,172,A condition decides whether vue#computed runs
+vue,VUE-009,Open,apps/tailwind-components/app/composables/useForm.ts,185,A condition decides whether vue#computed runs
 vue,VUE-009,Passed,apps/tailwind-components/app/composables/useForm.ts,194,
 vue,VUE-009,Passed,apps/tailwind-components/app/composables/useForm.ts,198,
-vue,VUE-009,Open,apps/tailwind-components/app/composables/useForm.ts,238,Unresolved argument of vue#computed
-vue,VUE-009,Open,apps/tailwind-components/app/composables/useForm.ts,247,Unresolved argument of vue#computed
-vue,VUE-009,Open,apps/tailwind-components/app/composables/useForm.ts,252,Unresolved argument of vue#computed
-vue,VUE-009,Open,apps/tailwind-components/app/composables/useForm.ts,284,Unresolved argument of vue#computed
-vue,VUE-009,Open,apps/tailwind-components/app/composables/useForm.ts,292,Unresolved argument of vue#computed
-vue,VUE-009,Open,apps/tailwind-components/app/composables/useForm.ts,295,Unresolved argument of vue#computed
+vue,VUE-009,Open,apps/tailwind-components/app/composables/useForm.ts,238,A condition decides whether vue#computed runs
+vue,VUE-009,Open,apps/tailwind-components/app/composables/useForm.ts,247,A condition decides whether vue#computed runs
+vue,VUE-009,Open,apps/tailwind-components/app/composables/useForm.ts,252,A condition decides whether vue#computed runs
+vue,VUE-009,Open,apps/tailwind-components/app/composables/useForm.ts,284,A condition decides whether vue#computed runs
+vue,VUE-009,Open,apps/tailwind-components/app/composables/useForm.ts,292,A condition decides whether vue#computed runs
+vue,VUE-009,Open,apps/tailwind-components/app/composables/useForm.ts,295,A condition decides whether vue#computed runs
 vue,VUE-009,Passed,apps/tailwind-components/app/composables/useForm.ts,325,
 vue,VUE-009,Passed,apps/tailwind-components/app/composables/useForm.ts,335,
 vue,VUE-009,Passed,apps/tailwind-components/app/composables/useForm.ts,350,

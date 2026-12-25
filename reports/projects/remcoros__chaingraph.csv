@@ -1,31 +1,31 @@
 library,rule,outcome,file,line,reason
-express,EXPRESS-001,Open,server/app.ts,208,Unresolved argument of express#default.static
+express,EXPRESS-001,Open,server/app.ts,208,A condition decides whether express#default.static runs
 express,EXPRESS-002,Passed,package.json,1,
 express,EXPRESS-005,Passed,server/app.ts,17,
 express,EXPRESS-005,Not applicable,server/app.ts,27,
 express,EXPRESS-005,Not applicable,server/app.ts,72,
 express,EXPRESS-005,Open,server/app.ts,84,Unresolved condition argument of express#default
 express,EXPRESS-005,Not applicable,server/app.ts,199,
-express,EXPRESS-005,Open,server/app.ts,207,Unresolved argument of express#default
+express,EXPRESS-005,Open,server/app.ts,207,A condition decides whether express#default runs
 express,EXPRESS-005,Passed,server/app.ts,246,
 express,EXPRESS-007,Passed,server/app.ts,40,
-express,EXPRESS-007,Open,server/app.ts,44,Unresolved argument of express#default
+express,EXPRESS-007,Open,server/app.ts,44,A condition decides whether express#default runs
 express,EXPRESS-007,Passed,server/app.ts,50,
 express,EXPRESS-007,Passed,server/app.ts,54,
 express,EXPRESS-007,Passed,server/app.ts,78,
 express,EXPRESS-007,Open,server/app.ts,125,Unresolved argument of express#default
-express,EXPRESS-007,Open,server/app.ts,193,Unresolved argument of express#default
+express,EXPRESS-007,Open,server/app.ts,193,A condition decides whether express#default runs
 express,EXPRESS-007,Passed,server/app.ts,200,
 express,EXPRESS-010,Not applicable,server/app.ts,16,
 express,EXPRESS-011,Not applicable,server/app.ts,16,
-express,EXPRESS-014,Open,server/app.ts,224,Unresolved argument of express#default
+express,EXPRESS-014,Open,server/app.ts,224,A condition decides whether express#default runs
 express,EXPRESS-017,Passed,server/app.ts,86,
-express,EXPRESS-019,Open,server/app.ts,208,Cannot verify express#default.static setHeaders
-express,EXPRESS-021,Open,server/app.ts,224,Unresolved argument of express#default
+express,EXPRESS-019,Open,server/app.ts,208,A condition decides whether express#default.static runs
+express,EXPRESS-021,Open,server/app.ts,224,A condition decides whether express#default runs
 express,EXPRESS-022,Passed,server/app.ts,108,
 express,EXPRESS-022,Passed,server/app.ts,115,
 express,EXPRESS-022,Passed,server/app.ts,149,
-express,EXPRESS-022,Open,server/app.ts,223,Unresolved argument of express#default
+express,EXPRESS-022,Open,server/app.ts,223,A condition decides whether express#default runs
 react,REACT-001,Passed,src/App/Controls/Display/TransactionBlockTime.test.tsx,68,
 react,REACT-001,Passed,src/App/Controls/Display/TransactionBlockTime.test.tsx,83,
 react,REACT-001,Passed,src/App/Controls/Display/TransactionBlockTime.test.tsx,98,
@@ -669,9 +669,9 @@ react,REACT-022,Passed,src/App/Workspace/useWorkspace.tsx,294,
 react-dom,REACT-DOM-001,Passed,src/main.tsx,9,
 react-dom,REACT-DOM-001,Passed,tests/fixtures/graph-hover-card.tsx,160,
 react-dom,REACT-DOM-003,Passed,src/App/Controls/AnchoredPopover.tsx,79,
-react-dom,REACT-DOM-003,Open,src/App/Controls/Display/WalletHelp.tsx,116,Unresolved argument of react-dom#createPortal
+react-dom,REACT-DOM-003,Open,src/App/Controls/Display/WalletHelp.tsx,116,A condition decides whether react-dom#createPortal runs
 react-dom,REACT-DOM-003,Passed,src/App/Controls/Metadata/MetadataEditors.tsx,471,
-react-dom,REACT-DOM-003,Open,src/App/Workspace/Selection/VisibilityActions.tsx,79,Unresolved argument of react-dom#createPortal
+react-dom,REACT-DOM-003,Open,src/App/Workspace/Selection/VisibilityActions.tsx,79,A condition decides whether react-dom#createPortal runs
 @testing-library/react,TLR-001,Passed,src/App/Controls/Display/RelativeTime.test.tsx,15,
 @testing-library/react,TLR-001,Passed,src/App/Controls/Display/WalletHelp.test.tsx,35,
 @testing-library/react,TLR-001,Passed,src/App/Controls/Display/WalletHelp.test.tsx,60,

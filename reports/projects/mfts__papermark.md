@@ -6,8 +6,8 @@ The scan reported no problems. 43 of the 9,366 checks stayed open.
 |---|---|
 | Project | [mfts/papermark](https://github.com/mfts/papermark) |
 | Commit | [`ed19717`](https://github.com/mfts/papermark/tree/ed19717ec02a1ac79aecf5569159aa9d2d869312) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 1,379 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 43 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 40 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 3 | It is added in a way that the source does not show completely. |
 | **Total** | **43** | |
 
 <details>
@@ -46,7 +47,7 @@ The following table groups the open checks by the reason that Code Assist record
 | 4 | `AWS-S3-004` | [lib/files/bulk-download-presign.ts:75](https://github.com/mfts/papermark/blob/ed19717ec02a1ac79aecf5569159aa9d2d869312/lib/files/bulk-download-presign.ts#L75) | Cannot verify @aws-sdk/client-s3#GetObjectCommand Bucket |
 | 5 | `AWS-S3-004` | [lib/files/bulk-download.ts:41](https://github.com/mfts/papermark/blob/ed19717ec02a1ac79aecf5569159aa9d2d869312/lib/files/bulk-download.ts#L41) | Cannot verify @aws-sdk/client-s3#GetObjectCommand Bucket |
 | 6 | `AWS-S3-004` | [lib/files/copy-file-server.ts:113](https://github.com/mfts/papermark/blob/ed19717ec02a1ac79aecf5569159aa9d2d869312/lib/files/copy-file-server.ts#L113) | Cannot verify @aws-sdk/client-s3#ListObjectsV2Command Bucket |
-| 7 | `AWS-S3-004` | [lib/files/copy-file-server.ts:126](https://github.com/mfts/papermark/blob/ed19717ec02a1ac79aecf5569159aa9d2d869312/lib/files/copy-file-server.ts#L126) | Cannot verify @aws-sdk/client-s3#CopyObjectCommand Bucket |
+| 7 | `AWS-S3-004` | [lib/files/copy-file-server.ts:126](https://github.com/mfts/papermark/blob/ed19717ec02a1ac79aecf5569159aa9d2d869312/lib/files/copy-file-server.ts#L126) | A condition decides whether @aws-sdk/client-s3#CopyObjectCommand runs |
 | 8 | `AWS-S3-004` | [lib/files/copy-file-to-bucket-server.ts:40](https://github.com/mfts/papermark/blob/ed19717ec02a1ac79aecf5569159aa9d2d869312/lib/files/copy-file-to-bucket-server.ts#L40) | Cannot verify @aws-sdk/client-s3#CopyObjectCommand Bucket |
 | 9 | `AWS-S3-004` | [lib/files/delete-file-server.ts:45](https://github.com/mfts/papermark/blob/ed19717ec02a1ac79aecf5569159aa9d2d869312/lib/files/delete-file-server.ts#L45) | Cannot verify @aws-sdk/client-s3#ListObjectsV2Command Bucket |
 | 10 | `AWS-S3-004` | [lib/files/delete-file-server.ts:60](https://github.com/mfts/papermark/blob/ed19717ec02a1ac79aecf5569159aa9d2d869312/lib/files/delete-file-server.ts#L60) | Cannot verify @aws-sdk/client-s3#DeleteObjectsCommand Bucket |
@@ -66,7 +67,7 @@ The following table groups the open checks by the reason that Code Assist record
 | 24 | `AWS-S3-005` | [ee/features/dataroom-freeze/lib/trigger/dataroom-freeze-archive.ts:317](https://github.com/mfts/papermark/blob/ed19717ec02a1ac79aecf5569159aa9d2d869312/ee/features/dataroom-freeze/lib/trigger/dataroom-freeze-archive.ts#L317) | Cannot verify @aws-sdk/client-s3#GetObjectCommand Key |
 | 25 | `AWS-S3-005` | [lib/files/bulk-download-presign.ts:75](https://github.com/mfts/papermark/blob/ed19717ec02a1ac79aecf5569159aa9d2d869312/lib/files/bulk-download-presign.ts#L75) | Cannot verify @aws-sdk/client-s3#GetObjectCommand Key |
 | 26 | `AWS-S3-005` | [lib/files/bulk-download.ts:41](https://github.com/mfts/papermark/blob/ed19717ec02a1ac79aecf5569159aa9d2d869312/lib/files/bulk-download.ts#L41) | Cannot verify @aws-sdk/client-s3#GetObjectCommand Key |
-| 27 | `AWS-S3-005` | [lib/files/copy-file-server.ts:126](https://github.com/mfts/papermark/blob/ed19717ec02a1ac79aecf5569159aa9d2d869312/lib/files/copy-file-server.ts#L126) | Cannot verify @aws-sdk/client-s3#CopyObjectCommand Key |
+| 27 | `AWS-S3-005` | [lib/files/copy-file-server.ts:126](https://github.com/mfts/papermark/blob/ed19717ec02a1ac79aecf5569159aa9d2d869312/lib/files/copy-file-server.ts#L126) | A condition decides whether @aws-sdk/client-s3#CopyObjectCommand runs |
 | 28 | `AWS-S3-005` | [lib/files/copy-file-to-bucket-server.ts:40](https://github.com/mfts/papermark/blob/ed19717ec02a1ac79aecf5569159aa9d2d869312/lib/files/copy-file-to-bucket-server.ts#L40) | Cannot verify @aws-sdk/client-s3#CopyObjectCommand Key |
 | 29 | `AWS-S3-005` | [lib/signing/mirror.ts:113](https://github.com/mfts/papermark/blob/ed19717ec02a1ac79aecf5569159aa9d2d869312/lib/signing/mirror.ts#L113) | Cannot verify @aws-sdk/client-s3#PutObjectCommand Key |
 | 30 | `AWS-S3-005` | [pages/api/file/s3/get-presigned-get-url.ts:122](https://github.com/mfts/papermark/blob/ed19717ec02a1ac79aecf5569159aa9d2d869312/pages/api/file/s3/get-presigned-get-url.ts#L122) | Cannot verify @aws-sdk/client-s3#GetObjectCommand Key |
@@ -80,7 +81,7 @@ The following table groups the open checks by the reason that Code Assist record
 | 38 | `JWT-004` | [lib/utils/unsubscribe.ts:32](https://github.com/mfts/papermark/blob/ed19717ec02a1ac79aecf5569159aa9d2d869312/lib/utils/unsubscribe.ts#L32) | Unresolved argument of jsonwebtoken#default.verify |
 | 39 | `NEXTAUTH-002` | [pages/api/auth/\[...nextauth\].ts:217](https://github.com/mfts/papermark/blob/ed19717ec02a1ac79aecf5569159aa9d2d869312/pages/api/auth/%5B...nextauth%5D.ts#L217) | Cannot verify next-auth#default providers |
 | 40 | `NEXTAUTH-003` | [lib/middleware/app.ts:54](https://github.com/mfts/papermark/blob/ed19717ec02a1ac79aecf5569159aa9d2d869312/lib/middleware/app.ts#L54) | Cannot verify next-auth/jwt#getToken req |
-| 41 | `RESEND-004` | [lib/resend.ts:10](https://github.com/mfts/papermark/blob/ed19717ec02a1ac79aecf5569159aa9d2d869312/lib/resend.ts#L10) | Unresolved argument of resend#Resend |
+| 41 | `RESEND-004` | [lib/resend.ts:10](https://github.com/mfts/papermark/blob/ed19717ec02a1ac79aecf5569159aa9d2d869312/lib/resend.ts#L10) | A condition decides whether resend#Resend runs |
 | 42 | `RHF-001` | [components/ui/form-hook.tsx:41](https://github.com/mfts/papermark/blob/ed19717ec02a1ac79aecf5569159aa9d2d869312/components/ui/form-hook.tsx#L41) | Cannot verify react-hook-form#Controller render |
 | 43 | `RHF-010` | [components/ui/form-hook.tsx:41](https://github.com/mfts/papermark/blob/ed19717ec02a1ac79aecf5569159aa9d2d869312/components/ui/form-hook.tsx#L41) | Cannot verify react-hook-form#Controller name |
 
@@ -264,7 +265,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/mfts/papermark.git

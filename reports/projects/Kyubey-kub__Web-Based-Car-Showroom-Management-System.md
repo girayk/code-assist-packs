@@ -1,13 +1,13 @@
 # Kyubey-kub/Web-Based-Car-Showroom-Management-System
 
-The scan reported 1 warning. Nobody has reviewed the warning yet.
+The scan reported no problems. 26 of the 695 checks stayed open.
 
 | | |
 |---|---|
 | Project | [Kyubey-kub/Web-Based-Car-Showroom-Management-System](https://github.com/Kyubey-kub/Web-Based-Car-Showroom-Management-System) |
 | Commit | [`31e01e7`](https://github.com/Kyubey-kub/Web-Based-Car-Showroom-Management-System/tree/31e01e73c8299b449e4635b4d02fe8365a4b3ab3) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 50 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -16,9 +16,9 @@ Code Assist made 695 checks. A check is one rule applied to one place in the cod
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 1 | Code Assist found that the code breaks the rule |
+| Failed | 0 | Code Assist found that the code breaks the rule |
 | Passed | 473 | The code follows the rule |
-| Open | 25 | The source does not show enough to decide, so nothing is reported |
+| Open | 26 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 196 | The rule does not concern this place or the installed version |
 | **Total** | **695** | |
 
@@ -26,34 +26,18 @@ An open check is not a pass. There may or may not be a problem at that place.
 
 Every check is listed in [Kyubey-kub__Web-Based-Car-Showroom-Management-System.csv](Kyubey-kub__Web-Based-Car-Showroom-Management-System.csv).
 
-## Findings
-
-### 1. Warning: `PG-006`, 1 place
-
-| | |
-|---|---|
-| Rule | `PG-006` ([source](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698)) |
-| Severity | Warning |
-| Library | `pg` 8.16.3 |
-| Review | Not reviewed |
-
-**Problem.** Query text is sent verbatim, so interpolating runtime values into it bypasses parameter binding.
-
-**Fix.** Use parameters instead: client.query('SELECT * FROM t WHERE id = $1', [id]) or a { text, values } config object.
-
-**Locations.** Withheld, because this kind of warning can point to a security weakness. It does not prove one.
-
 ## Open checks
 
 The following table groups the open checks by the reason that Code Assist recorded. We did not test these reasons by hand.
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 25 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| **Total** | **25** | |
+| A value cannot be read with certainty | 14 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 12 | It is added in a way that the source does not show completely. |
+| **Total** | **26** | |
 
 <details>
-<summary>All 25 open checks</summary>
+<summary>All 26 open checks</summary>
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
@@ -67,21 +51,22 @@ The following table groups the open checks by the reason that Code Assist record
 | 8 | `JWT-014` | [backend/src/middleware/auth.ts:34](https://github.com/Kyubey-kub/Web-Based-Car-Showroom-Management-System/blob/31e01e73c8299b449e4635b4d02fe8365a4b3ab3/backend/src/middleware/auth.ts#L34) | Cannot verify jsonwebtoken#default.verify allowInvalidAsymmetricKeyTypes |
 | 9 | `JWT-016` | [backend/src/middleware/auth.ts:34](https://github.com/Kyubey-kub/Web-Based-Car-Showroom-Management-System/blob/31e01e73c8299b449e4635b4d02fe8365a4b3ab3/backend/src/middleware/auth.ts#L34) | Cannot verify jsonwebtoken#default.verify algorithms |
 | 10 | `JWT-017` | [backend/src/middleware/auth.ts:34](https://github.com/Kyubey-kub/Web-Based-Car-Showroom-Management-System/blob/31e01e73c8299b449e4635b4d02fe8365a4b3ab3/backend/src/middleware/auth.ts#L34) | Cannot verify jsonwebtoken#default.verify ignoreExpiration, ignoreNotBefore |
-| 11 | `PG-002` | [backend/src/controllers/bookingController.ts:107](https://github.com/Kyubey-kub/Web-Based-Car-Showroom-Management-System/blob/31e01e73c8299b449e4635b4d02fe8365a4b3ab3/backend/src/controllers/bookingController.ts#L107) | Unresolved argument of pg#Pool |
-| 12 | `PG-002` | [backend/src/controllers/bookingController.ts:108](https://github.com/Kyubey-kub/Web-Based-Car-Showroom-Management-System/blob/31e01e73c8299b449e4635b4d02fe8365a4b3ab3/backend/src/controllers/bookingController.ts#L108) | Unresolved argument of pg#Pool |
-| 13 | `PG-005` | [backend/src/controllers/bookingController.ts:107](https://github.com/Kyubey-kub/Web-Based-Car-Showroom-Management-System/blob/31e01e73c8299b449e4635b4d02fe8365a4b3ab3/backend/src/controllers/bookingController.ts#L107) | Unresolved argument of pg#Pool |
-| 14 | `PG-005` | [backend/src/controllers/bookingController.ts:108](https://github.com/Kyubey-kub/Web-Based-Car-Showroom-Management-System/blob/31e01e73c8299b449e4635b4d02fe8365a4b3ab3/backend/src/controllers/bookingController.ts#L108) | Unresolved argument of pg#Pool |
-| 15 | `PG-006` | [backend/src/controllers/bookingController.ts:107](https://github.com/Kyubey-kub/Web-Based-Car-Showroom-Management-System/blob/31e01e73c8299b449e4635b4d02fe8365a4b3ab3/backend/src/controllers/bookingController.ts#L107) | Unresolved argument of pg#Pool |
-| 16 | `PG-006` | [backend/src/controllers/bookingController.ts:108](https://github.com/Kyubey-kub/Web-Based-Car-Showroom-Management-System/blob/31e01e73c8299b449e4635b4d02fe8365a4b3ab3/backend/src/controllers/bookingController.ts#L108) | Unresolved argument of pg#Pool |
-| 17 | `PG-008` | [backend/src/controllers/bookingController.ts:107](https://github.com/Kyubey-kub/Web-Based-Car-Showroom-Management-System/blob/31e01e73c8299b449e4635b4d02fe8365a4b3ab3/backend/src/controllers/bookingController.ts#L107) | Cannot verify pg#Pool text |
-| 18 | `PG-008` | [backend/src/controllers/bookingController.ts:108](https://github.com/Kyubey-kub/Web-Based-Car-Showroom-Management-System/blob/31e01e73c8299b449e4635b4d02fe8365a4b3ab3/backend/src/controllers/bookingController.ts#L108) | Cannot verify pg#Pool text |
-| 19 | `PG-008` | [backend/src/routes/userRoutes.ts:111](https://github.com/Kyubey-kub/Web-Based-Car-Showroom-Management-System/blob/31e01e73c8299b449e4635b4d02fe8365a4b3ab3/backend/src/routes/userRoutes.ts#L111) | Cannot verify pg#Pool text |
-| 20 | `PG-010` | [backend/src/controllers/bookingController.ts:107](https://github.com/Kyubey-kub/Web-Based-Car-Showroom-Management-System/blob/31e01e73c8299b449e4635b4d02fe8365a4b3ab3/backend/src/controllers/bookingController.ts#L107) | Unresolved argument of pg#Pool |
-| 21 | `PG-010` | [backend/src/controllers/bookingController.ts:108](https://github.com/Kyubey-kub/Web-Based-Car-Showroom-Management-System/blob/31e01e73c8299b449e4635b4d02fe8365a4b3ab3/backend/src/controllers/bookingController.ts#L108) | Unresolved argument of pg#Pool |
-| 22 | `PG-010` | [backend/src/routes/userRoutes.ts:111](https://github.com/Kyubey-kub/Web-Based-Car-Showroom-Management-System/blob/31e01e73c8299b449e4635b4d02fe8365a4b3ab3/backend/src/routes/userRoutes.ts#L111) | Unresolved condition argument of pg#Pool |
-| 23 | `PG-019` | [backend/src/controllers/bookingController.ts:107](https://github.com/Kyubey-kub/Web-Based-Car-Showroom-Management-System/blob/31e01e73c8299b449e4635b4d02fe8365a4b3ab3/backend/src/controllers/bookingController.ts#L107) | Unresolved argument of pg#Pool |
-| 24 | `PG-019` | [backend/src/controllers/bookingController.ts:108](https://github.com/Kyubey-kub/Web-Based-Car-Showroom-Management-System/blob/31e01e73c8299b449e4635b4d02fe8365a4b3ab3/backend/src/controllers/bookingController.ts#L108) | Unresolved argument of pg#Pool |
-| 25 | `PG-019` | [backend/src/routes/userRoutes.ts:111](https://github.com/Kyubey-kub/Web-Based-Car-Showroom-Management-System/blob/31e01e73c8299b449e4635b4d02fe8365a4b3ab3/backend/src/routes/userRoutes.ts#L111) | Unresolved argument of pg#Pool |
+| 11 | `PG-002` | [backend/src/controllers/bookingController.ts:107](https://github.com/Kyubey-kub/Web-Based-Car-Showroom-Management-System/blob/31e01e73c8299b449e4635b4d02fe8365a4b3ab3/backend/src/controllers/bookingController.ts#L107) | A condition decides whether pg#Pool runs |
+| 12 | `PG-002` | [backend/src/controllers/bookingController.ts:108](https://github.com/Kyubey-kub/Web-Based-Car-Showroom-Management-System/blob/31e01e73c8299b449e4635b4d02fe8365a4b3ab3/backend/src/controllers/bookingController.ts#L108) | A condition decides whether pg#Pool runs |
+| 13 | `PG-005` | [backend/src/controllers/bookingController.ts:107](https://github.com/Kyubey-kub/Web-Based-Car-Showroom-Management-System/blob/31e01e73c8299b449e4635b4d02fe8365a4b3ab3/backend/src/controllers/bookingController.ts#L107) | A condition decides whether pg#Pool runs |
+| 14 | `PG-005` | [backend/src/controllers/bookingController.ts:108](https://github.com/Kyubey-kub/Web-Based-Car-Showroom-Management-System/blob/31e01e73c8299b449e4635b4d02fe8365a4b3ab3/backend/src/controllers/bookingController.ts#L108) | A condition decides whether pg#Pool runs |
+| 15 | `PG-006` | [backend/src/controllers/bookingController.ts:107](https://github.com/Kyubey-kub/Web-Based-Car-Showroom-Management-System/blob/31e01e73c8299b449e4635b4d02fe8365a4b3ab3/backend/src/controllers/bookingController.ts#L107) | A condition decides whether pg#Pool runs |
+| 16 | `PG-006` | [backend/src/controllers/bookingController.ts:108](https://github.com/Kyubey-kub/Web-Based-Car-Showroom-Management-System/blob/31e01e73c8299b449e4635b4d02fe8365a4b3ab3/backend/src/controllers/bookingController.ts#L108) | A condition decides whether pg#Pool runs |
+| 17 | `PG-006` | [backend/src/routes/userRoutes.ts:111](https://github.com/Kyubey-kub/Web-Based-Car-Showroom-Management-System/blob/31e01e73c8299b449e4635b4d02fe8365a4b3ab3/backend/src/routes/userRoutes.ts#L111) | Unresolved argument of pg#Pool |
+| 18 | `PG-008` | [backend/src/controllers/bookingController.ts:107](https://github.com/Kyubey-kub/Web-Based-Car-Showroom-Management-System/blob/31e01e73c8299b449e4635b4d02fe8365a4b3ab3/backend/src/controllers/bookingController.ts#L107) | A condition decides whether pg#Pool runs |
+| 19 | `PG-008` | [backend/src/controllers/bookingController.ts:108](https://github.com/Kyubey-kub/Web-Based-Car-Showroom-Management-System/blob/31e01e73c8299b449e4635b4d02fe8365a4b3ab3/backend/src/controllers/bookingController.ts#L108) | A condition decides whether pg#Pool runs |
+| 20 | `PG-008` | [backend/src/routes/userRoutes.ts:111](https://github.com/Kyubey-kub/Web-Based-Car-Showroom-Management-System/blob/31e01e73c8299b449e4635b4d02fe8365a4b3ab3/backend/src/routes/userRoutes.ts#L111) | Cannot verify pg#Pool text |
+| 21 | `PG-010` | [backend/src/controllers/bookingController.ts:107](https://github.com/Kyubey-kub/Web-Based-Car-Showroom-Management-System/blob/31e01e73c8299b449e4635b4d02fe8365a4b3ab3/backend/src/controllers/bookingController.ts#L107) | A condition decides whether pg#Pool runs |
+| 22 | `PG-010` | [backend/src/controllers/bookingController.ts:108](https://github.com/Kyubey-kub/Web-Based-Car-Showroom-Management-System/blob/31e01e73c8299b449e4635b4d02fe8365a4b3ab3/backend/src/controllers/bookingController.ts#L108) | A condition decides whether pg#Pool runs |
+| 23 | `PG-010` | [backend/src/routes/userRoutes.ts:111](https://github.com/Kyubey-kub/Web-Based-Car-Showroom-Management-System/blob/31e01e73c8299b449e4635b4d02fe8365a4b3ab3/backend/src/routes/userRoutes.ts#L111) | Unresolved condition argument of pg#Pool |
+| 24 | `PG-019` | [backend/src/controllers/bookingController.ts:107](https://github.com/Kyubey-kub/Web-Based-Car-Showroom-Management-System/blob/31e01e73c8299b449e4635b4d02fe8365a4b3ab3/backend/src/controllers/bookingController.ts#L107) | A condition decides whether pg#Pool runs |
+| 25 | `PG-019` | [backend/src/controllers/bookingController.ts:108](https://github.com/Kyubey-kub/Web-Based-Car-Showroom-Management-System/blob/31e01e73c8299b449e4635b4d02fe8365a4b3ab3/backend/src/controllers/bookingController.ts#L108) | A condition decides whether pg#Pool runs |
+| 26 | `PG-019` | [backend/src/routes/userRoutes.ts:111](https://github.com/Kyubey-kub/Web-Based-Car-Showroom-Management-System/blob/31e01e73c8299b449e4635b4d02fe8365a4b3ab3/backend/src/routes/userRoutes.ts#L111) | Unresolved argument of pg#Pool |
 
 </details>
 
@@ -91,14 +76,14 @@ The following table lists the libraries in this project that have a rule pack.
 
 | Library | Installed | Failed | Passed | Open | Not applicable |
 |---|---|---:|---:|---:|---:|
-| `pg` | 8.16.3 | 1 | 461 | 15 | 64 |
+| `pg` | 8.16.3 | 0 | 461 | 16 | 64 |
 | `express` | 4.21.2 | 0 | 0 | 0 | 120 |
 | `jsonwebtoken` | 9.0.2 | 0 | 8 | 9 | 0 |
 | `multer` | 1.4.5-lts.2 | 0 | 0 | 0 | 9 |
 | `cors` | 2.8.5 | 0 | 3 | 0 | 2 |
 | `date-fns` | 4.1.0 | 0 | 1 | 1 | 0 |
 | `nodemailer` | 6.10.1 | 0 | 0 | 0 | 1 |
-| **Total** | | **1** | **473** | **25** | **196** |
+| **Total** | | **0** | **473** | **26** | **196** |
 
 <details>
 <summary>Results by rule (52 rules)</summary>
@@ -148,7 +133,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`PG-002`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg-pool/index.js#L467-L483) | 0 | 65 | 2 | 0 |
 | [`PG-003`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/package.json#L72-L74) | 0 | 1 | 0 | 0 |
 | [`PG-005`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg-pool/index.js#L431-L446) | 0 | 65 | 2 | 0 |
-| [`PG-006`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 1 | 64 | 2 | 0 |
+| [`PG-006`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 64 | 3 | 0 |
 | [`PG-008`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/query.js#L152-L155) | 0 | 0 | 3 | 64 |
 | [`PG-009`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 67 | 0 | 0 |
 | [`PG-010`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/query.js#L160-L162) | 0 | 64 | 3 | 0 |
@@ -175,7 +160,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Kyubey-kub/Web-Based-Car-Showroom-Management-System.git

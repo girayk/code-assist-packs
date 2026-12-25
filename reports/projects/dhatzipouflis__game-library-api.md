@@ -6,8 +6,8 @@ The scan reported no problems. 107 of the 418 checks stayed open.
 |---|---|
 | Project | [dhatzipouflis/game-library-api](https://github.com/dhatzipouflis/game-library-api) |
 | Commit | [`d0d6c57`](https://github.com/dhatzipouflis/game-library-api/tree/d0d6c57b58c7e851f5b918ea315a6123655c4985) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 91 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,8 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 39 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| A module or registration cannot be read | 39 | It is added in a way that the source does not show completely. |
+| A module or registration cannot be read | 41 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 37 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | An export or result cannot be read | 28 | Another function builds it. |
 | The call cannot be followed | 1 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
 | **Total** | **107** | |
@@ -142,8 +142,8 @@ The following table groups the open checks by the reason that Code Assist record
 | 97 | `NEST-PIPE-002` | [src/main.ts:13](https://github.com/dhatzipouflis/game-library-api/blob/d0d6c57b58c7e851f5b918ea315a6123655c4985/src/main.ts#L13) | Unresolved callable member transform |
 | 98 | `NEST-REFLECTOR-001` | [src/auth/guards/roles.guard.ts:15](https://github.com/dhatzipouflis/game-library-api/blob/d0d6c57b58c7e851f5b918ea315a6123655c4985/src/auth/guards/roles.guard.ts#L15) | Unresolved argument of @nestjs/core#Reflector |
 | 99 | `NODEMAILER-009` | [src/email/email.service.ts:26](https://github.com/dhatzipouflis/game-library-api/blob/d0d6c57b58c7e851f5b918ea315a6123655c4985/src/email/email.service.ts#L26) | Cannot verify nodemailer#default.createTransport secure |
-| 100 | `RXJS-006` | [src/integrations/cheapshark/cheapshark.service.ts:38](https://github.com/dhatzipouflis/game-library-api/blob/d0d6c57b58c7e851f5b918ea315a6123655c4985/src/integrations/cheapshark/cheapshark.service.ts#L38) | Unresolved argument of rxjs#firstValueFrom |
-| 101 | `RXJS-006` | [src/integrations/rawg/rawg.service.ts:43](https://github.com/dhatzipouflis/game-library-api/blob/d0d6c57b58c7e851f5b918ea315a6123655c4985/src/integrations/rawg/rawg.service.ts#L43) | Unresolved argument of rxjs#firstValueFrom |
+| 100 | `RXJS-006` | [src/integrations/cheapshark/cheapshark.service.ts:38](https://github.com/dhatzipouflis/game-library-api/blob/d0d6c57b58c7e851f5b918ea315a6123655c4985/src/integrations/cheapshark/cheapshark.service.ts#L38) | A condition decides whether rxjs#firstValueFrom runs |
+| 101 | `RXJS-006` | [src/integrations/rawg/rawg.service.ts:43](https://github.com/dhatzipouflis/game-library-api/blob/d0d6c57b58c7e851f5b918ea315a6123655c4985/src/integrations/rawg/rawg.service.ts#L43) | A condition decides whether rxjs#firstValueFrom runs |
 | 102 | `TYPEORM-007` | [src/games/repositories/games.repository.ts:32](https://github.com/dhatzipouflis/game-library-api/blob/d0d6c57b58c7e851f5b918ea315a6123655c4985/src/games/repositories/games.repository.ts#L32) | Cannot verify typeorm#Repository where |
 | 103 | `TYPEORM-007` | [src/games/repositories/games.repository.ts:54](https://github.com/dhatzipouflis/game-library-api/blob/d0d6c57b58c7e851f5b918ea315a6123655c4985/src/games/repositories/games.repository.ts#L54) | Cannot verify typeorm#Repository where |
 | 104 | `TYPEORM-007` | [src/price-alerts/repositories/price-alerts.repository.ts:19](https://github.com/dhatzipouflis/game-library-api/blob/d0d6c57b58c7e851f5b918ea315a6123655c4985/src/price-alerts/repositories/price-alerts.repository.ts#L19) | Cannot verify typeorm#Repository where |
@@ -268,7 +268,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/dhatzipouflis/game-library-api.git

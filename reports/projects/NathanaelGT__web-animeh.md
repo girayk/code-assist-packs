@@ -1,26 +1,26 @@
 # NathanaelGT/web-animeh
 
-The scan reported no problems. 8 of the 406 checks stayed open.
+The scan reported no problems. 8 of the 402 checks stayed open.
 
 | | |
 |---|---|
 | Project | [NathanaelGT/web-animeh](https://github.com/NathanaelGT/web-animeh) |
 | Commit | [`4a0713b`](https://github.com/NathanaelGT/web-animeh/tree/4a0713b040747ec4a5a086c99d03f8ca6ea548d2) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 213 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 406 checks. A check is one rule applied to one place in the code.
+Code Assist made 402 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
 | Passed | 24 | The code follows the rule |
 | Open | 8 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 374 | The rule does not concern this place or the installed version |
-| **Total** | **406** | |
+| Not applicable | 370 | The rule does not concern this place or the installed version |
+| **Total** | **402** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 8 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 5 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 3 | It is added in a way that the source does not show completely. |
 | **Total** | **8** | |
 
 <details>
@@ -45,9 +46,9 @@ The following table groups the open checks by the reason that Code Assist record
 | 3 | `TQ-ROUTER-005` | [src/App.tsx:11](https://github.com/NathanaelGT/web-animeh/blob/4a0713b040747ec4a5a086c99d03f8ca6ea548d2/src/App.tsx#L11) | Cannot verify @tanstack/react-router#RouterProvider router |
 | 4 | `TQ-ROUTER-017` | [src/client/components/Anime/Title.tsx:78](https://github.com/NathanaelGT/web-animeh/blob/4a0713b040747ec4a5a086c99d03f8ca6ea548d2/src/client/components/Anime/Title.tsx#L78) | Cannot verify @tanstack/react-router#Link preload |
 | 5 | `TRPC-009` | [src/server/trpc.ts:143](https://github.com/NathanaelGT/web-animeh/blob/4a0713b040747ec4a5a086c99d03f8ca6ea548d2/src/server/trpc.ts#L143) | Cannot verify @trpc/server#initTRPC.context transformer |
-| 6 | `TRPC-010` | [src/server/utils/image.ts:17](https://github.com/NathanaelGT/web-animeh/blob/4a0713b040747ec4a5a086c99d03f8ca6ea548d2/src/server/utils/image.ts#L17) | Cannot verify @trpc/server#TRPCError code |
-| 7 | `TRPC-011` | [src/server/utils/image.ts:17](https://github.com/NathanaelGT/web-animeh/blob/4a0713b040747ec4a5a086c99d03f8ca6ea548d2/src/server/utils/image.ts#L17) | Cannot verify @trpc/server#TRPCError code |
-| 8 | `TRPC-012` | [src/server/utils/image.ts:17](https://github.com/NathanaelGT/web-animeh/blob/4a0713b040747ec4a5a086c99d03f8ca6ea548d2/src/server/utils/image.ts#L17) | Unresolved argument of @trpc/server#TRPCError |
+| 6 | `TRPC-010` | [src/server/utils/image.ts:17](https://github.com/NathanaelGT/web-animeh/blob/4a0713b040747ec4a5a086c99d03f8ca6ea548d2/src/server/utils/image.ts#L17) | A condition decides whether @trpc/server#TRPCError runs |
+| 7 | `TRPC-011` | [src/server/utils/image.ts:17](https://github.com/NathanaelGT/web-animeh/blob/4a0713b040747ec4a5a086c99d03f8ca6ea548d2/src/server/utils/image.ts#L17) | A condition decides whether @trpc/server#TRPCError runs |
+| 8 | `TRPC-012` | [src/server/utils/image.ts:17](https://github.com/NathanaelGT/web-animeh/blob/4a0713b040747ec4a5a086c99d03f8ca6ea548d2/src/server/utils/image.ts#L17) | A condition decides whether @trpc/server#TRPCError runs |
 
 </details>
 
@@ -57,7 +58,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 | Library | Installed | Failed | Passed | Open | Not applicable |
 |---|---|---:|---:|---:|---:|
-| `drizzle-orm` | 0.40.1 | 0 | 0 | 0 | 145 |
+| `drizzle-orm` | 0.40.1 | 0 | 0 | 0 | 141 |
 | `react` | 18.3.1 | 0 | 0 | 0 | 122 |
 | `valibot` | 0.42.1 | 0 | 0 | 0 | 100 |
 | `@tanstack/react-router` | 1.58.7 | 0 | 20 | 3 | 0 |
@@ -66,10 +67,10 @@ The following table lists the libraries in this project that have a rule pack.
 | `@tanstack/react-query` | 5.56.2 | 0 | 2 | 1 | 0 |
 | `react-dom` | 18.3.1 | 0 | 0 | 0 | 1 |
 | `tailwindcss` | 4.2.0 | 0 | 0 | 0 | 0 |
-| **Total** | | **0** | **24** | **8** | **374** |
+| **Total** | | **0** | **24** | **8** | **370** |
 
 <details>
-<summary>Results by rule (47 rules)</summary>
+<summary>Results by rule (46 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
@@ -80,7 +81,6 @@ The following table lists the libraries in this project that have a rule pack.
 | [`DRIZZLE-008`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L508-L513) | 0 | 0 | 0 | 7 |
 | [`DRIZZLE-012`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/query-promise.ts#L27-L34) | 0 | 0 | 0 | 59 |
 | [`DRIZZLE-018`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/insert.ts#L84-L90) | 0 | 0 | 0 | 16 |
-| [`DRIZZLE-019`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/dialect.ts#L140-L149) | 0 | 0 | 0 | 4 |
 | [`DRIZZLE-022`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sqlite-core/query-builders/insert.ts#L348-L366) | 0 | 0 | 0 | 10 |
 | [`DRIZZLE-025`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/query.ts#L65-L67) | 0 | 0 | 0 | 9 |
 | [`REACT-003`](https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react/src/ReactMemo.js#L12-L29) | 0 | 0 | 0 | 4 |
@@ -139,7 +139,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/NathanaelGT/web-animeh.git

@@ -1,13 +1,13 @@
 # FerroxLabs/wayland
 
-The scan reported 1 warning. Nobody has reviewed the warning yet.
+The scan reported 1 warning. The review could not say for certain whether it is right.
 
 | | |
 |---|---|
 | Project | [FerroxLabs/wayland](https://github.com/FerroxLabs/wayland), "The local-first desktop AI agent that drives every AI CLI on your machine - Claude Code, Codex, Gemini and more, on your keys." |
 | Commit | [`f0c3958`](https://github.com/FerroxLabs/wayland/tree/f0c3958574e73cfccbcf4794dbbdd5c421591f74) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 4,192 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -35,7 +35,7 @@ Every check is listed in [FerroxLabs__wayland.csv.gz](FerroxLabs__wayland.csv.gz
 | Rule | `JWT-017` ([source](https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/verify.js#L176-L189)) |
 | Severity | Warning |
 | Library | `jsonwebtoken` 9.0.3 |
-| Review | Not reviewed |
+| Review | Unclear |
 
 **Problem.** jsonwebtoken#default.verify requires ignoreExpiration and ignoreNotBefore.
 
@@ -49,7 +49,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 52 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 26 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 26 | It is added in a way that the source does not show completely. |
 | **Total** | **52** | |
 
 <details>
@@ -59,15 +60,15 @@ The following table groups the open checks by the reason that Code Assist record
 |---:|---|---|---|
 | 1 | `CORS-002` | [src/process/webserver/setup.ts:263](https://github.com/FerroxLabs/wayland/blob/f0c3958574e73cfccbcf4794dbbdd5c421591f74/src/process/webserver/setup.ts#L263) | Cannot verify cors#default origin |
 | 2 | `CORS-003` | [src/process/webserver/setup.ts:263](https://github.com/FerroxLabs/wayland/blob/f0c3958574e73cfccbcf4794dbbdd5c421591f74/src/process/webserver/setup.ts#L263) | Cannot verify cors#default origin, methods, allowedHeaders, exposedHeaders, credentials, maxAge, preflightContinue, optionsSuccessStatus, headers |
-| 3 | `EXPRESS-001` | [src/process/webserver/routes/staticRoutes.ts:172](https://github.com/FerroxLabs/wayland/blob/f0c3958574e73cfccbcf4794dbbdd5c421591f74/src/process/webserver/routes/staticRoutes.ts#L172) | Unresolved argument of express#default.static |
+| 3 | `EXPRESS-001` | [src/process/webserver/routes/staticRoutes.ts:172](https://github.com/FerroxLabs/wayland/blob/f0c3958574e73cfccbcf4794dbbdd5c421591f74/src/process/webserver/routes/staticRoutes.ts#L172) | A condition decides whether express#default.static runs |
 | 4 | `EXPRESS-007` | [src/process/webserver/directoryApi.ts:354](https://github.com/FerroxLabs/wayland/blob/f0c3958574e73cfccbcf4794dbbdd5c421591f74/src/process/webserver/directoryApi.ts#L354) | Unresolved argument of express#Router |
 | 5 | `EXPRESS-015` | [tests/unit/webserver/constitutionRoutes.integration.test.ts:151](https://github.com/FerroxLabs/wayland/blob/f0c3958574e73cfccbcf4794dbbdd5c421591f74/tests/unit/webserver/constitutionRoutes.integration.test.ts#L151) | Unresolved argument of express#default |
-| 6 | `EXPRESS-019` | [src/process/webserver/routes/staticRoutes.ts:172](https://github.com/FerroxLabs/wayland/blob/f0c3958574e73cfccbcf4794dbbdd5c421591f74/src/process/webserver/routes/staticRoutes.ts#L172) | Cannot verify express#default.static setHeaders |
+| 6 | `EXPRESS-019` | [src/process/webserver/routes/staticRoutes.ts:172](https://github.com/FerroxLabs/wayland/blob/f0c3958574e73cfccbcf4794dbbdd5c421591f74/src/process/webserver/routes/staticRoutes.ts#L172) | A condition decides whether express#default.static runs |
 | 7 | `EXPRESS-022` | [src/process/webserver/directoryApi.ts:185](https://github.com/FerroxLabs/wayland/blob/f0c3958574e73cfccbcf4794dbbdd5c421591f74/src/process/webserver/directoryApi.ts#L185) | Unresolved argument of express#Router |
 | 8 | `EXPRESS-022` | [src/process/webserver/directoryApi.ts:303](https://github.com/FerroxLabs/wayland/blob/f0c3958574e73cfccbcf4794dbbdd5c421591f74/src/process/webserver/directoryApi.ts#L303) | Unresolved argument of express#Router |
 | 9 | `EXPRESS-022` | [src/process/webserver/directoryApi.ts:364](https://github.com/FerroxLabs/wayland/blob/f0c3958574e73cfccbcf4794dbbdd5c421591f74/src/process/webserver/directoryApi.ts#L364) | Unresolved argument of express#Router |
-| 10 | `JOSE-007` | [src/process/channels/webhook/verifiers/ms-teams.ts:79](https://github.com/FerroxLabs/wayland/blob/f0c3958574e73cfccbcf4794dbbdd5c421591f74/src/process/channels/webhook/verifiers/ms-teams.ts#L79) | Cannot verify jose#createRemoteJWKSet timeoutDuration |
-| 11 | `JOSE-009` | [src/process/channels/webhook/verifiers/ms-teams.ts:79](https://github.com/FerroxLabs/wayland/blob/f0c3958574e73cfccbcf4794dbbdd5c421591f74/src/process/channels/webhook/verifiers/ms-teams.ts#L79) | Unresolved argument of jose#createRemoteJWKSet |
+| 10 | `JOSE-007` | [src/process/channels/webhook/verifiers/ms-teams.ts:79](https://github.com/FerroxLabs/wayland/blob/f0c3958574e73cfccbcf4794dbbdd5c421591f74/src/process/channels/webhook/verifiers/ms-teams.ts#L79) | A condition decides whether jose#createRemoteJWKSet runs |
+| 11 | `JOSE-009` | [src/process/channels/webhook/verifiers/ms-teams.ts:79](https://github.com/FerroxLabs/wayland/blob/f0c3958574e73cfccbcf4794dbbdd5c421591f74/src/process/channels/webhook/verifiers/ms-teams.ts#L79) | A condition decides whether jose#createRemoteJWKSet runs |
 | 12 | `JWT-002` | [src/process/webserver/auth/service/AuthService.ts:424](https://github.com/FerroxLabs/wayland/blob/f0c3958574e73cfccbcf4794dbbdd5c421591f74/src/process/webserver/auth/service/AuthService.ts#L424) | Unresolved argument of jsonwebtoken#default.sign |
 | 13 | `JWT-003` | [src/process/webserver/auth/service/AuthService.ts:493](https://github.com/FerroxLabs/wayland/blob/f0c3958574e73cfccbcf4794dbbdd5c421591f74/src/process/webserver/auth/service/AuthService.ts#L493) | Unresolved argument of jsonwebtoken#default.verify |
 | 14 | `JWT-003` | [src/process/webserver/auth/service/AuthService.ts:530](https://github.com/FerroxLabs/wayland/blob/f0c3958574e73cfccbcf4794dbbdd5c421591f74/src/process/webserver/auth/service/AuthService.ts#L530) | Unresolved argument of jsonwebtoken#default.verify |
@@ -78,37 +79,37 @@ The following table groups the open checks by the reason that Code Assist record
 | 19 | `MULTER-004` | [src/process/webserver/routes/apiRoutes.ts:51](https://github.com/FerroxLabs/wayland/blob/f0c3958574e73cfccbcf4794dbbdd5c421591f74/src/process/webserver/routes/apiRoutes.ts#L51) | Cannot verify multer#default limits.fileSize |
 | 20 | `MULTER-004` | [src/process/webserver/routes/apiRoutes.ts:63](https://github.com/FerroxLabs/wayland/blob/f0c3958574e73cfccbcf4794dbbdd5c421591f74/src/process/webserver/routes/apiRoutes.ts#L63) | Cannot verify multer#default limits.fileSize |
 | 21 | `MULTER-004` | [src/process/webserver/routes/storageRoutes.ts:26](https://github.com/FerroxLabs/wayland/blob/f0c3958574e73cfccbcf4794dbbdd5c421591f74/src/process/webserver/routes/storageRoutes.ts#L26) | Cannot verify multer#default limits.fileSize |
-| 22 | `REACT-001` | [src/renderer/pages/conversation/components/ConversationTitleMinimap/minimapUtils.ts:132](https://github.com/FerroxLabs/wayland/blob/f0c3958574e73cfccbcf4794dbbdd5c421591f74/src/renderer/pages/conversation/components/ConversationTitleMinimap/minimapUtils.ts#L132) | Unresolved argument of react#default.createElement |
-| 23 | `REACT-001` | [src/renderer/pages/conversation/components/ConversationTitleMinimap/minimapUtils.ts:133](https://github.com/FerroxLabs/wayland/blob/f0c3958574e73cfccbcf4794dbbdd5c421591f74/src/renderer/pages/conversation/components/ConversationTitleMinimap/minimapUtils.ts#L133) | Unresolved argument of react#default.createElement |
+| 22 | `REACT-001` | [src/renderer/pages/conversation/components/ConversationTitleMinimap/minimapUtils.ts:132](https://github.com/FerroxLabs/wayland/blob/f0c3958574e73cfccbcf4794dbbdd5c421591f74/src/renderer/pages/conversation/components/ConversationTitleMinimap/minimapUtils.ts#L132) | A condition decides whether react#default.createElement runs |
+| 23 | `REACT-001` | [src/renderer/pages/conversation/components/ConversationTitleMinimap/minimapUtils.ts:133](https://github.com/FerroxLabs/wayland/blob/f0c3958574e73cfccbcf4794dbbdd5c421591f74/src/renderer/pages/conversation/components/ConversationTitleMinimap/minimapUtils.ts#L133) | A condition decides whether react#default.createElement runs |
 | 24 | `REACT-001` | [tests/unit/renderer/guidInputCard.dom.test.tsx:83](https://github.com/FerroxLabs/wayland/blob/f0c3958574e73cfccbcf4794dbbdd5c421591f74/tests/unit/renderer/guidInputCard.dom.test.tsx#L83) | Unresolved argument of react#default.createElement |
-| 25 | `REACT-001` | [tests/unit/renderer/team-renderer.dom.test.tsx:82](https://github.com/FerroxLabs/wayland/blob/f0c3958574e73cfccbcf4794dbbdd5c421591f74/tests/unit/renderer/team-renderer.dom.test.tsx#L82) | Unresolved argument of react#default.createElement |
-| 26 | `REACT-001` | [tests/unit/renderer/updateModalDeferred.dom.test.tsx:93](https://github.com/FerroxLabs/wayland/blob/f0c3958574e73cfccbcf4794dbbdd5c421591f74/tests/unit/renderer/updateModalDeferred.dom.test.tsx#L93) | Unresolved argument of react#default.createElement |
-| 27 | `REACT-001` | [tests/unit/renderer/updateModalOpenRefusal.dom.test.tsx:115](https://github.com/FerroxLabs/wayland/blob/f0c3958574e73cfccbcf4794dbbdd5c421591f74/tests/unit/renderer/updateModalOpenRefusal.dom.test.tsx#L115) | Unresolved argument of react#default.createElement |
-| 28 | `REACT-001` | [tests/unit/renderer/voiceModeSeparation.dom.test.tsx:408](https://github.com/FerroxLabs/wayland/blob/f0c3958574e73cfccbcf4794dbbdd5c421591f74/tests/unit/renderer/voiceModeSeparation.dom.test.tsx#L408) | Unresolved argument of react#default.createElement |
-| 29 | `REACT-001` | [tests/unit/sendboxAtFileMenu.dom.test.tsx:213](https://github.com/FerroxLabs/wayland/blob/f0c3958574e73cfccbcf4794dbbdd5c421591f74/tests/unit/sendboxAtFileMenu.dom.test.tsx#L213) | Unresolved argument of react#default.createElement |
-| 30 | `REACT-001` | [tests/unit/sendboxQueue.dom.test.tsx:179](https://github.com/FerroxLabs/wayland/blob/f0c3958574e73cfccbcf4794dbbdd5c421591f74/tests/unit/sendboxQueue.dom.test.tsx#L179) | Unresolved argument of react#default.createElement |
-| 31 | `REACT-001` | [tests/unit/sendboxQueue.dom.test.tsx:181](https://github.com/FerroxLabs/wayland/blob/f0c3958574e73cfccbcf4794dbbdd5c421591f74/tests/unit/sendboxQueue.dom.test.tsx#L181) | Unresolved argument of react#default.createElement |
-| 32 | `REACT-001` | [tests/unit/sendboxQueue.dom.test.tsx:183](https://github.com/FerroxLabs/wayland/blob/f0c3958574e73cfccbcf4794dbbdd5c421591f74/tests/unit/sendboxQueue.dom.test.tsx#L183) | Unresolved argument of react#default.createElement |
-| 33 | `REACT-001` | [tests/unit/sendboxQueue.dom.test.tsx:327](https://github.com/FerroxLabs/wayland/blob/f0c3958574e73cfccbcf4794dbbdd5c421591f74/tests/unit/sendboxQueue.dom.test.tsx#L327) | Unresolved argument of react#default.createElement |
-| 34 | `REACT-001` | [tests/vitest.dom.setup.ts:44](https://github.com/FerroxLabs/wayland/blob/f0c3958574e73cfccbcf4794dbbdd5c421591f74/tests/vitest.dom.setup.ts#L44) | Unresolved argument of react#createElement |
-| 35 | `REACT-002` | [src/renderer/components/layout/Layout.tsx:709](https://github.com/FerroxLabs/wayland/blob/f0c3958574e73cfccbcf4794dbbdd5c421591f74/src/renderer/components/layout/Layout.tsx#L709) | Unresolved argument of react#default.cloneElement |
+| 25 | `REACT-001` | [tests/unit/renderer/team-renderer.dom.test.tsx:82](https://github.com/FerroxLabs/wayland/blob/f0c3958574e73cfccbcf4794dbbdd5c421591f74/tests/unit/renderer/team-renderer.dom.test.tsx#L82) | A condition decides whether react#default.createElement runs |
+| 26 | `REACT-001` | [tests/unit/renderer/updateModalDeferred.dom.test.tsx:93](https://github.com/FerroxLabs/wayland/blob/f0c3958574e73cfccbcf4794dbbdd5c421591f74/tests/unit/renderer/updateModalDeferred.dom.test.tsx#L93) | A condition decides whether react#default.createElement runs |
+| 27 | `REACT-001` | [tests/unit/renderer/updateModalOpenRefusal.dom.test.tsx:115](https://github.com/FerroxLabs/wayland/blob/f0c3958574e73cfccbcf4794dbbdd5c421591f74/tests/unit/renderer/updateModalOpenRefusal.dom.test.tsx#L115) | A condition decides whether react#default.createElement runs |
+| 28 | `REACT-001` | [tests/unit/renderer/voiceModeSeparation.dom.test.tsx:408](https://github.com/FerroxLabs/wayland/blob/f0c3958574e73cfccbcf4794dbbdd5c421591f74/tests/unit/renderer/voiceModeSeparation.dom.test.tsx#L408) | A condition decides whether react#default.createElement runs |
+| 29 | `REACT-001` | [tests/unit/sendboxAtFileMenu.dom.test.tsx:213](https://github.com/FerroxLabs/wayland/blob/f0c3958574e73cfccbcf4794dbbdd5c421591f74/tests/unit/sendboxAtFileMenu.dom.test.tsx#L213) | A condition decides whether react#default.createElement runs |
+| 30 | `REACT-001` | [tests/unit/sendboxQueue.dom.test.tsx:179](https://github.com/FerroxLabs/wayland/blob/f0c3958574e73cfccbcf4794dbbdd5c421591f74/tests/unit/sendboxQueue.dom.test.tsx#L179) | A condition decides whether react#default.createElement runs |
+| 31 | `REACT-001` | [tests/unit/sendboxQueue.dom.test.tsx:181](https://github.com/FerroxLabs/wayland/blob/f0c3958574e73cfccbcf4794dbbdd5c421591f74/tests/unit/sendboxQueue.dom.test.tsx#L181) | A condition decides whether react#default.createElement runs |
+| 32 | `REACT-001` | [tests/unit/sendboxQueue.dom.test.tsx:183](https://github.com/FerroxLabs/wayland/blob/f0c3958574e73cfccbcf4794dbbdd5c421591f74/tests/unit/sendboxQueue.dom.test.tsx#L183) | A condition decides whether react#default.createElement runs |
+| 33 | `REACT-001` | [tests/unit/sendboxQueue.dom.test.tsx:327](https://github.com/FerroxLabs/wayland/blob/f0c3958574e73cfccbcf4794dbbdd5c421591f74/tests/unit/sendboxQueue.dom.test.tsx#L327) | A condition decides whether react#default.createElement runs |
+| 34 | `REACT-001` | [tests/vitest.dom.setup.ts:44](https://github.com/FerroxLabs/wayland/blob/f0c3958574e73cfccbcf4794dbbdd5c421591f74/tests/vitest.dom.setup.ts#L44) | A condition decides whether react#createElement runs |
+| 35 | `REACT-002` | [src/renderer/components/layout/Layout.tsx:709](https://github.com/FerroxLabs/wayland/blob/f0c3958574e73cfccbcf4794dbbdd5c421591f74/src/renderer/components/layout/Layout.tsx#L709) | A condition decides whether react#default.cloneElement runs |
 | 36 | `REACT-002` | [src/renderer/components/layout/Router.tsx:102](https://github.com/FerroxLabs/wayland/blob/f0c3958574e73cfccbcf4794dbbdd5c421591f74/src/renderer/components/layout/Router.tsx#L102) | Unresolved argument of react#default.cloneElement |
-| 37 | `REACT-002` | [src/renderer/components/settings/SettingsModal/contents/SystemModalContent/PreferenceRow.tsx:27](https://github.com/FerroxLabs/wayland/blob/f0c3958574e73cfccbcf4794dbbdd5c421591f74/src/renderer/components/settings/SettingsModal/contents/SystemModalContent/PreferenceRow.tsx#L27) | Unresolved argument of react#default.cloneElement |
-| 38 | `REACT-002` | [src/renderer/pages/settings/components/SettingsSider.tsx:308](https://github.com/FerroxLabs/wayland/blob/f0c3958574e73cfccbcf4794dbbdd5c421591f74/src/renderer/pages/settings/components/SettingsSider.tsx#L308) | Unresolved argument of react#default.cloneElement |
+| 37 | `REACT-002` | [src/renderer/components/settings/SettingsModal/contents/SystemModalContent/PreferenceRow.tsx:27](https://github.com/FerroxLabs/wayland/blob/f0c3958574e73cfccbcf4794dbbdd5c421591f74/src/renderer/components/settings/SettingsModal/contents/SystemModalContent/PreferenceRow.tsx#L27) | A condition decides whether react#default.cloneElement runs |
+| 38 | `REACT-002` | [src/renderer/pages/settings/components/SettingsSider.tsx:308](https://github.com/FerroxLabs/wayland/blob/f0c3958574e73cfccbcf4794dbbdd5c421591f74/src/renderer/pages/settings/components/SettingsSider.tsx#L308) | A condition decides whether react#default.cloneElement runs |
 | 39 | `REACT-007` | [src/renderer/components/layout/ShellExperience/index.tsx:72](https://github.com/FerroxLabs/wayland/blob/f0c3958574e73cfccbcf4794dbbdd5c421591f74/src/renderer/components/layout/ShellExperience/index.tsx#L72) | Unresolved argument of react#default.lazy |
 | 40 | `REACT-007` | [src/renderer/components/layout/ShellExperience/index.tsx:73](https://github.com/FerroxLabs/wayland/blob/f0c3958574e73cfccbcf4794dbbdd5c421591f74/src/renderer/components/layout/ShellExperience/index.tsx#L73) | Unresolved argument of react#default.lazy |
-| 41 | `REACT-008` | [tests/vitest.dom.setup.ts:42](https://github.com/FerroxLabs/wayland/blob/f0c3958574e73cfccbcf4794dbbdd5c421591f74/tests/vitest.dom.setup.ts#L42) | Unresolved argument of react#forwardRef |
+| 41 | `REACT-008` | [tests/vitest.dom.setup.ts:42](https://github.com/FerroxLabs/wayland/blob/f0c3958574e73cfccbcf4794dbbdd5c421591f74/tests/vitest.dom.setup.ts#L42) | A condition decides whether react#forwardRef runs |
 | 42 | `REACT-014` | [src/renderer/hooks/file/useUploadState.ts:133](https://github.com/FerroxLabs/wayland/blob/f0c3958574e73cfccbcf4794dbbdd5c421591f74/src/renderer/hooks/file/useUploadState.ts#L133) | Unresolved argument of react#useSyncExternalStore |
 | 43 | `REACT-018` | [src/renderer/hooks/system/useTabResumeEffect.ts:20](https://github.com/FerroxLabs/wayland/blob/f0c3958574e73cfccbcf4794dbbdd5c421591f74/src/renderer/hooks/system/useTabResumeEffect.ts#L20) | Unresolved argument of react#useEffect |
 | 44 | `REACT-018` | [src/renderer/utils/emitter.ts:121](https://github.com/FerroxLabs/wayland/blob/f0c3958574e73cfccbcf4794dbbdd5c421591f74/src/renderer/utils/emitter.ts#L121) | Unresolved argument of react#useEffect |
 | 45 | `REACT-020` | [tests/unit/renderer/conversation/CreateTaskDialog.dom.test.tsx:251](https://github.com/FerroxLabs/wayland/blob/f0c3958574e73cfccbcf4794dbbdd5c421591f74/tests/unit/renderer/conversation/CreateTaskDialog.dom.test.tsx#L251) | Unresolved argument of react#default.Children.map |
 | 46 | `REACT-020` | [tests/unit/renderer/pages/guid/components/workflow/WorkflowHeader.dom.test.tsx:45](https://github.com/FerroxLabs/wayland/blob/f0c3958574e73cfccbcf4794dbbdd5c421591f74/tests/unit/renderer/pages/guid/components/workflow/WorkflowHeader.dom.test.tsx#L45) | Unresolved argument of react#default.Children.map |
-| 47 | `REACT-DOM-003` | [src/renderer/components/Markdown/ShadowView.tsx:315](https://github.com/FerroxLabs/wayland/blob/f0c3958574e73cfccbcf4794dbbdd5c421591f74/src/renderer/components/Markdown/ShadowView.tsx#L315) | Unresolved argument of react-dom#default.createPortal |
-| 48 | `REACT-DOM-003` | [src/renderer/components/media/Diff2Html.tsx:170](https://github.com/FerroxLabs/wayland/blob/f0c3958574e73cfccbcf4794dbbdd5c421591f74/src/renderer/components/media/Diff2Html.tsx#L170) | Unresolved argument of react-dom#default.createPortal |
-| 49 | `REACT-DOM-003` | [src/renderer/pages/conversation/Preview/components/viewers/DiffViewer.tsx:209](https://github.com/FerroxLabs/wayland/blob/f0c3958574e73cfccbcf4794dbbdd5c421591f74/src/renderer/pages/conversation/Preview/components/viewers/DiffViewer.tsx#L209) | Unresolved argument of react-dom#default.createPortal |
-| 50 | `REACT-DOM-003` | [src/renderer/pages/conversation/components/ConversationTitleMinimap/index.tsx:266](https://github.com/FerroxLabs/wayland/blob/f0c3958574e73cfccbcf4794dbbdd5c421591f74/src/renderer/pages/conversation/components/ConversationTitleMinimap/index.tsx#L266) | Unresolved argument of react-dom#createPortal |
-| 51 | `REACT-DOM-003` | [src/renderer/pages/conversation/voice/VoiceConversationMode.tsx:276](https://github.com/FerroxLabs/wayland/blob/f0c3958574e73cfccbcf4794dbbdd5c421591f74/src/renderer/pages/conversation/voice/VoiceConversationMode.tsx#L276) | Unresolved argument of react-dom#createPortal |
-| 52 | `REACT-DOM-003` | [src/renderer/pages/guid/components/workflow/WorkflowSurface.tsx:551](https://github.com/FerroxLabs/wayland/blob/f0c3958574e73cfccbcf4794dbbdd5c421591f74/src/renderer/pages/guid/components/workflow/WorkflowSurface.tsx#L551) | Unresolved argument of react-dom#createPortal |
+| 47 | `REACT-DOM-003` | [src/renderer/components/Markdown/ShadowView.tsx:315](https://github.com/FerroxLabs/wayland/blob/f0c3958574e73cfccbcf4794dbbdd5c421591f74/src/renderer/components/Markdown/ShadowView.tsx#L315) | A condition decides whether react-dom#default.createPortal runs |
+| 48 | `REACT-DOM-003` | [src/renderer/components/media/Diff2Html.tsx:170](https://github.com/FerroxLabs/wayland/blob/f0c3958574e73cfccbcf4794dbbdd5c421591f74/src/renderer/components/media/Diff2Html.tsx#L170) | A condition decides whether react-dom#default.createPortal runs |
+| 49 | `REACT-DOM-003` | [src/renderer/pages/conversation/Preview/components/viewers/DiffViewer.tsx:209](https://github.com/FerroxLabs/wayland/blob/f0c3958574e73cfccbcf4794dbbdd5c421591f74/src/renderer/pages/conversation/Preview/components/viewers/DiffViewer.tsx#L209) | A condition decides whether react-dom#default.createPortal runs |
+| 50 | `REACT-DOM-003` | [src/renderer/pages/conversation/components/ConversationTitleMinimap/index.tsx:266](https://github.com/FerroxLabs/wayland/blob/f0c3958574e73cfccbcf4794dbbdd5c421591f74/src/renderer/pages/conversation/components/ConversationTitleMinimap/index.tsx#L266) | A condition decides whether react-dom#createPortal runs |
+| 51 | `REACT-DOM-003` | [src/renderer/pages/conversation/voice/VoiceConversationMode.tsx:276](https://github.com/FerroxLabs/wayland/blob/f0c3958574e73cfccbcf4794dbbdd5c421591f74/src/renderer/pages/conversation/voice/VoiceConversationMode.tsx#L276) | A condition decides whether react-dom#createPortal runs |
+| 52 | `REACT-DOM-003` | [src/renderer/pages/guid/components/workflow/WorkflowSurface.tsx:551](https://github.com/FerroxLabs/wayland/blob/f0c3958574e73cfccbcf4794dbbdd5c421591f74/src/renderer/pages/guid/components/workflow/WorkflowSurface.tsx#L551) | A condition decides whether react-dom#createPortal runs |
 
 </details>
 
@@ -292,7 +293,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/FerroxLabs/wayland.git

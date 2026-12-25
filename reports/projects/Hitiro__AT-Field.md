@@ -6,8 +6,8 @@ The scan reported no problems. 64 of the 619 checks stayed open.
 |---|---|
 | Project | [Hitiro/AT-Field](https://github.com/Hitiro/AT-Field) |
 | Commit | [`7a31fc5`](https://github.com/Hitiro/AT-Field/tree/7a31fc5be3b8805b68ad5d933427694cc8247abf) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 206 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,8 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 29 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| A module or registration cannot be read | 25 | It is added in a way that the source does not show completely. |
+| A module or registration cannot be read | 30 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 24 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | An export or result cannot be read | 10 | Another function builds it. |
 | **Total** | **64** | |
 
@@ -95,11 +95,11 @@ The following table groups the open checks by the reason that Code Assist record
 | 51 | `NEST-PRV-001` | [apps/api/src/app.module.ts:47](https://github.com/Hitiro/AT-Field/blob/7a31fc5be3b8805b68ad5d933427694cc8247abf/apps/api/src/app.module.ts#L47) | Unresolved registration strategy |
 | 52 | `NEST-TEST-001` | [apps/api/src/app.controller.spec.ts:15](https://github.com/Hitiro/AT-Field/blob/7a31fc5be3b8805b68ad5d933427694cc8247abf/apps/api/src/app.controller.spec.ts#L15) | Unresolved lookup lifetime |
 | 53 | `NEST-TEST-001` | [apps/api/src/app.controller.spec.ts:15](https://github.com/Hitiro/AT-Field/blob/7a31fc5be3b8805b68ad5d933427694cc8247abf/apps/api/src/app.controller.spec.ts#L15) | Unresolved lookup lifetime |
-| 54 | `PG-001` | [apps/api/test/global-setup.ts:21](https://github.com/Hitiro/AT-Field/blob/7a31fc5be3b8805b68ad5d933427694cc8247abf/apps/api/test/global-setup.ts#L21) | Unresolved argument of pg#Client |
-| 55 | `PG-004` | [apps/api/test/global-setup.ts:21](https://github.com/Hitiro/AT-Field/blob/7a31fc5be3b8805b68ad5d933427694cc8247abf/apps/api/test/global-setup.ts#L21) | Unresolved argument of pg#Client |
-| 56 | `PG-006` | [apps/api/test/global-setup.ts:21](https://github.com/Hitiro/AT-Field/blob/7a31fc5be3b8805b68ad5d933427694cc8247abf/apps/api/test/global-setup.ts#L21) | Unresolved argument of pg#Client |
-| 57 | `PG-008` | [apps/api/test/global-setup.ts:21](https://github.com/Hitiro/AT-Field/blob/7a31fc5be3b8805b68ad5d933427694cc8247abf/apps/api/test/global-setup.ts#L21) | Cannot verify pg#Client text |
-| 58 | `PG-010` | [apps/api/test/global-setup.ts:21](https://github.com/Hitiro/AT-Field/blob/7a31fc5be3b8805b68ad5d933427694cc8247abf/apps/api/test/global-setup.ts#L21) | Unresolved argument of pg#Client |
+| 54 | `PG-001` | [apps/api/test/global-setup.ts:21](https://github.com/Hitiro/AT-Field/blob/7a31fc5be3b8805b68ad5d933427694cc8247abf/apps/api/test/global-setup.ts#L21) | A condition decides whether pg#Client runs |
+| 55 | `PG-004` | [apps/api/test/global-setup.ts:21](https://github.com/Hitiro/AT-Field/blob/7a31fc5be3b8805b68ad5d933427694cc8247abf/apps/api/test/global-setup.ts#L21) | A condition decides whether pg#Client runs |
+| 56 | `PG-006` | [apps/api/test/global-setup.ts:21](https://github.com/Hitiro/AT-Field/blob/7a31fc5be3b8805b68ad5d933427694cc8247abf/apps/api/test/global-setup.ts#L21) | A condition decides whether pg#Client runs |
+| 57 | `PG-008` | [apps/api/test/global-setup.ts:21](https://github.com/Hitiro/AT-Field/blob/7a31fc5be3b8805b68ad5d933427694cc8247abf/apps/api/test/global-setup.ts#L21) | A condition decides whether pg#Client runs |
+| 58 | `PG-010` | [apps/api/test/global-setup.ts:21](https://github.com/Hitiro/AT-Field/blob/7a31fc5be3b8805b68ad5d933427694cc8247abf/apps/api/test/global-setup.ts#L21) | A condition decides whether pg#Client runs |
 | 59 | `TYPEORM-007` | [apps/api/src/geo/geo.service.ts:94](https://github.com/Hitiro/AT-Field/blob/7a31fc5be3b8805b68ad5d933427694cc8247abf/apps/api/src/geo/geo.service.ts#L94) | Cannot verify typeorm#DataSource.getRepository where |
 | 60 | `TYPEORM-007` | [apps/api/src/roles/roles.service.ts:57](https://github.com/Hitiro/AT-Field/blob/7a31fc5be3b8805b68ad5d933427694cc8247abf/apps/api/src/roles/roles.service.ts#L57) | Cannot verify typeorm#Repository where |
 | 61 | `TYPEORM-008` | [apps/api/src/users/members.service.ts:112](https://github.com/Hitiro/AT-Field/blob/7a31fc5be3b8805b68ad5d933427694cc8247abf/apps/api/src/users/members.service.ts#L112) | Cannot verify typeorm#EntityManager where |
@@ -246,7 +246,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Hitiro/AT-Field.git

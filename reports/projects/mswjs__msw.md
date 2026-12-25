@@ -6,8 +6,8 @@ The scan reported no problems. 11 of the 80 checks stayed open.
 |---|---|
 | Project | [mswjs/msw](https://github.com/mswjs/msw), "The industry standard for API mocking in JavaScript." |
 | Commit | [`e78b1ea`](https://github.com/mswjs/msw/tree/e78b1ea0ae9bd9470b8ab859b5d50158fececb7b) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 461 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 11 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 6 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 5 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | **Total** | **11** | |
 
 <details>
@@ -40,12 +41,12 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `GRAPHQL-016` | [src/graphql/graphql-handler.ts:174](https://github.com/mswjs/msw/blob/e78b1ea0ae9bd9470b8ab859b5d50158fececb7b/src/graphql/graphql-handler.ts#L174) | Cannot verify graphql#parse maxTokens |
-| 2 | `GRAPHQL-016` | [test/support/graphql.ts:85](https://github.com/mswjs/msw/blob/e78b1ea0ae9bd9470b8ab859b5d50158fececb7b/test/support/graphql.ts#L85) | Cannot verify graphql#parse maxTokens |
-| 3 | `GRAPHQL-017` | [src/graphql/graphql-handler.ts:174](https://github.com/mswjs/msw/blob/e78b1ea0ae9bd9470b8ab859b5d50158fececb7b/src/graphql/graphql-handler.ts#L174) | Cannot verify graphql#parse noLocation |
-| 4 | `GRAPHQL-017` | [test/support/graphql.ts:85](https://github.com/mswjs/msw/blob/e78b1ea0ae9bd9470b8ab859b5d50158fececb7b/test/support/graphql.ts#L85) | Cannot verify graphql#parse noLocation |
-| 5 | `GRAPHQL-018` | [src/graphql/graphql-handler.ts:174](https://github.com/mswjs/msw/blob/e78b1ea0ae9bd9470b8ab859b5d50158fececb7b/src/graphql/graphql-handler.ts#L174) | Cannot verify graphql#parse allowEmptySelectionSets |
-| 6 | `GRAPHQL-018` | [test/support/graphql.ts:85](https://github.com/mswjs/msw/blob/e78b1ea0ae9bd9470b8ab859b5d50158fececb7b/test/support/graphql.ts#L85) | Cannot verify graphql#parse allowEmptySelectionSets |
+| 1 | `GRAPHQL-016` | [src/graphql/graphql-handler.ts:174](https://github.com/mswjs/msw/blob/e78b1ea0ae9bd9470b8ab859b5d50158fececb7b/src/graphql/graphql-handler.ts#L174) | A condition decides whether graphql#parse runs |
+| 2 | `GRAPHQL-016` | [test/support/graphql.ts:85](https://github.com/mswjs/msw/blob/e78b1ea0ae9bd9470b8ab859b5d50158fececb7b/test/support/graphql.ts#L85) | A condition decides whether graphql#parse runs |
+| 3 | `GRAPHQL-017` | [src/graphql/graphql-handler.ts:174](https://github.com/mswjs/msw/blob/e78b1ea0ae9bd9470b8ab859b5d50158fececb7b/src/graphql/graphql-handler.ts#L174) | A condition decides whether graphql#parse runs |
+| 4 | `GRAPHQL-017` | [test/support/graphql.ts:85](https://github.com/mswjs/msw/blob/e78b1ea0ae9bd9470b8ab859b5d50158fececb7b/test/support/graphql.ts#L85) | A condition decides whether graphql#parse runs |
+| 5 | `GRAPHQL-018` | [src/graphql/graphql-handler.ts:174](https://github.com/mswjs/msw/blob/e78b1ea0ae9bd9470b8ab859b5d50158fececb7b/src/graphql/graphql-handler.ts#L174) | A condition decides whether graphql#parse runs |
+| 6 | `GRAPHQL-018` | [test/support/graphql.ts:85](https://github.com/mswjs/msw/blob/e78b1ea0ae9bd9470b8ab859b5d50158fececb7b/test/support/graphql.ts#L85) | A condition decides whether graphql#parse runs |
 | 7 | `GRAPHQL-023` | [test/protocols/graphql/batched-queries.batched-execute.node.test.ts:74](https://github.com/mswjs/msw/blob/e78b1ea0ae9bd9470b8ab859b5d50158fececb7b/test/protocols/graphql/batched-queries.batched-execute.node.test.ts#L74) | Cannot verify graphql#graphql schema, source |
 | 8 | `GRAPHQL-023` | [test/protocols/graphql/batched-queries.batched-execute.node.test.ts:161](https://github.com/mswjs/msw/blob/e78b1ea0ae9bd9470b8ab859b5d50158fececb7b/test/protocols/graphql/batched-queries.batched-execute.node.test.ts#L161) | Cannot verify graphql#graphql schema, source |
 | 9 | `GRAPHQL-023` | [test/protocols/graphql/compatibility.node.test.ts:22](https://github.com/mswjs/msw/blob/e78b1ea0ae9bd9470b8ab859b5d50158fececb7b/test/protocols/graphql/compatibility.node.test.ts#L22) | Cannot verify graphql#graphql schema, source |
@@ -105,7 +106,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/mswjs/msw.git

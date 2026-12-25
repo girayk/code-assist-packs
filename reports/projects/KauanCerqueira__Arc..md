@@ -6,8 +6,8 @@ The scan reported no problems. 27 of the 1,546 checks stayed open.
 |---|---|
 | Project | [KauanCerqueira/Arc.](https://github.com/KauanCerqueira/Arc.) |
 | Commit | [`a90b3df`](https://github.com/KauanCerqueira/Arc./tree/a90b3df39295b7c84b04ce2c952d4e5b5f290453) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 166 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,9 +32,9 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 24 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 21 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 4 | It is added in a way that the source does not show completely. |
 | An export or result cannot be read | 1 | Another function builds it. |
-| A module or registration cannot be read | 1 | It is added in a way that the source does not show completely. |
 | The call cannot be followed | 1 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
 | **Total** | **27** | |
 
@@ -52,11 +52,11 @@ The following table groups the open checks by the reason that Code Assist record
 | 7 | `NEXT-LINK-001` | [frontend/src/app/(workspace)/master/page.tsx:228](https://github.com/KauanCerqueira/Arc./blob/a90b3df39295b7c84b04ce2c952d4e5b5f290453/frontend/src/app/%28workspace%29/master/page.tsx#L228) | Cannot verify next/link#default href, as |
 | 8 | `NEXT-LINK-001` | [frontend/src/app/page.tsx:177](https://github.com/KauanCerqueira/Arc./blob/a90b3df39295b7c84b04ce2c952d4e5b5f290453/frontend/src/app/page.tsx#L177) | Cannot verify next/link#default href, as |
 | 9 | `REACT-001` | [frontend/src/app/(workspace)/components/square/SquareSidebar.tsx:946](https://github.com/KauanCerqueira/Arc./blob/a90b3df39295b7c84b04ce2c952d4e5b5f290453/frontend/src/app/%28workspace%29/components/square/SquareSidebar.tsx#L946) | Unresolved argument of react#createElement |
-| 10 | `REACT-001` | [frontend/src/app/(workspace)/components/square/SquareSidebar.tsx:1062](https://github.com/KauanCerqueira/Arc./blob/a90b3df39295b7c84b04ce2c952d4e5b5f290453/frontend/src/app/%28workspace%29/components/square/SquareSidebar.tsx#L1062) | Unresolved argument of react#createElement |
+| 10 | `REACT-001` | [frontend/src/app/(workspace)/components/square/SquareSidebar.tsx:1062](https://github.com/KauanCerqueira/Arc./blob/a90b3df39295b7c84b04ce2c952d4e5b5f290453/frontend/src/app/%28workspace%29/components/square/SquareSidebar.tsx#L1062) | A condition decides whether react#createElement runs |
 | 11 | `REACT-001` | [frontend/src/app/(workspace)/templates/study.tsx:1221](https://github.com/KauanCerqueira/Arc./blob/a90b3df39295b7c84b04ce2c952d4e5b5f290453/frontend/src/app/%28workspace%29/templates/study.tsx#L1221) | Unresolved argument of react#default.createElement |
-| 12 | `REACT-001` | [frontend/src/app/(workspace)/templates/study.tsx:1244](https://github.com/KauanCerqueira/Arc./blob/a90b3df39295b7c84b04ce2c952d4e5b5f290453/frontend/src/app/%28workspace%29/templates/study.tsx#L1244) | Unresolved argument of react#default.createElement |
+| 12 | `REACT-001` | [frontend/src/app/(workspace)/templates/study.tsx:1244](https://github.com/KauanCerqueira/Arc./blob/a90b3df39295b7c84b04ce2c952d4e5b5f290453/frontend/src/app/%28workspace%29/templates/study.tsx#L1244) | A condition decides whether react#default.createElement runs |
 | 13 | `REACT-001` | [frontend/src/app/(workspace)/templates/study.tsx:1626](https://github.com/KauanCerqueira/Arc./blob/a90b3df39295b7c84b04ce2c952d4e5b5f290453/frontend/src/app/%28workspace%29/templates/study.tsx#L1626) | Unresolved argument of react#default.createElement |
-| 14 | `REACT-001` | [frontend/src/app/(workspace)/templates/study.tsx:1639](https://github.com/KauanCerqueira/Arc./blob/a90b3df39295b7c84b04ce2c952d4e5b5f290453/frontend/src/app/%28workspace%29/templates/study.tsx#L1639) | Unresolved argument of react#default.createElement |
+| 14 | `REACT-001` | [frontend/src/app/(workspace)/templates/study.tsx:1639](https://github.com/KauanCerqueira/Arc./blob/a90b3df39295b7c84b04ce2c952d4e5b5f290453/frontend/src/app/%28workspace%29/templates/study.tsx#L1639) | A condition decides whether react#default.createElement runs |
 | 15 | `REACT-001` | [frontend/src/app/(workspace)/templates/study.tsx:1972](https://github.com/KauanCerqueira/Arc./blob/a90b3df39295b7c84b04ce2c952d4e5b5f290453/frontend/src/app/%28workspace%29/templates/study.tsx#L1972) | Unresolved argument of react#default.createElement |
 | 16 | `TQ-QUERY-002` | [frontend/src/core/providers/query-provider.tsx:52](https://github.com/KauanCerqueira/Arc./blob/a90b3df39295b7c84b04ce2c952d4e5b5f290453/frontend/src/core/providers/query-provider.tsx#L52) | Cannot verify @tanstack/react-query#QueryClientProvider client |
 | 17 | `TQ-QUERY-006` | [frontend/src/core/hooks/use-api.ts:91](https://github.com/KauanCerqueira/Arc./blob/a90b3df39295b7c84b04ce2c952d4e5b5f290453/frontend/src/core/hooks/use-api.ts#L91) | Cannot verify @tanstack/react-query#useQuery queryKey |
@@ -167,7 +167,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/KauanCerqueira/Arc..git

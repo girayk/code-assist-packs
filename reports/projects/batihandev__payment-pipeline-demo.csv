@@ -216,6 +216,8 @@ ioredis,IOREDIS-019,Open,libs/redis/src/redis.module.ts,23,Cannot verify ioredis
 @prisma/client,PRISMA-005,Passed,libs/db/testing/database.ts,25,
 @prisma/client,PRISMA-005,Passed,libs/db/testing/database.ts,53,
 @prisma/client,PRISMA-006,Passed,package.json,1,
+@prisma/client,PRISMA-010,Open,libs/db/testing/database.ts,25,Unresolved argument of @prisma/client#PrismaClient
+@prisma/client,PRISMA-010,Open,libs/db/testing/database.ts,53,Unresolved argument of @prisma/client#PrismaClient
 @prisma/client,PRISMA-011,Passed,apps/buyer/src/app.module.spec.ts,143,
 @prisma/client,PRISMA-011,Passed,libs/db/testing/database.ts,22,
 @prisma/client,PRISMA-011,Passed,libs/db/testing/database.ts,28,
@@ -262,20 +264,20 @@ react,REACT-018,Passed,web/src/payments/terminal.tsx,18,
 react,REACT-018,Passed,web/src/payments/use-order-status.ts,73,
 react,REACT-018,Passed,web/src/payments/use-stage-sequence.ts,95,
 react,REACT-018,Passed,web/src/payments/use-stage-sequence.ts,110,
-react-dom,REACT-DOM-001,Open,web/src/main.tsx,9,Unresolved argument of react-dom/client#createRoot
+react-dom,REACT-DOM-001,Open,web/src/main.tsx,9,A condition decides whether react-dom/client#createRoot runs
 stripe,STRIPE-001,Passed,package.json,1,
-stripe,STRIPE-002,Open,libs/stripe/src/stripe.module.ts,28,Unresolved argument of stripe#default
+stripe,STRIPE-002,Open,libs/stripe/src/stripe.module.ts,28,A condition decides whether stripe#default runs
 stripe,STRIPE-002,Open,scripts/stripe-setup.ts,24,Unresolved argument of stripe#default
-stripe,STRIPE-003,Open,libs/stripe/src/stripe.module.ts,28,Unresolved argument of stripe#default
+stripe,STRIPE-003,Open,libs/stripe/src/stripe.module.ts,28,A condition decides whether stripe#default runs
 stripe,STRIPE-003,Passed,scripts/stripe-setup.ts,24,
 stripe,STRIPE-005,Open,libs/stripe/src/stripe-event-verifier.ts,13,Unresolved argument of stripe#default.webhooks.constructEvent
 stripe,STRIPE-006,Open,libs/stripe/src/stripe-event-verifier.ts,13,Unresolved argument of stripe#default.webhooks.constructEvent
 stripe,STRIPE-007,Open,libs/stripe/src/stripe-event-verifier.ts,13,Unresolved argument of stripe#default.webhooks.constructEvent
-stripe,STRIPE-008,Open,libs/stripe/src/stripe.module.ts,28,Unresolved argument of stripe#default
+stripe,STRIPE-008,Open,libs/stripe/src/stripe.module.ts,28,A condition decides whether stripe#default runs
 stripe,STRIPE-008,Not applicable,scripts/stripe-setup.ts,24,
-stripe,STRIPE-009,Open,libs/stripe/src/stripe.module.ts,28,"Cannot verify stripe#default authenticator, apiVersion, typescript, maxNetworkRetries, httpAgent, httpClient, timeout, host, port, protocol, telemetry, emitEventBodies, appInfo, stripeAccount, stripeContext"
+stripe,STRIPE-009,Open,libs/stripe/src/stripe.module.ts,28,A condition decides whether stripe#default runs
 stripe,STRIPE-009,Passed,scripts/stripe-setup.ts,24,
-stripe,STRIPE-010,Open,libs/stripe/src/stripe.module.ts,28,Cannot verify stripe#default appInfo
+stripe,STRIPE-010,Open,libs/stripe/src/stripe.module.ts,28,A condition decides whether stripe#default runs
 stripe,STRIPE-010,Not applicable,scripts/stripe-setup.ts,24,
 supertest,SUPERTEST-001,Passed,apps/api/src/bootstrap.spec.ts,17,
 supertest,SUPERTEST-001,Passed,apps/api/src/bootstrap.spec.ts,28,
@@ -638,5 +640,3 @@ zod,ZOD-056,Passed,libs/config/src/index.ts,87,
 zod,ZOD-056,Passed,libs/config/src/index.ts,88,
 zod,ZOD-056,Passed,libs/config/src/index.ts,118,
 zod,ZOD-056,Passed,libs/config/src/index.ts,124,
-@prisma/client,PRISMA-010,Failed,,,location withheld
-@prisma/client,PRISMA-010,Failed,,,location withheld

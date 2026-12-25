@@ -6,8 +6,8 @@ The scan reported no problems. 37 of the 1,082 checks stayed open.
 |---|---|
 | Project | [DiegoIpaez/pr-review-pulse](https://github.com/DiegoIpaez/pr-review-pulse) |
 | Commit | [`133309d`](https://github.com/DiegoIpaez/pr-review-pulse/tree/133309df035d837b500baa9036f3cb9367430b14) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 146 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -34,7 +34,8 @@ The following table groups the open checks by the reason that Code Assist record
 |---|---:|---|
 | An export or result cannot be read | 17 | Another function builds it. |
 | The call cannot be followed | 13 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
-| A value cannot be read with certainty | 7 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 5 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 2 | It is added in a way that the source does not show completely. |
 | **Total** | **37** | |
 
 <details>
@@ -42,8 +43,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `DATEFNS-008` | [src/components/ui/custom/date-range-picker.tsx:47](https://github.com/DiegoIpaez/pr-review-pulse/blob/133309df035d837b500baa9036f3cb9367430b14/src/components/ui/custom/date-range-picker.tsx#L47) | Unresolved argument of date-fns#format |
-| 2 | `DATEFNS-008` | [src/components/ui/custom/date-range-picker.tsx:76](https://github.com/DiegoIpaez/pr-review-pulse/blob/133309df035d837b500baa9036f3cb9367430b14/src/components/ui/custom/date-range-picker.tsx#L76) | Unresolved argument of date-fns#format |
+| 1 | `DATEFNS-008` | [src/components/ui/custom/date-range-picker.tsx:47](https://github.com/DiegoIpaez/pr-review-pulse/blob/133309df035d837b500baa9036f3cb9367430b14/src/components/ui/custom/date-range-picker.tsx#L47) | A condition decides whether date-fns#format runs |
+| 2 | `DATEFNS-008` | [src/components/ui/custom/date-range-picker.tsx:76](https://github.com/DiegoIpaez/pr-review-pulse/blob/133309df035d837b500baa9036f3cb9367430b14/src/components/ui/custom/date-range-picker.tsx#L76) | A condition decides whether date-fns#format runs |
 | 3 | `NEXT-HANDLER-001` | [src/app/api/auth/\[...nextauth\]/route.ts:56](https://github.com/DiegoIpaez/pr-review-pulse/blob/133309df035d837b500baa9036f3cb9367430b14/src/app/api/auth/%5B...nextauth%5D/route.ts#L56) | Unresolved entry GET |
 | 4 | `NEXT-HANDLER-001` | [src/app/api/auth/\[...nextauth\]/route.ts:56](https://github.com/DiegoIpaez/pr-review-pulse/blob/133309df035d837b500baa9036f3cb9367430b14/src/app/api/auth/%5B...nextauth%5D/route.ts#L56) | Unresolved entry POST |
 | 5 | `NEXT-HANDLER-001` | [src/app/api/pull-requests/distribution/route.ts:69](https://github.com/DiegoIpaez/pr-review-pulse/blob/133309df035d837b500baa9036f3cb9367430b14/src/app/api/pull-requests/distribution/route.ts#L69) | Unresolved result flow for GET |
@@ -197,7 +198,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/DiegoIpaez/pr-review-pulse.git

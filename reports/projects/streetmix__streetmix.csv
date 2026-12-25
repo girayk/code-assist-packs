@@ -78,7 +78,7 @@ express,EXPRESS-005,Passed,app.ts,214,
 express,EXPRESS-005,Passed,app.ts,228,
 express,EXPRESS-005,Passed,app.ts,247,
 express,EXPRESS-005,Passed,app.ts,252,
-express,EXPRESS-005,Open,app.ts,314,Unresolved argument of express#default
+express,EXPRESS-005,Open,app.ts,314,A condition decides whether express#default runs
 express,EXPRESS-005,Open,app.ts,322,Unresolved condition argument of express#default
 express,EXPRESS-005,Open,app.ts,323,Unresolved condition argument of express#default
 express,EXPRESS-005,Open,app.ts,326,Unresolved condition argument of express#default
@@ -367,7 +367,7 @@ react,REACT-018,Passed,client/src/ui/useOnClickOutside.ts,17,
 react,REACT-018,Passed,client/src/util/usePrevious.ts,5,
 react,REACT-020,Passed,client/__mocks__/react-transition-group.ts,22,
 react-dom,REACT-DOM-001,Passed,client/src/main.tsx,42,
-react-dom,REACT-DOM-003,Open,client/src/ui/FloatingPanels/FloatingPanel.tsx,142,Unresolved argument of react-dom#createPortal
+react-dom,REACT-DOM-003,Open,client/src/ui/FloatingPanels/FloatingPanel.tsx,142,A condition decides whether react-dom#createPortal runs
 react-hook-form,RHF-005,Passed,client/src/dialogs/Newsletter/NewsletterDialog.tsx,36,
 react-hook-form,RHF-006,Passed,client/src/dialogs/Newsletter/NewsletterDialog.tsx,36,
 react-hook-form,RHF-007,Passed,client/src/dialogs/Newsletter/NewsletterDialog.tsx,36,
@@ -477,14 +477,14 @@ react-hook-form,RHF-009,Passed,client/src/dialogs/Newsletter/NewsletterDialog.ts
 @reduxjs/toolkit,RTK-016,Open,client/src/store/services/api.ts,10,Cannot verify @reduxjs/toolkit/query/react#createApi baseQuery
 sequelize,SEQUELIZE-001,Passed,package.json,1,
 sequelize,SEQUELIZE-004,Not applicable,app/resources/services/integrations/helpers.ts,70,
-sequelize,SEQUELIZE-005,Open,app/db/db.ts,13,Cannot verify sequelize#Sequelize operatorsAliases
-sequelize,SEQUELIZE-005,Open,app/db/db.ts,15,Cannot verify sequelize#Sequelize operatorsAliases
+sequelize,SEQUELIZE-005,Open,app/db/db.ts,13,A condition decides whether sequelize#Sequelize runs
+sequelize,SEQUELIZE-005,Open,app/db/db.ts,15,A condition decides whether sequelize#Sequelize runs
 sequelize,SEQUELIZE-006,Passed,app/resources/v1/votes.ts,44,
 sequelize,SEQUELIZE-006,Passed,app/resources/v1/votes.ts,75,
-sequelize,SEQUELIZE-009,Open,app/db/db.ts,13,Cannot verify sequelize#Sequelize dialect
-sequelize,SEQUELIZE-009,Open,app/db/db.ts,15,Cannot verify sequelize#Sequelize dialect
-sequelize,SEQUELIZE-010,Open,app/db/db.ts,13,Cannot verify sequelize#Sequelize timezone
-sequelize,SEQUELIZE-010,Open,app/db/db.ts,15,Cannot verify sequelize#Sequelize timezone
+sequelize,SEQUELIZE-009,Open,app/db/db.ts,13,A condition decides whether sequelize#Sequelize runs
+sequelize,SEQUELIZE-009,Open,app/db/db.ts,15,A condition decides whether sequelize#Sequelize runs
+sequelize,SEQUELIZE-010,Open,app/db/db.ts,13,A condition decides whether sequelize#Sequelize runs
+sequelize,SEQUELIZE-010,Open,app/db/db.ts,15,A condition decides whether sequelize#Sequelize runs
 supertest,SUPERTEST-001,Passed,app/__tests__/api_routes.test.ts,151,
 supertest,SUPERTEST-001,Passed,app/__tests__/api_routes.test.ts,159,
 supertest,SUPERTEST-001,Passed,app/__tests__/api_routes.test.ts,168,

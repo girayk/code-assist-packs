@@ -6,8 +6,8 @@ The scan reported no problems. 55 of the 876 checks stayed open.
 |---|---|
 | Project | [sajeelhasan14/redpen_web](https://github.com/sajeelhasan14/redpen_web) |
 | Commit | [`1e7e472`](https://github.com/sajeelhasan14/redpen_web/tree/1e7e472ad61c45d9fed011562a94377ff28f2c02) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 109 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,9 +32,10 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 29 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 17 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | An export or result cannot be read | 12 | Another function builds it. |
 | The call cannot be followed | 12 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
+| A module or registration cannot be read | 12 | It is added in a way that the source does not show completely. |
 | The rendered output cannot be read | 2 | It comes from other components or from a condition. |
 | **Total** | **55** | |
 
@@ -84,19 +85,19 @@ The following table groups the open checks by the reason that Code Assist record
 | 39 | `PG-010` | [scripts/migrate.mjs:20](https://github.com/sajeelhasan14/redpen_web/blob/1e7e472ad61c45d9fed011562a94377ff28f2c02/scripts/migrate.mjs#L20) | Unresolved condition argument of pg#default.Client |
 | 40 | `PG-011` | [scripts/migrate.mjs:16](https://github.com/sajeelhasan14/redpen_web/blob/1e7e472ad61c45d9fed011562a94377ff28f2c02/scripts/migrate.mjs#L16) | Cannot verify pg#default.Client sslnegotiation |
 | 41 | `PG-019` | [lib/db.ts:22](https://github.com/sajeelhasan14/redpen_web/blob/1e7e472ad61c45d9fed011562a94377ff28f2c02/lib/db.ts#L22) | Unresolved argument of pg#Pool |
-| 42 | `PLAYWRIGHT-003` | [scripts/e2e.mjs:129](https://github.com/sajeelhasan14/redpen_web/blob/1e7e472ad61c45d9fed011562a94377ff28f2c02/scripts/e2e.mjs#L129) | Cannot verify playwright#chromium.launch.newContext.newPage visibility |
-| 43 | `PLAYWRIGHT-003` | [scripts/e2e.mjs:166](https://github.com/sajeelhasan14/redpen_web/blob/1e7e472ad61c45d9fed011562a94377ff28f2c02/scripts/e2e.mjs#L166) | Cannot verify playwright#chromium.launch.newContext.newPage visibility |
-| 44 | `PLAYWRIGHT-004` | [scripts/e2e.mjs:129](https://github.com/sajeelhasan14/redpen_web/blob/1e7e472ad61c45d9fed011562a94377ff28f2c02/scripts/e2e.mjs#L129) | Cannot verify playwright#chromium.launch.newContext.newPage state |
-| 45 | `PLAYWRIGHT-004` | [scripts/e2e.mjs:166](https://github.com/sajeelhasan14/redpen_web/blob/1e7e472ad61c45d9fed011562a94377ff28f2c02/scripts/e2e.mjs#L166) | Cannot verify playwright#chromium.launch.newContext.newPage state |
-| 46 | `PLAYWRIGHT-005` | [scripts/e2e.mjs:125](https://github.com/sajeelhasan14/redpen_web/blob/1e7e472ad61c45d9fed011562a94377ff28f2c02/scripts/e2e.mjs#L125) | Cannot verify playwright#chromium.launch.newContext.newPage waitUntil |
-| 47 | `PLAYWRIGHT-005` | [scripts/e2e.mjs:147](https://github.com/sajeelhasan14/redpen_web/blob/1e7e472ad61c45d9fed011562a94377ff28f2c02/scripts/e2e.mjs#L147) | Cannot verify playwright#chromium.launch.newContext.newPage waitUntil |
-| 48 | `PLAYWRIGHT-005` | [scripts/e2e.mjs:161](https://github.com/sajeelhasan14/redpen_web/blob/1e7e472ad61c45d9fed011562a94377ff28f2c02/scripts/e2e.mjs#L161) | Cannot verify playwright#chromium.launch.newContext.newPage waitUntil |
-| 49 | `PLAYWRIGHT-005` | [scripts/e2e.mjs:180](https://github.com/sajeelhasan14/redpen_web/blob/1e7e472ad61c45d9fed011562a94377ff28f2c02/scripts/e2e.mjs#L180) | Cannot verify playwright#chromium.launch.newContext.newPage waitUntil |
+| 42 | `PLAYWRIGHT-003` | [scripts/e2e.mjs:129](https://github.com/sajeelhasan14/redpen_web/blob/1e7e472ad61c45d9fed011562a94377ff28f2c02/scripts/e2e.mjs#L129) | A condition decides whether playwright#chromium.launch.newContext.newPage runs |
+| 43 | `PLAYWRIGHT-003` | [scripts/e2e.mjs:166](https://github.com/sajeelhasan14/redpen_web/blob/1e7e472ad61c45d9fed011562a94377ff28f2c02/scripts/e2e.mjs#L166) | A condition decides whether playwright#chromium.launch.newContext.newPage runs |
+| 44 | `PLAYWRIGHT-004` | [scripts/e2e.mjs:129](https://github.com/sajeelhasan14/redpen_web/blob/1e7e472ad61c45d9fed011562a94377ff28f2c02/scripts/e2e.mjs#L129) | A condition decides whether playwright#chromium.launch.newContext.newPage runs |
+| 45 | `PLAYWRIGHT-004` | [scripts/e2e.mjs:166](https://github.com/sajeelhasan14/redpen_web/blob/1e7e472ad61c45d9fed011562a94377ff28f2c02/scripts/e2e.mjs#L166) | A condition decides whether playwright#chromium.launch.newContext.newPage runs |
+| 46 | `PLAYWRIGHT-005` | [scripts/e2e.mjs:125](https://github.com/sajeelhasan14/redpen_web/blob/1e7e472ad61c45d9fed011562a94377ff28f2c02/scripts/e2e.mjs#L125) | A condition decides whether playwright#chromium.launch.newContext.newPage runs |
+| 47 | `PLAYWRIGHT-005` | [scripts/e2e.mjs:147](https://github.com/sajeelhasan14/redpen_web/blob/1e7e472ad61c45d9fed011562a94377ff28f2c02/scripts/e2e.mjs#L147) | A condition decides whether playwright#chromium.launch.newContext.newPage runs |
+| 48 | `PLAYWRIGHT-005` | [scripts/e2e.mjs:161](https://github.com/sajeelhasan14/redpen_web/blob/1e7e472ad61c45d9fed011562a94377ff28f2c02/scripts/e2e.mjs#L161) | A condition decides whether playwright#chromium.launch.newContext.newPage runs |
+| 49 | `PLAYWRIGHT-005` | [scripts/e2e.mjs:180](https://github.com/sajeelhasan14/redpen_web/blob/1e7e472ad61c45d9fed011562a94377ff28f2c02/scripts/e2e.mjs#L180) | A condition decides whether playwright#chromium.launch.newContext.newPage runs |
 | 50 | `PLAYWRIGHT-007` | [scripts/e2e.mjs:60](https://github.com/sajeelhasan14/redpen_web/blob/1e7e472ad61c45d9fed011562a94377ff28f2c02/scripts/e2e.mjs#L60) | Cannot verify playwright#chromium.launch devtools |
-| 51 | `PLAYWRIGHT-007` | [scripts/e2e.mjs:122](https://github.com/sajeelhasan14/redpen_web/blob/1e7e472ad61c45d9fed011562a94377ff28f2c02/scripts/e2e.mjs#L122) | Cannot verify playwright#chromium.launch devtools |
-| 52 | `PLAYWRIGHT-007` | [scripts/e2e.mjs:144](https://github.com/sajeelhasan14/redpen_web/blob/1e7e472ad61c45d9fed011562a94377ff28f2c02/scripts/e2e.mjs#L144) | Cannot verify playwright#chromium.launch devtools |
-| 53 | `PLAYWRIGHT-007` | [scripts/e2e.mjs:159](https://github.com/sajeelhasan14/redpen_web/blob/1e7e472ad61c45d9fed011562a94377ff28f2c02/scripts/e2e.mjs#L159) | Cannot verify playwright#chromium.launch devtools |
-| 54 | `PLAYWRIGHT-007` | [scripts/e2e.mjs:176](https://github.com/sajeelhasan14/redpen_web/blob/1e7e472ad61c45d9fed011562a94377ff28f2c02/scripts/e2e.mjs#L176) | Cannot verify playwright#chromium.launch devtools |
+| 51 | `PLAYWRIGHT-007` | [scripts/e2e.mjs:122](https://github.com/sajeelhasan14/redpen_web/blob/1e7e472ad61c45d9fed011562a94377ff28f2c02/scripts/e2e.mjs#L122) | A condition decides whether playwright#chromium.launch runs |
+| 52 | `PLAYWRIGHT-007` | [scripts/e2e.mjs:144](https://github.com/sajeelhasan14/redpen_web/blob/1e7e472ad61c45d9fed011562a94377ff28f2c02/scripts/e2e.mjs#L144) | A condition decides whether playwright#chromium.launch runs |
+| 53 | `PLAYWRIGHT-007` | [scripts/e2e.mjs:159](https://github.com/sajeelhasan14/redpen_web/blob/1e7e472ad61c45d9fed011562a94377ff28f2c02/scripts/e2e.mjs#L159) | A condition decides whether playwright#chromium.launch runs |
+| 54 | `PLAYWRIGHT-007` | [scripts/e2e.mjs:176](https://github.com/sajeelhasan14/redpen_web/blob/1e7e472ad61c45d9fed011562a94377ff28f2c02/scripts/e2e.mjs#L176) | A condition decides whether playwright#chromium.launch runs |
 | 55 | `RESEND-004` | [lib/email.ts:6](https://github.com/sajeelhasan14/redpen_web/blob/1e7e472ad61c45d9fed011562a94377ff28f2c02/lib/email.ts#L6) | Unresolved argument of resend#Resend |
 
 </details>
@@ -206,7 +207,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/sajeelhasan14/redpen_web.git

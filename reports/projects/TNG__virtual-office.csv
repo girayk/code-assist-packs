@@ -11,22 +11,22 @@ axios,AXIOS-006,Passed,client/src/components/Dashboard.tsx,77,
 axios,AXIOS-006,Passed,client/src/components/Login.tsx,35,
 axios,AXIOS-006,Passed,client/src/index.tsx,15,
 axios,AXIOS-007,Passed,server/generateTestData.ts,11,
-axios,AXIOS-007,Open,server/services/EventService.ts,30,"Cannot verify axios#default.post baseUrl, withXsrfToken"
-axios,AXIOS-007,Open,server/services/ZoomWebhookService.ts,49,"Cannot verify axios#default.post baseUrl, withXsrfToken"
+axios,AXIOS-007,Open,server/services/EventService.ts,30,A condition decides whether axios#default.post runs
+axios,AXIOS-007,Open,server/services/ZoomWebhookService.ts,49,A condition decides whether axios#default.post runs
 axios,AXIOS-009,Not applicable,client/src/components/AppBar.tsx,104,
 axios,AXIOS-009,Not applicable,client/src/components/Dashboard.tsx,77,
 axios,AXIOS-009,Not applicable,client/src/components/Login.tsx,35,
 axios,AXIOS-009,Not applicable,client/src/index.tsx,15,
 axios,AXIOS-010,Not applicable,server/generateTestData.ts,11,
-axios,AXIOS-010,Open,server/services/EventService.ts,30,"Cannot verify axios#default.post transitional.silentJSONParsing, transitional.forcedJSONParsing, transitional.clarifyTimeoutError, transitional.legacyInterceptorReqResOrdering, transitional.advertiseZstdAcceptEncoding, transitional.validateStatusUndefinedResolves, transitional.encodeBasicAuthUsername"
-axios,AXIOS-010,Open,server/services/ZoomWebhookService.ts,49,"Cannot verify axios#default.post transitional.silentJSONParsing, transitional.forcedJSONParsing, transitional.clarifyTimeoutError, transitional.legacyInterceptorReqResOrdering, transitional.advertiseZstdAcceptEncoding, transitional.validateStatusUndefinedResolves, transitional.encodeBasicAuthUsername"
+axios,AXIOS-010,Open,server/services/EventService.ts,30,A condition decides whether axios#default.post runs
+axios,AXIOS-010,Open,server/services/ZoomWebhookService.ts,49,A condition decides whether axios#default.post runs
 axios,AXIOS-012,Not applicable,client/src/components/AppBar.tsx,104,
 axios,AXIOS-012,Not applicable,client/src/components/Dashboard.tsx,77,
 axios,AXIOS-012,Not applicable,client/src/components/Login.tsx,35,
 axios,AXIOS-012,Not applicable,client/src/index.tsx,15,
 axios,AXIOS-013,Not applicable,server/generateTestData.ts,11,
-axios,AXIOS-013,Open,server/services/EventService.ts,30,Cannot verify axios#default.post validateStatus
-axios,AXIOS-013,Open,server/services/ZoomWebhookService.ts,49,Cannot verify axios#default.post validateStatus
+axios,AXIOS-013,Open,server/services/EventService.ts,30,A condition decides whether axios#default.post runs
+axios,AXIOS-013,Open,server/services/ZoomWebhookService.ts,49,A condition decides whether axios#default.post runs
 cookie-parser,COOKIE-PARSER-003,Passed,server/package.json,1,
 cors,CORS-001,Passed,server/package.json,1,
 cors,CORS-002,Not applicable,server/express/ExpressApp.ts,27,
@@ -67,15 +67,15 @@ express,EXPRESS-022,Not applicable,server/express/routes/AuthRoute.ts,94,
 express,EXPRESS-022,Not applicable,server/express/routes/MonitoringRoute.ts,11,
 express,EXPRESS-022,Not applicable,server/express/routes/ZoomUsWebHookRoute.ts,45,
 passport,PASSPORT-001,Passed,server/package.json,1,
-passport,PASSPORT-002,Open,server/express/middleware/ensureLoggedIn.ts,37,Unresolved argument of passport#default.authenticate
+passport,PASSPORT-002,Open,server/express/middleware/ensureLoggedIn.ts,37,A condition decides whether passport#default.authenticate runs
 passport,PASSPORT-002,Passed,server/express/routes/AuthRoute.ts,74,
 passport,PASSPORT-002,Passed,server/express/routes/AuthRoute.ts,77,
-passport,PASSPORT-003,Open,server/express/routes/AuthRoute.ts,44,Unresolved argument of passport#default.use
-passport,PASSPORT-003,Open,server/express/routes/AuthRoute.ts,60,Unresolved argument of passport#default.use
-passport,PASSPORT-004,Open,server/express/middleware/ensureLoggedIn.ts,37,"Cannot verify passport#default.authenticate session, keepSessionInfo, failWithError, authInfo"
+passport,PASSPORT-003,Open,server/express/routes/AuthRoute.ts,44,A condition decides whether passport#default.use runs
+passport,PASSPORT-003,Open,server/express/routes/AuthRoute.ts,60,A condition decides whether passport#default.use runs
+passport,PASSPORT-004,Open,server/express/middleware/ensureLoggedIn.ts,37,A condition decides whether passport#default.authenticate runs
 passport,PASSPORT-004,Passed,server/express/routes/AuthRoute.ts,74,
 passport,PASSPORT-004,Open,server/express/routes/AuthRoute.ts,77,"Cannot verify passport#default.authenticate session, keepSessionInfo, failWithError, authInfo"
-passport,PASSPORT-005,Open,server/express/middleware/ensureLoggedIn.ts,37,"Cannot verify passport#default.authenticate successRedirect, failureRedirect"
+passport,PASSPORT-005,Open,server/express/middleware/ensureLoggedIn.ts,37,A condition decides whether passport#default.authenticate runs
 passport,PASSPORT-005,Passed,server/express/routes/AuthRoute.ts,74,
 passport,PASSPORT-005,Open,server/express/routes/AuthRoute.ts,77,"Cannot verify passport#default.authenticate successRedirect, failureRedirect"
 passport,PASSPORT-006,Passed,server/express/ExpressApp.ts,29,
@@ -108,8 +108,8 @@ react-dom,REACT-DOM-001,Not applicable,client/src/index.tsx,17,
 socket.io,SOCKETIO-001,Open,server/express/WebSocketController.ts,28,Unresolved argument of socket.io#Server
 socket.io,SOCKETIO-001,Open,server/express/WebSocketController.ts,31,Unresolved argument of socket.io#Server
 socket.io,SOCKETIO-001,Open,server/express/WebSocketController.ts,34,Unresolved argument of socket.io#Server
-socket.io,SOCKETIO-001,Open,server/express/WebSocketController.ts,51,Unresolved argument of socket.io#Server
-socket.io,SOCKETIO-001,Open,server/express/WebSocketController.ts,61,Unresolved argument of socket.io#Server
+socket.io,SOCKETIO-001,Open,server/express/WebSocketController.ts,51,A condition decides whether socket.io#Server runs
+socket.io,SOCKETIO-001,Open,server/express/WebSocketController.ts,61,A condition decides whether socket.io#Server runs
 socket.io,SOCKETIO-004,Open,server/express/WebSocketController.ts,39,Unresolved argument of socket.io#Server
 socket.io,SOCKETIO-010,Passed,server/package.json,1,
 supertest,SUPERTEST-001,Passed,server/express/routes/AdminRoute.integration.spec.ts,38,
@@ -172,6 +172,6 @@ vite,VITE-005,Passed,client/package.json,1,
 @vitejs/plugin-react,VITE-REACT-002,Passed,client/vite.config.js,5,
 @vitejs/plugin-react,VITE-REACT-003,Passed,client/vite.config.js,5,
 @vitejs/plugin-react,VITE-REACT-004,Passed,client/vite.config.js,5,
-@vitejs/plugin-react,VITE-REACT-005,Passed,client/vite.config.js,5,
+@vitejs/plugin-react,VITE-REACT-005,Not applicable,client/vite.config.js,5,
 @vitejs/plugin-react,VITE-REACT-006,Passed,client/vite.config.js,5,
 @vitejs/plugin-react,VITE-REACT-007,Not applicable,client/vite.config.js,5,

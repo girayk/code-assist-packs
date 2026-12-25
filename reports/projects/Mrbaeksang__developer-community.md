@@ -6,8 +6,8 @@ The scan reported no problems. 171 of the 2,686 checks stayed open.
 |---|---|
 | Project | [Mrbaeksang/developer-community](https://github.com/Mrbaeksang/developer-community) |
 | Commit | [`58eee90`](https://github.com/Mrbaeksang/developer-community/tree/58eee90e7108db92c6c6fdcb6889e77db366ad73) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 237 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -33,7 +33,8 @@ The following table groups the open checks by the reason that Code Assist record
 | Cause | Checks | Explanation |
 |---|---:|---|
 | An export or result cannot be read | 121 | Another function builds it. |
-| A value cannot be read with certainty | 48 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 42 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 6 | It is added in a way that the source does not show completely. |
 | The rendered output cannot be read | 2 | It comes from other components or from a condition. |
 | **Total** | **171** | |
 
@@ -42,15 +43,15 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `DATEFNS-009` | [src/lib/utils/format.ts:8](https://github.com/Mrbaeksang/developer-community/blob/58eee90e7108db92c6c6fdcb6889e77db366ad73/src/lib/utils/format.ts#L8) | Unresolved argument of date-fns#parseISO |
-| 2 | `DATEFNS-009` | [src/lib/utils/format.ts:16](https://github.com/Mrbaeksang/developer-community/blob/58eee90e7108db92c6c6fdcb6889e77db366ad73/src/lib/utils/format.ts#L16) | Unresolved argument of date-fns#parseISO |
-| 3 | `DATEFNS-009` | [src/lib/utils/format.ts:24](https://github.com/Mrbaeksang/developer-community/blob/58eee90e7108db92c6c6fdcb6889e77db366ad73/src/lib/utils/format.ts#L24) | Unresolved argument of date-fns#parseISO |
+| 1 | `DATEFNS-009` | [src/lib/utils/format.ts:8](https://github.com/Mrbaeksang/developer-community/blob/58eee90e7108db92c6c6fdcb6889e77db366ad73/src/lib/utils/format.ts#L8) | A condition decides whether date-fns#parseISO runs |
+| 2 | `DATEFNS-009` | [src/lib/utils/format.ts:16](https://github.com/Mrbaeksang/developer-community/blob/58eee90e7108db92c6c6fdcb6889e77db366ad73/src/lib/utils/format.ts#L16) | A condition decides whether date-fns#parseISO runs |
+| 3 | `DATEFNS-009` | [src/lib/utils/format.ts:24](https://github.com/Mrbaeksang/developer-community/blob/58eee90e7108db92c6c6fdcb6889e77db366ad73/src/lib/utils/format.ts#L24) | A condition decides whether date-fns#parseISO runs |
 | 4 | `DATEFNS-015` | [src/app/communities/\[id\]/posts/\[postId\]/page.tsx:228](https://github.com/Mrbaeksang/developer-community/blob/58eee90e7108db92c6c6fdcb6889e77db366ad73/src/app/communities/%5Bid%5D/posts/%5BpostId%5D/page.tsx#L228) | Unresolved argument of date-fns#formatDistanceToNow |
 | 5 | `DATEFNS-015` | [src/app/communities/\[id\]/posts/\[postId\]/page.tsx:315](https://github.com/Mrbaeksang/developer-community/blob/58eee90e7108db92c6c6fdcb6889e77db366ad73/src/app/communities/%5Bid%5D/posts/%5BpostId%5D/page.tsx#L315) | Unresolved argument of date-fns#formatDistanceToNow |
-| 6 | `DATEFNS-015` | [src/app/free-board/\[id\]/FreePostDetail.tsx:189](https://github.com/Mrbaeksang/developer-community/blob/58eee90e7108db92c6c6fdcb6889e77db366ad73/src/app/free-board/%5Bid%5D/FreePostDetail.tsx#L189) | Unresolved argument of date-fns#formatDistanceToNow |
-| 7 | `DATEFNS-015` | [src/app/free-board/\[id\]/FreePostDetail.tsx:336](https://github.com/Mrbaeksang/developer-community/blob/58eee90e7108db92c6c6fdcb6889e77db366ad73/src/app/free-board/%5Bid%5D/FreePostDetail.tsx#L336) | Unresolved argument of date-fns#formatDistanceToNow |
+| 6 | `DATEFNS-015` | [src/app/free-board/\[id\]/FreePostDetail.tsx:189](https://github.com/Mrbaeksang/developer-community/blob/58eee90e7108db92c6c6fdcb6889e77db366ad73/src/app/free-board/%5Bid%5D/FreePostDetail.tsx#L189) | A condition decides whether date-fns#formatDistanceToNow runs |
+| 7 | `DATEFNS-015` | [src/app/free-board/\[id\]/FreePostDetail.tsx:336](https://github.com/Mrbaeksang/developer-community/blob/58eee90e7108db92c6c6fdcb6889e77db366ad73/src/app/free-board/%5Bid%5D/FreePostDetail.tsx#L336) | A condition decides whether date-fns#formatDistanceToNow runs |
 | 8 | `DATEFNS-015` | [src/components/community/CommunityPostList.tsx:90](https://github.com/Mrbaeksang/developer-community/blob/58eee90e7108db92c6c6fdcb6889e77db366ad73/src/components/community/CommunityPostList.tsx#L90) | Unresolved argument of date-fns#formatDistanceToNow |
-| 9 | `DATEFNS-015` | [src/components/free-board/FreePostCard.tsx:49](https://github.com/Mrbaeksang/developer-community/blob/58eee90e7108db92c6c6fdcb6889e77db366ad73/src/components/free-board/FreePostCard.tsx#L49) | Unresolved argument of date-fns#formatDistanceToNow |
+| 9 | `DATEFNS-015` | [src/components/free-board/FreePostCard.tsx:49](https://github.com/Mrbaeksang/developer-community/blob/58eee90e7108db92c6c6fdcb6889e77db366ad73/src/components/free-board/FreePostCard.tsx#L49) | A condition decides whether date-fns#formatDistanceToNow runs |
 | 10 | `NEXT-FETCH-001` | [src/app/posts/category/\[category\]/page.tsx:1](https://github.com/Mrbaeksang/developer-community/blob/58eee90e7108db92c6c6fdcb6889e77db366ad73/src/app/posts/category/%5Bcategory%5D/page.tsx#L1) | Unresolved nested view calls |
 | 11 | `NEXT-HANDLER-001` | [src/app/api/admin/activities/route.ts:6](https://github.com/Mrbaeksang/developer-community/blob/58eee90e7108db92c6c6fdcb6889e77db366ad73/src/app/api/admin/activities/route.ts#L6) | Unresolved result flow for GET |
 | 12 | `NEXT-HANDLER-001` | [src/app/api/admin/board-types/\[boardType\]/test-data/route.ts:196](https://github.com/Mrbaeksang/developer-community/blob/58eee90e7108db92c6c6fdcb6889e77db366ad73/src/app/api/admin/board-types/%5BboardType%5D/test-data/route.ts#L196) | Unresolved result flow for POST |
@@ -314,7 +315,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Mrbaeksang/developer-community.git

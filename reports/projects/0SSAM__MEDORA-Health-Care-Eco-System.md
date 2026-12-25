@@ -1,12 +1,12 @@
 # 0SSAM/MEDORA-Health-Care-Eco-System
 
-The scan reported 3 warnings. Nobody has reviewed the warnings yet.
+The scan reported no problems. 357 of the 4,949 checks stayed open.
 
 | | |
 |---|---|
 | Project | [0SSAM/MEDORA-Health-Care-Eco-System](https://github.com/0SSAM/MEDORA-Health-Care-Eco-System), "MEDORA — 100% free & open-source integrated healthcare platform (CRM, ERP, HR, POS, pharmacy, insurance, medical contracts, delivery, AI). مجاني بالكامل ومفتوح المصدر منصة تطبيقات التكامل والأتمتة للع" |
 | Commit | [`fab580d`](https://github.com/0SSAM/MEDORA-Health-Care-Eco-System/tree/fab580dc27825f4158fa59c9f59f54084f1facf5) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
 | Test date | 2026-12-24 |
 | Source files | 649 JavaScript and TypeScript files, not counting type declarations |
 
@@ -16,32 +16,15 @@ Code Assist made 4,949 checks. A check is one rule applied to one place in the c
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 3 | Code Assist found that the code breaks the rule |
-| Passed | 4,581 | The code follows the rule |
-| Open | 355 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 10 | The rule does not concern this place or the installed version |
+| Failed | 0 | Code Assist found that the code breaks the rule |
+| Passed | 4,580 | The code follows the rule |
+| Open | 357 | The source does not show enough to decide, so nothing is reported |
+| Not applicable | 12 | The rule does not concern this place or the installed version |
 | **Total** | **4,949** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
 Every check is listed in [0SSAM__MEDORA-Health-Care-Eco-System.csv.gz](0SSAM__MEDORA-Health-Care-Eco-System.csv.gz). Some rows look the same, because a rule can make several checks on one line, for example one per argument.
-
-## Findings
-
-### 1. Warning: `MYSQL2-004`, 3 places
-
-| | |
-|---|---|
-| Rule | `MYSQL2-004` ([source](https://github.com/sidorares/node-mysql2/blob/be78792dd66536256d6eaf40c95cea1a6845d4ff/lib/promise/connection.js#L31)) |
-| Severity | Warning |
-| Library | `mysql2` 3.24.4 |
-| Review | Not reviewed |
-
-**Problem.** mysql2/promise query() and execute() send the SQL text verbatim, so interpolating runtime values bypasses placeholder binding.
-
-**Fix.** Bind values with placeholders: await conn.execute('SELECT * FROM t WHERE id = ?', [id]), or escape identifiers with escapeId().
-
-**Locations.** Withheld, because this kind of warning can point to a security weakness. It does not prove one.
 
 ## Open checks
 
@@ -49,10 +32,11 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 355 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| **Total** | **355** | |
+| A module or registration cannot be read | 244 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 113 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| **Total** | **357** | |
 
-To see all 355 open checks, filter [0SSAM__MEDORA-Health-Care-Eco-System.csv.gz](0SSAM__MEDORA-Health-Care-Eco-System.csv.gz) by the outcome `Open`.
+To see all 357 open checks, filter [0SSAM__MEDORA-Health-Care-Eco-System.csv.gz](0SSAM__MEDORA-Health-Care-Eco-System.csv.gz) by the outcome `Open`.
 
 ## Results by library
 
@@ -64,10 +48,10 @@ The following table lists the libraries in this project that have a rule pack.
 | `zod` | 4.6.5 | 0 | 1,605 | 0 | 0 |
 | `drizzle-orm` | 0.45.3 | 0 | 433 | 16 | 3 |
 | `react` | 19.3.0 | 0 | 294 | 0 | 0 |
-| `mysql2` | 3.24.4 | 3 | 125 | 62 | 0 |
+| `mysql2` | 3.24.4 | 0 | 126 | 64 | 0 |
 | `vitest` | 5.0.1 | 0 | 72 | 0 | 0 |
 | `express` | 5.2.1 | 0 | 20 | 14 | 3 |
-| `@vitejs/plugin-react` | 6.1.1 | 0 | 11 | 0 | 2 |
+| `@vitejs/plugin-react` | 6.1.1 | 0 | 9 | 0 | 4 |
 | `@aws-sdk/client-s3` | 3.1137.0 | 0 | 2 | 4 | 1 |
 | `@tanstack/react-query` | 5.103.2 | 0 | 3 | 0 | 0 |
 | `axios` | 1.20.0 | 0 | 2 | 0 | 1 |
@@ -77,7 +61,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `react-dom` | 19.3.0 | 0 | 1 | 0 | 0 |
 | `vite` | 8.3.0 | 0 | 1 | 0 | 0 |
 | `tailwindcss` | 4.3.3 | 0 | 0 | 0 | 0 |
-| **Total** | | **3** | **4,581** | **355** | **10** |
+| **Total** | | **0** | **4,580** | **357** | **12** |
 
 <details>
 <summary>Results by rule (72 rules)</summary>
@@ -116,7 +100,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`MYSQL2-001`](https://github.com/sidorares/node-mysql2/blob/be78792dd66536256d6eaf40c95cea1a6845d4ff/package.json#L56-L58) | 0 | 1 | 0 | 0 |
 | [`MYSQL2-002`](https://github.com/sidorares/node-mysql2/blob/be78792dd66536256d6eaf40c95cea1a6845d4ff/lib/connection_config.js#L204-L212) | 0 | 4 | 22 | 0 |
 | [`MYSQL2-003`](https://github.com/sidorares/node-mysql2/blob/be78792dd66536256d6eaf40c95cea1a6845d4ff/lib/connection_config.js#L239-L242) | 0 | 3 | 23 | 0 |
-| [`MYSQL2-004`](https://github.com/sidorares/node-mysql2/blob/be78792dd66536256d6eaf40c95cea1a6845d4ff/lib/promise/connection.js#L31) | 3 | 33 | 17 | 0 |
+| [`MYSQL2-004`](https://github.com/sidorares/node-mysql2/blob/be78792dd66536256d6eaf40c95cea1a6845d4ff/lib/promise/connection.js#L31) | 0 | 34 | 19 | 0 |
 | [`MYSQL2-006`](https://github.com/sidorares/node-mysql2/blob/be78792dd66536256d6eaf40c95cea1a6845d4ff/lib/promise/connection.js#L31) | 0 | 84 | 0 | 0 |
 | [`REACT-005`](https://github.com/reactjs/react.dev/blob/3d9862bce9612a3aefb110d6e1f623e907e8bce2/src/content/reference/react/useContext.md#L35-L41) | 0 | 10 | 0 | 0 |
 | [`REACT-007`](https://github.com/reactjs/react.dev/blob/3d9862bce9612a3aefb110d6e1f623e907e8bce2/src/content/reference/react/lazy.md#L33-L39) | 0 | 36 | 0 | 0 |
@@ -141,7 +125,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`VITE-REACT-002`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L117-L119) | 0 | 2 | 0 | 0 |
 | [`VITE-REACT-003`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L500-L501) | 0 | 2 | 0 | 0 |
 | [`VITE-REACT-004`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L233-L234) | 0 | 2 | 0 | 0 |
-| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 2 | 0 | 0 |
+| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 0 | 0 | 2 |
 | [`VITE-REACT-006`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L353-L361) | 0 | 2 | 0 | 0 |
 | [`VITE-REACT-007`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L118-L146) | 0 | 0 | 0 | 2 |
 | [`VITEST-001`](https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/packages/spy/src/index.ts#L382-L394) | 0 | 1 | 0 | 0 |
@@ -174,7 +158,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/0SSAM/MEDORA-Health-Care-Eco-System.git

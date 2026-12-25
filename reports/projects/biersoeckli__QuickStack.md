@@ -1,13 +1,13 @@
 # biersoeckli/QuickStack
 
-The scan reported 125 warnings. Nobody has reviewed the warnings yet.
+The scan reported no problems. 91 of the 5,630 checks stayed open.
 
 | | |
 |---|---|
 | Project | [biersoeckli/QuickStack](https://github.com/biersoeckli/QuickStack) |
 | Commit | [`2ef38ef`](https://github.com/biersoeckli/QuickStack/tree/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 870 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -16,88 +16,15 @@ Code Assist made 5,630 checks. A check is one rule applied to one place in the c
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 125 | Code Assist found that the code breaks the rule |
+| Failed | 0 | Code Assist found that the code breaks the rule |
 | Passed | 2,526 | The code follows the rule |
-| Open | 119 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 2,860 | The rule does not concern this place or the installed version |
+| Open | 91 | The source does not show enough to decide, so nothing is reported |
+| Not applicable | 3,013 | The rule does not concern this place or the installed version |
 | **Total** | **5,630** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
 Every check is listed in [biersoeckli__QuickStack.csv.gz](biersoeckli__QuickStack.csv.gz). Some rows look the same, because a rule can make several checks on one line, for example one per argument.
-
-## Findings
-
-### 1. Warning: `NEXT-REVALIDATE-001`, 125 places
-
-| | |
-|---|---|
-| Rule | `NEXT-REVALIDATE-001` ([source](https://github.com/vercel/next.js/blob/v16.5.2/packages/next/src/server/web/spec-extension/revalidate.ts#L41-L45)) |
-| Severity | Warning |
-| Library | `next` 15.5.31 |
-| Review | Not reviewed |
-
-**Problem.** revalidateTag requires a cacheLife profile as its second argument in Next.js 16; the single-argument form is deprecated and produces a TypeScript error.
-
-**Fix.** Pass a profile, for example revalidateTag('posts', 'max'), or call updateTag(tag) inside a Server Action when the write must be visible immediately.
-
-<details>
-<summary>The first 50 of 125 places</summary>
-
-- [src/app/settings/actions.ts:188](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/app/settings/actions.ts#L188)
-- [src/server/services/agent-domain.service.ts:45](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/server/services/agent-domain.service.ts#L45)
-- [src/server/services/agent-domain.service.ts:46](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/server/services/agent-domain.service.ts#L46)
-- [src/server/services/agent-environment-variable.service.ts:41](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/server/services/agent-environment-variable.service.ts#L41)
-- [src/server/services/agent-environment-variable.service.ts:42](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/server/services/agent-environment-variable.service.ts#L42)
-- [src/server/services/agent-environment-variable.service.ts:64](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/server/services/agent-environment-variable.service.ts#L64)
-- [src/server/services/agent-environment-variable.service.ts:65](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/server/services/agent-environment-variable.service.ts#L65)
-- [src/server/services/agent-file-mount.service.ts:45](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/server/services/agent-file-mount.service.ts#L45)
-- [src/server/services/agent-network-policy.service.ts:33](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/server/services/agent-network-policy.service.ts#L33)
-- [src/server/services/agent-network-policy.service.ts:34](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/server/services/agent-network-policy.service.ts#L34)
-- [src/server/services/agent-network-policy.service.ts:40](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/server/services/agent-network-policy.service.ts#L40)
-- [src/server/services/agent-network-policy.service.ts:41](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/server/services/agent-network-policy.service.ts#L41)
-- [src/server/services/agent-network-policy.service.ts:60](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/server/services/agent-network-policy.service.ts#L60)
-- [src/server/services/agent-network-policy.service.ts:61](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/server/services/agent-network-policy.service.ts#L61)
-- [src/server/services/agent-network-policy.service.ts:218](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/server/services/agent-network-policy.service.ts#L218)
-- [src/server/services/agent-network-policy.service.ts:219](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/server/services/agent-network-policy.service.ts#L219)
-- [src/server/services/agent-network-policy.service.ts:250](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/server/services/agent-network-policy.service.ts#L250)
-- [src/server/services/agent-network-policy.service.ts:251](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/server/services/agent-network-policy.service.ts#L251)
-- [src/server/services/agent-runtime.service.ts:344](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/server/services/agent-runtime.service.ts#L344)
-- [src/server/services/agent-runtime.service.ts:345](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/server/services/agent-runtime.service.ts#L345)
-- [src/server/services/agent-runtime.service.ts:349](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/server/services/agent-runtime.service.ts#L349)
-- [src/server/services/agent-runtime.service.ts:350](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/server/services/agent-runtime.service.ts#L350)
-- [src/server/services/agent-runtime.service.ts:404](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/server/services/agent-runtime.service.ts#L404)
-- [src/server/services/agent-runtime.service.ts:405](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/server/services/agent-runtime.service.ts#L405)
-- [src/server/services/agent-runtime.service.ts:409](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/server/services/agent-runtime.service.ts#L409)
-- [src/server/services/agent-runtime.service.ts:410](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/server/services/agent-runtime.service.ts#L410)
-- [src/server/services/agent-runtime.service.ts:429](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/server/services/agent-runtime.service.ts#L429)
-- [src/server/services/agent-runtime.service.ts:430](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/server/services/agent-runtime.service.ts#L430)
-- [src/server/services/agent-runtime.service.ts:457](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/server/services/agent-runtime.service.ts#L457)
-- [src/server/services/agent-runtime.service.ts:458](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/server/services/agent-runtime.service.ts#L458)
-- [src/server/services/agent-runtime.service.ts:707](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/server/services/agent-runtime.service.ts#L707)
-- [src/server/services/agent-runtime.service.ts:708](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/server/services/agent-runtime.service.ts#L708)
-- [src/server/services/agent-runtime.service.ts:752](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/server/services/agent-runtime.service.ts#L752)
-- [src/server/services/agent-runtime.service.ts:753](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/server/services/agent-runtime.service.ts#L753)
-- [src/server/services/agent-runtime.service.ts:843](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/server/services/agent-runtime.service.ts#L843)
-- [src/server/services/agent-runtime.service.ts:844](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/server/services/agent-runtime.service.ts#L844)
-- [src/server/services/agent-template.service.ts:118](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/server/services/agent-template.service.ts#L118)
-- [src/server/services/agent-template.service.ts:119](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/server/services/agent-template.service.ts#L119)
-- [src/server/services/agent-volume.service.ts:117](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/server/services/agent-volume.service.ts#L117)
-- [src/server/services/agent.service.ts:230](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/server/services/agent.service.ts#L230)
-- [src/server/services/agent.service.ts:231](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/server/services/agent.service.ts#L231)
-- [src/server/services/agent.service.ts:453](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/server/services/agent.service.ts#L453)
-- [src/server/services/agent.service.ts:454](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/server/services/agent.service.ts#L454)
-- [src/server/services/agent.service.ts:559](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/server/services/agent.service.ts#L559)
-- [src/server/services/agent.service.ts:560](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/server/services/agent.service.ts#L560)
-- [src/server/services/agent.service.ts:561](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/server/services/agent.service.ts#L561)
-- [src/server/services/app-network-policy.service.ts:29](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/server/services/app-network-policy.service.ts#L29)
-- [src/server/services/app-network-policy.service.ts:30](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/server/services/app-network-policy.service.ts#L30)
-- [src/server/services/app-network-policy.service.ts:47](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/server/services/app-network-policy.service.ts#L47)
-- [src/server/services/app-network-policy.service.ts:48](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/server/services/app-network-policy.service.ts#L48)
-
-The list of checks contains all of them.
-
-</details>
 
 ## Open checks
 
@@ -105,13 +32,14 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 86 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 47 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | An export or result cannot be read | 17 | Another function builds it. |
 | The rendered output cannot be read | 16 | It comes from other components or from a condition. |
-| **Total** | **119** | |
+| A module or registration cannot be read | 11 | It is added in a way that the source does not show completely. |
+| **Total** | **91** | |
 
 <details>
-<summary>All 119 open checks</summary>
+<summary>All 91 open checks</summary>
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
@@ -119,11 +47,11 @@ The following table groups the open checks by the reason that Code Assist record
 | 2 | `AWS-S3-004` | [src/server/services/aws-s3.service.ts:35](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/server/services/aws-s3.service.ts#L35) | Cannot verify @aws-sdk/client-s3#ListObjectsV2Command Bucket |
 | 3 | `AWS-S3-004` | [src/server/services/aws-s3.service.ts:48](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/server/services/aws-s3.service.ts#L48) | Cannot verify @aws-sdk/client-s3#DeleteObjectCommand Bucket |
 | 4 | `AWS-S3-004` | [src/server/services/aws-s3.service.ts:57](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/server/services/aws-s3.service.ts#L57) | Cannot verify @aws-sdk/client-s3#GetObjectCommand Bucket |
-| 5 | `AWS-S3-004` | [src/server/services/aws-s3.service.ts:108](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/server/services/aws-s3.service.ts#L108) | Cannot verify @aws-sdk/client-s3#PutObjectCommand Bucket |
+| 5 | `AWS-S3-004` | [src/server/services/aws-s3.service.ts:108](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/server/services/aws-s3.service.ts#L108) | A condition decides whether @aws-sdk/client-s3#PutObjectCommand runs |
 | 6 | `AWS-S3-005` | [src/server/services/aws-s3.service.ts:48](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/server/services/aws-s3.service.ts#L48) | Cannot verify @aws-sdk/client-s3#DeleteObjectCommand Key |
 | 7 | `AWS-S3-005` | [src/server/services/aws-s3.service.ts:57](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/server/services/aws-s3.service.ts#L57) | Cannot verify @aws-sdk/client-s3#GetObjectCommand Key |
-| 8 | `AWS-S3-005` | [src/server/services/aws-s3.service.ts:108](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/server/services/aws-s3.service.ts#L108) | Cannot verify @aws-sdk/client-s3#PutObjectCommand Key |
-| 9 | `DATEFNS-008` | [src/app/settings/account/api-keys/create-api-key-dialog.tsx:72](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/app/settings/account/api-keys/create-api-key-dialog.tsx#L72) | Unresolved argument of date-fns#format |
+| 8 | `AWS-S3-005` | [src/server/services/aws-s3.service.ts:108](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/server/services/aws-s3.service.ts#L108) | A condition decides whether @aws-sdk/client-s3#PutObjectCommand runs |
+| 9 | `DATEFNS-008` | [src/app/settings/account/api-keys/create-api-key-dialog.tsx:72](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/app/settings/account/api-keys/create-api-key-dialog.tsx#L72) | A condition decides whether date-fns#format runs |
 | 10 | `NEXT-FETCH-001` | [src/app/auth/page.tsx:1](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/app/auth/page.tsx#L1) | Unresolved nested view calls |
 | 11 | `NEXT-FETCH-001` | [src/app/layout.tsx:1](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/app/layout.tsx#L1) | Unresolved nested view calls |
 | 12 | `NEXT-FETCH-001` | [src/app/settings/access/sso-providers/page.tsx:1](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/app/settings/access/sso-providers/page.tsx#L1) | Unresolved nested view calls |
@@ -171,69 +99,41 @@ The following table groups the open checks by the reason that Code Assist record
 | 54 | `NEXT-LINK-001` | [src/components/custom/settings-navigation-content.tsx:89](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/components/custom/settings-navigation-content.tsx#L89) | Cannot verify next/link#default href, as |
 | 55 | `NEXT-LINK-001` | [src/components/custom/text-link.tsx:6](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/components/custom/text-link.tsx#L6) | Cannot verify next/link#default href, as |
 | 56 | `NEXT-LINK-001` | [src/components/custom/workload-builds-table.tsx:96](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/components/custom/workload-builds-table.tsx#L96) | Cannot verify next/link#default href, as |
-| 57 | `NEXT-REVALIDATE-001` | [src/server/services/agent-domain.service.ts:65](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/server/services/agent-domain.service.ts#L65) | Unresolved argument of next/cache#revalidateTag |
-| 58 | `NEXT-REVALIDATE-001` | [src/server/services/agent-domain.service.ts:66](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/server/services/agent-domain.service.ts#L66) | Unresolved argument of next/cache#revalidateTag |
-| 59 | `NEXT-REVALIDATE-001` | [src/server/services/agent-file-mount.service.ts:46](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/server/services/agent-file-mount.service.ts#L46) | Unresolved argument of next/cache#revalidateTag |
-| 60 | `NEXT-REVALIDATE-001` | [src/server/services/agent-file-mount.service.ts:66](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/server/services/agent-file-mount.service.ts#L66) | Unresolved argument of next/cache#revalidateTag |
-| 61 | `NEXT-REVALIDATE-001` | [src/server/services/agent-file-mount.service.ts:67](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/server/services/agent-file-mount.service.ts#L67) | Unresolved argument of next/cache#revalidateTag |
-| 62 | `NEXT-REVALIDATE-001` | [src/server/services/agent-runtime.service.ts:683](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/server/services/agent-runtime.service.ts#L683) | Unresolved argument of next/cache#revalidateTag |
-| 63 | `NEXT-REVALIDATE-001` | [src/server/services/agent-runtime.service.ts:684](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/server/services/agent-runtime.service.ts#L684) | Unresolved argument of next/cache#revalidateTag |
-| 64 | `NEXT-REVALIDATE-001` | [src/server/services/agent-runtime.service.ts:731](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/server/services/agent-runtime.service.ts#L731) | Unresolved argument of next/cache#revalidateTag |
-| 65 | `NEXT-REVALIDATE-001` | [src/server/services/agent-runtime.service.ts:732](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/server/services/agent-runtime.service.ts#L732) | Unresolved argument of next/cache#revalidateTag |
-| 66 | `NEXT-REVALIDATE-001` | [src/server/services/agent-volume.service.ts:118](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/server/services/agent-volume.service.ts#L118) | Unresolved argument of next/cache#revalidateTag |
-| 67 | `NEXT-REVALIDATE-001` | [src/server/services/agent-volume.service.ts:141](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/server/services/agent-volume.service.ts#L141) | Unresolved argument of next/cache#revalidateTag |
-| 68 | `NEXT-REVALIDATE-001` | [src/server/services/agent-volume.service.ts:142](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/server/services/agent-volume.service.ts#L142) | Unresolved argument of next/cache#revalidateTag |
-| 69 | `NEXT-REVALIDATE-001` | [src/server/services/agent.service.ts:271](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/server/services/agent.service.ts#L271) | Unresolved argument of next/cache#revalidateTag |
-| 70 | `NEXT-REVALIDATE-001` | [src/server/services/agent.service.ts:272](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/server/services/agent.service.ts#L272) | Unresolved argument of next/cache#revalidateTag |
-| 71 | `NEXT-REVALIDATE-001` | [src/server/services/app-network-policy.service.ts:36](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/server/services/app-network-policy.service.ts#L36) | Unresolved argument of next/cache#revalidateTag |
-| 72 | `NEXT-REVALIDATE-001` | [src/server/services/app-network-policy.service.ts:37](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/server/services/app-network-policy.service.ts#L37) | Unresolved argument of next/cache#revalidateTag |
-| 73 | `NEXT-REVALIDATE-001` | [src/server/services/app-network-policy.service.ts:39](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/server/services/app-network-policy.service.ts#L39) | Unresolved argument of next/cache#revalidateTag |
-| 74 | `NEXT-REVALIDATE-001` | [src/server/services/app-network-policy.service.ts:40](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/server/services/app-network-policy.service.ts#L40) | Unresolved argument of next/cache#revalidateTag |
-| 75 | `NEXT-REVALIDATE-001` | [src/server/services/app.service.ts:413](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/server/services/app.service.ts#L413) | Unresolved argument of next/cache#revalidateTag |
-| 76 | `NEXT-REVALIDATE-001` | [src/server/services/app.service.ts:414](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/server/services/app.service.ts#L414) | Unresolved argument of next/cache#revalidateTag |
-| 77 | `NEXT-REVALIDATE-001` | [src/server/services/app.service.ts:548](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/server/services/app.service.ts#L548) | Unresolved argument of next/cache#revalidateTag |
-| 78 | `NEXT-REVALIDATE-001` | [src/server/services/app.service.ts:549](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/server/services/app.service.ts#L549) | Unresolved argument of next/cache#revalidateTag |
-| 79 | `NEXT-REVALIDATE-001` | [src/server/services/app.service.ts:633](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/server/services/app.service.ts#L633) | Unresolved argument of next/cache#revalidateTag |
-| 80 | `NEXT-REVALIDATE-001` | [src/server/services/app.service.ts:634](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/server/services/app.service.ts#L634) | Unresolved argument of next/cache#revalidateTag |
-| 81 | `NEXT-REVALIDATE-001` | [src/server/services/app.service.ts:692](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/server/services/app.service.ts#L692) | Unresolved argument of next/cache#revalidateTag |
-| 82 | `NEXT-REVALIDATE-001` | [src/server/services/app.service.ts:693](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/server/services/app.service.ts#L693) | Unresolved argument of next/cache#revalidateTag |
-| 83 | `NEXT-REVALIDATE-001` | [src/server/services/app.service.ts:815](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/server/services/app.service.ts#L815) | Unresolved argument of next/cache#revalidateTag |
-| 84 | `NEXT-REVALIDATE-001` | [src/server/services/app.service.ts:816](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/server/services/app.service.ts#L816) | Unresolved argument of next/cache#revalidateTag |
-| 85 | `NEXT-RSC-001` | [src/app/auth/page.tsx:1](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/app/auth/page.tsx#L1) | Unresolved nested view calls |
-| 86 | `NEXT-RSC-001` | [src/app/layout.tsx:1](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/app/layout.tsx#L1) | Unresolved nested view calls |
-| 87 | `NEXT-RSC-001` | [src/app/settings/access/sso-providers/page.tsx:1](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/app/settings/access/sso-providers/page.tsx#L1) | Unresolved nested view calls |
-| 88 | `NEXT-RSC-001` | [src/app/settings/developer/mcp/page.tsx:1](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/app/settings/developer/mcp/page.tsx#L1) | Unresolved nested view calls |
-| 89 | `NEXT-RSC-001` | [src/app/settings/platform/builds/page.tsx:1](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/app/settings/platform/builds/page.tsx#L1) | Unresolved nested view calls |
-| 90 | `NEXT-RSC-001` | [src/app/settings/platform/cluster/page.tsx:1](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/app/settings/platform/cluster/page.tsx#L1) | Unresolved nested view calls |
-| 91 | `NEXT-RSC-001` | [src/app/settings/platform/network/page.tsx:1](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/app/settings/platform/network/page.tsx#L1) | Unresolved nested view calls |
-| 92 | `NEXT-RSC-001` | [src/app/settings/platform/storage/page.tsx:1](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/app/settings/platform/storage/page.tsx#L1) | Unresolved nested view calls |
-| 93 | `NEXTAUTH-002` | [src/app/api/auth/\[...nextauth\]/route.ts:8](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/app/api/auth/%5B...nextauth%5D/route.ts#L8) | Cannot verify next-auth#default providers |
-| 94 | `NEXTAUTH-003` | [src/server/utils/terminal-auth.utils.ts:28](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/server/utils/terminal-auth.utils.ts#L28) | Cannot verify next-auth/jwt#getToken req |
-| 95 | `NEXTAUTH-007` | [src/socket-io.server.unit.spec.ts:46](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/socket-io.server.unit.spec.ts#L46) | Cannot verify next-auth/jwt#encode secret |
-| 96 | `NEXTAUTH-007` | [src/socket-io.server.unit.spec.ts:53](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/socket-io.server.unit.spec.ts#L53) | Cannot verify next-auth/jwt#encode secret |
-| 97 | `NEXTAUTH-007` | [src/socket-io.server.unit.spec.ts:59](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/socket-io.server.unit.spec.ts#L59) | Cannot verify next-auth/jwt#encode secret |
-| 98 | `NEXTAUTH-007` | [src/socket-io.server.unit.spec.ts:64](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/socket-io.server.unit.spec.ts#L64) | Cannot verify next-auth/jwt#encode secret |
-| 99 | `REACT-012` | [src/app/project/workload-components/health-check-settings.tsx:64](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/app/project/workload-components/health-check-settings.tsx#L64) | Unresolved argument of react#useActionState |
-| 100 | `REACT-DOM-003` | [src/app/project/workload-components/drawer/nested-drawer.tsx:96](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/app/project/workload-components/drawer/nested-drawer.tsx#L96) | Unresolved argument of react-dom#createPortal |
-| 101 | `RHF-001` | [src/components/ui/form.tsx:40](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/components/ui/form.tsx#L40) | Cannot verify react-hook-form#Controller render |
-| 102 | `RHF-009` | [src/app/project/\[projectId\]/agents/details/configuration/agent-container-config-card.tsx:35](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/app/project/%5BprojectId%5D/agents/details/configuration/agent-container-config-card.tsx#L35) | Cannot verify react-hook-form#useForm disabled, shouldFocusError, shouldUnregister, shouldUseNativeValidation, progressive |
-| 103 | `RHF-009` | [src/app/project/\[projectId\]/agents/details/configuration/agent-rate-limits-card.tsx:22](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/app/project/%5BprojectId%5D/agents/details/configuration/agent-rate-limits-card.tsx#L22) | Cannot verify react-hook-form#useForm disabled, shouldFocusError, shouldUnregister, shouldUseNativeValidation, progressive |
-| 104 | `RHF-009` | [src/app/project/\[projectId\]/agents/details/model/agent-model-configuration-editor.tsx:37](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/app/project/%5BprojectId%5D/agents/details/model/agent-model-configuration-editor.tsx#L37) | Cannot verify react-hook-form#useForm disabled, shouldFocusError, shouldUnregister, shouldUseNativeValidation, progressive |
-| 105 | `RHF-009` | [src/app/project/\[projectId\]/apps/details/configuration/app-container-config.tsx:33](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/app/project/%5BprojectId%5D/apps/details/configuration/app-container-config.tsx#L33) | Cannot verify react-hook-form#useForm disabled, shouldFocusError, shouldUnregister, shouldUseNativeValidation, progressive |
-| 106 | `RHF-009` | [src/app/project/\[projectId\]/apps/details/configuration/app-rate-limits.tsx:29](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/app/project/%5BprojectId%5D/apps/details/configuration/app-rate-limits.tsx#L29) | Cannot verify react-hook-form#useForm disabled, shouldFocusError, shouldUnregister, shouldUseNativeValidation, progressive |
-| 107 | `RHF-009` | [src/app/project/\[projectId\]/apps/details/environment/env-edit.tsx:24](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/app/project/%5BprojectId%5D/apps/details/environment/env-edit.tsx#L24) | Cannot verify react-hook-form#useForm disabled, shouldFocusError, shouldUnregister, shouldUseNativeValidation, progressive |
-| 108 | `RHF-009` | [src/app/project/\[projectId\]/apps/details/source/framework-configuration-card.tsx:22](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/app/project/%5BprojectId%5D/apps/details/source/framework-configuration-card.tsx#L22) | Cannot verify react-hook-form#useForm disabled, shouldFocusError, shouldUnregister, shouldUseNativeValidation, progressive |
-| 109 | `RHF-009` | [src/app/project/workload-components/health-check-settings.tsx:50](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/app/project/workload-components/health-check-settings.tsx#L50) | Cannot verify react-hook-form#useForm disabled, shouldFocusError, shouldUnregister, shouldUseNativeValidation, progressive |
-| 110 | `RHF-010` | [src/components/ui/form.tsx:40](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/components/ui/form.tsx#L40) | Cannot verify react-hook-form#Controller name |
-| 111 | `RHF-011` | [src/components/custom/container-command-args-fields.tsx:92](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/components/custom/container-command-args-fields.tsx#L92) | Cannot verify react-hook-form#useFieldArray name |
-| 112 | `SOCKETIO-004` | [src/socket-io.server.ts:8](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/socket-io.server.ts#L8) | Unresolved argument of socket.io#Server |
-| 113 | `ZOD-001` | [src/server/utils/api-response.utils.ts:78](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/server/utils/api-response.utils.ts#L78) | Unresolved argument of zod#z.record |
-| 114 | `ZOD-013` | [src/server/utils/api-response.utils.ts:85](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/server/utils/api-response.utils.ts#L85) | Unresolved argument of zod#z.lazy |
-| 115 | `ZOD-015` | [src/server/utils/api-response.utils.ts:67](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/server/utils/api-response.utils.ts#L67) | Unresolved argument of zod#z.union |
-| 116 | `ZOD-017` | [src/server/utils/api-response.utils.ts:72](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/server/utils/api-response.utils.ts#L72) | Unresolved argument of zod#z.tuple |
-| 117 | `ZOD-027` | [src/server/utils/api-response.utils.ts:36](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/server/utils/api-response.utils.ts#L36) | Unresolved argument of zod#z.object |
-| 118 | `ZOD-031` | [src/server/utils/api-response.utils.ts:51](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/server/utils/api-response.utils.ts#L51) | Unresolved argument of zod#z.array |
-| 119 | `ZOD-033` | [src/server/utils/api-response.utils.ts:89](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/server/utils/api-response.utils.ts#L89) | Unresolved argument of zod#z.promise |
+| 57 | `NEXT-RSC-001` | [src/app/auth/page.tsx:1](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/app/auth/page.tsx#L1) | Unresolved nested view calls |
+| 58 | `NEXT-RSC-001` | [src/app/layout.tsx:1](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/app/layout.tsx#L1) | Unresolved nested view calls |
+| 59 | `NEXT-RSC-001` | [src/app/settings/access/sso-providers/page.tsx:1](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/app/settings/access/sso-providers/page.tsx#L1) | Unresolved nested view calls |
+| 60 | `NEXT-RSC-001` | [src/app/settings/developer/mcp/page.tsx:1](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/app/settings/developer/mcp/page.tsx#L1) | Unresolved nested view calls |
+| 61 | `NEXT-RSC-001` | [src/app/settings/platform/builds/page.tsx:1](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/app/settings/platform/builds/page.tsx#L1) | Unresolved nested view calls |
+| 62 | `NEXT-RSC-001` | [src/app/settings/platform/cluster/page.tsx:1](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/app/settings/platform/cluster/page.tsx#L1) | Unresolved nested view calls |
+| 63 | `NEXT-RSC-001` | [src/app/settings/platform/network/page.tsx:1](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/app/settings/platform/network/page.tsx#L1) | Unresolved nested view calls |
+| 64 | `NEXT-RSC-001` | [src/app/settings/platform/storage/page.tsx:1](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/app/settings/platform/storage/page.tsx#L1) | Unresolved nested view calls |
+| 65 | `NEXTAUTH-002` | [src/app/api/auth/\[...nextauth\]/route.ts:8](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/app/api/auth/%5B...nextauth%5D/route.ts#L8) | Cannot verify next-auth#default providers |
+| 66 | `NEXTAUTH-003` | [src/server/utils/terminal-auth.utils.ts:28](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/server/utils/terminal-auth.utils.ts#L28) | Cannot verify next-auth/jwt#getToken req |
+| 67 | `NEXTAUTH-007` | [src/socket-io.server.unit.spec.ts:46](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/socket-io.server.unit.spec.ts#L46) | Cannot verify next-auth/jwt#encode secret |
+| 68 | `NEXTAUTH-007` | [src/socket-io.server.unit.spec.ts:53](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/socket-io.server.unit.spec.ts#L53) | Cannot verify next-auth/jwt#encode secret |
+| 69 | `NEXTAUTH-007` | [src/socket-io.server.unit.spec.ts:59](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/socket-io.server.unit.spec.ts#L59) | Cannot verify next-auth/jwt#encode secret |
+| 70 | `NEXTAUTH-007` | [src/socket-io.server.unit.spec.ts:64](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/socket-io.server.unit.spec.ts#L64) | Cannot verify next-auth/jwt#encode secret |
+| 71 | `REACT-012` | [src/app/project/workload-components/health-check-settings.tsx:64](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/app/project/workload-components/health-check-settings.tsx#L64) | Unresolved argument of react#useActionState |
+| 72 | `REACT-DOM-003` | [src/app/project/workload-components/drawer/nested-drawer.tsx:96](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/app/project/workload-components/drawer/nested-drawer.tsx#L96) | A condition decides whether react-dom#createPortal runs |
+| 73 | `RHF-001` | [src/components/ui/form.tsx:40](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/components/ui/form.tsx#L40) | Cannot verify react-hook-form#Controller render |
+| 74 | `RHF-009` | [src/app/project/\[projectId\]/agents/details/configuration/agent-container-config-card.tsx:35](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/app/project/%5BprojectId%5D/agents/details/configuration/agent-container-config-card.tsx#L35) | Cannot verify react-hook-form#useForm disabled, shouldFocusError, shouldUnregister, shouldUseNativeValidation, progressive |
+| 75 | `RHF-009` | [src/app/project/\[projectId\]/agents/details/configuration/agent-rate-limits-card.tsx:22](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/app/project/%5BprojectId%5D/agents/details/configuration/agent-rate-limits-card.tsx#L22) | Cannot verify react-hook-form#useForm disabled, shouldFocusError, shouldUnregister, shouldUseNativeValidation, progressive |
+| 76 | `RHF-009` | [src/app/project/\[projectId\]/agents/details/model/agent-model-configuration-editor.tsx:37](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/app/project/%5BprojectId%5D/agents/details/model/agent-model-configuration-editor.tsx#L37) | Cannot verify react-hook-form#useForm disabled, shouldFocusError, shouldUnregister, shouldUseNativeValidation, progressive |
+| 77 | `RHF-009` | [src/app/project/\[projectId\]/apps/details/configuration/app-container-config.tsx:33](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/app/project/%5BprojectId%5D/apps/details/configuration/app-container-config.tsx#L33) | Cannot verify react-hook-form#useForm disabled, shouldFocusError, shouldUnregister, shouldUseNativeValidation, progressive |
+| 78 | `RHF-009` | [src/app/project/\[projectId\]/apps/details/configuration/app-rate-limits.tsx:29](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/app/project/%5BprojectId%5D/apps/details/configuration/app-rate-limits.tsx#L29) | Cannot verify react-hook-form#useForm disabled, shouldFocusError, shouldUnregister, shouldUseNativeValidation, progressive |
+| 79 | `RHF-009` | [src/app/project/\[projectId\]/apps/details/environment/env-edit.tsx:24](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/app/project/%5BprojectId%5D/apps/details/environment/env-edit.tsx#L24) | Cannot verify react-hook-form#useForm disabled, shouldFocusError, shouldUnregister, shouldUseNativeValidation, progressive |
+| 80 | `RHF-009` | [src/app/project/\[projectId\]/apps/details/source/framework-configuration-card.tsx:22](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/app/project/%5BprojectId%5D/apps/details/source/framework-configuration-card.tsx#L22) | Cannot verify react-hook-form#useForm disabled, shouldFocusError, shouldUnregister, shouldUseNativeValidation, progressive |
+| 81 | `RHF-009` | [src/app/project/workload-components/health-check-settings.tsx:50](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/app/project/workload-components/health-check-settings.tsx#L50) | Cannot verify react-hook-form#useForm disabled, shouldFocusError, shouldUnregister, shouldUseNativeValidation, progressive |
+| 82 | `RHF-010` | [src/components/ui/form.tsx:40](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/components/ui/form.tsx#L40) | Cannot verify react-hook-form#Controller name |
+| 83 | `RHF-011` | [src/components/custom/container-command-args-fields.tsx:92](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/components/custom/container-command-args-fields.tsx#L92) | Cannot verify react-hook-form#useFieldArray name |
+| 84 | `SOCKETIO-004` | [src/socket-io.server.ts:8](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/socket-io.server.ts#L8) | Unresolved argument of socket.io#Server |
+| 85 | `ZOD-001` | [src/server/utils/api-response.utils.ts:78](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/server/utils/api-response.utils.ts#L78) | A condition decides whether zod#z.record runs |
+| 86 | `ZOD-013` | [src/server/utils/api-response.utils.ts:85](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/server/utils/api-response.utils.ts#L85) | A condition decides whether zod#z.lazy runs |
+| 87 | `ZOD-015` | [src/server/utils/api-response.utils.ts:67](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/server/utils/api-response.utils.ts#L67) | A condition decides whether zod#z.union runs |
+| 88 | `ZOD-017` | [src/server/utils/api-response.utils.ts:72](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/server/utils/api-response.utils.ts#L72) | A condition decides whether zod#z.tuple runs |
+| 89 | `ZOD-027` | [src/server/utils/api-response.utils.ts:36](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/server/utils/api-response.utils.ts#L36) | A condition decides whether zod#z.object runs |
+| 90 | `ZOD-031` | [src/server/utils/api-response.utils.ts:51](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/server/utils/api-response.utils.ts#L51) | A condition decides whether zod#z.array runs |
+| 91 | `ZOD-033` | [src/server/utils/api-response.utils.ts:89](https://github.com/biersoeckli/QuickStack/blob/2ef38efa0c5f7bd2d8d6e8a184de4c6bb7380c46/src/server/utils/api-response.utils.ts#L89) | A condition decides whether zod#z.promise runs |
 
 </details>
 
@@ -243,7 +143,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 | Library | Installed | Failed | Passed | Open | Not applicable |
 |---|---|---:|---:|---:|---:|
-| `next` | 15.5.31 | 125 | 551 | 83 | 2,759 |
+| `next` | 15.5.31 | 0 | 551 | 55 | 2,912 |
 | `zod` | 4.4.3 | 0 | 1,223 | 7 | 0 |
 | `react` | 19.3.1 | 0 | 403 | 1 | 0 |
 | `react-hook-form` | 7.93.0 | 0 | 200 | 11 | 0 |
@@ -260,7 +160,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `date-fns` | 4.4.0 | 0 | 0 | 1 | 0 |
 | `react-dom` | 19.3.1 | 0 | 0 | 1 | 0 |
 | `tailwindcss` | 4.3.5 | 0 | 0 | 0 | 0 |
-| **Total** | | **125** | **2,526** | **119** | **2,860** |
+| **Total** | | **0** | **2,526** | **91** | **3,013** |
 
 <details>
 <summary>Results by rule (104 rules)</summary>
@@ -294,7 +194,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`NEXT-LOCALE-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/02-guides/static-exports.mdx#L284-L334) | 0 | 0 | 0 | 1 |
 | [`NEXT-META-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/04-functions/generate-metadata.mdx#L111) | 0 | 24 | 0 | 0 |
 | [`NEXT-MIG-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/02-guides/upgrading/version-16.mdx#L93-L105) | 0 | 0 | 0 | 1 |
-| [`NEXT-REVALIDATE-001`](https://github.com/vercel/next.js/blob/v16.5.2/packages/next/src/server/web/spec-extension/revalidate.ts#L41-L45) | 125 | 0 | 28 | 0 |
+| [`NEXT-REVALIDATE-001`](https://github.com/vercel/next.js/blob/v16.5.2/packages/next/src/server/web/spec-extension/revalidate.ts#L41-L45) | 0 | 0 | 0 | 153 |
 | [`NEXT-RSC-001`](https://github.com/vercel/next.js/blob/v16.5.2/errors/react-client-hook-in-server-component.mdx#L5-L23) | 0 | 254 | 8 | 7 |
 | [`NEXT-RUNTIME-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/07-edge.mdx#L146-L165) | 0 | 0 | 0 | 17 |
 | [`NEXT-RUNTIME-002`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/03-file-conventions/02-route-segment-config/runtime.mdx#L6-L25) | 0 | 0 | 0 | 36 |
@@ -389,7 +289,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/biersoeckli/QuickStack.git

@@ -1,47 +1,30 @@
 # IcelandicIcecream/aphex
 
-The scan reported 3 warnings. Nobody has reviewed the warnings yet.
+The scan reported no problems. 77 of the 1,058 checks stayed open.
 
 | | |
 |---|---|
 | Project | [IcelandicIcecream/aphex](https://github.com/IcelandicIcecream/aphex) |
 | Commit | [`3358035`](https://github.com/IcelandicIcecream/aphex/tree/3358035c1eb13d9ed29d59c7a00d4859a214ff8f) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 849 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 1,059 checks. A check is one rule applied to one place in the code.
+Code Assist made 1,058 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 3 | Code Assist found that the code breaks the rule |
-| Passed | 508 | The code follows the rule |
+| Failed | 0 | Code Assist found that the code breaks the rule |
+| Passed | 510 | The code follows the rule |
 | Open | 77 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 471 | The rule does not concern this place or the installed version |
-| **Total** | **1,059** | |
+| **Total** | **1,058** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
 Every check is listed in [IcelandicIcecream__aphex.csv](IcelandicIcecream__aphex.csv). Some rows look the same, because a rule can make several checks on one line, for example one per argument.
-
-## Findings
-
-### 1. Warning: `DRIZZLE-008`, 3 places
-
-| | |
-|---|---|
-| Rule | `DRIZZLE-008` ([source](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L508-L513)) |
-| Severity | Warning |
-| Library | `drizzle-orm` 0.45.2 |
-| Review | Not reviewed |
-
-**Problem.** sql.raw() embeds the string verbatim, so interpolated values bypass parameter binding.
-
-**Fix.** Use sql`...` with bound parameters or sql.placeholder() instead of interpolating values into sql.raw().
-
-**Locations.** Withheld, because this kind of warning can point to a security weakness. It does not prove one.
 
 ## Open checks
 
@@ -50,11 +33,12 @@ The following table groups the open checks by the reason that Code Assist record
 | Cause | Checks | Explanation |
 |---|---:|---|
 | No separate reason recorded | 26 | Usually a project-wide gap, listed below, keeps these checks open. |
-| A value cannot be read with certainty | 18 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| An export or result cannot be read | 17 | Another function builds it. |
-| A configuration value cannot be read | 7 | For example, a function builds the configuration. |
+| A configuration value cannot be read | 16 | For example, a function builds the configuration. |
+| A value cannot be read with certainty | 15 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| An export or result cannot be read | 8 | Another function builds it. |
 | The call cannot be followed | 5 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
 | The rendered output cannot be read | 4 | It comes from other components or from a condition. |
+| A module or registration cannot be read | 3 | It is added in a way that the source does not show completely. |
 | **Total** | **77** | |
 
 The scan also recorded these project-wide gaps:
@@ -72,9 +56,9 @@ The scan also recorded these project-wide gaps:
 | 2 | `DRIZZLE-005` | [packages/postgresql-adapter/src/filter-parser.ts:304](https://github.com/IcelandicIcecream/aphex/blob/3358035c1eb13d9ed29d59c7a00d4859a214ff8f/packages/postgresql-adapter/src/filter-parser.ts#L304) | Unresolved argument of drizzle-orm#sql.join |
 | 3 | `DRIZZLE-005` | [packages/sqlite-adapter/src/filter-parser.ts:280](https://github.com/IcelandicIcecream/aphex/blob/3358035c1eb13d9ed29d59c7a00d4859a214ff8f/packages/sqlite-adapter/src/filter-parser.ts#L280) | Unresolved argument of drizzle-orm#sql.join |
 | 4 | `DRIZZLE-005` | [packages/sqlite-adapter/src/filter-parser.ts:291](https://github.com/IcelandicIcecream/aphex/blob/3358035c1eb13d9ed29d59c7a00d4859a214ff8f/packages/sqlite-adapter/src/filter-parser.ts#L291) | Unresolved argument of drizzle-orm#sql.join |
-| 5 | `DRIZZLE-008` | [apps/studio/scripts/debug-hierarchy.ts:119](https://github.com/IcelandicIcecream/aphex/blob/3358035c1eb13d9ed29d59c7a00d4859a214ff8f/apps/studio/scripts/debug-hierarchy.ts#L119) | Unresolved argument of drizzle-orm#sql.raw |
-| 6 | `DRIZZLE-014` | [apps/studio/scripts/backfill-refs.ts:111](https://github.com/IcelandicIcecream/aphex/blob/3358035c1eb13d9ed29d59c7a00d4859a214ff8f/apps/studio/scripts/backfill-refs.ts#L111) | Unresolved argument of drizzle-orm/postgres-js#drizzle |
-| 7 | `DRIZZLE-015` | [apps/studio/scripts/debug-hierarchy.ts:118](https://github.com/IcelandicIcecream/aphex/blob/3358035c1eb13d9ed29d59c7a00d4859a214ff8f/apps/studio/scripts/debug-hierarchy.ts#L118) | Unresolved argument of drizzle-orm/postgres-js#drizzle |
+| 5 | `DRIZZLE-008` | [apps/studio/scripts/debug-hierarchy.ts:119](https://github.com/IcelandicIcecream/aphex/blob/3358035c1eb13d9ed29d59c7a00d4859a214ff8f/apps/studio/scripts/debug-hierarchy.ts#L119) | A condition decides whether drizzle-orm#sql.raw runs |
+| 6 | `DRIZZLE-014` | [apps/studio/scripts/backfill-refs.ts:111](https://github.com/IcelandicIcecream/aphex/blob/3358035c1eb13d9ed29d59c7a00d4859a214ff8f/apps/studio/scripts/backfill-refs.ts#L111) | A condition decides whether drizzle-orm/postgres-js#drizzle runs |
+| 7 | `DRIZZLE-015` | [apps/studio/scripts/debug-hierarchy.ts:118](https://github.com/IcelandicIcecream/aphex/blob/3358035c1eb13d9ed29d59c7a00d4859a214ff8f/apps/studio/scripts/debug-hierarchy.ts#L118) | A condition decides whether drizzle-orm/postgres-js#drizzle runs |
 | 8 | `DRIZZLE-018` | [apps/studio/scripts/seed-versions.ts:287](https://github.com/IcelandicIcecream/aphex/blob/3358035c1eb13d9ed29d59c7a00d4859a214ff8f/apps/studio/scripts/seed-versions.ts#L287) | Unresolved argument of drizzle-orm/postgres-js#drizzle |
 | 9 | `DRIZZLE-018` | [apps/studio/scripts/seed-versions.ts:313](https://github.com/IcelandicIcecream/aphex/blob/3358035c1eb13d9ed29d59c7a00d4859a214ff8f/apps/studio/scripts/seed-versions.ts#L313) | Unresolved argument of drizzle-orm/postgres-js#drizzle |
 | 10 | `NEXT-APP-001` | [docs/aphex-docs/src/app/(docs)/\[\[...slug\]\]/page.tsx:1](https://github.com/IcelandicIcecream/aphex/blob/3358035c1eb13d9ed29d59c7a00d4859a214ff8f/docs/aphex-docs/src/app/%28docs%29/%5B%5B...slug%5D%5D/page.tsx#L1) | - |
@@ -125,15 +109,15 @@ The scan also recorded these project-wide gaps:
 | 55 | `NEXT-RSC-001` | [docs/aphex-docs/src/lib/layout.shared.tsx:1](https://github.com/IcelandicIcecream/aphex/blob/3358035c1eb13d9ed29d59c7a00d4859a214ff8f/docs/aphex-docs/src/lib/layout.shared.tsx#L1) | - |
 | 56 | `NEXT-RSC-001` | [docs/aphex-docs/src/lib/source.ts:1](https://github.com/IcelandicIcecream/aphex/blob/3358035c1eb13d9ed29d59c7a00d4859a214ff8f/docs/aphex-docs/src/lib/source.ts#L1) | - |
 | 57 | `NEXT-RSC-001` | [docs/aphex-docs/src/mdx-components.tsx:1](https://github.com/IcelandicIcecream/aphex/blob/3358035c1eb13d9ed29d59c7a00d4859a214ff8f/docs/aphex-docs/src/mdx-components.tsx#L1) | - |
-| 58 | `NEXT-RUNTIME-002` | [docs/aphex-docs/src/app/(docs)/\[\[...slug\]\]/page.tsx:1](https://github.com/IcelandicIcecream/aphex/blob/3358035c1eb13d9ed29d59c7a00d4859a214ff8f/docs/aphex-docs/src/app/%28docs%29/%5B%5B...slug%5D%5D/page.tsx#L1) | Unresolved file contract |
-| 59 | `NEXT-RUNTIME-002` | [docs/aphex-docs/src/app/(docs)/layout.tsx:1](https://github.com/IcelandicIcecream/aphex/blob/3358035c1eb13d9ed29d59c7a00d4859a214ff8f/docs/aphex-docs/src/app/%28docs%29/layout.tsx#L1) | Unresolved file contract |
-| 60 | `NEXT-RUNTIME-002` | [docs/aphex-docs/src/app/api/chat/route.ts:1](https://github.com/IcelandicIcecream/aphex/blob/3358035c1eb13d9ed29d59c7a00d4859a214ff8f/docs/aphex-docs/src/app/api/chat/route.ts#L1) | Unresolved file contract |
-| 61 | `NEXT-RUNTIME-002` | [docs/aphex-docs/src/app/api/search/route.ts:1](https://github.com/IcelandicIcecream/aphex/blob/3358035c1eb13d9ed29d59c7a00d4859a214ff8f/docs/aphex-docs/src/app/api/search/route.ts#L1) | Unresolved file contract |
-| 62 | `NEXT-RUNTIME-002` | [docs/aphex-docs/src/app/layout.tsx:1](https://github.com/IcelandicIcecream/aphex/blob/3358035c1eb13d9ed29d59c7a00d4859a214ff8f/docs/aphex-docs/src/app/layout.tsx#L1) | Unresolved file contract |
-| 63 | `NEXT-RUNTIME-002` | [docs/aphex-docs/src/app/llms-full.txt/route.ts:1](https://github.com/IcelandicIcecream/aphex/blob/3358035c1eb13d9ed29d59c7a00d4859a214ff8f/docs/aphex-docs/src/app/llms-full.txt/route.ts#L1) | Unresolved file contract |
-| 64 | `NEXT-RUNTIME-002` | [docs/aphex-docs/src/app/llms.mdx/\[...slug\]/route.ts:1](https://github.com/IcelandicIcecream/aphex/blob/3358035c1eb13d9ed29d59c7a00d4859a214ff8f/docs/aphex-docs/src/app/llms.mdx/%5B...slug%5D/route.ts#L1) | Unresolved file contract |
-| 65 | `NEXT-RUNTIME-002` | [docs/aphex-docs/src/app/llms.txt/route.ts:1](https://github.com/IcelandicIcecream/aphex/blob/3358035c1eb13d9ed29d59c7a00d4859a214ff8f/docs/aphex-docs/src/app/llms.txt/route.ts#L1) | Unresolved file contract |
-| 66 | `NEXT-RUNTIME-002` | [docs/aphex-docs/src/app/og/docs/\[...slug\]/route.tsx:1](https://github.com/IcelandicIcecream/aphex/blob/3358035c1eb13d9ed29d59c7a00d4859a214ff8f/docs/aphex-docs/src/app/og/docs/%5B...slug%5D/route.tsx#L1) | Unresolved file contract |
+| 58 | `NEXT-RUNTIME-002` | [docs/aphex-docs/src/app/(docs)/\[\[...slug\]\]/page.tsx:1](https://github.com/IcelandicIcecream/aphex/blob/3358035c1eb13d9ed29d59c7a00d4859a214ff8f/docs/aphex-docs/src/app/%28docs%29/%5B%5B...slug%5D%5D/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 59 | `NEXT-RUNTIME-002` | [docs/aphex-docs/src/app/(docs)/layout.tsx:1](https://github.com/IcelandicIcecream/aphex/blob/3358035c1eb13d9ed29d59c7a00d4859a214ff8f/docs/aphex-docs/src/app/%28docs%29/layout.tsx#L1) | Unresolved configuration field cacheComponents |
+| 60 | `NEXT-RUNTIME-002` | [docs/aphex-docs/src/app/api/chat/route.ts:1](https://github.com/IcelandicIcecream/aphex/blob/3358035c1eb13d9ed29d59c7a00d4859a214ff8f/docs/aphex-docs/src/app/api/chat/route.ts#L1) | Unresolved configuration field cacheComponents |
+| 61 | `NEXT-RUNTIME-002` | [docs/aphex-docs/src/app/api/search/route.ts:1](https://github.com/IcelandicIcecream/aphex/blob/3358035c1eb13d9ed29d59c7a00d4859a214ff8f/docs/aphex-docs/src/app/api/search/route.ts#L1) | Unresolved configuration field cacheComponents |
+| 62 | `NEXT-RUNTIME-002` | [docs/aphex-docs/src/app/layout.tsx:1](https://github.com/IcelandicIcecream/aphex/blob/3358035c1eb13d9ed29d59c7a00d4859a214ff8f/docs/aphex-docs/src/app/layout.tsx#L1) | Unresolved configuration field cacheComponents |
+| 63 | `NEXT-RUNTIME-002` | [docs/aphex-docs/src/app/llms-full.txt/route.ts:1](https://github.com/IcelandicIcecream/aphex/blob/3358035c1eb13d9ed29d59c7a00d4859a214ff8f/docs/aphex-docs/src/app/llms-full.txt/route.ts#L1) | Unresolved configuration field cacheComponents |
+| 64 | `NEXT-RUNTIME-002` | [docs/aphex-docs/src/app/llms.mdx/\[...slug\]/route.ts:1](https://github.com/IcelandicIcecream/aphex/blob/3358035c1eb13d9ed29d59c7a00d4859a214ff8f/docs/aphex-docs/src/app/llms.mdx/%5B...slug%5D/route.ts#L1) | Unresolved configuration field cacheComponents |
+| 65 | `NEXT-RUNTIME-002` | [docs/aphex-docs/src/app/llms.txt/route.ts:1](https://github.com/IcelandicIcecream/aphex/blob/3358035c1eb13d9ed29d59c7a00d4859a214ff8f/docs/aphex-docs/src/app/llms.txt/route.ts#L1) | Unresolved configuration field cacheComponents |
+| 66 | `NEXT-RUNTIME-002` | [docs/aphex-docs/src/app/og/docs/\[...slug\]/route.tsx:1](https://github.com/IcelandicIcecream/aphex/blob/3358035c1eb13d9ed29d59c7a00d4859a214ff8f/docs/aphex-docs/src/app/og/docs/%5B...slug%5D/route.tsx#L1) | Unresolved configuration field cacheComponents |
 | 67 | `NEXT-TARGET-001` | [docs/aphex-docs/next.config.mjs:1](https://github.com/IcelandicIcecream/aphex/blob/3358035c1eb13d9ed29d59c7a00d4859a214ff8f/docs/aphex-docs/next.config.mjs#L1) | Unresolved configuration field target |
 | 68 | `NEXT-WORKSPACE-001` | [docs/aphex-docs/next.config.mjs:1](https://github.com/IcelandicIcecream/aphex/blob/3358035c1eb13d9ed29d59c7a00d4859a214ff8f/docs/aphex-docs/next.config.mjs#L1) | Unresolved configuration field transpilePackages |
 | 69 | `REACT-017` | [docs/aphex-docs/src/components/ai/search.tsx:319](https://github.com/IcelandicIcecream/aphex/blob/3358035c1eb13d9ed29d59c7a00d4859a214ff8f/docs/aphex-docs/src/components/ai/search.tsx#L319) | Unresolved argument of react#useMemo |
@@ -157,7 +141,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `zod` | 4.4.3 | 0 | 398 | 0 | 0 |
 | `@sveltejs/kit` | 2.70.2 | 0 | 0 | 0 | 227 |
 | `next` | 16.2.12 | 0 | 1 | 59 | 103 |
-| `drizzle-orm` | 0.45.2 | 3 | 73 | 9 | 0 |
+| `drizzle-orm` | 0.45.2 | 0 | 75 | 9 | 0 |
 | `vitest` | 4.1.10 | 0 | 0 | 0 | 64 |
 | `graphql` | 16.12.0 | 0 | 0 | 0 | 56 |
 | `vite` | 8.1.5 | 0 | 17 | 3 | 0 |
@@ -172,10 +156,10 @@ The following table lists the libraries in this project that have a rule pack.
 | `kysely` | 0.28.17 | 0 | 0 | 0 | 2 |
 | `react-dom` | 19.2.0 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 4.3.3 | 0 | 0 | 0 | 0 |
-| **Total** | | **3** | **508** | **77** | **471** |
+| **Total** | | **0** | **510** | **77** | **471** |
 
 <details>
-<summary>Results by rule (84 rules)</summary>
+<summary>Results by rule (83 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
@@ -187,12 +171,11 @@ The following table lists the libraries in this project that have a rule pack.
 | [`DRIZZLE-001`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/table.ts#L96-L106) | 0 | 26 | 0 | 0 |
 | [`DRIZZLE-003`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sqlite-core/table.ts#L189-L199) | 0 | 26 | 0 | 0 |
 | [`DRIZZLE-005`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L528-L537) | 0 | 0 | 4 | 0 |
-| [`DRIZZLE-008`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L508-L513) | 3 | 5 | 1 | 0 |
+| [`DRIZZLE-008`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L508-L513) | 0 | 8 | 1 | 0 |
 | [`DRIZZLE-012`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/query-promise.ts#L27-L34) | 0 | 15 | 0 | 0 |
 | [`DRIZZLE-014`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/utils.ts#L115-L132) | 0 | 0 | 1 | 0 |
 | [`DRIZZLE-015`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/db.ts#L636-L641) | 0 | 0 | 1 | 0 |
 | [`DRIZZLE-018`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/insert.ts#L84-L90) | 0 | 0 | 2 | 0 |
-| [`DRIZZLE-019`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/dialect.ts#L140-L149) | 0 | 1 | 0 | 0 |
 | [`GRAPHQL-001`](https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/package.json#L28-L30) | 0 | 0 | 0 | 2 |
 | [`GRAPHQL-014`](https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/src/error/GraphQLError.ts#L161-L175) | 0 | 0 | 0 | 27 |
 | [`GRAPHQL-015`](https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/src/error/GraphQLError.ts#L49-L56) | 0 | 0 | 0 | 27 |
@@ -282,7 +265,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/IcelandicIcecream/aphex.git

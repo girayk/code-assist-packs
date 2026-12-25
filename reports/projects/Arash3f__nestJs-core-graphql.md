@@ -1,12 +1,12 @@
 # Arash3f/nestJs-core-graphql
 
-The scan reported 2 warnings. Nobody has reviewed the warnings yet.
+The scan reported no problems. 37 of the 229 checks stayed open.
 
 | | |
 |---|---|
 | Project | [Arash3f/nestJs-core-graphql](https://github.com/Arash3f/nestJs-core-graphql), "NestJs Core Graphql" |
 | Commit | [`9361bb8`](https://github.com/Arash3f/nestJs-core-graphql/tree/9361bb8a43ae17d0ae822929e1e33708341d9e4a) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
 | Test date | 2026-12-24 |
 | Source files | 87 JavaScript and TypeScript files, not counting type declarations |
 
@@ -16,9 +16,9 @@ Code Assist made 229 checks. A check is one rule applied to one place in the cod
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 2 | Code Assist found that the code breaks the rule |
+| Failed | 0 | Code Assist found that the code breaks the rule |
 | Passed | 181 | The code follows the rule |
-| Open | 35 | The source does not show enough to decide, so nothing is reported |
+| Open | 37 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 11 | The rule does not concern this place or the installed version |
 | **Total** | **229** | |
 
@@ -26,36 +26,19 @@ An open check is not a pass. There may or may not be a problem at that place.
 
 Every check is listed in [Arash3f__nestJs-core-graphql.csv](Arash3f__nestJs-core-graphql.csv). Some rows look the same, because a rule can make several checks on one line, for example one per argument.
 
-## Findings
-
-### 1. Warning: `PG-006`, 2 places
-
-| | |
-|---|---|
-| Rule | `PG-006` ([source](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698)) |
-| Severity | Warning |
-| Library | `pg` 8.22.0 |
-| Review | Not reviewed |
-
-**Problem.** Query text is sent verbatim, so interpolating runtime values into it bypasses parameter binding.
-
-**Fix.** Use parameters instead: client.query('SELECT * FROM t WHERE id = $1', [id]) or a { text, values } config object.
-
-**Locations.** Withheld, because this kind of warning can point to a security weakness. It does not prove one.
-
 ## Open checks
 
 The following table groups the open checks by the reason that Code Assist recorded. We did not test these reasons by hand.
 
 | Cause | Checks | Explanation |
 |---|---:|---|
+| A value cannot be read with certainty | 15 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | A module or registration cannot be read | 14 | It is added in a way that the source does not show completely. |
-| A value cannot be read with certainty | 13 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | An export or result cannot be read | 8 | Another function builds it. |
-| **Total** | **35** | |
+| **Total** | **37** | |
 
 <details>
-<summary>All 35 open checks</summary>
+<summary>All 37 open checks</summary>
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
@@ -88,12 +71,14 @@ The following table groups the open checks by the reason that Code Assist record
 | 27 | `NEST-MOD-005` | [src/modules/config/env-config.module.ts:9](https://github.com/Arash3f/nestJs-core-graphql/blob/9361bb8a43ae17d0ae822929e1e33708341d9e4a/src/modules/config/env-config.module.ts#L9) | Unresolved collection entry |
 | 28 | `PG-004` | [tests/e2e/helpers/test-database.ts:40](https://github.com/Arash3f/nestJs-core-graphql/blob/9361bb8a43ae17d0ae822929e1e33708341d9e4a/tests/e2e/helpers/test-database.ts#L40) | Unresolved condition argument of pg#Client |
 | 29 | `PG-004` | [tests/e2e/helpers/test-database.ts:52](https://github.com/Arash3f/nestJs-core-graphql/blob/9361bb8a43ae17d0ae822929e1e33708341d9e4a/tests/e2e/helpers/test-database.ts#L52) | Unresolved condition argument of pg#Client |
-| 30 | `PG-007` | [tests/e2e/helpers/test-database.ts:32](https://github.com/Arash3f/nestJs-core-graphql/blob/9361bb8a43ae17d0ae822929e1e33708341d9e4a/tests/e2e/helpers/test-database.ts#L32) | Unresolved argument of pg#escapeIdentifier |
-| 31 | `PG-008` | [tests/e2e/helpers/test-database.ts:40](https://github.com/Arash3f/nestJs-core-graphql/blob/9361bb8a43ae17d0ae822929e1e33708341d9e4a/tests/e2e/helpers/test-database.ts#L40) | Cannot verify pg#Client text |
-| 32 | `PG-008` | [tests/e2e/helpers/test-database.ts:52](https://github.com/Arash3f/nestJs-core-graphql/blob/9361bb8a43ae17d0ae822929e1e33708341d9e4a/tests/e2e/helpers/test-database.ts#L52) | Cannot verify pg#Client text |
-| 33 | `PG-010` | [tests/e2e/helpers/test-database.ts:40](https://github.com/Arash3f/nestJs-core-graphql/blob/9361bb8a43ae17d0ae822929e1e33708341d9e4a/tests/e2e/helpers/test-database.ts#L40) | Unresolved condition argument of pg#Client |
-| 34 | `PG-010` | [tests/e2e/helpers/test-database.ts:52](https://github.com/Arash3f/nestJs-core-graphql/blob/9361bb8a43ae17d0ae822929e1e33708341d9e4a/tests/e2e/helpers/test-database.ts#L52) | Unresolved condition argument of pg#Client |
-| 35 | `PG-011` | [tests/e2e/helpers/test-database.ts:35](https://github.com/Arash3f/nestJs-core-graphql/blob/9361bb8a43ae17d0ae822929e1e33708341d9e4a/tests/e2e/helpers/test-database.ts#L35) | Cannot verify pg#Client sslnegotiation |
+| 30 | `PG-006` | [tests/e2e/helpers/test-database.ts:40](https://github.com/Arash3f/nestJs-core-graphql/blob/9361bb8a43ae17d0ae822929e1e33708341d9e4a/tests/e2e/helpers/test-database.ts#L40) | Unresolved argument of pg#Client |
+| 31 | `PG-006` | [tests/e2e/helpers/test-database.ts:52](https://github.com/Arash3f/nestJs-core-graphql/blob/9361bb8a43ae17d0ae822929e1e33708341d9e4a/tests/e2e/helpers/test-database.ts#L52) | Unresolved argument of pg#Client |
+| 32 | `PG-007` | [tests/e2e/helpers/test-database.ts:32](https://github.com/Arash3f/nestJs-core-graphql/blob/9361bb8a43ae17d0ae822929e1e33708341d9e4a/tests/e2e/helpers/test-database.ts#L32) | Unresolved argument of pg#escapeIdentifier |
+| 33 | `PG-008` | [tests/e2e/helpers/test-database.ts:40](https://github.com/Arash3f/nestJs-core-graphql/blob/9361bb8a43ae17d0ae822929e1e33708341d9e4a/tests/e2e/helpers/test-database.ts#L40) | Cannot verify pg#Client text |
+| 34 | `PG-008` | [tests/e2e/helpers/test-database.ts:52](https://github.com/Arash3f/nestJs-core-graphql/blob/9361bb8a43ae17d0ae822929e1e33708341d9e4a/tests/e2e/helpers/test-database.ts#L52) | Cannot verify pg#Client text |
+| 35 | `PG-010` | [tests/e2e/helpers/test-database.ts:40](https://github.com/Arash3f/nestJs-core-graphql/blob/9361bb8a43ae17d0ae822929e1e33708341d9e4a/tests/e2e/helpers/test-database.ts#L40) | Unresolved condition argument of pg#Client |
+| 36 | `PG-010` | [tests/e2e/helpers/test-database.ts:52](https://github.com/Arash3f/nestJs-core-graphql/blob/9361bb8a43ae17d0ae822929e1e33708341d9e4a/tests/e2e/helpers/test-database.ts#L52) | Unresolved condition argument of pg#Client |
+| 37 | `PG-011` | [tests/e2e/helpers/test-database.ts:35](https://github.com/Arash3f/nestJs-core-graphql/blob/9361bb8a43ae17d0ae822929e1e33708341d9e4a/tests/e2e/helpers/test-database.ts#L35) | Cannot verify pg#Client sslnegotiation |
 
 </details>
 
@@ -104,7 +89,7 @@ The following table lists the libraries in this project that have a rule pack.
 | Library | Installed | Failed | Passed | Open | Not applicable |
 |---|---|---:|---:|---:|---:|
 | `@nestjs/core` | 12.7.3 | 0 | 143 | 24 | 0 |
-| `pg` | 8.22.0 | 2 | 15 | 8 | 4 |
+| `pg` | 8.22.0 | 0 | 15 | 10 | 4 |
 | `vitest` | 5.1.2 | 0 | 9 | 0 | 0 |
 | `@nestjs/throttler` | 6.8.0 | 0 | 7 | 0 | 0 |
 | `@nestjs/jwt` | 12.0.5 | 0 | 2 | 2 | 2 |
@@ -118,7 +103,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `@nestjs/testing` | 12.7.3 | 0 | 0 | 0 | 0 |
 | `fastify` | 5.12.10 | 0 | 0 | 0 | 0 |
 | `rxjs` | 7.8.2 | 0 | 0 | 0 | 0 |
-| **Total** | | **2** | **181** | **35** | **11** |
+| **Total** | | **0** | **181** | **37** | **11** |
 
 <details>
 <summary>Results by rule (54 rules)</summary>
@@ -163,7 +148,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`PG-001`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L673-L675) | 0 | 3 | 0 | 0 |
 | [`PG-003`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/package.json#L72-L74) | 0 | 1 | 0 | 0 |
 | [`PG-004`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 1 | 2 | 0 |
-| [`PG-006`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 2 | 1 | 0 | 0 |
+| [`PG-006`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 1 | 2 | 0 |
 | [`PG-007`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/utils.js#L179-L181) | 0 | 0 | 1 | 0 |
 | [`PG-008`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/query.js#L152-L155) | 0 | 0 | 2 | 1 |
 | [`PG-009`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 3 | 0 | 0 |
@@ -197,7 +182,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Arash3f/nestJs-core-graphql.git

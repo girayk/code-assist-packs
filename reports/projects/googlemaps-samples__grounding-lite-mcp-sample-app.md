@@ -6,8 +6,8 @@ The scan reported no problems. 7 of the 67 checks stayed open.
 |---|---|
 | Project | [googlemaps-samples/grounding-lite-mcp-sample-app](https://github.com/googlemaps-samples/grounding-lite-mcp-sample-app) |
 | Commit | [`bb6fd96`](https://github.com/googlemaps-samples/grounding-lite-mcp-sample-app/tree/bb6fd96ae268d68497a89d6fc81d54d802d277c3) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 23 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 7 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 4 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 3 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | **Total** | **7** | |
 
 <details>
@@ -40,11 +41,11 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `AXIOS-006` | [api/previewHandler.ts:54](https://github.com/googlemaps-samples/grounding-lite-mcp-sample-app/blob/bb6fd96ae268d68497a89d6fc81d54d802d277c3/api/previewHandler.ts#L54) | Cannot verify axios#default.get baseUrl, withXsrfToken |
-| 2 | `AXIOS-009` | [api/previewHandler.ts:54](https://github.com/googlemaps-samples/grounding-lite-mcp-sample-app/blob/bb6fd96ae268d68497a89d6fc81d54d802d277c3/api/previewHandler.ts#L54) | Cannot verify axios#default.get transitional.silentJSONParsing, transitional.forcedJSONParsing, transitional.clarifyTimeoutError, transitional.legacyInterceptor |
-| 3 | `AXIOS-012` | [api/previewHandler.ts:54](https://github.com/googlemaps-samples/grounding-lite-mcp-sample-app/blob/bb6fd96ae268d68497a89d6fc81d54d802d277c3/api/previewHandler.ts#L54) | Cannot verify axios#default.get validateStatus |
+| 1 | `AXIOS-006` | [api/previewHandler.ts:54](https://github.com/googlemaps-samples/grounding-lite-mcp-sample-app/blob/bb6fd96ae268d68497a89d6fc81d54d802d277c3/api/previewHandler.ts#L54) | A condition decides whether axios#default.get runs |
+| 2 | `AXIOS-009` | [api/previewHandler.ts:54](https://github.com/googlemaps-samples/grounding-lite-mcp-sample-app/blob/bb6fd96ae268d68497a89d6fc81d54d802d277c3/api/previewHandler.ts#L54) | A condition decides whether axios#default.get runs |
+| 3 | `AXIOS-012` | [api/previewHandler.ts:54](https://github.com/googlemaps-samples/grounding-lite-mcp-sample-app/blob/bb6fd96ae268d68497a89d6fc81d54d802d277c3/api/previewHandler.ts#L54) | A condition decides whether axios#default.get runs |
 | 4 | `EXPRESS-005` | [start.ts:178](https://github.com/googlemaps-samples/grounding-lite-mcp-sample-app/blob/bb6fd96ae268d68497a89d6fc81d54d802d277c3/start.ts#L178) | Unresolved condition argument of express#default |
-| 5 | `EXPRESS-007` | [start.ts:121](https://github.com/googlemaps-samples/grounding-lite-mcp-sample-app/blob/bb6fd96ae268d68497a89d6fc81d54d802d277c3/start.ts#L121) | Unresolved argument of express#default |
+| 5 | `EXPRESS-007` | [start.ts:121](https://github.com/googlemaps-samples/grounding-lite-mcp-sample-app/blob/bb6fd96ae268d68497a89d6fc81d54d802d277c3/start.ts#L121) | A condition decides whether express#default runs |
 | 6 | `EXPRESS-014` | [start.ts:189](https://github.com/googlemaps-samples/grounding-lite-mcp-sample-app/blob/bb6fd96ae268d68497a89d6fc81d54d802d277c3/start.ts#L189) | Unresolved argument of express#default |
 | 7 | `EXPRESS-021` | [start.ts:189](https://github.com/googlemaps-samples/grounding-lite-mcp-sample-app/blob/bb6fd96ae268d68497a89d6fc81d54d802d277c3/start.ts#L189) | Unresolved argument of express#default |
 
@@ -106,7 +107,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/googlemaps-samples/grounding-lite-mcp-sample-app.git

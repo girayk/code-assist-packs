@@ -1,71 +1,30 @@
 # hexlet-basics/hexlet-basics
 
-The scan reported 20 warnings. Nobody has reviewed the warnings yet.
+The scan reported no problems. 555 of the 1,763 checks stayed open.
 
 | | |
 |---|---|
 | Project | [hexlet-basics/hexlet-basics](https://github.com/hexlet-basics/hexlet-basics) |
 | Commit | [`f7abd4f`](https://github.com/hexlet-basics/hexlet-basics/tree/f7abd4fa3617acb969bdd94585cfa1866e2a4016) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 262 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 1,783 checks. A check is one rule applied to one place in the code.
+Code Assist made 1,763 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 20 | Code Assist found that the code breaks the rule |
+| Failed | 0 | Code Assist found that the code breaks the rule |
 | Passed | 1,207 | The code follows the rule |
 | Open | 555 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 1 | The rule does not concern this place or the installed version |
-| **Total** | **1,783** | |
+| **Total** | **1,763** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
 Every check is listed in [hexlet-basics__hexlet-basics.csv](hexlet-basics__hexlet-basics.csv). Some rows look the same, because a rule can make several checks on one line, for example one per argument.
-
-## Findings
-
-### 1. Warning: `TQ-QUERY-008`, 20 places
-
-| | |
-|---|---|
-| Rule | `TQ-QUERY-008` ([source](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/migrating-to-v5.md#L371-L377)) |
-| Severity | Warning |
-| Library | `@tanstack/react-query` 5.108.6 |
-| Review | Not reviewed |
-
-**Problem.** @tanstack/react-query#infiniteQueryOptions requires getNextPageParam.
-
-**Fix.** Supply a callback that returns the next page parameter or null or undefined at the end.
-
-<details>
-<summary>All 20 places</summary>
-
-- [src/client/@tanstack/react-query.gen.ts:141](https://github.com/hexlet-basics/hexlet-basics/blob/f7abd4fa3617acb969bdd94585cfa1866e2a4016/src/client/%40tanstack/react-query.gen.ts#L141)
-- [src/client/@tanstack/react-query.gen.ts:301](https://github.com/hexlet-basics/hexlet-basics/blob/f7abd4fa3617acb969bdd94585cfa1866e2a4016/src/client/%40tanstack/react-query.gen.ts#L301)
-- [src/client/@tanstack/react-query.gen.ts:349](https://github.com/hexlet-basics/hexlet-basics/blob/f7abd4fa3617acb969bdd94585cfa1866e2a4016/src/client/%40tanstack/react-query.gen.ts#L349)
-- [src/client/@tanstack/react-query.gen.ts:516](https://github.com/hexlet-basics/hexlet-basics/blob/f7abd4fa3617acb969bdd94585cfa1866e2a4016/src/client/%40tanstack/react-query.gen.ts#L516)
-- [src/client/@tanstack/react-query.gen.ts:728](https://github.com/hexlet-basics/hexlet-basics/blob/f7abd4fa3617acb969bdd94585cfa1866e2a4016/src/client/%40tanstack/react-query.gen.ts#L728)
-- [src/client/@tanstack/react-query.gen.ts:903](https://github.com/hexlet-basics/hexlet-basics/blob/f7abd4fa3617acb969bdd94585cfa1866e2a4016/src/client/%40tanstack/react-query.gen.ts#L903)
-- [src/client/@tanstack/react-query.gen.ts:1124](https://github.com/hexlet-basics/hexlet-basics/blob/f7abd4fa3617acb969bdd94585cfa1866e2a4016/src/client/%40tanstack/react-query.gen.ts#L1124)
-- [src/client/@tanstack/react-query.gen.ts:1166](https://github.com/hexlet-basics/hexlet-basics/blob/f7abd4fa3617acb969bdd94585cfa1866e2a4016/src/client/%40tanstack/react-query.gen.ts#L1166)
-- [src/client/@tanstack/react-query.gen.ts:1225](https://github.com/hexlet-basics/hexlet-basics/blob/f7abd4fa3617acb969bdd94585cfa1866e2a4016/src/client/%40tanstack/react-query.gen.ts#L1225)
-- [src/client/@tanstack/react-query.gen.ts:1423](https://github.com/hexlet-basics/hexlet-basics/blob/f7abd4fa3617acb969bdd94585cfa1866e2a4016/src/client/%40tanstack/react-query.gen.ts#L1423)
-- [src/client/@tanstack/react-query.gen.ts:1465](https://github.com/hexlet-basics/hexlet-basics/blob/f7abd4fa3617acb969bdd94585cfa1866e2a4016/src/client/%40tanstack/react-query.gen.ts#L1465)
-- [src/client/@tanstack/react-query.gen.ts:1560](https://github.com/hexlet-basics/hexlet-basics/blob/f7abd4fa3617acb969bdd94585cfa1866e2a4016/src/client/%40tanstack/react-query.gen.ts#L1560)
-- [src/client/@tanstack/react-query.gen.ts:1667](https://github.com/hexlet-basics/hexlet-basics/blob/f7abd4fa3617acb969bdd94585cfa1866e2a4016/src/client/%40tanstack/react-query.gen.ts#L1667)
-- [src/client/@tanstack/react-query.gen.ts:1766](https://github.com/hexlet-basics/hexlet-basics/blob/f7abd4fa3617acb969bdd94585cfa1866e2a4016/src/client/%40tanstack/react-query.gen.ts#L1766)
-- [src/client/@tanstack/react-query.gen.ts:1841](https://github.com/hexlet-basics/hexlet-basics/blob/f7abd4fa3617acb969bdd94585cfa1866e2a4016/src/client/%40tanstack/react-query.gen.ts#L1841)
-- [src/client/@tanstack/react-query.gen.ts:1883](https://github.com/hexlet-basics/hexlet-basics/blob/f7abd4fa3617acb969bdd94585cfa1866e2a4016/src/client/%40tanstack/react-query.gen.ts#L1883)
-- [src/client/@tanstack/react-query.gen.ts:2059](https://github.com/hexlet-basics/hexlet-basics/blob/f7abd4fa3617acb969bdd94585cfa1866e2a4016/src/client/%40tanstack/react-query.gen.ts#L2059)
-- [src/client/@tanstack/react-query.gen.ts:2185](https://github.com/hexlet-basics/hexlet-basics/blob/f7abd4fa3617acb969bdd94585cfa1866e2a4016/src/client/%40tanstack/react-query.gen.ts#L2185)
-- [src/client/@tanstack/react-query.gen.ts:2773](https://github.com/hexlet-basics/hexlet-basics/blob/f7abd4fa3617acb969bdd94585cfa1866e2a4016/src/client/%40tanstack/react-query.gen.ts#L2773)
-- [src/client/@tanstack/react-query.gen.ts:2831](https://github.com/hexlet-basics/hexlet-basics/blob/f7abd4fa3617acb969bdd94585cfa1866e2a4016/src/client/%40tanstack/react-query.gen.ts#L2831)
-
-</details>
 
 ## Open checks
 
@@ -73,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 555 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 551 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 4 | It is added in a way that the source does not show completely. |
 | **Total** | **555** | |
 
 To see all 555 open checks, filter [hexlet-basics__hexlet-basics.csv](hexlet-basics__hexlet-basics.csv) by the outcome `Open`.
@@ -84,7 +44,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 | Library | Installed | Failed | Passed | Open | Not applicable |
 |---|---|---:|---:|---:|---:|
-| `@tanstack/react-query` | 5.108.6 | 20 | 427 | 510 | 0 |
+| `@tanstack/react-query` | 5.108.6 | 0 | 427 | 510 | 0 |
 | `zod` | 4.6.7 | 0 | 569 | 0 | 0 |
 | `react-i18next` | 18.0.3 | 0 | 145 | 2 | 0 |
 | `@tanstack/react-router` | 1.171.0 | 0 | 29 | 42 | 0 |
@@ -98,7 +58,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `react-dom` | 19.3.1 | 0 | 0 | 0 | 0 |
 | `vite` | 8.4.1 | 0 | 0 | 0 | 0 |
 | `zustand` | 5.1.0 | 0 | 0 | 0 | 0 |
-| **Total** | | **20** | **1,207** | **555** | **1** |
+| **Total** | | **0** | **1,207** | **555** | **1** |
 
 <details>
 <summary>Results by rule (51 rules)</summary>
@@ -120,7 +80,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`TQ-QUERY-002`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/reference/functions/QueryClientProvider.md#L23-L36) | 0 | 0 | 1 | 0 |
 | [`TQ-QUERY-005`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/packages/react-query/src/queryOptions.ts#L241-L252) | 0 | 79 | 0 | 0 |
 | [`TQ-QUERY-006`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/query-keys.md#L6-L13) | 0 | 1 | 131 | 0 |
-| [`TQ-QUERY-008`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/migrating-to-v5.md#L371-L377) | 20 | 1 | 0 | 0 |
+| [`TQ-QUERY-008`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/migrating-to-v5.md#L371-L377) | 0 | 1 | 0 | 0 |
 | [`TQ-QUERY-012`](https://github.com/TanStack/query/blob/40991b1632e48d50b43c0016fdf4253bd78bc62e/packages/query-core/src/queryObserver.ts#L203-L213) | 0 | 1 | 52 | 0 |
 | [`TQ-QUERY-013`](https://github.com/TanStack/query/blob/40991b1632e48d50b43c0016fdf4253bd78bc62e/packages/query-core/src/queryClient.ts#L91-L98) | 0 | 6 | 0 | 0 |
 | [`TQ-QUERY-014`](https://tanstack.com/query/latest/docs/framework/react/guides/migrating-to-v5) | 0 | 80 | 52 | 0 |
@@ -173,7 +133,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/hexlet-basics/hexlet-basics.git

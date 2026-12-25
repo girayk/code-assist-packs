@@ -1,0 +1,1125 @@
+library,rule,outcome,file,line,reason
+fastify,FASTIFY-011,Passed,apps/api/test/unit/encrypted-transport.test.ts,17,
+fastify,FASTIFY-011,Passed,apps/api/test/unit/metrics.test.ts,183,
+fastify,FASTIFY-013,Not applicable,apps/api/test/unit/encrypted-transport.test.ts,40,
+fastify,FASTIFY-013,Not applicable,apps/api/test/unit/metrics.test.ts,185,
+fastify,FASTIFY-014,Open,apps/api/test/unit/encrypted-transport.test.ts,40,Cannot verify fastify#default handlerTimeout
+fastify,FASTIFY-014,Open,apps/api/test/unit/metrics.test.ts,185,Cannot verify fastify#default handlerTimeout
+fastify,FASTIFY-015,Not applicable,apps/api/test/unit/encrypted-transport.test.ts,40,
+fastify,FASTIFY-015,Not applicable,apps/api/test/unit/metrics.test.ts,185,
+fastify,FASTIFY-016,Open,apps/api/test/unit/encrypted-transport.test.ts,40,Cannot verify fastify#default bodyLimit
+fastify,FASTIFY-016,Open,apps/api/test/unit/metrics.test.ts,185,Cannot verify fastify#default bodyLimit
+fastify,FASTIFY-021,Open,apps/api/test/unit/metrics.test.ts,185,Cannot verify fastify#default schema.body
+helmet,HELMET-001,Not applicable,apps/api/package.json,1,
+helmet,HELMET-002,Not applicable,apps/api/src/main.ts,208,
+helmet,HELMET-005,Not applicable,apps/api/src/main.ts,208,
+helmet,HELMET-006,Not applicable,apps/api/src/main.ts,208,
+helmet,HELMET-007,Not applicable,apps/api/src/main.ts,208,
+helmet,HELMET-008,Not applicable,apps/api/src/main.ts,208,
+helmet,HELMET-009,Not applicable,apps/api/src/main.ts,208,
+helmet,HELMET-010,Not applicable,apps/api/src/main.ts,208,
+helmet,HELMET-011,Not applicable,apps/api/src/main.ts,208,
+helmet,HELMET-012,Not applicable,apps/api/src/main.ts,208,
+helmet,HELMET-013,Not applicable,apps/api/src/main.ts,208,
+helmet,HELMET-014,Not applicable,apps/api/src/main.ts,208,
+helmet,HELMET-015,Not applicable,apps/api/src/main.ts,208,
+helmet,HELMET-016,Not applicable,apps/api/src/main.ts,208,
+helmet,HELMET-017,Not applicable,apps/api/src/main.ts,208,
+@nestjs/core,NEST-ASYNC-CONTEXT-001,Passed,apps/api/src/domains/metrics/metrics.module.ts,24,
+@nestjs/core,NEST-ASYNC-CONTEXT-001,Passed,apps/api/src/domains/metrics/metrics.module.ts,28,
+@nestjs/core,NEST-ASYNC-CONTEXT-001,Passed,apps/api/src/domains/metrics/metrics.module.ts,45,
+@nestjs/core,NEST-ASYNC-CONTEXT-001,Open,apps/api/src/domains/sync-storage/repositories/mutation-context.ts,20,Unresolved argument of node:async_hooks#AsyncLocalStorage
+@nestjs/core,NEST-ASYNC-CONTEXT-001,Open,apps/api/src/domains/sync-storage/repositories/mutation-context.ts,109,Unresolved argument of node:async_hooks#AsyncLocalStorage
+@nestjs/core,NEST-ASYNC-CONTEXT-001,Passed,apps/api/src/domains/sync-storage/services/versioning.service.ts,157,
+@nestjs/core,NEST-ASYNC-CONTEXT-001,Passed,apps/api/src/domains/sync-storage/services/versioning.service.ts,190,
+@nestjs/core,NEST-ASYNC-CONTEXT-001,Passed,apps/api/src/transport/gateway.ts,51,
+@nestjs/core,NEST-ASYNC-CONTEXT-001,Passed,apps/api/test/unit/metrics.test.ts,336,
+@nestjs/cli,NEST-CLI-001,Passed,apps/api/nest-cli.json,1,
+@nestjs/config,NEST-CONFIG-001,Passed,apps/api/src/app.module.ts,26,
+@nestjs/config,NEST-CONFIG-004,Passed,apps/api/src/app.module.ts,26,
+@nestjs/config,NEST-CONFIG-005,Open,apps/api/src/app.module.ts,26,Unresolved argument of @nestjs/config#ConfigModule.forRoot
+@nestjs/cqrs,NEST-CQRS-003,Passed,apps/api/src/domains/sync-storage/commands/handlers/clear-storage.handler.ts,5,
+@nestjs/cqrs,NEST-CQRS-003,Passed,apps/api/src/domains/sync-storage/commands/handlers/remove-item.handler.ts,5,
+@nestjs/cqrs,NEST-CQRS-003,Passed,apps/api/src/domains/sync-storage/commands/handlers/set-item.handler.ts,11,
+@nestjs/cqrs,NEST-CQRS-003,Passed,apps/api/src/domains/sync-storage/queries/handlers/get-all-items.handler.ts,6,
+@nestjs/cqrs,NEST-CQRS-003,Passed,apps/api/src/domains/sync-storage/queries/handlers/get-item.handler.ts,6,
+@nestjs/cqrs,NEST-CQRS-003,Passed,apps/api/src/domains/sync-storage/queries/handlers/get-keys.handler.ts,5,
+@nestjs/cqrs,NEST-CQRS-004,Open,apps/api/src/domains/mcp/storage.mcp.ts,349,Unresolved argument of @nestjs/cqrs#CommandBus
+@nestjs/cqrs,NEST-CQRS-004,Open,apps/api/src/domains/mcp/storage.mcp.ts,383,Unresolved argument of @nestjs/cqrs#CommandBus
+@nestjs/cqrs,NEST-CQRS-004,Open,apps/api/src/domains/mcp/storage.mcp.ts,409,Unresolved argument of @nestjs/cqrs#CommandBus
+@nestjs/cqrs,NEST-CQRS-004,Open,apps/api/src/domains/sync-storage/controllers/sync-storage.controller.ts,159,Unresolved argument of @nestjs/cqrs#CommandBus
+@nestjs/cqrs,NEST-CQRS-004,Open,apps/api/src/domains/sync-storage/controllers/sync-storage.controller.ts,182,Unresolved argument of @nestjs/cqrs#CommandBus
+@nestjs/cqrs,NEST-CQRS-004,Open,apps/api/src/domains/sync-storage/controllers/sync-storage.controller.ts,329,Unresolved argument of @nestjs/cqrs#CommandBus
+@nestjs/cqrs,NEST-CQRS-004,Open,apps/api/src/domains/sync-storage/gateways/sync-storage.gateway.ts,156,Unresolved argument of @nestjs/cqrs#CommandBus
+@nestjs/cqrs,NEST-CQRS-004,Open,apps/api/src/domains/sync-storage/gateways/sync-storage.gateway.ts,191,Unresolved argument of @nestjs/cqrs#CommandBus
+@nestjs/cqrs,NEST-CQRS-004,Open,apps/api/src/domains/sync-storage/gateways/sync-storage.gateway.ts,348,Unresolved argument of @nestjs/cqrs#CommandBus
+@nestjs/cqrs,NEST-CQRS-004,Open,apps/api/src/domains/sync-storage/services/sync-storage.service.ts,30,Unresolved argument of @nestjs/cqrs#CommandBus
+@nestjs/cqrs,NEST-CQRS-004,Open,apps/api/src/domains/sync-storage/services/sync-storage.service.ts,44,Unresolved argument of @nestjs/cqrs#CommandBus
+@nestjs/cqrs,NEST-CQRS-004,Open,apps/api/src/domains/sync-storage/services/sync-storage.service.ts,65,Unresolved argument of @nestjs/cqrs#CommandBus
+@nestjs/cqrs,NEST-CQRS-005,Open,apps/api/src/domains/mcp/storage.mcp.ts,220,Unresolved argument of @nestjs/cqrs#QueryBus
+@nestjs/cqrs,NEST-CQRS-005,Open,apps/api/src/domains/mcp/storage.mcp.ts,251,Unresolved argument of @nestjs/cqrs#QueryBus
+@nestjs/cqrs,NEST-CQRS-005,Open,apps/api/src/domains/mcp/storage.mcp.ts,291,Unresolved argument of @nestjs/cqrs#QueryBus
+@nestjs/cqrs,NEST-CQRS-005,Open,apps/api/src/domains/mcp/storage.mcp.ts,579,Unresolved argument of @nestjs/cqrs#QueryBus
+@nestjs/cqrs,NEST-CQRS-005,Open,apps/api/src/domains/mcp/storage.mcp.ts,600,Unresolved argument of @nestjs/cqrs#QueryBus
+@nestjs/cqrs,NEST-CQRS-005,Open,apps/api/src/domains/sync-storage/controllers/sync-storage.controller.ts,127,Unresolved argument of @nestjs/cqrs#QueryBus
+@nestjs/cqrs,NEST-CQRS-005,Open,apps/api/src/domains/sync-storage/controllers/sync-storage.controller.ts,279,Unresolved argument of @nestjs/cqrs#QueryBus
+@nestjs/cqrs,NEST-CQRS-005,Open,apps/api/src/domains/sync-storage/controllers/sync-storage.controller.ts,313,Unresolved argument of @nestjs/cqrs#QueryBus
+@nestjs/cqrs,NEST-CQRS-005,Open,apps/api/src/domains/sync-storage/gateways/sync-storage.gateway.ts,222,Unresolved argument of @nestjs/cqrs#QueryBus
+@nestjs/cqrs,NEST-CQRS-005,Open,apps/api/src/domains/sync-storage/gateways/sync-storage.gateway.ts,292,Unresolved argument of @nestjs/cqrs#QueryBus
+@nestjs/cqrs,NEST-CQRS-005,Open,apps/api/src/domains/sync-storage/services/sync-storage.service.ts,37,Unresolved argument of @nestjs/cqrs#QueryBus
+@nestjs/cqrs,NEST-CQRS-005,Open,apps/api/src/domains/sync-storage/services/sync-storage.service.ts,51,Unresolved argument of @nestjs/cqrs#QueryBus
+@nestjs/cqrs,NEST-CQRS-005,Open,apps/api/src/domains/sync-storage/services/sync-storage.service.ts,58,Unresolved argument of @nestjs/cqrs#QueryBus
+@nestjs/core,NEST-GUARD-001,Passed,apps/api/src/domains/admin/admin.controller.ts,24,
+@nestjs/core,NEST-GUARD-001,Passed,apps/api/src/domains/admin/server-storage.controller.ts,50,
+@nestjs/core,NEST-GUARD-001,Passed,apps/api/src/domains/admin/settings.controller.ts,20,
+@nestjs/core,NEST-GUARD-001,Passed,apps/api/src/domains/mcp/control.ts,250,
+@nestjs/core,NEST-GUARD-001,Passed,apps/api/src/domains/project-backups/project-backups.controller.ts,25,
+@nestjs/core,NEST-GUARD-001,Passed,apps/api/src/domains/sync-storage/gateways/sync-storage.gateway.ts,62,
+@nestjs/core,NEST-LOG-001,Open,apps/api/test/bench/storage-overwrite.ts,13,Unresolved argument of @nestjs/common#Logger.overrideLogger
+@nestjs/core,NEST-NODE-001,Not applicable,apps/api/package.json,1,
+@nestjs/swagger,NEST-OAS-003,Not applicable,apps/api/package.json,1,
+@nestjs/swagger,NEST-OAS-006,Not applicable,apps/api/src/utils/swagger.util.ts,28,
+@nestjs/core,NEST-PIPE-002,Open,apps/api/src/main.ts,205,Unproven argument context
+@nestjs/core,NEST-REFLECTOR-001,Open,apps/api/src/domains/sync-storage/guards/api-key.guard.ts,78,Unresolved argument of @nestjs/core#Reflector
+@nestjs/core,NEST-REFLECTOR-002,Open,apps/api/src/interceptors/response-serializer.interceptor.ts,80,Unresolved argument of @nestjs/core#Reflector
+@nestjs/testing,NEST-TEST-002,Passed,apps/api/test/app.e2e-spec.ts,11,
+@nestjs/testing,NEST-TEST-002,Passed,apps/api/test/unit/mcp.test.ts,242,
+@nestjs/testing,NEST-TEST-002,Passed,apps/api/test/unit/metrics.test.ts,505,
+@nestjs/testing,NEST-TEST-002,Passed,apps/api/test/unit/sso-redirect.test.ts,12,
+@nestjs/throttler,NEST-THROTTLE-003,Not applicable,apps/api/package.json,1,
+@nestjs/core,NEST-VALIDATE-002,Passed,apps/api/src/main.ts,205,
+@nestjs/websockets,NEST-WS-003,Passed,apps/api/src/domains/sync-storage/gateways/sync-storage.gateway.ts,141,
+@nestjs/websockets,NEST-WS-003,Passed,apps/api/src/domains/sync-storage/gateways/sync-storage.gateway.ts,177,
+@nestjs/websockets,NEST-WS-003,Passed,apps/api/src/domains/sync-storage/gateways/sync-storage.gateway.ts,208,
+@nestjs/websockets,NEST-WS-003,Passed,apps/api/src/domains/sync-storage/gateways/sync-storage.gateway.ts,252,
+@nestjs/websockets,NEST-WS-003,Passed,apps/api/src/domains/sync-storage/gateways/sync-storage.gateway.ts,272,
+@nestjs/websockets,NEST-WS-003,Passed,apps/api/src/domains/sync-storage/gateways/sync-storage.gateway.ts,309,
+@nestjs/websockets,NEST-WS-003,Passed,apps/api/src/domains/sync-storage/gateways/sync-storage.gateway.ts,325,
+@nestjs/websockets,NEST-WS-003,Passed,apps/api/src/domains/sync-storage/gateways/sync-storage.gateway.ts,342,
+@nestjs/websockets,NEST-WS-004,Passed,apps/api/src/domains/sync-storage/gateways/sync-storage.gateway.ts,54,
+@nestjs/websockets,NEST-WS-005,Passed,apps/api/src/domains/sync-storage/gateways/sync-storage.gateway.ts,54,
+@nestjs/websockets,NEST-WS-006,Passed,apps/api/src/domains/sync-storage/gateways/sync-storage.gateway.ts,141,
+@nestjs/websockets,NEST-WS-006,Passed,apps/api/src/domains/sync-storage/gateways/sync-storage.gateway.ts,177,
+@nestjs/websockets,NEST-WS-006,Passed,apps/api/src/domains/sync-storage/gateways/sync-storage.gateway.ts,208,
+@nestjs/websockets,NEST-WS-006,Passed,apps/api/src/domains/sync-storage/gateways/sync-storage.gateway.ts,252,
+@nestjs/websockets,NEST-WS-006,Passed,apps/api/src/domains/sync-storage/gateways/sync-storage.gateway.ts,272,
+@nestjs/websockets,NEST-WS-006,Passed,apps/api/src/domains/sync-storage/gateways/sync-storage.gateway.ts,309,
+@nestjs/websockets,NEST-WS-006,Passed,apps/api/src/domains/sync-storage/gateways/sync-storage.gateway.ts,325,
+@nestjs/websockets,NEST-WS-006,Passed,apps/api/src/domains/sync-storage/gateways/sync-storage.gateway.ts,342,
+next,NEXT-ACTION-001,Not applicable,apps/docs/app/(home)/layout.tsx,5,
+next,NEXT-ACTION-001,Not applicable,apps/docs/app/(home)/page.tsx,32,
+next,NEXT-ACTION-001,Not applicable,apps/docs/app/api/search/route.ts,4,
+next,NEXT-ACTION-001,Not applicable,apps/docs/app/docs-og/[[...slug]]/route.ts,5,
+next,NEXT-ACTION-001,Not applicable,apps/docs/app/docs-og/[[...slug]]/route.ts,16,
+next,NEXT-ACTION-001,Not applicable,apps/docs/app/docs/[[...slug]]/page.tsx,8,
+next,NEXT-ACTION-001,Not applicable,apps/docs/app/docs/[[...slug]]/page.tsx,38,
+next,NEXT-ACTION-001,Not applicable,apps/docs/app/docs/[[...slug]]/page.tsx,42,
+next,NEXT-ACTION-001,Not applicable,apps/docs/app/docs/layout.tsx,6,
+next,NEXT-ACTION-001,Not applicable,apps/docs/app/layout.config.tsx,4,
+next,NEXT-ACTION-001,Not applicable,apps/docs/app/layout.tsx,7,
+next,NEXT-ACTION-001,Not applicable,apps/docs/app/layout.tsx,18,
+next,NEXT-ACTION-001,Not applicable,apps/docs/app/logo.tsx,4,
+next,NEXT-ACTION-001,Not applicable,apps/docs/components/api-page.tsx,3,
+next,NEXT-ACTION-001,Not applicable,apps/docs/lib/metadata.ts,17,
+next,NEXT-ACTION-001,Not applicable,apps/docs/lib/source.ts,5,
+next,NEXT-ACTION-001,Not applicable,apps/docs/lib/source.ts,11,
+next,NEXT-ACTION-001,Not applicable,apps/docs/mdx-components.tsx,6,
+next,NEXT-ACTION-001,Not applicable,apps/docs/next.config.ts,28,
+next,NEXT-ACTION-001,Not applicable,apps/docs/postcss.config.mjs,1,
+next,NEXT-ACTION-001,Not applicable,apps/docs/source.config.ts,3,
+next,NEXT-APP-001,Open,apps/docs/app/(home)/page.tsx,1,
+next,NEXT-APP-001,Open,apps/docs/app/api/search/route.ts,1,
+next,NEXT-APP-001,Open,apps/docs/app/docs-og/[[...slug]]/route.ts,1,
+next,NEXT-APP-001,Open,apps/docs/app/docs/[[...slug]]/page.tsx,1,
+next,NEXT-CACHE-001,Not applicable,apps/docs/app/(home)/layout.tsx,5,
+next,NEXT-CACHE-001,Not applicable,apps/docs/app/(home)/page.tsx,32,
+next,NEXT-CACHE-001,Not applicable,apps/docs/app/api/search/route.ts,4,
+next,NEXT-CACHE-001,Not applicable,apps/docs/app/docs-og/[[...slug]]/route.ts,5,
+next,NEXT-CACHE-001,Not applicable,apps/docs/app/docs-og/[[...slug]]/route.ts,16,
+next,NEXT-CACHE-001,Not applicable,apps/docs/app/docs/[[...slug]]/page.tsx,8,
+next,NEXT-CACHE-001,Not applicable,apps/docs/app/docs/[[...slug]]/page.tsx,38,
+next,NEXT-CACHE-001,Not applicable,apps/docs/app/docs/[[...slug]]/page.tsx,42,
+next,NEXT-CACHE-001,Not applicable,apps/docs/app/docs/layout.tsx,6,
+next,NEXT-CACHE-001,Not applicable,apps/docs/app/layout.config.tsx,4,
+next,NEXT-CACHE-001,Not applicable,apps/docs/app/layout.tsx,7,
+next,NEXT-CACHE-001,Not applicable,apps/docs/app/layout.tsx,18,
+next,NEXT-CACHE-001,Not applicable,apps/docs/app/logo.tsx,4,
+next,NEXT-CACHE-001,Not applicable,apps/docs/components/api-page.tsx,3,
+next,NEXT-CACHE-001,Not applicable,apps/docs/lib/metadata.ts,17,
+next,NEXT-CACHE-001,Not applicable,apps/docs/lib/source.ts,5,
+next,NEXT-CACHE-001,Not applicable,apps/docs/lib/source.ts,11,
+next,NEXT-CACHE-001,Not applicable,apps/docs/mdx-components.tsx,6,
+next,NEXT-CACHE-001,Not applicable,apps/docs/next.config.ts,28,
+next,NEXT-CACHE-001,Not applicable,apps/docs/postcss.config.mjs,1,
+next,NEXT-CACHE-001,Not applicable,apps/docs/source.config.ts,3,
+next,NEXT-CLIENT-001,Not applicable,apps/docs/app/(home)/layout.tsx,1,
+next,NEXT-CLIENT-001,Not applicable,apps/docs/app/(home)/layout.tsx,1,
+next,NEXT-CLIENT-001,Not applicable,apps/docs/app/(home)/page.tsx,1,
+next,NEXT-CLIENT-001,Not applicable,apps/docs/app/(home)/page.tsx,1,
+next,NEXT-CLIENT-001,Not applicable,apps/docs/app/docs/[[...slug]]/page.tsx,1,
+next,NEXT-CLIENT-001,Not applicable,apps/docs/app/docs/[[...slug]]/page.tsx,42,
+next,NEXT-CLIENT-001,Not applicable,apps/docs/app/docs/layout.tsx,1,
+next,NEXT-CLIENT-001,Not applicable,apps/docs/app/docs/layout.tsx,1,
+next,NEXT-CLIENT-001,Not applicable,apps/docs/app/layout.tsx,1,
+next,NEXT-CLIENT-001,Not applicable,apps/docs/app/layout.tsx,7,
+next,NEXT-CONFIG-001,Open,apps/docs/next.config.ts,1,Unresolved configuration field pageExtensions
+next,NEXT-CONFIG-002,Open,apps/docs/next.config.ts,1,Unresolved configuration field distDir
+next,NEXT-CONFIG-003,Open,apps/docs/next.config.ts,1,Unresolved configuration field basePath
+next,NEXT-EXPORT-001,Open,apps/docs/next.config.ts,1,Unresolved configuration combination
+next,NEXT-FETCH-001,Open,apps/docs/app/(home)/layout.tsx,1,
+next,NEXT-FETCH-001,Open,apps/docs/app/(home)/page.tsx,1,Unresolved nested view calls
+next,NEXT-FETCH-001,Open,apps/docs/app/docs/[[...slug]]/page.tsx,1,Unresolved nested view calls
+next,NEXT-FETCH-001,Open,apps/docs/app/docs/layout.tsx,1,
+next,NEXT-FETCH-001,Open,apps/docs/app/layout.tsx,1,
+next,NEXT-GROUP-001,Open,apps/docs/app/(home)/page.tsx,1,
+next,NEXT-HANDLER-001,Open,apps/docs/app/api/search/route.ts,4,Unresolved entry GET
+next,NEXT-HANDLER-001,Open,apps/docs/app/docs-og/[[...slug]]/route.ts,5,Unresolved result flow for GET
+next,NEXT-IMAGE-001,Not applicable,apps/docs/app/logo.tsx,5,
+next,NEXT-ISR-001,Open,apps/docs/app/api/search/route.ts,4,Unresolved entry GET
+next,NEXT-ISR-001,Open,apps/docs/app/docs-og/[[...slug]]/route.ts,5,Unresolved invocation target
+next,NEXT-LAYOUT-001,Open,apps/docs/app/layout.tsx,1,
+next,NEXT-LINK-001,Passed,apps/docs/app/(home)/page.tsx,51,
+next,NEXT-LINK-001,Passed,apps/docs/app/(home)/page.tsx,54,
+next,NEXT-LINK-001,Passed,apps/docs/app/(home)/page.tsx,121,
+next,NEXT-LINK-001,Open,apps/docs/app/(home)/page.tsx,127,"Cannot verify next/link#default href, as"
+next,NEXT-LINK-001,Passed,apps/docs/app/(home)/page.tsx,155,
+next,NEXT-LINK-001,Open,apps/docs/app/(home)/page.tsx,176,"Cannot verify next/link#default href, as"
+next,NEXT-LOCALE-001,Open,apps/docs/next.config.ts,1,Unresolved configuration combination
+next,NEXT-META-001,Open,apps/docs/app/(home)/layout.tsx,1,
+next,NEXT-META-001,Open,apps/docs/app/(home)/page.tsx,1,
+next,NEXT-META-001,Open,apps/docs/app/docs/[[...slug]]/page.tsx,1,
+next,NEXT-META-001,Open,apps/docs/app/docs/layout.tsx,1,
+next,NEXT-META-001,Open,apps/docs/app/layout.tsx,7,
+next,NEXT-MIG-001,Passed,apps/docs/package.json,1,
+next,NEXT-RENDER-001,Open,apps/docs/app/docs/[[...slug]]/page.tsx,38,Unresolved return for generateStaticParams
+next,NEXT-RSC-001,Open,apps/docs/app/(home)/layout.tsx,1,
+next,NEXT-RSC-001,Open,apps/docs/app/(home)/page.tsx,1,Unresolved nested view calls
+next,NEXT-RSC-001,Open,apps/docs/app/api/search/route.ts,1,
+next,NEXT-RSC-001,Open,apps/docs/app/docs-og/[[...slug]]/route.ts,1,
+next,NEXT-RSC-001,Open,apps/docs/app/docs/[[...slug]]/page.tsx,1,Unresolved nested view calls
+next,NEXT-RSC-001,Open,apps/docs/app/docs/layout.tsx,1,
+next,NEXT-RSC-001,Open,apps/docs/app/layout.config.tsx,1,
+next,NEXT-RSC-001,Open,apps/docs/app/layout.tsx,1,
+next,NEXT-RSC-001,Open,apps/docs/app/logo.tsx,1,
+next,NEXT-RSC-001,Open,apps/docs/lib/metadata.ts,1,
+next,NEXT-RSC-001,Open,apps/docs/lib/source.ts,1,
+next,NEXT-RSC-001,Open,apps/docs/mdx-components.tsx,1,
+next,NEXT-RUNTIME-001,Not applicable,apps/docs/app/api/search/route.ts,4,
+next,NEXT-RUNTIME-001,Not applicable,apps/docs/app/docs-og/[[...slug]]/route.ts,5,
+next,NEXT-RUNTIME-002,Open,apps/docs/app/(home)/layout.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,apps/docs/app/(home)/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,apps/docs/app/api/search/route.ts,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,apps/docs/app/docs-og/[[...slug]]/route.ts,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,apps/docs/app/docs/[[...slug]]/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,apps/docs/app/docs/layout.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,apps/docs/app/layout.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-SCRIPT-001,Not applicable,apps/docs/app/(home)/layout.tsx,1,
+next,NEXT-SCRIPT-001,Not applicable,apps/docs/app/(home)/page.tsx,1,
+next,NEXT-SCRIPT-001,Not applicable,apps/docs/app/docs/[[...slug]]/page.tsx,1,
+next,NEXT-SCRIPT-001,Not applicable,apps/docs/app/docs/layout.tsx,1,
+next,NEXT-TARGET-001,Open,apps/docs/next.config.ts,1,Unresolved configuration field target
+next,NEXT-WORKSPACE-001,Open,apps/docs/next.config.ts,1,Unresolved configuration field transpilePackages
+passport,PASSPORT-001,Not applicable,apps/api/package.json,1,
+react,REACT-001,Passed,packages/client-sdk/src/react.ts,22,
+react,REACT-002,Passed,apps/dashboard/src/components/motion/center-morph-modal.tsx,124,
+react,REACT-002,Passed,apps/dashboard/src/components/motion/center-morph-modal.tsx,149,
+react,REACT-002,Passed,apps/dashboard/src/components/motion/popover-morph.tsx,229,
+react,REACT-002,Passed,apps/dashboard/src/components/motion/shared-layout-bg.tsx,83,
+react,REACT-002,Open,apps/dashboard/src/components/motion/tooltip.tsx,525,A condition decides whether react#cloneElement runs
+react,REACT-003,Passed,apps/dashboard/src/components/motion/animated-toast-stack.tsx,310,
+react,REACT-003,Passed,apps/dashboard/src/components/reports.tsx,86,
+react,REACT-005,Passed,apps/dashboard/src/components/charts/bar-chart/context.tsx,141,
+react,REACT-005,Passed,apps/dashboard/src/components/charts/donut-chart/context.tsx,104,
+react,REACT-005,Passed,apps/dashboard/src/components/charts/line-chart/context.tsx,146,
+react,REACT-005,Passed,apps/dashboard/src/components/charts/status-bar/context.ts,133,
+react,REACT-005,Passed,apps/dashboard/src/components/motion/alert.tsx,45,
+react,REACT-005,Passed,apps/dashboard/src/components/motion/animated-sidebar.tsx,175,
+react,REACT-005,Passed,apps/dashboard/src/components/motion/animated-sidebar.tsx,183,
+react,REACT-005,Passed,apps/dashboard/src/components/motion/breadcrumb.tsx,48,
+react,REACT-005,Passed,apps/dashboard/src/components/motion/card.tsx,135,
+react,REACT-005,Passed,apps/dashboard/src/components/motion/card.tsx,198,
+react,REACT-005,Passed,apps/dashboard/src/components/motion/card.tsx,211,
+react,REACT-005,Passed,apps/dashboard/src/components/motion/center-morph-modal.tsx,50,
+react,REACT-005,Passed,apps/dashboard/src/components/motion/center-morph-modal.tsx,214,
+react,REACT-005,Passed,apps/dashboard/src/components/motion/popover-morph.tsx,57,
+react,REACT-005,Passed,apps/dashboard/src/components/motion/select.tsx,83,
+react,REACT-005,Passed,apps/dashboard/src/components/motion/select.tsx,467,
+react,REACT-005,Passed,apps/dashboard/src/components/motion/tabs.tsx,78,
+react,REACT-005,Passed,apps/dashboard/src/components/motion/tooltip.tsx,63,
+react,REACT-005,Passed,apps/dashboard/src/components/motion/tooltip.tsx,109,
+react,REACT-005,Passed,apps/dashboard/src/components/motion/tooltip.tsx,152,
+react,REACT-005,Passed,apps/dashboard/src/components/theme-provider.tsx,44,
+react,REACT-005,Passed,apps/dashboard/src/lib/console-actions.tsx,29,
+react,REACT-005,Passed,apps/dashboard/src/lib/i18n.tsx,47,
+react,REACT-005,Passed,apps/dashboard/src/lib/i18n.tsx,60,
+react,REACT-005,Passed,apps/dashboard/src/lib/session.tsx,52,
+react,REACT-005,Passed,packages/client-sdk/src/react.ts,27,
+react,REACT-008,Passed,apps/dashboard/src/components/motion/animated-sidebar.tsx,473,
+react,REACT-008,Passed,apps/dashboard/src/components/motion/animated-sidebar.tsx,556,
+react,REACT-008,Passed,apps/dashboard/src/components/motion/animated-sidebar.tsx,590,
+react,REACT-008,Passed,apps/dashboard/src/components/motion/animated-sidebar.tsx,618,
+react,REACT-008,Passed,apps/dashboard/src/components/motion/animated-sidebar.tsx,649,
+react,REACT-008,Passed,apps/dashboard/src/components/motion/animated-sidebar.tsx,666,
+react,REACT-008,Passed,apps/dashboard/src/components/motion/animated-sidebar.tsx,679,
+react,REACT-008,Passed,apps/dashboard/src/components/motion/animated-sidebar.tsx,695,
+react,REACT-008,Passed,apps/dashboard/src/components/motion/animated-sidebar.tsx,711,
+react,REACT-008,Passed,apps/dashboard/src/components/motion/animated-sidebar.tsx,724,
+react,REACT-008,Passed,apps/dashboard/src/components/motion/animated-sidebar.tsx,746,
+react,REACT-008,Passed,apps/dashboard/src/components/motion/animated-sidebar.tsx,760,
+react,REACT-008,Passed,apps/dashboard/src/components/motion/animated-sidebar.tsx,779,
+react,REACT-008,Passed,apps/dashboard/src/components/motion/animated-sidebar.tsx,799,
+react,REACT-008,Passed,apps/dashboard/src/components/motion/animated-sidebar.tsx,830,
+react,REACT-008,Passed,apps/dashboard/src/components/motion/breadcrumb.tsx,115,
+react,REACT-008,Passed,apps/dashboard/src/components/motion/button/base.tsx,52,
+react,REACT-008,Passed,apps/dashboard/src/components/motion/button/base.tsx,140,
+react,REACT-008,Passed,apps/dashboard/src/components/motion/input.tsx,46,
+react,REACT-008,Passed,apps/dashboard/src/components/motion/shared-layout-bg.tsx,52,
+react,REACT-013,Passed,apps/dashboard/src/components/motion/animated-sidebar.tsx,138,
+react,REACT-013,Passed,packages/client-sdk/src/react.ts,35,
+react,REACT-014,Passed,apps/dashboard/src/components/motion/animated-sidebar.tsx,138,
+react,REACT-014,Passed,packages/client-sdk/src/react.ts,35,
+react,REACT-016,Passed,apps/dashboard/src/App.tsx,38,
+react,REACT-016,Passed,apps/dashboard/src/components/agents/agent-code.tsx,72,
+react,REACT-016,Passed,apps/dashboard/src/components/agents/code-block.tsx,83,
+react,REACT-016,Passed,apps/dashboard/src/components/agents/code-block.tsx,90,
+react,REACT-016,Passed,apps/dashboard/src/components/charts/bar-chart/plot.tsx,78,
+react,REACT-016,Passed,apps/dashboard/src/components/charts/donut-chart/context.tsx,75,
+react,REACT-016,Passed,apps/dashboard/src/components/charts/line-chart/plot.tsx,116,
+react,REACT-016,Passed,apps/dashboard/src/components/charts/line-chart/tooltip.tsx,59,
+react,REACT-016,Passed,apps/dashboard/src/components/charts/status-bar/context.ts,105,
+react,REACT-016,Passed,apps/dashboard/src/components/charts/xy/use-inspection.ts,13,
+react,REACT-016,Passed,apps/dashboard/src/components/charts/xy/use-points.ts,33,
+react,REACT-016,Passed,apps/dashboard/src/components/charts/xy/use-width.ts,9,
+react,REACT-016,Passed,apps/dashboard/src/components/connect-app.tsx,47,
+react,REACT-016,Passed,apps/dashboard/src/components/console-shell.tsx,139,
+react,REACT-016,Passed,apps/dashboard/src/components/inspector/key-rotation.tsx,33,
+react,REACT-016,Passed,apps/dashboard/src/components/motion/alert.tsx,111,
+react,REACT-016,Passed,apps/dashboard/src/components/motion/alert.tsx,146,
+react,REACT-016,Passed,apps/dashboard/src/components/motion/animated-number.tsx,30,
+react,REACT-016,Passed,apps/dashboard/src/components/motion/animated-sidebar.tsx,252,
+react,REACT-016,Passed,apps/dashboard/src/components/motion/animated-sidebar.tsx,326,
+react,REACT-016,Passed,apps/dashboard/src/components/motion/animated-sidebar.tsx,328,
+react,REACT-016,Passed,apps/dashboard/src/components/motion/animated-sidebar.tsx,333,
+react,REACT-016,Passed,apps/dashboard/src/components/motion/animated-toast-stack.tsx,174,
+react,REACT-016,Passed,apps/dashboard/src/components/motion/animated-toast-stack.tsx,218,
+react,REACT-016,Passed,apps/dashboard/src/components/motion/animated-toast-stack.tsx,264,
+react,REACT-016,Passed,apps/dashboard/src/components/motion/breadcrumb.tsx,120,
+react,REACT-016,Passed,apps/dashboard/src/components/motion/breadcrumb.tsx,240,
+react,REACT-016,Passed,apps/dashboard/src/components/motion/breadcrumb.tsx,275,
+react,REACT-016,Passed,apps/dashboard/src/components/motion/breadcrumb.tsx,282,
+react,REACT-016,Passed,apps/dashboard/src/components/motion/breadcrumb.tsx,362,
+react,REACT-016,Passed,apps/dashboard/src/components/motion/card.tsx,70,
+react,REACT-016,Passed,apps/dashboard/src/components/motion/center-morph-modal.tsx,220,
+react,REACT-016,Passed,apps/dashboard/src/components/motion/center-morph-modal.tsx,222,
+react,REACT-016,Passed,apps/dashboard/src/components/motion/command-palette.tsx,87,
+react,REACT-016,Passed,apps/dashboard/src/components/motion/command-palette.tsx,94,
+react,REACT-016,Passed,apps/dashboard/src/components/motion/command-palette.tsx,110,
+react,REACT-016,Passed,apps/dashboard/src/components/motion/command-palette.tsx,156,
+react,REACT-016,Passed,apps/dashboard/src/components/motion/command-palette.tsx,180,
+react,REACT-016,Passed,apps/dashboard/src/components/motion/drawer.tsx,56,
+react,REACT-016,Passed,apps/dashboard/src/components/motion/input.tsx,87,
+react,REACT-016,Passed,apps/dashboard/src/components/motion/loader.tsx,174,
+react,REACT-016,Passed,apps/dashboard/src/components/motion/loader.tsx,301,
+react,REACT-016,Passed,apps/dashboard/src/components/motion/loader.tsx,467,
+react,REACT-016,Passed,apps/dashboard/src/components/motion/number-ticker.tsx,62,
+react,REACT-016,Passed,apps/dashboard/src/components/motion/number-ticker.tsx,94,
+react,REACT-016,Passed,apps/dashboard/src/components/motion/number-ticker.tsx,149,
+react,REACT-016,Passed,apps/dashboard/src/components/motion/popover-morph.tsx,127,
+react,REACT-016,Passed,apps/dashboard/src/components/motion/popover-morph.tsx,157,
+react,REACT-016,Passed,apps/dashboard/src/components/motion/popover-morph.tsx,299,
+react,REACT-016,Passed,apps/dashboard/src/components/motion/popover-morph.tsx,366,
+react,REACT-016,Passed,apps/dashboard/src/components/motion/popover-morph.tsx,378,
+react,REACT-016,Passed,apps/dashboard/src/components/motion/popover-morph.tsx,381,
+react,REACT-016,Passed,apps/dashboard/src/components/motion/popover-morph.tsx,416,
+react,REACT-016,Passed,apps/dashboard/src/components/motion/popover-morph.tsx,421,
+react,REACT-016,Passed,apps/dashboard/src/components/motion/popover-position.ts,61,
+react,REACT-016,Passed,apps/dashboard/src/components/motion/select.tsx,181,
+react,REACT-016,Passed,apps/dashboard/src/components/motion/select.tsx,191,
+react,REACT-016,Passed,apps/dashboard/src/components/motion/select.tsx,359,
+react,REACT-016,Passed,apps/dashboard/src/components/motion/select.tsx,370,
+react,REACT-016,Passed,apps/dashboard/src/components/motion/select.tsx,471,
+react,REACT-016,Passed,apps/dashboard/src/components/motion/select.tsx,474,
+react,REACT-016,Passed,apps/dashboard/src/components/motion/switch.tsx,34,
+react,REACT-016,Passed,apps/dashboard/src/components/motion/table/index.tsx,43,
+react,REACT-016,Passed,apps/dashboard/src/components/motion/table/index.tsx,186,
+react,REACT-016,Passed,apps/dashboard/src/components/motion/table/index.tsx,223,
+react,REACT-016,Passed,apps/dashboard/src/components/motion/table/row-handle.tsx,30,
+react,REACT-016,Passed,apps/dashboard/src/components/motion/table/table-header.tsx,110,
+react,REACT-016,Passed,apps/dashboard/src/components/motion/table/table-menu.tsx,34,
+react,REACT-016,Passed,apps/dashboard/src/components/motion/tabs.tsx,300,
+react,REACT-016,Passed,apps/dashboard/src/components/motion/tabs.tsx,321,
+react,REACT-016,Passed,apps/dashboard/src/components/motion/tabs.tsx,332,
+react,REACT-016,Passed,apps/dashboard/src/components/motion/tabs.tsx,383,
+react,REACT-016,Passed,apps/dashboard/src/components/motion/tabs.tsx,636,
+react,REACT-016,Passed,apps/dashboard/src/components/motion/tabs.tsx,639,
+react,REACT-016,Passed,apps/dashboard/src/components/motion/tabs.tsx,761,
+react,REACT-016,Passed,apps/dashboard/src/components/motion/tooltip.tsx,169,
+react,REACT-016,Passed,apps/dashboard/src/components/motion/tooltip.tsx,185,
+react,REACT-016,Passed,apps/dashboard/src/components/motion/tooltip.tsx,239,
+react,REACT-016,Passed,apps/dashboard/src/components/motion/tooltip.tsx,283,
+react,REACT-016,Passed,apps/dashboard/src/components/motion/tooltip.tsx,376,
+react,REACT-016,Passed,apps/dashboard/src/components/motion/tooltip.tsx,391,
+react,REACT-016,Passed,apps/dashboard/src/components/motion/tooltip.tsx,395,
+react,REACT-016,Passed,apps/dashboard/src/components/motion/tooltip.tsx,504,
+react,REACT-016,Passed,apps/dashboard/src/components/motion/tooltip.tsx,584,
+react,REACT-016,Passed,apps/dashboard/src/components/motion/tooltip/use-position.ts,59,
+react,REACT-016,Passed,apps/dashboard/src/components/motion/tooltip/use-position.ts,74,
+react,REACT-016,Passed,apps/dashboard/src/components/motion/tooltip/use-position.ts,84,
+react,REACT-016,Passed,apps/dashboard/src/components/motion/tooltip/use-position.ts,162,
+react,REACT-016,Passed,apps/dashboard/src/components/motion/tooltip/use-position.ts,180,
+react,REACT-016,Passed,apps/dashboard/src/components/motion/tooltip/use-position.ts,194,
+react,REACT-016,Passed,apps/dashboard/src/components/theme-provider.tsx,14,
+react,REACT-016,Passed,apps/dashboard/src/lib/hooks/use-dismiss.ts,86,
+react,REACT-016,Passed,apps/dashboard/src/lib/hooks/use-focus-trap.ts,44,
+react,REACT-016,Passed,apps/dashboard/src/lib/hooks/use-focus-trap.ts,48,
+react,REACT-016,Passed,apps/dashboard/src/lib/hooks/use-hover-capable.ts,13,
+react,REACT-016,Passed,apps/dashboard/src/lib/hooks/use-listbox.ts,48,
+react,REACT-016,Passed,apps/dashboard/src/lib/hooks/use-listbox.ts,52,
+react,REACT-016,Passed,apps/dashboard/src/lib/hooks/use-row-cursor.ts,52,
+react,REACT-016,Passed,apps/dashboard/src/lib/hooks/use-touch-capable.ts,18,
+react,REACT-016,Passed,apps/dashboard/src/pages/mcp.tsx,44,
+react,REACT-016,Passed,apps/dashboard/src/pages/mcp.tsx,45,
+react,REACT-016,Passed,apps/dashboard/src/pages/records.tsx,33,
+react,REACT-016,Passed,apps/dashboard/src/pages/sign-in.tsx,32,
+react,REACT-016,Passed,examples/react-app/src/App.tsx,40,
+react,REACT-016,Passed,examples/react-app/src/App.tsx,55,
+react,REACT-016,Passed,packages/client-sdk/src/react-hooks.ts,102,
+react,REACT-016,Passed,packages/client-sdk/src/react-hooks.ts,143,
+react,REACT-016,Passed,packages/client-sdk/src/react-hooks.ts,161,
+react,REACT-016,Passed,packages/client-sdk/src/react-hooks.ts,178,
+react,REACT-016,Passed,packages/client-sdk/src/react-hooks.ts,185,
+react,REACT-016,Passed,packages/client-sdk/src/react-hooks.ts,241,
+react,REACT-016,Passed,packages/client-sdk/src/react-hooks.ts,296,
+react,REACT-016,Passed,packages/client-sdk/src/react-hooks.ts,331,
+react,REACT-016,Passed,packages/client-sdk/src/react-hooks.ts,361,
+react,REACT-016,Passed,packages/client-sdk/src/react-hooks.ts,401,
+react,REACT-016,Passed,packages/client-sdk/src/react-hooks.ts,454,
+react,REACT-016,Passed,packages/client-sdk/src/react-hooks.ts,502,
+react,REACT-016,Passed,packages/client-sdk/src/react.ts,17,
+react,REACT-017,Passed,apps/dashboard/src/components/agents/code-block.tsx,75,
+react,REACT-017,Passed,apps/dashboard/src/components/charts/bar-chart/context.tsx,79,
+react,REACT-017,Passed,apps/dashboard/src/components/charts/line-chart/context.tsx,92,
+react,REACT-017,Passed,apps/dashboard/src/components/charts/status-bar/context.ts,69,
+react,REACT-017,Passed,apps/dashboard/src/components/charts/status-bar/context.ts,79,
+react,REACT-017,Passed,apps/dashboard/src/components/console-shell.tsx,143,
+react,REACT-017,Passed,apps/dashboard/src/components/motion/alert.tsx,125,
+react,REACT-017,Passed,apps/dashboard/src/components/motion/animated-toast-stack.tsx,229,
+react,REACT-017,Passed,apps/dashboard/src/components/motion/center-morph-modal.tsx,92,
+react,REACT-017,Passed,apps/dashboard/src/components/motion/command-palette.tsx,123,
+react,REACT-017,Passed,apps/dashboard/src/components/motion/command-palette.tsx,127,
+react,REACT-017,Passed,apps/dashboard/src/components/motion/command-palette.tsx,130,
+react,REACT-017,Passed,apps/dashboard/src/components/motion/command-palette.tsx,145,
+react,REACT-017,Passed,apps/dashboard/src/components/motion/number-ticker.tsx,66,
+react,REACT-017,Passed,apps/dashboard/src/components/motion/number-ticker.tsx,80,
+react,REACT-017,Passed,apps/dashboard/src/components/motion/popover-morph.tsx,136,
+react,REACT-017,Passed,apps/dashboard/src/components/motion/popover-morph.tsx,172,
+react,REACT-017,Passed,apps/dashboard/src/components/motion/popover-morph.tsx,223,
+react,REACT-017,Passed,apps/dashboard/src/components/motion/select.tsx,205,
+react,REACT-017,Passed,apps/dashboard/src/components/motion/select.tsx,215,
+react,REACT-017,Passed,apps/dashboard/src/components/motion/table/index.tsx,102,
+react,REACT-017,Passed,apps/dashboard/src/components/motion/table/index.tsx,161,
+react,REACT-017,Passed,apps/dashboard/src/components/motion/table/use-column-reorder.ts,21,
+react,REACT-017,Passed,apps/dashboard/src/components/motion/table/use-column-sort.ts,42,
+react,REACT-017,Passed,apps/dashboard/src/components/motion/table/use-row-selection.ts,18,
+react,REACT-017,Passed,apps/dashboard/src/components/motion/tabs.tsx,134,
+react,REACT-017,Passed,apps/dashboard/src/components/motion/tabs.tsx,176,
+react,REACT-017,Passed,apps/dashboard/src/components/motion/tooltip.tsx,69,
+react,REACT-017,Passed,apps/dashboard/src/components/motion/tooltip.tsx,432,
+react,REACT-017,Passed,apps/dashboard/src/components/motion/tooltip/use-position.ts,234,
+react,REACT-017,Passed,apps/dashboard/src/components/records-table.tsx,50,
+react,REACT-017,Passed,apps/dashboard/src/components/reports.tsx,107,
+react,REACT-017,Passed,apps/dashboard/src/components/reports.tsx,115,
+react,REACT-017,Passed,apps/dashboard/src/components/reports.tsx,250,
+react,REACT-017,Passed,apps/dashboard/src/components/reports.tsx,275,
+react,REACT-017,Passed,apps/dashboard/src/lib/hooks/use-hover-gesture.ts,44,
+react,REACT-017,Passed,apps/dashboard/src/lib/hooks/use-listbox.ts,38,
+react,REACT-017,Passed,apps/dashboard/src/lib/hooks/use-tap-gesture.ts,50,
+react,REACT-017,Passed,apps/dashboard/src/lib/i18n.tsx,42,
+react,REACT-017,Passed,apps/dashboard/src/lib/i18n.tsx,66,
+react,REACT-017,Passed,apps/dashboard/src/pages/settings.tsx,209,
+react,REACT-017,Passed,packages/client-sdk/src/react-hooks.ts,78,
+react,REACT-017,Passed,packages/client-sdk/src/react-hooks.ts,198,
+react,REACT-018,Passed,apps/dashboard/src/App.tsx,38,
+react,REACT-018,Passed,apps/dashboard/src/components/agents/agent-code.tsx,72,
+react,REACT-018,Passed,apps/dashboard/src/components/agents/code-block.tsx,75,
+react,REACT-018,Passed,apps/dashboard/src/components/agents/code-block.tsx,83,
+react,REACT-018,Passed,apps/dashboard/src/components/agents/code-block.tsx,90,
+react,REACT-018,Passed,apps/dashboard/src/components/agents/code-block.tsx,108,
+react,REACT-018,Passed,apps/dashboard/src/components/charts/bar-chart/context.tsx,79,
+react,REACT-018,Passed,apps/dashboard/src/components/charts/bar-chart/plot.tsx,78,
+react,REACT-018,Passed,apps/dashboard/src/components/charts/donut-chart/context.tsx,75,
+react,REACT-018,Passed,apps/dashboard/src/components/charts/donut-chart/context.tsx,78,
+react,REACT-018,Passed,apps/dashboard/src/components/charts/line-chart/context.tsx,92,
+react,REACT-018,Passed,apps/dashboard/src/components/charts/line-chart/plot.tsx,116,
+react,REACT-018,Passed,apps/dashboard/src/components/charts/line-chart/tooltip.tsx,59,
+react,REACT-018,Passed,apps/dashboard/src/components/charts/status-bar/context.ts,69,
+react,REACT-018,Passed,apps/dashboard/src/components/charts/status-bar/context.ts,79,
+react,REACT-018,Passed,apps/dashboard/src/components/charts/status-bar/context.ts,105,
+react,REACT-018,Passed,apps/dashboard/src/components/charts/status-bar/context.ts,108,
+react,REACT-018,Passed,apps/dashboard/src/components/charts/xy/use-inspection.ts,13,
+react,REACT-018,Passed,apps/dashboard/src/components/charts/xy/use-inspection.ts,16,
+react,REACT-018,Passed,apps/dashboard/src/components/charts/xy/use-points.ts,33,
+react,REACT-018,Passed,apps/dashboard/src/components/charts/xy/use-width.ts,9,
+react,REACT-018,Passed,apps/dashboard/src/components/confirm-dialog.tsx,28,
+react,REACT-018,Passed,apps/dashboard/src/components/connect-app.tsx,47,
+react,REACT-018,Passed,apps/dashboard/src/components/console-shell.tsx,139,
+react,REACT-018,Passed,apps/dashboard/src/components/console-shell.tsx,143,
+react,REACT-018,Passed,apps/dashboard/src/components/inspector/key-rotation.tsx,33,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/alert.tsx,111,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/alert.tsx,115,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/alert.tsx,124,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/alert.tsx,125,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/alert.tsx,130,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/alert.tsx,146,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/animated-number.tsx,30,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/animated-sidebar.tsx,231,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/animated-sidebar.tsx,239,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/animated-sidebar.tsx,247,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/animated-sidebar.tsx,252,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/animated-sidebar.tsx,326,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/animated-sidebar.tsx,328,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/animated-sidebar.tsx,333,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/animated-toast-stack.tsx,139,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/animated-toast-stack.tsx,143,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/animated-toast-stack.tsx,147,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/animated-toast-stack.tsx,159,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/animated-toast-stack.tsx,174,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/animated-toast-stack.tsx,218,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/animated-toast-stack.tsx,229,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/animated-toast-stack.tsx,264,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/breadcrumb.tsx,120,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/breadcrumb.tsx,240,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/breadcrumb.tsx,275,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/breadcrumb.tsx,282,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/breadcrumb.tsx,362,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/button/base.tsx,70,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/card.tsx,70,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/center-morph-modal.tsx,84,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/center-morph-modal.tsx,92,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/center-morph-modal.tsx,220,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/center-morph-modal.tsx,222,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/command-palette.tsx,76,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/command-palette.tsx,87,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/command-palette.tsx,94,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/command-palette.tsx,110,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/command-palette.tsx,123,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/command-palette.tsx,127,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/command-palette.tsx,130,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/command-palette.tsx,145,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/command-palette.tsx,156,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/command-palette.tsx,180,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/drawer.tsx,56,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/input.tsx,87,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/loader.tsx,174,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/loader.tsx,301,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/loader.tsx,467,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/number-ticker.tsx,62,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/number-ticker.tsx,66,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/number-ticker.tsx,80,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/number-ticker.tsx,94,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/number-ticker.tsx,149,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/popover-morph.tsx,93,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/popover-morph.tsx,100,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/popover-morph.tsx,107,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/popover-morph.tsx,122,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/popover-morph.tsx,127,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/popover-morph.tsx,136,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/popover-morph.tsx,148,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/popover-morph.tsx,157,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/popover-morph.tsx,172,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/popover-morph.tsx,223,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/popover-morph.tsx,299,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/popover-morph.tsx,366,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/popover-morph.tsx,378,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/popover-morph.tsx,381,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/popover-morph.tsx,416,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/popover-morph.tsx,421,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/popover-position.ts,40,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/popover-position.ts,61,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/select.tsx,138,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/select.tsx,148,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/select.tsx,155,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/select.tsx,164,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/select.tsx,171,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/select.tsx,181,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/select.tsx,191,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/select.tsx,205,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/select.tsx,215,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/select.tsx,359,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/select.tsx,370,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/select.tsx,471,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/select.tsx,474,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/switch.tsx,34,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/table/index.tsx,43,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/table/index.tsx,102,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/table/index.tsx,161,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/table/index.tsx,186,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/table/index.tsx,189,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/table/index.tsx,201,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/table/index.tsx,206,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/table/index.tsx,214,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/table/index.tsx,219,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/table/index.tsx,223,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/table/row-handle.tsx,30,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/table/table-header.tsx,110,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/table/table-menu.tsx,34,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/table/use-column-reorder.ts,21,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/table/use-column-reorder.ts,40,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/table/use-column-reorder.ts,51,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/table/use-column-reorder.ts,58,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/table/use-column-reorder.ts,66,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/table/use-column-resize.ts,23,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/table/use-column-resize.ts,47,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/table/use-column-resize.ts,57,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/table/use-column-sort.ts,21,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/table/use-column-sort.ts,29,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/table/use-column-sort.ts,42,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/table/use-row-selection.ts,18,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/table/use-row-selection.ts,23,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/table/use-row-selection.ts,34,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/table/use-row-selection.ts,44,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/tabs.tsx,123,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/tabs.tsx,134,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/tabs.tsx,137,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/tabs.tsx,140,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/tabs.tsx,149,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/tabs.tsx,152,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/tabs.tsx,168,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/tabs.tsx,172,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/tabs.tsx,176,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/tabs.tsx,254,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/tabs.tsx,277,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/tabs.tsx,300,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/tabs.tsx,321,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/tabs.tsx,332,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/tabs.tsx,383,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/tabs.tsx,636,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/tabs.tsx,639,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/tabs.tsx,761,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/tooltip.tsx,69,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/tooltip.tsx,169,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/tooltip.tsx,185,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/tooltip.tsx,203,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/tooltip.tsx,210,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/tooltip.tsx,217,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/tooltip.tsx,223,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/tooltip.tsx,232,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/tooltip.tsx,239,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/tooltip.tsx,243,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/tooltip.tsx,251,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/tooltip.tsx,259,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/tooltip.tsx,283,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/tooltip.tsx,376,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/tooltip.tsx,391,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/tooltip.tsx,395,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/tooltip.tsx,404,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/tooltip.tsx,412,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/tooltip.tsx,417,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/tooltip.tsx,432,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/tooltip.tsx,495,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/tooltip.tsx,504,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/tooltip.tsx,584,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/tooltip/positioner.tsx,19,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/tooltip/use-position.ts,59,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/tooltip/use-position.ts,65,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/tooltip/use-position.ts,74,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/tooltip/use-position.ts,84,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/tooltip/use-position.ts,162,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/tooltip/use-position.ts,180,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/tooltip/use-position.ts,194,
+react,REACT-018,Passed,apps/dashboard/src/components/motion/tooltip/use-position.ts,234,
+react,REACT-018,Passed,apps/dashboard/src/components/records-table.tsx,50,
+react,REACT-018,Passed,apps/dashboard/src/components/reports.tsx,107,
+react,REACT-018,Passed,apps/dashboard/src/components/reports.tsx,115,
+react,REACT-018,Passed,apps/dashboard/src/components/reports.tsx,250,
+react,REACT-018,Passed,apps/dashboard/src/components/reports.tsx,275,
+react,REACT-018,Passed,apps/dashboard/src/components/theme-provider.tsx,14,
+react,REACT-018,Passed,apps/dashboard/src/components/versioning.tsx,61,
+react,REACT-018,Passed,apps/dashboard/src/lib/hooks/use-dismiss.ts,86,
+react,REACT-018,Passed,apps/dashboard/src/lib/hooks/use-focus-trap.ts,44,
+react,REACT-018,Passed,apps/dashboard/src/lib/hooks/use-focus-trap.ts,48,
+react,REACT-018,Passed,apps/dashboard/src/lib/hooks/use-hover-capable.ts,13,
+react,REACT-018,Passed,apps/dashboard/src/lib/hooks/use-hover-gesture.ts,44,
+react,REACT-018,Passed,apps/dashboard/src/lib/hooks/use-listbox.ts,38,
+react,REACT-018,Passed,apps/dashboard/src/lib/hooks/use-listbox.ts,48,
+react,REACT-018,Passed,apps/dashboard/src/lib/hooks/use-listbox.ts,52,
+react,REACT-018,Passed,apps/dashboard/src/lib/hooks/use-row-cursor.ts,52,
+react,REACT-018,Passed,apps/dashboard/src/lib/hooks/use-row-cursor.ts,62,
+react,REACT-018,Passed,apps/dashboard/src/lib/hooks/use-row-cursor.ts,67,
+react,REACT-018,Passed,apps/dashboard/src/lib/hooks/use-tap-gesture.ts,50,
+react,REACT-018,Passed,apps/dashboard/src/lib/hooks/use-touch-capable.ts,18,
+react,REACT-018,Passed,apps/dashboard/src/lib/i18n.tsx,42,
+react,REACT-018,Passed,apps/dashboard/src/lib/i18n.tsx,66,
+react,REACT-018,Passed,apps/dashboard/src/lib/i18n.tsx,71,
+react,REACT-018,Passed,apps/dashboard/src/pages/mcp.tsx,44,
+react,REACT-018,Passed,apps/dashboard/src/pages/mcp.tsx,45,
+react,REACT-018,Passed,apps/dashboard/src/pages/records.tsx,33,
+react,REACT-018,Passed,apps/dashboard/src/pages/settings.tsx,209,
+react,REACT-018,Passed,apps/dashboard/src/pages/sign-in.tsx,32,
+react,REACT-018,Passed,examples/react-app/src/App.tsx,40,
+react,REACT-018,Passed,examples/react-app/src/App.tsx,55,
+react,REACT-018,Passed,packages/client-sdk/src/react-hooks.ts,78,
+react,REACT-018,Passed,packages/client-sdk/src/react-hooks.ts,102,
+react,REACT-018,Passed,packages/client-sdk/src/react-hooks.ts,143,
+react,REACT-018,Passed,packages/client-sdk/src/react-hooks.ts,161,
+react,REACT-018,Passed,packages/client-sdk/src/react-hooks.ts,178,
+react,REACT-018,Passed,packages/client-sdk/src/react-hooks.ts,185,
+react,REACT-018,Passed,packages/client-sdk/src/react-hooks.ts,198,
+react,REACT-018,Passed,packages/client-sdk/src/react-hooks.ts,241,
+react,REACT-018,Passed,packages/client-sdk/src/react-hooks.ts,261,
+react,REACT-018,Passed,packages/client-sdk/src/react-hooks.ts,296,
+react,REACT-018,Passed,packages/client-sdk/src/react-hooks.ts,313,
+react,REACT-018,Passed,packages/client-sdk/src/react-hooks.ts,331,
+react,REACT-018,Passed,packages/client-sdk/src/react-hooks.ts,361,
+react,REACT-018,Passed,packages/client-sdk/src/react-hooks.ts,401,
+react,REACT-018,Passed,packages/client-sdk/src/react-hooks.ts,426,
+react,REACT-018,Passed,packages/client-sdk/src/react-hooks.ts,437,
+react,REACT-018,Passed,packages/client-sdk/src/react-hooks.ts,454,
+react,REACT-018,Passed,packages/client-sdk/src/react-hooks.ts,472,
+react,REACT-018,Passed,packages/client-sdk/src/react-hooks.ts,502,
+react,REACT-018,Passed,packages/client-sdk/src/react.ts,17,
+react-dom,REACT-DOM-001,Passed,apps/dashboard/src/main.tsx,11,
+react-dom,REACT-DOM-001,Passed,examples/react-app/src/main.tsx,5,
+react-dom,REACT-DOM-003,Passed,apps/dashboard/src/components/charts/line-chart/tooltip.tsx,118,
+react-dom,REACT-DOM-003,Passed,apps/dashboard/src/components/motion/animated-sidebar.tsx,376,
+react-dom,REACT-DOM-003,Open,apps/dashboard/src/components/motion/animated-toast-stack.tsx,304,A condition decides whether react-dom#createPortal runs
+react-dom,REACT-DOM-003,Passed,apps/dashboard/src/components/motion/center-morph-modal.tsx,270,
+react-dom,REACT-DOM-003,Passed,apps/dashboard/src/components/motion/command-palette.tsx,195,
+react-dom,REACT-DOM-003,Passed,apps/dashboard/src/components/motion/popover-morph.tsx,301,
+react-dom,REACT-DOM-003,Passed,apps/dashboard/src/components/motion/table/row-handle.tsx,38,
+react-dom,REACT-DOM-003,Passed,apps/dashboard/src/components/motion/table/table-header.tsx,119,
+react-dom,REACT-DOM-003,Open,apps/dashboard/src/components/motion/table/table-menu.tsx,82,A condition decides whether react-dom#createPortal runs
+react-dom,REACT-DOM-003,Passed,apps/dashboard/src/components/motion/tooltip.tsx,590,
+redis,REDIS-001,Not applicable,apps/api/package.json,1,
+redis,REDIS-002,Passed,apps/api/src/distributed-socket.adapter.ts,16,
+redis,REDIS-002,Open,apps/api/src/domains/sync-storage/services/outbox.service.ts,54,A condition decides whether redis#createClient runs
+redis,REDIS-003,Not applicable,apps/api/src/distributed-socket.adapter.ts,16,
+redis,REDIS-003,Open,apps/api/src/domains/sync-storage/services/outbox.service.ts,54,A condition decides whether redis#createClient runs
+redis,REDIS-006,Not applicable,apps/api/src/distributed-socket.adapter.ts,16,
+redis,REDIS-006,Open,apps/api/src/domains/sync-storage/services/outbox.service.ts,54,A condition decides whether redis#createClient runs
+redis,REDIS-007,Not applicable,apps/api/src/distributed-socket.adapter.ts,16,
+redis,REDIS-007,Open,apps/api/src/domains/sync-storage/services/outbox.service.ts,54,A condition decides whether redis#createClient runs
+redis,REDIS-008,Not applicable,apps/api/src/distributed-socket.adapter.ts,16,
+redis,REDIS-008,Open,apps/api/src/domains/sync-storage/services/outbox.service.ts,54,A condition decides whether redis#createClient runs
+redis,REDIS-010,Passed,apps/api/src/distributed-socket.adapter.ts,28,
+rxjs,RXJS-005,Passed,apps/api/src/domains/mcp/control.ts,244,
+rxjs,RXJS-007,Passed,apps/api/src/domains/mcp/control.ts,245,
+rxjs,RXJS-007,Passed,apps/api/test/unit/metrics.test.ts,451,
+rxjs,RXJS-007,Passed,apps/api/test/unit/metrics.test.ts,467,
+rxjs,RXJS-007,Passed,apps/api/test/unit/metrics.test.ts,472,
+rxjs,RXJS-011,Failed,apps/api/src/domains/sync-storage/interceptors/api-key-metrics.interceptor.ts,3,
+socket.io,SOCKETIO-001,Open,apps/api/src/domains/sync-storage/gateways/sync-storage.gateway.ts,353,Unresolved argument of socket.io#Server
+socket.io,SOCKETIO-001,Open,apps/api/src/domains/sync-storage/gateways/sync-storage.gateway.ts,371,Unresolved argument of socket.io#Server
+socket.io,SOCKETIO-001,Open,apps/api/src/domains/sync-storage/gateways/sync-storage.gateway.ts,375,Unresolved argument of socket.io#Server
+socket.io,SOCKETIO-001,Open,apps/api/src/domains/sync-storage/gateways/sync-storage.gateway.ts,379,Unresolved argument of socket.io#Server
+socket.io,SOCKETIO-001,Open,apps/api/src/domains/sync-storage/gateways/sync-storage.gateway.ts,383,Unresolved argument of socket.io#Server
+socket.io,SOCKETIO-004,Open,apps/api/test/integration/sdk-socket-recovery.test.ts,15,Unresolved argument of socket.io#Server
+socket.io,SOCKETIO-009,Open,apps/api/src/domains/sync-storage/gateways/sync-storage.gateway.ts,79,Unresolved argument of socket.io#Server
+socket.io,SOCKETIO-009,Passed,apps/api/test/integration/sdk-socket-recovery.test.ts,21,
+socket.io,SOCKETIO-010,Not applicable,apps/api/package.json,1,
+socket.io,SOCKETIO-010,Not applicable,package.json,1,
+supertest,SUPERTEST-003,Not applicable,apps/api/package.json,1,
+@tanstack/react-query,TQ-QUERY-001,Passed,apps/dashboard/src/App.tsx,46,
+@tanstack/react-query,TQ-QUERY-001,Passed,apps/dashboard/src/App.tsx,51,
+@tanstack/react-query,TQ-QUERY-001,Passed,apps/dashboard/src/App.tsx,86,
+@tanstack/react-query,TQ-QUERY-001,Passed,apps/dashboard/src/components/connect-app.tsx,56,
+@tanstack/react-query,TQ-QUERY-001,Passed,apps/dashboard/src/components/inspector/index.tsx,40,
+@tanstack/react-query,TQ-QUERY-001,Passed,apps/dashboard/src/components/onboarding.tsx,124,
+@tanstack/react-query,TQ-QUERY-001,Passed,apps/dashboard/src/components/onboarding.tsx,135,
+@tanstack/react-query,TQ-QUERY-001,Passed,apps/dashboard/src/components/queue-failures.tsx,11,
+@tanstack/react-query,TQ-QUERY-001,Passed,apps/dashboard/src/components/reports.tsx,211,
+@tanstack/react-query,TQ-QUERY-001,Passed,apps/dashboard/src/components/reports.tsx,215,
+@tanstack/react-query,TQ-QUERY-001,Passed,apps/dashboard/src/components/reports.tsx,227,
+@tanstack/react-query,TQ-QUERY-001,Passed,apps/dashboard/src/components/reports.tsx,234,
+@tanstack/react-query,TQ-QUERY-001,Passed,apps/dashboard/src/components/versioning.tsx,45,
+@tanstack/react-query,TQ-QUERY-001,Passed,apps/dashboard/src/components/versioning.tsx,51,
+@tanstack/react-query,TQ-QUERY-001,Passed,apps/dashboard/src/pages/about.tsx,127,
+@tanstack/react-query,TQ-QUERY-001,Passed,apps/dashboard/src/pages/mcp.tsx,46,
+@tanstack/react-query,TQ-QUERY-001,Passed,apps/dashboard/src/pages/mcp.tsx,94,
+@tanstack/react-query,TQ-QUERY-001,Passed,apps/dashboard/src/pages/mcp.tsx,100,
+@tanstack/react-query,TQ-QUERY-001,Passed,apps/dashboard/src/pages/project-backups.tsx,28,
+@tanstack/react-query,TQ-QUERY-001,Passed,apps/dashboard/src/pages/server-storage.tsx,52,
+@tanstack/react-query,TQ-QUERY-001,Passed,apps/dashboard/src/pages/server-storage.tsx,150,
+@tanstack/react-query,TQ-QUERY-001,Passed,apps/dashboard/src/pages/server-storage.tsx,335,
+@tanstack/react-query,TQ-QUERY-001,Passed,apps/dashboard/src/pages/settings.tsx,203,
+@tanstack/react-query,TQ-QUERY-001,Passed,apps/dashboard/src/pages/sign-in.tsx,26,
+@tanstack/react-query,TQ-QUERY-002,Open,apps/dashboard/src/lib/session.tsx,33,Cannot verify @tanstack/react-query#QueryClientProvider client
+@tanstack/react-query,TQ-QUERY-006,Passed,apps/dashboard/src/App.tsx,46,
+@tanstack/react-query,TQ-QUERY-006,Passed,apps/dashboard/src/App.tsx,51,
+@tanstack/react-query,TQ-QUERY-006,Passed,apps/dashboard/src/components/connect-app.tsx,56,
+@tanstack/react-query,TQ-QUERY-006,Passed,apps/dashboard/src/components/inspector/index.tsx,40,
+@tanstack/react-query,TQ-QUERY-006,Passed,apps/dashboard/src/components/onboarding.tsx,124,
+@tanstack/react-query,TQ-QUERY-006,Passed,apps/dashboard/src/components/queue-failures.tsx,11,
+@tanstack/react-query,TQ-QUERY-006,Passed,apps/dashboard/src/components/reports.tsx,211,
+@tanstack/react-query,TQ-QUERY-006,Passed,apps/dashboard/src/components/reports.tsx,234,
+@tanstack/react-query,TQ-QUERY-006,Passed,apps/dashboard/src/components/versioning.tsx,45,
+@tanstack/react-query,TQ-QUERY-006,Passed,apps/dashboard/src/pages/about.tsx,127,
+@tanstack/react-query,TQ-QUERY-006,Passed,apps/dashboard/src/pages/mcp.tsx,94,
+@tanstack/react-query,TQ-QUERY-006,Passed,apps/dashboard/src/pages/mcp.tsx,100,
+@tanstack/react-query,TQ-QUERY-006,Passed,apps/dashboard/src/pages/project-backups.tsx,28,
+@tanstack/react-query,TQ-QUERY-006,Passed,apps/dashboard/src/pages/server-storage.tsx,52,
+@tanstack/react-query,TQ-QUERY-006,Passed,apps/dashboard/src/pages/server-storage.tsx,150,
+@tanstack/react-query,TQ-QUERY-006,Passed,apps/dashboard/src/pages/server-storage.tsx,335,
+@tanstack/react-query,TQ-QUERY-006,Open,apps/dashboard/src/pages/settings.tsx,203,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Passed,apps/dashboard/src/pages/sign-in.tsx,26,
+@tanstack/react-query,TQ-QUERY-012,Open,apps/dashboard/src/App.tsx,46,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,apps/dashboard/src/App.tsx,51,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Passed,apps/dashboard/src/components/connect-app.tsx,56,
+@tanstack/react-query,TQ-QUERY-012,Open,apps/dashboard/src/components/inspector/index.tsx,40,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,apps/dashboard/src/components/onboarding.tsx,124,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Passed,apps/dashboard/src/components/queue-failures.tsx,11,
+@tanstack/react-query,TQ-QUERY-012,Passed,apps/dashboard/src/components/reports.tsx,211,
+@tanstack/react-query,TQ-QUERY-012,Passed,apps/dashboard/src/components/reports.tsx,234,
+@tanstack/react-query,TQ-QUERY-012,Open,apps/dashboard/src/components/versioning.tsx,45,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Passed,apps/dashboard/src/pages/about.tsx,127,
+@tanstack/react-query,TQ-QUERY-012,Passed,apps/dashboard/src/pages/mcp.tsx,94,
+@tanstack/react-query,TQ-QUERY-012,Passed,apps/dashboard/src/pages/mcp.tsx,100,
+@tanstack/react-query,TQ-QUERY-012,Passed,apps/dashboard/src/pages/project-backups.tsx,28,
+@tanstack/react-query,TQ-QUERY-012,Passed,apps/dashboard/src/pages/server-storage.tsx,52,
+@tanstack/react-query,TQ-QUERY-012,Passed,apps/dashboard/src/pages/server-storage.tsx,150,
+@tanstack/react-query,TQ-QUERY-012,Passed,apps/dashboard/src/pages/server-storage.tsx,335,
+@tanstack/react-query,TQ-QUERY-012,Open,apps/dashboard/src/pages/settings.tsx,203,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,apps/dashboard/src/pages/sign-in.tsx,26,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-013,Passed,apps/dashboard/src/lib/session.tsx,6,
+@tanstack/react-query,TQ-QUERY-014,Passed,apps/dashboard/src/App.tsx,46,
+@tanstack/react-query,TQ-QUERY-014,Passed,apps/dashboard/src/App.tsx,51,
+@tanstack/react-query,TQ-QUERY-014,Passed,apps/dashboard/src/components/connect-app.tsx,56,
+@tanstack/react-query,TQ-QUERY-014,Passed,apps/dashboard/src/components/inspector/index.tsx,40,
+@tanstack/react-query,TQ-QUERY-014,Passed,apps/dashboard/src/components/onboarding.tsx,124,
+@tanstack/react-query,TQ-QUERY-014,Passed,apps/dashboard/src/components/queue-failures.tsx,11,
+@tanstack/react-query,TQ-QUERY-014,Passed,apps/dashboard/src/components/reports.tsx,211,
+@tanstack/react-query,TQ-QUERY-014,Passed,apps/dashboard/src/components/reports.tsx,234,
+@tanstack/react-query,TQ-QUERY-014,Passed,apps/dashboard/src/components/versioning.tsx,45,
+@tanstack/react-query,TQ-QUERY-014,Passed,apps/dashboard/src/pages/about.tsx,127,
+@tanstack/react-query,TQ-QUERY-014,Passed,apps/dashboard/src/pages/mcp.tsx,94,
+@tanstack/react-query,TQ-QUERY-014,Passed,apps/dashboard/src/pages/mcp.tsx,100,
+@tanstack/react-query,TQ-QUERY-014,Passed,apps/dashboard/src/pages/project-backups.tsx,28,
+@tanstack/react-query,TQ-QUERY-014,Passed,apps/dashboard/src/pages/server-storage.tsx,52,
+@tanstack/react-query,TQ-QUERY-014,Passed,apps/dashboard/src/pages/server-storage.tsx,150,
+@tanstack/react-query,TQ-QUERY-014,Passed,apps/dashboard/src/pages/server-storage.tsx,335,
+@tanstack/react-query,TQ-QUERY-014,Passed,apps/dashboard/src/pages/settings.tsx,203,
+@tanstack/react-query,TQ-QUERY-014,Passed,apps/dashboard/src/pages/sign-in.tsx,26,
+@tanstack/react-query,TQ-QUERY-015,Passed,apps/dashboard/src/App.tsx,46,
+@tanstack/react-query,TQ-QUERY-015,Passed,apps/dashboard/src/App.tsx,51,
+@tanstack/react-query,TQ-QUERY-015,Passed,apps/dashboard/src/App.tsx,86,
+@tanstack/react-query,TQ-QUERY-015,Passed,apps/dashboard/src/components/connect-app.tsx,56,
+@tanstack/react-query,TQ-QUERY-015,Passed,apps/dashboard/src/components/inspector/index.tsx,40,
+@tanstack/react-query,TQ-QUERY-015,Passed,apps/dashboard/src/components/onboarding.tsx,124,
+@tanstack/react-query,TQ-QUERY-015,Passed,apps/dashboard/src/components/onboarding.tsx,135,
+@tanstack/react-query,TQ-QUERY-015,Passed,apps/dashboard/src/components/queue-failures.tsx,11,
+@tanstack/react-query,TQ-QUERY-015,Passed,apps/dashboard/src/components/reports.tsx,211,
+@tanstack/react-query,TQ-QUERY-015,Passed,apps/dashboard/src/components/reports.tsx,215,
+@tanstack/react-query,TQ-QUERY-015,Passed,apps/dashboard/src/components/reports.tsx,227,
+@tanstack/react-query,TQ-QUERY-015,Passed,apps/dashboard/src/components/reports.tsx,234,
+@tanstack/react-query,TQ-QUERY-015,Passed,apps/dashboard/src/components/versioning.tsx,45,
+@tanstack/react-query,TQ-QUERY-015,Passed,apps/dashboard/src/components/versioning.tsx,51,
+@tanstack/react-query,TQ-QUERY-015,Passed,apps/dashboard/src/pages/about.tsx,127,
+@tanstack/react-query,TQ-QUERY-015,Passed,apps/dashboard/src/pages/mcp.tsx,46,
+@tanstack/react-query,TQ-QUERY-015,Passed,apps/dashboard/src/pages/mcp.tsx,94,
+@tanstack/react-query,TQ-QUERY-015,Passed,apps/dashboard/src/pages/mcp.tsx,100,
+@tanstack/react-query,TQ-QUERY-015,Passed,apps/dashboard/src/pages/project-backups.tsx,28,
+@tanstack/react-query,TQ-QUERY-015,Passed,apps/dashboard/src/pages/server-storage.tsx,52,
+@tanstack/react-query,TQ-QUERY-015,Passed,apps/dashboard/src/pages/server-storage.tsx,150,
+@tanstack/react-query,TQ-QUERY-015,Passed,apps/dashboard/src/pages/server-storage.tsx,335,
+@tanstack/react-query,TQ-QUERY-015,Passed,apps/dashboard/src/pages/settings.tsx,203,
+@tanstack/react-query,TQ-QUERY-015,Passed,apps/dashboard/src/pages/sign-in.tsx,26,
+@tanstack/react-query,TQ-QUERY-016,Passed,apps/dashboard/src/App.tsx,46,
+@tanstack/react-query,TQ-QUERY-016,Passed,apps/dashboard/src/App.tsx,51,
+@tanstack/react-query,TQ-QUERY-016,Passed,apps/dashboard/src/components/connect-app.tsx,56,
+@tanstack/react-query,TQ-QUERY-016,Passed,apps/dashboard/src/components/inspector/index.tsx,40,
+@tanstack/react-query,TQ-QUERY-016,Passed,apps/dashboard/src/components/onboarding.tsx,124,
+@tanstack/react-query,TQ-QUERY-016,Passed,apps/dashboard/src/components/queue-failures.tsx,11,
+@tanstack/react-query,TQ-QUERY-016,Passed,apps/dashboard/src/components/reports.tsx,211,
+@tanstack/react-query,TQ-QUERY-016,Passed,apps/dashboard/src/components/reports.tsx,234,
+@tanstack/react-query,TQ-QUERY-016,Passed,apps/dashboard/src/components/versioning.tsx,45,
+@tanstack/react-query,TQ-QUERY-016,Passed,apps/dashboard/src/pages/about.tsx,127,
+@tanstack/react-query,TQ-QUERY-016,Passed,apps/dashboard/src/pages/mcp.tsx,94,
+@tanstack/react-query,TQ-QUERY-016,Passed,apps/dashboard/src/pages/mcp.tsx,100,
+@tanstack/react-query,TQ-QUERY-016,Passed,apps/dashboard/src/pages/project-backups.tsx,28,
+@tanstack/react-query,TQ-QUERY-016,Passed,apps/dashboard/src/pages/server-storage.tsx,52,
+@tanstack/react-query,TQ-QUERY-016,Passed,apps/dashboard/src/pages/server-storage.tsx,150,
+@tanstack/react-query,TQ-QUERY-016,Passed,apps/dashboard/src/pages/server-storage.tsx,335,
+@tanstack/react-query,TQ-QUERY-016,Passed,apps/dashboard/src/pages/settings.tsx,203,
+@tanstack/react-query,TQ-QUERY-016,Passed,apps/dashboard/src/pages/sign-in.tsx,26,
+@tanstack/react-query,TQ-QUERY-017,Passed,apps/dashboard/src/App.tsx,46,
+@tanstack/react-query,TQ-QUERY-017,Passed,apps/dashboard/src/App.tsx,51,
+@tanstack/react-query,TQ-QUERY-017,Passed,apps/dashboard/src/components/connect-app.tsx,56,
+@tanstack/react-query,TQ-QUERY-017,Passed,apps/dashboard/src/components/inspector/index.tsx,40,
+@tanstack/react-query,TQ-QUERY-017,Passed,apps/dashboard/src/components/onboarding.tsx,124,
+@tanstack/react-query,TQ-QUERY-017,Passed,apps/dashboard/src/components/queue-failures.tsx,11,
+@tanstack/react-query,TQ-QUERY-017,Passed,apps/dashboard/src/components/reports.tsx,211,
+@tanstack/react-query,TQ-QUERY-017,Passed,apps/dashboard/src/components/reports.tsx,234,
+@tanstack/react-query,TQ-QUERY-017,Passed,apps/dashboard/src/components/versioning.tsx,45,
+@tanstack/react-query,TQ-QUERY-017,Passed,apps/dashboard/src/pages/about.tsx,127,
+@tanstack/react-query,TQ-QUERY-017,Passed,apps/dashboard/src/pages/mcp.tsx,94,
+@tanstack/react-query,TQ-QUERY-017,Passed,apps/dashboard/src/pages/mcp.tsx,100,
+@tanstack/react-query,TQ-QUERY-017,Passed,apps/dashboard/src/pages/project-backups.tsx,28,
+@tanstack/react-query,TQ-QUERY-017,Passed,apps/dashboard/src/pages/server-storage.tsx,52,
+@tanstack/react-query,TQ-QUERY-017,Passed,apps/dashboard/src/pages/server-storage.tsx,150,
+@tanstack/react-query,TQ-QUERY-017,Passed,apps/dashboard/src/pages/server-storage.tsx,335,
+@tanstack/react-query,TQ-QUERY-017,Passed,apps/dashboard/src/pages/settings.tsx,203,
+@tanstack/react-query,TQ-QUERY-017,Passed,apps/dashboard/src/pages/sign-in.tsx,26,
+@tanstack/react-query,TQ-QUERY-018,Passed,apps/dashboard/src/lib/session.tsx,33,
+@tanstack/react-query,TQ-QUERY-019,Passed,apps/dashboard/src/App.tsx,46,
+@tanstack/react-query,TQ-QUERY-019,Passed,apps/dashboard/src/App.tsx,51,
+@tanstack/react-query,TQ-QUERY-019,Passed,apps/dashboard/src/components/connect-app.tsx,56,
+@tanstack/react-query,TQ-QUERY-019,Passed,apps/dashboard/src/components/inspector/index.tsx,40,
+@tanstack/react-query,TQ-QUERY-019,Passed,apps/dashboard/src/components/onboarding.tsx,124,
+@tanstack/react-query,TQ-QUERY-019,Passed,apps/dashboard/src/components/queue-failures.tsx,11,
+@tanstack/react-query,TQ-QUERY-019,Passed,apps/dashboard/src/components/reports.tsx,211,
+@tanstack/react-query,TQ-QUERY-019,Passed,apps/dashboard/src/components/reports.tsx,234,
+@tanstack/react-query,TQ-QUERY-019,Passed,apps/dashboard/src/components/versioning.tsx,45,
+@tanstack/react-query,TQ-QUERY-019,Passed,apps/dashboard/src/pages/about.tsx,127,
+@tanstack/react-query,TQ-QUERY-019,Passed,apps/dashboard/src/pages/mcp.tsx,94,
+@tanstack/react-query,TQ-QUERY-019,Passed,apps/dashboard/src/pages/mcp.tsx,100,
+@tanstack/react-query,TQ-QUERY-019,Passed,apps/dashboard/src/pages/project-backups.tsx,28,
+@tanstack/react-query,TQ-QUERY-019,Passed,apps/dashboard/src/pages/server-storage.tsx,52,
+@tanstack/react-query,TQ-QUERY-019,Passed,apps/dashboard/src/pages/server-storage.tsx,150,
+@tanstack/react-query,TQ-QUERY-019,Passed,apps/dashboard/src/pages/server-storage.tsx,335,
+@tanstack/react-query,TQ-QUERY-019,Passed,apps/dashboard/src/pages/settings.tsx,203,
+@tanstack/react-query,TQ-QUERY-019,Passed,apps/dashboard/src/pages/sign-in.tsx,26,
+@tanstack/react-router,TQ-ROUTER-001,Open,apps/dashboard/src/router.tsx,82,Unresolved argument of @tanstack/react-router#createRoute
+@tanstack/react-router,TQ-ROUTER-002,Passed,apps/dashboard/src/router.tsx,82,
+@tanstack/react-router,TQ-ROUTER-003,Passed,apps/dashboard/src/router.tsx,82,
+@tanstack/react-router,TQ-ROUTER-004,Open,apps/dashboard/src/router.tsx,90,Cannot verify @tanstack/react-router#createRouter routeTree
+@tanstack/react-router,TQ-ROUTER-005,Open,apps/dashboard/src/main.tsx,14,Cannot verify @tanstack/react-router#RouterProvider router
+@tanstack/react-router,TQ-ROUTER-010,Passed,apps/dashboard/src/router.tsx,90,
+@tanstack/react-router,TQ-ROUTER-011,Passed,apps/dashboard/src/router.tsx,82,
+@tanstack/react-router,TQ-ROUTER-016,Passed,apps/dashboard/src/router.tsx,90,
+@tanstack/react-router,TQ-ROUTER-017,Passed,apps/dashboard/src/components/connect-app.tsx,243,
+@tanstack/react-router,TQ-ROUTER-018,Passed,apps/dashboard/src/router.tsx,90,
+@tanstack/react-router,TQ-ROUTER-020,Passed,apps/dashboard/src/App.tsx,29,
+vitest,VITEST-007,Not applicable,apps/api/package.json,1,
+zod,ZOD-001,Passed,apps/api/src/domains/mcp/storage.mcp.ts,29,
+zod,ZOD-001,Open,apps/api/src/domains/mcp/storage.mcp.ts,315,Unresolved argument of zod#record
+zod,ZOD-015,Open,apps/api/src/domains/mcp/admin.mcp.ts,259,Unresolved argument of zod#union
+zod,ZOD-027,Passed,apps/api/src/domains/mcp/admin.mcp.ts,91,
+zod,ZOD-027,Open,apps/api/src/domains/mcp/admin.mcp.ts,137,Unresolved argument of zod#object
+zod,ZOD-027,Open,apps/api/src/domains/mcp/admin.mcp.ts,151,Unresolved argument of zod#object
+zod,ZOD-027,Open,apps/api/src/domains/mcp/admin.mcp.ts,173,Unresolved argument of zod#object
+zod,ZOD-027,Open,apps/api/src/domains/mcp/admin.mcp.ts,184,Unresolved argument of zod#object
+zod,ZOD-027,Open,apps/api/src/domains/mcp/admin.mcp.ts,257,Unresolved argument of zod#object
+zod,ZOD-027,Open,apps/api/src/domains/mcp/admin.mcp.ts,299,Unresolved argument of zod#object
+zod,ZOD-027,Open,apps/api/src/domains/mcp/admin.mcp.ts,314,Unresolved argument of zod#object
+zod,ZOD-027,Open,apps/api/src/domains/mcp/admin.mcp.ts,335,Unresolved argument of zod#object
+zod,ZOD-027,Open,apps/api/src/domains/mcp/admin.mcp.ts,359,Unresolved argument of zod#object
+zod,ZOD-027,Open,apps/api/src/domains/mcp/admin.mcp.ts,374,Unresolved argument of zod#object
+zod,ZOD-027,Open,apps/api/src/domains/mcp/admin.mcp.ts,387,Unresolved argument of zod#object
+zod,ZOD-027,Open,apps/api/src/domains/mcp/admin.mcp.ts,405,Unresolved argument of zod#object
+zod,ZOD-027,Open,apps/api/src/domains/mcp/admin.mcp.ts,446,Unresolved argument of zod#object
+zod,ZOD-027,Open,apps/api/src/domains/mcp/admin.mcp.ts,461,Unresolved argument of zod#object
+zod,ZOD-027,Open,apps/api/src/domains/mcp/admin.mcp.ts,482,Unresolved argument of zod#object
+zod,ZOD-027,Open,apps/api/src/domains/mcp/admin.mcp.ts,486,Unresolved argument of zod#object
+zod,ZOD-027,Open,apps/api/src/domains/mcp/admin.mcp.ts,522,Unresolved argument of zod#object
+zod,ZOD-027,Open,apps/api/src/domains/mcp/admin.mcp.ts,560,Unresolved argument of zod#object
+zod,ZOD-027,Open,apps/api/src/domains/mcp/admin.mcp.ts,637,Unresolved argument of zod#object
+zod,ZOD-027,Open,apps/api/src/domains/mcp/admin.mcp.ts,659,Unresolved argument of zod#object
+zod,ZOD-027,Open,apps/api/src/domains/mcp/admin.mcp.ts,698,Unresolved argument of zod#object
+zod,ZOD-027,Passed,apps/api/src/domains/mcp/backend.mcp.ts,12,
+zod,ZOD-027,Passed,apps/api/src/domains/mcp/backend.mcp.ts,13,
+zod,ZOD-027,Passed,apps/api/src/domains/mcp/backend.mcp.ts,14,
+zod,ZOD-027,Passed,apps/api/src/domains/mcp/backend.mcp.ts,20,
+zod,ZOD-027,Passed,apps/api/src/domains/mcp/backend.mcp.ts,26,
+zod,ZOD-027,Passed,apps/api/src/domains/mcp/backend.mcp.ts,27,
+zod,ZOD-027,Passed,apps/api/src/domains/mcp/backend.mcp.ts,28,
+zod,ZOD-027,Passed,apps/api/src/domains/mcp/backend.mcp.ts,33,
+zod,ZOD-027,Passed,apps/api/src/domains/mcp/backend.mcp.ts,40,
+zod,ZOD-027,Passed,apps/api/src/domains/mcp/backend.mcp.ts,41,
+zod,ZOD-027,Passed,apps/api/src/domains/mcp/backend.mcp.ts,47,
+zod,ZOD-027,Passed,apps/api/src/domains/mcp/backend.mcp.ts,48,
+zod,ZOD-027,Passed,apps/api/src/domains/mcp/backend.mcp.ts,49,
+zod,ZOD-027,Open,apps/api/src/domains/mcp/backend.mcp.ts,65,Unresolved argument of zod#object
+zod,ZOD-027,Passed,apps/api/src/domains/mcp/backup.mcp.ts,8,
+zod,ZOD-027,Passed,apps/api/src/domains/mcp/backup.mcp.ts,9,
+zod,ZOD-027,Passed,apps/api/src/domains/mcp/backup.mcp.ts,10,
+zod,ZOD-027,Passed,apps/api/src/domains/mcp/backup.mcp.ts,16,
+zod,ZOD-027,Passed,apps/api/src/domains/mcp/backup.mcp.ts,17,
+zod,ZOD-027,Passed,apps/api/src/domains/mcp/backup.mcp.ts,23,
+zod,ZOD-027,Open,apps/api/src/domains/mcp/conflicts.mcp.ts,36,Unresolved argument of zod#object
+zod,ZOD-027,Open,apps/api/src/domains/mcp/conflicts.mcp.ts,74,Unresolved argument of zod#object
+zod,ZOD-027,Open,apps/api/src/domains/mcp/conflicts.mcp.ts,113,Unresolved argument of zod#object
+zod,ZOD-027,Open,apps/api/src/domains/mcp/conflicts.mcp.ts,167,Unresolved argument of zod#object
+zod,ZOD-027,Open,apps/api/src/domains/mcp/prompts.mcp.ts,25,Unresolved argument of zod#object
+zod,ZOD-027,Open,apps/api/src/domains/mcp/prompts.mcp.ts,52,Unresolved argument of zod#object
+zod,ZOD-027,Open,apps/api/src/domains/mcp/prompts.mcp.ts,70,Unresolved argument of zod#object
+zod,ZOD-027,Open,apps/api/src/domains/mcp/prompts.mcp.ts,89,Unresolved argument of zod#object
+zod,ZOD-027,Open,apps/api/src/domains/mcp/storage.mcp.ts,111,Unresolved argument of zod#object
+zod,ZOD-027,Open,apps/api/src/domains/mcp/storage.mcp.ts,130,Unresolved argument of zod#object
+zod,ZOD-027,Open,apps/api/src/domains/mcp/storage.mcp.ts,146,Unresolved argument of zod#object
+zod,ZOD-027,Open,apps/api/src/domains/mcp/storage.mcp.ts,162,Unresolved argument of zod#object
+zod,ZOD-027,Open,apps/api/src/domains/mcp/storage.mcp.ts,163,Unresolved argument of zod#object
+zod,ZOD-027,Open,apps/api/src/domains/mcp/storage.mcp.ts,207,Unresolved argument of zod#object
+zod,ZOD-027,Open,apps/api/src/domains/mcp/storage.mcp.ts,208,Unresolved argument of zod#object
+zod,ZOD-027,Open,apps/api/src/domains/mcp/storage.mcp.ts,231,Unresolved argument of zod#object
+zod,ZOD-027,Open,apps/api/src/domains/mcp/storage.mcp.ts,232,Unresolved argument of zod#object
+zod,ZOD-027,Open,apps/api/src/domains/mcp/storage.mcp.ts,266,Unresolved argument of zod#object
+zod,ZOD-027,Open,apps/api/src/domains/mcp/storage.mcp.ts,272,Unresolved argument of zod#object
+zod,ZOD-027,Open,apps/api/src/domains/mcp/storage.mcp.ts,308,Unresolved argument of zod#object
+zod,ZOD-027,Open,apps/api/src/domains/mcp/storage.mcp.ts,322,Unresolved argument of zod#object
+zod,ZOD-027,Open,apps/api/src/domains/mcp/storage.mcp.ts,360,Unresolved argument of zod#object
+zod,ZOD-027,Open,apps/api/src/domains/mcp/storage.mcp.ts,361,Unresolved argument of zod#object
+zod,ZOD-027,Open,apps/api/src/domains/mcp/storage.mcp.ts,394,Unresolved argument of zod#object
+zod,ZOD-027,Open,apps/api/src/domains/mcp/storage.mcp.ts,395,Unresolved argument of zod#object
+zod,ZOD-027,Open,apps/api/src/domains/mcp/storage.mcp.ts,420,Unresolved argument of zod#object
+zod,ZOD-027,Open,apps/api/src/domains/mcp/storage.mcp.ts,456,Unresolved argument of zod#object
+zod,ZOD-027,Open,apps/api/src/domains/mcp/storage.mcp.ts,497,Unresolved argument of zod#object
+zod,ZOD-027,Open,apps/api/src/domains/mcp/storage.mcp.ts,500,Unresolved argument of zod#object
+zod,ZOD-027,Open,apps/api/src/domains/mcp/versioning.mcp.ts,44,Unresolved argument of zod#object
+zod,ZOD-027,Open,apps/api/src/domains/mcp/versioning.mcp.ts,62,Unresolved argument of zod#object
+zod,ZOD-027,Open,apps/api/src/domains/mcp/versioning.mcp.ts,89,Unresolved argument of zod#object
+zod,ZOD-027,Open,apps/api/src/domains/mcp/versioning.mcp.ts,107,Unresolved argument of zod#object
+zod,ZOD-027,Open,apps/api/src/domains/mcp/versioning.mcp.ts,130,Unresolved argument of zod#object
+zod,ZOD-027,Open,apps/api/src/domains/mcp/versioning.mcp.ts,153,Unresolved argument of zod#object
+zod,ZOD-027,Open,apps/api/src/domains/mcp/versioning.mcp.ts,178,Unresolved argument of zod#object
+zod,ZOD-029,Passed,apps/api/src/domains/mcp/admin.mcp.ts,50,
+zod,ZOD-029,Passed,apps/api/src/domains/mcp/admin.mcp.ts,70,
+zod,ZOD-029,Passed,apps/api/src/domains/mcp/admin.mcp.ts,77,
+zod,ZOD-029,Passed,apps/api/src/domains/mcp/admin.mcp.ts,94,
+zod,ZOD-029,Open,apps/api/src/domains/mcp/admin.mcp.ts,185,Unresolved argument of zod#enum
+zod,ZOD-029,Open,apps/api/src/domains/mcp/admin.mcp.ts,258,Unresolved argument of zod#enum
+zod,ZOD-029,Open,apps/api/src/domains/mcp/admin.mcp.ts,561,Unresolved argument of zod#enum
+zod,ZOD-029,Open,apps/api/src/domains/mcp/admin.mcp.ts,665,Unresolved argument of zod#enum
+zod,ZOD-029,Passed,apps/api/src/domains/mcp/backup.mcp.ts,20,
+zod,ZOD-029,Passed,apps/api/src/domains/mcp/conflicts.mcp.ts,13,
+zod,ZOD-029,Open,apps/api/src/domains/mcp/prompts.mcp.ts,90,Unresolved argument of zod#enum
+zod,ZOD-031,Passed,apps/api/src/domains/mcp/admin.mcp.ts,47,
+zod,ZOD-031,Passed,apps/api/src/domains/mcp/admin.mcp.ts,49,
+zod,ZOD-031,Passed,apps/api/src/domains/mcp/admin.mcp.ts,69,
+zod,ZOD-031,Passed,apps/api/src/domains/mcp/admin.mcp.ts,94,
+zod,ZOD-031,Passed,apps/api/src/domains/mcp/admin.mcp.ts,101,
+zod,ZOD-031,Passed,apps/api/src/domains/mcp/admin.mcp.ts,105,
+zod,ZOD-031,Passed,apps/api/src/domains/mcp/backend.mcp.ts,13,
+zod,ZOD-031,Open,apps/api/src/domains/mcp/storage.mcp.ts,170,Unresolved argument of zod#array
+zod,ZOD-031,Open,apps/api/src/domains/mcp/storage.mcp.ts,171,Unresolved argument of zod#array
+zod,ZOD-031,Open,apps/api/src/domains/mcp/storage.mcp.ts,237,Unresolved argument of zod#array
+zod,ZOD-031,Open,apps/api/src/domains/mcp/storage.mcp.ts,277,Unresolved argument of zod#array
+zod,ZOD-056,Passed,apps/api/src/domains/mcp/admin.mcp.ts,18,
+zod,ZOD-056,Passed,apps/api/src/domains/mcp/admin.mcp.ts,28,
+zod,ZOD-056,Passed,apps/api/src/domains/mcp/admin.mcp.ts,35,
+zod,ZOD-056,Passed,apps/api/src/domains/mcp/admin.mcp.ts,43,
+zod,ZOD-056,Passed,apps/api/src/domains/mcp/admin.mcp.ts,46,
+zod,ZOD-056,Passed,apps/api/src/domains/mcp/admin.mcp.ts,47,
+zod,ZOD-056,Passed,apps/api/src/domains/mcp/admin.mcp.ts,54,
+zod,ZOD-056,Passed,apps/api/src/domains/mcp/admin.mcp.ts,55,
+zod,ZOD-056,Passed,apps/api/src/domains/mcp/admin.mcp.ts,59,
+zod,ZOD-056,Passed,apps/api/src/domains/mcp/admin.mcp.ts,63,
+zod,ZOD-056,Passed,apps/api/src/domains/mcp/admin.mcp.ts,64,
+zod,ZOD-056,Passed,apps/api/src/domains/mcp/admin.mcp.ts,94,
+zod,ZOD-056,Passed,apps/api/src/domains/mcp/admin.mcp.ts,97,
+zod,ZOD-056,Passed,apps/api/src/domains/mcp/admin.mcp.ts,102,
+zod,ZOD-056,Passed,apps/api/src/domains/mcp/admin.mcp.ts,106,
+zod,ZOD-056,Open,apps/api/src/domains/mcp/admin.mcp.ts,137,"Cannot verify zod#string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,apps/api/src/domains/mcp/admin.mcp.ts,151,"Cannot verify zod#string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,apps/api/src/domains/mcp/admin.mcp.ts,190,"Cannot verify zod#number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,apps/api/src/domains/mcp/admin.mcp.ts,191,"Cannot verify zod#string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,apps/api/src/domains/mcp/admin.mcp.ts,197,"Cannot verify zod#string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,apps/api/src/domains/mcp/admin.mcp.ts,269,"Cannot verify zod#string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,apps/api/src/domains/mcp/admin.mcp.ts,270,"Cannot verify zod#string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,apps/api/src/domains/mcp/admin.mcp.ts,271,"Cannot verify zod#string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,apps/api/src/domains/mcp/admin.mcp.ts,300,"Cannot verify zod#string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,apps/api/src/domains/mcp/admin.mcp.ts,315,"Cannot verify zod#string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,apps/api/src/domains/mcp/admin.mcp.ts,316,"Cannot verify zod#string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,apps/api/src/domains/mcp/admin.mcp.ts,336,"Cannot verify zod#number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,apps/api/src/domains/mcp/admin.mcp.ts,343,"Cannot verify zod#string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,apps/api/src/domains/mcp/admin.mcp.ts,360,"Cannot verify zod#string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,apps/api/src/domains/mcp/admin.mcp.ts,375,"Cannot verify zod#string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,apps/api/src/domains/mcp/admin.mcp.ts,388,"Cannot verify zod#string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,apps/api/src/domains/mcp/admin.mcp.ts,389,"Cannot verify zod#boolean errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,apps/api/src/domains/mcp/admin.mcp.ts,406,"Cannot verify zod#string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,apps/api/src/domains/mcp/admin.mcp.ts,407,"Cannot verify zod#string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,apps/api/src/domains/mcp/admin.mcp.ts,448,"Cannot verify zod#string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,apps/api/src/domains/mcp/admin.mcp.ts,463,"Cannot verify zod#string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,apps/api/src/domains/mcp/admin.mcp.ts,464,"Cannot verify zod#string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,apps/api/src/domains/mcp/admin.mcp.ts,484,"Cannot verify zod#string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,apps/api/src/domains/mcp/admin.mcp.ts,485,"Cannot verify zod#string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,apps/api/src/domains/mcp/admin.mcp.ts,487,"Cannot verify zod#string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,apps/api/src/domains/mcp/admin.mcp.ts,487,"Cannot verify zod#number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,apps/api/src/domains/mcp/admin.mcp.ts,490,"Cannot verify zod#string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,apps/api/src/domains/mcp/admin.mcp.ts,523,"Cannot verify zod#string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,apps/api/src/domains/mcp/admin.mcp.ts,524,"Cannot verify zod#string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,apps/api/src/domains/mcp/admin.mcp.ts,562,"Cannot verify zod#string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,apps/api/src/domains/mcp/admin.mcp.ts,564,"Cannot verify zod#string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,apps/api/src/domains/mcp/admin.mcp.ts,570,"Cannot verify zod#string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,apps/api/src/domains/mcp/admin.mcp.ts,578,"Cannot verify zod#string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,apps/api/src/domains/mcp/admin.mcp.ts,584,"Cannot verify zod#string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,apps/api/src/domains/mcp/admin.mcp.ts,589,"Cannot verify zod#string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,apps/api/src/domains/mcp/admin.mcp.ts,638,"Cannot verify zod#string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,apps/api/src/domains/mcp/admin.mcp.ts,660,"Cannot verify zod#string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,apps/api/src/domains/mcp/admin.mcp.ts,699,"Cannot verify zod#string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,apps/api/src/domains/mcp/admin.mcp.ts,704,"Cannot verify zod#number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,apps/api/src/domains/mcp/admin.mcp.ts,705,"Cannot verify zod#string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,apps/api/src/domains/mcp/admin.mcp.ts,710,"Cannot verify zod#number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,apps/api/src/domains/mcp/admin.mcp.ts,711,"Cannot verify zod#number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,apps/api/src/domains/mcp/admin.mcp.ts,712,"Cannot verify zod#number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,apps/api/src/domains/mcp/admin.mcp.ts,713,"Cannot verify zod#number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,apps/api/src/domains/mcp/admin.mcp.ts,714,"Cannot verify zod#number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,apps/api/src/domains/mcp/admin.mcp.ts,715,"Cannot verify zod#number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Passed,apps/api/src/domains/mcp/backend.mcp.ts,9,
+zod,ZOD-056,Passed,apps/api/src/domains/mcp/backend.mcp.ts,10,
+zod,ZOD-056,Passed,apps/api/src/domains/mcp/backend.mcp.ts,11,
+zod,ZOD-056,Passed,apps/api/src/domains/mcp/backend.mcp.ts,16,
+zod,ZOD-056,Passed,apps/api/src/domains/mcp/backend.mcp.ts,18,
+zod,ZOD-056,Passed,apps/api/src/domains/mcp/backend.mcp.ts,24,
+zod,ZOD-056,Passed,apps/api/src/domains/mcp/backend.mcp.ts,31,
+zod,ZOD-056,Passed,apps/api/src/domains/mcp/backup.mcp.ts,6,
+zod,ZOD-056,Passed,apps/api/src/domains/mcp/backup.mcp.ts,7,
+zod,ZOD-056,Passed,apps/api/src/domains/mcp/backup.mcp.ts,8,
+zod,ZOD-056,Passed,apps/api/src/domains/mcp/backup.mcp.ts,9,
+zod,ZOD-056,Passed,apps/api/src/domains/mcp/backup.mcp.ts,13,
+zod,ZOD-056,Passed,apps/api/src/domains/mcp/backup.mcp.ts,14,
+zod,ZOD-056,Passed,apps/api/src/domains/mcp/backup.mcp.ts,21,
+zod,ZOD-056,Passed,apps/api/src/domains/mcp/backup.mcp.ts,23,
+zod,ZOD-056,Open,apps/api/src/domains/mcp/conflicts.mcp.ts,37,"Cannot verify zod#string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,apps/api/src/domains/mcp/conflicts.mcp.ts,114,"Cannot verify zod#string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,apps/api/src/domains/mcp/conflicts.mcp.ts,118,"Cannot verify zod#number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,apps/api/src/domains/mcp/conflicts.mcp.ts,168,"Cannot verify zod#string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Passed,apps/api/src/domains/mcp/mcp-access.ts,48,
+zod,ZOD-056,Passed,apps/api/src/domains/mcp/mcp-access.ts,56,
+zod,ZOD-056,Passed,apps/api/src/domains/mcp/mcp-access.ts,66,
+zod,ZOD-056,Passed,apps/api/src/domains/mcp/mcp-access.ts,104,
+zod,ZOD-056,Passed,apps/api/src/domains/mcp/mcp-access.ts,110,
+zod,ZOD-056,Passed,apps/api/src/domains/mcp/prompts.mcp.ts,5,
+zod,ZOD-056,Passed,apps/api/src/domains/mcp/prompts.mcp.ts,10,
+zod,ZOD-056,Open,apps/api/src/domains/mcp/prompts.mcp.ts,27,"Cannot verify zod#string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Passed,apps/api/src/domains/mcp/storage.mcp.ts,18,
+zod,ZOD-056,Passed,apps/api/src/domains/mcp/storage.mcp.ts,23,
+zod,ZOD-056,Passed,apps/api/src/domains/mcp/storage.mcp.ts,29,
+zod,ZOD-056,Passed,apps/api/src/domains/mcp/storage.mcp.ts,30,
+zod,ZOD-056,Open,apps/api/src/domains/mcp/storage.mcp.ts,112,"Cannot verify zod#string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,apps/api/src/domains/mcp/storage.mcp.ts,113,"Cannot verify zod#string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,apps/api/src/domains/mcp/storage.mcp.ts,130,"Cannot verify zod#string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,apps/api/src/domains/mcp/storage.mcp.ts,146,"Cannot verify zod#string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,apps/api/src/domains/mcp/storage.mcp.ts,164,"Cannot verify zod#string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,apps/api/src/domains/mcp/storage.mcp.ts,165,"Cannot verify zod#boolean errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,apps/api/src/domains/mcp/storage.mcp.ts,166,"Cannot verify zod#boolean errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,apps/api/src/domains/mcp/storage.mcp.ts,167,"Cannot verify zod#boolean errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,apps/api/src/domains/mcp/storage.mcp.ts,168,"Cannot verify zod#string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,apps/api/src/domains/mcp/storage.mcp.ts,169,"Cannot verify zod#string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,apps/api/src/domains/mcp/storage.mcp.ts,170,"Cannot verify zod#string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,apps/api/src/domains/mcp/storage.mcp.ts,171,"Cannot verify zod#string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,apps/api/src/domains/mcp/storage.mcp.ts,172,"Cannot verify zod#string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,apps/api/src/domains/mcp/storage.mcp.ts,173,"Cannot verify zod#string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,apps/api/src/domains/mcp/storage.mcp.ts,174,"Cannot verify zod#string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,apps/api/src/domains/mcp/storage.mcp.ts,208,"Cannot verify zod#boolean errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,apps/api/src/domains/mcp/storage.mcp.ts,233,"Cannot verify zod#number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,apps/api/src/domains/mcp/storage.mcp.ts,234,"Cannot verify zod#number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,apps/api/src/domains/mcp/storage.mcp.ts,235,"Cannot verify zod#number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,apps/api/src/domains/mcp/storage.mcp.ts,236,"Cannot verify zod#number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,apps/api/src/domains/mcp/storage.mcp.ts,237,"Cannot verify zod#string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,apps/api/src/domains/mcp/storage.mcp.ts,269,"Cannot verify zod#number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,apps/api/src/domains/mcp/storage.mcp.ts,273,"Cannot verify zod#number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,apps/api/src/domains/mcp/storage.mcp.ts,274,"Cannot verify zod#number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,apps/api/src/domains/mcp/storage.mcp.ts,275,"Cannot verify zod#number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,apps/api/src/domains/mcp/storage.mcp.ts,276,"Cannot verify zod#number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,apps/api/src/domains/mcp/storage.mcp.ts,316,"Cannot verify zod#string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,apps/api/src/domains/mcp/storage.mcp.ts,361,"Cannot verify zod#string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,apps/api/src/domains/mcp/storage.mcp.ts,361,"Cannot verify zod#boolean errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,apps/api/src/domains/mcp/storage.mcp.ts,395,"Cannot verify zod#number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,apps/api/src/domains/mcp/storage.mcp.ts,422,"Cannot verify zod#string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,apps/api/src/domains/mcp/storage.mcp.ts,501,"Cannot verify zod#string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,apps/api/src/domains/mcp/storage.mcp.ts,501,"Cannot verify zod#number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Passed,apps/api/src/domains/mcp/versioning.mcp.ts,11,
+zod,ZOD-056,Passed,apps/api/src/domains/mcp/versioning.mcp.ts,12,
+zod,ZOD-056,Passed,apps/api/src/domains/mcp/versioning.mcp.ts,19,
+zod,ZOD-056,Open,apps/api/src/domains/mcp/versioning.mcp.ts,63,"Cannot verify zod#string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,apps/api/src/domains/mcp/versioning.mcp.ts,154,"Cannot verify zod#string errorMap, invalid_type_error, required_error"

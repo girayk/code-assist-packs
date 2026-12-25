@@ -1,13 +1,13 @@
 # Elvinoacer/piki
 
-The scan reported 5 warnings. Nobody has reviewed the warnings yet.
+The scan reported 4 warnings. The review confirmed all of them.
 
 | | |
 |---|---|
 | Project | [Elvinoacer/piki](https://github.com/Elvinoacer/piki) |
 | Commit | [`b4e8ccf`](https://github.com/Elvinoacer/piki/tree/b4e8ccfdc7e9e2a040673d3bcffa0d5a1e7dcb3a) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 428 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -16,9 +16,9 @@ Code Assist made 2,486 checks. A check is one rule applied to one place in the c
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 5 | Code Assist found that the code breaks the rule |
+| Failed | 4 | Code Assist found that the code breaks the rule |
 | Passed | 741 | The code follows the rule |
-| Open | 157 | The source does not show enough to decide, so nothing is reported |
+| Open | 158 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 1,583 | The rule does not concern this place or the installed version |
 | **Total** | **2,486** | |
 
@@ -28,29 +28,14 @@ Every check is listed in [Elvinoacer__piki.csv](Elvinoacer__piki.csv). Some rows
 
 ## Findings
 
-### 1. Warning: `PRISMA-009`, 2 places
-
-| | |
-|---|---|
-| Rule | `PRISMA-009` ([source](https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/src/runtime/getPrismaClient.ts#L762-L766)) |
-| Severity | Warning |
-| Library | `@prisma/client` 7.8.0 |
-| Review | Not reviewed |
-
-**Problem.** $queryRawUnsafe() receives the SQL text verbatim, so interpolated runtime values bypass parameter binding.
-
-**Fix.** Keep the SQL static and pass values as parameters: prisma.$queryRawUnsafe('SELECT * FROM t WHERE id = $1', id).
-
-**Locations.** Withheld, because this kind of warning can point to a security weakness. It does not prove one.
-
-### 2. Warning: `NEXT-GROUP-001`, 1 place
+### 1. Warning: `NEXT-GROUP-001`, 1 place
 
 | | |
 |---|---|
 | Rule | `NEXT-GROUP-001` ([source](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/03-file-conventions/route-groups.mdx#L31)) |
 | Severity | Warning, because this version of the library was not reviewed for the rule |
 | Library | `next` 16.2.9 |
-| Review | Not reviewed |
+| Review | Confirmed by reading the code |
 
 **Problem.** Multiple pages publish /dashboard.
 
@@ -63,6 +48,21 @@ Every check is listed in [Elvinoacer__piki.csv](Elvinoacer__piki.csv). Some rows
 
 </details>
 
+### 2. Warning: `PRISMA-009`, 1 place
+
+| | |
+|---|---|
+| Rule | `PRISMA-009` ([source](https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/src/runtime/getPrismaClient.ts#L762-L766)) |
+| Severity | Warning |
+| Library | `@prisma/client` 7.8.0 |
+| Review | Confirmed by reading the code |
+
+**Problem.** $queryRawUnsafe() receives the SQL text verbatim, so interpolated runtime values bypass parameter binding.
+
+**Fix.** Keep the SQL static and pass values as parameters: prisma.$queryRawUnsafe('SELECT * FROM t WHERE id = $1', id).
+
+**Locations.** Withheld, because this kind of warning can point to a security weakness. It does not prove one.
+
 ### 3. Warning: `PRISMA-011`, 1 place
 
 | | |
@@ -70,7 +70,7 @@ Every check is listed in [Elvinoacer__piki.csv](Elvinoacer__piki.csv). Some rows
 | Rule | `PRISMA-011` ([source](https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/src/runtime/utils/validatePrismaClientOptions.ts#L239-L266)) |
 | Severity | Warning, because this version of the library was not reviewed for the rule |
 | Library | `@prisma/client` 7.8.0 |
-| Review | Not reviewed |
+| Review | Confirmed by reading the code |
 
 **Problem.** new PrismaClient() requires exactly one of adapter or accelerateUrl; providing neither or both throws.
 
@@ -90,7 +90,7 @@ Every check is listed in [Elvinoacer__piki.csv](Elvinoacer__piki.csv). Some rows
 | Rule | `ZOD-001` ([source](https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/schemas.ts#L1969-L1988)) |
 | Severity | Warning |
 | Library | `zod` 4.4.3 |
-| Review | Not reviewed |
+| Review | Confirmed by reading the code |
 
 **Problem.** The typed record factory takes a key schema and a value schema.
 
@@ -111,13 +111,14 @@ The following table groups the open checks by the reason that Code Assist record
 |---|---:|---|
 | An export or result cannot be read | 61 | Another function builds it. |
 | The call cannot be followed | 61 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
-| A value cannot be read with certainty | 27 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 18 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 10 | It is added in a way that the source does not show completely. |
 | The rendered output cannot be read | 6 | It comes from other components or from a condition. |
 | The code may not run | 2 | It depends on a condition that the source does not settle. |
-| **Total** | **157** | |
+| **Total** | **158** | |
 
 <details>
-<summary>All 157 open checks</summary>
+<summary>All 158 open checks</summary>
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
@@ -264,20 +265,21 @@ The following table groups the open checks by the reason that Code Assist record
 | 141 | `NEXT-RSC-001` | [app/(app)/track/\[token\]/page.tsx:1](https://github.com/Elvinoacer/piki/blob/b4e8ccfdc7e9e2a040673d3bcffa0d5a1e7dcb3a/app/%28app%29/track/%5Btoken%5D/page.tsx#L1) | Unresolved nested view calls |
 | 142 | `NEXT-RSC-001` | [app/(client)/dashboard/layout.tsx:1](https://github.com/Elvinoacer/piki/blob/b4e8ccfdc7e9e2a040673d3bcffa0d5a1e7dcb3a/app/%28client%29/dashboard/layout.tsx#L1) | Unresolved nested view calls |
 | 143 | `NEXT-RSC-001` | [app/(client)/dashboard/page.tsx:1](https://github.com/Elvinoacer/piki/blob/b4e8ccfdc7e9e2a040673d3bcffa0d5a1e7dcb3a/app/%28client%29/dashboard/page.tsx#L1) | Unresolved nested view calls |
-| 144 | `PRISMA-001` | [app/api/payments/webhook/mpesa-b2c/route.ts:40](https://github.com/Elvinoacer/piki/blob/b4e8ccfdc7e9e2a040673d3bcffa0d5a1e7dcb3a/app/api/payments/webhook/mpesa-b2c/route.ts#L40) | Unresolved argument of @prisma/client#PrismaClient |
-| 145 | `PRISMA-001` | [app/api/payments/webhook/mpesa-stk/route.ts:32](https://github.com/Elvinoacer/piki/blob/b4e8ccfdc7e9e2a040673d3bcffa0d5a1e7dcb3a/app/api/payments/webhook/mpesa-stk/route.ts#L32) | Unresolved argument of @prisma/client#PrismaClient |
-| 146 | `PRISMA-001` | [jobs/document-expiry-check.ts:99](https://github.com/Elvinoacer/piki/blob/b4e8ccfdc7e9e2a040673d3bcffa0d5a1e7dcb3a/jobs/document-expiry-check.ts#L99) | Unresolved argument of @prisma/client#PrismaClient |
+| 144 | `PRISMA-001` | [app/api/payments/webhook/mpesa-b2c/route.ts:40](https://github.com/Elvinoacer/piki/blob/b4e8ccfdc7e9e2a040673d3bcffa0d5a1e7dcb3a/app/api/payments/webhook/mpesa-b2c/route.ts#L40) | A condition decides whether @prisma/client#PrismaClient runs |
+| 145 | `PRISMA-001` | [app/api/payments/webhook/mpesa-stk/route.ts:32](https://github.com/Elvinoacer/piki/blob/b4e8ccfdc7e9e2a040673d3bcffa0d5a1e7dcb3a/app/api/payments/webhook/mpesa-stk/route.ts#L32) | A condition decides whether @prisma/client#PrismaClient runs |
+| 146 | `PRISMA-001` | [jobs/document-expiry-check.ts:99](https://github.com/Elvinoacer/piki/blob/b4e8ccfdc7e9e2a040673d3bcffa0d5a1e7dcb3a/jobs/document-expiry-check.ts#L99) | A condition decides whether @prisma/client#PrismaClient runs |
 | 147 | `PRISMA-001` | [unorganized\_features/3.13 Notifications System/dispatcher.ts:167](https://github.com/Elvinoacer/piki/blob/b4e8ccfdc7e9e2a040673d3bcffa0d5a1e7dcb3a/unorganized_features/3.13%20Notifications%20System/dispatcher.ts#L167) | Unresolved argument of @prisma/client#PrismaClient |
 | 148 | `PRISMA-001` | [unorganized\_features/3.13 Notifications System/mnt/user-data/outputs/notifications/src/app/api/notifications/preferences/route.ts:116](https://github.com/Elvinoacer/piki/blob/b4e8ccfdc7e9e2a040673d3bcffa0d5a1e7dcb3a/unorganized_features/3.13%20Notifications%20System/mnt/user-data/outputs/notifications/src/app/api/notifications/preferences/route.ts#L116) | Unresolved argument of @prisma/client#PrismaClient |
-| 149 | `PRISMA-011` | [lib/prisma.ts:16](https://github.com/Elvinoacer/piki/blob/b4e8ccfdc7e9e2a040673d3bcffa0d5a1e7dcb3a/lib/prisma.ts#L16) | Unresolved argument of @prisma/client#PrismaClient |
-| 150 | `PRISMA-012` | [lib/prisma.ts:16](https://github.com/Elvinoacer/piki/blob/b4e8ccfdc7e9e2a040673d3bcffa0d5a1e7dcb3a/lib/prisma.ts#L16) | Cannot verify @prisma/client#PrismaClient datasourceUrl, datasources |
-| 151 | `PRISMA-015` | [lib/prisma.ts:16](https://github.com/Elvinoacer/piki/blob/b4e8ccfdc7e9e2a040673d3bcffa0d5a1e7dcb3a/lib/prisma.ts#L16) | Cannot verify @prisma/client#PrismaClient errorFormat, adapter, accelerateUrl, log, transactionOptions, omit, comments, queryPlanCacheMaxSize, __internal |
-| 152 | `PRISMA-016` | [lib/prisma.ts:16](https://github.com/Elvinoacer/piki/blob/b4e8ccfdc7e9e2a040673d3bcffa0d5a1e7dcb3a/lib/prisma.ts#L16) | Cannot verify @prisma/client#PrismaClient comments |
-| 153 | `PRISMA-017` | [lib/prisma.ts:16](https://github.com/Elvinoacer/piki/blob/b4e8ccfdc7e9e2a040673d3bcffa0d5a1e7dcb3a/lib/prisma.ts#L16) | Cannot verify @prisma/client#PrismaClient queryPlanCacheMaxSize |
-| 154 | `PRISMA-018` | [lib/prisma.ts:16](https://github.com/Elvinoacer/piki/blob/b4e8ccfdc7e9e2a040673d3bcffa0d5a1e7dcb3a/lib/prisma.ts#L16) | Cannot verify @prisma/client#PrismaClient accelerateUrl |
-| 155 | `PRISMA-019` | [lib/prisma.ts:16](https://github.com/Elvinoacer/piki/blob/b4e8ccfdc7e9e2a040673d3bcffa0d5a1e7dcb3a/lib/prisma.ts#L16) | Cannot verify @prisma/client#PrismaClient omit |
-| 156 | `SOCKETIO-004` | [lib/websocket/server.ts:29](https://github.com/Elvinoacer/piki/blob/b4e8ccfdc7e9e2a040673d3bcffa0d5a1e7dcb3a/lib/websocket/server.ts#L29) | Unresolved argument of socket.io#Server |
-| 157 | `SOCKETIO-004` | [unorganized\_features/3.2 Real-TimeLocation/mnt/user-data/outputs/pikii-3.2/lib/websocket/server.ts:29](https://github.com/Elvinoacer/piki/blob/b4e8ccfdc7e9e2a040673d3bcffa0d5a1e7dcb3a/unorganized_features/3.2%20Real-TimeLocation/mnt/user-data/outputs/pikii-3.2/lib/websocket/server.ts#L29) | Unresolved argument of socket.io#Server |
+| 149 | `PRISMA-009` | [unorganized\_features/3.14 Search, History & Receipts/trip-history.ts:175](https://github.com/Elvinoacer/piki/blob/b4e8ccfdc7e9e2a040673d3bcffa0d5a1e7dcb3a/unorganized_features/3.14%20Search%2C%20History%20%26%20Receipts/trip-history.ts#L175) | Unresolved argument of @prisma/client#PrismaClient |
+| 150 | `PRISMA-011` | [lib/prisma.ts:16](https://github.com/Elvinoacer/piki/blob/b4e8ccfdc7e9e2a040673d3bcffa0d5a1e7dcb3a/lib/prisma.ts#L16) | A condition decides whether @prisma/client#PrismaClient runs |
+| 151 | `PRISMA-012` | [lib/prisma.ts:16](https://github.com/Elvinoacer/piki/blob/b4e8ccfdc7e9e2a040673d3bcffa0d5a1e7dcb3a/lib/prisma.ts#L16) | A condition decides whether @prisma/client#PrismaClient runs |
+| 152 | `PRISMA-015` | [lib/prisma.ts:16](https://github.com/Elvinoacer/piki/blob/b4e8ccfdc7e9e2a040673d3bcffa0d5a1e7dcb3a/lib/prisma.ts#L16) | A condition decides whether @prisma/client#PrismaClient runs |
+| 153 | `PRISMA-016` | [lib/prisma.ts:16](https://github.com/Elvinoacer/piki/blob/b4e8ccfdc7e9e2a040673d3bcffa0d5a1e7dcb3a/lib/prisma.ts#L16) | A condition decides whether @prisma/client#PrismaClient runs |
+| 154 | `PRISMA-017` | [lib/prisma.ts:16](https://github.com/Elvinoacer/piki/blob/b4e8ccfdc7e9e2a040673d3bcffa0d5a1e7dcb3a/lib/prisma.ts#L16) | A condition decides whether @prisma/client#PrismaClient runs |
+| 155 | `PRISMA-018` | [lib/prisma.ts:16](https://github.com/Elvinoacer/piki/blob/b4e8ccfdc7e9e2a040673d3bcffa0d5a1e7dcb3a/lib/prisma.ts#L16) | A condition decides whether @prisma/client#PrismaClient runs |
+| 156 | `PRISMA-019` | [lib/prisma.ts:16](https://github.com/Elvinoacer/piki/blob/b4e8ccfdc7e9e2a040673d3bcffa0d5a1e7dcb3a/lib/prisma.ts#L16) | A condition decides whether @prisma/client#PrismaClient runs |
+| 157 | `SOCKETIO-004` | [lib/websocket/server.ts:29](https://github.com/Elvinoacer/piki/blob/b4e8ccfdc7e9e2a040673d3bcffa0d5a1e7dcb3a/lib/websocket/server.ts#L29) | Unresolved argument of socket.io#Server |
+| 158 | `SOCKETIO-004` | [unorganized\_features/3.2 Real-TimeLocation/mnt/user-data/outputs/pikii-3.2/lib/websocket/server.ts:29](https://github.com/Elvinoacer/piki/blob/b4e8ccfdc7e9e2a040673d3bcffa0d5a1e7dcb3a/unorganized_features/3.2%20Real-TimeLocation/mnt/user-data/outputs/pikii-3.2/lib/websocket/server.ts#L29) | Unresolved argument of socket.io#Server |
 
 </details>
 
@@ -292,7 +294,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `react` | 19.2.4 | 0 | 130 | 0 | 0 |
 | `next-auth` | 4.24.14 | 0 | 75 | 0 | 0 |
 | `bullmq` | 5.78.1 | 0 | 0 | 0 | 52 |
-| `@prisma/client` | 7.8.0 | 3 | 33 | 12 | 0 |
+| `@prisma/client` | 7.8.0 | 2 | 33 | 13 | 0 |
 | `zustand` | 5.0.14 | 0 | 40 | 0 | 0 |
 | `@aws-sdk/client-s3` | 3.1069.0 | 0 | 5 | 8 | 2 |
 | `ioredis` | 5.11.1 | 0 | 0 | 0 | 6 |
@@ -302,7 +304,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `pg` | 8.21.0 | 0 | 0 | 0 | 0 |
 | `react-dom` | 19.2.4 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 4.3.1 | 0 | 0 | 0 | 0 |
-| **Total** | | **5** | **741** | **157** | **1,583** |
+| **Total** | | **4** | **741** | **158** | **1,583** |
 
 <details>
 <summary>Results by rule (77 rules)</summary>
@@ -364,7 +366,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`NEXTAUTH-005`](https://github.com/nextauthjs/next-auth/blob/d857eec560fb99c8b18d3b22a2693b849a62d1c3/packages/next-auth/src/next/index.ts#L166-L231) | 0 | 75 | 0 | 0 |
 | [`PRISMA-001`](https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/src/runtime/getPrismaClient.ts#L927-L951) | 0 | 23 | 5 | 0 |
 | [`PRISMA-004`](https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/src/runtime/getPrismaClient.ts#L762-L766) | 0 | 2 | 0 | 0 |
-| [`PRISMA-009`](https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/src/runtime/getPrismaClient.ts#L762-L766) | 2 | 0 | 0 | 0 |
+| [`PRISMA-009`](https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/src/runtime/getPrismaClient.ts#L762-L766) | 1 | 0 | 1 | 0 |
 | [`PRISMA-011`](https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/src/runtime/utils/validatePrismaClientOptions.ts#L239-L266) | 1 | 0 | 1 | 0 |
 | [`PRISMA-012`](https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/src/runtime/utils/validatePrismaClientOptions.ts#L268-L280) | 0 | 1 | 1 | 0 |
 | [`PRISMA-014`](https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/src/runtime/core/request/createPrismaPromise.ts#L24-L74) | 0 | 2 | 0 | 0 |
@@ -405,7 +407,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Elvinoacer/piki.git

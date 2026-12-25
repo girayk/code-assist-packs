@@ -1,26 +1,26 @@
 # Molunerfinn/PicGo
 
-The scan reported 2 warnings. Nobody has reviewed the warnings yet.
+The scan reported 2 warnings. The review confirmed all of them.
 
 | | |
 |---|---|
 | Project | [Molunerfinn/PicGo](https://github.com/Molunerfinn/PicGo), "A powerful & simple image uploader for creators." |
 | Commit | [`853ee60`](https://github.com/Molunerfinn/PicGo/tree/853ee60dc9a0702a9d04e647f8f0480cddcebc77) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 441 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 997 checks. A check is one rule applied to one place in the code.
+Code Assist made 994 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 2 | Code Assist found that the code breaks the rule |
 | Passed | 566 | The code follows the rule |
 | Open | 19 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 410 | The rule does not concern this place or the installed version |
-| **Total** | **997** | |
+| Not applicable | 407 | The rule does not concern this place or the installed version |
+| **Total** | **994** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
@@ -35,7 +35,7 @@ Every check is listed in [Molunerfinn__PicGo.csv](Molunerfinn__PicGo.csv).
 | Rule | `AWS-S3-007` ([source](https://github.com/aws/aws-sdk-js-v3/blob/4b5fe0f13db3f04d6fb8f042c0e32ba7ba21d5ae/UPGRADING.md#L17-L235)) |
 | Severity | Warning |
 | Library | `@aws-sdk/client-s3` 3.948.0 |
-| Review | Not reviewed |
+| Review | Confirmed by reading the code |
 
 **Problem.** These AWS SDK v2 client configuration keys are not part of the v3 S3ClientConfig (none of them occurs in clients/client-s3/src, @aws-sdk/middleware-sdk-s3 or @aws-sdk/checksums). JavaScript callers get no error when they pass them, the options are simply never read, so path-style access, retry counts or HTTP options are silently not applied.
 
@@ -55,7 +55,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 19 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 15 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 4 | It is added in a way that the source does not show completely. |
 | **Total** | **19** | |
 
 <details>
@@ -63,10 +64,10 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `AXIOS-006` | [src/main/events/rpc/routes/toolbox/checkProxy.ts:69](https://github.com/Molunerfinn/PicGo/blob/853ee60dc9a0702a9d04e647f8f0480cddcebc77/src/main/events/rpc/routes/toolbox/checkProxy.ts#L69) | Cannot verify axios#default.get baseUrl, withXsrfToken |
-| 2 | `AXIOS-009` | [src/main/events/rpc/routes/toolbox/checkProxy.ts:69](https://github.com/Molunerfinn/PicGo/blob/853ee60dc9a0702a9d04e647f8f0480cddcebc77/src/main/events/rpc/routes/toolbox/checkProxy.ts#L69) | Cannot verify axios#default.get transitional.silentJSONParsing, transitional.forcedJSONParsing, transitional.clarifyTimeoutError, transitional.legacyInterceptor |
-| 3 | `AXIOS-012` | [src/main/events/rpc/routes/toolbox/checkProxy.ts:69](https://github.com/Molunerfinn/PicGo/blob/853ee60dc9a0702a9d04e647f8f0480cddcebc77/src/main/events/rpc/routes/toolbox/checkProxy.ts#L69) | Cannot verify axios#default.get validateStatus |
-| 4 | `REACT-DOM-003` | [src/renderer/components/main/album/masonry-view/masonry-view.tsx:463](https://github.com/Molunerfinn/PicGo/blob/853ee60dc9a0702a9d04e647f8f0480cddcebc77/src/renderer/components/main/album/masonry-view/masonry-view.tsx#L463) | Unresolved argument of react-dom#createPortal |
+| 1 | `AXIOS-006` | [src/main/events/rpc/routes/toolbox/checkProxy.ts:69](https://github.com/Molunerfinn/PicGo/blob/853ee60dc9a0702a9d04e647f8f0480cddcebc77/src/main/events/rpc/routes/toolbox/checkProxy.ts#L69) | A condition decides whether axios#default.get runs |
+| 2 | `AXIOS-009` | [src/main/events/rpc/routes/toolbox/checkProxy.ts:69](https://github.com/Molunerfinn/PicGo/blob/853ee60dc9a0702a9d04e647f8f0480cddcebc77/src/main/events/rpc/routes/toolbox/checkProxy.ts#L69) | A condition decides whether axios#default.get runs |
+| 3 | `AXIOS-012` | [src/main/events/rpc/routes/toolbox/checkProxy.ts:69](https://github.com/Molunerfinn/PicGo/blob/853ee60dc9a0702a9d04e647f8f0480cddcebc77/src/main/events/rpc/routes/toolbox/checkProxy.ts#L69) | A condition decides whether axios#default.get runs |
+| 4 | `REACT-DOM-003` | [src/renderer/components/main/album/masonry-view/masonry-view.tsx:463](https://github.com/Molunerfinn/PicGo/blob/853ee60dc9a0702a9d04e647f8f0480cddcebc77/src/renderer/components/main/album/masonry-view/masonry-view.tsx#L463) | A condition decides whether react-dom#createPortal runs |
 | 5 | `TQ-QUERY-002` | [src/\_\_tests\_\_/renderer/components/album-sidebar.spec.tsx:55](https://github.com/Molunerfinn/PicGo/blob/853ee60dc9a0702a9d04e647f8f0480cddcebc77/src/__tests__/renderer/components/album-sidebar.spec.tsx#L55) | Cannot verify @tanstack/react-query#QueryClientProvider client |
 | 6 | `TQ-QUERY-002` | [src/\_\_tests\_\_/renderer/queries/picgo-cloud-album-stats.spec.tsx:46](https://github.com/Molunerfinn/PicGo/blob/853ee60dc9a0702a9d04e647f8f0480cddcebc77/src/__tests__/renderer/queries/picgo-cloud-album-stats.spec.tsx#L46) | Cannot verify @tanstack/react-query#QueryClientProvider client |
 | 7 | `TQ-QUERY-002` | [src/\_\_tests\_\_/renderer/queries/picgo-cloud-config-sync.spec.tsx:55](https://github.com/Molunerfinn/PicGo/blob/853ee60dc9a0702a9d04e647f8f0480cddcebc77/src/__tests__/renderer/queries/picgo-cloud-config-sync.spec.tsx#L55) | Cannot verify @tanstack/react-query#QueryClientProvider client |
@@ -100,16 +101,16 @@ The following table lists the libraries in this project that have a rule pack.
 | `axios` | 1.13.2 | 0 | 16 | 3 | 8 |
 | `zustand` | 5.0.11 | 0 | 16 | 0 | 0 |
 | `@vitejs/plugin-react` | 5.1.4 | 0 | 0 | 0 | 6 |
-| `i18next` | 25.8.14 | 0 | 0 | 0 | 6 |
 | `@aws-sdk/client-s3` | 3.948.0 | 2 | 0 | 0 | 2 |
+| `i18next` | 25.8.14 | 0 | 0 | 0 | 3 |
 | `react-dom` | 19.2.4 | 0 | 2 | 1 | 0 |
 | `multer` | 1.4.5-lts.2 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 4.2.1 | 0 | 0 | 0 | 0 |
 | `vite` | 7.2.7 | 0 | 0 | 0 | 0 |
-| **Total** | | **2** | **566** | **19** | **410** |
+| **Total** | | **2** | **566** | **19** | **407** |
 
 <details>
-<summary>Results by rule (72 rules)</summary>
+<summary>Results by rule (71 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
@@ -123,7 +124,6 @@ The following table lists the libraries in this project that have a rule pack.
 | [`AXIOS-011`](https://github.com/axios/axios/blob/c3ce6ee3de8fe82bed2141f14846e2722021865a/lib/core/settle.js#L14-L26) | 0 | 0 | 0 | 1 |
 | [`AXIOS-012`](https://github.com/axios/axios/blob/c3ce6ee3de8fe82bed2141f14846e2722021865a/lib/core/settle.js#L14-L26) | 0 | 0 | 1 | 5 |
 | [`I18NEXT-001`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L369-L371) | 0 | 0 | 0 | 1 |
-| [`I18NEXT-008`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L520-L534) | 0 | 0 | 0 | 3 |
 | [`I18NEXT-015`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L810-L814) | 0 | 0 | 0 | 1 |
 | [`I18NEXT-016`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/EventEmitter.js#L17-L24) | 0 | 0 | 0 | 1 |
 | [`REACT-002`](https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react/src/jsx/ReactJSXElement.js#L769-L775) | 0 | 1 | 0 | 0 |
@@ -203,7 +203,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Molunerfinn/PicGo.git

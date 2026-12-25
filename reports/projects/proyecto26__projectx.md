@@ -1,13 +1,13 @@
 # proyecto26/projectx
 
-The scan reported 4 warnings. Nobody has reviewed the warnings yet.
+The scan reported no problems. 121 of the 958 checks stayed open.
 
 | | |
 |---|---|
 | Project | [proyecto26/projectx](https://github.com/proyecto26/projectx) |
 | Commit | [`5d82f32`](https://github.com/proyecto26/projectx/tree/5d82f3222d17c72da8b3a42525129c95b5818a4d) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 542 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -16,9 +16,9 @@ Code Assist made 958 checks. A check is one rule applied to one place in the cod
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 4 | Code Assist found that the code breaks the rule |
+| Failed | 0 | Code Assist found that the code breaks the rule |
 | Passed | 644 | The code follows the rule |
-| Open | 117 | The source does not show enough to decide, so nothing is reported |
+| Open | 121 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 193 | The rule does not concern this place or the installed version |
 | **Total** | **958** | |
 
@@ -26,44 +26,27 @@ An open check is not a pass. There may or may not be a problem at that place.
 
 Every check is listed in [proyecto26__projectx.csv](proyecto26__projectx.csv). Some rows look the same, because a rule can make several checks on one line, for example one per argument.
 
-## Findings
-
-### 1. Warning: `PG-006`, 4 places
-
-| | |
-|---|---|
-| Rule | `PG-006` ([source](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698)) |
-| Severity | Warning |
-| Library | `pg` 8.23.1 |
-| Review | Not reviewed |
-
-**Problem.** Query text is sent verbatim, so interpolating runtime values into it bypasses parameter binding.
-
-**Fix.** Use parameters instead: client.query('SELECT * FROM t WHERE id = $1', [id]) or a { text, values } config object.
-
-**Locations.** Withheld, because this kind of warning can point to a security weakness. It does not prove one.
-
 ## Open checks
 
 The following table groups the open checks by the reason that Code Assist recorded. We did not test these reasons by hand.
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 86 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| A module or registration cannot be read | 14 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 79 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 25 | It is added in a way that the source does not show completely. |
 | The call cannot be followed | 9 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
 | An export or result cannot be read | 8 | Another function builds it. |
-| **Total** | **117** | |
+| **Total** | **121** | |
 
 <details>
-<summary>All 117 open checks</summary>
+<summary>All 121 open checks</summary>
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
 | 1 | `AWS-S3-004` | [apps/embeddings/test/embed-assets.integration.spec.ts:421](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/apps/embeddings/test/embed-assets.integration.spec.ts#L421) | Cannot verify @aws-sdk/client-s3#DeleteObjectCommand Bucket |
 | 2 | `AWS-S3-004` | [apps/embeddings/test/embed-assets.integration.spec.ts:452](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/apps/embeddings/test/embed-assets.integration.spec.ts#L452) | Cannot verify @aws-sdk/client-s3#HeadObjectCommand Bucket |
 | 3 | `AWS-S3-004` | [apps/embeddings/test/embed-assets.integration.spec.ts:458](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/apps/embeddings/test/embed-assets.integration.spec.ts#L458) | Cannot verify @aws-sdk/client-s3#PutObjectCommand Bucket |
-| 4 | `AWS-S3-004` | [apps/embeddings/test/embed-assets.integration.spec.ts:476](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/apps/embeddings/test/embed-assets.integration.spec.ts#L476) | Cannot verify @aws-sdk/client-s3#DeleteObjectCommand Bucket |
+| 4 | `AWS-S3-004` | [apps/embeddings/test/embed-assets.integration.spec.ts:476](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/apps/embeddings/test/embed-assets.integration.spec.ts#L476) | A condition decides whether @aws-sdk/client-s3#DeleteObjectCommand runs |
 | 5 | `AWS-S3-004` | [apps/embeddings/test/embed-assets.integration.spec.ts:494](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/apps/embeddings/test/embed-assets.integration.spec.ts#L494) | Cannot verify @aws-sdk/client-s3#PutObjectCommand Bucket |
 | 6 | `AWS-S3-004` | [packages/embeddings/src/lib/blob-reader.ts:81](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/packages/embeddings/src/lib/blob-reader.ts#L81) | Cannot verify @aws-sdk/client-s3#GetObjectCommand Bucket |
 | 7 | `AWS-S3-004` | [packages/embeddings/src/lib/staging-store.ts:24](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/packages/embeddings/src/lib/staging-store.ts#L24) | Cannot verify @aws-sdk/client-s3#PutObjectCommand Bucket |
@@ -71,22 +54,22 @@ The following table groups the open checks by the reason that Code Assist record
 | 9 | `AWS-S3-004` | [packages/embeddings/src/lib/staging-store.ts:77](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/packages/embeddings/src/lib/staging-store.ts#L77) | Cannot verify @aws-sdk/client-s3#DeleteObjectCommand Bucket |
 | 10 | `AWS-S3-005` | [apps/embeddings/test/embed-assets.integration.spec.ts:452](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/apps/embeddings/test/embed-assets.integration.spec.ts#L452) | Cannot verify @aws-sdk/client-s3#HeadObjectCommand Key |
 | 11 | `AWS-S3-005` | [apps/embeddings/test/embed-assets.integration.spec.ts:458](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/apps/embeddings/test/embed-assets.integration.spec.ts#L458) | Cannot verify @aws-sdk/client-s3#PutObjectCommand Key |
-| 12 | `AWS-S3-005` | [apps/embeddings/test/embed-assets.integration.spec.ts:476](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/apps/embeddings/test/embed-assets.integration.spec.ts#L476) | Cannot verify @aws-sdk/client-s3#DeleteObjectCommand Key |
+| 12 | `AWS-S3-005` | [apps/embeddings/test/embed-assets.integration.spec.ts:476](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/apps/embeddings/test/embed-assets.integration.spec.ts#L476) | A condition decides whether @aws-sdk/client-s3#DeleteObjectCommand runs |
 | 13 | `AWS-S3-005` | [packages/embeddings/src/lib/blob-reader.ts:81](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/packages/embeddings/src/lib/blob-reader.ts#L81) | Cannot verify @aws-sdk/client-s3#GetObjectCommand Key |
 | 14 | `AWS-S3-005` | [packages/embeddings/src/lib/staging-store.ts:56](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/packages/embeddings/src/lib/staging-store.ts#L56) | Cannot verify @aws-sdk/client-s3#CopyObjectCommand Key |
 | 15 | `AWS-S3-005` | [packages/embeddings/src/lib/staging-store.ts:77](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/packages/embeddings/src/lib/staging-store.ts#L77) | Cannot verify @aws-sdk/client-s3#DeleteObjectCommand Key |
 | 16 | `AWS-S3-007` | [apps/embeddings/test/embed-assets.integration.spec.ts:376](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/apps/embeddings/test/embed-assets.integration.spec.ts#L376) | Cannot verify @aws-sdk/client-s3#S3Client s3ForcePathStyle, s3BucketEndpoint, s3UseArnRegion, maxRetries, signatureVersion, httpOptions, computeChecksums, sslEn |
 | 17 | `AWS-S3-007` | [apps/embeddings/test/embed-assets.integration.spec.ts:428](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/apps/embeddings/test/embed-assets.integration.spec.ts#L428) | Cannot verify @aws-sdk/client-s3#S3Client s3ForcePathStyle, s3BucketEndpoint, s3UseArnRegion, maxRetries, signatureVersion, httpOptions, computeChecksums, sslEn |
-| 18 | `AWS-S3-007` | [packages/embeddings/src/lib/blob-reader.ts:57](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/packages/embeddings/src/lib/blob-reader.ts#L57) | Cannot verify @aws-sdk/client-s3#S3Client s3ForcePathStyle, s3BucketEndpoint, s3UseArnRegion, maxRetries, signatureVersion, httpOptions, computeChecksums, sslEn |
+| 18 | `AWS-S3-007` | [packages/embeddings/src/lib/blob-reader.ts:57](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/packages/embeddings/src/lib/blob-reader.ts#L57) | A condition decides whether @aws-sdk/client-s3#S3Client runs |
 | 19 | `AWS-S3-008` | [apps/embeddings/test/embed-assets.integration.spec.ts:376](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/apps/embeddings/test/embed-assets.integration.spec.ts#L376) | Cannot verify @aws-sdk/client-s3#S3Client maxAttempts, retryMode |
 | 20 | `AWS-S3-008` | [apps/embeddings/test/embed-assets.integration.spec.ts:428](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/apps/embeddings/test/embed-assets.integration.spec.ts#L428) | Cannot verify @aws-sdk/client-s3#S3Client maxAttempts, retryMode |
-| 21 | `AWS-S3-008` | [packages/embeddings/src/lib/blob-reader.ts:57](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/packages/embeddings/src/lib/blob-reader.ts#L57) | Cannot verify @aws-sdk/client-s3#S3Client maxAttempts, retryMode |
-| 22 | `AXIOS-007` | [apps/web/src/routes/login.tsx:27](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/apps/web/src/routes/login.tsx#L27) | Cannot verify axios#default.post baseUrl, withXsrfToken |
-| 23 | `AXIOS-007` | [apps/web/src/routes/login.tsx:41](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/apps/web/src/routes/login.tsx#L41) | Cannot verify axios#default.post baseUrl, withXsrfToken |
-| 24 | `AXIOS-010` | [apps/web/src/routes/login.tsx:27](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/apps/web/src/routes/login.tsx#L27) | Cannot verify axios#default.post transitional.silentJSONParsing, transitional.forcedJSONParsing, transitional.clarifyTimeoutError, transitional.legacyIntercepto |
-| 25 | `AXIOS-010` | [apps/web/src/routes/login.tsx:41](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/apps/web/src/routes/login.tsx#L41) | Cannot verify axios#default.post transitional.silentJSONParsing, transitional.forcedJSONParsing, transitional.clarifyTimeoutError, transitional.legacyIntercepto |
-| 26 | `AXIOS-013` | [apps/web/src/routes/login.tsx:27](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/apps/web/src/routes/login.tsx#L27) | Cannot verify axios#default.post validateStatus |
-| 27 | `AXIOS-013` | [apps/web/src/routes/login.tsx:41](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/apps/web/src/routes/login.tsx#L41) | Cannot verify axios#default.post validateStatus |
+| 21 | `AWS-S3-008` | [packages/embeddings/src/lib/blob-reader.ts:57](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/packages/embeddings/src/lib/blob-reader.ts#L57) | A condition decides whether @aws-sdk/client-s3#S3Client runs |
+| 22 | `AXIOS-007` | [apps/web/src/routes/login.tsx:27](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/apps/web/src/routes/login.tsx#L27) | A condition decides whether axios#default.post runs |
+| 23 | `AXIOS-007` | [apps/web/src/routes/login.tsx:41](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/apps/web/src/routes/login.tsx#L41) | A condition decides whether axios#default.post runs |
+| 24 | `AXIOS-010` | [apps/web/src/routes/login.tsx:27](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/apps/web/src/routes/login.tsx#L27) | A condition decides whether axios#default.post runs |
+| 25 | `AXIOS-010` | [apps/web/src/routes/login.tsx:41](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/apps/web/src/routes/login.tsx#L41) | A condition decides whether axios#default.post runs |
+| 26 | `AXIOS-013` | [apps/web/src/routes/login.tsx:27](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/apps/web/src/routes/login.tsx#L27) | A condition decides whether axios#default.post runs |
+| 27 | `AXIOS-013` | [apps/web/src/routes/login.tsx:41](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/apps/web/src/routes/login.tsx#L41) | A condition decides whether axios#default.post runs |
 | 28 | `NEST-DI-006` | [apps/product/src/app/app.service.ts:11](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/apps/product/src/app/app.service.ts#L11) | unavailable value ProductRepositoryService at apps/product/src/app/app.service.ts:11 |
 | 29 | `NEST-DI-009` | [apps/product/src/app/app.service.ts:11](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/apps/product/src/app/app.service.ts#L11) | unavailable value ProductRepositoryService at apps/product/src/app/app.service.ts:11 |
 | 30 | `NEST-GUARD-001` | [apps/auth/src/app/user/user.controller.ts:26](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/apps/auth/src/app/user/user.controller.ts#L26) | Unresolved callable member canActivate |
@@ -131,52 +114,56 @@ The following table groups the open checks by the reason that Code Assist record
 | 69 | `PG-004` | [packages/db/test/search.integration.test.ts:192](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/packages/db/test/search.integration.test.ts#L192) | Unresolved condition argument of pg#Client |
 | 70 | `PG-004` | [packages/db/test/search.integration.test.ts:193](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/packages/db/test/search.integration.test.ts#L193) | Unresolved condition argument of pg#Client |
 | 71 | `PG-005` | [packages/db/test/search.integration.test.ts:60](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/packages/db/test/search.integration.test.ts#L60) | Unresolved argument of pg#Pool |
-| 72 | `PG-006` | [packages/db/test/catalog.integration.test.ts:59](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/packages/db/test/catalog.integration.test.ts#L59) | Unresolved argument of pg#Client |
-| 73 | `PG-006` | [packages/db/test/search.integration.test.ts:60](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/packages/db/test/search.integration.test.ts#L60) | Unresolved argument of pg#Pool |
-| 74 | `PG-008` | [apps/embeddings/test/embed-assets.integration.spec.ts:88](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/apps/embeddings/test/embed-assets.integration.spec.ts#L88) | Cannot verify pg#Client text |
-| 75 | `PG-008` | [apps/embeddings/test/embed-assets.integration.spec.ts:89](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/apps/embeddings/test/embed-assets.integration.spec.ts#L89) | Cannot verify pg#Client text |
-| 76 | `PG-008` | [packages/db/test/catalog.integration.test.ts:59](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/packages/db/test/catalog.integration.test.ts#L59) | Cannot verify pg#Client text |
-| 77 | `PG-008` | [packages/db/test/search.integration.test.ts:60](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/packages/db/test/search.integration.test.ts#L60) | Cannot verify pg#Pool text |
-| 78 | `PG-008` | [packages/db/test/search.integration.test.ts:192](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/packages/db/test/search.integration.test.ts#L192) | Cannot verify pg#Client text |
-| 79 | `PG-008` | [packages/db/test/search.integration.test.ts:193](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/packages/db/test/search.integration.test.ts#L193) | Cannot verify pg#Client text |
-| 80 | `PG-010` | [apps/embeddings/test/embed-assets.integration.spec.ts:88](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/apps/embeddings/test/embed-assets.integration.spec.ts#L88) | Unresolved condition argument of pg#Client |
-| 81 | `PG-010` | [apps/embeddings/test/embed-assets.integration.spec.ts:89](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/apps/embeddings/test/embed-assets.integration.spec.ts#L89) | Unresolved condition argument of pg#Client |
-| 82 | `PG-010` | [packages/db/test/catalog.integration.test.ts:59](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/packages/db/test/catalog.integration.test.ts#L59) | Unresolved condition argument of pg#Client |
-| 83 | `PG-010` | [packages/db/test/search.integration.test.ts:60](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/packages/db/test/search.integration.test.ts#L60) | Unresolved argument of pg#Pool |
-| 84 | `PG-010` | [packages/db/test/search.integration.test.ts:192](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/packages/db/test/search.integration.test.ts#L192) | Unresolved condition argument of pg#Client |
-| 85 | `PG-010` | [packages/db/test/search.integration.test.ts:193](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/packages/db/test/search.integration.test.ts#L193) | Unresolved condition argument of pg#Client |
-| 86 | `PG-011` | [apps/embeddings/test/embed-assets.integration.spec.ts:86](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/apps/embeddings/test/embed-assets.integration.spec.ts#L86) | Cannot verify pg#Client sslnegotiation |
-| 87 | `PG-011` | [packages/db/test/catalog.integration.test.ts:56](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/packages/db/test/catalog.integration.test.ts#L56) | Cannot verify pg#Client sslnegotiation |
-| 88 | `PG-011` | [packages/db/test/catalog.integration.test.ts:368](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/packages/db/test/catalog.integration.test.ts#L368) | Cannot verify pg#Client sslnegotiation |
-| 89 | `PG-011` | [packages/db/test/search.integration.test.ts:65](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/packages/db/test/search.integration.test.ts#L65) | Cannot verify pg#Client sslnegotiation |
-| 90 | `PG-011` | [packages/db/test/search.integration.test.ts:190](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/packages/db/test/search.integration.test.ts#L190) | Cannot verify pg#Client sslnegotiation |
-| 91 | `PG-019` | [packages/db/test/search.integration.test.ts:60](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/packages/db/test/search.integration.test.ts#L60) | Unresolved argument of pg#Pool |
-| 92 | `PINO-001` | [apps/web/src/services/logger.server.ts:15](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/apps/web/src/services/logger.server.ts#L15) | Cannot verify pino#default prettyPrint |
-| 93 | `PINO-002` | [apps/web/src/services/logger.server.ts:15](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/apps/web/src/services/logger.server.ts#L15) | Cannot verify pino#default customLevels |
-| 94 | `PINO-007` | [apps/web/src/services/logger.server.ts:15](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/apps/web/src/services/logger.server.ts#L15) | Cannot verify pino#default transport.targets |
-| 95 | `PINO-009` | [apps/web/src/services/logger.server.ts:15](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/apps/web/src/services/logger.server.ts#L15) | Cannot verify pino#default mixin |
-| 96 | `PINO-010` | [apps/web/src/services/logger.server.ts:15](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/apps/web/src/services/logger.server.ts#L15) | Cannot verify pino#default levelComparison |
-| 97 | `PINO-011` | [apps/web/src/services/logger.server.ts:15](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/apps/web/src/services/logger.server.ts#L15) | Cannot verify pino#default redact.paths |
-| 98 | `PRISMA-001` | [packages/db/test/search.integration.test.ts:2378](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/packages/db/test/search.integration.test.ts#L2378) | Unresolved argument of @prisma/client#PrismaClient |
-| 99 | `PRISMA-011` | [packages/db/test/search.integration.test.ts:203](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/packages/db/test/search.integration.test.ts#L203) | Unresolved argument of @prisma/client#PrismaClient |
-| 100 | `REACT-ROUTER-008` | [apps/web/src/routes/login.tsx:52](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/apps/web/src/routes/login.tsx#L52) | Unresolved argument of react-router#redirect |
-| 101 | `REACT-ROUTER-010` | [packages/ui/src/lib/buttons/checkout/CheckoutButton.spec.tsx:30](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/packages/ui/src/lib/buttons/checkout/CheckoutButton.spec.tsx#L30) | Cannot verify react-router/dom#RouterProvider router |
-| 102 | `REACT-ROUTER-010` | [packages/ui/src/lib/header/Header.spec.tsx:40](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/packages/ui/src/lib/header/Header.spec.tsx#L40) | Cannot verify react-router/dom#RouterProvider router |
-| 103 | `REACT-ROUTER-010` | [packages/ui/src/lib/navigation/MobileNavigation.spec.tsx:43](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/packages/ui/src/lib/navigation/MobileNavigation.spec.tsx#L43) | Cannot verify react-router/dom#RouterProvider router |
-| 104 | `REACT-ROUTER-010` | [packages/ui/src/lib/providers/router.tsx:20](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/packages/ui/src/lib/providers/router.tsx#L20) | Cannot verify react-router/dom#RouterProvider router |
-| 105 | `TLR-001` | [packages/ui/src/test-utils.tsx:48](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/packages/ui/src/test-utils.tsx#L48) | Unresolved condition argument of @testing-library/react#render |
-| 106 | `TLR-005` | [packages/ui/src/test-utils.tsx:48](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/packages/ui/src/test-utils.tsx#L48) | Cannot verify @testing-library/react#render onUncaughtError |
-| 107 | `TLR-007` | [packages/ui/src/test-utils.tsx:48](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/packages/ui/src/test-utils.tsx#L48) | Cannot verify @testing-library/react#render legacyRoot |
-| 108 | `TLR-014` | [packages/ui/src/test-utils.tsx:48](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/packages/ui/src/test-utils.tsx#L48) | Cannot verify @testing-library/react#render container, baseElement, legacyRoot, onCaughtError, onUncaughtError, onRecoverableError, queries, hydrate, wrapper, r |
-| 109 | `TQ-QUERY-002` | [apps/web/src/providers/query.tsx:33](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/apps/web/src/providers/query.tsx#L33) | Cannot verify @tanstack/react-query#QueryClientProvider client |
-| 110 | `TQ-QUERY-006` | [apps/web/src/hooks/useAdminOrders.ts:84](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/apps/web/src/hooks/useAdminOrders.ts#L84) | Cannot verify @tanstack/react-query#useQuery queryKey |
-| 111 | `TQ-QUERY-006` | [apps/web/src/hooks/useAdminOrders.ts:110](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/apps/web/src/hooks/useAdminOrders.ts#L110) | Cannot verify @tanstack/react-query#useQuery queryKey |
-| 112 | `TQ-QUERY-012` | [apps/web/src/hooks/useAdminOrders.ts:37](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/apps/web/src/hooks/useAdminOrders.ts#L37) | Cannot verify @tanstack/react-query#useQuery enabled |
-| 113 | `TQ-QUERY-012` | [apps/web/src/hooks/useAdminOrders.ts:59](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/apps/web/src/hooks/useAdminOrders.ts#L59) | Cannot verify @tanstack/react-query#useQuery enabled |
-| 114 | `TQ-QUERY-012` | [apps/web/src/hooks/useAdminOrders.ts:84](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/apps/web/src/hooks/useAdminOrders.ts#L84) | Cannot verify @tanstack/react-query#useQuery enabled |
-| 115 | `TQ-QUERY-012` | [apps/web/src/hooks/useAdminOrders.ts:110](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/apps/web/src/hooks/useAdminOrders.ts#L110) | Cannot verify @tanstack/react-query#useQuery enabled |
-| 116 | `TQ-QUERY-012` | [apps/web/src/hooks/useProduct.ts:8](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/apps/web/src/hooks/useProduct.ts#L8) | Cannot verify @tanstack/react-query#useQuery enabled |
-| 117 | `TQ-QUERY-012` | [apps/web/src/hooks/useProducts.ts:24](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/apps/web/src/hooks/useProducts.ts#L24) | Cannot verify @tanstack/react-query#useInfiniteQuery enabled |
+| 72 | `PG-006` | [apps/embeddings/test/embed-assets.integration.spec.ts:88](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/apps/embeddings/test/embed-assets.integration.spec.ts#L88) | Unresolved argument of pg#Client |
+| 73 | `PG-006` | [apps/embeddings/test/embed-assets.integration.spec.ts:89](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/apps/embeddings/test/embed-assets.integration.spec.ts#L89) | Unresolved argument of pg#Client |
+| 74 | `PG-006` | [packages/db/test/catalog.integration.test.ts:59](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/packages/db/test/catalog.integration.test.ts#L59) | Unresolved argument of pg#Client |
+| 75 | `PG-006` | [packages/db/test/search.integration.test.ts:60](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/packages/db/test/search.integration.test.ts#L60) | Unresolved argument of pg#Pool |
+| 76 | `PG-006` | [packages/db/test/search.integration.test.ts:192](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/packages/db/test/search.integration.test.ts#L192) | Unresolved argument of pg#Client |
+| 77 | `PG-006` | [packages/db/test/search.integration.test.ts:193](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/packages/db/test/search.integration.test.ts#L193) | Unresolved argument of pg#Client |
+| 78 | `PG-008` | [apps/embeddings/test/embed-assets.integration.spec.ts:88](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/apps/embeddings/test/embed-assets.integration.spec.ts#L88) | Cannot verify pg#Client text |
+| 79 | `PG-008` | [apps/embeddings/test/embed-assets.integration.spec.ts:89](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/apps/embeddings/test/embed-assets.integration.spec.ts#L89) | Cannot verify pg#Client text |
+| 80 | `PG-008` | [packages/db/test/catalog.integration.test.ts:59](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/packages/db/test/catalog.integration.test.ts#L59) | Cannot verify pg#Client text |
+| 81 | `PG-008` | [packages/db/test/search.integration.test.ts:60](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/packages/db/test/search.integration.test.ts#L60) | Cannot verify pg#Pool text |
+| 82 | `PG-008` | [packages/db/test/search.integration.test.ts:192](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/packages/db/test/search.integration.test.ts#L192) | Cannot verify pg#Client text |
+| 83 | `PG-008` | [packages/db/test/search.integration.test.ts:193](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/packages/db/test/search.integration.test.ts#L193) | Cannot verify pg#Client text |
+| 84 | `PG-010` | [apps/embeddings/test/embed-assets.integration.spec.ts:88](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/apps/embeddings/test/embed-assets.integration.spec.ts#L88) | Unresolved condition argument of pg#Client |
+| 85 | `PG-010` | [apps/embeddings/test/embed-assets.integration.spec.ts:89](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/apps/embeddings/test/embed-assets.integration.spec.ts#L89) | Unresolved condition argument of pg#Client |
+| 86 | `PG-010` | [packages/db/test/catalog.integration.test.ts:59](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/packages/db/test/catalog.integration.test.ts#L59) | Unresolved condition argument of pg#Client |
+| 87 | `PG-010` | [packages/db/test/search.integration.test.ts:60](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/packages/db/test/search.integration.test.ts#L60) | Unresolved argument of pg#Pool |
+| 88 | `PG-010` | [packages/db/test/search.integration.test.ts:192](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/packages/db/test/search.integration.test.ts#L192) | Unresolved condition argument of pg#Client |
+| 89 | `PG-010` | [packages/db/test/search.integration.test.ts:193](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/packages/db/test/search.integration.test.ts#L193) | Unresolved condition argument of pg#Client |
+| 90 | `PG-011` | [apps/embeddings/test/embed-assets.integration.spec.ts:86](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/apps/embeddings/test/embed-assets.integration.spec.ts#L86) | Cannot verify pg#Client sslnegotiation |
+| 91 | `PG-011` | [packages/db/test/catalog.integration.test.ts:56](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/packages/db/test/catalog.integration.test.ts#L56) | Cannot verify pg#Client sslnegotiation |
+| 92 | `PG-011` | [packages/db/test/catalog.integration.test.ts:368](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/packages/db/test/catalog.integration.test.ts#L368) | Cannot verify pg#Client sslnegotiation |
+| 93 | `PG-011` | [packages/db/test/search.integration.test.ts:65](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/packages/db/test/search.integration.test.ts#L65) | Cannot verify pg#Client sslnegotiation |
+| 94 | `PG-011` | [packages/db/test/search.integration.test.ts:190](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/packages/db/test/search.integration.test.ts#L190) | Cannot verify pg#Client sslnegotiation |
+| 95 | `PG-019` | [packages/db/test/search.integration.test.ts:60](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/packages/db/test/search.integration.test.ts#L60) | Unresolved argument of pg#Pool |
+| 96 | `PINO-001` | [apps/web/src/services/logger.server.ts:15](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/apps/web/src/services/logger.server.ts#L15) | Cannot verify pino#default prettyPrint |
+| 97 | `PINO-002` | [apps/web/src/services/logger.server.ts:15](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/apps/web/src/services/logger.server.ts#L15) | Cannot verify pino#default customLevels |
+| 98 | `PINO-007` | [apps/web/src/services/logger.server.ts:15](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/apps/web/src/services/logger.server.ts#L15) | Cannot verify pino#default transport.targets |
+| 99 | `PINO-009` | [apps/web/src/services/logger.server.ts:15](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/apps/web/src/services/logger.server.ts#L15) | Cannot verify pino#default mixin |
+| 100 | `PINO-010` | [apps/web/src/services/logger.server.ts:15](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/apps/web/src/services/logger.server.ts#L15) | Cannot verify pino#default levelComparison |
+| 101 | `PINO-011` | [apps/web/src/services/logger.server.ts:15](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/apps/web/src/services/logger.server.ts#L15) | Cannot verify pino#default redact.paths |
+| 102 | `PRISMA-001` | [packages/db/test/search.integration.test.ts:2378](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/packages/db/test/search.integration.test.ts#L2378) | Unresolved argument of @prisma/client#PrismaClient |
+| 103 | `PRISMA-011` | [packages/db/test/search.integration.test.ts:203](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/packages/db/test/search.integration.test.ts#L203) | Unresolved argument of @prisma/client#PrismaClient |
+| 104 | `REACT-ROUTER-008` | [apps/web/src/routes/login.tsx:52](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/apps/web/src/routes/login.tsx#L52) | A condition decides whether react-router#redirect runs |
+| 105 | `REACT-ROUTER-010` | [packages/ui/src/lib/buttons/checkout/CheckoutButton.spec.tsx:30](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/packages/ui/src/lib/buttons/checkout/CheckoutButton.spec.tsx#L30) | Cannot verify react-router/dom#RouterProvider router |
+| 106 | `REACT-ROUTER-010` | [packages/ui/src/lib/header/Header.spec.tsx:40](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/packages/ui/src/lib/header/Header.spec.tsx#L40) | Cannot verify react-router/dom#RouterProvider router |
+| 107 | `REACT-ROUTER-010` | [packages/ui/src/lib/navigation/MobileNavigation.spec.tsx:43](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/packages/ui/src/lib/navigation/MobileNavigation.spec.tsx#L43) | Cannot verify react-router/dom#RouterProvider router |
+| 108 | `REACT-ROUTER-010` | [packages/ui/src/lib/providers/router.tsx:20](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/packages/ui/src/lib/providers/router.tsx#L20) | Cannot verify react-router/dom#RouterProvider router |
+| 109 | `TLR-001` | [packages/ui/src/test-utils.tsx:48](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/packages/ui/src/test-utils.tsx#L48) | Unresolved condition argument of @testing-library/react#render |
+| 110 | `TLR-005` | [packages/ui/src/test-utils.tsx:48](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/packages/ui/src/test-utils.tsx#L48) | Cannot verify @testing-library/react#render onUncaughtError |
+| 111 | `TLR-007` | [packages/ui/src/test-utils.tsx:48](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/packages/ui/src/test-utils.tsx#L48) | Cannot verify @testing-library/react#render legacyRoot |
+| 112 | `TLR-014` | [packages/ui/src/test-utils.tsx:48](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/packages/ui/src/test-utils.tsx#L48) | Cannot verify @testing-library/react#render container, baseElement, legacyRoot, onCaughtError, onUncaughtError, onRecoverableError, queries, hydrate, wrapper, r |
+| 113 | `TQ-QUERY-002` | [apps/web/src/providers/query.tsx:33](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/apps/web/src/providers/query.tsx#L33) | Cannot verify @tanstack/react-query#QueryClientProvider client |
+| 114 | `TQ-QUERY-006` | [apps/web/src/hooks/useAdminOrders.ts:84](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/apps/web/src/hooks/useAdminOrders.ts#L84) | Cannot verify @tanstack/react-query#useQuery queryKey |
+| 115 | `TQ-QUERY-006` | [apps/web/src/hooks/useAdminOrders.ts:110](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/apps/web/src/hooks/useAdminOrders.ts#L110) | Cannot verify @tanstack/react-query#useQuery queryKey |
+| 116 | `TQ-QUERY-012` | [apps/web/src/hooks/useAdminOrders.ts:37](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/apps/web/src/hooks/useAdminOrders.ts#L37) | Cannot verify @tanstack/react-query#useQuery enabled |
+| 117 | `TQ-QUERY-012` | [apps/web/src/hooks/useAdminOrders.ts:59](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/apps/web/src/hooks/useAdminOrders.ts#L59) | Cannot verify @tanstack/react-query#useQuery enabled |
+| 118 | `TQ-QUERY-012` | [apps/web/src/hooks/useAdminOrders.ts:84](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/apps/web/src/hooks/useAdminOrders.ts#L84) | Cannot verify @tanstack/react-query#useQuery enabled |
+| 119 | `TQ-QUERY-012` | [apps/web/src/hooks/useAdminOrders.ts:110](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/apps/web/src/hooks/useAdminOrders.ts#L110) | Cannot verify @tanstack/react-query#useQuery enabled |
+| 120 | `TQ-QUERY-012` | [apps/web/src/hooks/useProduct.ts:8](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/apps/web/src/hooks/useProduct.ts#L8) | Cannot verify @tanstack/react-query#useQuery enabled |
+| 121 | `TQ-QUERY-012` | [apps/web/src/hooks/useProducts.ts:24](https://github.com/proyecto26/projectx/blob/5d82f3222d17c72da8b3a42525129c95b5818a4d/apps/web/src/hooks/useProducts.ts#L24) | Cannot verify @tanstack/react-query#useInfiniteQuery enabled |
 
 </details>
 
@@ -186,7 +173,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 | Library | Installed | Failed | Passed | Open | Not applicable |
 |---|---|---:|---:|---:|---:|
-| `pg` | 8.23.1 | 4 | 217 | 27 | 42 |
+| `pg` | 8.23.1 | 0 | 217 | 31 | 42 |
 | `react` | 19.2.4, 19.3.1 | 0 | 117 | 0 | 0 |
 | `@testing-library/react` | 16.3.3 | 0 | 84 | 4 | 14 |
 | `axios` | 1.21.0 | 0 | 56 | 6 | 22 |
@@ -220,7 +207,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `supertest` | 7.3.1 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 4.1.18, 4.3.3 | 0 | 0 | 0 | 0 |
 | `vite` | 6.4.1, 6.4.4, 8.3.4 | 0 | 0 | 0 | 0 |
-| **Total** | | **4** | **644** | **117** | **193** |
+| **Total** | | **0** | **644** | **121** | **193** |
 
 <details>
 <summary>Results by rule (155 rules)</summary>
@@ -285,7 +272,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`PG-002`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg-pool/index.js#L467-L483) | 0 | 0 | 1 | 0 |
 | [`PG-004`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 31 | 5 | 0 |
 | [`PG-005`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg-pool/index.js#L431-L446) | 0 | 0 | 1 | 0 |
-| [`PG-006`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 4 | 31 | 2 | 0 |
+| [`PG-006`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 31 | 6 | 0 |
 | [`PG-008`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/query.js#L152-L155) | 0 | 0 | 6 | 31 |
 | [`PG-009`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 36 | 0 | 1 |
 | [`PG-010`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/query.js#L160-L162) | 0 | 31 | 6 | 0 |
@@ -400,7 +387,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/proyecto26/projectx.git

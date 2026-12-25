@@ -6,8 +6,8 @@ The scan reported no problems. 11 of the 119 checks stayed open.
 |---|---|
 | Project | [gennadyyonov/hello-okta-spa](https://github.com/gennadyyonov/hello-okta-spa) |
 | Commit | [`5e38dc9`](https://github.com/gennadyyonov/hello-okta-spa/tree/5e38dc9b3f62314d76a478914626b83a2ea223fe) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 80 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,8 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 10 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| A module or registration cannot be read | 1 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 8 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 3 | It is added in a way that the source does not show completely. |
 | **Total** | **11** | |
 
 <details>
@@ -41,8 +41,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `REACT-002` | [src/components/common/AlertMessage.tsx:25](https://github.com/gennadyyonov/hello-okta-spa/blob/5e38dc9b3f62314d76a478914626b83a2ea223fe/src/components/common/AlertMessage.tsx#L25) | Unresolved argument of react#default.cloneElement |
-| 2 | `REACT-002` | [src/components/common/AlertMessage.tsx:39](https://github.com/gennadyyonov/hello-okta-spa/blob/5e38dc9b3f62314d76a478914626b83a2ea223fe/src/components/common/AlertMessage.tsx#L39) | Unresolved argument of react#cloneElement |
+| 1 | `REACT-002` | [src/components/common/AlertMessage.tsx:25](https://github.com/gennadyyonov/hello-okta-spa/blob/5e38dc9b3f62314d76a478914626b83a2ea223fe/src/components/common/AlertMessage.tsx#L25) | A condition decides whether react#default.cloneElement runs |
+| 2 | `REACT-002` | [src/components/common/AlertMessage.tsx:39](https://github.com/gennadyyonov/hello-okta-spa/blob/5e38dc9b3f62314d76a478914626b83a2ea223fe/src/components/common/AlertMessage.tsx#L39) | A condition decides whether react#cloneElement runs |
 | 3 | `REACT-ROUTER-004` | [src/App/LoginCallbackHandler.test.tsx:8](https://github.com/gennadyyonov/hello-okta-spa/blob/5e38dc9b3f62314d76a478914626b83a2ea223fe/src/App/LoginCallbackHandler.test.tsx#L8) | The surrounding test replaces the checked code |
 | 4 | `RTK-001` | [src/App/store.tsx:14](https://github.com/gennadyyonov/hello-okta-spa/blob/5e38dc9b3f62314d76a478914626b83a2ea223fe/src/App/store.tsx#L14) | Cannot verify @reduxjs/toolkit#configureStore reducer |
 | 5 | `RTK-009` | [src/features/i18n/i18nSlice.tsx:12](https://github.com/gennadyyonov/hello-okta-spa/blob/5e38dc9b3f62314d76a478914626b83a2ea223fe/src/features/i18n/i18nSlice.tsx#L12) | Cannot verify @reduxjs/toolkit#createSlice initialState |
@@ -132,7 +132,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/gennadyyonov/hello-okta-spa.git

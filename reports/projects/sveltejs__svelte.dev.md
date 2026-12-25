@@ -1,13 +1,13 @@
 # sveltejs/svelte.dev
 
-The scan reported 9 warnings. Nobody has reviewed the warnings yet.
+The scan reported 9 warnings. The review confirmed all of them.
 
 | | |
 |---|---|
 | Project | [sveltejs/svelte.dev](https://github.com/sveltejs/svelte.dev), "monorepo for svelte.dev" |
 | Commit | [`42b67cf`](https://github.com/sveltejs/svelte.dev/tree/42b67cfdf56ede7b243ba6d5aa2d65dfd12839b4) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 310 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -35,7 +35,7 @@ Every check is listed in [sveltejs__svelte.dev.csv](sveltejs__svelte.dev.csv).
 | Rule | `SVELTEKIT-010` ([source](https://github.com/sveltejs/kit/blob/b7148c5cafb8540304dee66bd9c8032f4990afa5/packages/kit/src/exports/index.js#L153-L186)) |
 | Severity | Warning |
 | Library | `@sveltejs/kit` 3.4.0 |
-| Review | Not reviewed |
+| Review | Confirmed by reading the code: 7, Confirmed by a script: 2 |
 
 **Problem.** json() and text() are deprecated in SvelteKit 3.
 
@@ -62,7 +62,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 29 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 24 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 5 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | **Total** | **29** | |
 
 <details>
@@ -70,30 +71,30 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `SUPABASE-002` | [apps/svelte.dev/src/lib/db/client.js:19](https://github.com/sveltejs/svelte.dev/blob/42b67cfdf56ede7b243ba6d5aa2d65dfd12839b4/apps/svelte.dev/src/lib/db/client.js#L19) | Unresolved argument of @supabase/supabase-js#createClient |
-| 2 | `SUPABASE-003` | [apps/svelte.dev/src/lib/db/client.js:19](https://github.com/sveltejs/svelte.dev/blob/42b67cfdf56ede7b243ba6d5aa2d65dfd12839b4/apps/svelte.dev/src/lib/db/client.js#L19) | Unresolved argument of @supabase/supabase-js#createClient |
-| 3 | `SUPABASE-006` | [apps/svelte.dev/src/lib/db/client.js:19](https://github.com/sveltejs/svelte.dev/blob/42b67cfdf56ede7b243ba6d5aa2d65dfd12839b4/apps/svelte.dev/src/lib/db/client.js#L19) | Cannot verify @supabase/supabase-js#createClient schema |
-| 4 | `SVELTE-006` | [packages/site-kit/src/lib/docs/hover.ts:56](https://github.com/sveltejs/svelte.dev/blob/42b67cfdf56ede7b243ba6d5aa2d65dfd12839b4/packages/site-kit/src/lib/docs/hover.ts#L56) | Cannot verify svelte#mount target, anchor, renderer |
-| 5 | `SVELTEKIT-002` | [apps/svelte.dev/src/routes/(authed)/playground/\[...id\]/+page.server.ts:9](https://github.com/sveltejs/svelte.dev/blob/42b67cfdf56ede7b243ba6d5aa2d65dfd12839b4/apps/svelte.dev/src/routes/%28authed%29/playground/%5B...id%5D/%2Bpage.server.ts#L9) | Unresolved argument of @sveltejs/kit#error |
-| 6 | `SVELTEKIT-002` | [apps/svelte.dev/src/routes/(authed)/playground/\[...id\]/embed/+page.server.ts:7](https://github.com/sveltejs/svelte.dev/blob/42b67cfdf56ede7b243ba6d5aa2d65dfd12839b4/apps/svelte.dev/src/routes/%28authed%29/playground/%5B...id%5D/embed/%2Bpage.server.ts#L7) | Unresolved argument of @sveltejs/kit#error |
-| 7 | `SVELTEKIT-002` | [apps/svelte.dev/src/routes/blog/\[slug\]/+page.server.js:8](https://github.com/sveltejs/svelte.dev/blob/42b67cfdf56ede7b243ba6d5aa2d65dfd12839b4/apps/svelte.dev/src/routes/blog/%5Bslug%5D/%2Bpage.server.js#L8) | Unresolved argument of @sveltejs/kit#error |
-| 8 | `SVELTEKIT-002` | [apps/svelte.dev/src/routes/blog/\[slug\]/card.png/+server.ts:62](https://github.com/sveltejs/svelte.dev/blob/42b67cfdf56ede7b243ba6d5aa2d65dfd12839b4/apps/svelte.dev/src/routes/blog/%5Bslug%5D/card.png/%2Bserver.ts#L62) | Unresolved argument of @sveltejs/kit#error |
-| 9 | `SVELTEKIT-002` | [apps/svelte.dev/src/routes/devtools/updates.json/+server.ts:17](https://github.com/sveltejs/svelte.dev/blob/42b67cfdf56ede7b243ba6d5aa2d65dfd12839b4/apps/svelte.dev/src/routes/devtools/updates.json/%2Bserver.ts#L17) | Unresolved argument of @sveltejs/kit#error |
-| 10 | `SVELTEKIT-002` | [apps/svelte.dev/src/routes/docs/\[topic\]/llms.txt/+server.ts:22](https://github.com/sveltejs/svelte.dev/blob/42b67cfdf56ede7b243ba6d5aa2d65dfd12839b4/apps/svelte.dev/src/routes/docs/%5Btopic%5D/llms.txt/%2Bserver.ts#L22) | Unresolved argument of @sveltejs/kit#error |
-| 11 | `SVELTEKIT-002` | [apps/svelte.dev/src/routes/e/kit/\[code\]/+page.server.ts:12](https://github.com/sveltejs/svelte.dev/blob/42b67cfdf56ede7b243ba6d5aa2d65dfd12839b4/apps/svelte.dev/src/routes/e/kit/%5Bcode%5D/%2Bpage.server.ts#L12) | Unresolved argument of @sveltejs/kit#error |
-| 12 | `SVELTEKIT-003` | [apps/svelte.dev/content/tutorial/04-advanced-sveltekit/04-advanced-routing/04-route-groups/+assets/app-b/src/routes/(authed)/+layout.server.js:5](https://github.com/sveltejs/svelte.dev/blob/42b67cfdf56ede7b243ba6d5aa2d65dfd12839b4/apps/svelte.dev/content/tutorial/04-advanced-sveltekit/04-advanced-routing/04-route-groups/%2Bassets/app-b/src/routes/%28authed%29/%2Blayout.server.js#L5) | Unresolved argument of @sveltejs/kit#redirect |
-| 13 | `SVELTEKIT-003` | [apps/svelte.dev/src/hooks.server.js:73](https://github.com/sveltejs/svelte.dev/blob/42b67cfdf56ede7b243ba6d5aa2d65dfd12839b4/apps/svelte.dev/src/hooks.server.js#L73) | Unresolved argument of @sveltejs/kit#redirect |
-| 14 | `SVELTEKIT-003` | [apps/svelte.dev/src/hooks.server.js:79](https://github.com/sveltejs/svelte.dev/blob/42b67cfdf56ede7b243ba6d5aa2d65dfd12839b4/apps/svelte.dev/src/hooks.server.js#L79) | Unresolved argument of @sveltejs/kit#redirect |
-| 15 | `SVELTEKIT-003` | [apps/svelte.dev/src/hooks.server.js:84](https://github.com/sveltejs/svelte.dev/blob/42b67cfdf56ede7b243ba6d5aa2d65dfd12839b4/apps/svelte.dev/src/hooks.server.js#L84) | Unresolved argument of @sveltejs/kit#redirect |
-| 16 | `SVELTEKIT-003` | [apps/svelte.dev/src/hooks.server.js:89](https://github.com/sveltejs/svelte.dev/blob/42b67cfdf56ede7b243ba6d5aa2d65dfd12839b4/apps/svelte.dev/src/hooks.server.js#L89) | Unresolved argument of @sveltejs/kit#redirect |
-| 17 | `SVELTEKIT-003` | [apps/svelte.dev/src/hooks.server.js:107](https://github.com/sveltejs/svelte.dev/blob/42b67cfdf56ede7b243ba6d5aa2d65dfd12839b4/apps/svelte.dev/src/hooks.server.js#L107) | Unresolved argument of @sveltejs/kit#redirect |
-| 18 | `SVELTEKIT-003` | [apps/svelte.dev/src/routes/(authed)/playground/embed/+page.server.ts:5](https://github.com/sveltejs/svelte.dev/blob/42b67cfdf56ede7b243ba6d5aa2d65dfd12839b4/apps/svelte.dev/src/routes/%28authed%29/playground/embed/%2Bpage.server.ts#L5) | Unresolved argument of @sveltejs/kit#redirect |
-| 19 | `SVELTEKIT-003` | [apps/svelte.dev/src/routes/(authed)/playground/embed/+page.server.ts:7](https://github.com/sveltejs/svelte.dev/blob/42b67cfdf56ede7b243ba6d5aa2d65dfd12839b4/apps/svelte.dev/src/routes/%28authed%29/playground/embed/%2Bpage.server.ts#L7) | Unresolved argument of @sveltejs/kit#redirect |
-| 20 | `SVELTEKIT-003` | [apps/svelte.dev/src/routes/docs/\[topic\]/\[...path=documentation\]/+layout.server.ts:11](https://github.com/sveltejs/svelte.dev/blob/42b67cfdf56ede7b243ba6d5aa2d65dfd12839b4/apps/svelte.dev/src/routes/docs/%5Btopic%5D/%5B...path%3Ddocumentation%5D/%2Blayout.server.ts#L11) | Unresolved argument of @sveltejs/kit#redirect |
-| 21 | `SVELTEKIT-003` | [apps/svelte.dev/src/routes/e/\[code\]/+page.server.ts:32](https://github.com/sveltejs/svelte.dev/blob/42b67cfdf56ede7b243ba6d5aa2d65dfd12839b4/apps/svelte.dev/src/routes/e/%5Bcode%5D/%2Bpage.server.ts#L32) | Unresolved argument of @sveltejs/kit#redirect |
-| 22 | `SVELTEKIT-003` | [apps/svelte.dev/src/routes/e/\[code\]/+page.server.ts:34](https://github.com/sveltejs/svelte.dev/blob/42b67cfdf56ede7b243ba6d5aa2d65dfd12839b4/apps/svelte.dev/src/routes/e/%5Bcode%5D/%2Bpage.server.ts#L34) | Unresolved argument of @sveltejs/kit#redirect |
-| 23 | `SVELTEKIT-003` | [apps/svelte.dev/src/routes/tutorial/\[...slug\]/+page.server.ts:17](https://github.com/sveltejs/svelte.dev/blob/42b67cfdf56ede7b243ba6d5aa2d65dfd12839b4/apps/svelte.dev/src/routes/tutorial/%5B...slug%5D/%2Bpage.server.ts#L17) | Unresolved argument of @sveltejs/kit#redirect |
-| 24 | `SVELTEKIT-003` | [apps/svelte.dev/src/routes/tutorial/\[...slug\]/+page.server.ts:20](https://github.com/sveltejs/svelte.dev/blob/42b67cfdf56ede7b243ba6d5aa2d65dfd12839b4/apps/svelte.dev/src/routes/tutorial/%5B...slug%5D/%2Bpage.server.ts#L20) | Unresolved argument of @sveltejs/kit#redirect |
+| 1 | `SUPABASE-002` | [apps/svelte.dev/src/lib/db/client.js:19](https://github.com/sveltejs/svelte.dev/blob/42b67cfdf56ede7b243ba6d5aa2d65dfd12839b4/apps/svelte.dev/src/lib/db/client.js#L19) | A condition decides whether @supabase/supabase-js#createClient runs |
+| 2 | `SUPABASE-003` | [apps/svelte.dev/src/lib/db/client.js:19](https://github.com/sveltejs/svelte.dev/blob/42b67cfdf56ede7b243ba6d5aa2d65dfd12839b4/apps/svelte.dev/src/lib/db/client.js#L19) | A condition decides whether @supabase/supabase-js#createClient runs |
+| 3 | `SUPABASE-006` | [apps/svelte.dev/src/lib/db/client.js:19](https://github.com/sveltejs/svelte.dev/blob/42b67cfdf56ede7b243ba6d5aa2d65dfd12839b4/apps/svelte.dev/src/lib/db/client.js#L19) | A condition decides whether @supabase/supabase-js#createClient runs |
+| 4 | `SVELTE-006` | [packages/site-kit/src/lib/docs/hover.ts:56](https://github.com/sveltejs/svelte.dev/blob/42b67cfdf56ede7b243ba6d5aa2d65dfd12839b4/packages/site-kit/src/lib/docs/hover.ts#L56) | A condition decides whether svelte#mount runs |
+| 5 | `SVELTEKIT-002` | [apps/svelte.dev/src/routes/(authed)/playground/\[...id\]/+page.server.ts:9](https://github.com/sveltejs/svelte.dev/blob/42b67cfdf56ede7b243ba6d5aa2d65dfd12839b4/apps/svelte.dev/src/routes/%28authed%29/playground/%5B...id%5D/%2Bpage.server.ts#L9) | A condition decides whether @sveltejs/kit#error runs |
+| 6 | `SVELTEKIT-002` | [apps/svelte.dev/src/routes/(authed)/playground/\[...id\]/embed/+page.server.ts:7](https://github.com/sveltejs/svelte.dev/blob/42b67cfdf56ede7b243ba6d5aa2d65dfd12839b4/apps/svelte.dev/src/routes/%28authed%29/playground/%5B...id%5D/embed/%2Bpage.server.ts#L7) | A condition decides whether @sveltejs/kit#error runs |
+| 7 | `SVELTEKIT-002` | [apps/svelte.dev/src/routes/blog/\[slug\]/+page.server.js:8](https://github.com/sveltejs/svelte.dev/blob/42b67cfdf56ede7b243ba6d5aa2d65dfd12839b4/apps/svelte.dev/src/routes/blog/%5Bslug%5D/%2Bpage.server.js#L8) | A condition decides whether @sveltejs/kit#error runs |
+| 8 | `SVELTEKIT-002` | [apps/svelte.dev/src/routes/blog/\[slug\]/card.png/+server.ts:62](https://github.com/sveltejs/svelte.dev/blob/42b67cfdf56ede7b243ba6d5aa2d65dfd12839b4/apps/svelte.dev/src/routes/blog/%5Bslug%5D/card.png/%2Bserver.ts#L62) | A condition decides whether @sveltejs/kit#error runs |
+| 9 | `SVELTEKIT-002` | [apps/svelte.dev/src/routes/devtools/updates.json/+server.ts:17](https://github.com/sveltejs/svelte.dev/blob/42b67cfdf56ede7b243ba6d5aa2d65dfd12839b4/apps/svelte.dev/src/routes/devtools/updates.json/%2Bserver.ts#L17) | A condition decides whether @sveltejs/kit#error runs |
+| 10 | `SVELTEKIT-002` | [apps/svelte.dev/src/routes/docs/\[topic\]/llms.txt/+server.ts:22](https://github.com/sveltejs/svelte.dev/blob/42b67cfdf56ede7b243ba6d5aa2d65dfd12839b4/apps/svelte.dev/src/routes/docs/%5Btopic%5D/llms.txt/%2Bserver.ts#L22) | A condition decides whether @sveltejs/kit#error runs |
+| 11 | `SVELTEKIT-002` | [apps/svelte.dev/src/routes/e/kit/\[code\]/+page.server.ts:12](https://github.com/sveltejs/svelte.dev/blob/42b67cfdf56ede7b243ba6d5aa2d65dfd12839b4/apps/svelte.dev/src/routes/e/kit/%5Bcode%5D/%2Bpage.server.ts#L12) | A condition decides whether @sveltejs/kit#error runs |
+| 12 | `SVELTEKIT-003` | [apps/svelte.dev/content/tutorial/04-advanced-sveltekit/04-advanced-routing/04-route-groups/+assets/app-b/src/routes/(authed)/+layout.server.js:5](https://github.com/sveltejs/svelte.dev/blob/42b67cfdf56ede7b243ba6d5aa2d65dfd12839b4/apps/svelte.dev/content/tutorial/04-advanced-sveltekit/04-advanced-routing/04-route-groups/%2Bassets/app-b/src/routes/%28authed%29/%2Blayout.server.js#L5) | A condition decides whether @sveltejs/kit#redirect runs |
+| 13 | `SVELTEKIT-003` | [apps/svelte.dev/src/hooks.server.js:73](https://github.com/sveltejs/svelte.dev/blob/42b67cfdf56ede7b243ba6d5aa2d65dfd12839b4/apps/svelte.dev/src/hooks.server.js#L73) | A condition decides whether @sveltejs/kit#redirect runs |
+| 14 | `SVELTEKIT-003` | [apps/svelte.dev/src/hooks.server.js:79](https://github.com/sveltejs/svelte.dev/blob/42b67cfdf56ede7b243ba6d5aa2d65dfd12839b4/apps/svelte.dev/src/hooks.server.js#L79) | A condition decides whether @sveltejs/kit#redirect runs |
+| 15 | `SVELTEKIT-003` | [apps/svelte.dev/src/hooks.server.js:84](https://github.com/sveltejs/svelte.dev/blob/42b67cfdf56ede7b243ba6d5aa2d65dfd12839b4/apps/svelte.dev/src/hooks.server.js#L84) | A condition decides whether @sveltejs/kit#redirect runs |
+| 16 | `SVELTEKIT-003` | [apps/svelte.dev/src/hooks.server.js:89](https://github.com/sveltejs/svelte.dev/blob/42b67cfdf56ede7b243ba6d5aa2d65dfd12839b4/apps/svelte.dev/src/hooks.server.js#L89) | A condition decides whether @sveltejs/kit#redirect runs |
+| 17 | `SVELTEKIT-003` | [apps/svelte.dev/src/hooks.server.js:107](https://github.com/sveltejs/svelte.dev/blob/42b67cfdf56ede7b243ba6d5aa2d65dfd12839b4/apps/svelte.dev/src/hooks.server.js#L107) | A condition decides whether @sveltejs/kit#redirect runs |
+| 18 | `SVELTEKIT-003` | [apps/svelte.dev/src/routes/(authed)/playground/embed/+page.server.ts:5](https://github.com/sveltejs/svelte.dev/blob/42b67cfdf56ede7b243ba6d5aa2d65dfd12839b4/apps/svelte.dev/src/routes/%28authed%29/playground/embed/%2Bpage.server.ts#L5) | A condition decides whether @sveltejs/kit#redirect runs |
+| 19 | `SVELTEKIT-003` | [apps/svelte.dev/src/routes/(authed)/playground/embed/+page.server.ts:7](https://github.com/sveltejs/svelte.dev/blob/42b67cfdf56ede7b243ba6d5aa2d65dfd12839b4/apps/svelte.dev/src/routes/%28authed%29/playground/embed/%2Bpage.server.ts#L7) | A condition decides whether @sveltejs/kit#redirect runs |
+| 20 | `SVELTEKIT-003` | [apps/svelte.dev/src/routes/docs/\[topic\]/\[...path=documentation\]/+layout.server.ts:11](https://github.com/sveltejs/svelte.dev/blob/42b67cfdf56ede7b243ba6d5aa2d65dfd12839b4/apps/svelte.dev/src/routes/docs/%5Btopic%5D/%5B...path%3Ddocumentation%5D/%2Blayout.server.ts#L11) | A condition decides whether @sveltejs/kit#redirect runs |
+| 21 | `SVELTEKIT-003` | [apps/svelte.dev/src/routes/e/\[code\]/+page.server.ts:32](https://github.com/sveltejs/svelte.dev/blob/42b67cfdf56ede7b243ba6d5aa2d65dfd12839b4/apps/svelte.dev/src/routes/e/%5Bcode%5D/%2Bpage.server.ts#L32) | A condition decides whether @sveltejs/kit#redirect runs |
+| 22 | `SVELTEKIT-003` | [apps/svelte.dev/src/routes/e/\[code\]/+page.server.ts:34](https://github.com/sveltejs/svelte.dev/blob/42b67cfdf56ede7b243ba6d5aa2d65dfd12839b4/apps/svelte.dev/src/routes/e/%5Bcode%5D/%2Bpage.server.ts#L34) | A condition decides whether @sveltejs/kit#redirect runs |
+| 23 | `SVELTEKIT-003` | [apps/svelte.dev/src/routes/tutorial/\[...slug\]/+page.server.ts:17](https://github.com/sveltejs/svelte.dev/blob/42b67cfdf56ede7b243ba6d5aa2d65dfd12839b4/apps/svelte.dev/src/routes/tutorial/%5B...slug%5D/%2Bpage.server.ts#L17) | A condition decides whether @sveltejs/kit#redirect runs |
+| 24 | `SVELTEKIT-003` | [apps/svelte.dev/src/routes/tutorial/\[...slug\]/+page.server.ts:20](https://github.com/sveltejs/svelte.dev/blob/42b67cfdf56ede7b243ba6d5aa2d65dfd12839b4/apps/svelte.dev/src/routes/tutorial/%5B...slug%5D/%2Bpage.server.ts#L20) | A condition decides whether @sveltejs/kit#redirect runs |
 | 25 | `VALIBOT-015` | [apps/svelte.dev/src/env.ts:6](https://github.com/sveltejs/svelte.dev/blob/42b67cfdf56ede7b243ba6d5aa2d65dfd12839b4/apps/svelte.dev/src/env.ts#L6) | Cannot verify valibot#optional ~run |
 | 26 | `VALIBOT-015` | [apps/svelte.dev/src/env.ts:9](https://github.com/sveltejs/svelte.dev/blob/42b67cfdf56ede7b243ba6d5aa2d65dfd12839b4/apps/svelte.dev/src/env.ts#L9) | Cannot verify valibot#optional ~run |
 | 27 | `VALIBOT-015` | [apps/svelte.dev/src/env.ts:12](https://github.com/sveltejs/svelte.dev/blob/42b67cfdf56ede7b243ba6d5aa2d65dfd12839b4/apps/svelte.dev/src/env.ts#L12) | Cannot verify valibot#optional ~run |
@@ -153,7 +154,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/sveltejs/svelte.dev.git

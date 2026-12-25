@@ -1,13 +1,13 @@
 # MrEkinox/ultimabase
 
-The scan reported 10 warnings. Nobody has reviewed the warnings yet.
+The scan reported no problems. 849 of the 3,113 checks stayed open.
 
 | | |
 |---|---|
 | Project | [MrEkinox/ultimabase](https://github.com/MrEkinox/ultimabase) |
 | Commit | [`1254d36`](https://github.com/MrEkinox/ultimabase/tree/1254d365eb6245e6b76b278f5c497fe52934ee2c) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 1,311 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -16,67 +16,15 @@ Code Assist made 3,113 checks. A check is one rule applied to one place in the c
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 10 | Code Assist found that the code breaks the rule |
-| Passed | 1,755 | The code follows the rule |
-| Open | 840 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 508 | The rule does not concern this place or the installed version |
+| Failed | 0 | Code Assist found that the code breaks the rule |
+| Passed | 1,748 | The code follows the rule |
+| Open | 849 | The source does not show enough to decide, so nothing is reported |
+| Not applicable | 516 | The rule does not concern this place or the installed version |
 | **Total** | **3,113** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
 Every check is listed in [MrEkinox__ultimabase.csv](MrEkinox__ultimabase.csv). Some rows look the same, because a rule can make several checks on one line, for example one per argument.
-
-## Findings
-
-### 1. Warning: `PG-006`, 7 places
-
-| | |
-|---|---|
-| Rule | `PG-006` ([source](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698)) |
-| Severity | Warning |
-| Library | `pg` 8.23.1 |
-| Review | Not reviewed |
-
-**Problem.** Query text is sent verbatim, so interpolating runtime values into it bypasses parameter binding.
-
-**Fix.** Use parameters instead: client.query('SELECT * FROM t WHERE id = $1', [id]) or a { text, values } config object.
-
-**Locations.** Withheld, because this kind of warning can point to a security weakness. It does not prove one.
-
-### 2. Warning: `KYSELY-003`, 2 places
-
-| | |
-|---|---|
-| Rule | `KYSELY-003` ([source](https://github.com/kysely-org/kysely/blob/8ac6765dd59d7d962c7e62bb7aefbc670df3ded4/src/raw-builder/sql.ts#L429-L441)) |
-| Severity | Warning |
-| Library | `kysely` 0.29.6 |
-| Review | Not reviewed |
-
-**Problem.** sql.raw() inserts its text as is, and sql.lit() writes the value into the SQL text as a literal, so interpolated runtime values are not bound as parameters.
-
-**Fix.** Use the sql template tag with ${value} substitutions for values, and keep sql.raw()/sql.lit() arguments static.
-
-**Locations.** Withheld, because this kind of warning can point to a security weakness. It does not prove one.
-
-### 3. Warning: `GRAPHQL-016`, 1 place
-
-| | |
-|---|---|
-| Rule | `GRAPHQL-016` ([source](https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/src/language/parser.ts#L103-L107)) |
-| Severity | Warning |
-| Library | `graphql` 17.0.2 |
-| Review | Not reviewed |
-
-**Problem.** `maxTokens` is a deprecated alias of the `maxLexicalTokens` parser option (removed in v18); when both are set `maxLexicalTokens` wins, so the alias is dead weight.
-
-**Fix.** Rename `maxTokens` to `maxLexicalTokens` in the parse options object (the same option is accepted by graphql(), graphqlSync() and buildSchema()).
-
-<details>
-<summary>The place</summary>
-
-- [packages/graphql/src/index.ts:166](https://github.com/MrEkinox/ultimabase/blob/1254d365eb6245e6b76b278f5c497fe52934ee2c/packages/graphql/src/index.ts#L166)
-
-</details>
 
 ## Open checks
 
@@ -84,19 +32,20 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 781 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 769 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | No separate reason recorded | 33 | Usually a project-wide gap, listed below, keeps these checks open. |
-| An export or result cannot be read | 14 | Another function builds it. |
-| A configuration value cannot be read | 7 | For example, a function builds the configuration. |
+| A module or registration cannot be read | 21 | It is added in a way that the source does not show completely. |
+| A configuration value cannot be read | 15 | For example, a function builds the configuration. |
+| An export or result cannot be read | 6 | Another function builds it. |
 | The call cannot be followed | 3 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
 | The rendered output cannot be read | 2 | It comes from other components or from a condition. |
-| **Total** | **840** | |
+| **Total** | **849** | |
 
 The scan also recorded these project-wide gaps:
 
 - Cannot resolve configuration ([website/next.config.ts:1](https://github.com/MrEkinox/ultimabase/blob/1254d365eb6245e6b76b278f5c497fe52934ee2c/website/next.config.ts#L1))
 
-To see all 840 open checks, filter [MrEkinox__ultimabase.csv](MrEkinox__ultimabase.csv) by the outcome `Open`.
+To see all 849 open checks, filter [MrEkinox__ultimabase.csv](MrEkinox__ultimabase.csv) by the outcome `Open`.
 
 ## Results by library
 
@@ -104,15 +53,15 @@ The following table lists the libraries in this project that have a rule pack.
 
 | Library | Installed | Failed | Passed | Open | Not applicable |
 |---|---|---:|---:|---:|---:|
-| `pg` | 8.23.1 | 7 | 388 | 744 | 352 |
+| `pg` | 8.23.1 | 0 | 388 | 751 | 352 |
 | `vitest` | 5.0.5 | 0 | 956 | 0 | 0 |
 | `next` | 16.4.5 | 0 | 0 | 60 | 149 |
 | `zod` | 4.6.7 | 0 | 209 | 0 | 0 |
-| `graphql` | 17.0.2 | 1 | 86 | 23 | 0 |
+| `graphql` | 17.0.2 | 0 | 79 | 23 | 8 |
 | `vite` | 8.3.7 | 0 | 50 | 0 | 0 |
 | `stripe` | 23.1.0 | 0 | 9 | 6 | 2 |
 | `@sentry/node` | 11.11.0 | 0 | 14 | 0 | 0 |
-| `kysely` | 0.29.6 | 2 | 6 | 6 | 0 |
+| `kysely` | 0.29.6 | 0 | 6 | 8 | 0 |
 | `react` | 19.3.1 | 0 | 12 | 0 | 0 |
 | `drizzle-orm` | 0.45.4 | 0 | 9 | 0 | 0 |
 | `playwright` | 1.66.1 | 0 | 6 | 1 | 1 |
@@ -121,7 +70,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `react-dom` | 19.3.1 | 0 | 2 | 0 | 0 |
 | `rxjs` | 7.8.2 | 0 | 1 | 0 | 0 |
 | `tailwindcss` | 4.3.3 | 0 | 0 | 0 | 0 |
-| **Total** | | **10** | **1,755** | **840** | **508** |
+| **Total** | | **0** | **1,748** | **849** | **516** |
 
 <details>
 <summary>Results by rule (106 rules)</summary>
@@ -135,7 +84,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`GRAPHQL-013`](https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/src/execution/execute.ts#L645-L652) | 0 | 0 | 1 | 0 |
 | [`GRAPHQL-014`](https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/src/error/GraphQLError.ts#L161-L175) | 0 | 16 | 10 | 0 |
 | [`GRAPHQL-015`](https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/src/error/GraphQLError.ts#L49-L56) | 0 | 16 | 10 | 0 |
-| [`GRAPHQL-016`](https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/src/language/parser.ts#L103-L107) | 1 | 7 | 0 | 0 |
+| [`GRAPHQL-016`](https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/src/language/parser.ts#L103-L107) | 0 | 0 | 0 | 8 |
 | [`GRAPHQL-017`](https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/src/language/parser.ts#L1861-L1867) | 0 | 8 | 0 | 0 |
 | [`GRAPHQL-018`](https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/src/language/parser.ts#L142-L156) | 0 | 8 | 0 | 0 |
 | [`GRAPHQL-019`](https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/src/validation/validate.ts#L36-L45) | 0 | 1 | 0 | 0 |
@@ -147,7 +96,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`HONO-003`](https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/src/validator/validator.ts#L167-L174) | 0 | 0 | 0 | 1 |
 | [`KYSELY-001`](https://github.com/kysely-org/kysely/blob/8ac6765dd59d7d962c7e62bb7aefbc670df3ded4/package.json#L27-L29) | 0 | 1 | 0 | 0 |
 | [`KYSELY-002`](https://github.com/kysely-org/kysely/blob/8ac6765dd59d7d962c7e62bb7aefbc670df3ded4/src/kysely.ts#L123-L127) | 0 | 2 | 0 | 0 |
-| [`KYSELY-003`](https://github.com/kysely-org/kysely/blob/8ac6765dd59d7d962c7e62bb7aefbc670df3ded4/src/raw-builder/sql.ts#L429-L441) | 2 | 3 | 6 | 0 |
+| [`KYSELY-003`](https://github.com/kysely-org/kysely/blob/8ac6765dd59d7d962c7e62bb7aefbc670df3ded4/src/raw-builder/sql.ts#L429-L441) | 0 | 3 | 8 | 0 |
 | [`NEXT-ACTION-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/01-directives/use-server.mdx#L48) | 0 | 0 | 0 | 66 |
 | [`NEXT-APP-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/01-getting-started/15-route-handlers.mdx#L140-L171) | 0 | 0 | 6 | 0 |
 | [`NEXT-BUILD-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/02-guides/upgrading/version-16.mdx#L125-L140) | 0 | 0 | 0 | 1 |
@@ -178,7 +127,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`PG-003`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/package.json#L72-L74) | 0 | 14 | 0 | 0 |
 | [`PG-004`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 17 | 143 | 0 |
 | [`PG-005`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg-pool/index.js#L431-L446) | 0 | 1 | 0 | 0 |
-| [`PG-006`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 7 | 18 | 136 | 0 |
+| [`PG-006`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 18 | 143 | 0 |
 | [`PG-008`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/query.js#L152-L155) | 0 | 0 | 143 | 18 |
 | [`PG-009`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 67 | 0 | 94 |
 | [`PG-010`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/query.js#L160-L162) | 0 | 18 | 143 | 0 |
@@ -252,7 +201,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/MrEkinox/ultimabase.git

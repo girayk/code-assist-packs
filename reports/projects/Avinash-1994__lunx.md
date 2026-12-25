@@ -6,8 +6,8 @@ The scan reported no problems. 2 of the 134 checks stayed open.
 |---|---|
 | Project | [Avinash-1994/lunx](https://github.com/Avinash-1994/lunx), "⚡ Lunx — a fast build tool for web apps on Rolldown and Oxc: dev server with instant HMR, production builds, module federation and library mode for React, Vue, Svelte, Solid, Angular, Qwik and the met" |
 | Commit | [`1b6089f`](https://github.com/Avinash-1994/lunx/tree/1b6089f43aa7587b7e73a1c479cf39e70880df61) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 2,240 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,7 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 2 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 2 | It is added in a way that the source does not show completely. |
 | **Total** | **2** | |
 
 <details>
@@ -40,8 +40,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `PLAYWRIGHT-005` | [scripts/browser-matrix.mjs:589](https://github.com/Avinash-1994/lunx/blob/1b6089f43aa7587b7e73a1c479cf39e70880df61/scripts/browser-matrix.mjs#L589) | Cannot verify playwright#chromium.launch.newPage waitUntil |
-| 2 | `REACT-DOM-001` | [benchmarks/fixtures/small-app/src/main.jsx:24](https://github.com/Avinash-1994/lunx/blob/1b6089f43aa7587b7e73a1c479cf39e70880df61/benchmarks/fixtures/small-app/src/main.jsx#L24) | Unresolved argument of react-dom/client#createRoot |
+| 1 | `PLAYWRIGHT-005` | [scripts/browser-matrix.mjs:589](https://github.com/Avinash-1994/lunx/blob/1b6089f43aa7587b7e73a1c479cf39e70880df61/scripts/browser-matrix.mjs#L589) | A condition decides whether playwright#chromium.launch.newPage runs |
+| 2 | `REACT-DOM-001` | [benchmarks/fixtures/small-app/src/main.jsx:24](https://github.com/Avinash-1994/lunx/blob/1b6089f43aa7587b7e73a1c479cf39e70880df61/benchmarks/fixtures/small-app/src/main.jsx#L24) | A condition decides whether react-dom/client#createRoot runs |
 
 </details>
 
@@ -99,7 +99,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Avinash-1994/lunx.git

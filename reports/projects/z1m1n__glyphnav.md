@@ -6,8 +6,8 @@ The scan reported no problems. 26 of the 900 checks stayed open.
 |---|---|
 | Project | [z1m1n/glyphnav](https://github.com/z1m1n/glyphnav), "Animate navigation: random glyphs resolve into the destination URL right in the address bar. Framework-agnostic core with Vue Router, React Router, Solid Router, TanStack Router (React & Solid), Angul" |
 | Commit | [`171b7b5`](https://github.com/z1m1n/glyphnav/tree/171b7b5c3172d41336a36e77fb99536b2210ee69) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 128 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 25 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 20 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 5 | It is added in a way that the source does not show completely. |
 | A configuration value cannot be read | 1 | For example, a function builds the configuration. |
 | **Total** | **26** | |
 
@@ -42,11 +43,11 @@ The following table groups the open checks by the reason that Code Assist record
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
 | 1 | `NEXT-CONFIG-003` | [demo/next/next.config.mjs:13](https://github.com/z1m1n/glyphnav/blob/171b7b5c3172d41336a36e77fb99536b2210ee69/demo/next/next.config.mjs#L13) | Unresolved configuration field basePath |
-| 2 | `REACT-001` | [src/next/index.tsx:530](https://github.com/z1m1n/glyphnav/blob/171b7b5c3172d41336a36e77fb99536b2210ee69/src/next/index.tsx#L530) | Unresolved argument of react#createElement |
-| 3 | `REACT-001` | [test/next.test.tsx:141](https://github.com/z1m1n/glyphnav/blob/171b7b5c3172d41336a36e77fb99536b2210ee69/test/next.test.tsx#L141) | Unresolved argument of react#createElement |
-| 4 | `REACT-002` | [src/next/index.tsx:529](https://github.com/z1m1n/glyphnav/blob/171b7b5c3172d41336a36e77fb99536b2210ee69/src/next/index.tsx#L529) | Unresolved argument of react#cloneElement |
-| 5 | `REACT-002` | [test/next.test.tsx:140](https://github.com/z1m1n/glyphnav/blob/171b7b5c3172d41336a36e77fb99536b2210ee69/test/next.test.tsx#L140) | Unresolved argument of react#cloneElement |
-| 6 | `REACT-019` | [src/next/index.tsx:426](https://github.com/z1m1n/glyphnav/blob/171b7b5c3172d41336a36e77fb99536b2210ee69/src/next/index.tsx#L426) | Unresolved argument of react#Children.only |
+| 2 | `REACT-001` | [src/next/index.tsx:530](https://github.com/z1m1n/glyphnav/blob/171b7b5c3172d41336a36e77fb99536b2210ee69/src/next/index.tsx#L530) | A condition decides whether react#createElement runs |
+| 3 | `REACT-001` | [test/next.test.tsx:141](https://github.com/z1m1n/glyphnav/blob/171b7b5c3172d41336a36e77fb99536b2210ee69/test/next.test.tsx#L141) | A condition decides whether react#createElement runs |
+| 4 | `REACT-002` | [src/next/index.tsx:529](https://github.com/z1m1n/glyphnav/blob/171b7b5c3172d41336a36e77fb99536b2210ee69/src/next/index.tsx#L529) | A condition decides whether react#cloneElement runs |
+| 5 | `REACT-002` | [test/next.test.tsx:140](https://github.com/z1m1n/glyphnav/blob/171b7b5c3172d41336a36e77fb99536b2210ee69/test/next.test.tsx#L140) | A condition decides whether react#cloneElement runs |
+| 6 | `REACT-019` | [src/next/index.tsx:426](https://github.com/z1m1n/glyphnav/blob/171b7b5c3172d41336a36e77fb99536b2210ee69/src/next/index.tsx#L426) | A condition decides whether react#Children.only runs |
 | 7 | `REACT-ROUTER-010` | [test/browser/fixture/main.jsx:59](https://github.com/z1m1n/glyphnav/blob/171b7b5c3172d41336a36e77fb99536b2210ee69/test/browser/fixture/main.jsx#L59) | Cannot verify react-router#RouterProvider router |
 | 8 | `REACT-ROUTER-010` | [test/react-router.test.tsx:186](https://github.com/z1m1n/glyphnav/blob/171b7b5c3172d41336a36e77fb99536b2210ee69/test/react-router.test.tsx#L186) | Cannot verify react-router#RouterProvider router |
 | 9 | `REACT-ROUTER-010` | [test/react-router.test.tsx:240](https://github.com/z1m1n/glyphnav/blob/171b7b5c3172d41336a36e77fb99536b2210ee69/test/react-router.test.tsx#L240) | Cannot verify react-router#RouterProvider router |
@@ -188,7 +189,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/z1m1n/glyphnav.git

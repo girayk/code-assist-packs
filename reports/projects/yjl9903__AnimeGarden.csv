@@ -18,6 +18,11 @@ drizzle-orm,DRIZZLE-004,Passed,apps/server/src/schema/relations.ts,7,
 drizzle-orm,DRIZZLE-004,Passed,apps/server/src/schema/relations.ts,22,
 drizzle-orm,DRIZZLE-004,Passed,apps/server/src/schema/relations.ts,26,
 drizzle-orm,DRIZZLE-004,Passed,apps/server/src/schema/relations.ts,30,
+drizzle-orm,DRIZZLE-008,Open,apps/server/src/subjects/index.ts,262,Unresolved argument of drizzle-orm#sql.raw
+drizzle-orm,DRIZZLE-008,Open,apps/server/src/subjects/index.ts,263,Unresolved argument of drizzle-orm#sql.raw
+drizzle-orm,DRIZZLE-008,Open,apps/server/src/subjects/index.ts,264,Unresolved argument of drizzle-orm#sql.raw
+drizzle-orm,DRIZZLE-008,Open,apps/server/src/subjects/index.ts,265,Unresolved argument of drizzle-orm#sql.raw
+drizzle-orm,DRIZZLE-008,Open,apps/server/src/subjects/index.ts,266,Unresolved argument of drizzle-orm#sql.raw
 drizzle-orm,DRIZZLE-008,Open,apps/server/src/subjects/index.ts,269,Unresolved argument of drizzle-orm#sql.raw
 drizzle-orm,DRIZZLE-008,Open,apps/server/src/subjects/index.ts,270,Unresolved argument of drizzle-orm#sql.raw
 drizzle-orm,DRIZZLE-008,Open,apps/server/src/subjects/index.ts,271,Unresolved argument of drizzle-orm#sql.raw
@@ -57,7 +62,7 @@ react,REACT-003,Passed,apps/web/src/layouts/Sidebar/Sidebar.tsx,80,
 react,REACT-003,Passed,apps/web/src/layouts/Sidebar/Sidebar.tsx,127,
 react,REACT-003,Passed,apps/web/src/layouts/ThemeToggle.tsx,10,
 react,REACT-003,Passed,apps/web/src/pages/collection.$hash/route.tsx,60,
-react,REACT-007,Open,apps/web/src/routes/__root.tsx,52,Unresolved argument of react#lazy
+react,REACT-007,Open,apps/web/src/routes/__root.tsx,52,A condition decides whether react#lazy runs
 react,REACT-008,Passed,apps/web/src/components/ui/button.tsx,38,
 react,REACT-008,Passed,apps/web/src/components/ui/card.tsx,5,
 react,REACT-008,Passed,apps/web/src/components/ui/card.tsx,16,
@@ -82,10 +87,10 @@ react,REACT-008,Passed,apps/web/src/components/ui/scroll-area.tsx,6,
 react,REACT-008,Passed,apps/web/src/components/ui/scroll-area.tsx,24,
 react,REACT-008,Passed,apps/web/src/components/ui/tooltip.tsx,12,
 react,REACT-009,Passed,apps/web/src/client.tsx,7,
-react,REACT-016,Open,apps/web/src/hooks/event.ts,12,Unresolved argument of react#useEffect
-react,REACT-016,Open,apps/web/src/hooks/event.ts,16,Unresolved argument of react#useEffect
-react,REACT-016,Open,apps/web/src/hooks/focus.ts,11,Unresolved argument of react#useEffect
-react,REACT-016,Open,apps/web/src/hooks/scroll.ts,11,Unresolved argument of react#useLayoutEffect
+react,REACT-016,Open,apps/web/src/hooks/event.ts,12,A condition decides whether react#useEffect runs
+react,REACT-016,Open,apps/web/src/hooks/event.ts,16,A condition decides whether react#useEffect runs
+react,REACT-016,Open,apps/web/src/hooks/focus.ts,11,A condition decides whether react#useEffect runs
+react,REACT-016,Open,apps/web/src/hooks/scroll.ts,11,A condition decides whether react#useLayoutEffect runs
 react,REACT-016,Passed,apps/web/src/layouts/Header.tsx,143,
 react,REACT-016,Passed,apps/web/src/layouts/Layout.tsx,43,
 react,REACT-016,Passed,apps/web/src/layouts/Onboarding/SkillsOnboarding.tsx,15,
@@ -109,10 +114,10 @@ react,REACT-017,Passed,apps/web/src/pages/detail.$provider.$providerId/FileTree.
 react,REACT-017,Passed,apps/web/src/pages/iframe/route.tsx,28,
 react,REACT-017,Passed,apps/web/src/pages/subject.$subject.($page)/route.tsx,43,
 react,REACT-017,Passed,apps/web/src/pages/subject.$subject.($page)/route.tsx,49,
-react,REACT-018,Open,apps/web/src/hooks/event.ts,12,Unresolved argument of react#useEffect
-react,REACT-018,Open,apps/web/src/hooks/event.ts,16,Unresolved argument of react#useEffect
-react,REACT-018,Open,apps/web/src/hooks/focus.ts,11,Unresolved argument of react#useEffect
-react,REACT-018,Open,apps/web/src/hooks/scroll.ts,11,Unresolved argument of react#useLayoutEffect
+react,REACT-018,Open,apps/web/src/hooks/event.ts,12,A condition decides whether react#useEffect runs
+react,REACT-018,Open,apps/web/src/hooks/event.ts,16,A condition decides whether react#useEffect runs
+react,REACT-018,Open,apps/web/src/hooks/focus.ts,11,A condition decides whether react#useEffect runs
+react,REACT-018,Open,apps/web/src/hooks/scroll.ts,11,A condition decides whether react#useLayoutEffect runs
 react,REACT-018,Passed,apps/web/src/layouts/Header.tsx,63,
 react,REACT-018,Passed,apps/web/src/layouts/Header.tsx,143,
 react,REACT-018,Passed,apps/web/src/layouts/Layout.tsx,43,
@@ -412,10 +417,10 @@ react-dom,REACT-DOM-002,Passed,apps/web/src/client.tsx,8,
 @tanstack/react-router,TQ-ROUTER-005,Open,apps/web/test/collection-page.test.tsx,74,Cannot verify @tanstack/react-router#RouterProvider router
 @tanstack/react-router,TQ-ROUTER-005,Open,apps/web/test/header-navigation.test.tsx,83,Cannot verify @tanstack/react-router#RouterProvider router
 @tanstack/react-router,TQ-ROUTER-008,Passed,apps/web/src/routes/anime/route.tsx,16,
-@tanstack/react-router,TQ-ROUTER-008,Open,apps/web/src/routes/index.tsx,52,Unresolved argument of @tanstack/react-router#redirect
+@tanstack/react-router,TQ-ROUTER-008,Open,apps/web/src/routes/index.tsx,52,A condition decides whether @tanstack/react-router#redirect runs
 @tanstack/react-router,TQ-ROUTER-008,Passed,apps/web/src/routes/resources/index.tsx,5,
 @tanstack/react-router,TQ-ROUTER-008,Passed,apps/web/src/routes/subject/$subject/$page.tsx,5,
-@tanstack/react-router,TQ-ROUTER-008,Open,apps/web/src/routes/subject/$subject/route.tsx,33,Unresolved argument of @tanstack/react-router#redirect
+@tanstack/react-router,TQ-ROUTER-008,Open,apps/web/src/routes/subject/$subject/route.tsx,33,A condition decides whether @tanstack/react-router#redirect runs
 @tanstack/react-router,TQ-ROUTER-009,Passed,apps/web/src/pages/not-found/route.tsx,27,
 @tanstack/react-router,TQ-ROUTER-010,Passed,apps/web/src/router.tsx,17,
 @tanstack/react-router,TQ-ROUTER-010,Passed,apps/web/test/collection-page.test.tsx,68,
@@ -662,8 +667,3 @@ zod,ZOD-056,Not applicable,packages/client/src/resolver.ts,50,
 zod,ZOD-056,Not applicable,packages/client/src/resolver.ts,51,
 zod,ZOD-056,Not applicable,packages/client/src/resolver.ts,52,
 zod,ZOD-056,Not applicable,packages/client/src/resolver.ts,53,
-drizzle-orm,DRIZZLE-008,Failed,,,location withheld
-drizzle-orm,DRIZZLE-008,Failed,,,location withheld
-drizzle-orm,DRIZZLE-008,Failed,,,location withheld
-drizzle-orm,DRIZZLE-008,Failed,,,location withheld
-drizzle-orm,DRIZZLE-008,Failed,,,location withheld

@@ -1,26 +1,26 @@
 # aitit-inc/leadace
 
-The scan reported no problems. 15 of the 1,234 checks stayed open.
+The scan reported no problems. 15 of the 1,233 checks stayed open.
 
 | | |
 |---|---|
 | Project | [aitit-inc/leadace](https://github.com/aitit-inc/leadace) |
 | Commit | [`54b0f80`](https://github.com/aitit-inc/leadace/tree/54b0f80375b4f1391176180eea97a927b4b99853) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 459 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 1,234 checks. A check is one rule applied to one place in the code.
+Code Assist made 1,233 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
-| Passed | 1,192 | The code follows the rule |
+| Passed | 1,191 | The code follows the rule |
 | Open | 15 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 27 | The rule does not concern this place or the installed version |
-| **Total** | **1,234** | |
+| **Total** | **1,233** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 15 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 12 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 3 | It is added in a way that the source does not show completely. |
 | **Total** | **15** | |
 
 <details>
@@ -47,9 +48,9 @@ The following table groups the open checks by the reason that Code Assist record
 | 5 | `DRIZZLE-005` | [backend/src/services/loop/observe.ts:737](https://github.com/aitit-inc/leadace/blob/54b0f80375b4f1391176180eea97a927b4b99853/backend/src/services/loop/observe.ts#L737) | Unresolved argument of drizzle-orm#sql.join |
 | 6 | `DRIZZLE-005` | [backend/src/services/project-settings.ts:269](https://github.com/aitit-inc/leadace/blob/54b0f80375b4f1391176180eea97a927b4b99853/backend/src/services/project-settings.ts#L269) | Unresolved argument of drizzle-orm#sql.join |
 | 7 | `DRIZZLE-005` | [backend/src/services/responses.ts:788](https://github.com/aitit-inc/leadace/blob/54b0f80375b4f1391176180eea97a927b4b99853/backend/src/services/responses.ts#L788) | Unresolved argument of drizzle-orm#sql.join |
-| 8 | `DRIZZLE-014` | [backend/src/api/middleware/auth.ts:76](https://github.com/aitit-inc/leadace/blob/54b0f80375b4f1391176180eea97a927b4b99853/backend/src/api/middleware/auth.ts#L76) | Unresolved argument of drizzle-orm/postgres-js#drizzle |
-| 9 | `JOSE-007` | [backend/src/auth/verify-jwt.ts:29](https://github.com/aitit-inc/leadace/blob/54b0f80375b4f1391176180eea97a927b4b99853/backend/src/auth/verify-jwt.ts#L29) | Cannot verify jose#createRemoteJWKSet timeoutDuration |
-| 10 | `JOSE-009` | [backend/src/auth/verify-jwt.ts:29](https://github.com/aitit-inc/leadace/blob/54b0f80375b4f1391176180eea97a927b4b99853/backend/src/auth/verify-jwt.ts#L29) | Unresolved argument of jose#createRemoteJWKSet |
+| 8 | `DRIZZLE-014` | [backend/src/api/middleware/auth.ts:76](https://github.com/aitit-inc/leadace/blob/54b0f80375b4f1391176180eea97a927b4b99853/backend/src/api/middleware/auth.ts#L76) | A condition decides whether drizzle-orm/postgres-js#drizzle runs |
+| 9 | `JOSE-007` | [backend/src/auth/verify-jwt.ts:29](https://github.com/aitit-inc/leadace/blob/54b0f80375b4f1391176180eea97a927b4b99853/backend/src/auth/verify-jwt.ts#L29) | A condition decides whether jose#createRemoteJWKSet runs |
+| 10 | `JOSE-009` | [backend/src/auth/verify-jwt.ts:29](https://github.com/aitit-inc/leadace/blob/54b0f80375b4f1391176180eea97a927b4b99853/backend/src/auth/verify-jwt.ts#L29) | A condition decides whether jose#createRemoteJWKSet runs |
 | 11 | `JOSE-011` | [backend/src/mcp/oauth.ts:706](https://github.com/aitit-inc/leadace/blob/54b0f80375b4f1391176180eea97a927b4b99853/backend/src/mcp/oauth.ts#L706) | Unresolved argument of jose#SignJWT |
 | 12 | `OPENAI-008` | [backend/src/services/llm/openai.ts:487](https://github.com/aitit-inc/leadace/blob/54b0f80375b4f1391176180eea97a927b4b99853/backend/src/services/llm/openai.ts#L487) | Unresolved argument of openai#default |
 | 13 | `VITE-007` | [frontend/svelte.config.js:9](https://github.com/aitit-inc/leadace/blob/54b0f80375b4f1391176180eea97a927b4b99853/frontend/svelte.config.js#L9) | Unresolved argument of vite#loadEnv |
@@ -65,7 +66,7 @@ The following table lists the libraries in this project that have a rule pack.
 | Library | Installed | Failed | Passed | Open | Not applicable |
 |---|---|---:|---:|---:|---:|
 | `zod` | 4.6.7 | 0 | 1,128 | 2 | 0 |
-| `drizzle-orm` | 0.45.2 | 0 | 46 | 8 | 0 |
+| `drizzle-orm` | 0.45.2 | 0 | 45 | 8 | 0 |
 | `@sveltejs/kit` | 2.70.3 | 0 | 0 | 0 | 25 |
 | `openai` | 7.19.0 | 0 | 11 | 1 | 1 |
 | `jose` | 6.2.3 | 0 | 6 | 3 | 0 |
@@ -75,10 +76,10 @@ The following table lists the libraries in this project that have a rule pack.
 | `hono` | 4.13.3 | 0 | 0 | 0 | 0 |
 | `svelte` | 5.56.4 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 4.3.2 | 0 | 0 | 0 | 0 |
-| **Total** | | **0** | **1,192** | **15** | **27** |
+| **Total** | | **0** | **1,191** | **15** | **27** |
 
 <details>
-<summary>Results by rule (31 rules)</summary>
+<summary>Results by rule (30 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
@@ -87,7 +88,6 @@ The following table lists the libraries in this project that have a rule pack.
 | [`DRIZZLE-012`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/query-promise.ts#L27-L34) | 0 | 6 | 0 | 0 |
 | [`DRIZZLE-014`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/utils.ts#L115-L132) | 0 | 0 | 1 | 0 |
 | [`DRIZZLE-018`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/insert.ts#L84-L90) | 0 | 1 | 0 | 0 |
-| [`DRIZZLE-019`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/dialect.ts#L140-L149) | 0 | 1 | 0 | 0 |
 | [`JOSE-007`](https://github.com/panva/jose/blob/c7c6a996b2eb16f4c9a0ee51ebc50509a25f00eb/src/jwks/remote.ts#L439-L445) | 0 | 0 | 1 | 0 |
 | [`JOSE-009`](https://github.com/panva/jose/blob/c7c6a996b2eb16f4c9a0ee51ebc50509a25f00eb/src/jwks/remote.ts#L432-L436) | 0 | 0 | 1 | 0 |
 | [`JOSE-011`](https://github.com/panva/jose/blob/c7c6a996b2eb16f4c9a0ee51ebc50509a25f00eb/src/lib/jwt_claims_set.ts#L301-L307) | 0 | 2 | 1 | 0 |
@@ -131,7 +131,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/aitit-inc/leadace.git

@@ -1,57 +1,30 @@
 # Ashfak-Hossain/ryyvex
 
-The scan reported 6 warnings. Nobody has reviewed the warnings yet.
+The scan reported no problems. 871 of the 5,446 checks stayed open.
 
 | | |
 |---|---|
 | Project | [Ashfak-Hossain/ryyvex](https://github.com/Ashfak-Hossain/ryyvex), "Ticketing for Ryyvex, Dhaka: bKash payment with manual verification, emailed tickets and an offline-capable door scanner." |
 | Commit | [`ff04d2b`](https://github.com/Ashfak-Hossain/ryyvex/tree/ff04d2b72def19f7a690509d112ee0fe605fe637) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 819 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 5,542 checks. A check is one rule applied to one place in the code.
+Code Assist made 5,446 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 6 | Code Assist found that the code breaks the rule |
-| Passed | 1,500 | The code follows the rule |
+| Failed | 0 | Code Assist found that the code breaks the rule |
+| Passed | 1,410 | The code follows the rule |
 | Open | 871 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 3,165 | The rule does not concern this place or the installed version |
-| **Total** | **5,542** | |
+| **Total** | **5,446** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
 Every check is listed in [Ashfak-Hossain__ryyvex.csv.gz](Ashfak-Hossain__ryyvex.csv.gz). Some rows look the same, because a rule can make several checks on one line, for example one per argument.
-
-## Findings
-
-### 1. Warning: `DRIZZLE-019`, 6 places
-
-| | |
-|---|---|
-| Rule | `DRIZZLE-019` ([source](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/dialect.ts#L140-L149)) |
-| Severity | Warning |
-| Library | `drizzle-orm` 0.45.3 |
-| Review | Not reviewed |
-
-**Problem.** update() and delete() without a .where() clause mutate every row in the table.
-
-**Fix.** Chain .where(...) to scope the mutation, for example db.delete(users).where(eq(users.id, id)).
-
-<details>
-<summary>All 6 places</summary>
-
-- [tests/integration/settings.repository.test.ts:27](https://github.com/Ashfak-Hossain/ryyvex/blob/ff04d2b72def19f7a690509d112ee0fe605fe637/tests/integration/settings.repository.test.ts#L27)
-- [tests/integration/settings.repository.test.ts:31](https://github.com/Ashfak-Hossain/ryyvex/blob/ff04d2b72def19f7a690509d112ee0fe605fe637/tests/integration/settings.repository.test.ts#L31)
-- [tests/integration/sponsors/sponsors.repository.test.ts:120](https://github.com/Ashfak-Hossain/ryyvex/blob/ff04d2b72def19f7a690509d112ee0fe605fe637/tests/integration/sponsors/sponsors.repository.test.ts#L120)
-- [tests/integration/sponsors/sponsors.repository.test.ts:141](https://github.com/Ashfak-Hossain/ryyvex/blob/ff04d2b72def19f7a690509d112ee0fe605fe637/tests/integration/sponsors/sponsors.repository.test.ts#L141)
-- [tests/integration/sponsors/sponsors.repository.test.ts:347](https://github.com/Ashfak-Hossain/ryyvex/blob/ff04d2b72def19f7a690509d112ee0fe605fe637/tests/integration/sponsors/sponsors.repository.test.ts#L347)
-- [tests/integration/sponsors/sponsors.repository.test.ts:355](https://github.com/Ashfak-Hossain/ryyvex/blob/ff04d2b72def19f7a690509d112ee0fe605fe637/tests/integration/sponsors/sponsors.repository.test.ts#L355)
-
-</details>
 
 ## Open checks
 
@@ -60,13 +33,13 @@ The following table groups the open checks by the reason that Code Assist record
 | Cause | Checks | Explanation |
 |---|---:|---|
 | No separate reason recorded | 510 | Usually a project-wide gap, listed below, keeps these checks open. |
-| A value cannot be read with certainty | 137 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 132 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | The rendered output cannot be read | 96 | It comes from other components or from a condition. |
-| An export or result cannot be read | 94 | Another function builds it. |
+| A configuration value cannot be read | 85 | For example, a function builds the configuration. |
+| An export or result cannot be read | 24 | Another function builds it. |
 | The call cannot be followed | 17 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
-| A configuration value cannot be read | 14 | For example, a function builds the configuration. |
+| A module or registration cannot be read | 5 | It is added in a way that the source does not show completely. |
 | The code may not run | 2 | It depends on a condition that the source does not settle. |
-| A module or registration cannot be read | 1 | It is added in a way that the source does not show completely. |
 | **Total** | **871** | |
 
 The scan also recorded these project-wide gaps:
@@ -83,7 +56,7 @@ The following table lists the libraries in this project that have a rule pack.
 | Library | Installed | Failed | Passed | Open | Not applicable |
 |---|---|---:|---:|---:|---:|
 | `next` | 16.4.5 | 0 | 66 | 753 | 3,158 |
-| `drizzle-orm` | 0.45.3 | 6 | 683 | 30 | 0 |
+| `drizzle-orm` | 0.45.3 | 0 | 593 | 30 | 0 |
 | `vitest` | 5.0.3 | 0 | 268 | 0 | 0 |
 | `react` | 19.3.0 | 0 | 238 | 26 | 0 |
 | `zod` | 4.6.6 | 0 | 194 | 0 | 0 |
@@ -99,10 +72,10 @@ The following table lists the libraries in this project that have a rule pack.
 | `nodemailer` | 10.1.4 | 0 | 1 | 0 | 0 |
 | `react-dom` | 19.3.0 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 4.3.3 | 0 | 0 | 0 | 0 |
-| **Total** | | **6** | **1,500** | **871** | **3,165** |
+| **Total** | | **0** | **1,410** | **871** | **3,165** |
 
 <details>
-<summary>Results by rule (114 rules)</summary>
+<summary>Results by rule (113 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
@@ -130,7 +103,6 @@ The following table lists the libraries in this project that have a rule pack.
 | [`DRIZZLE-014`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/utils.ts#L115-L132) | 0 | 23 | 2 | 0 |
 | [`DRIZZLE-015`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/db.ts#L636-L641) | 0 | 22 | 21 | 0 |
 | [`DRIZZLE-018`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/insert.ts#L84-L90) | 0 | 46 | 5 | 0 |
-| [`DRIZZLE-019`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/dialect.ts#L140-L149) | 6 | 90 | 0 | 0 |
 | [`DRIZZLE-020`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/insert.ts#L369-L389) | 0 | 1 | 0 | 0 |
 | [`IOREDIS-004`](https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/package.json#L88-L90) | 0 | 1 | 0 | 0 |
 | [`IOREDIS-009`](https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/lib/Redis.ts#L1486-L1490) | 0 | 0 | 3 | 0 |
@@ -237,7 +209,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Ashfak-Hossain/ryyvex.git

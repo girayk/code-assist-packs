@@ -1,26 +1,26 @@
 # BearStudio/start-ui-web
 
-The scan reported no problems. 552 of the 960 checks stayed open.
+The scan reported no problems. 551 of the 959 checks stayed open.
 
 | | |
 |---|---|
 | Project | [BearStudio/start-ui-web](https://github.com/BearStudio/start-ui-web), "Opinionated UI starter from the 🐻 BearStudio Team" |
 | Commit | [`dcf5e5b`](https://github.com/BearStudio/start-ui-web/tree/dcf5e5beb2881ef0c522ff7676ed5e18bd895347) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 359 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 960 checks. A check is one rule applied to one place in the code.
+Code Assist made 959 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
 | Passed | 404 | The code follows the rule |
-| Open | 552 | The source does not show enough to decide, so nothing is reported |
+| Open | 551 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 4 | The rule does not concern this place or the installed version |
-| **Total** | **960** | |
+| **Total** | **959** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
@@ -32,10 +32,11 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 552 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| **Total** | **552** | |
+| A value cannot be read with certainty | 524 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 27 | It is added in a way that the source does not show completely. |
+| **Total** | **551** | |
 
-To see all 552 open checks, filter [BearStudio__start-ui-web.csv](BearStudio__start-ui-web.csv) by the outcome `Open`.
+To see all 551 open checks, filter [BearStudio__start-ui-web.csv](BearStudio__start-ui-web.csv) by the outcome `Open`.
 
 ## Results by library
 
@@ -55,16 +56,16 @@ The following table lists the libraries in this project that have a rule pack.
 | `nodemailer` | 10.6.1 | 0 | 3 | 7 | 0 |
 | `@prisma/client` | 7.10.1 | 0 | 8 | 0 | 0 |
 | `zustand` | 5.1.0 | 0 | 7 | 0 | 0 |
-| `i18next` | 27.2.9 | 0 | 3 | 1 | 0 |
 | `better-auth` | 1.7.28 | 0 | 2 | 0 | 1 |
+| `i18next` | 27.2.9 | 0 | 3 | 0 | 0 |
 | `vite` | 8.4.0 | 0 | 2 | 1 | 0 |
 | `playwright` | 1.65.1 | 0 | 1 | 0 | 0 |
 | `react-dom` | 19.3.1 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 4.3.5 | 0 | 0 | 0 | 0 |
-| **Total** | | **0** | **404** | **552** | **4** |
+| **Total** | | **0** | **404** | **551** | **4** |
 
 <details>
-<summary>Results by rule (96 rules)</summary>
+<summary>Results by rule (95 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
@@ -73,7 +74,6 @@ The following table lists the libraries in this project that have a rule pack.
 | [`BETTER-AUTH-005`](https://github.com/better-auth/better-auth/blob/4428f08025f4183537a6c29fc924d994a9f974a1/packages/better-auth/src/context/secret-utils.ts#L49-L53) | 0 | 0 | 0 | 1 |
 | [`I18NEXT-001`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L369-L371) | 0 | 1 | 0 | 0 |
 | [`I18NEXT-006`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/package.json#L59-L61) | 0 | 1 | 0 | 0 |
-| [`I18NEXT-008`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L520-L534) | 0 | 0 | 1 | 0 |
 | [`I18NEXT-016`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/EventEmitter.js#L17-L24) | 0 | 1 | 0 | 0 |
 | [`NODEMAILER-001`](https://github.com/nodemailer/nodemailer/blob/3b58ca545ef6fbeb01d049aaa6f6ccac52c56179/package.json#L176-L178) | 0 | 1 | 0 | 0 |
 | [`NODEMAILER-002`](https://github.com/nodemailer/nodemailer/blob/3b58ca545ef6fbeb01d049aaa6f6ccac52c56179/src/nodemailer.ts#L104-L111) | 0 | 1 | 0 | 0 |
@@ -181,7 +181,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/BearStudio/start-ui-web.git

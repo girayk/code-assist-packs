@@ -1,26 +1,26 @@
 # sadmann7/skateshop
 
-The scan reported no problems. 233 of the 4,449 checks stayed open.
+The scan reported no problems. 233 of the 4,446 checks stayed open.
 
 | | |
 |---|---|
 | Project | [sadmann7/skateshop](https://github.com/sadmann7/skateshop) |
 | Commit | [`4665c4c`](https://github.com/sadmann7/skateshop/tree/4665c4c2e795b85655ca81383b75c86f57a91e69) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 822 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 4,449 checks. A check is one rule applied to one place in the code.
+Code Assist made 4,446 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
-| Passed | 1,538 | The code follows the rule |
+| Passed | 1,535 | The code follows the rule |
 | Open | 233 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 2,678 | The rule does not concern this place or the installed version |
-| **Total** | **4,449** | |
+| **Total** | **4,446** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
@@ -32,11 +32,12 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 104 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 96 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | The rendered output cannot be read | 51 | It comes from other components or from a condition. |
 | An export or result cannot be read | 35 | Another function builds it. |
 | The call cannot be followed | 31 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
 | The code may not run | 12 | It depends on a condition that the source does not settle. |
+| A module or registration cannot be read | 8 | It is added in a way that the source does not show completely. |
 | **Total** | **233** | |
 
 <details>
@@ -242,7 +243,7 @@ The following table groups the open checks by the reason that Code Assist record
 | 196 | `NEXT-RSC-001` | [apps/web/src/app/s/\[slug\]/\[locale\]/pages/\[page\]/page.tsx:1](https://github.com/sadmann7/skateshop/blob/4665c4c2e795b85655ca81383b75c86f57a91e69/apps/web/src/app/s/%5Bslug%5D/%5Blocale%5D/pages/%5Bpage%5D/page.tsx#L1) | Unresolved nested view calls |
 | 197 | `NEXT-RSC-001` | [apps/web/src/app/s/\[slug\]/\[locale\]/search/page.tsx:1](https://github.com/sadmann7/skateshop/blob/4665c4c2e795b85655ca81383b75c86f57a91e69/apps/web/src/app/s/%5Bslug%5D/%5Blocale%5D/search/page.tsx#L1) | Unresolved nested view calls |
 | 198 | `NEXT-SCRIPT-001` | [apps/web/src/app/s/\[slug\]/\[locale\]/page.tsx:1](https://github.com/sadmann7/skateshop/blob/4665c4c2e795b85655ca81383b75c86f57a91e69/apps/web/src/app/s/%5Bslug%5D/%5Blocale%5D/page.tsx#L1) | Unsupported view flow |
-| 199 | `REACT-009` | [apps/web/src/app/(platform)/dashboard/\[slug\]/shipping/shipping-rate-row.tsx:138](https://github.com/sadmann7/skateshop/blob/4665c4c2e795b85655ca81383b75c86f57a91e69/apps/web/src/app/%28platform%29/dashboard/%5Bslug%5D/shipping/shipping-rate-row.tsx#L138) | Unresolved argument of react#startTransition |
+| 199 | `REACT-009` | [apps/web/src/app/(platform)/dashboard/\[slug\]/shipping/shipping-rate-row.tsx:138](https://github.com/sadmann7/skateshop/blob/4665c4c2e795b85655ca81383b75c86f57a91e69/apps/web/src/app/%28platform%29/dashboard/%5Bslug%5D/shipping/shipping-rate-row.tsx#L138) | A condition decides whether react#startTransition runs |
 | 200 | `REACT-012` | [apps/web/src/app/(platform)/dashboard/\[slug\]/gift-cards/gift-card-settings.tsx:33](https://github.com/sadmann7/skateshop/blob/4665c4c2e795b85655ca81383b75c86f57a91e69/apps/web/src/app/%28platform%29/dashboard/%5Bslug%5D/gift-cards/gift-card-settings.tsx#L33) | Unresolved argument of react#useActionState |
 | 201 | `REACT-012` | [apps/web/src/app/(platform)/dashboard/\[slug\]/orders/\[orderId\]/ship-order-form.tsx:27](https://github.com/sadmann7/skateshop/blob/4665c4c2e795b85655ca81383b75c86f57a91e69/apps/web/src/app/%28platform%29/dashboard/%5Bslug%5D/orders/%5BorderId%5D/ship-order-form.tsx#L27) | Unresolved argument of react#useActionState |
 | 202 | `REACT-012` | [apps/web/src/app/(platform)/dashboard/\[slug\]/settings/archive-store.tsx:32](https://github.com/sadmann7/skateshop/blob/4665c4c2e795b85655ca81383b75c86f57a91e69/apps/web/src/app/%28platform%29/dashboard/%5Bslug%5D/settings/archive-store.tsx#L32) | Unresolved argument of react#useActionState |
@@ -252,22 +253,22 @@ The following table groups the open checks by the reason that Code Assist record
 | 206 | `REACT-012` | [apps/web/src/app/s/\[slug\]/\[locale\]/account/sign-in-form.tsx:56](https://github.com/sadmann7/skateshop/blob/4665c4c2e795b85655ca81383b75c86f57a91e69/apps/web/src/app/s/%5Bslug%5D/%5Blocale%5D/account/sign-in-form.tsx#L56) | Unresolved argument of react#useActionState |
 | 207 | `REACT-012` | [apps/web/src/app/s/\[slug\]/\[locale\]/gift-cards/gift-card-form.tsx:52](https://github.com/sadmann7/skateshop/blob/4665c4c2e795b85655ca81383b75c86f57a91e69/apps/web/src/app/s/%5Bslug%5D/%5Blocale%5D/gift-cards/gift-card-form.tsx#L52) | Unresolved argument of react#useActionState |
 | 208 | `REACT-013` | [packages/ui/src/components/data-grid/data-grid-cell.tsx:244](https://github.com/sadmann7/skateshop/blob/4665c4c2e795b85655ca81383b75c86f57a91e69/packages/ui/src/components/data-grid/data-grid-cell.tsx#L244) | Unresolved argument of react#useSyncExternalStore |
-| 209 | `REACT-DOM-003` | [apps/web/src/app/(platform)/dashboard/\[slug\]/storefront/editor-frame.tsx:77](https://github.com/sadmann7/skateshop/blob/4665c4c2e795b85655ca81383b75c86f57a91e69/apps/web/src/app/%28platform%29/dashboard/%5Bslug%5D/storefront/editor-frame.tsx#L77) | Unresolved argument of react-dom#createPortal |
-| 210 | `REACT-DOM-003` | [apps/web/src/app/(platform)/dashboard/\[slug\]/storefront/editor-frame.tsx:82](https://github.com/sadmann7/skateshop/blob/4665c4c2e795b85655ca81383b75c86f57a91e69/apps/web/src/app/%28platform%29/dashboard/%5Bslug%5D/storefront/editor-frame.tsx#L82) | Unresolved argument of react-dom#createPortal |
+| 209 | `REACT-DOM-003` | [apps/web/src/app/(platform)/dashboard/\[slug\]/storefront/editor-frame.tsx:77](https://github.com/sadmann7/skateshop/blob/4665c4c2e795b85655ca81383b75c86f57a91e69/apps/web/src/app/%28platform%29/dashboard/%5Bslug%5D/storefront/editor-frame.tsx#L77) | A condition decides whether react-dom#createPortal runs |
+| 210 | `REACT-DOM-003` | [apps/web/src/app/(platform)/dashboard/\[slug\]/storefront/editor-frame.tsx:82](https://github.com/sadmann7/skateshop/blob/4665c4c2e795b85655ca81383b75c86f57a91e69/apps/web/src/app/%28platform%29/dashboard/%5Bslug%5D/storefront/editor-frame.tsx#L82) | A condition decides whether react-dom#createPortal runs |
 | 211 | `RESEND-004` | [apps/web/src/lib/email.ts:56](https://github.com/sadmann7/skateshop/blob/4665c4c2e795b85655ca81383b75c86f57a91e69/apps/web/src/lib/email.ts#L56) | Unresolved argument of resend#Resend |
 | 212 | `RESEND-005` | [apps/web/src/lib/email.ts:59](https://github.com/sadmann7/skateshop/blob/4665c4c2e795b85655ca81383b75c86f57a91e69/apps/web/src/lib/email.ts#L59) | Cannot verify resend#Resend idempotencyKey |
 | 213 | `STRIPE-002` | [apps/web/e2e/helpers.ts:54](https://github.com/sadmann7/skateshop/blob/4665c4c2e795b85655ca81383b75c86f57a91e69/apps/web/e2e/helpers.ts#L54) | Unresolved argument of stripe#Stripe |
 | 214 | `STRIPE-002` | [apps/web/src/lib/stripe.ts:11](https://github.com/sadmann7/skateshop/blob/4665c4c2e795b85655ca81383b75c86f57a91e69/apps/web/src/lib/stripe.ts#L11) | Unresolved argument of stripe#Stripe |
 | 215 | `STRIPE-002` | [packages/db/src/seed.ts:560](https://github.com/sadmann7/skateshop/blob/4665c4c2e795b85655ca81383b75c86f57a91e69/packages/db/src/seed.ts#L560) | Unresolved argument of stripe#Stripe |
-| 216 | `STRIPE-002` | [packages/db/src/seed.ts:655](https://github.com/sadmann7/skateshop/blob/4665c4c2e795b85655ca81383b75c86f57a91e69/packages/db/src/seed.ts#L655) | Unresolved argument of stripe#Stripe |
+| 216 | `STRIPE-002` | [packages/db/src/seed.ts:655](https://github.com/sadmann7/skateshop/blob/4665c4c2e795b85655ca81383b75c86f57a91e69/packages/db/src/seed.ts#L655) | A condition decides whether stripe#Stripe runs |
 | 217 | `STRIPE-003` | [apps/web/src/lib/stripe.ts:11](https://github.com/sadmann7/skateshop/blob/4665c4c2e795b85655ca81383b75c86f57a91e69/apps/web/src/lib/stripe.ts#L11) | Unresolved argument of stripe#Stripe |
-| 218 | `STRIPE-003` | [packages/db/src/seed.ts:655](https://github.com/sadmann7/skateshop/blob/4665c4c2e795b85655ca81383b75c86f57a91e69/packages/db/src/seed.ts#L655) | Unresolved argument of stripe#Stripe |
+| 218 | `STRIPE-003` | [packages/db/src/seed.ts:655](https://github.com/sadmann7/skateshop/blob/4665c4c2e795b85655ca81383b75c86f57a91e69/packages/db/src/seed.ts#L655) | A condition decides whether stripe#Stripe runs |
 | 219 | `STRIPE-008` | [apps/web/src/lib/stripe.ts:11](https://github.com/sadmann7/skateshop/blob/4665c4c2e795b85655ca81383b75c86f57a91e69/apps/web/src/lib/stripe.ts#L11) | Unresolved argument of stripe#Stripe |
-| 220 | `STRIPE-008` | [packages/db/src/seed.ts:655](https://github.com/sadmann7/skateshop/blob/4665c4c2e795b85655ca81383b75c86f57a91e69/packages/db/src/seed.ts#L655) | Unresolved argument of stripe#Stripe |
+| 220 | `STRIPE-008` | [packages/db/src/seed.ts:655](https://github.com/sadmann7/skateshop/blob/4665c4c2e795b85655ca81383b75c86f57a91e69/packages/db/src/seed.ts#L655) | A condition decides whether stripe#Stripe runs |
 | 221 | `STRIPE-009` | [apps/web/src/lib/stripe.ts:11](https://github.com/sadmann7/skateshop/blob/4665c4c2e795b85655ca81383b75c86f57a91e69/apps/web/src/lib/stripe.ts#L11) | Cannot verify stripe#Stripe authenticator, apiVersion, typescript, maxNetworkRetries, httpAgent, httpClient, timeout, host, port, protocol, telemetry, emitEvent |
-| 222 | `STRIPE-009` | [packages/db/src/seed.ts:655](https://github.com/sadmann7/skateshop/blob/4665c4c2e795b85655ca81383b75c86f57a91e69/packages/db/src/seed.ts#L655) | Cannot verify stripe#Stripe authenticator, apiVersion, typescript, maxNetworkRetries, httpAgent, httpClient, timeout, host, port, protocol, telemetry, emitEvent |
+| 222 | `STRIPE-009` | [packages/db/src/seed.ts:655](https://github.com/sadmann7/skateshop/blob/4665c4c2e795b85655ca81383b75c86f57a91e69/packages/db/src/seed.ts#L655) | A condition decides whether stripe#Stripe runs |
 | 223 | `STRIPE-010` | [apps/web/src/lib/stripe.ts:11](https://github.com/sadmann7/skateshop/blob/4665c4c2e795b85655ca81383b75c86f57a91e69/apps/web/src/lib/stripe.ts#L11) | Cannot verify stripe#Stripe appInfo |
-| 224 | `STRIPE-010` | [packages/db/src/seed.ts:655](https://github.com/sadmann7/skateshop/blob/4665c4c2e795b85655ca81383b75c86f57a91e69/packages/db/src/seed.ts#L655) | Cannot verify stripe#Stripe appInfo |
+| 224 | `STRIPE-010` | [packages/db/src/seed.ts:655](https://github.com/sadmann7/skateshop/blob/4665c4c2e795b85655ca81383b75c86f57a91e69/packages/db/src/seed.ts#L655) | A condition decides whether stripe#Stripe runs |
 | 225 | `STRIPE-015` | [apps/web/e2e/gift-cards.spec.ts:274](https://github.com/sadmann7/skateshop/blob/4665c4c2e795b85655ca81383b75c86f57a91e69/apps/web/e2e/gift-cards.spec.ts#L274) | Unresolved argument of stripe#Stripe |
 | 226 | `STRIPE-015` | [apps/web/e2e/gift-cards.spec.ts:302](https://github.com/sadmann7/skateshop/blob/4665c4c2e795b85655ca81383b75c86f57a91e69/apps/web/e2e/gift-cards.spec.ts#L302) | Unresolved argument of stripe#Stripe |
 | 227 | `TQ-TABLE-001` | [packages/ui/src/hooks/use-data-grid.ts:780](https://github.com/sadmann7/skateshop/blob/4665c4c2e795b85655ca81383b75c86f57a91e69/packages/ui/src/hooks/use-data-grid.ts#L780) | Unresolved argument of @tanstack/react-table#useTable |
@@ -289,7 +290,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `next` | 16.4.6 | 0 | 779 | 188 | 2,674 |
 | `react` | 19.3.1 | 0 | 475 | 10 | 0 |
 | `zod` | 4.6.7 | 0 | 176 | 0 | 0 |
-| `drizzle-orm` | 0.45.4 | 0 | 70 | 10 | 0 |
+| `drizzle-orm` | 0.45.4 | 0 | 67 | 10 | 0 |
 | `@clerk/nextjs` | 7.11.0 | 0 | 26 | 0 | 0 |
 | `stripe` | 23.2.0 | 0 | 4 | 14 | 4 |
 | `@tanstack/react-table` | 9.3.1 | 0 | 5 | 7 | 0 |
@@ -297,10 +298,10 @@ The following table lists the libraries in this project that have a rule pack.
 | `resend` | 6.42.0 | 0 | 1 | 2 | 0 |
 | `pg` | 8.23.1 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 4.3.5 | 0 | 0 | 0 | 0 |
-| **Total** | | **0** | **1,538** | **233** | **2,678** |
+| **Total** | | **0** | **1,535** | **233** | **2,678** |
 
 <details>
-<summary>Results by rule (82 rules)</summary>
+<summary>Results by rule (81 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
@@ -315,7 +316,6 @@ The following table lists the libraries in this project that have a rule pack.
 | [`DRIZZLE-010`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/node-postgres/driver.ts#L91-L140) | 0 | 2 | 0 | 0 |
 | [`DRIZZLE-012`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/query-promise.ts#L27-L34) | 0 | 34 | 0 | 0 |
 | [`DRIZZLE-018`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/insert.ts#L84-L90) | 0 | 3 | 0 | 0 |
-| [`DRIZZLE-019`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/dialect.ts#L140-L149) | 0 | 3 | 0 | 0 |
 | [`NEXT-ACTION-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/01-directives/use-server.mdx#L48) | 0 | 80 | 6 | 1,166 |
 | [`NEXT-APP-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/01-getting-started/15-route-handlers.mdx#L140-L171) | 0 | 93 | 0 | 0 |
 | [`NEXT-CACHE-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/01-directives/use-cache.mdx#L42-L62) | 0 | 20 | 6 | 1,246 |
@@ -403,7 +403,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/sadmann7/skateshop.git

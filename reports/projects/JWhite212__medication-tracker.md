@@ -1,26 +1,26 @@
 # JWhite212/medication-tracker
 
-The scan reported 2 warnings. Nobody has reviewed the warnings yet.
+The scan reported 2 warnings. The review could not say for certain whether they are right.
 
 | | |
 |---|---|
 | Project | [JWhite212/medication-tracker](https://github.com/JWhite212/medication-tracker) |
 | Commit | [`f89d9a2`](https://github.com/JWhite212/medication-tracker/tree/f89d9a2b445478d07677cd05810660d6c983e611) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 528 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 1,669 checks. A check is one rule applied to one place in the code.
+Code Assist made 1,666 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 2 | Code Assist found that the code breaks the rule |
-| Passed | 1,287 | The code follows the rule |
+| Passed | 1,284 | The code follows the rule |
 | Open | 100 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 280 | The rule does not concern this place or the installed version |
-| **Total** | **1,669** | |
+| **Total** | **1,666** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
@@ -35,7 +35,7 @@ Every check is listed in [JWhite212__medication-tracker.csv](JWhite212__medicati
 | Rule | `DRIZZLE-008` ([source](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L508-L513)) |
 | Severity | Warning |
 | Library | `drizzle-orm` 0.45.4 |
-| Review | Not reviewed |
+| Review | Unclear |
 
 **Problem.** sql.raw() embeds the string verbatim, so interpolated values bypass parameter binding.
 
@@ -49,7 +49,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 100 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 76 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 24 | It is added in a way that the source does not show completely. |
 | **Total** | **100** | |
 
 <details>
@@ -57,7 +58,7 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `DRIZZLE-018` | [scripts/seed-demo.ts:250](https://github.com/JWhite212/medication-tracker/blob/f89d9a2b445478d07677cd05810660d6c983e611/scripts/seed-demo.ts#L250) | Unresolved argument of drizzle-orm/neon-http#drizzle |
+| 1 | `DRIZZLE-018` | [scripts/seed-demo.ts:250](https://github.com/JWhite212/medication-tracker/blob/f89d9a2b445478d07677cd05810660d6c983e611/scripts/seed-demo.ts#L250) | A condition decides whether drizzle-orm/neon-http#drizzle runs |
 | 2 | `DRIZZLE-018` | [scripts/seed-demo.ts:291](https://github.com/JWhite212/medication-tracker/blob/f89d9a2b445478d07677cd05810660d6c983e611/scripts/seed-demo.ts#L291) | Unresolved argument of drizzle-orm/neon-http#drizzle |
 | 3 | `SVELTE-005` | [tests/unit/medication-form-controls-ssr.test.ts:285](https://github.com/JWhite212/medication-tracker/blob/f89d9a2b445478d07677cd05810660d6c983e611/tests/unit/medication-form-controls-ssr.test.ts#L285) | Cannot verify svelte/server#render csp.nonce |
 | 4 | `SVELTE-005` | [tests/unit/medication-form-controls-ssr.test.ts:291](https://github.com/JWhite212/medication-tracker/blob/f89d9a2b445478d07677cd05810660d6c983e611/tests/unit/medication-form-controls-ssr.test.ts#L291) | Cannot verify svelte/server#render csp.nonce |
@@ -129,29 +130,29 @@ The following table groups the open checks by the reason that Code Assist record
 | 70 | `SVELTE-006` | [tests/unit/walkthrough-stage.svelte.test.ts:123](https://github.com/JWhite212/medication-tracker/blob/f89d9a2b445478d07677cd05810660d6c983e611/tests/unit/walkthrough-stage.svelte.test.ts#L123) | Cannot verify svelte#mount target, anchor, renderer |
 | 71 | `SVELTE-006` | [tests/unit/walkthrough-stage.svelte.test.ts:195](https://github.com/JWhite212/medication-tracker/blob/f89d9a2b445478d07677cd05810660d6c983e611/tests/unit/walkthrough-stage.svelte.test.ts#L195) | Cannot verify svelte#mount target, anchor, renderer |
 | 72 | `SVELTE-006` | [tests/unit/walkthrough-video.svelte.test.ts:74](https://github.com/JWhite212/medication-tracker/blob/f89d9a2b445478d07677cd05810660d6c983e611/tests/unit/walkthrough-video.svelte.test.ts#L74) | Cannot verify svelte#mount target, anchor, renderer |
-| 73 | `SVELTE-008` | [tests/unit/app-layout-accent-tokens.test.ts:54](https://github.com/JWhite212/medication-tracker/blob/f89d9a2b445478d07677cd05810660d6c983e611/tests/unit/app-layout-accent-tokens.test.ts#L54) | Unresolved argument of svelte#unmount |
-| 74 | `SVELTE-008` | [tests/unit/app-shell-scroll.test.ts:59](https://github.com/JWhite212/medication-tracker/blob/f89d9a2b445478d07677cd05810660d6c983e611/tests/unit/app-shell-scroll.test.ts#L59) | Unresolved argument of svelte#unmount |
-| 75 | `SVELTE-008` | [tests/unit/button-mount.svelte.test.ts:15](https://github.com/JWhite212/medication-tracker/blob/f89d9a2b445478d07677cd05810660d6c983e611/tests/unit/button-mount.svelte.test.ts#L15) | Unresolved argument of svelte#unmount |
-| 76 | `SVELTE-008` | [tests/unit/dashboard-edit-mode.svelte.test.ts:266](https://github.com/JWhite212/medication-tracker/blob/f89d9a2b445478d07677cd05810660d6c983e611/tests/unit/dashboard-edit-mode.svelte.test.ts#L266) | Unresolved argument of svelte#unmount |
-| 77 | `SVELTE-008` | [tests/unit/dashboard-remove-focus.svelte.test.ts:196](https://github.com/JWhite212/medication-tracker/blob/f89d9a2b445478d07677cd05810660d6c983e611/tests/unit/dashboard-remove-focus.svelte.test.ts#L196) | Unresolved argument of svelte#unmount |
-| 78 | `SVELTE-008` | [tests/unit/dashboard-remove-undo.test.ts:155](https://github.com/JWhite212/medication-tracker/blob/f89d9a2b445478d07677cd05810660d6c983e611/tests/unit/dashboard-remove-undo.test.ts#L155) | Unresolved argument of svelte#unmount |
-| 79 | `SVELTE-008` | [tests/unit/dashboard-remove-undo.test.ts:233](https://github.com/JWhite212/medication-tracker/blob/f89d9a2b445478d07677cd05810660d6c983e611/tests/unit/dashboard-remove-undo.test.ts#L233) | Unresolved argument of svelte#unmount |
-| 80 | `SVELTE-008` | [tests/unit/destructive-confirm.svelte.test.ts:64](https://github.com/JWhite212/medication-tracker/blob/f89d9a2b445478d07677cd05810660d6c983e611/tests/unit/destructive-confirm.svelte.test.ts#L64) | Unresolved argument of svelte#unmount |
-| 81 | `SVELTE-008` | [tests/unit/destructive-pages-mount.svelte.test.ts:75](https://github.com/JWhite212/medication-tracker/blob/f89d9a2b445478d07677cd05810660d6c983e611/tests/unit/destructive-pages-mount.svelte.test.ts#L75) | Unresolved argument of svelte#unmount |
-| 82 | `SVELTE-008` | [tests/unit/done-list-undo.test.ts:119](https://github.com/JWhite212/medication-tracker/blob/f89d9a2b445478d07677cd05810660d6c983e611/tests/unit/done-list-undo.test.ts#L119) | Unresolved argument of svelte#unmount |
-| 83 | `SVELTE-008` | [tests/unit/due-card-focus.test.ts:120](https://github.com/JWhite212/medication-tracker/blob/f89d9a2b445478d07677cd05810660d6c983e611/tests/unit/due-card-focus.test.ts#L120) | Unresolved argument of svelte#unmount |
-| 84 | `SVELTE-008` | [tests/unit/form-errors-enhance-callbacks.test.ts:85](https://github.com/JWhite212/medication-tracker/blob/f89d9a2b445478d07677cd05810660d6c983e611/tests/unit/form-errors-enhance-callbacks.test.ts#L85) | Unresolved argument of svelte#unmount |
-| 85 | `SVELTE-008` | [tests/unit/log-page-mount.svelte.test.ts:241](https://github.com/JWhite212/medication-tracker/blob/f89d9a2b445478d07677cd05810660d6c983e611/tests/unit/log-page-mount.svelte.test.ts#L241) | Unresolved argument of svelte#unmount |
-| 86 | `SVELTE-008` | [tests/unit/medication-card-focus.svelte.test.ts:106](https://github.com/JWhite212/medication-tracker/blob/f89d9a2b445478d07677cd05810660d6c983e611/tests/unit/medication-card-focus.svelte.test.ts#L106) | Unresolved argument of svelte#unmount |
-| 87 | `SVELTE-008` | [tests/unit/medication-card-targets-dom.test.ts:122](https://github.com/JWhite212/medication-tracker/blob/f89d9a2b445478d07677cd05810660d6c983e611/tests/unit/medication-card-targets-dom.test.ts#L122) | Unresolved argument of svelte#unmount |
-| 88 | `SVELTE-008` | [tests/unit/medication-notification-fields.svelte.test.ts:36](https://github.com/JWhite212/medication-tracker/blob/f89d9a2b445478d07677cd05810660d6c983e611/tests/unit/medication-notification-fields.svelte.test.ts#L36) | Unresolved argument of svelte#unmount |
-| 89 | `SVELTE-008` | [tests/unit/medications-reorder-lock.test.ts:102](https://github.com/JWhite212/medication-tracker/blob/f89d9a2b445478d07677cd05810660d6c983e611/tests/unit/medications-reorder-lock.test.ts#L102) | Unresolved argument of svelte#unmount |
-| 90 | `SVELTE-008` | [tests/unit/mobile-nav-focus.test.ts:183](https://github.com/JWhite212/medication-tracker/blob/f89d9a2b445478d07677cd05810660d6c983e611/tests/unit/mobile-nav-focus.test.ts#L183) | Unresolved argument of svelte#unmount |
-| 91 | `SVELTE-008` | [tests/unit/modal-return-focus.svelte.test.ts:29](https://github.com/JWhite212/medication-tracker/blob/f89d9a2b445478d07677cd05810660d6c983e611/tests/unit/modal-return-focus.svelte.test.ts#L29) | Unresolved argument of svelte#unmount |
-| 92 | `SVELTE-008` | [tests/unit/notifications-push-state.svelte.test.ts:126](https://github.com/JWhite212/medication-tracker/blob/f89d9a2b445478d07677cd05810660d6c983e611/tests/unit/notifications-push-state.svelte.test.ts#L126) | Unresolved argument of svelte#unmount |
-| 93 | `SVELTE-008` | [tests/unit/settings-dashboard-mount.svelte.test.ts:135](https://github.com/JWhite212/medication-tracker/blob/f89d9a2b445478d07677cd05810660d6c983e611/tests/unit/settings-dashboard-mount.svelte.test.ts#L135) | Unresolved argument of svelte#unmount |
-| 94 | `SVELTE-008` | [tests/unit/settings-pages-mount.svelte.test.ts:105](https://github.com/JWhite212/medication-tracker/blob/f89d9a2b445478d07677cd05810660d6c983e611/tests/unit/settings-pages-mount.svelte.test.ts#L105) | Unresolved argument of svelte#unmount |
-| 95 | `SVELTE-008` | [tests/unit/walkthrough-marks.svelte.test.ts:15](https://github.com/JWhite212/medication-tracker/blob/f89d9a2b445478d07677cd05810660d6c983e611/tests/unit/walkthrough-marks.svelte.test.ts#L15) | Unresolved argument of svelte#unmount |
+| 73 | `SVELTE-008` | [tests/unit/app-layout-accent-tokens.test.ts:54](https://github.com/JWhite212/medication-tracker/blob/f89d9a2b445478d07677cd05810660d6c983e611/tests/unit/app-layout-accent-tokens.test.ts#L54) | A condition decides whether svelte#unmount runs |
+| 74 | `SVELTE-008` | [tests/unit/app-shell-scroll.test.ts:59](https://github.com/JWhite212/medication-tracker/blob/f89d9a2b445478d07677cd05810660d6c983e611/tests/unit/app-shell-scroll.test.ts#L59) | A condition decides whether svelte#unmount runs |
+| 75 | `SVELTE-008` | [tests/unit/button-mount.svelte.test.ts:15](https://github.com/JWhite212/medication-tracker/blob/f89d9a2b445478d07677cd05810660d6c983e611/tests/unit/button-mount.svelte.test.ts#L15) | A condition decides whether svelte#unmount runs |
+| 76 | `SVELTE-008` | [tests/unit/dashboard-edit-mode.svelte.test.ts:266](https://github.com/JWhite212/medication-tracker/blob/f89d9a2b445478d07677cd05810660d6c983e611/tests/unit/dashboard-edit-mode.svelte.test.ts#L266) | A condition decides whether svelte#unmount runs |
+| 77 | `SVELTE-008` | [tests/unit/dashboard-remove-focus.svelte.test.ts:196](https://github.com/JWhite212/medication-tracker/blob/f89d9a2b445478d07677cd05810660d6c983e611/tests/unit/dashboard-remove-focus.svelte.test.ts#L196) | A condition decides whether svelte#unmount runs |
+| 78 | `SVELTE-008` | [tests/unit/dashboard-remove-undo.test.ts:155](https://github.com/JWhite212/medication-tracker/blob/f89d9a2b445478d07677cd05810660d6c983e611/tests/unit/dashboard-remove-undo.test.ts#L155) | A condition decides whether svelte#unmount runs |
+| 79 | `SVELTE-008` | [tests/unit/dashboard-remove-undo.test.ts:233](https://github.com/JWhite212/medication-tracker/blob/f89d9a2b445478d07677cd05810660d6c983e611/tests/unit/dashboard-remove-undo.test.ts#L233) | A condition decides whether svelte#unmount runs |
+| 80 | `SVELTE-008` | [tests/unit/destructive-confirm.svelte.test.ts:64](https://github.com/JWhite212/medication-tracker/blob/f89d9a2b445478d07677cd05810660d6c983e611/tests/unit/destructive-confirm.svelte.test.ts#L64) | A condition decides whether svelte#unmount runs |
+| 81 | `SVELTE-008` | [tests/unit/destructive-pages-mount.svelte.test.ts:75](https://github.com/JWhite212/medication-tracker/blob/f89d9a2b445478d07677cd05810660d6c983e611/tests/unit/destructive-pages-mount.svelte.test.ts#L75) | A condition decides whether svelte#unmount runs |
+| 82 | `SVELTE-008` | [tests/unit/done-list-undo.test.ts:119](https://github.com/JWhite212/medication-tracker/blob/f89d9a2b445478d07677cd05810660d6c983e611/tests/unit/done-list-undo.test.ts#L119) | A condition decides whether svelte#unmount runs |
+| 83 | `SVELTE-008` | [tests/unit/due-card-focus.test.ts:120](https://github.com/JWhite212/medication-tracker/blob/f89d9a2b445478d07677cd05810660d6c983e611/tests/unit/due-card-focus.test.ts#L120) | A condition decides whether svelte#unmount runs |
+| 84 | `SVELTE-008` | [tests/unit/form-errors-enhance-callbacks.test.ts:85](https://github.com/JWhite212/medication-tracker/blob/f89d9a2b445478d07677cd05810660d6c983e611/tests/unit/form-errors-enhance-callbacks.test.ts#L85) | A condition decides whether svelte#unmount runs |
+| 85 | `SVELTE-008` | [tests/unit/log-page-mount.svelte.test.ts:241](https://github.com/JWhite212/medication-tracker/blob/f89d9a2b445478d07677cd05810660d6c983e611/tests/unit/log-page-mount.svelte.test.ts#L241) | A condition decides whether svelte#unmount runs |
+| 86 | `SVELTE-008` | [tests/unit/medication-card-focus.svelte.test.ts:106](https://github.com/JWhite212/medication-tracker/blob/f89d9a2b445478d07677cd05810660d6c983e611/tests/unit/medication-card-focus.svelte.test.ts#L106) | A condition decides whether svelte#unmount runs |
+| 87 | `SVELTE-008` | [tests/unit/medication-card-targets-dom.test.ts:122](https://github.com/JWhite212/medication-tracker/blob/f89d9a2b445478d07677cd05810660d6c983e611/tests/unit/medication-card-targets-dom.test.ts#L122) | A condition decides whether svelte#unmount runs |
+| 88 | `SVELTE-008` | [tests/unit/medication-notification-fields.svelte.test.ts:36](https://github.com/JWhite212/medication-tracker/blob/f89d9a2b445478d07677cd05810660d6c983e611/tests/unit/medication-notification-fields.svelte.test.ts#L36) | A condition decides whether svelte#unmount runs |
+| 89 | `SVELTE-008` | [tests/unit/medications-reorder-lock.test.ts:102](https://github.com/JWhite212/medication-tracker/blob/f89d9a2b445478d07677cd05810660d6c983e611/tests/unit/medications-reorder-lock.test.ts#L102) | A condition decides whether svelte#unmount runs |
+| 90 | `SVELTE-008` | [tests/unit/mobile-nav-focus.test.ts:183](https://github.com/JWhite212/medication-tracker/blob/f89d9a2b445478d07677cd05810660d6c983e611/tests/unit/mobile-nav-focus.test.ts#L183) | A condition decides whether svelte#unmount runs |
+| 91 | `SVELTE-008` | [tests/unit/modal-return-focus.svelte.test.ts:29](https://github.com/JWhite212/medication-tracker/blob/f89d9a2b445478d07677cd05810660d6c983e611/tests/unit/modal-return-focus.svelte.test.ts#L29) | A condition decides whether svelte#unmount runs |
+| 92 | `SVELTE-008` | [tests/unit/notifications-push-state.svelte.test.ts:126](https://github.com/JWhite212/medication-tracker/blob/f89d9a2b445478d07677cd05810660d6c983e611/tests/unit/notifications-push-state.svelte.test.ts#L126) | A condition decides whether svelte#unmount runs |
+| 93 | `SVELTE-008` | [tests/unit/settings-dashboard-mount.svelte.test.ts:135](https://github.com/JWhite212/medication-tracker/blob/f89d9a2b445478d07677cd05810660d6c983e611/tests/unit/settings-dashboard-mount.svelte.test.ts#L135) | A condition decides whether svelte#unmount runs |
+| 94 | `SVELTE-008` | [tests/unit/settings-pages-mount.svelte.test.ts:105](https://github.com/JWhite212/medication-tracker/blob/f89d9a2b445478d07677cd05810660d6c983e611/tests/unit/settings-pages-mount.svelte.test.ts#L105) | A condition decides whether svelte#unmount runs |
+| 95 | `SVELTE-008` | [tests/unit/walkthrough-marks.svelte.test.ts:15](https://github.com/JWhite212/medication-tracker/blob/f89d9a2b445478d07677cd05810660d6c983e611/tests/unit/walkthrough-marks.svelte.test.ts#L15) | A condition decides whether svelte#unmount runs |
 | 96 | `ZOD-027` | [tests/unit/appearance-schema.test.ts:70](https://github.com/JWhite212/medication-tracker/blob/f89d9a2b445478d07677cd05810660d6c983e611/tests/unit/appearance-schema.test.ts#L70) | Unresolved argument of zod#z.object |
 | 97 | `ZOD-027` | [tests/unit/appearance-schema.test.ts:95](https://github.com/JWhite212/medication-tracker/blob/f89d9a2b445478d07677cd05810660d6c983e611/tests/unit/appearance-schema.test.ts#L95) | Unresolved argument of zod#z.object |
 | 98 | `ZOD-027` | [tests/unit/appearance-schema.test.ts:119](https://github.com/JWhite212/medication-tracker/blob/f89d9a2b445478d07677cd05810660d6c983e611/tests/unit/appearance-schema.test.ts#L119) | Unresolved argument of zod#z.object |
@@ -170,16 +171,16 @@ The following table lists the libraries in this project that have a rule pack.
 | `svelte` | 5.61.0 | 0 | 51 | 93 | 125 |
 | `zod` | 4.6.7 | 0 | 248 | 5 | 0 |
 | `@sveltejs/kit` | 2.70.4 | 0 | 0 | 0 | 154 |
-| `drizzle-orm` | 0.45.4 | 2 | 59 | 2 | 0 |
+| `drizzle-orm` | 0.45.4 | 2 | 56 | 2 | 0 |
 | `playwright` | 1.66.0 | 0 | 6 | 0 | 0 |
 | `tailwindcss` | 4.3.5 | 0 | 4 | 0 | 0 |
 | `jose` | 6.3.1 | 0 | 2 | 0 | 1 |
 | `resend` | 6.44.0 | 0 | 0 | 0 | 0 |
 | `vite` | 8.4.2 | 0 | 0 | 0 | 0 |
-| **Total** | | **2** | **1,287** | **100** | **280** |
+| **Total** | | **2** | **1,284** | **100** | **280** |
 
 <details>
-<summary>Results by rule (40 rules)</summary>
+<summary>Results by rule (39 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
@@ -188,7 +189,6 @@ The following table lists the libraries in this project that have a rule pack.
 | [`DRIZZLE-008`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L508-L513) | 2 | 0 | 0 | 0 |
 | [`DRIZZLE-012`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/query-promise.ts#L27-L34) | 0 | 27 | 0 | 0 |
 | [`DRIZZLE-018`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/insert.ts#L84-L90) | 0 | 10 | 2 | 0 |
-| [`DRIZZLE-019`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/dialect.ts#L140-L149) | 0 | 3 | 0 | 0 |
 | [`JOSE-007`](https://github.com/panva/jose/blob/c7c6a996b2eb16f4c9a0ee51ebc50509a25f00eb/src/jwks/remote.ts#L439-L445) | 0 | 0 | 0 | 1 |
 | [`JOSE-009`](https://github.com/panva/jose/blob/c7c6a996b2eb16f4c9a0ee51ebc50509a25f00eb/src/jwks/remote.ts#L432-L436) | 0 | 1 | 0 | 0 |
 | [`JOSE-012`](https://github.com/panva/jose/blob/c7c6a996b2eb16f4c9a0ee51ebc50509a25f00eb/src/jwt/verify.ts#L36-L40) | 0 | 1 | 0 | 0 |
@@ -241,7 +241,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/JWhite212/medication-tracker.git

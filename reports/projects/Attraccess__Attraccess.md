@@ -1,12 +1,12 @@
 # Attraccess/Attraccess
 
-The scan reported 2 warnings. Nobody has reviewed the warnings yet.
+The scan reported no problems. 20 of the 199 checks stayed open.
 
 | | |
 |---|---|
 | Project | [Attraccess/Attraccess](https://github.com/Attraccess/Attraccess) |
 | Commit | [`a5eccf1`](https://github.com/Attraccess/Attraccess/tree/a5eccf1d4ec3c259720841c77e9a8f1c739c7de1) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
 | Test date | 2026-12-24 |
 | Source files | 8,241 JavaScript and TypeScript files, not counting type declarations |
 
@@ -16,9 +16,9 @@ Code Assist made 199 checks. A check is one rule applied to one place in the cod
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 2 | Code Assist found that the code breaks the rule |
+| Failed | 0 | Code Assist found that the code breaks the rule |
 | Passed | 161 | The code follows the rule |
-| Open | 18 | The source does not show enough to decide, so nothing is reported |
+| Open | 20 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 18 | The rule does not concern this place or the installed version |
 | **Total** | **199** | |
 
@@ -26,56 +26,41 @@ An open check is not a pass. There may or may not be a problem at that place.
 
 Every check is listed in [Attraccess__Attraccess.csv](Attraccess__Attraccess.csv).
 
-## Findings
-
-### 1. Warning: `PG-006`, 2 places
-
-| | |
-|---|---|
-| Rule | `PG-006` ([source](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698)) |
-| Severity | Warning |
-| Library | `pg` 8.23.1 |
-| Review | Not reviewed |
-
-**Problem.** Query text is sent verbatim, so interpolating runtime values into it bypasses parameter binding.
-
-**Fix.** Use parameters instead: client.query('SELECT * FROM t WHERE id = $1', [id]) or a { text, values } config object.
-
-**Locations.** Withheld, because this kind of warning can point to a security weakness. It does not prove one.
-
 ## Open checks
 
 The following table groups the open checks by the reason that Code Assist recorded. We did not test these reasons by hand.
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 10 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 12 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | A module or registration cannot be read | 8 | It is added in a way that the source does not show completely. |
-| **Total** | **18** | |
+| **Total** | **20** | |
 
 <details>
-<summary>All 18 open checks</summary>
+<summary>All 20 open checks</summary>
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
 | 1 | `PG-004` | [scripts/dev/setup-dev-database.test.mjs:110](https://github.com/Attraccess/Attraccess/blob/a5eccf1d4ec3c259720841c77e9a8f1c739c7de1/scripts/dev/setup-dev-database.test.mjs#L110) | Unresolved condition argument of pg#default.Client |
 | 2 | `PG-004` | [scripts/docs/screenshots/seed.mjs:109](https://github.com/Attraccess/Attraccess/blob/a5eccf1d4ec3c259720841c77e9a8f1c739c7de1/scripts/docs/screenshots/seed.mjs#L109) | Unresolved condition argument of pg#default.Client |
-| 3 | `PG-008` | [scripts/dev/setup-dev-database.test.mjs:110](https://github.com/Attraccess/Attraccess/blob/a5eccf1d4ec3c259720841c77e9a8f1c739c7de1/scripts/dev/setup-dev-database.test.mjs#L110) | Cannot verify pg#default.Client text |
-| 4 | `PG-008` | [scripts/docs/screenshots/seed.mjs:109](https://github.com/Attraccess/Attraccess/blob/a5eccf1d4ec3c259720841c77e9a8f1c739c7de1/scripts/docs/screenshots/seed.mjs#L109) | Cannot verify pg#default.Client text |
-| 5 | `PG-010` | [scripts/dev/setup-dev-database.test.mjs:110](https://github.com/Attraccess/Attraccess/blob/a5eccf1d4ec3c259720841c77e9a8f1c739c7de1/scripts/dev/setup-dev-database.test.mjs#L110) | Unresolved condition argument of pg#default.Client |
-| 6 | `PG-010` | [scripts/docs/screenshots/seed.mjs:109](https://github.com/Attraccess/Attraccess/blob/a5eccf1d4ec3c259720841c77e9a8f1c739c7de1/scripts/docs/screenshots/seed.mjs#L109) | Unresolved condition argument of pg#default.Client |
-| 7 | `PG-011` | [scripts/dev/setup-dev-database.mjs:59](https://github.com/Attraccess/Attraccess/blob/a5eccf1d4ec3c259720841c77e9a8f1c739c7de1/scripts/dev/setup-dev-database.mjs#L59) | Cannot verify pg#default.Client sslnegotiation |
-| 8 | `PG-011` | [scripts/dev/setup-dev-database.test.mjs:108](https://github.com/Attraccess/Attraccess/blob/a5eccf1d4ec3c259720841c77e9a8f1c739c7de1/scripts/dev/setup-dev-database.test.mjs#L108) | Cannot verify pg#default.Client sslnegotiation |
-| 9 | `PG-011` | [scripts/dev/setup-dev-database.test.mjs:121](https://github.com/Attraccess/Attraccess/blob/a5eccf1d4ec3c259720841c77e9a8f1c739c7de1/scripts/dev/setup-dev-database.test.mjs#L121) | Cannot verify pg#default.Client sslnegotiation |
-| 10 | `PG-011` | [scripts/docs/screenshots/seed.mjs:102](https://github.com/Attraccess/Attraccess/blob/a5eccf1d4ec3c259720841c77e9a8f1c739c7de1/scripts/docs/screenshots/seed.mjs#L102) | Cannot verify pg#default.Client sslnegotiation |
-| 11 | `PG-020` | [scripts/docs/screenshots/seed.mjs:165](https://github.com/Attraccess/Attraccess/blob/a5eccf1d4ec3c259720841c77e9a8f1c739c7de1/scripts/docs/screenshots/seed.mjs#L165) | pg#default.Client.query may run after the instance was ended |
-| 12 | `PG-020` | [scripts/docs/screenshots/seed.mjs:255](https://github.com/Attraccess/Attraccess/blob/a5eccf1d4ec3c259720841c77e9a8f1c739c7de1/scripts/docs/screenshots/seed.mjs#L255) | pg#default.Client.query may run after the instance was ended |
-| 13 | `PG-020` | [scripts/docs/screenshots/seed.mjs:308](https://github.com/Attraccess/Attraccess/blob/a5eccf1d4ec3c259720841c77e9a8f1c739c7de1/scripts/docs/screenshots/seed.mjs#L308) | pg#default.Client.query may run after the instance was ended |
-| 14 | `PG-020` | [scripts/docs/screenshots/seed.mjs:315](https://github.com/Attraccess/Attraccess/blob/a5eccf1d4ec3c259720841c77e9a8f1c739c7de1/scripts/docs/screenshots/seed.mjs#L315) | pg#default.Client.query may run after the instance was ended |
-| 15 | `PG-020` | [scripts/docs/screenshots/seed.mjs:320](https://github.com/Attraccess/Attraccess/blob/a5eccf1d4ec3c259720841c77e9a8f1c739c7de1/scripts/docs/screenshots/seed.mjs#L320) | pg#default.Client.query may run after the instance was ended |
-| 16 | `PG-020` | [scripts/docs/screenshots/seed.mjs:504](https://github.com/Attraccess/Attraccess/blob/a5eccf1d4ec3c259720841c77e9a8f1c739c7de1/scripts/docs/screenshots/seed.mjs#L504) | pg#default.Client.query may run after the instance was ended |
-| 17 | `PG-020` | [scripts/docs/screenshots/seed.mjs:510](https://github.com/Attraccess/Attraccess/blob/a5eccf1d4ec3c259720841c77e9a8f1c739c7de1/scripts/docs/screenshots/seed.mjs#L510) | pg#default.Client.query may run after the instance was ended |
-| 18 | `PG-020` | [scripts/docs/screenshots/seed.mjs:516](https://github.com/Attraccess/Attraccess/blob/a5eccf1d4ec3c259720841c77e9a8f1c739c7de1/scripts/docs/screenshots/seed.mjs#L516) | pg#default.Client.query may run after the instance was ended |
+| 3 | `PG-006` | [scripts/dev/setup-dev-database.test.mjs:110](https://github.com/Attraccess/Attraccess/blob/a5eccf1d4ec3c259720841c77e9a8f1c739c7de1/scripts/dev/setup-dev-database.test.mjs#L110) | Unresolved argument of pg#default.Client |
+| 4 | `PG-006` | [scripts/docs/screenshots/seed.mjs:109](https://github.com/Attraccess/Attraccess/blob/a5eccf1d4ec3c259720841c77e9a8f1c739c7de1/scripts/docs/screenshots/seed.mjs#L109) | Unresolved argument of pg#default.Client |
+| 5 | `PG-008` | [scripts/dev/setup-dev-database.test.mjs:110](https://github.com/Attraccess/Attraccess/blob/a5eccf1d4ec3c259720841c77e9a8f1c739c7de1/scripts/dev/setup-dev-database.test.mjs#L110) | Cannot verify pg#default.Client text |
+| 6 | `PG-008` | [scripts/docs/screenshots/seed.mjs:109](https://github.com/Attraccess/Attraccess/blob/a5eccf1d4ec3c259720841c77e9a8f1c739c7de1/scripts/docs/screenshots/seed.mjs#L109) | Cannot verify pg#default.Client text |
+| 7 | `PG-010` | [scripts/dev/setup-dev-database.test.mjs:110](https://github.com/Attraccess/Attraccess/blob/a5eccf1d4ec3c259720841c77e9a8f1c739c7de1/scripts/dev/setup-dev-database.test.mjs#L110) | Unresolved condition argument of pg#default.Client |
+| 8 | `PG-010` | [scripts/docs/screenshots/seed.mjs:109](https://github.com/Attraccess/Attraccess/blob/a5eccf1d4ec3c259720841c77e9a8f1c739c7de1/scripts/docs/screenshots/seed.mjs#L109) | Unresolved condition argument of pg#default.Client |
+| 9 | `PG-011` | [scripts/dev/setup-dev-database.mjs:59](https://github.com/Attraccess/Attraccess/blob/a5eccf1d4ec3c259720841c77e9a8f1c739c7de1/scripts/dev/setup-dev-database.mjs#L59) | Cannot verify pg#default.Client sslnegotiation |
+| 10 | `PG-011` | [scripts/dev/setup-dev-database.test.mjs:108](https://github.com/Attraccess/Attraccess/blob/a5eccf1d4ec3c259720841c77e9a8f1c739c7de1/scripts/dev/setup-dev-database.test.mjs#L108) | Cannot verify pg#default.Client sslnegotiation |
+| 11 | `PG-011` | [scripts/dev/setup-dev-database.test.mjs:121](https://github.com/Attraccess/Attraccess/blob/a5eccf1d4ec3c259720841c77e9a8f1c739c7de1/scripts/dev/setup-dev-database.test.mjs#L121) | Cannot verify pg#default.Client sslnegotiation |
+| 12 | `PG-011` | [scripts/docs/screenshots/seed.mjs:102](https://github.com/Attraccess/Attraccess/blob/a5eccf1d4ec3c259720841c77e9a8f1c739c7de1/scripts/docs/screenshots/seed.mjs#L102) | Cannot verify pg#default.Client sslnegotiation |
+| 13 | `PG-020` | [scripts/docs/screenshots/seed.mjs:165](https://github.com/Attraccess/Attraccess/blob/a5eccf1d4ec3c259720841c77e9a8f1c739c7de1/scripts/docs/screenshots/seed.mjs#L165) | pg#default.Client.query may run after the instance was ended |
+| 14 | `PG-020` | [scripts/docs/screenshots/seed.mjs:255](https://github.com/Attraccess/Attraccess/blob/a5eccf1d4ec3c259720841c77e9a8f1c739c7de1/scripts/docs/screenshots/seed.mjs#L255) | pg#default.Client.query may run after the instance was ended |
+| 15 | `PG-020` | [scripts/docs/screenshots/seed.mjs:308](https://github.com/Attraccess/Attraccess/blob/a5eccf1d4ec3c259720841c77e9a8f1c739c7de1/scripts/docs/screenshots/seed.mjs#L308) | pg#default.Client.query may run after the instance was ended |
+| 16 | `PG-020` | [scripts/docs/screenshots/seed.mjs:315](https://github.com/Attraccess/Attraccess/blob/a5eccf1d4ec3c259720841c77e9a8f1c739c7de1/scripts/docs/screenshots/seed.mjs#L315) | pg#default.Client.query may run after the instance was ended |
+| 17 | `PG-020` | [scripts/docs/screenshots/seed.mjs:320](https://github.com/Attraccess/Attraccess/blob/a5eccf1d4ec3c259720841c77e9a8f1c739c7de1/scripts/docs/screenshots/seed.mjs#L320) | pg#default.Client.query may run after the instance was ended |
+| 18 | `PG-020` | [scripts/docs/screenshots/seed.mjs:504](https://github.com/Attraccess/Attraccess/blob/a5eccf1d4ec3c259720841c77e9a8f1c739c7de1/scripts/docs/screenshots/seed.mjs#L504) | pg#default.Client.query may run after the instance was ended |
+| 19 | `PG-020` | [scripts/docs/screenshots/seed.mjs:510](https://github.com/Attraccess/Attraccess/blob/a5eccf1d4ec3c259720841c77e9a8f1c739c7de1/scripts/docs/screenshots/seed.mjs#L510) | pg#default.Client.query may run after the instance was ended |
+| 20 | `PG-020` | [scripts/docs/screenshots/seed.mjs:516](https://github.com/Attraccess/Attraccess/blob/a5eccf1d4ec3c259720841c77e9a8f1c739c7de1/scripts/docs/screenshots/seed.mjs#L516) | pg#default.Client.query may run after the instance was ended |
 
 </details>
 
@@ -85,7 +70,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 | Library | Installed | Failed | Passed | Open | Not applicable |
 |---|---|---:|---:|---:|---:|
-| `pg` | 8.23.1 | 2 | 68 | 18 | 14 |
+| `pg` | 8.23.1 | 0 | 68 | 20 | 14 |
 | `vitest` | 5.1.2 | 0 | 52 | 0 | 0 |
 | `@testing-library/react` | 16.3.3 | 0 | 10 | 0 | 3 |
 | `react` | 19.3.1 | 0 | 9 | 0 | 0 |
@@ -118,7 +103,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `rxjs` | 7.8.2 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 4.3.5 | 0 | 0 | 0 | 0 |
 | `zod` | 4.6.7 | 0 | 0 | 0 | 0 |
-| **Total** | | **2** | **161** | **18** | **18** |
+| **Total** | | **0** | **161** | **20** | **18** |
 
 <details>
 <summary>Results by rule (49 rules)</summary>
@@ -135,7 +120,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`PG-001`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L673-L675) | 0 | 12 | 0 | 0 |
 | [`PG-003`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/package.json#L72-L74) | 0 | 1 | 0 | 0 |
 | [`PG-004`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 10 | 2 | 0 |
-| [`PG-006`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 2 | 10 | 0 | 0 |
+| [`PG-006`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 10 | 2 | 0 |
 | [`PG-008`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/query.js#L152-L155) | 0 | 0 | 2 | 10 |
 | [`PG-009`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 12 | 0 | 0 |
 | [`PG-010`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/query.js#L160-L162) | 0 | 10 | 2 | 0 |
@@ -193,7 +178,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Attraccess/Attraccess.git

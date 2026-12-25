@@ -1,13 +1,13 @@
 # pandarudra/true-mail
 
-The scan reported 1 warning. Nobody has reviewed the warning yet.
+The scan reported 1 warning. The review confirmed it.
 
 | | |
 |---|---|
 | Project | [pandarudra/true-mail](https://github.com/pandarudra/true-mail) |
 | Commit | [`851ca6f`](https://github.com/pandarudra/true-mail/tree/851ca6fdb9eb0d83a634ca5a343845621ed15732) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 266 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -35,7 +35,7 @@ Every check is listed in [pandarudra__true-mail.csv](pandarudra__true-mail.csv).
 | Rule | `PRISMA-011` ([source](https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/src/runtime/utils/validatePrismaClientOptions.ts#L239-L266)) |
 | Severity | Warning, because this version of the library was not reviewed for the rule |
 | Library | `@prisma/client` 7.10.0 |
-| Review | Not reviewed |
+| Review | Confirmed by reading the code |
 
 **Problem.** new PrismaClient() requires exactly one of adapter or accelerateUrl; providing neither or both throws.
 
@@ -57,7 +57,8 @@ The following table groups the open checks by the reason that Code Assist record
 | An export or result cannot be read | 77 | Another function builds it. |
 | The call cannot be followed | 73 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
 | The rendered output cannot be read | 25 | It comes from other components or from a condition. |
-| A value cannot be read with certainty | 22 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 16 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 6 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | **Total** | **197** | |
 
 <details>
@@ -66,8 +67,8 @@ The following table groups the open checks by the reason that Code Assist record
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
 | 1 | `BETTER-AUTH-004` | [web/lib/auth.ts:5](https://github.com/pandarudra/true-mail/blob/851ca6fdb9eb0d83a634ca5a343845621ed15732/web/lib/auth.ts#L5) | Cannot verify better-auth#betterAuth secret |
-| 2 | `EXPRESS-007` | [mcp/src/index.ts:20](https://github.com/pandarudra/true-mail/blob/851ca6fdb9eb0d83a634ca5a343845621ed15732/mcp/src/index.ts#L20) | Unresolved argument of express#default |
-| 3 | `EXPRESS-007` | [mcp/src/index.ts:25](https://github.com/pandarudra/true-mail/blob/851ca6fdb9eb0d83a634ca5a343845621ed15732/mcp/src/index.ts#L25) | Unresolved argument of express#default |
+| 2 | `EXPRESS-007` | [mcp/src/index.ts:20](https://github.com/pandarudra/true-mail/blob/851ca6fdb9eb0d83a634ca5a343845621ed15732/mcp/src/index.ts#L20) | A condition decides whether express#default runs |
+| 3 | `EXPRESS-007` | [mcp/src/index.ts:25](https://github.com/pandarudra/true-mail/blob/851ca6fdb9eb0d83a634ca5a343845621ed15732/mcp/src/index.ts#L25) | A condition decides whether express#default runs |
 | 4 | `NEXT-FETCH-001` | [web/app/(app)/ai/page.tsx:1](https://github.com/pandarudra/true-mail/blob/851ca6fdb9eb0d83a634ca5a343845621ed15732/web/app/%28app%29/ai/page.tsx#L1) | Unresolved nested view calls |
 | 5 | `NEXT-FETCH-001` | [web/app/(app)/cal/page.tsx:1](https://github.com/pandarudra/true-mail/blob/851ca6fdb9eb0d83a634ca5a343845621ed15732/web/app/%28app%29/cal/page.tsx#L1) | Unresolved nested view calls |
 | 6 | `NEXT-FETCH-001` | [web/app/(app)/compose/page.tsx:1](https://github.com/pandarudra/true-mail/blob/851ca6fdb9eb0d83a634ca5a343845621ed15732/web/app/%28app%29/compose/page.tsx#L1) | Unresolved nested view calls |
@@ -243,22 +244,22 @@ The following table groups the open checks by the reason that Code Assist record
 | 176 | `NEXT-RSC-001` | [web/app/(app)/tasks/page.tsx:1](https://github.com/pandarudra/true-mail/blob/851ca6fdb9eb0d83a634ca5a343845621ed15732/web/app/%28app%29/tasks/page.tsx#L1) | Unresolved nested view calls |
 | 177 | `NEXT-RSC-001` | [web/app/page.tsx:1](https://github.com/pandarudra/true-mail/blob/851ca6fdb9eb0d83a634ca5a343845621ed15732/web/app/page.tsx#L1) | Unresolved nested view calls |
 | 178 | `NEXT-SCRIPT-001` | [web/app/(app)/compose/page.tsx:1](https://github.com/pandarudra/true-mail/blob/851ca6fdb9eb0d83a634ca5a343845621ed15732/web/app/%28app%29/compose/page.tsx#L1) | Unsupported view flow |
-| 179 | `PG-001` | [web/scripts/cleanup-orphaned-webhooks.mjs:44](https://github.com/pandarudra/true-mail/blob/851ca6fdb9eb0d83a634ca5a343845621ed15732/web/scripts/cleanup-orphaned-webhooks.mjs#L44) | Unresolved argument of pg#Client |
-| 180 | `PG-004` | [web/scripts/cleanup-orphaned-webhooks.mjs:44](https://github.com/pandarudra/true-mail/blob/851ca6fdb9eb0d83a634ca5a343845621ed15732/web/scripts/cleanup-orphaned-webhooks.mjs#L44) | Unresolved argument of pg#Client |
-| 181 | `PG-006` | [web/scripts/cleanup-orphaned-webhooks.mjs:44](https://github.com/pandarudra/true-mail/blob/851ca6fdb9eb0d83a634ca5a343845621ed15732/web/scripts/cleanup-orphaned-webhooks.mjs#L44) | Unresolved argument of pg#Client |
-| 182 | `PG-008` | [web/scripts/cleanup-orphaned-webhooks.mjs:44](https://github.com/pandarudra/true-mail/blob/851ca6fdb9eb0d83a634ca5a343845621ed15732/web/scripts/cleanup-orphaned-webhooks.mjs#L44) | Cannot verify pg#Client text |
-| 183 | `PG-010` | [web/scripts/cleanup-orphaned-webhooks.mjs:44](https://github.com/pandarudra/true-mail/blob/851ca6fdb9eb0d83a634ca5a343845621ed15732/web/scripts/cleanup-orphaned-webhooks.mjs#L44) | Unresolved argument of pg#Client |
+| 179 | `PG-001` | [web/scripts/cleanup-orphaned-webhooks.mjs:44](https://github.com/pandarudra/true-mail/blob/851ca6fdb9eb0d83a634ca5a343845621ed15732/web/scripts/cleanup-orphaned-webhooks.mjs#L44) | A condition decides whether pg#Client runs |
+| 180 | `PG-004` | [web/scripts/cleanup-orphaned-webhooks.mjs:44](https://github.com/pandarudra/true-mail/blob/851ca6fdb9eb0d83a634ca5a343845621ed15732/web/scripts/cleanup-orphaned-webhooks.mjs#L44) | A condition decides whether pg#Client runs |
+| 181 | `PG-006` | [web/scripts/cleanup-orphaned-webhooks.mjs:44](https://github.com/pandarudra/true-mail/blob/851ca6fdb9eb0d83a634ca5a343845621ed15732/web/scripts/cleanup-orphaned-webhooks.mjs#L44) | A condition decides whether pg#Client runs |
+| 182 | `PG-008` | [web/scripts/cleanup-orphaned-webhooks.mjs:44](https://github.com/pandarudra/true-mail/blob/851ca6fdb9eb0d83a634ca5a343845621ed15732/web/scripts/cleanup-orphaned-webhooks.mjs#L44) | A condition decides whether pg#Client runs |
+| 183 | `PG-010` | [web/scripts/cleanup-orphaned-webhooks.mjs:44](https://github.com/pandarudra/true-mail/blob/851ca6fdb9eb0d83a634ca5a343845621ed15732/web/scripts/cleanup-orphaned-webhooks.mjs#L44) | A condition decides whether pg#Client runs |
 | 184 | `PG-011` | [web/scripts/cleanup-orphaned-webhooks.mjs:21](https://github.com/pandarudra/true-mail/blob/851ca6fdb9eb0d83a634ca5a343845621ed15732/web/scripts/cleanup-orphaned-webhooks.mjs#L21) | Cannot verify pg#Client sslnegotiation |
-| 185 | `PRISMA-001` | [web/app/api/tasks/\[id\]/route.ts:95](https://github.com/pandarudra/true-mail/blob/851ca6fdb9eb0d83a634ca5a343845621ed15732/web/app/api/tasks/%5Bid%5D/route.ts#L95) | Unresolved argument of @prisma/client#PrismaClient |
-| 186 | `PRISMA-011` | [web/lib/db.ts:12](https://github.com/pandarudra/true-mail/blob/851ca6fdb9eb0d83a634ca5a343845621ed15732/web/lib/db.ts#L12) | Unresolved argument of @prisma/client#PrismaClient |
-| 187 | `PRISMA-012` | [web/lib/db.ts:12](https://github.com/pandarudra/true-mail/blob/851ca6fdb9eb0d83a634ca5a343845621ed15732/web/lib/db.ts#L12) | Cannot verify @prisma/client#PrismaClient datasourceUrl, datasources |
-| 188 | `PRISMA-015` | [web/lib/db.ts:12](https://github.com/pandarudra/true-mail/blob/851ca6fdb9eb0d83a634ca5a343845621ed15732/web/lib/db.ts#L12) | Cannot verify @prisma/client#PrismaClient errorFormat, adapter, accelerateUrl, log, transactionOptions, omit, comments, queryPlanCacheMaxSize, __internal |
-| 189 | `PRISMA-016` | [web/lib/db.ts:12](https://github.com/pandarudra/true-mail/blob/851ca6fdb9eb0d83a634ca5a343845621ed15732/web/lib/db.ts#L12) | Cannot verify @prisma/client#PrismaClient comments |
-| 190 | `PRISMA-017` | [web/lib/db.ts:12](https://github.com/pandarudra/true-mail/blob/851ca6fdb9eb0d83a634ca5a343845621ed15732/web/lib/db.ts#L12) | Cannot verify @prisma/client#PrismaClient queryPlanCacheMaxSize |
-| 191 | `PRISMA-018` | [web/lib/db.ts:12](https://github.com/pandarudra/true-mail/blob/851ca6fdb9eb0d83a634ca5a343845621ed15732/web/lib/db.ts#L12) | Cannot verify @prisma/client#PrismaClient accelerateUrl |
-| 192 | `PRISMA-019` | [web/lib/db.ts:12](https://github.com/pandarudra/true-mail/blob/851ca6fdb9eb0d83a634ca5a343845621ed15732/web/lib/db.ts#L12) | Cannot verify @prisma/client#PrismaClient omit |
+| 185 | `PRISMA-001` | [web/app/api/tasks/\[id\]/route.ts:95](https://github.com/pandarudra/true-mail/blob/851ca6fdb9eb0d83a634ca5a343845621ed15732/web/app/api/tasks/%5Bid%5D/route.ts#L95) | A condition decides whether @prisma/client#PrismaClient runs |
+| 186 | `PRISMA-011` | [web/lib/db.ts:12](https://github.com/pandarudra/true-mail/blob/851ca6fdb9eb0d83a634ca5a343845621ed15732/web/lib/db.ts#L12) | A condition decides whether @prisma/client#PrismaClient runs |
+| 187 | `PRISMA-012` | [web/lib/db.ts:12](https://github.com/pandarudra/true-mail/blob/851ca6fdb9eb0d83a634ca5a343845621ed15732/web/lib/db.ts#L12) | A condition decides whether @prisma/client#PrismaClient runs |
+| 188 | `PRISMA-015` | [web/lib/db.ts:12](https://github.com/pandarudra/true-mail/blob/851ca6fdb9eb0d83a634ca5a343845621ed15732/web/lib/db.ts#L12) | A condition decides whether @prisma/client#PrismaClient runs |
+| 189 | `PRISMA-016` | [web/lib/db.ts:12](https://github.com/pandarudra/true-mail/blob/851ca6fdb9eb0d83a634ca5a343845621ed15732/web/lib/db.ts#L12) | A condition decides whether @prisma/client#PrismaClient runs |
+| 190 | `PRISMA-017` | [web/lib/db.ts:12](https://github.com/pandarudra/true-mail/blob/851ca6fdb9eb0d83a634ca5a343845621ed15732/web/lib/db.ts#L12) | A condition decides whether @prisma/client#PrismaClient runs |
+| 191 | `PRISMA-018` | [web/lib/db.ts:12](https://github.com/pandarudra/true-mail/blob/851ca6fdb9eb0d83a634ca5a343845621ed15732/web/lib/db.ts#L12) | A condition decides whether @prisma/client#PrismaClient runs |
+| 192 | `PRISMA-019` | [web/lib/db.ts:12](https://github.com/pandarudra/true-mail/blob/851ca6fdb9eb0d83a634ca5a343845621ed15732/web/lib/db.ts#L12) | A condition decides whether @prisma/client#PrismaClient runs |
 | 193 | `RESEND-004` | [web/app/api/oauth/resend/callback/route.ts:60](https://github.com/pandarudra/true-mail/blob/851ca6fdb9eb0d83a634ca5a343845621ed15732/web/app/api/oauth/resend/callback/route.ts#L60) | Unresolved argument of resend#Resend |
-| 194 | `RESEND-004` | [web/app/api/oauth/resend/callback/route.ts:79](https://github.com/pandarudra/true-mail/blob/851ca6fdb9eb0d83a634ca5a343845621ed15732/web/app/api/oauth/resend/callback/route.ts#L79) | Unresolved argument of resend#Resend |
+| 194 | `RESEND-004` | [web/app/api/oauth/resend/callback/route.ts:79](https://github.com/pandarudra/true-mail/blob/851ca6fdb9eb0d83a634ca5a343845621ed15732/web/app/api/oauth/resend/callback/route.ts#L79) | A condition decides whether resend#Resend runs |
 | 195 | `RESEND-004` | [web/lib/resend-client.ts:38](https://github.com/pandarudra/true-mail/blob/851ca6fdb9eb0d83a634ca5a343845621ed15732/web/lib/resend-client.ts#L38) | Unresolved argument of resend#Resend |
 | 196 | `RESEND-004` | [web/lib/resend-client.ts:46](https://github.com/pandarudra/true-mail/blob/851ca6fdb9eb0d83a634ca5a343845621ed15732/web/lib/resend-client.ts#L46) | Unresolved argument of resend#Resend |
 | 197 | `RESEND-004` | [web/scripts/cleanup-orphaned-webhooks.mjs:58](https://github.com/pandarudra/true-mail/blob/851ca6fdb9eb0d83a634ca5a343845621ed15732/web/scripts/cleanup-orphaned-webhooks.mjs#L58) | Unresolved argument of resend#Resend |
@@ -373,7 +374,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/pandarudra/true-mail.git

@@ -1,13 +1,13 @@
 # Scrumrot/formationjs
 
-The scan reported 50 warnings. Nobody has reviewed the warnings yet.
+The scan reported 49 warnings. The review confirmed all of them.
 
 | | |
 |---|---|
 | Project | [Scrumrot/formationjs](https://github.com/Scrumrot/formationjs), "A CLI form code generator: pick your stack, hand it schemas, get components." |
 | Commit | [`36eaf76`](https://github.com/Scrumrot/formationjs/tree/36eaf7608ab1c48d9a21839a6325488a3120a399) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 2,178 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -16,9 +16,9 @@ Code Assist made 5,866 checks. A check is one rule applied to one place in the c
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 50 | Code Assist found that the code breaks the rule |
+| Failed | 49 | Code Assist found that the code breaks the rule |
 | Passed | 5,083 | The code follows the rule |
-| Open | 162 | The source does not show enough to decide, so nothing is reported |
+| Open | 163 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 571 | The rule does not concern this place or the installed version |
 | **Total** | **5,866** | |
 
@@ -35,7 +35,7 @@ Every check is listed in [Scrumrot__formationjs.csv.gz](Scrumrot__formationjs.cs
 | Rule | `TQ-FORM-014` ([source](https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/docs/framework/react/guides/reactivity.md#L31-L31)) |
 | Severity | Warning |
 | Library | `@tanstack/react-form` 1.33.6 |
-| Review | Not reviewed |
+| Review | Confirmed by a script: 48, Confirmed by reading the code: 1 |
 
 **Problem.** useStore is a deprecated alias re-exported from @tanstack/react-store; the React guide tells you to replace it with useSelector.
 
@@ -96,32 +96,18 @@ Every check is listed in [Scrumrot__formationjs.csv.gz](Scrumrot__formationjs.cs
 
 </details>
 
-### 2. Warning: `PG-006`, 1 place
-
-| | |
-|---|---|
-| Rule | `PG-006` ([source](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698)) |
-| Severity | Warning |
-| Library | `pg` 8.23.1 |
-| Review | Not reviewed |
-
-**Problem.** Query text is sent verbatim, so interpolating runtime values into it bypasses parameter binding.
-
-**Fix.** Use parameters instead: client.query('SELECT * FROM t WHERE id = $1', [id]) or a { text, values } config object.
-
-**Locations.** Withheld, because this kind of warning can point to a security weakness. It does not prove one.
-
 ## Open checks
 
 The following table groups the open checks by the reason that Code Assist recorded. We did not test these reasons by hand.
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 162 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| **Total** | **162** | |
+| A value cannot be read with certainty | 106 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 57 | It is added in a way that the source does not show completely. |
+| **Total** | **163** | |
 
 <details>
-<summary>All 162 open checks</summary>
+<summary>All 163 open checks</summary>
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
@@ -139,7 +125,7 @@ The following table groups the open checks by the reason that Code Assist record
 | 12 | `EXPRESS-005` | [examples/golden-api/src/express/app.ts:585](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-api/src/express/app.ts#L585) | Unresolved condition argument of express#default |
 | 13 | `EXPRESS-005` | [examples/golden-api/src/routes.test.ts:138](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-api/src/routes.test.ts#L138) | Unresolved condition argument of express#default |
 | 14 | `EXPRESS-005` | [examples/golden-app-express/src/app.ts:373](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app-express/src/app.ts#L373) | Unresolved condition argument of express#default |
-| 15 | `EXPRESS-015` | [examples/golden-api/followed/express/src/messages/routes.ts:534](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-api/followed/express/src/messages/routes.ts#L534) | Unresolved argument of express#Router |
+| 15 | `EXPRESS-015` | [examples/golden-api/followed/express/src/messages/routes.ts:534](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-api/followed/express/src/messages/routes.ts#L534) | A condition decides whether express#Router runs |
 | 16 | `EXPRESS-015` | [examples/golden-api/followed/express/src/messages/routes.ts:558](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-api/followed/express/src/messages/routes.ts#L558) | Unresolved argument of express#Router |
 | 17 | `EXPRESS-015` | [examples/golden-api/followed/express/src/threads/routes.ts:561](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-api/followed/express/src/threads/routes.ts#L561) | Unresolved argument of express#Router |
 | 18 | `EXPRESS-015` | [examples/golden-api/src/express/books/routes.ts:509](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-api/src/express/books/routes.ts#L509) | Unresolved argument of express#Router |
@@ -164,129 +150,130 @@ The following table groups the open checks by the reason that Code Assist record
 | 37 | `JOSE-011` | [examples/golden-app-fullstack-oidc/test/auth.test.ts:71](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app-fullstack-oidc/test/auth.test.ts#L71) | Unresolved argument of jose#SignJWT |
 | 38 | `JOSE-011` | [examples/golden-app-oidc/test/auth.test.ts:71](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app-oidc/test/auth.test.ts#L71) | Unresolved argument of jose#SignJWT |
 | 39 | `JOSE-011` | [showcase/bellpull/test/auth.test.ts:71](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/showcase/bellpull/test/auth.test.ts#L71) | Unresolved argument of jose#SignJWT |
-| 40 | `PG-002` | [examples/golden-app-express/src/database.ts:518](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app-express/src/database.ts#L518) | Unresolved argument of pg#Pool |
-| 41 | `PG-002` | [examples/golden-app-fastify/src/database.ts:518](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app-fastify/src/database.ts#L518) | Unresolved argument of pg#Pool |
-| 42 | `PG-002` | [examples/golden-app-fullstack-client-certificate/src/database.ts:518](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app-fullstack-client-certificate/src/database.ts#L518) | Unresolved argument of pg#Pool |
-| 43 | `PG-002` | [examples/golden-app-fullstack-oidc/src/database.ts:518](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app-fullstack-oidc/src/database.ts#L518) | Unresolved argument of pg#Pool |
-| 44 | `PG-002` | [examples/golden-app-fullstack/src/database.ts:518](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app-fullstack/src/database.ts#L518) | Unresolved argument of pg#Pool |
-| 45 | `PG-002` | [examples/golden-app-oidc/src/database.ts:518](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app-oidc/src/database.ts#L518) | Unresolved argument of pg#Pool |
-| 46 | `PG-002` | [examples/golden-app/src/database.ts:518](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app/src/database.ts#L518) | Unresolved argument of pg#Pool |
-| 47 | `PG-002` | [showcase/bellpull/src/database.ts:518](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/showcase/bellpull/src/database.ts#L518) | Unresolved argument of pg#Pool |
+| 40 | `PG-002` | [examples/golden-app-express/src/database.ts:518](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app-express/src/database.ts#L518) | A condition decides whether pg#Pool runs |
+| 41 | `PG-002` | [examples/golden-app-fastify/src/database.ts:518](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app-fastify/src/database.ts#L518) | A condition decides whether pg#Pool runs |
+| 42 | `PG-002` | [examples/golden-app-fullstack-client-certificate/src/database.ts:518](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app-fullstack-client-certificate/src/database.ts#L518) | A condition decides whether pg#Pool runs |
+| 43 | `PG-002` | [examples/golden-app-fullstack-oidc/src/database.ts:518](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app-fullstack-oidc/src/database.ts#L518) | A condition decides whether pg#Pool runs |
+| 44 | `PG-002` | [examples/golden-app-fullstack/src/database.ts:518](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app-fullstack/src/database.ts#L518) | A condition decides whether pg#Pool runs |
+| 45 | `PG-002` | [examples/golden-app-oidc/src/database.ts:518](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app-oidc/src/database.ts#L518) | A condition decides whether pg#Pool runs |
+| 46 | `PG-002` | [examples/golden-app/src/database.ts:518](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app/src/database.ts#L518) | A condition decides whether pg#Pool runs |
+| 47 | `PG-002` | [showcase/bellpull/src/database.ts:518](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/showcase/bellpull/src/database.ts#L518) | A condition decides whether pg#Pool runs |
 | 48 | `PG-004` | [examples/golden-rust/spec/serving.ts:177](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-rust/spec/serving.ts#L177) | Unresolved condition argument of pg#Client |
-| 49 | `PG-005` | [examples/golden-app-express/src/database.ts:518](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app-express/src/database.ts#L518) | Unresolved argument of pg#Pool |
-| 50 | `PG-005` | [examples/golden-app-fastify/src/database.ts:518](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app-fastify/src/database.ts#L518) | Unresolved argument of pg#Pool |
-| 51 | `PG-005` | [examples/golden-app-fullstack-client-certificate/src/database.ts:518](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app-fullstack-client-certificate/src/database.ts#L518) | Unresolved argument of pg#Pool |
-| 52 | `PG-005` | [examples/golden-app-fullstack-oidc/src/database.ts:518](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app-fullstack-oidc/src/database.ts#L518) | Unresolved argument of pg#Pool |
-| 53 | `PG-005` | [examples/golden-app-fullstack/src/database.ts:518](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app-fullstack/src/database.ts#L518) | Unresolved argument of pg#Pool |
-| 54 | `PG-005` | [examples/golden-app-oidc/src/database.ts:518](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app-oidc/src/database.ts#L518) | Unresolved argument of pg#Pool |
-| 55 | `PG-005` | [examples/golden-app/src/database.ts:518](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app/src/database.ts#L518) | Unresolved argument of pg#Pool |
-| 56 | `PG-005` | [showcase/bellpull/src/database.ts:518](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/showcase/bellpull/src/database.ts#L518) | Unresolved argument of pg#Pool |
+| 49 | `PG-005` | [examples/golden-app-express/src/database.ts:518](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app-express/src/database.ts#L518) | A condition decides whether pg#Pool runs |
+| 50 | `PG-005` | [examples/golden-app-fastify/src/database.ts:518](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app-fastify/src/database.ts#L518) | A condition decides whether pg#Pool runs |
+| 51 | `PG-005` | [examples/golden-app-fullstack-client-certificate/src/database.ts:518](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app-fullstack-client-certificate/src/database.ts#L518) | A condition decides whether pg#Pool runs |
+| 52 | `PG-005` | [examples/golden-app-fullstack-oidc/src/database.ts:518](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app-fullstack-oidc/src/database.ts#L518) | A condition decides whether pg#Pool runs |
+| 53 | `PG-005` | [examples/golden-app-fullstack/src/database.ts:518](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app-fullstack/src/database.ts#L518) | A condition decides whether pg#Pool runs |
+| 54 | `PG-005` | [examples/golden-app-oidc/src/database.ts:518](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app-oidc/src/database.ts#L518) | A condition decides whether pg#Pool runs |
+| 55 | `PG-005` | [examples/golden-app/src/database.ts:518](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app/src/database.ts#L518) | A condition decides whether pg#Pool runs |
+| 56 | `PG-005` | [showcase/bellpull/src/database.ts:518](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/showcase/bellpull/src/database.ts#L518) | A condition decides whether pg#Pool runs |
 | 57 | `PG-006` | [examples/golden-api/src/examples.test.ts:94](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-api/src/examples.test.ts#L94) | Unresolved argument of pg#Pool |
 | 58 | `PG-006` | [examples/golden-api/src/followed.test.ts:822](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-api/src/followed.test.ts#L822) | Unresolved argument of pg#Pool |
-| 59 | `PG-006` | [examples/golden-app-express/src/database.ts:518](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app-express/src/database.ts#L518) | Unresolved argument of pg#Pool |
-| 60 | `PG-006` | [examples/golden-app-fastify/src/database.ts:518](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app-fastify/src/database.ts#L518) | Unresolved argument of pg#Pool |
-| 61 | `PG-006` | [examples/golden-app-fullstack-client-certificate/src/database.ts:518](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app-fullstack-client-certificate/src/database.ts#L518) | Unresolved argument of pg#Pool |
-| 62 | `PG-006` | [examples/golden-app-fullstack-oidc/src/database.ts:518](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app-fullstack-oidc/src/database.ts#L518) | Unresolved argument of pg#Pool |
-| 63 | `PG-006` | [examples/golden-app-fullstack/src/database.ts:518](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app-fullstack/src/database.ts#L518) | Unresolved argument of pg#Pool |
-| 64 | `PG-006` | [examples/golden-app-oidc/src/database.ts:518](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app-oidc/src/database.ts#L518) | Unresolved argument of pg#Pool |
-| 65 | `PG-006` | [examples/golden-app/src/database.ts:518](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app/src/database.ts#L518) | Unresolved argument of pg#Pool |
-| 66 | `PG-006` | [showcase/bellpull/src/database.ts:518](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/showcase/bellpull/src/database.ts#L518) | Unresolved argument of pg#Pool |
-| 67 | `PG-008` | [examples/golden-api/src/examples.test.ts:94](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-api/src/examples.test.ts#L94) | Cannot verify pg#Pool text |
-| 68 | `PG-008` | [examples/golden-api/src/followed.test.ts:822](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-api/src/followed.test.ts#L822) | Cannot verify pg#Pool text |
-| 69 | `PG-008` | [examples/golden-app-express/src/database.ts:518](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app-express/src/database.ts#L518) | Cannot verify pg#Pool text |
-| 70 | `PG-008` | [examples/golden-app-fastify/src/database.ts:518](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app-fastify/src/database.ts#L518) | Cannot verify pg#Pool text |
-| 71 | `PG-008` | [examples/golden-app-fullstack-client-certificate/src/database.ts:518](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app-fullstack-client-certificate/src/database.ts#L518) | Cannot verify pg#Pool text |
-| 72 | `PG-008` | [examples/golden-app-fullstack-oidc/src/database.ts:518](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app-fullstack-oidc/src/database.ts#L518) | Cannot verify pg#Pool text |
-| 73 | `PG-008` | [examples/golden-app-fullstack/src/database.ts:518](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app-fullstack/src/database.ts#L518) | Cannot verify pg#Pool text |
-| 74 | `PG-008` | [examples/golden-app-oidc/src/database.ts:518](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app-oidc/src/database.ts#L518) | Cannot verify pg#Pool text |
-| 75 | `PG-008` | [examples/golden-app/src/database.ts:518](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app/src/database.ts#L518) | Cannot verify pg#Pool text |
-| 76 | `PG-008` | [examples/golden-rust/spec/serving.ts:177](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-rust/spec/serving.ts#L177) | Cannot verify pg#Client text |
-| 77 | `PG-008` | [showcase/bellpull/src/database.ts:518](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/showcase/bellpull/src/database.ts#L518) | Cannot verify pg#Pool text |
-| 78 | `PG-010` | [examples/golden-api/src/examples.test.ts:94](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-api/src/examples.test.ts#L94) | Unresolved condition argument of pg#Pool |
-| 79 | `PG-010` | [examples/golden-api/src/followed.test.ts:822](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-api/src/followed.test.ts#L822) | Unresolved condition argument of pg#Pool |
-| 80 | `PG-010` | [examples/golden-app-express/src/database.ts:518](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app-express/src/database.ts#L518) | Unresolved argument of pg#Pool |
-| 81 | `PG-010` | [examples/golden-app-fastify/src/database.ts:518](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app-fastify/src/database.ts#L518) | Unresolved argument of pg#Pool |
-| 82 | `PG-010` | [examples/golden-app-fullstack-client-certificate/src/database.ts:518](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app-fullstack-client-certificate/src/database.ts#L518) | Unresolved argument of pg#Pool |
-| 83 | `PG-010` | [examples/golden-app-fullstack-oidc/src/database.ts:518](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app-fullstack-oidc/src/database.ts#L518) | Unresolved argument of pg#Pool |
-| 84 | `PG-010` | [examples/golden-app-fullstack/src/database.ts:518](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app-fullstack/src/database.ts#L518) | Unresolved argument of pg#Pool |
-| 85 | `PG-010` | [examples/golden-app-oidc/src/database.ts:518](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app-oidc/src/database.ts#L518) | Unresolved argument of pg#Pool |
-| 86 | `PG-010` | [examples/golden-app/src/database.ts:518](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app/src/database.ts#L518) | Unresolved argument of pg#Pool |
-| 87 | `PG-010` | [examples/golden-rust/spec/serving.ts:177](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-rust/spec/serving.ts#L177) | Unresolved condition argument of pg#Client |
-| 88 | `PG-010` | [showcase/bellpull/src/database.ts:518](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/showcase/bellpull/src/database.ts#L518) | Unresolved argument of pg#Pool |
-| 89 | `PG-011` | [examples/golden-app-express/src/database.ts:117](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app-express/src/database.ts#L117) | Cannot verify pg#Client sslnegotiation |
-| 90 | `PG-011` | [examples/golden-app-express/src/database.ts:320](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app-express/src/database.ts#L320) | Cannot verify pg#Client sslnegotiation |
-| 91 | `PG-011` | [examples/golden-app-fastify/src/database.ts:117](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app-fastify/src/database.ts#L117) | Cannot verify pg#Client sslnegotiation |
-| 92 | `PG-011` | [examples/golden-app-fastify/src/database.ts:320](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app-fastify/src/database.ts#L320) | Cannot verify pg#Client sslnegotiation |
-| 93 | `PG-011` | [examples/golden-app-fullstack-client-certificate/src/database.ts:117](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app-fullstack-client-certificate/src/database.ts#L117) | Cannot verify pg#Client sslnegotiation |
-| 94 | `PG-011` | [examples/golden-app-fullstack-client-certificate/src/database.ts:320](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app-fullstack-client-certificate/src/database.ts#L320) | Cannot verify pg#Client sslnegotiation |
-| 95 | `PG-011` | [examples/golden-app-fullstack-oidc/src/database.ts:117](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app-fullstack-oidc/src/database.ts#L117) | Cannot verify pg#Client sslnegotiation |
-| 96 | `PG-011` | [examples/golden-app-fullstack-oidc/src/database.ts:320](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app-fullstack-oidc/src/database.ts#L320) | Cannot verify pg#Client sslnegotiation |
-| 97 | `PG-011` | [examples/golden-app-fullstack/src/database.ts:117](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app-fullstack/src/database.ts#L117) | Cannot verify pg#Client sslnegotiation |
-| 98 | `PG-011` | [examples/golden-app-fullstack/src/database.ts:320](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app-fullstack/src/database.ts#L320) | Cannot verify pg#Client sslnegotiation |
-| 99 | `PG-011` | [examples/golden-app-oidc/src/database.ts:117](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app-oidc/src/database.ts#L117) | Cannot verify pg#Client sslnegotiation |
-| 100 | `PG-011` | [examples/golden-app-oidc/src/database.ts:320](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app-oidc/src/database.ts#L320) | Cannot verify pg#Client sslnegotiation |
-| 101 | `PG-011` | [examples/golden-app/src/database.ts:117](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app/src/database.ts#L117) | Cannot verify pg#Client sslnegotiation |
-| 102 | `PG-011` | [examples/golden-app/src/database.ts:320](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app/src/database.ts#L320) | Cannot verify pg#Client sslnegotiation |
-| 103 | `PG-011` | [examples/golden-rust/spec/serving.ts:172](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-rust/spec/serving.ts#L172) | Cannot verify pg#Client sslnegotiation |
-| 104 | `PG-011` | [showcase/bellpull/src/database.ts:117](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/showcase/bellpull/src/database.ts#L117) | Cannot verify pg#Client sslnegotiation |
-| 105 | `PG-011` | [showcase/bellpull/src/database.ts:320](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/showcase/bellpull/src/database.ts#L320) | Cannot verify pg#Client sslnegotiation |
-| 106 | `PG-014` | [examples/golden-app-express/src/database.ts:117](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app-express/src/database.ts#L117) | Cannot verify pg#Client ssl |
-| 107 | `PG-014` | [examples/golden-app-express/src/database.ts:320](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app-express/src/database.ts#L320) | Cannot verify pg#Client ssl |
-| 108 | `PG-014` | [examples/golden-app-fastify/src/database.ts:117](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app-fastify/src/database.ts#L117) | Cannot verify pg#Client ssl |
-| 109 | `PG-014` | [examples/golden-app-fastify/src/database.ts:320](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app-fastify/src/database.ts#L320) | Cannot verify pg#Client ssl |
-| 110 | `PG-014` | [examples/golden-app-fullstack-client-certificate/src/database.ts:117](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app-fullstack-client-certificate/src/database.ts#L117) | Cannot verify pg#Client ssl |
-| 111 | `PG-014` | [examples/golden-app-fullstack-client-certificate/src/database.ts:320](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app-fullstack-client-certificate/src/database.ts#L320) | Cannot verify pg#Client ssl |
-| 112 | `PG-014` | [examples/golden-app-fullstack-oidc/src/database.ts:117](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app-fullstack-oidc/src/database.ts#L117) | Cannot verify pg#Client ssl |
-| 113 | `PG-014` | [examples/golden-app-fullstack-oidc/src/database.ts:320](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app-fullstack-oidc/src/database.ts#L320) | Cannot verify pg#Client ssl |
-| 114 | `PG-014` | [examples/golden-app-fullstack/src/database.ts:117](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app-fullstack/src/database.ts#L117) | Cannot verify pg#Client ssl |
-| 115 | `PG-014` | [examples/golden-app-fullstack/src/database.ts:320](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app-fullstack/src/database.ts#L320) | Cannot verify pg#Client ssl |
-| 116 | `PG-014` | [examples/golden-app-oidc/src/database.ts:117](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app-oidc/src/database.ts#L117) | Cannot verify pg#Client ssl |
-| 117 | `PG-014` | [examples/golden-app-oidc/src/database.ts:320](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app-oidc/src/database.ts#L320) | Cannot verify pg#Client ssl |
-| 118 | `PG-014` | [examples/golden-app/src/database.ts:117](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app/src/database.ts#L117) | Cannot verify pg#Client ssl |
-| 119 | `PG-014` | [examples/golden-app/src/database.ts:320](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app/src/database.ts#L320) | Cannot verify pg#Client ssl |
-| 120 | `PG-014` | [showcase/bellpull/src/database.ts:117](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/showcase/bellpull/src/database.ts#L117) | Cannot verify pg#Client ssl |
-| 121 | `PG-014` | [showcase/bellpull/src/database.ts:320](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/showcase/bellpull/src/database.ts#L320) | Cannot verify pg#Client ssl |
-| 122 | `PG-019` | [examples/golden-api/src/examples.test.ts:94](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-api/src/examples.test.ts#L94) | Unresolved argument of pg#Pool |
-| 123 | `PG-019` | [examples/golden-api/src/followed.test.ts:822](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-api/src/followed.test.ts#L822) | Unresolved argument of pg#Pool |
-| 124 | `PG-019` | [examples/golden-app-express/src/database.ts:518](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app-express/src/database.ts#L518) | Unresolved argument of pg#Pool |
-| 125 | `PG-019` | [examples/golden-app-fastify/src/database.ts:518](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app-fastify/src/database.ts#L518) | Unresolved argument of pg#Pool |
-| 126 | `PG-019` | [examples/golden-app-fullstack-client-certificate/src/database.ts:518](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app-fullstack-client-certificate/src/database.ts#L518) | Unresolved argument of pg#Pool |
-| 127 | `PG-019` | [examples/golden-app-fullstack-oidc/src/database.ts:518](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app-fullstack-oidc/src/database.ts#L518) | Unresolved argument of pg#Pool |
-| 128 | `PG-019` | [examples/golden-app-fullstack/src/database.ts:518](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app-fullstack/src/database.ts#L518) | Unresolved argument of pg#Pool |
-| 129 | `PG-019` | [examples/golden-app-oidc/src/database.ts:518](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app-oidc/src/database.ts#L518) | Unresolved argument of pg#Pool |
-| 130 | `PG-019` | [examples/golden-app/src/database.ts:518](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app/src/database.ts#L518) | Unresolved argument of pg#Pool |
-| 131 | `PG-019` | [showcase/bellpull/src/database.ts:518](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/showcase/bellpull/src/database.ts#L518) | Unresolved argument of pg#Pool |
-| 132 | `REACT-016` | [showcase/bellpull/src/web/inbox/QuestionCard.tsx:41](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/showcase/bellpull/src/web/inbox/QuestionCard.tsx#L41) | Unresolved argument of react#useEffect |
-| 133 | `RHF-012` | [examples/golden/src/generated/react-hook-form-mui9/BookingForm/form.ts:281](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden/src/generated/react-hook-form-mui9/BookingForm/form.ts#L281) | Cannot verify react-hook-form#useController name |
-| 134 | `RHF-012` | [examples/golden/src/generated/react-hook-form-mui9/ConsentForm/form.ts:204](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden/src/generated/react-hook-form-mui9/ConsentForm/form.ts#L204) | Cannot verify react-hook-form#useController name |
-| 135 | `RHF-012` | [examples/golden/src/generated/react-hook-form-mui9/DeliveryForm/form.ts:336](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden/src/generated/react-hook-form-mui9/DeliveryForm/form.ts#L336) | Cannot verify react-hook-form#useController name |
-| 136 | `RHF-012` | [examples/golden/src/generated/react-hook-form-mui9/NewPetForm/form.ts:464](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden/src/generated/react-hook-form-mui9/NewPetForm/form.ts#L464) | Cannot verify react-hook-form#useController name |
-| 137 | `RHF-012` | [examples/golden/src/generated/react-hook-form-mui9/OrderForm/form.ts:438](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden/src/generated/react-hook-form-mui9/OrderForm/form.ts#L438) | Cannot verify react-hook-form#useController name |
-| 138 | `RHF-012` | [examples/golden/src/generated/react-hook-form-mui9/ProfileForm/form.ts:637](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden/src/generated/react-hook-form-mui9/ProfileForm/form.ts#L637) | Cannot verify react-hook-form#useController name |
-| 139 | `RHF-012` | [examples/golden/src/generated/react-hook-form-mui9/SharingForm/form.ts:323](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden/src/generated/react-hook-form-mui9/SharingForm/form.ts#L323) | Cannot verify react-hook-form#useController name |
-| 140 | `RHF-012` | [examples/golden/src/generated/react-hook-form-mui9/VisitForm/form.ts:254](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden/src/generated/react-hook-form-mui9/VisitForm/form.ts#L254) | Cannot verify react-hook-form#useController name |
-| 141 | `RHF-012` | [examples/golden/src/generated/react-hook-form-mui9/given/resources/answers/AnswerForm/form.ts:360](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden/src/generated/react-hook-form-mui9/given/resources/answers/AnswerForm/form.ts#L360) | Cannot verify react-hook-form#useController name |
-| 142 | `RHF-012` | [examples/golden/src/generated/react-hook-form-mui9/resources/orders/OrderForm/form.ts:442](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden/src/generated/react-hook-form-mui9/resources/orders/OrderForm/form.ts#L442) | Cannot verify react-hook-form#useController name |
-| 143 | `TQ-FORM-003` | [examples/golden/src/generated/tanstack-form-mui9/BookingForm/form.ts:314](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden/src/generated/tanstack-form-mui9/BookingForm/form.ts#L314) | Cannot verify @tanstack/react-form#useField form, name |
-| 144 | `TQ-FORM-003` | [examples/golden/src/generated/tanstack-form-mui9/ConsentForm/form.ts:237](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden/src/generated/tanstack-form-mui9/ConsentForm/form.ts#L237) | Cannot verify @tanstack/react-form#useField form, name |
-| 145 | `TQ-FORM-003` | [examples/golden/src/generated/tanstack-form-mui9/DeliveryForm/form.ts:376](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden/src/generated/tanstack-form-mui9/DeliveryForm/form.ts#L376) | Cannot verify @tanstack/react-form#useField form, name |
-| 146 | `TQ-FORM-003` | [examples/golden/src/generated/tanstack-form-mui9/NewPetForm/form.ts:504](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden/src/generated/tanstack-form-mui9/NewPetForm/form.ts#L504) | Cannot verify @tanstack/react-form#useField form, name |
-| 147 | `TQ-FORM-003` | [examples/golden/src/generated/tanstack-form-mui9/OrderForm/form.ts:478](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden/src/generated/tanstack-form-mui9/OrderForm/form.ts#L478) | Cannot verify @tanstack/react-form#useField form, name |
-| 148 | `TQ-FORM-003` | [examples/golden/src/generated/tanstack-form-mui9/ProfileForm/form.ts:673](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden/src/generated/tanstack-form-mui9/ProfileForm/form.ts#L673) | Cannot verify @tanstack/react-form#useField form, name |
-| 149 | `TQ-FORM-003` | [examples/golden/src/generated/tanstack-form-mui9/SharingForm/form.ts:359](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden/src/generated/tanstack-form-mui9/SharingForm/form.ts#L359) | Cannot verify @tanstack/react-form#useField form, name |
-| 150 | `TQ-FORM-003` | [examples/golden/src/generated/tanstack-form-mui9/VisitForm/form.ts:290](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden/src/generated/tanstack-form-mui9/VisitForm/form.ts#L290) | Cannot verify @tanstack/react-form#useField form, name |
-| 151 | `TQ-FORM-003` | [examples/golden/src/generated/tanstack-form-mui9/given/resources/answers/AnswerForm/form.ts:410](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden/src/generated/tanstack-form-mui9/given/resources/answers/AnswerForm/form.ts#L410) | Cannot verify @tanstack/react-form#useField form, name |
-| 152 | `TQ-FORM-003` | [examples/golden/src/generated/tanstack-form-mui9/resources/orders/OrderForm/form.ts:478](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden/src/generated/tanstack-form-mui9/resources/orders/OrderForm/form.ts#L478) | Cannot verify @tanstack/react-form#useField form, name |
-| 153 | `VITEST-002` | [examples/golden/src/resource-details-page.test.tsx:27](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden/src/resource-details-page.test.tsx#L27) | Unresolved argument of vitest#afterEach |
-| 154 | `ZOD-015` | [packages/schema-zod/src/zod-schema.ts:183](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/packages/schema-zod/src/zod-schema.ts#L183) | Unresolved argument of zod#z.union |
-| 155 | `ZOD-015` | [packages/schema-zod/src/zod-schema.ts:184](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/packages/schema-zod/src/zod-schema.ts#L184) | Unresolved argument of zod#z.union |
-| 156 | `ZOD-019` | [packages/schema-zod/src/zod-schema.ts:185](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/packages/schema-zod/src/zod-schema.ts#L185) | Unresolved argument of zod#z.discriminatedUnion |
-| 157 | `ZOD-021` | [packages/schema-zod/src/zod-schema.ts:185](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/packages/schema-zod/src/zod-schema.ts#L185) | Unresolved argument of zod#z.discriminatedUnion |
-| 158 | `ZOD-023` | [packages/schema-zod/src/zod-schema.ts:206](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/packages/schema-zod/src/zod-schema.ts#L206) | Unresolved argument of zod#z.preprocess |
-| 159 | `ZOD-025` | [packages/schema-zod/src/zod-schema.ts:206](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/packages/schema-zod/src/zod-schema.ts#L206) | Unresolved argument of zod#z.preprocess |
-| 160 | `ZOD-027` | [packages/schema-zod/src/zod-schema.ts:139](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/packages/schema-zod/src/zod-schema.ts#L139) | Unresolved argument of zod#z.object |
-| 161 | `ZOD-029` | [packages/schema-zod/src/zod-schema.ts:130](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/packages/schema-zod/src/zod-schema.ts#L130) | Unresolved argument of zod#z.enum |
-| 162 | `ZOD-056` | [packages/schema-zod/src/zod-schema.ts:67](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/packages/schema-zod/src/zod-schema.ts#L67) | Cannot verify zod#z.string errorMap, invalid_type_error, required_error |
+| 59 | `PG-006` | [examples/golden-app-express/src/database.ts:518](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app-express/src/database.ts#L518) | A condition decides whether pg#Pool runs |
+| 60 | `PG-006` | [examples/golden-app-fastify/src/database.ts:518](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app-fastify/src/database.ts#L518) | A condition decides whether pg#Pool runs |
+| 61 | `PG-006` | [examples/golden-app-fullstack-client-certificate/src/database.ts:518](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app-fullstack-client-certificate/src/database.ts#L518) | A condition decides whether pg#Pool runs |
+| 62 | `PG-006` | [examples/golden-app-fullstack-oidc/src/database.ts:518](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app-fullstack-oidc/src/database.ts#L518) | A condition decides whether pg#Pool runs |
+| 63 | `PG-006` | [examples/golden-app-fullstack/src/database.ts:518](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app-fullstack/src/database.ts#L518) | A condition decides whether pg#Pool runs |
+| 64 | `PG-006` | [examples/golden-app-oidc/src/database.ts:518](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app-oidc/src/database.ts#L518) | A condition decides whether pg#Pool runs |
+| 65 | `PG-006` | [examples/golden-app/src/database.ts:518](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app/src/database.ts#L518) | A condition decides whether pg#Pool runs |
+| 66 | `PG-006` | [examples/golden-rust/spec/serving.ts:177](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-rust/spec/serving.ts#L177) | Unresolved argument of pg#Client |
+| 67 | `PG-006` | [showcase/bellpull/src/database.ts:518](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/showcase/bellpull/src/database.ts#L518) | A condition decides whether pg#Pool runs |
+| 68 | `PG-008` | [examples/golden-api/src/examples.test.ts:94](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-api/src/examples.test.ts#L94) | Cannot verify pg#Pool text |
+| 69 | `PG-008` | [examples/golden-api/src/followed.test.ts:822](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-api/src/followed.test.ts#L822) | Cannot verify pg#Pool text |
+| 70 | `PG-008` | [examples/golden-app-express/src/database.ts:518](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app-express/src/database.ts#L518) | A condition decides whether pg#Pool runs |
+| 71 | `PG-008` | [examples/golden-app-fastify/src/database.ts:518](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app-fastify/src/database.ts#L518) | A condition decides whether pg#Pool runs |
+| 72 | `PG-008` | [examples/golden-app-fullstack-client-certificate/src/database.ts:518](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app-fullstack-client-certificate/src/database.ts#L518) | A condition decides whether pg#Pool runs |
+| 73 | `PG-008` | [examples/golden-app-fullstack-oidc/src/database.ts:518](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app-fullstack-oidc/src/database.ts#L518) | A condition decides whether pg#Pool runs |
+| 74 | `PG-008` | [examples/golden-app-fullstack/src/database.ts:518](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app-fullstack/src/database.ts#L518) | A condition decides whether pg#Pool runs |
+| 75 | `PG-008` | [examples/golden-app-oidc/src/database.ts:518](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app-oidc/src/database.ts#L518) | A condition decides whether pg#Pool runs |
+| 76 | `PG-008` | [examples/golden-app/src/database.ts:518](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app/src/database.ts#L518) | A condition decides whether pg#Pool runs |
+| 77 | `PG-008` | [examples/golden-rust/spec/serving.ts:177](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-rust/spec/serving.ts#L177) | Cannot verify pg#Client text |
+| 78 | `PG-008` | [showcase/bellpull/src/database.ts:518](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/showcase/bellpull/src/database.ts#L518) | A condition decides whether pg#Pool runs |
+| 79 | `PG-010` | [examples/golden-api/src/examples.test.ts:94](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-api/src/examples.test.ts#L94) | Unresolved condition argument of pg#Pool |
+| 80 | `PG-010` | [examples/golden-api/src/followed.test.ts:822](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-api/src/followed.test.ts#L822) | Unresolved condition argument of pg#Pool |
+| 81 | `PG-010` | [examples/golden-app-express/src/database.ts:518](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app-express/src/database.ts#L518) | A condition decides whether pg#Pool runs |
+| 82 | `PG-010` | [examples/golden-app-fastify/src/database.ts:518](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app-fastify/src/database.ts#L518) | A condition decides whether pg#Pool runs |
+| 83 | `PG-010` | [examples/golden-app-fullstack-client-certificate/src/database.ts:518](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app-fullstack-client-certificate/src/database.ts#L518) | A condition decides whether pg#Pool runs |
+| 84 | `PG-010` | [examples/golden-app-fullstack-oidc/src/database.ts:518](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app-fullstack-oidc/src/database.ts#L518) | A condition decides whether pg#Pool runs |
+| 85 | `PG-010` | [examples/golden-app-fullstack/src/database.ts:518](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app-fullstack/src/database.ts#L518) | A condition decides whether pg#Pool runs |
+| 86 | `PG-010` | [examples/golden-app-oidc/src/database.ts:518](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app-oidc/src/database.ts#L518) | A condition decides whether pg#Pool runs |
+| 87 | `PG-010` | [examples/golden-app/src/database.ts:518](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app/src/database.ts#L518) | A condition decides whether pg#Pool runs |
+| 88 | `PG-010` | [examples/golden-rust/spec/serving.ts:177](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-rust/spec/serving.ts#L177) | Unresolved condition argument of pg#Client |
+| 89 | `PG-010` | [showcase/bellpull/src/database.ts:518](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/showcase/bellpull/src/database.ts#L518) | A condition decides whether pg#Pool runs |
+| 90 | `PG-011` | [examples/golden-app-express/src/database.ts:117](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app-express/src/database.ts#L117) | Cannot verify pg#Client sslnegotiation |
+| 91 | `PG-011` | [examples/golden-app-express/src/database.ts:320](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app-express/src/database.ts#L320) | Cannot verify pg#Client sslnegotiation |
+| 92 | `PG-011` | [examples/golden-app-fastify/src/database.ts:117](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app-fastify/src/database.ts#L117) | Cannot verify pg#Client sslnegotiation |
+| 93 | `PG-011` | [examples/golden-app-fastify/src/database.ts:320](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app-fastify/src/database.ts#L320) | Cannot verify pg#Client sslnegotiation |
+| 94 | `PG-011` | [examples/golden-app-fullstack-client-certificate/src/database.ts:117](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app-fullstack-client-certificate/src/database.ts#L117) | Cannot verify pg#Client sslnegotiation |
+| 95 | `PG-011` | [examples/golden-app-fullstack-client-certificate/src/database.ts:320](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app-fullstack-client-certificate/src/database.ts#L320) | Cannot verify pg#Client sslnegotiation |
+| 96 | `PG-011` | [examples/golden-app-fullstack-oidc/src/database.ts:117](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app-fullstack-oidc/src/database.ts#L117) | Cannot verify pg#Client sslnegotiation |
+| 97 | `PG-011` | [examples/golden-app-fullstack-oidc/src/database.ts:320](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app-fullstack-oidc/src/database.ts#L320) | Cannot verify pg#Client sslnegotiation |
+| 98 | `PG-011` | [examples/golden-app-fullstack/src/database.ts:117](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app-fullstack/src/database.ts#L117) | Cannot verify pg#Client sslnegotiation |
+| 99 | `PG-011` | [examples/golden-app-fullstack/src/database.ts:320](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app-fullstack/src/database.ts#L320) | Cannot verify pg#Client sslnegotiation |
+| 100 | `PG-011` | [examples/golden-app-oidc/src/database.ts:117](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app-oidc/src/database.ts#L117) | Cannot verify pg#Client sslnegotiation |
+| 101 | `PG-011` | [examples/golden-app-oidc/src/database.ts:320](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app-oidc/src/database.ts#L320) | Cannot verify pg#Client sslnegotiation |
+| 102 | `PG-011` | [examples/golden-app/src/database.ts:117](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app/src/database.ts#L117) | Cannot verify pg#Client sslnegotiation |
+| 103 | `PG-011` | [examples/golden-app/src/database.ts:320](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app/src/database.ts#L320) | Cannot verify pg#Client sslnegotiation |
+| 104 | `PG-011` | [examples/golden-rust/spec/serving.ts:172](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-rust/spec/serving.ts#L172) | Cannot verify pg#Client sslnegotiation |
+| 105 | `PG-011` | [showcase/bellpull/src/database.ts:117](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/showcase/bellpull/src/database.ts#L117) | Cannot verify pg#Client sslnegotiation |
+| 106 | `PG-011` | [showcase/bellpull/src/database.ts:320](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/showcase/bellpull/src/database.ts#L320) | Cannot verify pg#Client sslnegotiation |
+| 107 | `PG-014` | [examples/golden-app-express/src/database.ts:117](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app-express/src/database.ts#L117) | Cannot verify pg#Client ssl |
+| 108 | `PG-014` | [examples/golden-app-express/src/database.ts:320](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app-express/src/database.ts#L320) | Cannot verify pg#Client ssl |
+| 109 | `PG-014` | [examples/golden-app-fastify/src/database.ts:117](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app-fastify/src/database.ts#L117) | Cannot verify pg#Client ssl |
+| 110 | `PG-014` | [examples/golden-app-fastify/src/database.ts:320](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app-fastify/src/database.ts#L320) | Cannot verify pg#Client ssl |
+| 111 | `PG-014` | [examples/golden-app-fullstack-client-certificate/src/database.ts:117](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app-fullstack-client-certificate/src/database.ts#L117) | Cannot verify pg#Client ssl |
+| 112 | `PG-014` | [examples/golden-app-fullstack-client-certificate/src/database.ts:320](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app-fullstack-client-certificate/src/database.ts#L320) | Cannot verify pg#Client ssl |
+| 113 | `PG-014` | [examples/golden-app-fullstack-oidc/src/database.ts:117](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app-fullstack-oidc/src/database.ts#L117) | Cannot verify pg#Client ssl |
+| 114 | `PG-014` | [examples/golden-app-fullstack-oidc/src/database.ts:320](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app-fullstack-oidc/src/database.ts#L320) | Cannot verify pg#Client ssl |
+| 115 | `PG-014` | [examples/golden-app-fullstack/src/database.ts:117](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app-fullstack/src/database.ts#L117) | Cannot verify pg#Client ssl |
+| 116 | `PG-014` | [examples/golden-app-fullstack/src/database.ts:320](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app-fullstack/src/database.ts#L320) | Cannot verify pg#Client ssl |
+| 117 | `PG-014` | [examples/golden-app-oidc/src/database.ts:117](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app-oidc/src/database.ts#L117) | Cannot verify pg#Client ssl |
+| 118 | `PG-014` | [examples/golden-app-oidc/src/database.ts:320](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app-oidc/src/database.ts#L320) | Cannot verify pg#Client ssl |
+| 119 | `PG-014` | [examples/golden-app/src/database.ts:117](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app/src/database.ts#L117) | Cannot verify pg#Client ssl |
+| 120 | `PG-014` | [examples/golden-app/src/database.ts:320](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app/src/database.ts#L320) | Cannot verify pg#Client ssl |
+| 121 | `PG-014` | [showcase/bellpull/src/database.ts:117](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/showcase/bellpull/src/database.ts#L117) | Cannot verify pg#Client ssl |
+| 122 | `PG-014` | [showcase/bellpull/src/database.ts:320](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/showcase/bellpull/src/database.ts#L320) | Cannot verify pg#Client ssl |
+| 123 | `PG-019` | [examples/golden-api/src/examples.test.ts:94](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-api/src/examples.test.ts#L94) | Unresolved argument of pg#Pool |
+| 124 | `PG-019` | [examples/golden-api/src/followed.test.ts:822](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-api/src/followed.test.ts#L822) | Unresolved argument of pg#Pool |
+| 125 | `PG-019` | [examples/golden-app-express/src/database.ts:518](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app-express/src/database.ts#L518) | A condition decides whether pg#Pool runs |
+| 126 | `PG-019` | [examples/golden-app-fastify/src/database.ts:518](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app-fastify/src/database.ts#L518) | A condition decides whether pg#Pool runs |
+| 127 | `PG-019` | [examples/golden-app-fullstack-client-certificate/src/database.ts:518](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app-fullstack-client-certificate/src/database.ts#L518) | A condition decides whether pg#Pool runs |
+| 128 | `PG-019` | [examples/golden-app-fullstack-oidc/src/database.ts:518](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app-fullstack-oidc/src/database.ts#L518) | A condition decides whether pg#Pool runs |
+| 129 | `PG-019` | [examples/golden-app-fullstack/src/database.ts:518](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app-fullstack/src/database.ts#L518) | A condition decides whether pg#Pool runs |
+| 130 | `PG-019` | [examples/golden-app-oidc/src/database.ts:518](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app-oidc/src/database.ts#L518) | A condition decides whether pg#Pool runs |
+| 131 | `PG-019` | [examples/golden-app/src/database.ts:518](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden-app/src/database.ts#L518) | A condition decides whether pg#Pool runs |
+| 132 | `PG-019` | [showcase/bellpull/src/database.ts:518](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/showcase/bellpull/src/database.ts#L518) | A condition decides whether pg#Pool runs |
+| 133 | `REACT-016` | [showcase/bellpull/src/web/inbox/QuestionCard.tsx:41](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/showcase/bellpull/src/web/inbox/QuestionCard.tsx#L41) | Unresolved argument of react#useEffect |
+| 134 | `RHF-012` | [examples/golden/src/generated/react-hook-form-mui9/BookingForm/form.ts:281](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden/src/generated/react-hook-form-mui9/BookingForm/form.ts#L281) | Cannot verify react-hook-form#useController name |
+| 135 | `RHF-012` | [examples/golden/src/generated/react-hook-form-mui9/ConsentForm/form.ts:204](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden/src/generated/react-hook-form-mui9/ConsentForm/form.ts#L204) | Cannot verify react-hook-form#useController name |
+| 136 | `RHF-012` | [examples/golden/src/generated/react-hook-form-mui9/DeliveryForm/form.ts:336](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden/src/generated/react-hook-form-mui9/DeliveryForm/form.ts#L336) | Cannot verify react-hook-form#useController name |
+| 137 | `RHF-012` | [examples/golden/src/generated/react-hook-form-mui9/NewPetForm/form.ts:464](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden/src/generated/react-hook-form-mui9/NewPetForm/form.ts#L464) | Cannot verify react-hook-form#useController name |
+| 138 | `RHF-012` | [examples/golden/src/generated/react-hook-form-mui9/OrderForm/form.ts:438](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden/src/generated/react-hook-form-mui9/OrderForm/form.ts#L438) | Cannot verify react-hook-form#useController name |
+| 139 | `RHF-012` | [examples/golden/src/generated/react-hook-form-mui9/ProfileForm/form.ts:637](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden/src/generated/react-hook-form-mui9/ProfileForm/form.ts#L637) | Cannot verify react-hook-form#useController name |
+| 140 | `RHF-012` | [examples/golden/src/generated/react-hook-form-mui9/SharingForm/form.ts:323](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden/src/generated/react-hook-form-mui9/SharingForm/form.ts#L323) | Cannot verify react-hook-form#useController name |
+| 141 | `RHF-012` | [examples/golden/src/generated/react-hook-form-mui9/VisitForm/form.ts:254](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden/src/generated/react-hook-form-mui9/VisitForm/form.ts#L254) | Cannot verify react-hook-form#useController name |
+| 142 | `RHF-012` | [examples/golden/src/generated/react-hook-form-mui9/given/resources/answers/AnswerForm/form.ts:360](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden/src/generated/react-hook-form-mui9/given/resources/answers/AnswerForm/form.ts#L360) | Cannot verify react-hook-form#useController name |
+| 143 | `RHF-012` | [examples/golden/src/generated/react-hook-form-mui9/resources/orders/OrderForm/form.ts:442](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden/src/generated/react-hook-form-mui9/resources/orders/OrderForm/form.ts#L442) | Cannot verify react-hook-form#useController name |
+| 144 | `TQ-FORM-003` | [examples/golden/src/generated/tanstack-form-mui9/BookingForm/form.ts:314](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden/src/generated/tanstack-form-mui9/BookingForm/form.ts#L314) | Cannot verify @tanstack/react-form#useField form, name |
+| 145 | `TQ-FORM-003` | [examples/golden/src/generated/tanstack-form-mui9/ConsentForm/form.ts:237](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden/src/generated/tanstack-form-mui9/ConsentForm/form.ts#L237) | Cannot verify @tanstack/react-form#useField form, name |
+| 146 | `TQ-FORM-003` | [examples/golden/src/generated/tanstack-form-mui9/DeliveryForm/form.ts:376](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden/src/generated/tanstack-form-mui9/DeliveryForm/form.ts#L376) | Cannot verify @tanstack/react-form#useField form, name |
+| 147 | `TQ-FORM-003` | [examples/golden/src/generated/tanstack-form-mui9/NewPetForm/form.ts:504](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden/src/generated/tanstack-form-mui9/NewPetForm/form.ts#L504) | Cannot verify @tanstack/react-form#useField form, name |
+| 148 | `TQ-FORM-003` | [examples/golden/src/generated/tanstack-form-mui9/OrderForm/form.ts:478](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden/src/generated/tanstack-form-mui9/OrderForm/form.ts#L478) | Cannot verify @tanstack/react-form#useField form, name |
+| 149 | `TQ-FORM-003` | [examples/golden/src/generated/tanstack-form-mui9/ProfileForm/form.ts:673](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden/src/generated/tanstack-form-mui9/ProfileForm/form.ts#L673) | Cannot verify @tanstack/react-form#useField form, name |
+| 150 | `TQ-FORM-003` | [examples/golden/src/generated/tanstack-form-mui9/SharingForm/form.ts:359](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden/src/generated/tanstack-form-mui9/SharingForm/form.ts#L359) | Cannot verify @tanstack/react-form#useField form, name |
+| 151 | `TQ-FORM-003` | [examples/golden/src/generated/tanstack-form-mui9/VisitForm/form.ts:290](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden/src/generated/tanstack-form-mui9/VisitForm/form.ts#L290) | Cannot verify @tanstack/react-form#useField form, name |
+| 152 | `TQ-FORM-003` | [examples/golden/src/generated/tanstack-form-mui9/given/resources/answers/AnswerForm/form.ts:410](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden/src/generated/tanstack-form-mui9/given/resources/answers/AnswerForm/form.ts#L410) | Cannot verify @tanstack/react-form#useField form, name |
+| 153 | `TQ-FORM-003` | [examples/golden/src/generated/tanstack-form-mui9/resources/orders/OrderForm/form.ts:478](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden/src/generated/tanstack-form-mui9/resources/orders/OrderForm/form.ts#L478) | Cannot verify @tanstack/react-form#useField form, name |
+| 154 | `VITEST-002` | [examples/golden/src/resource-details-page.test.tsx:27](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/examples/golden/src/resource-details-page.test.tsx#L27) | Unresolved argument of vitest#afterEach |
+| 155 | `ZOD-015` | [packages/schema-zod/src/zod-schema.ts:183](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/packages/schema-zod/src/zod-schema.ts#L183) | A condition decides whether zod#z.union runs |
+| 156 | `ZOD-015` | [packages/schema-zod/src/zod-schema.ts:184](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/packages/schema-zod/src/zod-schema.ts#L184) | A condition decides whether zod#z.union runs |
+| 157 | `ZOD-019` | [packages/schema-zod/src/zod-schema.ts:185](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/packages/schema-zod/src/zod-schema.ts#L185) | A condition decides whether zod#z.discriminatedUnion runs |
+| 158 | `ZOD-021` | [packages/schema-zod/src/zod-schema.ts:185](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/packages/schema-zod/src/zod-schema.ts#L185) | A condition decides whether zod#z.discriminatedUnion runs |
+| 159 | `ZOD-023` | [packages/schema-zod/src/zod-schema.ts:206](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/packages/schema-zod/src/zod-schema.ts#L206) | A condition decides whether zod#z.preprocess runs |
+| 160 | `ZOD-025` | [packages/schema-zod/src/zod-schema.ts:206](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/packages/schema-zod/src/zod-schema.ts#L206) | A condition decides whether zod#z.preprocess runs |
+| 161 | `ZOD-027` | [packages/schema-zod/src/zod-schema.ts:139](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/packages/schema-zod/src/zod-schema.ts#L139) | Unresolved argument of zod#z.object |
+| 162 | `ZOD-029` | [packages/schema-zod/src/zod-schema.ts:130](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/packages/schema-zod/src/zod-schema.ts#L130) | A condition decides whether zod#z.enum runs |
+| 163 | `ZOD-056` | [packages/schema-zod/src/zod-schema.ts:67](https://github.com/Scrumrot/formationjs/blob/36eaf7608ab1c48d9a21839a6325488a3120a399/packages/schema-zod/src/zod-schema.ts#L67) | A condition decides whether zod#z.string runs |
 
 </details>
 
@@ -300,7 +287,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `@testing-library/user-event` | 14.6.10 | 0 | 1,309 | 0 | 0 |
 | `zod` | 4.6.7 | 0 | 949 | 9 | 127 |
 | `react` | 19.3.1 | 0 | 461 | 1 | 0 |
-| `pg` | 8.23.1 | 1 | 137 | 92 | 5 |
+| `pg` | 8.23.1 | 0 | 137 | 93 | 5 |
 | `express` | 5.3.0 | 0 | 172 | 28 | 8 |
 | `vitest` | 5.1.2 | 0 | 191 | 1 | 0 |
 | `zustand` | 5.1.0 | 0 | 108 | 0 | 0 |
@@ -313,7 +300,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `vite` | 7.3.8 | 0 | 0 | 0 | 10 |
 | `hono` | 4.13.27 | 0 | 0 | 0 | 6 |
 | `astro` | 7.5.0 | 0 | 3 | 0 | 0 |
-| **Total** | | **50** | **5,083** | **162** | **571** |
+| **Total** | | **49** | **5,083** | **163** | **571** |
 
 <details>
 <summary>Results by rule (114 rules)</summary>
@@ -349,7 +336,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`PG-003`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/package.json#L72-L74) | 0 | 8 | 0 | 0 |
 | [`PG-004`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 0 | 1 | 0 |
 | [`PG-005`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg-pool/index.js#L431-L446) | 0 | 6 | 8 | 0 |
-| [`PG-006`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 1 | 4 | 10 | 0 |
+| [`PG-006`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 4 | 11 | 0 |
 | [`PG-008`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/query.js#L152-L155) | 0 | 0 | 11 | 4 |
 | [`PG-009`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 15 | 0 | 0 |
 | [`PG-010`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/query.js#L160-L162) | 0 | 4 | 11 | 0 |
@@ -452,7 +439,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Scrumrot/formationjs.git

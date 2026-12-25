@@ -45,7 +45,7 @@ jose,JOSE-013,Passed,src/modules/auth/oidc-token-verifier.service.spec.ts,37,
 @nestjs/jwt,NEST-JWT-001,Open,src/modules/auth/authentication.service.ts,175,Unresolved payload or options
 @nestjs/jwt,NEST-JWT-002,Passed,src/modules/auth/auth.module.ts,27,
 @nestjs/jwt,NEST-JWT-006,Open,src/modules/auth/auth.module.ts,27,Cannot verify @nestjs/jwt#JwtModule.register secretOrKeyProvider
-@nestjs/swagger,NEST-OAS-006,Open,src/main.ts,145,Cannot verify @nestjs/swagger#SwaggerModule.setup patchDocumentOnRequest
+@nestjs/swagger,NEST-OAS-006,Open,src/main.ts,145,A condition decides whether @nestjs/swagger#SwaggerModule.setup runs
 @nestjs/passport,NEST-PASSPORT-001,Open,src/modules/auth/strategies/authentication.strategy.ts,11,Unresolved argument of @nestjs/passport#PassportStrategy
 @nestjs/passport,NEST-PASSPORT-001,Open,src/modules/auth/strategies/basic-auth.strategy.ts,28,Unresolved argument of @nestjs/passport#PassportStrategy
 @nestjs/passport,NEST-PASSPORT-001,Open,src/modules/auth/strategies/oauth2.strategy.ts,21,Unresolved argument of @nestjs/passport#PassportStrategy
@@ -122,7 +122,7 @@ jose,JOSE-013,Passed,src/modules/auth/oidc-token-verifier.service.spec.ts,37,
 @nestjs/websockets,NEST-WS-003,Passed,src/modules/users/activity.gateway.ts,100,
 @nestjs/websockets,NEST-WS-006,Passed,src/modules/users/activity.gateway.ts,66,
 @nestjs/websockets,NEST-WS-006,Passed,src/modules/users/activity.gateway.ts,100,
-rxjs,RXJS-007,Open,src/modules/games/files.service.ts,153,Unresolved argument of rxjs#lastValueFrom
+rxjs,RXJS-007,Open,src/modules/games/files.service.ts,153,A condition decides whether rxjs#lastValueFrom runs
 rxjs,RXJS-008,Passed,src/interceptors/http-logging.interceptor.spec.ts,95,
 rxjs,RXJS-011,Failed,src/interceptors/http-logging.interceptor.ts,10,
 rxjs,RXJS-011,Failed,src/modules/games/files.service.ts,20,

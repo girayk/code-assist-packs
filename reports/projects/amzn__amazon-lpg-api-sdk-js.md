@@ -6,8 +6,8 @@ The scan reported no problems. 9 of the 57 checks stayed open.
 |---|---|
 | Project | [amzn/amazon-lpg-api-sdk-js](https://github.com/amzn/amazon-lpg-api-sdk-js), "TypeScript SDK for the Amazon Lending Partner Gateway (LPG) API" |
 | Commit | [`8f04a02`](https://github.com/amzn/amazon-lpg-api-sdk-js/tree/8f04a02baf8ef7cc744b2e752da94e06a8370376) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 93 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -91,7 +91,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/amzn/amazon-lpg-api-sdk-js.git

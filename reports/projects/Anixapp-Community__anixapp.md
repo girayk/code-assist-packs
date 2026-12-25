@@ -6,8 +6,8 @@ The scan reported no problems. 7 of the 7 checks stayed open.
 |---|---|
 | Project | [Anixapp-Community/anixapp](https://github.com/Anixapp-Community/anixapp), "Быстрый клиент для просмотра аниме на базе Anixart API" |
 | Commit | [`fd033d9`](https://github.com/Anixapp-Community/anixapp/tree/fd033d9e61d563b13613b9f6c7994d6d2c7b447c) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 460 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 7 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 5 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 2 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | **Total** | **7** | |
 
 <details>
@@ -41,12 +42,12 @@ The following table groups the open checks by the reason that Code Assist record
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
 | 1 | `SVELTE-006` | [src/main.ts:40](https://github.com/Anixapp-Community/anixapp/blob/fd033d9e61d563b13613b9f6c7994d6d2c7b447c/src/main.ts#L40) | Cannot verify svelte#mount target, anchor, renderer |
-| 2 | `SVELTE-006` | [src/overview-video-editor-main.ts:10](https://github.com/Anixapp-Community/anixapp/blob/fd033d9e61d563b13613b9f6c7994d6d2c7b447c/src/overview-video-editor-main.ts#L10) | Cannot verify svelte#mount target, anchor, renderer |
+| 2 | `SVELTE-006` | [src/overview-video-editor-main.ts:10](https://github.com/Anixapp-Community/anixapp/blob/fd033d9e61d563b13613b9f6c7994d6d2c7b447c/src/overview-video-editor-main.ts#L10) | A condition decides whether svelte#mount runs |
 | 3 | `SVELTE-006` | [src/player-main.ts:14](https://github.com/Anixapp-Community/anixapp/blob/fd033d9e61d563b13613b9f6c7994d6d2c7b447c/src/player-main.ts#L14) | Cannot verify svelte#mount target, anchor, renderer |
-| 4 | `VITE-004` | [vite.config.mts:21](https://github.com/Anixapp-Community/anixapp/blob/fd033d9e61d563b13613b9f6c7994d6d2c7b447c/vite.config.mts#L21) | Unresolved argument of vite#loadEnv |
-| 5 | `VITE-004` | [vite.config.mts:25](https://github.com/Anixapp-Community/anixapp/blob/fd033d9e61d563b13613b9f6c7994d6d2c7b447c/vite.config.mts#L25) | Unresolved argument of vite#loadEnv |
-| 6 | `VITE-007` | [vite.config.mts:21](https://github.com/Anixapp-Community/anixapp/blob/fd033d9e61d563b13613b9f6c7994d6d2c7b447c/vite.config.mts#L21) | Unresolved argument of vite#loadEnv |
-| 7 | `VITE-007` | [vite.config.mts:25](https://github.com/Anixapp-Community/anixapp/blob/fd033d9e61d563b13613b9f6c7994d6d2c7b447c/vite.config.mts#L25) | Unresolved argument of vite#loadEnv |
+| 4 | `VITE-004` | [vite.config.mts:21](https://github.com/Anixapp-Community/anixapp/blob/fd033d9e61d563b13613b9f6c7994d6d2c7b447c/vite.config.mts#L21) | A condition decides whether vite#loadEnv runs |
+| 5 | `VITE-004` | [vite.config.mts:25](https://github.com/Anixapp-Community/anixapp/blob/fd033d9e61d563b13613b9f6c7994d6d2c7b447c/vite.config.mts#L25) | A condition decides whether vite#loadEnv runs |
+| 6 | `VITE-007` | [vite.config.mts:21](https://github.com/Anixapp-Community/anixapp/blob/fd033d9e61d563b13613b9f6c7994d6d2c7b447c/vite.config.mts#L21) | A condition decides whether vite#loadEnv runs |
+| 7 | `VITE-007` | [vite.config.mts:25](https://github.com/Anixapp-Community/anixapp/blob/fd033d9e61d563b13613b9f6c7994d6d2c7b447c/vite.config.mts#L25) | A condition decides whether vite#loadEnv runs |
 
 </details>
 
@@ -87,7 +88,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Anixapp-Community/anixapp.git

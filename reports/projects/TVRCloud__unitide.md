@@ -6,8 +6,8 @@ The scan reported no problems. 210 of the 2,355 checks stayed open.
 |---|---|
 | Project | [TVRCloud/unitide](https://github.com/TVRCloud/unitide) |
 | Commit | [`aa5ae36`](https://github.com/TVRCloud/unitide/tree/aa5ae360098cdab4260100357659663592a4bb54) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 251 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,9 +32,10 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 100 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 87 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | An export or result cannot be read | 57 | Another function builds it. |
 | The call cannot be followed | 53 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
+| A module or registration cannot be read | 13 | It is added in a way that the source does not show completely. |
 | **Total** | **210** | |
 
 <details>
@@ -47,15 +48,15 @@ The following table groups the open checks by the reason that Code Assist record
 | 3 | `DATEFNS-008` | [components/calendar/CalenderMain.tsx:478](https://github.com/TVRCloud/unitide/blob/aa5ae360098cdab4260100357659663592a4bb54/components/calendar/CalenderMain.tsx#L478) | Unresolved argument of date-fns#format |
 | 4 | `DATEFNS-008` | [components/calendar/CalenderMain.tsx:577](https://github.com/TVRCloud/unitide/blob/aa5ae360098cdab4260100357659663592a4bb54/components/calendar/CalenderMain.tsx#L577) | Unresolved argument of date-fns#format |
 | 5 | `DATEFNS-008` | [components/calendar/CalenderMain.tsx:618](https://github.com/TVRCloud/unitide/blob/aa5ae360098cdab4260100357659663592a4bb54/components/calendar/CalenderMain.tsx#L618) | Unresolved argument of date-fns#format |
-| 6 | `DATEFNS-008` | [components/calendar/CalenderMain.tsx:660](https://github.com/TVRCloud/unitide/blob/aa5ae360098cdab4260100357659663592a4bb54/components/calendar/CalenderMain.tsx#L660) | Unresolved argument of date-fns#format |
-| 7 | `DATEFNS-008` | [components/calendar/CalenderMain.tsx:661](https://github.com/TVRCloud/unitide/blob/aa5ae360098cdab4260100357659663592a4bb54/components/calendar/CalenderMain.tsx#L661) | Unresolved argument of date-fns#format |
+| 6 | `DATEFNS-008` | [components/calendar/CalenderMain.tsx:660](https://github.com/TVRCloud/unitide/blob/aa5ae360098cdab4260100357659663592a4bb54/components/calendar/CalenderMain.tsx#L660) | A condition decides whether date-fns#format runs |
+| 7 | `DATEFNS-008` | [components/calendar/CalenderMain.tsx:661](https://github.com/TVRCloud/unitide/blob/aa5ae360098cdab4260100357659663592a4bb54/components/calendar/CalenderMain.tsx#L661) | A condition decides whether date-fns#format runs |
 | 8 | `DATEFNS-008` | [components/calendar/CalenderMain.tsx:722](https://github.com/TVRCloud/unitide/blob/aa5ae360098cdab4260100357659663592a4bb54/components/calendar/CalenderMain.tsx#L722) | Unresolved argument of date-fns#format |
 | 9 | `DATEFNS-008` | [components/calendar/CalenderMain.tsx:726](https://github.com/TVRCloud/unitide/blob/aa5ae360098cdab4260100357659663592a4bb54/components/calendar/CalenderMain.tsx#L726) | Unresolved argument of date-fns#format |
 | 10 | `DATEFNS-008` | [components/calendar/CalenderMain.tsx:727](https://github.com/TVRCloud/unitide/blob/aa5ae360098cdab4260100357659663592a4bb54/components/calendar/CalenderMain.tsx#L727) | Unresolved argument of date-fns#format |
 | 11 | `DATEFNS-008` | [components/calendar/CalenderMain.tsx:773](https://github.com/TVRCloud/unitide/blob/aa5ae360098cdab4260100357659663592a4bb54/components/calendar/CalenderMain.tsx#L773) | Unresolved argument of date-fns#format |
 | 12 | `DATEFNS-008` | [components/calendar/EventDetailSheet.tsx:213](https://github.com/TVRCloud/unitide/blob/aa5ae360098cdab4260100357659663592a4bb54/components/calendar/EventDetailSheet.tsx#L213) | Unresolved argument of date-fns#format |
-| 13 | `DATEFNS-008` | [components/calendar/EventDetailSheet.tsx:217](https://github.com/TVRCloud/unitide/blob/aa5ae360098cdab4260100357659663592a4bb54/components/calendar/EventDetailSheet.tsx#L217) | Unresolved argument of date-fns#format |
-| 14 | `DATEFNS-008` | [components/ui/date-picker.tsx:76](https://github.com/TVRCloud/unitide/blob/aa5ae360098cdab4260100357659663592a4bb54/components/ui/date-picker.tsx#L76) | Unresolved argument of date-fns#format |
+| 13 | `DATEFNS-008` | [components/calendar/EventDetailSheet.tsx:217](https://github.com/TVRCloud/unitide/blob/aa5ae360098cdab4260100357659663592a4bb54/components/calendar/EventDetailSheet.tsx#L217) | A condition decides whether date-fns#format runs |
+| 14 | `DATEFNS-008` | [components/ui/date-picker.tsx:76](https://github.com/TVRCloud/unitide/blob/aa5ae360098cdab4260100357659663592a4bb54/components/ui/date-picker.tsx#L76) | A condition decides whether date-fns#format runs |
 | 15 | `DATEFNS-008` | [utils/calender.ts:66](https://github.com/TVRCloud/unitide/blob/aa5ae360098cdab4260100357659663592a4bb54/utils/calender.ts#L66) | Unresolved argument of date-fns#format |
 | 16 | `DATEFNS-008` | [utils/calender.ts:66](https://github.com/TVRCloud/unitide/blob/aa5ae360098cdab4260100357659663592a4bb54/utils/calender.ts#L66) | Unresolved argument of date-fns#format |
 | 17 | `DATEFNS-009` | [components/calendar/CalenderMain.tsx:107](https://github.com/TVRCloud/unitide/blob/aa5ae360098cdab4260100357659663592a4bb54/components/calendar/CalenderMain.tsx#L107) | Unresolved argument of date-fns#parseISO |
@@ -72,18 +73,18 @@ The following table groups the open checks by the reason that Code Assist record
 | 28 | `DATEFNS-009` | [components/calendar/CalenderMain.tsx:367](https://github.com/TVRCloud/unitide/blob/aa5ae360098cdab4260100357659663592a4bb54/components/calendar/CalenderMain.tsx#L367) | Unresolved argument of date-fns#parseISO |
 | 29 | `DATEFNS-009` | [components/calendar/CalenderMain.tsx:372](https://github.com/TVRCloud/unitide/blob/aa5ae360098cdab4260100357659663592a4bb54/components/calendar/CalenderMain.tsx#L372) | Unresolved argument of date-fns#parseISO |
 | 30 | `DATEFNS-009` | [components/calendar/CalenderMain.tsx:372](https://github.com/TVRCloud/unitide/blob/aa5ae360098cdab4260100357659663592a4bb54/components/calendar/CalenderMain.tsx#L372) | Unresolved argument of date-fns#parseISO |
-| 31 | `DATEFNS-009` | [components/calendar/CalenderMain.tsx:423](https://github.com/TVRCloud/unitide/blob/aa5ae360098cdab4260100357659663592a4bb54/components/calendar/CalenderMain.tsx#L423) | Unresolved argument of date-fns#parseISO |
-| 32 | `DATEFNS-009` | [components/calendar/CalenderMain.tsx:424](https://github.com/TVRCloud/unitide/blob/aa5ae360098cdab4260100357659663592a4bb54/components/calendar/CalenderMain.tsx#L424) | Unresolved argument of date-fns#parseISO |
+| 31 | `DATEFNS-009` | [components/calendar/CalenderMain.tsx:423](https://github.com/TVRCloud/unitide/blob/aa5ae360098cdab4260100357659663592a4bb54/components/calendar/CalenderMain.tsx#L423) | A condition decides whether date-fns#parseISO runs |
+| 32 | `DATEFNS-009` | [components/calendar/CalenderMain.tsx:424](https://github.com/TVRCloud/unitide/blob/aa5ae360098cdab4260100357659663592a4bb54/components/calendar/CalenderMain.tsx#L424) | A condition decides whether date-fns#parseISO runs |
 | 33 | `DATEFNS-009` | [components/calendar/CalenderMain.tsx:484](https://github.com/TVRCloud/unitide/blob/aa5ae360098cdab4260100357659663592a4bb54/components/calendar/CalenderMain.tsx#L484) | Unresolved argument of date-fns#parseISO |
-| 34 | `DATEFNS-009` | [components/calendar/CalenderMain.tsx:485](https://github.com/TVRCloud/unitide/blob/aa5ae360098cdab4260100357659663592a4bb54/components/calendar/CalenderMain.tsx#L485) | Unresolved argument of date-fns#parseISO |
+| 34 | `DATEFNS-009` | [components/calendar/CalenderMain.tsx:485](https://github.com/TVRCloud/unitide/blob/aa5ae360098cdab4260100357659663592a4bb54/components/calendar/CalenderMain.tsx#L485) | A condition decides whether date-fns#parseISO runs |
 | 35 | `DATEFNS-009` | [components/calendar/CalenderMain.tsx:554](https://github.com/TVRCloud/unitide/blob/aa5ae360098cdab4260100357659663592a4bb54/components/calendar/CalenderMain.tsx#L554) | Unresolved argument of date-fns#parseISO |
 | 36 | `DATEFNS-009` | [components/calendar/CalenderMain.tsx:555](https://github.com/TVRCloud/unitide/blob/aa5ae360098cdab4260100357659663592a4bb54/components/calendar/CalenderMain.tsx#L555) | Unresolved argument of date-fns#parseISO |
 | 37 | `DATEFNS-009` | [components/calendar/CalenderMain.tsx:561](https://github.com/TVRCloud/unitide/blob/aa5ae360098cdab4260100357659663592a4bb54/components/calendar/CalenderMain.tsx#L561) | Unresolved argument of date-fns#parseISO |
 | 38 | `DATEFNS-009` | [components/calendar/CalenderMain.tsx:561](https://github.com/TVRCloud/unitide/blob/aa5ae360098cdab4260100357659663592a4bb54/components/calendar/CalenderMain.tsx#L561) | Unresolved argument of date-fns#parseISO |
 | 39 | `DATEFNS-009` | [components/calendar/CalenderMain.tsx:566](https://github.com/TVRCloud/unitide/blob/aa5ae360098cdab4260100357659663592a4bb54/components/calendar/CalenderMain.tsx#L566) | Unresolved argument of date-fns#parseISO |
 | 40 | `DATEFNS-009` | [components/calendar/CalenderMain.tsx:566](https://github.com/TVRCloud/unitide/blob/aa5ae360098cdab4260100357659663592a4bb54/components/calendar/CalenderMain.tsx#L566) | Unresolved argument of date-fns#parseISO |
-| 41 | `DATEFNS-009` | [components/calendar/CalenderMain.tsx:660](https://github.com/TVRCloud/unitide/blob/aa5ae360098cdab4260100357659663592a4bb54/components/calendar/CalenderMain.tsx#L660) | Unresolved argument of date-fns#parseISO |
-| 42 | `DATEFNS-009` | [components/calendar/CalenderMain.tsx:661](https://github.com/TVRCloud/unitide/blob/aa5ae360098cdab4260100357659663592a4bb54/components/calendar/CalenderMain.tsx#L661) | Unresolved argument of date-fns#parseISO |
+| 41 | `DATEFNS-009` | [components/calendar/CalenderMain.tsx:660](https://github.com/TVRCloud/unitide/blob/aa5ae360098cdab4260100357659663592a4bb54/components/calendar/CalenderMain.tsx#L660) | A condition decides whether date-fns#parseISO runs |
+| 42 | `DATEFNS-009` | [components/calendar/CalenderMain.tsx:661](https://github.com/TVRCloud/unitide/blob/aa5ae360098cdab4260100357659663592a4bb54/components/calendar/CalenderMain.tsx#L661) | A condition decides whether date-fns#parseISO runs |
 | 43 | `DATEFNS-009` | [components/calendar/CalenderMain.tsx:690](https://github.com/TVRCloud/unitide/blob/aa5ae360098cdab4260100357659663592a4bb54/components/calendar/CalenderMain.tsx#L690) | Unresolved argument of date-fns#parseISO |
 | 44 | `DATEFNS-009` | [components/calendar/CalenderMain.tsx:690](https://github.com/TVRCloud/unitide/blob/aa5ae360098cdab4260100357659663592a4bb54/components/calendar/CalenderMain.tsx#L690) | Unresolved argument of date-fns#parseISO |
 | 45 | `DATEFNS-009` | [components/calendar/CalenderMain.tsx:722](https://github.com/TVRCloud/unitide/blob/aa5ae360098cdab4260100357659663592a4bb54/components/calendar/CalenderMain.tsx#L722) | Unresolved argument of date-fns#parseISO |
@@ -110,8 +111,8 @@ The following table groups the open checks by the reason that Code Assist record
 | 66 | `DATEFNS-009` | [utils/calender.ts:271](https://github.com/TVRCloud/unitide/blob/aa5ae360098cdab4260100357659663592a4bb54/utils/calender.ts#L271) | Unresolved argument of date-fns#parseISO |
 | 67 | `DATEFNS-009` | [utils/calender.ts:274](https://github.com/TVRCloud/unitide/blob/aa5ae360098cdab4260100357659663592a4bb54/utils/calender.ts#L274) | Unresolved argument of date-fns#parseISO |
 | 68 | `DATEFNS-009` | [utils/calender.ts:275](https://github.com/TVRCloud/unitide/blob/aa5ae360098cdab4260100357659663592a4bb54/utils/calender.ts#L275) | Unresolved argument of date-fns#parseISO |
-| 69 | `DATEFNS-009` | [utils/calender.ts:279](https://github.com/TVRCloud/unitide/blob/aa5ae360098cdab4260100357659663592a4bb54/utils/calender.ts#L279) | Unresolved argument of date-fns#parseISO |
-| 70 | `DATEFNS-009` | [utils/calender.ts:279](https://github.com/TVRCloud/unitide/blob/aa5ae360098cdab4260100357659663592a4bb54/utils/calender.ts#L279) | Unresolved argument of date-fns#parseISO |
+| 69 | `DATEFNS-009` | [utils/calender.ts:279](https://github.com/TVRCloud/unitide/blob/aa5ae360098cdab4260100357659663592a4bb54/utils/calender.ts#L279) | A condition decides whether date-fns#parseISO runs |
+| 70 | `DATEFNS-009` | [utils/calender.ts:279](https://github.com/TVRCloud/unitide/blob/aa5ae360098cdab4260100357659663592a4bb54/utils/calender.ts#L279) | A condition decides whether date-fns#parseISO runs |
 | 71 | `DATEFNS-009` | [utils/calender.ts:284](https://github.com/TVRCloud/unitide/blob/aa5ae360098cdab4260100357659663592a4bb54/utils/calender.ts#L284) | Unresolved argument of date-fns#parseISO |
 | 72 | `DATEFNS-009` | [utils/calender.ts:284](https://github.com/TVRCloud/unitide/blob/aa5ae360098cdab4260100357659663592a4bb54/utils/calender.ts#L284) | Unresolved argument of date-fns#parseISO |
 | 73 | `DATEFNS-009` | [utils/calender.ts:289](https://github.com/TVRCloud/unitide/blob/aa5ae360098cdab4260100357659663592a4bb54/utils/calender.ts#L289) | Unresolved argument of date-fns#parseISO |
@@ -124,8 +125,8 @@ The following table groups the open checks by the reason that Code Assist record
 | 80 | `DATEFNS-012` | [utils/calender.ts:263](https://github.com/TVRCloud/unitide/blob/aa5ae360098cdab4260100357659663592a4bb54/utils/calender.ts#L263) | Cannot verify date-fns#eachDayOfInterval start, end |
 | 81 | `DATEFNS-012` | [utils/calender.ts:291](https://github.com/TVRCloud/unitide/blob/aa5ae360098cdab4260100357659663592a4bb54/utils/calender.ts#L291) | Cannot verify date-fns#eachDayOfInterval start, end |
 | 82 | `DATEFNS-015` | [components/dashboard/DashboardMain.tsx:488](https://github.com/TVRCloud/unitide/blob/aa5ae360098cdab4260100357659663592a4bb54/components/dashboard/DashboardMain.tsx#L488) | Unresolved argument of date-fns#formatDistanceToNow |
-| 83 | `MONGOOSE-005` | [lib/mongodb.ts:27](https://github.com/TVRCloud/unitide/blob/aa5ae360098cdab4260100357659663592a4bb54/lib/mongodb.ts#L27) | Unresolved argument of mongoose#default.connect |
-| 84 | `MONGOOSE-012` | [lib/mongodb.ts:27](https://github.com/TVRCloud/unitide/blob/aa5ae360098cdab4260100357659663592a4bb54/lib/mongodb.ts#L27) | Unresolved argument of mongoose#default.connect |
+| 83 | `MONGOOSE-005` | [lib/mongodb.ts:27](https://github.com/TVRCloud/unitide/blob/aa5ae360098cdab4260100357659663592a4bb54/lib/mongodb.ts#L27) | A condition decides whether mongoose#default.connect runs |
+| 84 | `MONGOOSE-012` | [lib/mongodb.ts:27](https://github.com/TVRCloud/unitide/blob/aa5ae360098cdab4260100357659663592a4bb54/lib/mongodb.ts#L27) | A condition decides whether mongoose#default.connect runs |
 | 85 | `NEXT-HANDLER-001` | [app/api/auth/\[...nextauth\]/route.ts:5](https://github.com/TVRCloud/unitide/blob/aa5ae360098cdab4260100357659663592a4bb54/app/api/auth/%5B...nextauth%5D/route.ts#L5) | Unresolved entry GET |
 | 86 | `NEXT-HANDLER-001` | [app/api/auth/\[...nextauth\]/route.ts:5](https://github.com/TVRCloud/unitide/blob/aa5ae360098cdab4260100357659663592a4bb54/app/api/auth/%5B...nextauth%5D/route.ts#L5) | Unresolved entry POST |
 | 87 | `NEXT-HANDLER-001` | [app/api/auth/forgot-password/route.ts:6](https://github.com/TVRCloud/unitide/blob/aa5ae360098cdab4260100357659663592a4bb54/app/api/auth/forgot-password/route.ts#L6) | Unresolved result flow for POST |
@@ -375,7 +376,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/TVRCloud/unitide.git

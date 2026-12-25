@@ -6,8 +6,8 @@ The scan reported no problems. 2 of the 12 checks stayed open.
 |---|---|
 | Project | [ERNICommunity/at11](https://github.com/ERNICommunity/at11), "Daily lunch menu application" |
 | Commit | [`a255ed5`](https://github.com/ERNICommunity/at11/tree/a255ed567525c74dfee315dc7917e30e27f9e30e) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 16 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 2 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 1 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 1 | It is added in a way that the source does not show completely. |
 | **Total** | **2** | |
 
 <details>
@@ -41,7 +42,7 @@ The following table groups the open checks by the reason that Code Assist record
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
 | 1 | `EXPRESS-004` | [app.ts:32](https://github.com/ERNICommunity/at11/blob/a255ed567525c74dfee315dc7917e30e27f9e30e/app.ts#L32) | Unresolved argument of express#default |
-| 2 | `EXPRESS-007` | [app.ts:69](https://github.com/ERNICommunity/at11/blob/a255ed567525c74dfee315dc7917e30e27f9e30e/app.ts#L69) | Unresolved argument of express#default |
+| 2 | `EXPRESS-007` | [app.ts:69](https://github.com/ERNICommunity/at11/blob/a255ed567525c74dfee315dc7917e30e27f9e30e/app.ts#L69) | A condition decides whether express#default runs |
 
 </details>
 
@@ -86,7 +87,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/ERNICommunity/at11.git

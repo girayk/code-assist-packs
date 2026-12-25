@@ -1,13 +1,13 @@
 # safe-global/safe-client-gateway
 
-The scan reported 1 warning. Nobody has reviewed the warning yet.
+The scan reported no problems. 68 of the 13,718 checks stayed open.
 
 | | |
 |---|---|
 | Project | [safe-global/safe-client-gateway](https://github.com/safe-global/safe-client-gateway) |
 | Commit | [`6fc44f0`](https://github.com/safe-global/safe-client-gateway/tree/6fc44f0f88ad0e496acb04c8c043502e0239b0a7) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 2,418 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -16,9 +16,9 @@ Code Assist made 13,718 checks. A check is one rule applied to one place in the 
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 1 | Code Assist found that the code breaks the rule |
+| Failed | 0 | Code Assist found that the code breaks the rule |
 | Passed | 13,633 | The code follows the rule |
-| Open | 67 | The source does not show enough to decide, so nothing is reported |
+| Open | 68 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 17 | The rule does not concern this place or the installed version |
 | **Total** | **13,718** | |
 
@@ -26,35 +26,18 @@ An open check is not a pass. There may or may not be a problem at that place.
 
 Every check is listed in [safe-global__safe-client-gateway.csv.gz](safe-global__safe-client-gateway.csv.gz). Some rows look the same, because a rule can make several checks on one line, for example one per argument.
 
-## Findings
-
-### 1. Warning: `TYPEORM-011`, 1 place
-
-| | |
-|---|---|
-| Rule | `TYPEORM-011` ([source](https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/packages/typeorm/src/data-source/DataSource.ts#L531-L535)) |
-| Severity | Warning |
-| Library | `typeorm` 1.1.3 |
-| Review | Not reviewed |
-
-**Problem.** DataSource.query() forwards the SQL text to the driver verbatim, so interpolated runtime values bypass parameter binding.
-
-**Fix.** Use parameters: dataSource.query('SELECT * FROM users WHERE id = $1', [id]), or express the query with the query builder.
-
-**Locations.** Withheld, because this kind of warning can point to a security weakness. It does not prove one.
-
 ## Open checks
 
 The following table groups the open checks by the reason that Code Assist recorded. We did not test these reasons by hand.
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 65 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| A module or registration cannot be read | 2 | It is added in a way that the source does not show completely. |
-| **Total** | **67** | |
+| A value cannot be read with certainty | 50 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 18 | It is added in a way that the source does not show completely. |
+| **Total** | **68** | |
 
 <details>
-<summary>All 67 open checks</summary>
+<summary>All 68 open checks</summary>
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
@@ -87,24 +70,24 @@ The following table groups the open checks by the reason that Code Assist record
 | 27 | `NEST-QUEUE-004` | [src/modules/month-end-balances/consumers/month-end-capture.consumer.ts:33](https://github.com/safe-global/safe-client-gateway/blob/6fc44f0f88ad0e496acb04c8c043502e0239b0a7/src/modules/month-end-balances/consumers/month-end-capture.consumer.ts#L33) | Unproven registration of "month-end-capture" in MonthEndCaptureConsumer |
 | 28 | `NEST-QUEUE-004` | [src/modules/safenet/domain/safenet-checks-queue.service.ts:12](https://github.com/safe-global/safe-client-gateway/blob/6fc44f0f88ad0e496acb04c8c043502e0239b0a7/src/modules/safenet/domain/safenet-checks-queue.service.ts#L12) | Unproven registration of "safenet-checks" in SafenetChecksQueue |
 | 29 | `PINO-003` | [src/logging/pino-logger.factory.ts:20](https://github.com/safe-global/safe-client-gateway/blob/6fc44f0f88ad0e496acb04c8c043502e0239b0a7/src/logging/pino-logger.factory.ts#L20) | Cannot verify pino#pino transport |
-| 30 | `SUPERTEST-001` | [src/modules/relay/routes/relay.controller.integration.spec.ts:893](https://github.com/safe-global/safe-client-gateway/blob/6fc44f0f88ad0e496acb04c8c043502e0239b0a7/src/modules/relay/routes/relay.controller.integration.spec.ts#L893) | Unresolved argument of supertest#default |
-| 31 | `SUPERTEST-001` | [src/modules/relay/routes/relay.controller.integration.spec.ts:958](https://github.com/safe-global/safe-client-gateway/blob/6fc44f0f88ad0e496acb04c8c043502e0239b0a7/src/modules/relay/routes/relay.controller.integration.spec.ts#L958) | Unresolved argument of supertest#default |
-| 32 | `SUPERTEST-001` | [src/modules/relay/routes/relay.controller.integration.spec.ts:1030](https://github.com/safe-global/safe-client-gateway/blob/6fc44f0f88ad0e496acb04c8c043502e0239b0a7/src/modules/relay/routes/relay.controller.integration.spec.ts#L1030) | Unresolved argument of supertest#default |
-| 33 | `SUPERTEST-001` | [src/modules/relay/routes/relay.controller.integration.spec.ts:1095](https://github.com/safe-global/safe-client-gateway/blob/6fc44f0f88ad0e496acb04c8c043502e0239b0a7/src/modules/relay/routes/relay.controller.integration.spec.ts#L1095) | Unresolved argument of supertest#default |
+| 30 | `SUPERTEST-001` | [src/modules/relay/routes/relay.controller.integration.spec.ts:893](https://github.com/safe-global/safe-client-gateway/blob/6fc44f0f88ad0e496acb04c8c043502e0239b0a7/src/modules/relay/routes/relay.controller.integration.spec.ts#L893) | A condition decides whether supertest#default runs |
+| 31 | `SUPERTEST-001` | [src/modules/relay/routes/relay.controller.integration.spec.ts:958](https://github.com/safe-global/safe-client-gateway/blob/6fc44f0f88ad0e496acb04c8c043502e0239b0a7/src/modules/relay/routes/relay.controller.integration.spec.ts#L958) | A condition decides whether supertest#default runs |
+| 32 | `SUPERTEST-001` | [src/modules/relay/routes/relay.controller.integration.spec.ts:1030](https://github.com/safe-global/safe-client-gateway/blob/6fc44f0f88ad0e496acb04c8c043502e0239b0a7/src/modules/relay/routes/relay.controller.integration.spec.ts#L1030) | A condition decides whether supertest#default runs |
+| 33 | `SUPERTEST-001` | [src/modules/relay/routes/relay.controller.integration.spec.ts:1095](https://github.com/safe-global/safe-client-gateway/blob/6fc44f0f88ad0e496acb04c8c043502e0239b0a7/src/modules/relay/routes/relay.controller.integration.spec.ts#L1095) | A condition decides whether supertest#default runs |
 | 34 | `SUPERTEST-001` | [src/modules/spaces/routes/elevation.integration.spec.ts:460](https://github.com/safe-global/safe-client-gateway/blob/6fc44f0f88ad0e496acb04c8c043502e0239b0a7/src/modules/spaces/routes/elevation.integration.spec.ts#L460) | Unresolved argument of supertest#default |
 | 35 | `SUPERTEST-001` | [src/modules/spaces/routes/elevation.integration.spec.ts:502](https://github.com/safe-global/safe-client-gateway/blob/6fc44f0f88ad0e496acb04c8c043502e0239b0a7/src/modules/spaces/routes/elevation.integration.spec.ts#L502) | Unresolved argument of supertest#default |
-| 36 | `SUPERTEST-007` | [src/modules/relay/routes/relay.controller.integration.spec.ts:893](https://github.com/safe-global/safe-client-gateway/blob/6fc44f0f88ad0e496acb04c8c043502e0239b0a7/src/modules/relay/routes/relay.controller.integration.spec.ts#L893) | Unresolved argument of supertest#default |
-| 37 | `SUPERTEST-007` | [src/modules/relay/routes/relay.controller.integration.spec.ts:958](https://github.com/safe-global/safe-client-gateway/blob/6fc44f0f88ad0e496acb04c8c043502e0239b0a7/src/modules/relay/routes/relay.controller.integration.spec.ts#L958) | Unresolved argument of supertest#default |
-| 38 | `SUPERTEST-007` | [src/modules/relay/routes/relay.controller.integration.spec.ts:1030](https://github.com/safe-global/safe-client-gateway/blob/6fc44f0f88ad0e496acb04c8c043502e0239b0a7/src/modules/relay/routes/relay.controller.integration.spec.ts#L1030) | Unresolved argument of supertest#default |
-| 39 | `SUPERTEST-007` | [src/modules/relay/routes/relay.controller.integration.spec.ts:1095](https://github.com/safe-global/safe-client-gateway/blob/6fc44f0f88ad0e496acb04c8c043502e0239b0a7/src/modules/relay/routes/relay.controller.integration.spec.ts#L1095) | Unresolved argument of supertest#default |
-| 40 | `SUPERTEST-009` | [src/modules/relay/routes/relay.controller.integration.spec.ts:893](https://github.com/safe-global/safe-client-gateway/blob/6fc44f0f88ad0e496acb04c8c043502e0239b0a7/src/modules/relay/routes/relay.controller.integration.spec.ts#L893) | Unresolved argument of supertest#default |
-| 41 | `SUPERTEST-009` | [src/modules/relay/routes/relay.controller.integration.spec.ts:893](https://github.com/safe-global/safe-client-gateway/blob/6fc44f0f88ad0e496acb04c8c043502e0239b0a7/src/modules/relay/routes/relay.controller.integration.spec.ts#L893) | Unresolved argument of supertest#default |
-| 42 | `SUPERTEST-009` | [src/modules/relay/routes/relay.controller.integration.spec.ts:958](https://github.com/safe-global/safe-client-gateway/blob/6fc44f0f88ad0e496acb04c8c043502e0239b0a7/src/modules/relay/routes/relay.controller.integration.spec.ts#L958) | Unresolved argument of supertest#default |
-| 43 | `SUPERTEST-009` | [src/modules/relay/routes/relay.controller.integration.spec.ts:958](https://github.com/safe-global/safe-client-gateway/blob/6fc44f0f88ad0e496acb04c8c043502e0239b0a7/src/modules/relay/routes/relay.controller.integration.spec.ts#L958) | Unresolved argument of supertest#default |
-| 44 | `SUPERTEST-009` | [src/modules/relay/routes/relay.controller.integration.spec.ts:1030](https://github.com/safe-global/safe-client-gateway/blob/6fc44f0f88ad0e496acb04c8c043502e0239b0a7/src/modules/relay/routes/relay.controller.integration.spec.ts#L1030) | Unresolved argument of supertest#default |
-| 45 | `SUPERTEST-009` | [src/modules/relay/routes/relay.controller.integration.spec.ts:1030](https://github.com/safe-global/safe-client-gateway/blob/6fc44f0f88ad0e496acb04c8c043502e0239b0a7/src/modules/relay/routes/relay.controller.integration.spec.ts#L1030) | Unresolved argument of supertest#default |
-| 46 | `SUPERTEST-009` | [src/modules/relay/routes/relay.controller.integration.spec.ts:1095](https://github.com/safe-global/safe-client-gateway/blob/6fc44f0f88ad0e496acb04c8c043502e0239b0a7/src/modules/relay/routes/relay.controller.integration.spec.ts#L1095) | Unresolved argument of supertest#default |
-| 47 | `SUPERTEST-009` | [src/modules/relay/routes/relay.controller.integration.spec.ts:1095](https://github.com/safe-global/safe-client-gateway/blob/6fc44f0f88ad0e496acb04c8c043502e0239b0a7/src/modules/relay/routes/relay.controller.integration.spec.ts#L1095) | Unresolved argument of supertest#default |
+| 36 | `SUPERTEST-007` | [src/modules/relay/routes/relay.controller.integration.spec.ts:893](https://github.com/safe-global/safe-client-gateway/blob/6fc44f0f88ad0e496acb04c8c043502e0239b0a7/src/modules/relay/routes/relay.controller.integration.spec.ts#L893) | A condition decides whether supertest#default runs |
+| 37 | `SUPERTEST-007` | [src/modules/relay/routes/relay.controller.integration.spec.ts:958](https://github.com/safe-global/safe-client-gateway/blob/6fc44f0f88ad0e496acb04c8c043502e0239b0a7/src/modules/relay/routes/relay.controller.integration.spec.ts#L958) | A condition decides whether supertest#default runs |
+| 38 | `SUPERTEST-007` | [src/modules/relay/routes/relay.controller.integration.spec.ts:1030](https://github.com/safe-global/safe-client-gateway/blob/6fc44f0f88ad0e496acb04c8c043502e0239b0a7/src/modules/relay/routes/relay.controller.integration.spec.ts#L1030) | A condition decides whether supertest#default runs |
+| 39 | `SUPERTEST-007` | [src/modules/relay/routes/relay.controller.integration.spec.ts:1095](https://github.com/safe-global/safe-client-gateway/blob/6fc44f0f88ad0e496acb04c8c043502e0239b0a7/src/modules/relay/routes/relay.controller.integration.spec.ts#L1095) | A condition decides whether supertest#default runs |
+| 40 | `SUPERTEST-009` | [src/modules/relay/routes/relay.controller.integration.spec.ts:893](https://github.com/safe-global/safe-client-gateway/blob/6fc44f0f88ad0e496acb04c8c043502e0239b0a7/src/modules/relay/routes/relay.controller.integration.spec.ts#L893) | A condition decides whether supertest#default runs |
+| 41 | `SUPERTEST-009` | [src/modules/relay/routes/relay.controller.integration.spec.ts:893](https://github.com/safe-global/safe-client-gateway/blob/6fc44f0f88ad0e496acb04c8c043502e0239b0a7/src/modules/relay/routes/relay.controller.integration.spec.ts#L893) | A condition decides whether supertest#default runs |
+| 42 | `SUPERTEST-009` | [src/modules/relay/routes/relay.controller.integration.spec.ts:958](https://github.com/safe-global/safe-client-gateway/blob/6fc44f0f88ad0e496acb04c8c043502e0239b0a7/src/modules/relay/routes/relay.controller.integration.spec.ts#L958) | A condition decides whether supertest#default runs |
+| 43 | `SUPERTEST-009` | [src/modules/relay/routes/relay.controller.integration.spec.ts:958](https://github.com/safe-global/safe-client-gateway/blob/6fc44f0f88ad0e496acb04c8c043502e0239b0a7/src/modules/relay/routes/relay.controller.integration.spec.ts#L958) | A condition decides whether supertest#default runs |
+| 44 | `SUPERTEST-009` | [src/modules/relay/routes/relay.controller.integration.spec.ts:1030](https://github.com/safe-global/safe-client-gateway/blob/6fc44f0f88ad0e496acb04c8c043502e0239b0a7/src/modules/relay/routes/relay.controller.integration.spec.ts#L1030) | A condition decides whether supertest#default runs |
+| 45 | `SUPERTEST-009` | [src/modules/relay/routes/relay.controller.integration.spec.ts:1030](https://github.com/safe-global/safe-client-gateway/blob/6fc44f0f88ad0e496acb04c8c043502e0239b0a7/src/modules/relay/routes/relay.controller.integration.spec.ts#L1030) | A condition decides whether supertest#default runs |
+| 46 | `SUPERTEST-009` | [src/modules/relay/routes/relay.controller.integration.spec.ts:1095](https://github.com/safe-global/safe-client-gateway/blob/6fc44f0f88ad0e496acb04c8c043502e0239b0a7/src/modules/relay/routes/relay.controller.integration.spec.ts#L1095) | A condition decides whether supertest#default runs |
+| 47 | `SUPERTEST-009` | [src/modules/relay/routes/relay.controller.integration.spec.ts:1095](https://github.com/safe-global/safe-client-gateway/blob/6fc44f0f88ad0e496acb04c8c043502e0239b0a7/src/modules/relay/routes/relay.controller.integration.spec.ts#L1095) | A condition decides whether supertest#default runs |
 | 48 | `TYPEORM-007` | [src/modules/entitlements/routes/entitlements.service.integration.spec.ts:200](https://github.com/safe-global/safe-client-gateway/blob/6fc44f0f88ad0e496acb04c8c043502e0239b0a7/src/modules/entitlements/routes/entitlements.service.integration.spec.ts#L200) | Cannot verify typeorm#DataSource.getRepository where |
 | 49 | `TYPEORM-007` | [src/modules/entitlements/routes/entitlements.service.integration.spec.ts:223](https://github.com/safe-global/safe-client-gateway/blob/6fc44f0f88ad0e496acb04c8c043502e0239b0a7/src/modules/entitlements/routes/entitlements.service.integration.spec.ts#L223) | Cannot verify typeorm#DataSource.getRepository where |
 | 50 | `TYPEORM-008` | [src/modules/spaces/domain/address-books/address-book-items.repository.ts:216](https://github.com/safe-global/safe-client-gateway/blob/6fc44f0f88ad0e496acb04c8c043502e0239b0a7/src/modules/spaces/domain/address-books/address-book-items.repository.ts#L216) | Cannot verify typeorm#EntityManager where |
@@ -123,8 +106,9 @@ The following table groups the open checks by the reason that Code Assist record
 | 63 | `TYPEORM-011` | [scripts/backfill-field-encryption.ts:466](https://github.com/safe-global/safe-client-gateway/blob/6fc44f0f88ad0e496acb04c8c043502e0239b0a7/scripts/backfill-field-encryption.ts#L466) | Unresolved argument of typeorm#DataSource |
 | 64 | `TYPEORM-011` | [scripts/mark-deployed-counterfactual-safes.ts:101](https://github.com/safe-global/safe-client-gateway/blob/6fc44f0f88ad0e496acb04c8c043502e0239b0a7/scripts/mark-deployed-counterfactual-safes.ts#L101) | Unresolved argument of typeorm#DataSource |
 | 65 | `TYPEORM-011` | [scripts/mark-deployed-counterfactual-safes.ts:116](https://github.com/safe-global/safe-client-gateway/blob/6fc44f0f88ad0e496acb04c8c043502e0239b0a7/scripts/mark-deployed-counterfactual-safes.ts#L116) | Unresolved argument of typeorm#DataSource |
-| 66 | `ZOD-027` | [src/modules/data-decoder/domain/v2/entities/data-decoded.entity.ts:41](https://github.com/safe-global/safe-client-gateway/blob/6fc44f0f88ad0e496acb04c8c043502e0239b0a7/src/modules/data-decoder/domain/v2/entities/data-decoded.entity.ts#L41) | Unresolved argument of zod#z.object |
-| 67 | `ZOD-027` | [src/modules/data-decoder/domain/v2/entities/data-decoded.entity.ts:51](https://github.com/safe-global/safe-client-gateway/blob/6fc44f0f88ad0e496acb04c8c043502e0239b0a7/src/modules/data-decoder/domain/v2/entities/data-decoded.entity.ts#L51) | Unresolved argument of zod#z.object |
+| 66 | `TYPEORM-011` | [src/modules/month-end-balances/domain/capture/month-end-capture.service.integration.spec.ts:200](https://github.com/safe-global/safe-client-gateway/blob/6fc44f0f88ad0e496acb04c8c043502e0239b0a7/src/modules/month-end-balances/domain/capture/month-end-capture.service.integration.spec.ts#L200) | Unresolved argument of typeorm#DataSource |
+| 67 | `ZOD-027` | [src/modules/data-decoder/domain/v2/entities/data-decoded.entity.ts:41](https://github.com/safe-global/safe-client-gateway/blob/6fc44f0f88ad0e496acb04c8c043502e0239b0a7/src/modules/data-decoder/domain/v2/entities/data-decoded.entity.ts#L41) | Unresolved argument of zod#z.object |
+| 68 | `ZOD-027` | [src/modules/data-decoder/domain/v2/entities/data-decoded.entity.ts:51](https://github.com/safe-global/safe-client-gateway/blob/6fc44f0f88ad0e496acb04c8c043502e0239b0a7/src/modules/data-decoder/domain/v2/entities/data-decoded.entity.ts#L51) | Unresolved argument of zod#z.object |
 
 </details>
 
@@ -137,7 +121,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `supertest` | 7.3.2 | 0 | 11,799 | 18 | 0 |
 | `zod` | 4.6.7 | 0 | 1,559 | 2 | 1 |
 | `@nestjs/core` | 12.6.0 | 0 | 90 | 10 | 0 |
-| `typeorm` | 1.1.3 | 1 | 77 | 18 | 0 |
+| `typeorm` | 1.1.3 | 0 | 77 | 19 | 0 |
 | `jsonwebtoken` | 9.0.3 | 0 | 49 | 14 | 2 |
 | `@nestjs/testing` | 12.6.0 | 0 | 23 | 0 | 0 |
 | `redis` | 6.4.0 | 0 | 5 | 0 | 8 |
@@ -158,7 +142,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `@nestjs/platform-fastify` | 12.6.0 | 0 | 0 | 0 | 0 |
 | `@nestjs/schedule` | 12.0.4 | 0 | 0 | 0 | 0 |
 | `rxjs` | 7.8.2 | 0 | 0 | 0 | 0 |
-| **Total** | | **1** | **13,633** | **67** | **17** |
+| **Total** | | **0** | **13,633** | **68** | **17** |
 
 <details>
 <summary>Results by rule (84 rules)</summary>
@@ -233,7 +217,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`TYPEORM-008`](https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/packages/typeorm/src/entity-manager/EntityManager.ts#L1317-L1321) | 0 | 0 | 3 | 0 |
 | [`TYPEORM-009`](https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/packages/typeorm/src/entity-manager/EntityManager.ts#L844-L848) | 0 | 1 | 5 | 0 |
 | [`TYPEORM-010`](https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/packages/typeorm/src/entity-manager/EntityManager.ts#L844-L848) | 0 | 0 | 3 | 0 |
-| [`TYPEORM-011`](https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/packages/typeorm/src/data-source/DataSource.ts#L531-L535) | 1 | 20 | 5 | 0 |
+| [`TYPEORM-011`](https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/packages/typeorm/src/data-source/DataSource.ts#L531-L535) | 0 | 20 | 6 | 0 |
 | [`TYPEORM-013`](https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/packages/typeorm/src/data-source/DataSource.ts#L137-L155) | 0 | 42 | 0 | 0 |
 | [`VITE-005`](https://github.com/vitejs/vite/blob/e6dcf986d63006cf31fdaa3dc31fdfa4237f11b6/packages/vite/package.json#L194-L196) | 0 | 1 | 0 | 0 |
 | [`VITEST-007`](https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/packages/vitest/package.json#L114-L116) | 0 | 1 | 0 | 0 |
@@ -267,7 +251,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/safe-global/safe-client-gateway.git

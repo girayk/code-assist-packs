@@ -36,35 +36,35 @@ library,rule,outcome,file,line,reason
 @apollo/server,APOLLO-026,Open,packages/api/src/server.ts,801,Cannot verify @apollo/server/plugin/drainHttpServer#ApolloServerPluginDrainHttpServer httpServer
 @apollo/server,APOLLO-028,Passed,packages/api/src/__tests__/client-errors.test.ts,167,
 @apollo/server,APOLLO-030,Passed,packages/api/src/__tests__/client-errors.test.ts,166,
-cors,CORS-002,Open,packages/api/src/server.ts,822,Cannot verify cors#default origin
-cors,CORS-002,Open,packages/api/src/server.ts,824,Cannot verify cors#default origin
-cors,CORS-002,Open,packages/api/src/server.ts,826,Cannot verify cors#default origin
-cors,CORS-003,Open,packages/api/src/server.ts,822,"Cannot verify cors#default origin, methods, allowedHeaders, exposedHeaders, credentials, maxAge, preflightContinue, optionsSuccessStatus, headers"
-cors,CORS-003,Open,packages/api/src/server.ts,824,"Cannot verify cors#default origin, methods, allowedHeaders, exposedHeaders, credentials, maxAge, preflightContinue, optionsSuccessStatus, headers"
-cors,CORS-003,Open,packages/api/src/server.ts,826,"Cannot verify cors#default origin, methods, allowedHeaders, exposedHeaders, credentials, maxAge, preflightContinue, optionsSuccessStatus, headers"
+cors,CORS-002,Open,packages/api/src/server.ts,822,A condition decides whether cors#default runs
+cors,CORS-002,Open,packages/api/src/server.ts,824,A condition decides whether cors#default runs
+cors,CORS-002,Open,packages/api/src/server.ts,826,A condition decides whether cors#default runs
+cors,CORS-003,Open,packages/api/src/server.ts,822,A condition decides whether cors#default runs
+cors,CORS-003,Open,packages/api/src/server.ts,824,A condition decides whether cors#default runs
+cors,CORS-003,Open,packages/api/src/server.ts,826,A condition decides whether cors#default runs
 express,EXPRESS-005,Passed,packages/api/src/server.ts,815,
-express,EXPRESS-005,Open,packages/api/src/server.ts,822,Unresolved argument of express#default
-express,EXPRESS-005,Open,packages/api/src/server.ts,824,Unresolved argument of express#default
-express,EXPRESS-005,Open,packages/api/src/server.ts,826,Unresolved argument of express#default
+express,EXPRESS-005,Open,packages/api/src/server.ts,822,A condition decides whether express#default runs
+express,EXPRESS-005,Open,packages/api/src/server.ts,824,A condition decides whether express#default runs
+express,EXPRESS-005,Open,packages/api/src/server.ts,826,A condition decides whether express#default runs
 express,EXPRESS-005,Passed,packages/api/src/server.ts,829,
 express,EXPRESS-005,Passed,packages/api/src/server.ts,839,
 express,EXPRESS-005,Passed,packages/api/src/server.ts,856,
 express,EXPRESS-005,Open,packages/api/src/server.ts,927,Unresolved condition argument of express#default
 express,EXPRESS-007,Passed,packages/api/src/server.ts,845,
-express,EXPRESS-007,Open,packages/api/src/server.ts,861,Unresolved argument of express#default
+express,EXPRESS-007,Open,packages/api/src/server.ts,861,A condition decides whether express#default runs
 express,EXPRESS-007,Open,packages/api/src/server.ts,875,Unresolved argument of express#default
 express,EXPRESS-007,Passed,packages/api/src/server.ts,882,
-express,EXPRESS-007,Open,packages/api/src/server.ts,1050,Unresolved argument of express#default
-express,EXPRESS-007,Open,packages/api/src/server.ts,1066,Unresolved argument of express#default
-express,EXPRESS-007,Open,packages/api/src/server.ts,1068,Unresolved argument of express#default
-express,EXPRESS-007,Open,packages/api/src/server.ts,1072,Unresolved argument of express#default
-express,EXPRESS-007,Open,packages/api/src/server.ts,1076,Unresolved argument of express#default
-express,EXPRESS-007,Open,packages/api/src/server.ts,1097,Unresolved argument of express#default
-express,EXPRESS-007,Open,packages/api/src/server.ts,1113,Unresolved argument of express#default
-express,EXPRESS-007,Open,packages/api/src/server.ts,1116,Unresolved argument of express#default
-express,EXPRESS-007,Open,packages/api/src/server.ts,1120,Unresolved argument of express#default
-express,EXPRESS-010,Open,packages/api/src/server.ts,717,Unresolved argument of express#default
-express,EXPRESS-011,Open,packages/api/src/server.ts,717,Unresolved argument of express#default
+express,EXPRESS-007,Open,packages/api/src/server.ts,1050,A condition decides whether express#default runs
+express,EXPRESS-007,Open,packages/api/src/server.ts,1066,A condition decides whether express#default runs
+express,EXPRESS-007,Open,packages/api/src/server.ts,1068,A condition decides whether express#default runs
+express,EXPRESS-007,Open,packages/api/src/server.ts,1072,A condition decides whether express#default runs
+express,EXPRESS-007,Open,packages/api/src/server.ts,1076,A condition decides whether express#default runs
+express,EXPRESS-007,Open,packages/api/src/server.ts,1097,A condition decides whether express#default runs
+express,EXPRESS-007,Open,packages/api/src/server.ts,1113,A condition decides whether express#default runs
+express,EXPRESS-007,Open,packages/api/src/server.ts,1116,A condition decides whether express#default runs
+express,EXPRESS-007,Open,packages/api/src/server.ts,1120,A condition decides whether express#default runs
+express,EXPRESS-010,Open,packages/api/src/server.ts,717,A condition decides whether express#default runs
+express,EXPRESS-011,Open,packages/api/src/server.ts,717,A condition decides whether express#default runs
 express,EXPRESS-017,Passed,packages/api/src/server.ts,829,
 express,EXPRESS-022,Passed,packages/api/src/server.ts,859,
 express,EXPRESS-022,Passed,packages/api/src/server.ts,870,
@@ -72,32 +72,32 @@ express,EXPRESS-022,Passed,packages/api/src/server.ts,886,
 express,EXPRESS-022,Passed,packages/api/src/server.ts,889,
 express,EXPRESS-022,Passed,packages/api/src/server.ts,903,
 express,EXPRESS-022,Passed,packages/api/src/server.ts,1021,
-express,EXPRESS-022,Open,packages/api/src/server.ts,1039,Unresolved argument of express#default
-express,EXPRESS-022,Open,packages/api/src/server.ts,1040,Unresolved argument of express#default
-express,EXPRESS-022,Open,packages/api/src/server.ts,1042,Unresolved argument of express#default
-express,EXPRESS-022,Open,packages/api/src/server.ts,1088,Unresolved argument of express#default
+express,EXPRESS-022,Open,packages/api/src/server.ts,1039,A condition decides whether express#default runs
+express,EXPRESS-022,Open,packages/api/src/server.ts,1040,A condition decides whether express#default runs
+express,EXPRESS-022,Open,packages/api/src/server.ts,1042,A condition decides whether express#default runs
+express,EXPRESS-022,Open,packages/api/src/server.ts,1088,A condition decides whether express#default runs
 graphql,GRAPHQL-014,Passed,packages/api/src/__tests__/client-errors.test.ts,125,
 graphql,GRAPHQL-014,Passed,packages/api/src/__tests__/client-errors.test.ts,126,
 graphql,GRAPHQL-014,Passed,packages/api/src/graphql/errors.ts,26,
-graphql,GRAPHQL-014,Open,packages/api/src/server.ts,783,Unresolved argument of graphql#GraphQLError
-graphql,GRAPHQL-014,Open,packages/api/src/server.ts,938,Unresolved argument of graphql#GraphQLError
+graphql,GRAPHQL-014,Open,packages/api/src/server.ts,783,A condition decides whether graphql#GraphQLError runs
+graphql,GRAPHQL-014,Open,packages/api/src/server.ts,938,A condition decides whether graphql#GraphQLError runs
 graphql,GRAPHQL-014,Passed,packages/api/src/server.ts,951,
 graphql,GRAPHQL-015,Passed,packages/api/src/__tests__/client-errors.test.ts,125,
 graphql,GRAPHQL-015,Passed,packages/api/src/__tests__/client-errors.test.ts,126,
 graphql,GRAPHQL-015,Passed,packages/api/src/graphql/errors.ts,26,
-graphql,GRAPHQL-015,Open,packages/api/src/server.ts,783,Cannot verify graphql#GraphQLError originalError
-graphql,GRAPHQL-015,Open,packages/api/src/server.ts,938,Cannot verify graphql#GraphQLError originalError
+graphql,GRAPHQL-015,Open,packages/api/src/server.ts,783,A condition decides whether graphql#GraphQLError runs
+graphql,GRAPHQL-015,Open,packages/api/src/server.ts,938,A condition decides whether graphql#GraphQLError runs
 graphql,GRAPHQL-015,Passed,packages/api/src/server.ts,951,
 graphql,GRAPHQL-016,Passed,packages/api/src/__tests__/spec-roundtrip.test.ts,104,
-graphql,GRAPHQL-016,Open,packages/api/src/governance/query-complexity.ts,72,Cannot verify graphql#parse maxTokens
+graphql,GRAPHQL-016,Open,packages/api/src/governance/query-complexity.ts,72,A condition decides whether graphql#parse runs
 graphql,GRAPHQL-016,Passed,packages/odl/src/__tests__/codegen.test.ts,16,
 graphql,GRAPHQL-016,Passed,packages/odl/src/parser/index.ts,53,
 graphql,GRAPHQL-017,Passed,packages/api/src/__tests__/spec-roundtrip.test.ts,104,
-graphql,GRAPHQL-017,Open,packages/api/src/governance/query-complexity.ts,72,Cannot verify graphql#parse noLocation
+graphql,GRAPHQL-017,Open,packages/api/src/governance/query-complexity.ts,72,A condition decides whether graphql#parse runs
 graphql,GRAPHQL-017,Passed,packages/odl/src/__tests__/codegen.test.ts,16,
 graphql,GRAPHQL-017,Passed,packages/odl/src/parser/index.ts,53,
 graphql,GRAPHQL-018,Passed,packages/api/src/__tests__/spec-roundtrip.test.ts,104,
-graphql,GRAPHQL-018,Open,packages/api/src/governance/query-complexity.ts,72,Cannot verify graphql#parse allowEmptySelectionSets
+graphql,GRAPHQL-018,Open,packages/api/src/governance/query-complexity.ts,72,A condition decides whether graphql#parse runs
 graphql,GRAPHQL-018,Passed,packages/odl/src/__tests__/codegen.test.ts,16,
 graphql,GRAPHQL-018,Passed,packages/odl/src/parser/index.ts,53,
 helmet,HELMET-002,Not applicable,packages/api/src/server.ts,815,
@@ -686,7 +686,7 @@ vitest,VITEST-002,Passed,tests/spi-conformance/src/categories/search.ts,230,
 vitest,VITEST-002,Passed,tests/spi-conformance/src/categories/temporal.ts,23,
 vitest,VITEST-002,Passed,tests/spi-conformance/src/categories/transactions.ts,11,
 vitest,VITEST-002,Passed,tests/spi-conformance/src/known-failures.ts,142,
-vitest,VITEST-002,Open,tests/spi-conformance/src/postgres-provider.test.ts,94,Unresolved argument of vitest#afterAll
+vitest,VITEST-002,Open,tests/spi-conformance/src/postgres-provider.test.ts,94,A condition decides whether vitest#afterAll runs
 vitest,VITEST-002,Passed,tools/seed/src/__tests__/output.test.ts,23,
 vitest,VITEST-002,Passed,tools/seed/src/__tests__/output.test.ts,28,
 vitest,VITEST-004,Passed,packages/api/src/__tests__/redpanda-event-bus.test.ts,32,

@@ -1,26 +1,26 @@
 # sanidhyy/yt-clone
 
-The scan reported 1 warning. Nobody has reviewed the warning yet.
+The scan reported 1 warning. The review confirmed it.
 
 | | |
 |---|---|
 | Project | [sanidhyy/yt-clone](https://github.com/sanidhyy/yt-clone), "AI-Powered YouTube Clone using Next.js 15 and Mux." |
 | Commit | [`11b039a`](https://github.com/sanidhyy/yt-clone/tree/11b039a4cb813096608ba6d0d8e40bc9c38d25b0) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 188 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 1,806 checks. A check is one rule applied to one place in the code.
+Code Assist made 1,780 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 1 | Code Assist found that the code breaks the rule |
-| Passed | 692 | The code follows the rule |
+| Passed | 666 | The code follows the rule |
 | Open | 155 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 958 | The rule does not concern this place or the installed version |
-| **Total** | **1,806** | |
+| **Total** | **1,780** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
@@ -35,7 +35,7 @@ Every check is listed in [sanidhyy__yt-clone.csv](sanidhyy__yt-clone.csv). Some 
 | Rule | `CLERK-NEXT-005` ([source](https://github.com/clerk/javascript/blob/985ed9be05fb3d105bce9fd33563139ee0a60328/packages/nextjs/src/server/routeMatcher.ts#L26-L42)) |
 | Severity | Warning |
 | Library | `@clerk/nextjs` 7.9.7 |
-| Review | Not reviewed |
+| Review | Confirmed by reading the code |
 
 **Problem.** createRouteMatcher() is deprecated since 7.5.14: it emits a deprecation warning and middleware-based path matching can diverge from how Next.js routes requests.
 
@@ -49,9 +49,10 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 107 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 98 | It is added in a way that the source does not show completely. |
 | The rendered output cannot be read | 30 | It comes from other components or from a condition. |
 | An export or result cannot be read | 15 | Another function builds it. |
+| A value cannot be read with certainty | 9 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | The call cannot be followed | 3 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
 | **Total** | **155** | |
 
@@ -62,11 +63,11 @@ The following table groups the open checks by the reason that Code Assist record
 |---:|---|---|---|
 | 1 | `DATEFNS-008` | [src/modules/studio/ui/components/videos-section-row.tsx:85](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/studio/ui/components/videos-section-row.tsx#L85) | Unresolved argument of date-fns#format |
 | 2 | `DATEFNS-015` | [src/modules/comments/ui/components/comment-item.tsx:88](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/comments/ui/components/comment-item.tsx#L88) | Unresolved argument of date-fns#formatDistanceToNow |
-| 3 | `DRIZZLE-006` | [src/app/api/uploadthing/core.ts:35](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/app/api/uploadthing/core.ts#L35) | Unresolved argument of drizzle-orm/neon-http#drizzle |
-| 4 | `DRIZZLE-006` | [src/app/api/uploadthing/core.ts:71](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/app/api/uploadthing/core.ts#L71) | Unresolved argument of drizzle-orm/neon-http#drizzle |
-| 5 | `DRIZZLE-006` | [src/app/api/videos/webhook/route.ts:34](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/app/api/videos/webhook/route.ts#L34) | Unresolved argument of drizzle-orm/neon-http#drizzle |
-| 6 | `DRIZZLE-006` | [src/app/api/videos/workflows/thumbnail/route.ts:54](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/app/api/videos/workflows/thumbnail/route.ts#L54) | Unresolved argument of drizzle-orm/neon-http#drizzle |
-| 7 | `DRIZZLE-006` | [src/modules/videos/server/procedures.ts:437](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/videos/server/procedures.ts#L437) | Unresolved argument of drizzle-orm/neon-http#drizzle |
+| 3 | `DRIZZLE-006` | [src/app/api/uploadthing/core.ts:35](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/app/api/uploadthing/core.ts#L35) | A condition decides whether drizzle-orm/neon-http#drizzle runs |
+| 4 | `DRIZZLE-006` | [src/app/api/uploadthing/core.ts:71](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/app/api/uploadthing/core.ts#L71) | A condition decides whether drizzle-orm/neon-http#drizzle runs |
+| 5 | `DRIZZLE-006` | [src/app/api/videos/webhook/route.ts:34](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/app/api/videos/webhook/route.ts#L34) | A condition decides whether drizzle-orm/neon-http#drizzle runs |
+| 6 | `DRIZZLE-006` | [src/app/api/videos/workflows/thumbnail/route.ts:54](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/app/api/videos/workflows/thumbnail/route.ts#L54) | A condition decides whether drizzle-orm/neon-http#drizzle runs |
+| 7 | `DRIZZLE-006` | [src/modules/videos/server/procedures.ts:437](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/videos/server/procedures.ts#L437) | A condition decides whether drizzle-orm/neon-http#drizzle runs |
 | 8 | `DRIZZLE-009` | [src/app/api/users/webhook/route.ts:34](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/app/api/users/webhook/route.ts#L34) | Cannot verify drizzle-orm/neon-http#drizzle target, set |
 | 9 | `NEXT-FETCH-001` | [src/app/(home)/feed/subscriptions/page.tsx:1](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/app/%28home%29/feed/subscriptions/page.tsx#L1) | Unresolved nested view calls |
 | 10 | `NEXT-FETCH-001` | [src/app/(home)/feed/trending/page.tsx:1](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/app/%28home%29/feed/trending/page.tsx#L1) | Unresolved nested view calls |
@@ -122,99 +123,99 @@ The following table groups the open checks by the reason that Code Assist record
 | 60 | `RHF-010` | [src/components/ui/form.tsx:38](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/components/ui/form.tsx#L38) | Cannot verify react-hook-form#Controller name |
 | 61 | `TQ-QUERY-002` | [src/trpc/client.tsx:53](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/trpc/client.tsx#L53) | Cannot verify @tanstack/react-query#QueryClientProvider client |
 | 62 | `TRPC-009` | [src/trpc/init.ts:19](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/trpc/init.ts#L19) | Cannot verify @trpc/server#initTRPC.context transformer |
-| 63 | `TRPC-010` | [src/modules/comments/server/procedures.ts:22](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/comments/server/procedures.ts#L22) | Cannot verify @trpc/server#TRPCError code |
-| 64 | `TRPC-010` | [src/modules/comments/server/procedures.ts:26](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/comments/server/procedures.ts#L26) | Cannot verify @trpc/server#TRPCError code |
-| 65 | `TRPC-010` | [src/modules/playlists/server/procedures.ts:37](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/playlists/server/procedures.ts#L37) | Cannot verify @trpc/server#TRPCError code |
-| 66 | `TRPC-010` | [src/modules/playlists/server/procedures.ts:41](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/playlists/server/procedures.ts#L41) | Cannot verify @trpc/server#TRPCError code |
-| 67 | `TRPC-010` | [src/modules/playlists/server/procedures.ts:48](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/playlists/server/procedures.ts#L48) | Cannot verify @trpc/server#TRPCError code |
-| 68 | `TRPC-010` | [src/modules/playlists/server/procedures.ts:66](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/playlists/server/procedures.ts#L66) | Cannot verify @trpc/server#TRPCError code |
-| 69 | `TRPC-010` | [src/modules/playlists/server/procedures.ts:340](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/playlists/server/procedures.ts#L340) | Cannot verify @trpc/server#TRPCError code |
-| 70 | `TRPC-010` | [src/modules/playlists/server/procedures.ts:366](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/playlists/server/procedures.ts#L366) | Cannot verify @trpc/server#TRPCError code |
-| 71 | `TRPC-010` | [src/modules/playlists/server/procedures.ts:443](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/playlists/server/procedures.ts#L443) | Cannot verify @trpc/server#TRPCError code |
-| 72 | `TRPC-010` | [src/modules/playlists/server/procedures.ts:463](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/playlists/server/procedures.ts#L463) | Cannot verify @trpc/server#TRPCError code |
-| 73 | `TRPC-010` | [src/modules/playlists/server/procedures.ts:467](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/playlists/server/procedures.ts#L467) | Cannot verify @trpc/server#TRPCError code |
-| 74 | `TRPC-010` | [src/modules/playlists/server/procedures.ts:474](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/playlists/server/procedures.ts#L474) | Cannot verify @trpc/server#TRPCError code |
-| 75 | `TRPC-010` | [src/modules/studio/server/procedures.ts:81](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/studio/server/procedures.ts#L81) | Cannot verify @trpc/server#TRPCError code |
-| 76 | `TRPC-010` | [src/modules/suggestions/server/procedures.ts:29](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/suggestions/server/procedures.ts#L29) | Cannot verify @trpc/server#TRPCError code |
-| 77 | `TRPC-010` | [src/modules/users/server/procedures.ts:40](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/users/server/procedures.ts#L40) | Cannot verify @trpc/server#TRPCError code |
-| 78 | `TRPC-010` | [src/modules/videos/server/actions.ts:15](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/videos/server/actions.ts#L15) | Cannot verify @trpc/server#TRPCError code |
-| 79 | `TRPC-010` | [src/modules/videos/server/actions.ts:64](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/videos/server/actions.ts#L64) | Cannot verify @trpc/server#TRPCError code |
-| 80 | `TRPC-010` | [src/modules/videos/server/procedures.ts:82](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/videos/server/procedures.ts#L82) | Cannot verify @trpc/server#TRPCError code |
-| 81 | `TRPC-010` | [src/modules/videos/server/procedures.ts:104](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/videos/server/procedures.ts#L104) | Cannot verify @trpc/server#TRPCError code |
-| 82 | `TRPC-010` | [src/modules/videos/server/procedures.ts:124](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/videos/server/procedures.ts#L124) | Cannot verify @trpc/server#TRPCError code |
-| 83 | `TRPC-010` | [src/modules/videos/server/procedures.ts:399](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/videos/server/procedures.ts#L399) | Cannot verify @trpc/server#TRPCError code |
-| 84 | `TRPC-010` | [src/modules/videos/server/procedures.ts:414](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/videos/server/procedures.ts#L414) | Cannot verify @trpc/server#TRPCError code |
-| 85 | `TRPC-010` | [src/modules/videos/server/procedures.ts:433](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/videos/server/procedures.ts#L433) | Cannot verify @trpc/server#TRPCError code |
-| 86 | `TRPC-010` | [src/modules/videos/server/procedures.ts:443](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/videos/server/procedures.ts#L443) | Cannot verify @trpc/server#TRPCError code |
-| 87 | `TRPC-010` | [src/modules/videos/server/procedures.ts:449](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/videos/server/procedures.ts#L449) | Cannot verify @trpc/server#TRPCError code |
-| 88 | `TRPC-010` | [src/modules/videos/server/procedures.ts:470](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/videos/server/procedures.ts#L470) | Cannot verify @trpc/server#TRPCError code |
-| 89 | `TRPC-010` | [src/modules/videos/server/procedures.ts:471](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/videos/server/procedures.ts#L471) | Cannot verify @trpc/server#TRPCError code |
-| 90 | `TRPC-010` | [src/modules/videos/server/procedures.ts:487](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/videos/server/procedures.ts#L487) | Cannot verify @trpc/server#TRPCError code |
-| 91 | `TRPC-010` | [src/modules/videos/server/procedures.ts:490](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/videos/server/procedures.ts#L490) | Cannot verify @trpc/server#TRPCError code |
-| 92 | `TRPC-010` | [src/modules/videos/server/procedures.ts:507](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/videos/server/procedures.ts#L507) | Cannot verify @trpc/server#TRPCError code |
-| 93 | `TRPC-010` | [src/trpc/init.ts:37](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/trpc/init.ts#L37) | Cannot verify @trpc/server#TRPCError code |
-| 94 | `TRPC-011` | [src/modules/comments/server/procedures.ts:22](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/comments/server/procedures.ts#L22) | Cannot verify @trpc/server#TRPCError code |
-| 95 | `TRPC-011` | [src/modules/comments/server/procedures.ts:26](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/comments/server/procedures.ts#L26) | Cannot verify @trpc/server#TRPCError code |
-| 96 | `TRPC-011` | [src/modules/playlists/server/procedures.ts:37](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/playlists/server/procedures.ts#L37) | Cannot verify @trpc/server#TRPCError code |
-| 97 | `TRPC-011` | [src/modules/playlists/server/procedures.ts:41](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/playlists/server/procedures.ts#L41) | Cannot verify @trpc/server#TRPCError code |
-| 98 | `TRPC-011` | [src/modules/playlists/server/procedures.ts:48](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/playlists/server/procedures.ts#L48) | Cannot verify @trpc/server#TRPCError code |
-| 99 | `TRPC-011` | [src/modules/playlists/server/procedures.ts:66](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/playlists/server/procedures.ts#L66) | Cannot verify @trpc/server#TRPCError code |
-| 100 | `TRPC-011` | [src/modules/playlists/server/procedures.ts:340](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/playlists/server/procedures.ts#L340) | Cannot verify @trpc/server#TRPCError code |
-| 101 | `TRPC-011` | [src/modules/playlists/server/procedures.ts:366](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/playlists/server/procedures.ts#L366) | Cannot verify @trpc/server#TRPCError code |
-| 102 | `TRPC-011` | [src/modules/playlists/server/procedures.ts:443](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/playlists/server/procedures.ts#L443) | Cannot verify @trpc/server#TRPCError code |
-| 103 | `TRPC-011` | [src/modules/playlists/server/procedures.ts:463](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/playlists/server/procedures.ts#L463) | Cannot verify @trpc/server#TRPCError code |
-| 104 | `TRPC-011` | [src/modules/playlists/server/procedures.ts:467](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/playlists/server/procedures.ts#L467) | Cannot verify @trpc/server#TRPCError code |
-| 105 | `TRPC-011` | [src/modules/playlists/server/procedures.ts:474](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/playlists/server/procedures.ts#L474) | Cannot verify @trpc/server#TRPCError code |
-| 106 | `TRPC-011` | [src/modules/studio/server/procedures.ts:81](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/studio/server/procedures.ts#L81) | Cannot verify @trpc/server#TRPCError code |
-| 107 | `TRPC-011` | [src/modules/suggestions/server/procedures.ts:29](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/suggestions/server/procedures.ts#L29) | Cannot verify @trpc/server#TRPCError code |
-| 108 | `TRPC-011` | [src/modules/users/server/procedures.ts:40](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/users/server/procedures.ts#L40) | Cannot verify @trpc/server#TRPCError code |
-| 109 | `TRPC-011` | [src/modules/videos/server/actions.ts:15](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/videos/server/actions.ts#L15) | Cannot verify @trpc/server#TRPCError code |
-| 110 | `TRPC-011` | [src/modules/videos/server/actions.ts:64](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/videos/server/actions.ts#L64) | Cannot verify @trpc/server#TRPCError code |
-| 111 | `TRPC-011` | [src/modules/videos/server/procedures.ts:82](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/videos/server/procedures.ts#L82) | Cannot verify @trpc/server#TRPCError code |
-| 112 | `TRPC-011` | [src/modules/videos/server/procedures.ts:104](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/videos/server/procedures.ts#L104) | Cannot verify @trpc/server#TRPCError code |
-| 113 | `TRPC-011` | [src/modules/videos/server/procedures.ts:124](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/videos/server/procedures.ts#L124) | Cannot verify @trpc/server#TRPCError code |
-| 114 | `TRPC-011` | [src/modules/videos/server/procedures.ts:399](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/videos/server/procedures.ts#L399) | Cannot verify @trpc/server#TRPCError code |
-| 115 | `TRPC-011` | [src/modules/videos/server/procedures.ts:414](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/videos/server/procedures.ts#L414) | Cannot verify @trpc/server#TRPCError code |
-| 116 | `TRPC-011` | [src/modules/videos/server/procedures.ts:433](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/videos/server/procedures.ts#L433) | Cannot verify @trpc/server#TRPCError code |
-| 117 | `TRPC-011` | [src/modules/videos/server/procedures.ts:443](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/videos/server/procedures.ts#L443) | Cannot verify @trpc/server#TRPCError code |
-| 118 | `TRPC-011` | [src/modules/videos/server/procedures.ts:449](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/videos/server/procedures.ts#L449) | Cannot verify @trpc/server#TRPCError code |
-| 119 | `TRPC-011` | [src/modules/videos/server/procedures.ts:470](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/videos/server/procedures.ts#L470) | Cannot verify @trpc/server#TRPCError code |
-| 120 | `TRPC-011` | [src/modules/videos/server/procedures.ts:471](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/videos/server/procedures.ts#L471) | Cannot verify @trpc/server#TRPCError code |
-| 121 | `TRPC-011` | [src/modules/videos/server/procedures.ts:487](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/videos/server/procedures.ts#L487) | Cannot verify @trpc/server#TRPCError code |
-| 122 | `TRPC-011` | [src/modules/videos/server/procedures.ts:490](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/videos/server/procedures.ts#L490) | Cannot verify @trpc/server#TRPCError code |
-| 123 | `TRPC-011` | [src/modules/videos/server/procedures.ts:507](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/videos/server/procedures.ts#L507) | Cannot verify @trpc/server#TRPCError code |
-| 124 | `TRPC-011` | [src/trpc/init.ts:37](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/trpc/init.ts#L37) | Cannot verify @trpc/server#TRPCError code |
-| 125 | `TRPC-012` | [src/modules/comments/server/procedures.ts:22](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/comments/server/procedures.ts#L22) | Unresolved argument of @trpc/server#TRPCError |
-| 126 | `TRPC-012` | [src/modules/comments/server/procedures.ts:26](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/comments/server/procedures.ts#L26) | Unresolved argument of @trpc/server#TRPCError |
-| 127 | `TRPC-012` | [src/modules/playlists/server/procedures.ts:37](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/playlists/server/procedures.ts#L37) | Unresolved argument of @trpc/server#TRPCError |
-| 128 | `TRPC-012` | [src/modules/playlists/server/procedures.ts:41](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/playlists/server/procedures.ts#L41) | Unresolved argument of @trpc/server#TRPCError |
-| 129 | `TRPC-012` | [src/modules/playlists/server/procedures.ts:48](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/playlists/server/procedures.ts#L48) | Unresolved argument of @trpc/server#TRPCError |
-| 130 | `TRPC-012` | [src/modules/playlists/server/procedures.ts:66](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/playlists/server/procedures.ts#L66) | Unresolved argument of @trpc/server#TRPCError |
-| 131 | `TRPC-012` | [src/modules/playlists/server/procedures.ts:340](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/playlists/server/procedures.ts#L340) | Unresolved argument of @trpc/server#TRPCError |
-| 132 | `TRPC-012` | [src/modules/playlists/server/procedures.ts:366](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/playlists/server/procedures.ts#L366) | Unresolved argument of @trpc/server#TRPCError |
-| 133 | `TRPC-012` | [src/modules/playlists/server/procedures.ts:443](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/playlists/server/procedures.ts#L443) | Unresolved argument of @trpc/server#TRPCError |
-| 134 | `TRPC-012` | [src/modules/playlists/server/procedures.ts:463](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/playlists/server/procedures.ts#L463) | Unresolved argument of @trpc/server#TRPCError |
-| 135 | `TRPC-012` | [src/modules/playlists/server/procedures.ts:467](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/playlists/server/procedures.ts#L467) | Unresolved argument of @trpc/server#TRPCError |
-| 136 | `TRPC-012` | [src/modules/playlists/server/procedures.ts:474](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/playlists/server/procedures.ts#L474) | Unresolved argument of @trpc/server#TRPCError |
-| 137 | `TRPC-012` | [src/modules/studio/server/procedures.ts:81](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/studio/server/procedures.ts#L81) | Unresolved argument of @trpc/server#TRPCError |
-| 138 | `TRPC-012` | [src/modules/suggestions/server/procedures.ts:29](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/suggestions/server/procedures.ts#L29) | Unresolved argument of @trpc/server#TRPCError |
-| 139 | `TRPC-012` | [src/modules/users/server/procedures.ts:40](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/users/server/procedures.ts#L40) | Unresolved argument of @trpc/server#TRPCError |
-| 140 | `TRPC-012` | [src/modules/videos/server/actions.ts:15](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/videos/server/actions.ts#L15) | Unresolved argument of @trpc/server#TRPCError |
-| 141 | `TRPC-012` | [src/modules/videos/server/actions.ts:64](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/videos/server/actions.ts#L64) | Unresolved argument of @trpc/server#TRPCError |
-| 142 | `TRPC-012` | [src/modules/videos/server/procedures.ts:82](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/videos/server/procedures.ts#L82) | Unresolved argument of @trpc/server#TRPCError |
-| 143 | `TRPC-012` | [src/modules/videos/server/procedures.ts:104](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/videos/server/procedures.ts#L104) | Unresolved argument of @trpc/server#TRPCError |
-| 144 | `TRPC-012` | [src/modules/videos/server/procedures.ts:124](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/videos/server/procedures.ts#L124) | Unresolved argument of @trpc/server#TRPCError |
-| 145 | `TRPC-012` | [src/modules/videos/server/procedures.ts:399](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/videos/server/procedures.ts#L399) | Unresolved argument of @trpc/server#TRPCError |
-| 146 | `TRPC-012` | [src/modules/videos/server/procedures.ts:414](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/videos/server/procedures.ts#L414) | Unresolved argument of @trpc/server#TRPCError |
-| 147 | `TRPC-012` | [src/modules/videos/server/procedures.ts:433](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/videos/server/procedures.ts#L433) | Unresolved argument of @trpc/server#TRPCError |
-| 148 | `TRPC-012` | [src/modules/videos/server/procedures.ts:443](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/videos/server/procedures.ts#L443) | Unresolved argument of @trpc/server#TRPCError |
-| 149 | `TRPC-012` | [src/modules/videos/server/procedures.ts:449](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/videos/server/procedures.ts#L449) | Unresolved argument of @trpc/server#TRPCError |
-| 150 | `TRPC-012` | [src/modules/videos/server/procedures.ts:470](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/videos/server/procedures.ts#L470) | Unresolved argument of @trpc/server#TRPCError |
-| 151 | `TRPC-012` | [src/modules/videos/server/procedures.ts:471](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/videos/server/procedures.ts#L471) | Unresolved argument of @trpc/server#TRPCError |
-| 152 | `TRPC-012` | [src/modules/videos/server/procedures.ts:487](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/videos/server/procedures.ts#L487) | Unresolved argument of @trpc/server#TRPCError |
-| 153 | `TRPC-012` | [src/modules/videos/server/procedures.ts:490](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/videos/server/procedures.ts#L490) | Unresolved argument of @trpc/server#TRPCError |
-| 154 | `TRPC-012` | [src/modules/videos/server/procedures.ts:507](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/videos/server/procedures.ts#L507) | Unresolved argument of @trpc/server#TRPCError |
-| 155 | `TRPC-012` | [src/trpc/init.ts:37](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/trpc/init.ts#L37) | Unresolved argument of @trpc/server#TRPCError |
+| 63 | `TRPC-010` | [src/modules/comments/server/procedures.ts:22](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/comments/server/procedures.ts#L22) | A condition decides whether @trpc/server#TRPCError runs |
+| 64 | `TRPC-010` | [src/modules/comments/server/procedures.ts:26](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/comments/server/procedures.ts#L26) | A condition decides whether @trpc/server#TRPCError runs |
+| 65 | `TRPC-010` | [src/modules/playlists/server/procedures.ts:37](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/playlists/server/procedures.ts#L37) | A condition decides whether @trpc/server#TRPCError runs |
+| 66 | `TRPC-010` | [src/modules/playlists/server/procedures.ts:41](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/playlists/server/procedures.ts#L41) | A condition decides whether @trpc/server#TRPCError runs |
+| 67 | `TRPC-010` | [src/modules/playlists/server/procedures.ts:48](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/playlists/server/procedures.ts#L48) | A condition decides whether @trpc/server#TRPCError runs |
+| 68 | `TRPC-010` | [src/modules/playlists/server/procedures.ts:66](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/playlists/server/procedures.ts#L66) | A condition decides whether @trpc/server#TRPCError runs |
+| 69 | `TRPC-010` | [src/modules/playlists/server/procedures.ts:340](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/playlists/server/procedures.ts#L340) | A condition decides whether @trpc/server#TRPCError runs |
+| 70 | `TRPC-010` | [src/modules/playlists/server/procedures.ts:366](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/playlists/server/procedures.ts#L366) | A condition decides whether @trpc/server#TRPCError runs |
+| 71 | `TRPC-010` | [src/modules/playlists/server/procedures.ts:443](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/playlists/server/procedures.ts#L443) | A condition decides whether @trpc/server#TRPCError runs |
+| 72 | `TRPC-010` | [src/modules/playlists/server/procedures.ts:463](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/playlists/server/procedures.ts#L463) | A condition decides whether @trpc/server#TRPCError runs |
+| 73 | `TRPC-010` | [src/modules/playlists/server/procedures.ts:467](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/playlists/server/procedures.ts#L467) | A condition decides whether @trpc/server#TRPCError runs |
+| 74 | `TRPC-010` | [src/modules/playlists/server/procedures.ts:474](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/playlists/server/procedures.ts#L474) | A condition decides whether @trpc/server#TRPCError runs |
+| 75 | `TRPC-010` | [src/modules/studio/server/procedures.ts:81](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/studio/server/procedures.ts#L81) | A condition decides whether @trpc/server#TRPCError runs |
+| 76 | `TRPC-010` | [src/modules/suggestions/server/procedures.ts:29](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/suggestions/server/procedures.ts#L29) | A condition decides whether @trpc/server#TRPCError runs |
+| 77 | `TRPC-010` | [src/modules/users/server/procedures.ts:40](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/users/server/procedures.ts#L40) | A condition decides whether @trpc/server#TRPCError runs |
+| 78 | `TRPC-010` | [src/modules/videos/server/actions.ts:15](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/videos/server/actions.ts#L15) | A condition decides whether @trpc/server#TRPCError runs |
+| 79 | `TRPC-010` | [src/modules/videos/server/actions.ts:64](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/videos/server/actions.ts#L64) | A condition decides whether @trpc/server#TRPCError runs |
+| 80 | `TRPC-010` | [src/modules/videos/server/procedures.ts:82](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/videos/server/procedures.ts#L82) | A condition decides whether @trpc/server#TRPCError runs |
+| 81 | `TRPC-010` | [src/modules/videos/server/procedures.ts:104](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/videos/server/procedures.ts#L104) | A condition decides whether @trpc/server#TRPCError runs |
+| 82 | `TRPC-010` | [src/modules/videos/server/procedures.ts:124](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/videos/server/procedures.ts#L124) | A condition decides whether @trpc/server#TRPCError runs |
+| 83 | `TRPC-010` | [src/modules/videos/server/procedures.ts:399](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/videos/server/procedures.ts#L399) | A condition decides whether @trpc/server#TRPCError runs |
+| 84 | `TRPC-010` | [src/modules/videos/server/procedures.ts:414](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/videos/server/procedures.ts#L414) | A condition decides whether @trpc/server#TRPCError runs |
+| 85 | `TRPC-010` | [src/modules/videos/server/procedures.ts:433](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/videos/server/procedures.ts#L433) | A condition decides whether @trpc/server#TRPCError runs |
+| 86 | `TRPC-010` | [src/modules/videos/server/procedures.ts:443](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/videos/server/procedures.ts#L443) | A condition decides whether @trpc/server#TRPCError runs |
+| 87 | `TRPC-010` | [src/modules/videos/server/procedures.ts:449](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/videos/server/procedures.ts#L449) | A condition decides whether @trpc/server#TRPCError runs |
+| 88 | `TRPC-010` | [src/modules/videos/server/procedures.ts:470](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/videos/server/procedures.ts#L470) | A condition decides whether @trpc/server#TRPCError runs |
+| 89 | `TRPC-010` | [src/modules/videos/server/procedures.ts:471](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/videos/server/procedures.ts#L471) | A condition decides whether @trpc/server#TRPCError runs |
+| 90 | `TRPC-010` | [src/modules/videos/server/procedures.ts:487](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/videos/server/procedures.ts#L487) | A condition decides whether @trpc/server#TRPCError runs |
+| 91 | `TRPC-010` | [src/modules/videos/server/procedures.ts:490](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/videos/server/procedures.ts#L490) | A condition decides whether @trpc/server#TRPCError runs |
+| 92 | `TRPC-010` | [src/modules/videos/server/procedures.ts:507](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/videos/server/procedures.ts#L507) | A condition decides whether @trpc/server#TRPCError runs |
+| 93 | `TRPC-010` | [src/trpc/init.ts:37](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/trpc/init.ts#L37) | A condition decides whether @trpc/server#TRPCError runs |
+| 94 | `TRPC-011` | [src/modules/comments/server/procedures.ts:22](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/comments/server/procedures.ts#L22) | A condition decides whether @trpc/server#TRPCError runs |
+| 95 | `TRPC-011` | [src/modules/comments/server/procedures.ts:26](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/comments/server/procedures.ts#L26) | A condition decides whether @trpc/server#TRPCError runs |
+| 96 | `TRPC-011` | [src/modules/playlists/server/procedures.ts:37](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/playlists/server/procedures.ts#L37) | A condition decides whether @trpc/server#TRPCError runs |
+| 97 | `TRPC-011` | [src/modules/playlists/server/procedures.ts:41](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/playlists/server/procedures.ts#L41) | A condition decides whether @trpc/server#TRPCError runs |
+| 98 | `TRPC-011` | [src/modules/playlists/server/procedures.ts:48](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/playlists/server/procedures.ts#L48) | A condition decides whether @trpc/server#TRPCError runs |
+| 99 | `TRPC-011` | [src/modules/playlists/server/procedures.ts:66](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/playlists/server/procedures.ts#L66) | A condition decides whether @trpc/server#TRPCError runs |
+| 100 | `TRPC-011` | [src/modules/playlists/server/procedures.ts:340](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/playlists/server/procedures.ts#L340) | A condition decides whether @trpc/server#TRPCError runs |
+| 101 | `TRPC-011` | [src/modules/playlists/server/procedures.ts:366](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/playlists/server/procedures.ts#L366) | A condition decides whether @trpc/server#TRPCError runs |
+| 102 | `TRPC-011` | [src/modules/playlists/server/procedures.ts:443](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/playlists/server/procedures.ts#L443) | A condition decides whether @trpc/server#TRPCError runs |
+| 103 | `TRPC-011` | [src/modules/playlists/server/procedures.ts:463](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/playlists/server/procedures.ts#L463) | A condition decides whether @trpc/server#TRPCError runs |
+| 104 | `TRPC-011` | [src/modules/playlists/server/procedures.ts:467](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/playlists/server/procedures.ts#L467) | A condition decides whether @trpc/server#TRPCError runs |
+| 105 | `TRPC-011` | [src/modules/playlists/server/procedures.ts:474](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/playlists/server/procedures.ts#L474) | A condition decides whether @trpc/server#TRPCError runs |
+| 106 | `TRPC-011` | [src/modules/studio/server/procedures.ts:81](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/studio/server/procedures.ts#L81) | A condition decides whether @trpc/server#TRPCError runs |
+| 107 | `TRPC-011` | [src/modules/suggestions/server/procedures.ts:29](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/suggestions/server/procedures.ts#L29) | A condition decides whether @trpc/server#TRPCError runs |
+| 108 | `TRPC-011` | [src/modules/users/server/procedures.ts:40](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/users/server/procedures.ts#L40) | A condition decides whether @trpc/server#TRPCError runs |
+| 109 | `TRPC-011` | [src/modules/videos/server/actions.ts:15](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/videos/server/actions.ts#L15) | A condition decides whether @trpc/server#TRPCError runs |
+| 110 | `TRPC-011` | [src/modules/videos/server/actions.ts:64](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/videos/server/actions.ts#L64) | A condition decides whether @trpc/server#TRPCError runs |
+| 111 | `TRPC-011` | [src/modules/videos/server/procedures.ts:82](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/videos/server/procedures.ts#L82) | A condition decides whether @trpc/server#TRPCError runs |
+| 112 | `TRPC-011` | [src/modules/videos/server/procedures.ts:104](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/videos/server/procedures.ts#L104) | A condition decides whether @trpc/server#TRPCError runs |
+| 113 | `TRPC-011` | [src/modules/videos/server/procedures.ts:124](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/videos/server/procedures.ts#L124) | A condition decides whether @trpc/server#TRPCError runs |
+| 114 | `TRPC-011` | [src/modules/videos/server/procedures.ts:399](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/videos/server/procedures.ts#L399) | A condition decides whether @trpc/server#TRPCError runs |
+| 115 | `TRPC-011` | [src/modules/videos/server/procedures.ts:414](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/videos/server/procedures.ts#L414) | A condition decides whether @trpc/server#TRPCError runs |
+| 116 | `TRPC-011` | [src/modules/videos/server/procedures.ts:433](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/videos/server/procedures.ts#L433) | A condition decides whether @trpc/server#TRPCError runs |
+| 117 | `TRPC-011` | [src/modules/videos/server/procedures.ts:443](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/videos/server/procedures.ts#L443) | A condition decides whether @trpc/server#TRPCError runs |
+| 118 | `TRPC-011` | [src/modules/videos/server/procedures.ts:449](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/videos/server/procedures.ts#L449) | A condition decides whether @trpc/server#TRPCError runs |
+| 119 | `TRPC-011` | [src/modules/videos/server/procedures.ts:470](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/videos/server/procedures.ts#L470) | A condition decides whether @trpc/server#TRPCError runs |
+| 120 | `TRPC-011` | [src/modules/videos/server/procedures.ts:471](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/videos/server/procedures.ts#L471) | A condition decides whether @trpc/server#TRPCError runs |
+| 121 | `TRPC-011` | [src/modules/videos/server/procedures.ts:487](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/videos/server/procedures.ts#L487) | A condition decides whether @trpc/server#TRPCError runs |
+| 122 | `TRPC-011` | [src/modules/videos/server/procedures.ts:490](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/videos/server/procedures.ts#L490) | A condition decides whether @trpc/server#TRPCError runs |
+| 123 | `TRPC-011` | [src/modules/videos/server/procedures.ts:507](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/videos/server/procedures.ts#L507) | A condition decides whether @trpc/server#TRPCError runs |
+| 124 | `TRPC-011` | [src/trpc/init.ts:37](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/trpc/init.ts#L37) | A condition decides whether @trpc/server#TRPCError runs |
+| 125 | `TRPC-012` | [src/modules/comments/server/procedures.ts:22](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/comments/server/procedures.ts#L22) | A condition decides whether @trpc/server#TRPCError runs |
+| 126 | `TRPC-012` | [src/modules/comments/server/procedures.ts:26](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/comments/server/procedures.ts#L26) | A condition decides whether @trpc/server#TRPCError runs |
+| 127 | `TRPC-012` | [src/modules/playlists/server/procedures.ts:37](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/playlists/server/procedures.ts#L37) | A condition decides whether @trpc/server#TRPCError runs |
+| 128 | `TRPC-012` | [src/modules/playlists/server/procedures.ts:41](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/playlists/server/procedures.ts#L41) | A condition decides whether @trpc/server#TRPCError runs |
+| 129 | `TRPC-012` | [src/modules/playlists/server/procedures.ts:48](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/playlists/server/procedures.ts#L48) | A condition decides whether @trpc/server#TRPCError runs |
+| 130 | `TRPC-012` | [src/modules/playlists/server/procedures.ts:66](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/playlists/server/procedures.ts#L66) | A condition decides whether @trpc/server#TRPCError runs |
+| 131 | `TRPC-012` | [src/modules/playlists/server/procedures.ts:340](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/playlists/server/procedures.ts#L340) | A condition decides whether @trpc/server#TRPCError runs |
+| 132 | `TRPC-012` | [src/modules/playlists/server/procedures.ts:366](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/playlists/server/procedures.ts#L366) | A condition decides whether @trpc/server#TRPCError runs |
+| 133 | `TRPC-012` | [src/modules/playlists/server/procedures.ts:443](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/playlists/server/procedures.ts#L443) | A condition decides whether @trpc/server#TRPCError runs |
+| 134 | `TRPC-012` | [src/modules/playlists/server/procedures.ts:463](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/playlists/server/procedures.ts#L463) | A condition decides whether @trpc/server#TRPCError runs |
+| 135 | `TRPC-012` | [src/modules/playlists/server/procedures.ts:467](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/playlists/server/procedures.ts#L467) | A condition decides whether @trpc/server#TRPCError runs |
+| 136 | `TRPC-012` | [src/modules/playlists/server/procedures.ts:474](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/playlists/server/procedures.ts#L474) | A condition decides whether @trpc/server#TRPCError runs |
+| 137 | `TRPC-012` | [src/modules/studio/server/procedures.ts:81](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/studio/server/procedures.ts#L81) | A condition decides whether @trpc/server#TRPCError runs |
+| 138 | `TRPC-012` | [src/modules/suggestions/server/procedures.ts:29](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/suggestions/server/procedures.ts#L29) | A condition decides whether @trpc/server#TRPCError runs |
+| 139 | `TRPC-012` | [src/modules/users/server/procedures.ts:40](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/users/server/procedures.ts#L40) | A condition decides whether @trpc/server#TRPCError runs |
+| 140 | `TRPC-012` | [src/modules/videos/server/actions.ts:15](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/videos/server/actions.ts#L15) | A condition decides whether @trpc/server#TRPCError runs |
+| 141 | `TRPC-012` | [src/modules/videos/server/actions.ts:64](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/videos/server/actions.ts#L64) | A condition decides whether @trpc/server#TRPCError runs |
+| 142 | `TRPC-012` | [src/modules/videos/server/procedures.ts:82](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/videos/server/procedures.ts#L82) | A condition decides whether @trpc/server#TRPCError runs |
+| 143 | `TRPC-012` | [src/modules/videos/server/procedures.ts:104](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/videos/server/procedures.ts#L104) | A condition decides whether @trpc/server#TRPCError runs |
+| 144 | `TRPC-012` | [src/modules/videos/server/procedures.ts:124](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/videos/server/procedures.ts#L124) | A condition decides whether @trpc/server#TRPCError runs |
+| 145 | `TRPC-012` | [src/modules/videos/server/procedures.ts:399](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/videos/server/procedures.ts#L399) | A condition decides whether @trpc/server#TRPCError runs |
+| 146 | `TRPC-012` | [src/modules/videos/server/procedures.ts:414](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/videos/server/procedures.ts#L414) | A condition decides whether @trpc/server#TRPCError runs |
+| 147 | `TRPC-012` | [src/modules/videos/server/procedures.ts:433](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/videos/server/procedures.ts#L433) | A condition decides whether @trpc/server#TRPCError runs |
+| 148 | `TRPC-012` | [src/modules/videos/server/procedures.ts:443](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/videos/server/procedures.ts#L443) | A condition decides whether @trpc/server#TRPCError runs |
+| 149 | `TRPC-012` | [src/modules/videos/server/procedures.ts:449](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/videos/server/procedures.ts#L449) | A condition decides whether @trpc/server#TRPCError runs |
+| 150 | `TRPC-012` | [src/modules/videos/server/procedures.ts:470](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/videos/server/procedures.ts#L470) | A condition decides whether @trpc/server#TRPCError runs |
+| 151 | `TRPC-012` | [src/modules/videos/server/procedures.ts:471](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/videos/server/procedures.ts#L471) | A condition decides whether @trpc/server#TRPCError runs |
+| 152 | `TRPC-012` | [src/modules/videos/server/procedures.ts:487](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/videos/server/procedures.ts#L487) | A condition decides whether @trpc/server#TRPCError runs |
+| 153 | `TRPC-012` | [src/modules/videos/server/procedures.ts:490](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/videos/server/procedures.ts#L490) | A condition decides whether @trpc/server#TRPCError runs |
+| 154 | `TRPC-012` | [src/modules/videos/server/procedures.ts:507](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/modules/videos/server/procedures.ts#L507) | A condition decides whether @trpc/server#TRPCError runs |
+| 155 | `TRPC-012` | [src/trpc/init.ts:37](https://github.com/sanidhyy/yt-clone/blob/11b039a4cb813096608ba6d0d8e40bc9c38d25b0/src/trpc/init.ts#L37) | A condition decides whether @trpc/server#TRPCError runs |
 
 </details>
 
@@ -225,7 +226,7 @@ The following table lists the libraries in this project that have a rule pack.
 | Library | Installed | Failed | Passed | Open | Not applicable |
 |---|---|---:|---:|---:|---:|
 | `next` | 16.4.5 | 0 | 164 | 50 | 957 |
-| `drizzle-orm` | 0.45.4 | 0 | 269 | 6 | 0 |
+| `drizzle-orm` | 0.45.4 | 0 | 243 | 6 | 0 |
 | `@trpc/server` | 11.18.0 | 0 | 38 | 94 | 0 |
 | `zod` | 4.6.7 | 0 | 101 | 0 | 0 |
 | `react` | 19.3.1 | 0 | 83 | 0 | 0 |
@@ -236,10 +237,10 @@ The following table lists the libraries in this project that have a rule pack.
 | `openai` | 7.27.0 | 0 | 2 | 0 | 1 |
 | `react-dom` | 19.3.1 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 4.3.5 | 0 | 0 | 0 | 0 |
-| **Total** | | **1** | **692** | **155** | **958** |
+| **Total** | | **1** | **666** | **155** | **958** |
 
 <details>
-<summary>Results by rule (68 rules)</summary>
+<summary>Results by rule (67 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
@@ -254,7 +255,6 @@ The following table lists the libraries in this project that have a rule pack.
 | [`DRIZZLE-009`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/insert.ts#L369-L389) | 0 | 5 | 1 | 0 |
 | [`DRIZZLE-012`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/query-promise.ts#L27-L34) | 0 | 190 | 0 | 0 |
 | [`DRIZZLE-018`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/insert.ts#L84-L90) | 0 | 12 | 0 | 0 |
-| [`DRIZZLE-019`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/dialect.ts#L140-L149) | 0 | 26 | 0 | 0 |
 | [`DRIZZLE-020`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/insert.ts#L369-L389) | 0 | 6 | 0 | 0 |
 | [`NEXT-ACTION-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/01-directives/use-server.mdx#L48) | 0 | 1 | 0 | 425 |
 | [`NEXT-APP-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/01-getting-started/15-route-handlers.mdx#L140-L171) | 0 | 24 | 0 | 0 |
@@ -328,7 +328,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/sanidhyy/yt-clone.git

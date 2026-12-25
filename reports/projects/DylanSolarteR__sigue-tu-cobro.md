@@ -1,13 +1,13 @@
 # DylanSolarteR/sigue-tu-cobro
 
-The scan reported 1 warning. Nobody has reviewed the warning yet.
+The scan reported 1 warning. The review confirmed it.
 
 | | |
 |---|---|
 | Project | [DylanSolarteR/sigue-tu-cobro](https://github.com/DylanSolarteR/sigue-tu-cobro) |
 | Commit | [`73c8be8`](https://github.com/DylanSolarteR/sigue-tu-cobro/tree/73c8be88fe38f3247877e7ca0811d8179adcda57) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 175 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -35,7 +35,7 @@ Every check is listed in [DylanSolarteR__sigue-tu-cobro.csv](DylanSolarteR__sigu
 | Rule | `CLERK-NEXT-005` ([source](https://github.com/clerk/javascript/blob/985ed9be05fb3d105bce9fd33563139ee0a60328/packages/nextjs/src/server/routeMatcher.ts#L26-L42)) |
 | Severity | Warning |
 | Library | `@clerk/nextjs` 7.9.25 |
-| Review | Not reviewed |
+| Review | Confirmed by reading the code |
 
 **Problem.** createRouteMatcher() is deprecated since 7.5.14: it emits a deprecation warning and middleware-based path matching can diverge from how Next.js routes requests.
 
@@ -49,7 +49,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 56 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 44 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 12 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | The code may not run | 10 | It depends on a condition that the source does not settle. |
 | The rendered output cannot be read | 4 | It comes from other components or from a condition. |
 | An export or result cannot be read | 3 | Another function builds it. |
@@ -62,8 +63,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `MYSQL2-002` | [src/server/db/index.ts:20](https://github.com/DylanSolarteR/sigue-tu-cobro/blob/73c8be88fe38f3247877e7ca0811d8179adcda57/src/server/db/index.ts#L20) | Cannot verify mysql2/promise#createPool ssl |
-| 2 | `MYSQL2-003` | [src/server/db/index.ts:20](https://github.com/DylanSolarteR/sigue-tu-cobro/blob/73c8be88fe38f3247877e7ca0811d8179adcda57/src/server/db/index.ts#L20) | Cannot verify mysql2/promise#createPool maxPreparedStatements |
+| 1 | `MYSQL2-002` | [src/server/db/index.ts:20](https://github.com/DylanSolarteR/sigue-tu-cobro/blob/73c8be88fe38f3247877e7ca0811d8179adcda57/src/server/db/index.ts#L20) | A condition decides whether mysql2/promise#createPool runs |
+| 2 | `MYSQL2-003` | [src/server/db/index.ts:20](https://github.com/DylanSolarteR/sigue-tu-cobro/blob/73c8be88fe38f3247877e7ca0811d8179adcda57/src/server/db/index.ts#L20) | A condition decides whether mysql2/promise#createPool runs |
 | 3 | `MYSQL2-003` | [src/server/restore/database.ts:24](https://github.com/DylanSolarteR/sigue-tu-cobro/blob/73c8be88fe38f3247877e7ca0811d8179adcda57/src/server/restore/database.ts#L24) | Cannot verify mysql2/promise#createConnection maxPreparedStatements |
 | 4 | `NEXT-ACTION-001` | [src/app/tests/e2e/harness/store.ts:10](https://github.com/DylanSolarteR/sigue-tu-cobro/blob/73c8be88fe38f3247877e7ca0811d8179adcda57/src/app/tests/e2e/harness/store.ts#L10) | Conditional module reachability |
 | 5 | `NEXT-ACTION-001` | [src/app/tests/e2e/harness/store.ts:11](https://github.com/DylanSolarteR/sigue-tu-cobro/blob/73c8be88fe38f3247877e7ca0811d8179adcda57/src/app/tests/e2e/harness/store.ts#L11) | Conditional module reachability |
@@ -89,48 +90,48 @@ The following table groups the open checks by the reason that Code Assist record
 | 25 | `NEXT-RSC-001` | [src/app/page.tsx:1](https://github.com/DylanSolarteR/sigue-tu-cobro/blob/73c8be88fe38f3247877e7ca0811d8179adcda57/src/app/page.tsx#L1) | Unresolved nested view calls |
 | 26 | `TQ-QUERY-002` | [src/trpc/react.tsx:64](https://github.com/DylanSolarteR/sigue-tu-cobro/blob/73c8be88fe38f3247877e7ca0811d8179adcda57/src/trpc/react.tsx#L64) | Cannot verify @tanstack/react-query#QueryClientProvider client |
 | 27 | `TRPC-009` | [src/server/api/trpc.ts:42](https://github.com/DylanSolarteR/sigue-tu-cobro/blob/73c8be88fe38f3247877e7ca0811d8179adcda57/src/server/api/trpc.ts#L42) | Cannot verify @trpc/server#initTRPC.context transformer |
-| 28 | `TRPC-010` | [src/server/api/routers/actor.ts:168](https://github.com/DylanSolarteR/sigue-tu-cobro/blob/73c8be88fe38f3247877e7ca0811d8179adcda57/src/server/api/routers/actor.ts#L168) | Cannot verify @trpc/server#TRPCError code |
-| 29 | `TRPC-010` | [src/server/api/routers/billing-statement-item.ts:33](https://github.com/DylanSolarteR/sigue-tu-cobro/blob/73c8be88fe38f3247877e7ca0811d8179adcda57/src/server/api/routers/billing-statement-item.ts#L33) | Cannot verify @trpc/server#TRPCError code |
-| 30 | `TRPC-010` | [src/server/api/routers/billing-statement-item.ts:42](https://github.com/DylanSolarteR/sigue-tu-cobro/blob/73c8be88fe38f3247877e7ca0811d8179adcda57/src/server/api/routers/billing-statement-item.ts#L42) | Cannot verify @trpc/server#TRPCError code |
-| 31 | `TRPC-010` | [src/server/api/routers/billing-statement-item.ts:45](https://github.com/DylanSolarteR/sigue-tu-cobro/blob/73c8be88fe38f3247877e7ca0811d8179adcda57/src/server/api/routers/billing-statement-item.ts#L45) | Cannot verify @trpc/server#TRPCError code |
-| 32 | `TRPC-010` | [src/server/api/routers/billing-statement-item.ts:48](https://github.com/DylanSolarteR/sigue-tu-cobro/blob/73c8be88fe38f3247877e7ca0811d8179adcda57/src/server/api/routers/billing-statement-item.ts#L48) | Cannot verify @trpc/server#TRPCError code |
-| 33 | `TRPC-010` | [src/server/api/routers/billing-statement-item.ts:53](https://github.com/DylanSolarteR/sigue-tu-cobro/blob/73c8be88fe38f3247877e7ca0811d8179adcda57/src/server/api/routers/billing-statement-item.ts#L53) | Cannot verify @trpc/server#TRPCError code |
-| 34 | `TRPC-010` | [src/server/api/routers/billing-statement-item.ts:62](https://github.com/DylanSolarteR/sigue-tu-cobro/blob/73c8be88fe38f3247877e7ca0811d8179adcda57/src/server/api/routers/billing-statement-item.ts#L62) | Cannot verify @trpc/server#TRPCError code |
-| 35 | `TRPC-010` | [src/server/api/routers/billing-statement-item.ts:63](https://github.com/DylanSolarteR/sigue-tu-cobro/blob/73c8be88fe38f3247877e7ca0811d8179adcda57/src/server/api/routers/billing-statement-item.ts#L63) | Cannot verify @trpc/server#TRPCError code |
-| 36 | `TRPC-010` | [src/server/api/routers/billing-statement.ts:310](https://github.com/DylanSolarteR/sigue-tu-cobro/blob/73c8be88fe38f3247877e7ca0811d8179adcda57/src/server/api/routers/billing-statement.ts#L310) | Cannot verify @trpc/server#TRPCError code |
-| 37 | `TRPC-010` | [src/server/api/routers/billing-statement.ts:328](https://github.com/DylanSolarteR/sigue-tu-cobro/blob/73c8be88fe38f3247877e7ca0811d8179adcda57/src/server/api/routers/billing-statement.ts#L328) | Cannot verify @trpc/server#TRPCError code |
-| 38 | `TRPC-010` | [src/server/api/routers/billing-statement.ts:384](https://github.com/DylanSolarteR/sigue-tu-cobro/blob/73c8be88fe38f3247877e7ca0811d8179adcda57/src/server/api/routers/billing-statement.ts#L384) | Cannot verify @trpc/server#TRPCError code |
-| 39 | `TRPC-010` | [src/server/api/routers/billing-statement.ts:440](https://github.com/DylanSolarteR/sigue-tu-cobro/blob/73c8be88fe38f3247877e7ca0811d8179adcda57/src/server/api/routers/billing-statement.ts#L440) | Cannot verify @trpc/server#TRPCError code |
-| 40 | `TRPC-010` | [src/server/api/routers/billing-statement.ts:483](https://github.com/DylanSolarteR/sigue-tu-cobro/blob/73c8be88fe38f3247877e7ca0811d8179adcda57/src/server/api/routers/billing-statement.ts#L483) | Cannot verify @trpc/server#TRPCError code |
-| 41 | `TRPC-010` | [src/server/api/routers/billing-statement.ts:488](https://github.com/DylanSolarteR/sigue-tu-cobro/blob/73c8be88fe38f3247877e7ca0811d8179adcda57/src/server/api/routers/billing-statement.ts#L488) | Cannot verify @trpc/server#TRPCError code |
-| 42 | `TRPC-011` | [src/server/api/routers/actor.ts:168](https://github.com/DylanSolarteR/sigue-tu-cobro/blob/73c8be88fe38f3247877e7ca0811d8179adcda57/src/server/api/routers/actor.ts#L168) | Cannot verify @trpc/server#TRPCError code |
-| 43 | `TRPC-011` | [src/server/api/routers/billing-statement-item.ts:33](https://github.com/DylanSolarteR/sigue-tu-cobro/blob/73c8be88fe38f3247877e7ca0811d8179adcda57/src/server/api/routers/billing-statement-item.ts#L33) | Cannot verify @trpc/server#TRPCError code |
-| 44 | `TRPC-011` | [src/server/api/routers/billing-statement-item.ts:42](https://github.com/DylanSolarteR/sigue-tu-cobro/blob/73c8be88fe38f3247877e7ca0811d8179adcda57/src/server/api/routers/billing-statement-item.ts#L42) | Cannot verify @trpc/server#TRPCError code |
-| 45 | `TRPC-011` | [src/server/api/routers/billing-statement-item.ts:45](https://github.com/DylanSolarteR/sigue-tu-cobro/blob/73c8be88fe38f3247877e7ca0811d8179adcda57/src/server/api/routers/billing-statement-item.ts#L45) | Cannot verify @trpc/server#TRPCError code |
-| 46 | `TRPC-011` | [src/server/api/routers/billing-statement-item.ts:48](https://github.com/DylanSolarteR/sigue-tu-cobro/blob/73c8be88fe38f3247877e7ca0811d8179adcda57/src/server/api/routers/billing-statement-item.ts#L48) | Cannot verify @trpc/server#TRPCError code |
-| 47 | `TRPC-011` | [src/server/api/routers/billing-statement-item.ts:53](https://github.com/DylanSolarteR/sigue-tu-cobro/blob/73c8be88fe38f3247877e7ca0811d8179adcda57/src/server/api/routers/billing-statement-item.ts#L53) | Cannot verify @trpc/server#TRPCError code |
-| 48 | `TRPC-011` | [src/server/api/routers/billing-statement-item.ts:62](https://github.com/DylanSolarteR/sigue-tu-cobro/blob/73c8be88fe38f3247877e7ca0811d8179adcda57/src/server/api/routers/billing-statement-item.ts#L62) | Cannot verify @trpc/server#TRPCError code |
-| 49 | `TRPC-011` | [src/server/api/routers/billing-statement-item.ts:63](https://github.com/DylanSolarteR/sigue-tu-cobro/blob/73c8be88fe38f3247877e7ca0811d8179adcda57/src/server/api/routers/billing-statement-item.ts#L63) | Cannot verify @trpc/server#TRPCError code |
-| 50 | `TRPC-011` | [src/server/api/routers/billing-statement.ts:310](https://github.com/DylanSolarteR/sigue-tu-cobro/blob/73c8be88fe38f3247877e7ca0811d8179adcda57/src/server/api/routers/billing-statement.ts#L310) | Cannot verify @trpc/server#TRPCError code |
-| 51 | `TRPC-011` | [src/server/api/routers/billing-statement.ts:328](https://github.com/DylanSolarteR/sigue-tu-cobro/blob/73c8be88fe38f3247877e7ca0811d8179adcda57/src/server/api/routers/billing-statement.ts#L328) | Cannot verify @trpc/server#TRPCError code |
-| 52 | `TRPC-011` | [src/server/api/routers/billing-statement.ts:384](https://github.com/DylanSolarteR/sigue-tu-cobro/blob/73c8be88fe38f3247877e7ca0811d8179adcda57/src/server/api/routers/billing-statement.ts#L384) | Cannot verify @trpc/server#TRPCError code |
-| 53 | `TRPC-011` | [src/server/api/routers/billing-statement.ts:440](https://github.com/DylanSolarteR/sigue-tu-cobro/blob/73c8be88fe38f3247877e7ca0811d8179adcda57/src/server/api/routers/billing-statement.ts#L440) | Cannot verify @trpc/server#TRPCError code |
-| 54 | `TRPC-011` | [src/server/api/routers/billing-statement.ts:483](https://github.com/DylanSolarteR/sigue-tu-cobro/blob/73c8be88fe38f3247877e7ca0811d8179adcda57/src/server/api/routers/billing-statement.ts#L483) | Cannot verify @trpc/server#TRPCError code |
-| 55 | `TRPC-011` | [src/server/api/routers/billing-statement.ts:488](https://github.com/DylanSolarteR/sigue-tu-cobro/blob/73c8be88fe38f3247877e7ca0811d8179adcda57/src/server/api/routers/billing-statement.ts#L488) | Cannot verify @trpc/server#TRPCError code |
-| 56 | `TRPC-012` | [src/server/api/routers/actor.ts:168](https://github.com/DylanSolarteR/sigue-tu-cobro/blob/73c8be88fe38f3247877e7ca0811d8179adcda57/src/server/api/routers/actor.ts#L168) | Unresolved argument of @trpc/server#TRPCError |
-| 57 | `TRPC-012` | [src/server/api/routers/billing-statement-item.ts:33](https://github.com/DylanSolarteR/sigue-tu-cobro/blob/73c8be88fe38f3247877e7ca0811d8179adcda57/src/server/api/routers/billing-statement-item.ts#L33) | Unresolved argument of @trpc/server#TRPCError |
-| 58 | `TRPC-012` | [src/server/api/routers/billing-statement-item.ts:42](https://github.com/DylanSolarteR/sigue-tu-cobro/blob/73c8be88fe38f3247877e7ca0811d8179adcda57/src/server/api/routers/billing-statement-item.ts#L42) | Unresolved argument of @trpc/server#TRPCError |
-| 59 | `TRPC-012` | [src/server/api/routers/billing-statement-item.ts:45](https://github.com/DylanSolarteR/sigue-tu-cobro/blob/73c8be88fe38f3247877e7ca0811d8179adcda57/src/server/api/routers/billing-statement-item.ts#L45) | Unresolved argument of @trpc/server#TRPCError |
-| 60 | `TRPC-012` | [src/server/api/routers/billing-statement-item.ts:48](https://github.com/DylanSolarteR/sigue-tu-cobro/blob/73c8be88fe38f3247877e7ca0811d8179adcda57/src/server/api/routers/billing-statement-item.ts#L48) | Unresolved argument of @trpc/server#TRPCError |
-| 61 | `TRPC-012` | [src/server/api/routers/billing-statement-item.ts:53](https://github.com/DylanSolarteR/sigue-tu-cobro/blob/73c8be88fe38f3247877e7ca0811d8179adcda57/src/server/api/routers/billing-statement-item.ts#L53) | Unresolved argument of @trpc/server#TRPCError |
-| 62 | `TRPC-012` | [src/server/api/routers/billing-statement-item.ts:62](https://github.com/DylanSolarteR/sigue-tu-cobro/blob/73c8be88fe38f3247877e7ca0811d8179adcda57/src/server/api/routers/billing-statement-item.ts#L62) | Unresolved argument of @trpc/server#TRPCError |
-| 63 | `TRPC-012` | [src/server/api/routers/billing-statement-item.ts:63](https://github.com/DylanSolarteR/sigue-tu-cobro/blob/73c8be88fe38f3247877e7ca0811d8179adcda57/src/server/api/routers/billing-statement-item.ts#L63) | Unresolved argument of @trpc/server#TRPCError |
-| 64 | `TRPC-012` | [src/server/api/routers/billing-statement.ts:310](https://github.com/DylanSolarteR/sigue-tu-cobro/blob/73c8be88fe38f3247877e7ca0811d8179adcda57/src/server/api/routers/billing-statement.ts#L310) | Unresolved argument of @trpc/server#TRPCError |
-| 65 | `TRPC-012` | [src/server/api/routers/billing-statement.ts:328](https://github.com/DylanSolarteR/sigue-tu-cobro/blob/73c8be88fe38f3247877e7ca0811d8179adcda57/src/server/api/routers/billing-statement.ts#L328) | Unresolved argument of @trpc/server#TRPCError |
-| 66 | `TRPC-012` | [src/server/api/routers/billing-statement.ts:384](https://github.com/DylanSolarteR/sigue-tu-cobro/blob/73c8be88fe38f3247877e7ca0811d8179adcda57/src/server/api/routers/billing-statement.ts#L384) | Unresolved argument of @trpc/server#TRPCError |
-| 67 | `TRPC-012` | [src/server/api/routers/billing-statement.ts:440](https://github.com/DylanSolarteR/sigue-tu-cobro/blob/73c8be88fe38f3247877e7ca0811d8179adcda57/src/server/api/routers/billing-statement.ts#L440) | Unresolved argument of @trpc/server#TRPCError |
-| 68 | `TRPC-012` | [src/server/api/routers/billing-statement.ts:483](https://github.com/DylanSolarteR/sigue-tu-cobro/blob/73c8be88fe38f3247877e7ca0811d8179adcda57/src/server/api/routers/billing-statement.ts#L483) | Unresolved argument of @trpc/server#TRPCError |
-| 69 | `TRPC-012` | [src/server/api/routers/billing-statement.ts:488](https://github.com/DylanSolarteR/sigue-tu-cobro/blob/73c8be88fe38f3247877e7ca0811d8179adcda57/src/server/api/routers/billing-statement.ts#L488) | Unresolved argument of @trpc/server#TRPCError |
+| 28 | `TRPC-010` | [src/server/api/routers/actor.ts:168](https://github.com/DylanSolarteR/sigue-tu-cobro/blob/73c8be88fe38f3247877e7ca0811d8179adcda57/src/server/api/routers/actor.ts#L168) | A condition decides whether @trpc/server#TRPCError runs |
+| 29 | `TRPC-010` | [src/server/api/routers/billing-statement-item.ts:33](https://github.com/DylanSolarteR/sigue-tu-cobro/blob/73c8be88fe38f3247877e7ca0811d8179adcda57/src/server/api/routers/billing-statement-item.ts#L33) | A condition decides whether @trpc/server#TRPCError runs |
+| 30 | `TRPC-010` | [src/server/api/routers/billing-statement-item.ts:42](https://github.com/DylanSolarteR/sigue-tu-cobro/blob/73c8be88fe38f3247877e7ca0811d8179adcda57/src/server/api/routers/billing-statement-item.ts#L42) | A condition decides whether @trpc/server#TRPCError runs |
+| 31 | `TRPC-010` | [src/server/api/routers/billing-statement-item.ts:45](https://github.com/DylanSolarteR/sigue-tu-cobro/blob/73c8be88fe38f3247877e7ca0811d8179adcda57/src/server/api/routers/billing-statement-item.ts#L45) | A condition decides whether @trpc/server#TRPCError runs |
+| 32 | `TRPC-010` | [src/server/api/routers/billing-statement-item.ts:48](https://github.com/DylanSolarteR/sigue-tu-cobro/blob/73c8be88fe38f3247877e7ca0811d8179adcda57/src/server/api/routers/billing-statement-item.ts#L48) | A condition decides whether @trpc/server#TRPCError runs |
+| 33 | `TRPC-010` | [src/server/api/routers/billing-statement-item.ts:53](https://github.com/DylanSolarteR/sigue-tu-cobro/blob/73c8be88fe38f3247877e7ca0811d8179adcda57/src/server/api/routers/billing-statement-item.ts#L53) | A condition decides whether @trpc/server#TRPCError runs |
+| 34 | `TRPC-010` | [src/server/api/routers/billing-statement-item.ts:62](https://github.com/DylanSolarteR/sigue-tu-cobro/blob/73c8be88fe38f3247877e7ca0811d8179adcda57/src/server/api/routers/billing-statement-item.ts#L62) | A condition decides whether @trpc/server#TRPCError runs |
+| 35 | `TRPC-010` | [src/server/api/routers/billing-statement-item.ts:63](https://github.com/DylanSolarteR/sigue-tu-cobro/blob/73c8be88fe38f3247877e7ca0811d8179adcda57/src/server/api/routers/billing-statement-item.ts#L63) | A condition decides whether @trpc/server#TRPCError runs |
+| 36 | `TRPC-010` | [src/server/api/routers/billing-statement.ts:310](https://github.com/DylanSolarteR/sigue-tu-cobro/blob/73c8be88fe38f3247877e7ca0811d8179adcda57/src/server/api/routers/billing-statement.ts#L310) | A condition decides whether @trpc/server#TRPCError runs |
+| 37 | `TRPC-010` | [src/server/api/routers/billing-statement.ts:328](https://github.com/DylanSolarteR/sigue-tu-cobro/blob/73c8be88fe38f3247877e7ca0811d8179adcda57/src/server/api/routers/billing-statement.ts#L328) | A condition decides whether @trpc/server#TRPCError runs |
+| 38 | `TRPC-010` | [src/server/api/routers/billing-statement.ts:384](https://github.com/DylanSolarteR/sigue-tu-cobro/blob/73c8be88fe38f3247877e7ca0811d8179adcda57/src/server/api/routers/billing-statement.ts#L384) | A condition decides whether @trpc/server#TRPCError runs |
+| 39 | `TRPC-010` | [src/server/api/routers/billing-statement.ts:440](https://github.com/DylanSolarteR/sigue-tu-cobro/blob/73c8be88fe38f3247877e7ca0811d8179adcda57/src/server/api/routers/billing-statement.ts#L440) | A condition decides whether @trpc/server#TRPCError runs |
+| 40 | `TRPC-010` | [src/server/api/routers/billing-statement.ts:483](https://github.com/DylanSolarteR/sigue-tu-cobro/blob/73c8be88fe38f3247877e7ca0811d8179adcda57/src/server/api/routers/billing-statement.ts#L483) | A condition decides whether @trpc/server#TRPCError runs |
+| 41 | `TRPC-010` | [src/server/api/routers/billing-statement.ts:488](https://github.com/DylanSolarteR/sigue-tu-cobro/blob/73c8be88fe38f3247877e7ca0811d8179adcda57/src/server/api/routers/billing-statement.ts#L488) | A condition decides whether @trpc/server#TRPCError runs |
+| 42 | `TRPC-011` | [src/server/api/routers/actor.ts:168](https://github.com/DylanSolarteR/sigue-tu-cobro/blob/73c8be88fe38f3247877e7ca0811d8179adcda57/src/server/api/routers/actor.ts#L168) | A condition decides whether @trpc/server#TRPCError runs |
+| 43 | `TRPC-011` | [src/server/api/routers/billing-statement-item.ts:33](https://github.com/DylanSolarteR/sigue-tu-cobro/blob/73c8be88fe38f3247877e7ca0811d8179adcda57/src/server/api/routers/billing-statement-item.ts#L33) | A condition decides whether @trpc/server#TRPCError runs |
+| 44 | `TRPC-011` | [src/server/api/routers/billing-statement-item.ts:42](https://github.com/DylanSolarteR/sigue-tu-cobro/blob/73c8be88fe38f3247877e7ca0811d8179adcda57/src/server/api/routers/billing-statement-item.ts#L42) | A condition decides whether @trpc/server#TRPCError runs |
+| 45 | `TRPC-011` | [src/server/api/routers/billing-statement-item.ts:45](https://github.com/DylanSolarteR/sigue-tu-cobro/blob/73c8be88fe38f3247877e7ca0811d8179adcda57/src/server/api/routers/billing-statement-item.ts#L45) | A condition decides whether @trpc/server#TRPCError runs |
+| 46 | `TRPC-011` | [src/server/api/routers/billing-statement-item.ts:48](https://github.com/DylanSolarteR/sigue-tu-cobro/blob/73c8be88fe38f3247877e7ca0811d8179adcda57/src/server/api/routers/billing-statement-item.ts#L48) | A condition decides whether @trpc/server#TRPCError runs |
+| 47 | `TRPC-011` | [src/server/api/routers/billing-statement-item.ts:53](https://github.com/DylanSolarteR/sigue-tu-cobro/blob/73c8be88fe38f3247877e7ca0811d8179adcda57/src/server/api/routers/billing-statement-item.ts#L53) | A condition decides whether @trpc/server#TRPCError runs |
+| 48 | `TRPC-011` | [src/server/api/routers/billing-statement-item.ts:62](https://github.com/DylanSolarteR/sigue-tu-cobro/blob/73c8be88fe38f3247877e7ca0811d8179adcda57/src/server/api/routers/billing-statement-item.ts#L62) | A condition decides whether @trpc/server#TRPCError runs |
+| 49 | `TRPC-011` | [src/server/api/routers/billing-statement-item.ts:63](https://github.com/DylanSolarteR/sigue-tu-cobro/blob/73c8be88fe38f3247877e7ca0811d8179adcda57/src/server/api/routers/billing-statement-item.ts#L63) | A condition decides whether @trpc/server#TRPCError runs |
+| 50 | `TRPC-011` | [src/server/api/routers/billing-statement.ts:310](https://github.com/DylanSolarteR/sigue-tu-cobro/blob/73c8be88fe38f3247877e7ca0811d8179adcda57/src/server/api/routers/billing-statement.ts#L310) | A condition decides whether @trpc/server#TRPCError runs |
+| 51 | `TRPC-011` | [src/server/api/routers/billing-statement.ts:328](https://github.com/DylanSolarteR/sigue-tu-cobro/blob/73c8be88fe38f3247877e7ca0811d8179adcda57/src/server/api/routers/billing-statement.ts#L328) | A condition decides whether @trpc/server#TRPCError runs |
+| 52 | `TRPC-011` | [src/server/api/routers/billing-statement.ts:384](https://github.com/DylanSolarteR/sigue-tu-cobro/blob/73c8be88fe38f3247877e7ca0811d8179adcda57/src/server/api/routers/billing-statement.ts#L384) | A condition decides whether @trpc/server#TRPCError runs |
+| 53 | `TRPC-011` | [src/server/api/routers/billing-statement.ts:440](https://github.com/DylanSolarteR/sigue-tu-cobro/blob/73c8be88fe38f3247877e7ca0811d8179adcda57/src/server/api/routers/billing-statement.ts#L440) | A condition decides whether @trpc/server#TRPCError runs |
+| 54 | `TRPC-011` | [src/server/api/routers/billing-statement.ts:483](https://github.com/DylanSolarteR/sigue-tu-cobro/blob/73c8be88fe38f3247877e7ca0811d8179adcda57/src/server/api/routers/billing-statement.ts#L483) | A condition decides whether @trpc/server#TRPCError runs |
+| 55 | `TRPC-011` | [src/server/api/routers/billing-statement.ts:488](https://github.com/DylanSolarteR/sigue-tu-cobro/blob/73c8be88fe38f3247877e7ca0811d8179adcda57/src/server/api/routers/billing-statement.ts#L488) | A condition decides whether @trpc/server#TRPCError runs |
+| 56 | `TRPC-012` | [src/server/api/routers/actor.ts:168](https://github.com/DylanSolarteR/sigue-tu-cobro/blob/73c8be88fe38f3247877e7ca0811d8179adcda57/src/server/api/routers/actor.ts#L168) | A condition decides whether @trpc/server#TRPCError runs |
+| 57 | `TRPC-012` | [src/server/api/routers/billing-statement-item.ts:33](https://github.com/DylanSolarteR/sigue-tu-cobro/blob/73c8be88fe38f3247877e7ca0811d8179adcda57/src/server/api/routers/billing-statement-item.ts#L33) | A condition decides whether @trpc/server#TRPCError runs |
+| 58 | `TRPC-012` | [src/server/api/routers/billing-statement-item.ts:42](https://github.com/DylanSolarteR/sigue-tu-cobro/blob/73c8be88fe38f3247877e7ca0811d8179adcda57/src/server/api/routers/billing-statement-item.ts#L42) | A condition decides whether @trpc/server#TRPCError runs |
+| 59 | `TRPC-012` | [src/server/api/routers/billing-statement-item.ts:45](https://github.com/DylanSolarteR/sigue-tu-cobro/blob/73c8be88fe38f3247877e7ca0811d8179adcda57/src/server/api/routers/billing-statement-item.ts#L45) | A condition decides whether @trpc/server#TRPCError runs |
+| 60 | `TRPC-012` | [src/server/api/routers/billing-statement-item.ts:48](https://github.com/DylanSolarteR/sigue-tu-cobro/blob/73c8be88fe38f3247877e7ca0811d8179adcda57/src/server/api/routers/billing-statement-item.ts#L48) | A condition decides whether @trpc/server#TRPCError runs |
+| 61 | `TRPC-012` | [src/server/api/routers/billing-statement-item.ts:53](https://github.com/DylanSolarteR/sigue-tu-cobro/blob/73c8be88fe38f3247877e7ca0811d8179adcda57/src/server/api/routers/billing-statement-item.ts#L53) | A condition decides whether @trpc/server#TRPCError runs |
+| 62 | `TRPC-012` | [src/server/api/routers/billing-statement-item.ts:62](https://github.com/DylanSolarteR/sigue-tu-cobro/blob/73c8be88fe38f3247877e7ca0811d8179adcda57/src/server/api/routers/billing-statement-item.ts#L62) | A condition decides whether @trpc/server#TRPCError runs |
+| 63 | `TRPC-012` | [src/server/api/routers/billing-statement-item.ts:63](https://github.com/DylanSolarteR/sigue-tu-cobro/blob/73c8be88fe38f3247877e7ca0811d8179adcda57/src/server/api/routers/billing-statement-item.ts#L63) | A condition decides whether @trpc/server#TRPCError runs |
+| 64 | `TRPC-012` | [src/server/api/routers/billing-statement.ts:310](https://github.com/DylanSolarteR/sigue-tu-cobro/blob/73c8be88fe38f3247877e7ca0811d8179adcda57/src/server/api/routers/billing-statement.ts#L310) | A condition decides whether @trpc/server#TRPCError runs |
+| 65 | `TRPC-012` | [src/server/api/routers/billing-statement.ts:328](https://github.com/DylanSolarteR/sigue-tu-cobro/blob/73c8be88fe38f3247877e7ca0811d8179adcda57/src/server/api/routers/billing-statement.ts#L328) | A condition decides whether @trpc/server#TRPCError runs |
+| 66 | `TRPC-012` | [src/server/api/routers/billing-statement.ts:384](https://github.com/DylanSolarteR/sigue-tu-cobro/blob/73c8be88fe38f3247877e7ca0811d8179adcda57/src/server/api/routers/billing-statement.ts#L384) | A condition decides whether @trpc/server#TRPCError runs |
+| 67 | `TRPC-012` | [src/server/api/routers/billing-statement.ts:440](https://github.com/DylanSolarteR/sigue-tu-cobro/blob/73c8be88fe38f3247877e7ca0811d8179adcda57/src/server/api/routers/billing-statement.ts#L440) | A condition decides whether @trpc/server#TRPCError runs |
+| 68 | `TRPC-012` | [src/server/api/routers/billing-statement.ts:483](https://github.com/DylanSolarteR/sigue-tu-cobro/blob/73c8be88fe38f3247877e7ca0811d8179adcda57/src/server/api/routers/billing-statement.ts#L483) | A condition decides whether @trpc/server#TRPCError runs |
+| 69 | `TRPC-012` | [src/server/api/routers/billing-statement.ts:488](https://github.com/DylanSolarteR/sigue-tu-cobro/blob/73c8be88fe38f3247877e7ca0811d8179adcda57/src/server/api/routers/billing-statement.ts#L488) | A condition decides whether @trpc/server#TRPCError runs |
 | 70 | `ZOD-056` | [src/actions/billing-statement.api.ts:64](https://github.com/DylanSolarteR/sigue-tu-cobro/blob/73c8be88fe38f3247877e7ca0811d8179adcda57/src/actions/billing-statement.api.ts#L64) | Cannot verify zod#z.string errorMap, invalid_type_error, required_error |
 | 71 | `ZOD-056` | [src/actions/billing-statement.api.ts:85](https://github.com/DylanSolarteR/sigue-tu-cobro/blob/73c8be88fe38f3247877e7ca0811d8179adcda57/src/actions/billing-statement.api.ts#L85) | Cannot verify zod#z.string errorMap, invalid_type_error, required_error |
 | 72 | `ZOD-056` | [src/actions/billing-statement.api.ts:168](https://github.com/DylanSolarteR/sigue-tu-cobro/blob/73c8be88fe38f3247877e7ca0811d8179adcda57/src/actions/billing-statement.api.ts#L168) | Cannot verify zod#z.string errorMap, invalid_type_error, required_error |
@@ -250,7 +251,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/DylanSolarteR/sigue-tu-cobro.git

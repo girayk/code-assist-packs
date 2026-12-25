@@ -6,7 +6,7 @@ drizzle-orm,DRIZZLE-001,Passed,packages/nest-messaging/src/outbox/schema/outbox-
 drizzle-orm,DRIZZLE-001,Passed,packages/nest-messaging/src/outbox/schema/processed-events.schema.ts,13,
 drizzle-orm,DRIZZLE-008,Passed,packages/nest-common/src/database/policies/organization-policy.ts,37,
 drizzle-orm,DRIZZLE-010,Passed,packages/nest-common/src/database/transactions/transaction-database.ts,43,
-drizzle-orm,DRIZZLE-010,Open,packages/nest-common/src/database/transactions/transaction-database.ts,43,Unresolved argument of drizzle-orm/node-postgres#drizzle
+drizzle-orm,DRIZZLE-010,Open,packages/nest-common/src/database/transactions/transaction-database.ts,43,A condition decides whether drizzle-orm/node-postgres#drizzle runs
 ioredis,IOREDIS-009,Open,packages/nest-common/src/health/checks/health-indicators.int-spec.ts,74,Cannot verify ioredis#Redis protocol
 ioredis,IOREDIS-010,Open,packages/nest-common/src/health/checks/health-indicators.int-spec.ts,74,Cannot verify ioredis#Redis sentinels
 ioredis,IOREDIS-011,Not applicable,packages/nest-common/src/health/checks/health-indicators.int-spec.ts,74,
@@ -205,7 +205,11 @@ pg,PG-006,Passed,packages/nest-jobs/src/runtime/nest/jobs.module.int-spec.ts,664
 pg,PG-006,Passed,packages/nest-jobs/src/runtime/nest/jobs.module.int-spec.ts,672,
 pg,PG-006,Passed,packages/nest-jobs/src/runtime/postgres/jobs-startup-checks.ts,286,
 pg,PG-006,Open,packages/nest-jobs/src/testing/jobs-database.ts,151,Unresolved argument of pg#Client
+pg,PG-006,Open,packages/nest-jobs/src/testing/jobs-database.ts,243,Unresolved argument of pg#Client
+pg,PG-006,Open,packages/nest-jobs/src/testing/jobs-database.ts,247,Unresolved argument of pg#Client
+pg,PG-006,Open,packages/nest-messaging/src/testing/postgres.ts,115,Unresolved argument of pg#default.Pool
 pg,PG-006,Open,packages/nest-messaging/src/testing/postgres.ts,135,Unresolved argument of pg#default.Pool
+pg,PG-006,Open,packages/nest-messaging/src/testing/postgres.ts,138,Unresolved argument of pg#default.Pool
 pg,PG-006,Passed,packages/nest-messaging/src/testing/postgres.ts,140,
 pg,PG-007,Open,packages/nest-jobs/src/provisioning/schema/runtime-grants.ts,42,Unresolved argument of pg#escapeIdentifier
 pg,PG-008,Not applicable,packages/nest-common/src/database/transactions/transaction-executor.int-spec.ts,222,
@@ -506,20 +510,20 @@ pg-boss,PGBOSS-007,Passed,packages/nest-jobs/src/runtime/postgres/runtime-boss-o
 pg-boss,PGBOSS-007,Passed,packages/nest-jobs/src/runtime/postgres/runtime-boss-options.int-spec.ts,76,
 pg-boss,PGBOSS-008,Passed,packages/nest-jobs/src/runtime/postgres/runtime-boss-options.int-spec.ts,73,
 pg-boss,PGBOSS-008,Passed,packages/nest-jobs/src/runtime/postgres/runtime-boss-options.int-spec.ts,76,
-pino,PINO-001,Open,packages/nest-common/src/logging/logging.module.ts,372,Cannot verify pino#default prettyPrint
-pino,PINO-001,Open,packages/nest-common/src/logging/logging.module.ts,373,Cannot verify pino#default prettyPrint
-pino,PINO-002,Open,packages/nest-common/src/logging/logging.module.ts,372,Cannot verify pino#default customLevels
-pino,PINO-002,Open,packages/nest-common/src/logging/logging.module.ts,373,Cannot verify pino#default customLevels
-pino,PINO-003,Open,packages/nest-common/src/logging/logging.module.ts,372,Cannot verify pino#default transport
-pino,PINO-003,Open,packages/nest-common/src/logging/logging.module.ts,373,Cannot verify pino#default transport
-pino,PINO-007,Open,packages/nest-common/src/logging/logging.module.ts,372,Cannot verify pino#default transport.targets
-pino,PINO-007,Open,packages/nest-common/src/logging/logging.module.ts,373,Cannot verify pino#default transport.targets
-pino,PINO-009,Open,packages/nest-common/src/logging/logging.module.ts,372,Cannot verify pino#default mixin
-pino,PINO-009,Open,packages/nest-common/src/logging/logging.module.ts,373,Cannot verify pino#default mixin
-pino,PINO-010,Open,packages/nest-common/src/logging/logging.module.ts,372,Cannot verify pino#default levelComparison
-pino,PINO-010,Open,packages/nest-common/src/logging/logging.module.ts,373,Cannot verify pino#default levelComparison
-pino,PINO-011,Open,packages/nest-common/src/logging/logging.module.ts,372,Cannot verify pino#default redact.paths
-pino,PINO-011,Open,packages/nest-common/src/logging/logging.module.ts,373,Cannot verify pino#default redact.paths
+pino,PINO-001,Open,packages/nest-common/src/logging/logging.module.ts,372,A condition decides whether pino#default runs
+pino,PINO-001,Open,packages/nest-common/src/logging/logging.module.ts,373,A condition decides whether pino#default runs
+pino,PINO-002,Open,packages/nest-common/src/logging/logging.module.ts,372,A condition decides whether pino#default runs
+pino,PINO-002,Open,packages/nest-common/src/logging/logging.module.ts,373,A condition decides whether pino#default runs
+pino,PINO-003,Open,packages/nest-common/src/logging/logging.module.ts,372,A condition decides whether pino#default runs
+pino,PINO-003,Open,packages/nest-common/src/logging/logging.module.ts,373,A condition decides whether pino#default runs
+pino,PINO-007,Open,packages/nest-common/src/logging/logging.module.ts,372,A condition decides whether pino#default runs
+pino,PINO-007,Open,packages/nest-common/src/logging/logging.module.ts,373,A condition decides whether pino#default runs
+pino,PINO-009,Open,packages/nest-common/src/logging/logging.module.ts,372,A condition decides whether pino#default runs
+pino,PINO-009,Open,packages/nest-common/src/logging/logging.module.ts,373,A condition decides whether pino#default runs
+pino,PINO-010,Open,packages/nest-common/src/logging/logging.module.ts,372,A condition decides whether pino#default runs
+pino,PINO-010,Open,packages/nest-common/src/logging/logging.module.ts,373,A condition decides whether pino#default runs
+pino,PINO-011,Open,packages/nest-common/src/logging/logging.module.ts,372,A condition decides whether pino#default runs
+pino,PINO-011,Open,packages/nest-common/src/logging/logging.module.ts,373,A condition decides whether pino#default runs
 rxjs,RXJS-005,Passed,packages/nest-common/src/database/idempotency/idempotency.interceptor.spec.ts,336,
 rxjs,RXJS-007,Passed,packages/nest-common/src/database/idempotency/idempotency.interceptor.spec.ts,393,
 rxjs,RXJS-007,Passed,packages/nest-common/src/database/idempotency/idempotency.interceptor.spec.ts,409,
@@ -1196,7 +1200,3 @@ zod,ZOD-056,Passed,packages/nest-messaging/src/testing/contracts/events/task-ser
 zod,ZOD-056,Passed,packages/nest-messaging/src/testing/contracts/events/task-service.ts,40,
 zod,ZOD-056,Passed,packages/nest-messaging/src/testing/contracts/events/task-service.ts,41,
 zod,ZOD-056,Passed,packages/nest-messaging/src/wiring/messaging.module.int-spec.ts,140,
-pg,PG-006,Failed,,,location withheld
-pg,PG-006,Failed,,,location withheld
-pg,PG-006,Failed,,,location withheld
-pg,PG-006,Failed,,,location withheld

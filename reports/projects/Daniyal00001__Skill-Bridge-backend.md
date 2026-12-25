@@ -1,13 +1,13 @@
 # Daniyal00001/Skill-Bridge-backend
 
-The scan reported 6 warnings. Nobody has reviewed the warnings yet.
+The scan reported 6 warnings. The review confirmed all of them.
 
 | | |
 |---|---|
 | Project | [Daniyal00001/Skill-Bridge-backend](https://github.com/Daniyal00001/Skill-Bridge-backend) |
 | Commit | [`c609cdf`](https://github.com/Daniyal00001/Skill-Bridge-backend/tree/c609cdfe931c7cf9fa37c95884fa4e8a707aa599) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 115 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -35,7 +35,7 @@ Every check is listed in [Daniyal00001__Skill-Bridge-backend.csv](Daniyal00001__
 | Rule | `ZOD-056` ([source](https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/docs/content/v4/changelog.mdx#L54-L92)) |
 | Severity | Warning |
 | Library | `zod` 4.3.6 |
-| Review | Not reviewed |
+| Review | Confirmed by reading the code |
 
 **Problem.** Zod 4 dropped the errorMap, invalid_type_error and required_error params; the unified error param replaces all three.
 
@@ -59,7 +59,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 64 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 47 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 17 | It is added in a way that the source does not show completely. |
 | **Total** | **64** | |
 
 <details>
@@ -67,15 +68,15 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `AXIOS-006` | [src/modules/chat/chat.socket.ts:248](https://github.com/Daniyal00001/Skill-Bridge-backend/blob/c609cdfe931c7cf9fa37c95884fa4e8a707aa599/src/modules/chat/chat.socket.ts#L248) | Cannot verify axios#default.get baseUrl, withXsrfToken |
-| 2 | `AXIOS-007` | [src/modules/chat/chat.socket.ts:259](https://github.com/Daniyal00001/Skill-Bridge-backend/blob/c609cdfe931c7cf9fa37c95884fa4e8a707aa599/src/modules/chat/chat.socket.ts#L259) | Cannot verify axios#default.post baseUrl, withXsrfToken |
-| 3 | `AXIOS-007` | [src/utils/moderation.ts:63](https://github.com/Daniyal00001/Skill-Bridge-backend/blob/c609cdfe931c7cf9fa37c95884fa4e8a707aa599/src/utils/moderation.ts#L63) | Cannot verify axios#default.post baseUrl, withXsrfToken |
-| 4 | `AXIOS-009` | [src/modules/chat/chat.socket.ts:248](https://github.com/Daniyal00001/Skill-Bridge-backend/blob/c609cdfe931c7cf9fa37c95884fa4e8a707aa599/src/modules/chat/chat.socket.ts#L248) | Cannot verify axios#default.get transitional.silentJSONParsing, transitional.forcedJSONParsing, transitional.clarifyTimeoutError, transitional.legacyInterceptor |
-| 5 | `AXIOS-010` | [src/modules/chat/chat.socket.ts:259](https://github.com/Daniyal00001/Skill-Bridge-backend/blob/c609cdfe931c7cf9fa37c95884fa4e8a707aa599/src/modules/chat/chat.socket.ts#L259) | Cannot verify axios#default.post transitional.silentJSONParsing, transitional.forcedJSONParsing, transitional.clarifyTimeoutError, transitional.legacyIntercepto |
-| 6 | `AXIOS-010` | [src/utils/moderation.ts:63](https://github.com/Daniyal00001/Skill-Bridge-backend/blob/c609cdfe931c7cf9fa37c95884fa4e8a707aa599/src/utils/moderation.ts#L63) | Cannot verify axios#default.post transitional.silentJSONParsing, transitional.forcedJSONParsing, transitional.clarifyTimeoutError, transitional.legacyIntercepto |
-| 7 | `AXIOS-012` | [src/modules/chat/chat.socket.ts:248](https://github.com/Daniyal00001/Skill-Bridge-backend/blob/c609cdfe931c7cf9fa37c95884fa4e8a707aa599/src/modules/chat/chat.socket.ts#L248) | Cannot verify axios#default.get validateStatus |
-| 8 | `AXIOS-013` | [src/modules/chat/chat.socket.ts:259](https://github.com/Daniyal00001/Skill-Bridge-backend/blob/c609cdfe931c7cf9fa37c95884fa4e8a707aa599/src/modules/chat/chat.socket.ts#L259) | Cannot verify axios#default.post validateStatus |
-| 9 | `AXIOS-013` | [src/utils/moderation.ts:63](https://github.com/Daniyal00001/Skill-Bridge-backend/blob/c609cdfe931c7cf9fa37c95884fa4e8a707aa599/src/utils/moderation.ts#L63) | Cannot verify axios#default.post validateStatus |
+| 1 | `AXIOS-006` | [src/modules/chat/chat.socket.ts:248](https://github.com/Daniyal00001/Skill-Bridge-backend/blob/c609cdfe931c7cf9fa37c95884fa4e8a707aa599/src/modules/chat/chat.socket.ts#L248) | A condition decides whether axios#default.get runs |
+| 2 | `AXIOS-007` | [src/modules/chat/chat.socket.ts:259](https://github.com/Daniyal00001/Skill-Bridge-backend/blob/c609cdfe931c7cf9fa37c95884fa4e8a707aa599/src/modules/chat/chat.socket.ts#L259) | A condition decides whether axios#default.post runs |
+| 3 | `AXIOS-007` | [src/utils/moderation.ts:63](https://github.com/Daniyal00001/Skill-Bridge-backend/blob/c609cdfe931c7cf9fa37c95884fa4e8a707aa599/src/utils/moderation.ts#L63) | A condition decides whether axios#default.post runs |
+| 4 | `AXIOS-009` | [src/modules/chat/chat.socket.ts:248](https://github.com/Daniyal00001/Skill-Bridge-backend/blob/c609cdfe931c7cf9fa37c95884fa4e8a707aa599/src/modules/chat/chat.socket.ts#L248) | A condition decides whether axios#default.get runs |
+| 5 | `AXIOS-010` | [src/modules/chat/chat.socket.ts:259](https://github.com/Daniyal00001/Skill-Bridge-backend/blob/c609cdfe931c7cf9fa37c95884fa4e8a707aa599/src/modules/chat/chat.socket.ts#L259) | A condition decides whether axios#default.post runs |
+| 6 | `AXIOS-010` | [src/utils/moderation.ts:63](https://github.com/Daniyal00001/Skill-Bridge-backend/blob/c609cdfe931c7cf9fa37c95884fa4e8a707aa599/src/utils/moderation.ts#L63) | A condition decides whether axios#default.post runs |
+| 7 | `AXIOS-012` | [src/modules/chat/chat.socket.ts:248](https://github.com/Daniyal00001/Skill-Bridge-backend/blob/c609cdfe931c7cf9fa37c95884fa4e8a707aa599/src/modules/chat/chat.socket.ts#L248) | A condition decides whether axios#default.get runs |
+| 8 | `AXIOS-013` | [src/modules/chat/chat.socket.ts:259](https://github.com/Daniyal00001/Skill-Bridge-backend/blob/c609cdfe931c7cf9fa37c95884fa4e8a707aa599/src/modules/chat/chat.socket.ts#L259) | A condition decides whether axios#default.post runs |
+| 9 | `AXIOS-013` | [src/utils/moderation.ts:63](https://github.com/Daniyal00001/Skill-Bridge-backend/blob/c609cdfe931c7cf9fa37c95884fa4e8a707aa599/src/utils/moderation.ts#L63) | A condition decides whether axios#default.post runs |
 | 10 | `EXPRESS-005` | [src/app.ts:67](https://github.com/Daniyal00001/Skill-Bridge-backend/blob/c609cdfe931c7cf9fa37c95884fa4e8a707aa599/src/app.ts#L67) | Unresolved condition argument of express#default |
 | 11 | `EXPRESS-005` | [src/app.ts:68](https://github.com/Daniyal00001/Skill-Bridge-backend/blob/c609cdfe931c7cf9fa37c95884fa4e8a707aa599/src/app.ts#L68) | Unresolved condition argument of express#default |
 | 12 | `EXPRESS-005` | [src/app.ts:69](https://github.com/Daniyal00001/Skill-Bridge-backend/blob/c609cdfe931c7cf9fa37c95884fa4e8a707aa599/src/app.ts#L69) | Unresolved condition argument of express#default |
@@ -122,14 +123,14 @@ The following table groups the open checks by the reason that Code Assist record
 | 53 | `MULTER-004` | [src/middlewares/upload.middleware.ts:22](https://github.com/Daniyal00001/Skill-Bridge-backend/blob/c609cdfe931c7cf9fa37c95884fa4e8a707aa599/src/middlewares/upload.middleware.ts#L22) | Cannot verify multer#default limits.fileSize |
 | 54 | `MULTER-009` | [src/middlewares/upload.middleware.ts:22](https://github.com/Daniyal00001/Skill-Bridge-backend/blob/c609cdfe931c7cf9fa37c95884fa4e8a707aa599/src/middlewares/upload.middleware.ts#L22) | Cannot verify multer#default fileFilter |
 | 55 | `PASSPORT-005` | [src/routes/auth.routes.ts:40](https://github.com/Daniyal00001/Skill-Bridge-backend/blob/c609cdfe931c7cf9fa37c95884fa4e8a707aa599/src/routes/auth.routes.ts#L40) | Cannot verify passport#default.authenticate successRedirect, failureRedirect |
-| 56 | `SOCKETIO-001` | [src/modules/chat/chat.socket.ts:233](https://github.com/Daniyal00001/Skill-Bridge-backend/blob/c609cdfe931c7cf9fa37c95884fa4e8a707aa599/src/modules/chat/chat.socket.ts#L233) | Unresolved argument of socket.io#Server |
-| 57 | `SOCKETIO-001` | [src/modules/chat/chat.socket.ts:277](https://github.com/Daniyal00001/Skill-Bridge-backend/blob/c609cdfe931c7cf9fa37c95884fa4e8a707aa599/src/modules/chat/chat.socket.ts#L277) | Unresolved argument of socket.io#Server |
-| 58 | `SOCKETIO-001` | [src/modules/chat/chat.socket.ts:354](https://github.com/Daniyal00001/Skill-Bridge-backend/blob/c609cdfe931c7cf9fa37c95884fa4e8a707aa599/src/modules/chat/chat.socket.ts#L354) | Unresolved argument of socket.io#Server |
-| 59 | `SOCKETIO-001` | [src/modules/chat/chat.socket.ts:389](https://github.com/Daniyal00001/Skill-Bridge-backend/blob/c609cdfe931c7cf9fa37c95884fa4e8a707aa599/src/modules/chat/chat.socket.ts#L389) | Unresolved argument of socket.io#Server |
-| 60 | `SOCKETIO-002` | [src/modules/chat/chat.socket.ts:160](https://github.com/Daniyal00001/Skill-Bridge-backend/blob/c609cdfe931c7cf9fa37c95884fa4e8a707aa599/src/modules/chat/chat.socket.ts#L160) | Unresolved argument of socket.io#Server |
-| 61 | `SOCKETIO-002` | [src/modules/chat/chat.socket.ts:177](https://github.com/Daniyal00001/Skill-Bridge-backend/blob/c609cdfe931c7cf9fa37c95884fa4e8a707aa599/src/modules/chat/chat.socket.ts#L177) | Unresolved argument of socket.io#Server |
-| 62 | `SOCKETIO-002` | [src/modules/chat/chat.socket.ts:197](https://github.com/Daniyal00001/Skill-Bridge-backend/blob/c609cdfe931c7cf9fa37c95884fa4e8a707aa599/src/modules/chat/chat.socket.ts#L197) | Unresolved argument of socket.io#Server |
-| 63 | `SOCKETIO-002` | [src/modules/chat/chat.socket.ts:201](https://github.com/Daniyal00001/Skill-Bridge-backend/blob/c609cdfe931c7cf9fa37c95884fa4e8a707aa599/src/modules/chat/chat.socket.ts#L201) | Unresolved argument of socket.io#Server |
+| 56 | `SOCKETIO-001` | [src/modules/chat/chat.socket.ts:233](https://github.com/Daniyal00001/Skill-Bridge-backend/blob/c609cdfe931c7cf9fa37c95884fa4e8a707aa599/src/modules/chat/chat.socket.ts#L233) | A condition decides whether socket.io#Server runs |
+| 57 | `SOCKETIO-001` | [src/modules/chat/chat.socket.ts:277](https://github.com/Daniyal00001/Skill-Bridge-backend/blob/c609cdfe931c7cf9fa37c95884fa4e8a707aa599/src/modules/chat/chat.socket.ts#L277) | A condition decides whether socket.io#Server runs |
+| 58 | `SOCKETIO-001` | [src/modules/chat/chat.socket.ts:354](https://github.com/Daniyal00001/Skill-Bridge-backend/blob/c609cdfe931c7cf9fa37c95884fa4e8a707aa599/src/modules/chat/chat.socket.ts#L354) | A condition decides whether socket.io#Server runs |
+| 59 | `SOCKETIO-001` | [src/modules/chat/chat.socket.ts:389](https://github.com/Daniyal00001/Skill-Bridge-backend/blob/c609cdfe931c7cf9fa37c95884fa4e8a707aa599/src/modules/chat/chat.socket.ts#L389) | A condition decides whether socket.io#Server runs |
+| 60 | `SOCKETIO-002` | [src/modules/chat/chat.socket.ts:160](https://github.com/Daniyal00001/Skill-Bridge-backend/blob/c609cdfe931c7cf9fa37c95884fa4e8a707aa599/src/modules/chat/chat.socket.ts#L160) | A condition decides whether socket.io#Server runs |
+| 61 | `SOCKETIO-002` | [src/modules/chat/chat.socket.ts:177](https://github.com/Daniyal00001/Skill-Bridge-backend/blob/c609cdfe931c7cf9fa37c95884fa4e8a707aa599/src/modules/chat/chat.socket.ts#L177) | A condition decides whether socket.io#Server runs |
+| 62 | `SOCKETIO-002` | [src/modules/chat/chat.socket.ts:197](https://github.com/Daniyal00001/Skill-Bridge-backend/blob/c609cdfe931c7cf9fa37c95884fa4e8a707aa599/src/modules/chat/chat.socket.ts#L197) | A condition decides whether socket.io#Server runs |
+| 63 | `SOCKETIO-002` | [src/modules/chat/chat.socket.ts:201](https://github.com/Daniyal00001/Skill-Bridge-backend/blob/c609cdfe931c7cf9fa37c95884fa4e8a707aa599/src/modules/chat/chat.socket.ts#L201) | A condition decides whether socket.io#Server runs |
 | 64 | `SOCKETIO-004` | [src/modules/chat/chat.socket.ts:57](https://github.com/Daniyal00001/Skill-Bridge-backend/blob/c609cdfe931c7cf9fa37c95884fa4e8a707aa599/src/modules/chat/chat.socket.ts#L57) | Unresolved argument of socket.io#Server |
 
 </details>
@@ -279,7 +280,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Daniyal00001/Skill-Bridge-backend.git

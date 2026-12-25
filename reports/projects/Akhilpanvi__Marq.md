@@ -6,8 +6,8 @@ The scan reported no problems. 128 of the 1,751 checks stayed open.
 |---|---|
 | Project | [Akhilpanvi/Marq](https://github.com/Akhilpanvi/Marq) |
 | Commit | [`0750d6f`](https://github.com/Akhilpanvi/Marq/tree/0750d6f96f41408588b5a8b84d08c97f263e0e3e) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 168 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -33,10 +33,11 @@ The following table groups the open checks by the reason that Code Assist record
 | Cause | Checks | Explanation |
 |---|---:|---|
 | The rendered output cannot be read | 87 | It comes from other components or from a condition. |
-| A value cannot be read with certainty | 17 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 16 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | An export or result cannot be read | 9 | Another function builds it. |
 | The call cannot be followed | 9 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
 | The code may not run | 6 | It depends on a condition that the source does not settle. |
+| A module or registration cannot be read | 1 | It is added in a way that the source does not show completely. |
 | **Total** | **128** | |
 
 <details>
@@ -171,7 +172,7 @@ The following table groups the open checks by the reason that Code Assist record
 | 125 | `NODEMAILER-008` | [lib/mail.ts:12](https://github.com/Akhilpanvi/Marq/blob/0750d6f96f41408588b5a8b84d08c97f263e0e3e/lib/mail.ts#L12) | Cannot verify nodemailer#default.createTransport sendmail, streamTransport, jsonTransport, SES |
 | 126 | `NODEMAILER-009` | [lib/mail.ts:12](https://github.com/Akhilpanvi/Marq/blob/0750d6f96f41408588b5a8b84d08c97f263e0e3e/lib/mail.ts#L12) | Cannot verify nodemailer#default.createTransport secure |
 | 127 | `NODEMAILER-010` | [lib/mail.ts:12](https://github.com/Akhilpanvi/Marq/blob/0750d6f96f41408588b5a8b84d08c97f263e0e3e/lib/mail.ts#L12) | Cannot verify nodemailer#default.createTransport tls |
-| 128 | `REACT-002` | [components/ui.tsx:123](https://github.com/Akhilpanvi/Marq/blob/0750d6f96f41408588b5a8b84d08c97f263e0e3e/components/ui.tsx#L123) | Unresolved argument of react#cloneElement |
+| 128 | `REACT-002` | [components/ui.tsx:123](https://github.com/Akhilpanvi/Marq/blob/0750d6f96f41408588b5a8b84d08c97f263e0e3e/components/ui.tsx#L123) | A condition decides whether react#cloneElement runs |
 
 </details>
 
@@ -258,7 +259,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Akhilpanvi/Marq.git

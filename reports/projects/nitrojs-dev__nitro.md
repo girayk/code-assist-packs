@@ -6,8 +6,8 @@ The scan reported no problems. 11 of the 39 checks stayed open.
 |---|---|
 | Project | [nitrojs-dev/nitro](https://github.com/nitrojs-dev/nitro), "A React metaframework with TanStack Query-like data fetching, SSR, and Vite integration" |
 | Commit | [`264987e`](https://github.com/nitrojs-dev/nitro/tree/264987eb731f27783d1d24404477fed91ff9676f) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 34 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 11 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 10 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 1 | It is added in a way that the source does not show completely. |
 | **Total** | **11** | |
 
 <details>
@@ -40,7 +41,7 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `REACT-001` | [src/router.ts:130](https://github.com/nitrojs-dev/nitro/blob/264987eb731f27783d1d24404477fed91ff9676f/src/router.ts#L130) | Unresolved argument of react#createElement |
+| 1 | `REACT-001` | [src/router.ts:130](https://github.com/nitrojs-dev/nitro/blob/264987eb731f27783d1d24404477fed91ff9676f/src/router.ts#L130) | A condition decides whether react#createElement runs |
 | 2 | `REACT-ROUTER-005` | [src/router.ts:109](https://github.com/nitrojs-dev/nitro/blob/264987eb731f27783d1d24404477fed91ff9676f/src/router.ts#L109) | Unresolved argument of react-router#createBrowserRouter |
 | 3 | `REACT-ROUTER-006` | [src/router.ts:135](https://github.com/nitrojs-dev/nitro/blob/264987eb731f27783d1d24404477fed91ff9676f/src/router.ts#L135) | Unresolved argument of react-router#createStaticHandler |
 | 4 | `REACT-ROUTER-007` | [src/router.ts:128](https://github.com/nitrojs-dev/nitro/blob/264987eb731f27783d1d24404477fed91ff9676f/src/router.ts#L128) | Unresolved argument of react-router#createStaticRouter |
@@ -112,7 +113,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/nitrojs-dev/nitro.git

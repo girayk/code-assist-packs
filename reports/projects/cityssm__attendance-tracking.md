@@ -6,8 +6,8 @@ The scan reported no problems. 18 of the 216 checks stayed open.
 |---|---|
 | Project | [cityssm/attendance-tracking](https://github.com/cityssm/attendance-tracking), "Track Your Employee Absences, Call Outs, and more!" |
 | Commit | [`edbda7f`](https://github.com/cityssm/attendance-tracking/tree/edbda7feaacd4e28ac5c61457b91b58db2de8d34) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 388 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 18 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 14 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 4 | It is added in a way that the source does not show completely. |
 | **Total** | **18** | |
 
 <details>
@@ -47,7 +48,7 @@ The following table groups the open checks by the reason that Code Assist record
 | 5 | `EXPRESS-005` | [app.js:65](https://github.com/cityssm/attendance-tracking/blob/edbda7feaacd4e28ac5c61457b91b58db2de8d34/app.js#L65) | Unresolved condition argument of express#default |
 | 6 | `EXPRESS-005` | [app.js:66](https://github.com/cityssm/attendance-tracking/blob/edbda7feaacd4e28ac5c61457b91b58db2de8d34/app.js#L66) | Unresolved condition argument of express#default |
 | 7 | `EXPRESS-005` | [app.js:138](https://github.com/cityssm/attendance-tracking/blob/edbda7feaacd4e28ac5c61457b91b58db2de8d34/app.js#L138) | Unresolved condition argument of express#default |
-| 8 | `EXPRESS-005` | [app.js:152](https://github.com/cityssm/attendance-tracking/blob/edbda7feaacd4e28ac5c61457b91b58db2de8d34/app.js#L152) | Unresolved argument of express#default |
+| 8 | `EXPRESS-005` | [app.js:152](https://github.com/cityssm/attendance-tracking/blob/edbda7feaacd4e28ac5c61457b91b58db2de8d34/app.js#L152) | A condition decides whether express#default runs |
 | 9 | `EXPRESS-005` | [app.ts:105](https://github.com/cityssm/attendance-tracking/blob/edbda7feaacd4e28ac5c61457b91b58db2de8d34/app.ts#L105) | Unresolved condition argument of express#default |
 | 10 | `EXPRESS-005` | [app.ts:108](https://github.com/cityssm/attendance-tracking/blob/edbda7feaacd4e28ac5c61457b91b58db2de8d34/app.ts#L108) | Unresolved condition argument of express#default |
 | 11 | `EXPRESS-005` | [app.ts:113](https://github.com/cityssm/attendance-tracking/blob/edbda7feaacd4e28ac5c61457b91b58db2de8d34/app.ts#L113) | Unresolved condition argument of express#default |
@@ -55,9 +56,9 @@ The following table groups the open checks by the reason that Code Assist record
 | 13 | `EXPRESS-005` | [app.ts:126](https://github.com/cityssm/attendance-tracking/blob/edbda7feaacd4e28ac5c61457b91b58db2de8d34/app.ts#L126) | Unresolved condition argument of express#default |
 | 14 | `EXPRESS-005` | [app.ts:133](https://github.com/cityssm/attendance-tracking/blob/edbda7feaacd4e28ac5c61457b91b58db2de8d34/app.ts#L133) | Unresolved condition argument of express#default |
 | 15 | `EXPRESS-005` | [app.ts:266](https://github.com/cityssm/attendance-tracking/blob/edbda7feaacd4e28ac5c61457b91b58db2de8d34/app.ts#L266) | Unresolved condition argument of express#default |
-| 16 | `EXPRESS-005` | [app.ts:283](https://github.com/cityssm/attendance-tracking/blob/edbda7feaacd4e28ac5c61457b91b58db2de8d34/app.ts#L283) | Unresolved argument of express#default |
-| 17 | `EXPRESS-022` | [app.js:134](https://github.com/cityssm/attendance-tracking/blob/edbda7feaacd4e28ac5c61457b91b58db2de8d34/app.js#L134) | Unresolved argument of express#default |
-| 18 | `EXPRESS-022` | [app.ts:261](https://github.com/cityssm/attendance-tracking/blob/edbda7feaacd4e28ac5c61457b91b58db2de8d34/app.ts#L261) | Unresolved argument of express#default |
+| 16 | `EXPRESS-005` | [app.ts:283](https://github.com/cityssm/attendance-tracking/blob/edbda7feaacd4e28ac5c61457b91b58db2de8d34/app.ts#L283) | A condition decides whether express#default runs |
+| 17 | `EXPRESS-022` | [app.js:134](https://github.com/cityssm/attendance-tracking/blob/edbda7feaacd4e28ac5c61457b91b58db2de8d34/app.js#L134) | A condition decides whether express#default runs |
+| 18 | `EXPRESS-022` | [app.ts:261](https://github.com/cityssm/attendance-tracking/blob/edbda7feaacd4e28ac5c61457b91b58db2de8d34/app.ts#L261) | A condition decides whether express#default runs |
 
 </details>
 
@@ -102,7 +103,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/cityssm/attendance-tracking.git

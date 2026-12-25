@@ -1,13 +1,13 @@
 # SuperYoshi10000/posteditapi
 
-The scan reported 1 warning. Nobody has reviewed the warning yet.
+The scan reported 1 warning. The review could not say for certain whether it is right.
 
 | | |
 |---|---|
 | Project | [SuperYoshi10000/posteditapi](https://github.com/SuperYoshi10000/posteditapi) |
 | Commit | [`1f63878`](https://github.com/SuperYoshi10000/posteditapi/tree/1f63878067da54b051ed444eb7b14d972a3abb33) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 2 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -35,7 +35,7 @@ Every check is listed in [SuperYoshi10000__posteditapi.csv](SuperYoshi10000__pos
 | Rule | `PG-012` ([source](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg-pool/index.js#L26-L28)) |
 | Severity | Warning |
 | Library | `pg` 8.16.3 |
-| Review | Not reviewed |
+| Review | Unclear |
 
 **Problem.** A client acquired with await pool.connect() must be released with client.release(); a leaked handle exhausts the pool and a second release throws.
 
@@ -44,7 +44,7 @@ Every check is listed in [SuperYoshi10000__posteditapi.csv](SuperYoshi10000__pos
 <details>
 <summary>The place</summary>
 
-- [index.ts:653](https://github.com/SuperYoshi10000/posteditapi/blob/1f63878067da54b051ed444eb7b14d972a3abb33/index.ts#L653)
+- [index.ts:653](https://github.com/SuperYoshi10000/posteditapi/blob/1f63878067da54b051ed444eb7b14d972a3abb33/index.ts#L653). The client is kept for the whole life of the process on purpose.
 
 </details>
 
@@ -54,7 +54,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 7 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 4 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 3 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | **Total** | **7** | |
 
 <details>
@@ -63,10 +64,10 @@ The following table groups the open checks by the reason that Code Assist record
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
 | 1 | `EXPRESS-005` | [index.ts:22](https://github.com/SuperYoshi10000/posteditapi/blob/1f63878067da54b051ed444eb7b14d972a3abb33/index.ts#L22) | Unresolved condition argument of express#default |
-| 2 | `EXPRESS-007` | [index.ts:95](https://github.com/SuperYoshi10000/posteditapi/blob/1f63878067da54b051ed444eb7b14d972a3abb33/index.ts#L95) | Unresolved argument of express#default |
-| 3 | `EXPRESS-007` | [index.ts:301](https://github.com/SuperYoshi10000/posteditapi/blob/1f63878067da54b051ed444eb7b14d972a3abb33/index.ts#L301) | Unresolved argument of express#default |
-| 4 | `EXPRESS-007` | [index.ts:597](https://github.com/SuperYoshi10000/posteditapi/blob/1f63878067da54b051ed444eb7b14d972a3abb33/index.ts#L597) | Unresolved argument of express#default |
-| 5 | `EXPRESS-013` | [index.ts:27](https://github.com/SuperYoshi10000/posteditapi/blob/1f63878067da54b051ed444eb7b14d972a3abb33/index.ts#L27) | Unresolved argument of express#default |
+| 2 | `EXPRESS-007` | [index.ts:95](https://github.com/SuperYoshi10000/posteditapi/blob/1f63878067da54b051ed444eb7b14d972a3abb33/index.ts#L95) | A condition decides whether express#default runs |
+| 3 | `EXPRESS-007` | [index.ts:301](https://github.com/SuperYoshi10000/posteditapi/blob/1f63878067da54b051ed444eb7b14d972a3abb33/index.ts#L301) | A condition decides whether express#default runs |
+| 4 | `EXPRESS-007` | [index.ts:597](https://github.com/SuperYoshi10000/posteditapi/blob/1f63878067da54b051ed444eb7b14d972a3abb33/index.ts#L597) | A condition decides whether express#default runs |
+| 5 | `EXPRESS-013` | [index.ts:27](https://github.com/SuperYoshi10000/posteditapi/blob/1f63878067da54b051ed444eb7b14d972a3abb33/index.ts#L27) | A condition decides whether express#default runs |
 | 6 | `JWT-002` | [util.ts:162](https://github.com/SuperYoshi10000/posteditapi/blob/1f63878067da54b051ed444eb7b14d972a3abb33/util.ts#L162) | Unresolved argument of jsonwebtoken#default.sign |
 | 7 | `JWT-003` | [util.ts:175](https://github.com/SuperYoshi10000/posteditapi/blob/1f63878067da54b051ed444eb7b14d972a3abb33/util.ts#L175) | Unresolved argument of jsonwebtoken#default.verify |
 
@@ -132,7 +133,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/SuperYoshi10000/posteditapi.git

@@ -6,8 +6,8 @@ The scan reported no problems. 11 of the 388 checks stayed open.
 |---|---|
 | Project | [yhay81/parapdf](https://github.com/yhay81/parapdf) |
 | Commit | [`4e2ce70`](https://github.com/yhay81/parapdf/tree/4e2ce709dfec7cb8e174bb03d4fd8b5634bc9b34) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 259 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 11 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 6 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 5 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | **Total** | **11** | |
 
 <details>
@@ -40,17 +41,17 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `REACT-006` | [examples/prototype/src/App.tsx:376](https://github.com/yhay81/parapdf/blob/4e2ce709dfec7cb8e174bb03d4fd8b5634bc9b34/examples/prototype/src/App.tsx#L376) | Unresolved argument of react#use |
-| 2 | `REACT-006` | [examples/prototype/src/App.tsx:377](https://github.com/yhay81/parapdf/blob/4e2ce709dfec7cb8e174bb03d4fd8b5634bc9b34/examples/prototype/src/App.tsx#L377) | Unresolved argument of react#use |
+| 1 | `REACT-006` | [examples/prototype/src/App.tsx:376](https://github.com/yhay81/parapdf/blob/4e2ce709dfec7cb8e174bb03d4fd8b5634bc9b34/examples/prototype/src/App.tsx#L376) | A condition decides whether react#use runs |
+| 2 | `REACT-006` | [examples/prototype/src/App.tsx:377](https://github.com/yhay81/parapdf/blob/4e2ce709dfec7cb8e174bb03d4fd8b5634bc9b34/examples/prototype/src/App.tsx#L377) | A condition decides whether react#use runs |
 | 3 | `REACT-013` | [packages/parapdf/src/react/context.ts:145](https://github.com/yhay81/parapdf/blob/4e2ce709dfec7cb8e174bb03d4fd8b5634bc9b34/packages/parapdf/src/react/context.ts#L145) | Unresolved argument of react#useSyncExternalStore |
 | 4 | `REACT-013` | [packages/parapdf/src/react/context.ts:473](https://github.com/yhay81/parapdf/blob/4e2ce709dfec7cb8e174bb03d4fd8b5634bc9b34/packages/parapdf/src/react/context.ts#L473) | Unresolved argument of react#useSyncExternalStore |
 | 5 | `REACT-013` | [packages/parapdf/src/react/data.ts:79](https://github.com/yhay81/parapdf/blob/4e2ce709dfec7cb8e174bb03d4fd8b5634bc9b34/packages/parapdf/src/react/data.ts#L79) | Unresolved argument of react#useSyncExternalStore |
 | 6 | `REACT-014` | [packages/parapdf/src/react/data.ts:79](https://github.com/yhay81/parapdf/blob/4e2ce709dfec7cb8e174bb03d4fd8b5634bc9b34/packages/parapdf/src/react/data.ts#L79) | Unresolved argument of react#useSyncExternalStore |
 | 7 | `REACT-022` | [packages/parapdf/src/react/forms.ts:16](https://github.com/yhay81/parapdf/blob/4e2ce709dfec7cb8e174bb03d4fd8b5634bc9b34/packages/parapdf/src/react/forms.ts#L16) | Unresolved argument of react#useEffectEvent |
-| 8 | `REACT-DOM-001` | [examples/prototype/src/compare.tsx:283](https://github.com/yhay81/parapdf/blob/4e2ce709dfec7cb8e174bb03d4fd8b5634bc9b34/examples/prototype/src/compare.tsx#L283) | Unresolved argument of react-dom/client#createRoot |
-| 9 | `REACT-DOM-015` | [packages/parapdf/src/react/preload.ts:27](https://github.com/yhay81/parapdf/blob/4e2ce709dfec7cb8e174bb03d4fd8b5634bc9b34/packages/parapdf/src/react/preload.ts#L27) | Unresolved argument of react-dom#preload |
-| 10 | `REACT-DOM-016` | [packages/parapdf/src/react/preload.ts:27](https://github.com/yhay81/parapdf/blob/4e2ce709dfec7cb8e174bb03d4fd8b5634bc9b34/packages/parapdf/src/react/preload.ts#L27) | Unresolved argument of react-dom#preload |
-| 11 | `REACT-DOM-025` | [packages/parapdf/src/react/preload.ts:27](https://github.com/yhay81/parapdf/blob/4e2ce709dfec7cb8e174bb03d4fd8b5634bc9b34/packages/parapdf/src/react/preload.ts#L27) | Cannot verify react-dom#preload as |
+| 8 | `REACT-DOM-001` | [examples/prototype/src/compare.tsx:283](https://github.com/yhay81/parapdf/blob/4e2ce709dfec7cb8e174bb03d4fd8b5634bc9b34/examples/prototype/src/compare.tsx#L283) | A condition decides whether react-dom/client#createRoot runs |
+| 9 | `REACT-DOM-015` | [packages/parapdf/src/react/preload.ts:27](https://github.com/yhay81/parapdf/blob/4e2ce709dfec7cb8e174bb03d4fd8b5634bc9b34/packages/parapdf/src/react/preload.ts#L27) | A condition decides whether react-dom#preload runs |
+| 10 | `REACT-DOM-016` | [packages/parapdf/src/react/preload.ts:27](https://github.com/yhay81/parapdf/blob/4e2ce709dfec7cb8e174bb03d4fd8b5634bc9b34/packages/parapdf/src/react/preload.ts#L27) | A condition decides whether react-dom#preload runs |
+| 11 | `REACT-DOM-025` | [packages/parapdf/src/react/preload.ts:27](https://github.com/yhay81/parapdf/blob/4e2ce709dfec7cb8e174bb03d4fd8b5634bc9b34/packages/parapdf/src/react/preload.ts#L27) | A condition decides whether react-dom#preload runs |
 
 </details>
 
@@ -123,7 +124,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/yhay81/parapdf.git

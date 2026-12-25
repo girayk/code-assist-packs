@@ -1,12 +1,12 @@
 # 3s-Soft/bloodbank
 
-The scan reported 1 warning. Nobody has reviewed the warning yet.
+The scan reported no problems. 496 of the 1,969 checks stayed open.
 
 | | |
 |---|---|
 | Project | [3s-Soft/bloodbank](https://github.com/3s-Soft/bloodbank) |
 | Commit | [`224399b`](https://github.com/3s-Soft/bloodbank/tree/224399ba9e21d40a7b83263eb7a0f1efbd2985f9) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
 | Test date | 2026-12-24 |
 | Source files | 157 JavaScript and TypeScript files, not counting type declarations |
 
@@ -16,32 +16,15 @@ Code Assist made 1,969 checks. A check is one rule applied to one place in the c
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 1 | Code Assist found that the code breaks the rule |
+| Failed | 0 | Code Assist found that the code breaks the rule |
 | Passed | 403 | The code follows the rule |
-| Open | 495 | The source does not show enough to decide, so nothing is reported |
+| Open | 496 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 1,070 | The rule does not concern this place or the installed version |
 | **Total** | **1,969** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
 Every check is listed in [3s-Soft__bloodbank.csv](3s-Soft__bloodbank.csv). Some rows look the same, because a rule can make several checks on one line, for example one per argument.
-
-## Findings
-
-### 1. Warning: `DRIZZLE-008`, 1 place
-
-| | |
-|---|---|
-| Rule | `DRIZZLE-008` ([source](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L508-L513)) |
-| Severity | Warning |
-| Library | `drizzle-orm` 0.45.2 |
-| Review | Not reviewed |
-
-**Problem.** sql.raw() embeds the string verbatim, so interpolated values bypass parameter binding.
-
-**Fix.** Use sql`...` with bound parameters or sql.placeholder() instead of interpolating values into sql.raw().
-
-**Locations.** Withheld, because this kind of warning can point to a security weakness. It does not prove one.
 
 ## Open checks
 
@@ -50,18 +33,19 @@ The following table groups the open checks by the reason that Code Assist record
 | Cause | Checks | Explanation |
 |---|---:|---|
 | No separate reason recorded | 279 | Usually a project-wide gap, listed below, keeps these checks open. |
-| An export or result cannot be read | 126 | Another function builds it. |
+| A configuration value cannot be read | 88 | For example, a function builds the configuration. |
+| An export or result cannot be read | 45 | Another function builds it. |
 | The call cannot be followed | 41 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
 | The rendered output cannot be read | 24 | It comes from other components or from a condition. |
-| A value cannot be read with certainty | 18 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| A configuration value cannot be read | 7 | For example, a function builds the configuration. |
-| **Total** | **495** | |
+| A value cannot be read with certainty | 16 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 3 | It is added in a way that the source does not show completely. |
+| **Total** | **496** | |
 
 The scan also recorded these project-wide gaps:
 
 - Cannot resolve configuration ([next.config.ts:1](https://github.com/3s-Soft/bloodbank/blob/224399ba9e21d40a7b83263eb7a0f1efbd2985f9/next.config.ts#L1))
 
-To see all 495 open checks, filter [3s-Soft__bloodbank.csv](3s-Soft__bloodbank.csv) by the outcome `Open`.
+To see all 496 open checks, filter [3s-Soft__bloodbank.csv](3s-Soft__bloodbank.csv) by the outcome `Open`.
 
 ## Results by library
 
@@ -72,13 +56,13 @@ The following table lists the libraries in this project that have a rule pack.
 | `next` | 16.2.0 | 0 | 111 | 481 | 1,070 |
 | `zod` | 4.3.6 | 0 | 141 | 0 | 0 |
 | `react` | 19.2.3 | 0 | 73 | 0 | 0 |
-| `drizzle-orm` | 0.45.2 | 1 | 33 | 11 | 0 |
+| `drizzle-orm` | 0.45.2 | 0 | 33 | 12 | 0 |
 | `react-hook-form` | 7.71.2 | 0 | 44 | 0 | 0 |
 | `mysql2` | 3.24.2 | 0 | 0 | 2 | 0 |
 | `next-auth` | 4.24.13 | 0 | 1 | 1 | 0 |
 | `react-dom` | 19.2.3 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 4.2.1 | 0 | 0 | 0 | 0 |
-| **Total** | | **1** | **403** | **495** | **1,070** |
+| **Total** | | **0** | **403** | **496** | **1,070** |
 
 <details>
 <summary>Results by rule (59 rules)</summary>
@@ -87,7 +71,7 @@ The following table lists the libraries in this project that have a rule pack.
 |---|---:|---:|---:|---:|
 | [`DRIZZLE-002`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/mysql-core/table.ts#L88-L98) | 0 | 11 | 0 | 0 |
 | [`DRIZZLE-004`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/relations.ts#L508-L518) | 0 | 10 | 0 | 0 |
-| [`DRIZZLE-008`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L508-L513) | 1 | 0 | 0 | 0 |
+| [`DRIZZLE-008`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L508-L513) | 0 | 0 | 1 | 0 |
 | [`DRIZZLE-011`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/mysql2/driver.ts#L80-L86) | 0 | 0 | 1 | 0 |
 | [`DRIZZLE-023`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/mysql-core/columns/enum.ts#L110-L135) | 0 | 11 | 0 | 0 |
 | [`DRIZZLE-024`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/mysql-core/columns/enum.ts#L110-L135) | 0 | 1 | 10 | 0 |
@@ -161,7 +145,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/3s-Soft/bloodbank.git

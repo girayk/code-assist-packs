@@ -6,8 +6,8 @@ The scan reported no problems. 188 of the 359 checks stayed open.
 |---|---|
 | Project | [fatal10110/js-redis-server](https://github.com/fatal10110/js-redis-server), "In-memory Redis-compatible server implementation in JavaScript, useful for testing and client-agnostic mocks" |
 | Commit | [`f332fcb`](https://github.com/fatal10110/js-redis-server/tree/f332fcb95e6e533184c8556af9541b0d62045a3a) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 898 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 188 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 183 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 5 | It is added in a way that the source does not show completely. |
 | **Total** | **188** | |
 
 <details>
@@ -221,13 +222,13 @@ The following table groups the open checks by the reason that Code Assist record
 | 179 | `IOREDIS-020` | [tests-integration/ioredis/blocking-fifo.test.ts:375](https://github.com/fatal10110/js-redis-server/blob/f332fcb95e6e533184c8556af9541b0d62045a3a/tests-integration/ioredis/blocking-fifo.test.ts#L375) | Cannot verify ioredis#Cluster pipeline |
 | 180 | `IOREDIS-020` | [tests-integration/ioredis/blocking-fifo.test.ts:418](https://github.com/fatal10110/js-redis-server/blob/f332fcb95e6e533184c8556af9541b0d62045a3a/tests-integration/ioredis/blocking-fifo.test.ts#L418) | Cannot verify ioredis#Cluster pipeline |
 | 181 | `IOREDIS-020` | [tests-integration/ioredis/blocking-fifo.test.ts:494](https://github.com/fatal10110/js-redis-server/blob/f332fcb95e6e533184c8556af9541b0d62045a3a/tests-integration/ioredis/blocking-fifo.test.ts#L494) | Cannot verify ioredis#Cluster pipeline |
-| 182 | `REDIS-002` | [tests-integration/utils.ts:285](https://github.com/fatal10110/js-redis-server/blob/f332fcb95e6e533184c8556af9541b0d62045a3a/tests-integration/utils.ts#L285) | Cannot verify redis#createClient unstableResp3, unstableResp3Modules |
+| 182 | `REDIS-002` | [tests-integration/utils.ts:285](https://github.com/fatal10110/js-redis-server/blob/f332fcb95e6e533184c8556af9541b0d62045a3a/tests-integration/utils.ts#L285) | A condition decides whether redis#createClient runs |
 | 183 | `REDIS-003` | [tests-integration/node-redis/client-side-cache.test.ts:20](https://github.com/fatal10110/js-redis-server/blob/f332fcb95e6e533184c8556af9541b0d62045a3a/tests-integration/node-redis/client-side-cache.test.ts#L20) | Cannot verify redis#createClient RESP |
-| 184 | `REDIS-003` | [tests-integration/utils.ts:285](https://github.com/fatal10110/js-redis-server/blob/f332fcb95e6e533184c8556af9541b0d62045a3a/tests-integration/utils.ts#L285) | Cannot verify redis#createClient RESP |
-| 185 | `REDIS-006` | [tests-integration/utils.ts:285](https://github.com/fatal10110/js-redis-server/blob/f332fcb95e6e533184c8556af9541b0d62045a3a/tests-integration/utils.ts#L285) | Cannot verify redis#createClient RESP |
+| 184 | `REDIS-003` | [tests-integration/utils.ts:285](https://github.com/fatal10110/js-redis-server/blob/f332fcb95e6e533184c8556af9541b0d62045a3a/tests-integration/utils.ts#L285) | A condition decides whether redis#createClient runs |
+| 185 | `REDIS-006` | [tests-integration/utils.ts:285](https://github.com/fatal10110/js-redis-server/blob/f332fcb95e6e533184c8556af9541b0d62045a3a/tests-integration/utils.ts#L285) | A condition decides whether redis#createClient runs |
 | 186 | `REDIS-007` | [tests-integration/node-redis/client-side-cache.test.ts:20](https://github.com/fatal10110/js-redis-server/blob/f332fcb95e6e533184c8556af9541b0d62045a3a/tests-integration/node-redis/client-side-cache.test.ts#L20) | Cannot verify redis#createClient emitInvalidate |
-| 187 | `REDIS-007` | [tests-integration/utils.ts:285](https://github.com/fatal10110/js-redis-server/blob/f332fcb95e6e533184c8556af9541b0d62045a3a/tests-integration/utils.ts#L285) | Cannot verify redis#createClient emitInvalidate |
-| 188 | `REDIS-008` | [tests-integration/utils.ts:285](https://github.com/fatal10110/js-redis-server/blob/f332fcb95e6e533184c8556af9541b0d62045a3a/tests-integration/utils.ts#L285) | Cannot verify redis#createClient RESP |
+| 187 | `REDIS-007` | [tests-integration/utils.ts:285](https://github.com/fatal10110/js-redis-server/blob/f332fcb95e6e533184c8556af9541b0d62045a3a/tests-integration/utils.ts#L285) | A condition decides whether redis#createClient runs |
+| 188 | `REDIS-008` | [tests-integration/utils.ts:285](https://github.com/fatal10110/js-redis-server/blob/f332fcb95e6e533184c8556af9541b0d62045a3a/tests-integration/utils.ts#L285) | A condition decides whether redis#createClient runs |
 
 </details>
 
@@ -285,7 +286,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/fatal10110/js-redis-server.git

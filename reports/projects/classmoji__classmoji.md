@@ -6,8 +6,8 @@ The scan reported no problems. 350 of the 9,744 checks stayed open.
 |---|---|
 | Project | [classmoji/classmoji](https://github.com/classmoji/classmoji) |
 | Commit | [`4320c76`](https://github.com/classmoji/classmoji/tree/4320c762e59e7e940cd885d3112953a4dfa644b6) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 3,663 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 350 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 187 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 163 | It is added in a way that the source does not show completely. |
 | **Total** | **350** | |
 
 To see all 350 open checks, filter [classmoji__classmoji.csv.gz](classmoji__classmoji.csv.gz) by the outcome `Open`.
@@ -204,7 +205,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/classmoji/classmoji.git

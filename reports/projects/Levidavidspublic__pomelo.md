@@ -6,8 +6,8 @@ The scan reported no problems. 204 of the 2,250 checks stayed open.
 |---|---|
 | Project | [Levidavidspublic/pomelo](https://github.com/Levidavidspublic/pomelo), "Your coding agents (Claude Code, Codex, Cursor and more) side by side, on your own computer. No account, nothing hosted." |
 | Commit | [`4b3973b`](https://github.com/Levidavidspublic/pomelo/tree/4b3973b4db0f4effc6f804d92126b4174f3976f6) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 1,845 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 204 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 181 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 23 | It is added in a way that the source does not show completely. |
 | **Total** | **204** | |
 
 <details>
@@ -40,8 +41,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `IOREDIS-009` | [src/app.ts:415](https://github.com/Levidavidspublic/pomelo/blob/4b3973b4db0f4effc6f804d92126b4174f3976f6/src/app.ts#L415) | Cannot verify ioredis#Redis protocol |
-| 2 | `IOREDIS-009` | [src/app.ts:416](https://github.com/Levidavidspublic/pomelo/blob/4b3973b4db0f4effc6f804d92126b4174f3976f6/src/app.ts#L416) | Cannot verify ioredis#Redis protocol |
+| 1 | `IOREDIS-009` | [src/app.ts:415](https://github.com/Levidavidspublic/pomelo/blob/4b3973b4db0f4effc6f804d92126b4174f3976f6/src/app.ts#L415) | A condition decides whether ioredis#Redis runs |
+| 2 | `IOREDIS-009` | [src/app.ts:416](https://github.com/Levidavidspublic/pomelo/blob/4b3973b4db0f4effc6f804d92126b4174f3976f6/src/app.ts#L416) | A condition decides whether ioredis#Redis runs |
 | 3 | `IOREDIS-009` | [test/agent-import.test.ts:50](https://github.com/Levidavidspublic/pomelo/blob/4b3973b4db0f4effc6f804d92126b4174f3976f6/test/agent-import.test.ts#L50) | Cannot verify ioredis#Redis protocol |
 | 4 | `IOREDIS-009` | [test/always-allow.test.ts:20](https://github.com/Levidavidspublic/pomelo/blob/4b3973b4db0f4effc6f804d92126b4174f3976f6/test/always-allow.test.ts#L20) | Cannot verify ioredis#Redis protocol |
 | 5 | `IOREDIS-009` | [test/always-allow.test.ts:155](https://github.com/Levidavidspublic/pomelo/blob/4b3973b4db0f4effc6f804d92126b4174f3976f6/test/always-allow.test.ts#L155) | Cannot verify ioredis#Redis protocol |
@@ -70,8 +71,8 @@ The following table groups the open checks by the reason that Code Assist record
 | 28 | `IOREDIS-009` | [test/store-hot-cache.test.ts:43](https://github.com/Levidavidspublic/pomelo/blob/4b3973b4db0f4effc6f804d92126b4174f3976f6/test/store-hot-cache.test.ts#L43) | Cannot verify ioredis#Redis protocol |
 | 29 | `IOREDIS-009` | [test/store-trim.test.ts:11](https://github.com/Levidavidspublic/pomelo/blob/4b3973b4db0f4effc6f804d92126b4174f3976f6/test/store-trim.test.ts#L11) | Cannot verify ioredis#Redis protocol |
 | 30 | `IOREDIS-009` | [test/tool-usage-retention.test.ts:12](https://github.com/Levidavidspublic/pomelo/blob/4b3973b4db0f4effc6f804d92126b4174f3976f6/test/tool-usage-retention.test.ts#L12) | Cannot verify ioredis#Redis protocol |
-| 31 | `IOREDIS-010` | [src/app.ts:415](https://github.com/Levidavidspublic/pomelo/blob/4b3973b4db0f4effc6f804d92126b4174f3976f6/src/app.ts#L415) | Cannot verify ioredis#Redis sentinels |
-| 32 | `IOREDIS-010` | [src/app.ts:416](https://github.com/Levidavidspublic/pomelo/blob/4b3973b4db0f4effc6f804d92126b4174f3976f6/src/app.ts#L416) | Cannot verify ioredis#Redis sentinels |
+| 31 | `IOREDIS-010` | [src/app.ts:415](https://github.com/Levidavidspublic/pomelo/blob/4b3973b4db0f4effc6f804d92126b4174f3976f6/src/app.ts#L415) | A condition decides whether ioredis#Redis runs |
+| 32 | `IOREDIS-010` | [src/app.ts:416](https://github.com/Levidavidspublic/pomelo/blob/4b3973b4db0f4effc6f804d92126b4174f3976f6/src/app.ts#L416) | A condition decides whether ioredis#Redis runs |
 | 33 | `IOREDIS-010` | [test/agent-import.test.ts:50](https://github.com/Levidavidspublic/pomelo/blob/4b3973b4db0f4effc6f804d92126b4174f3976f6/test/agent-import.test.ts#L50) | Cannot verify ioredis#Redis sentinels |
 | 34 | `IOREDIS-010` | [test/always-allow.test.ts:20](https://github.com/Levidavidspublic/pomelo/blob/4b3973b4db0f4effc6f804d92126b4174f3976f6/test/always-allow.test.ts#L20) | Cannot verify ioredis#Redis sentinels |
 | 35 | `IOREDIS-010` | [test/always-allow.test.ts:155](https://github.com/Levidavidspublic/pomelo/blob/4b3973b4db0f4effc6f804d92126b4174f3976f6/test/always-allow.test.ts#L155) | Cannot verify ioredis#Redis sentinels |
@@ -100,8 +101,8 @@ The following table groups the open checks by the reason that Code Assist record
 | 58 | `IOREDIS-010` | [test/store-hot-cache.test.ts:43](https://github.com/Levidavidspublic/pomelo/blob/4b3973b4db0f4effc6f804d92126b4174f3976f6/test/store-hot-cache.test.ts#L43) | Cannot verify ioredis#Redis sentinels |
 | 59 | `IOREDIS-010` | [test/store-trim.test.ts:11](https://github.com/Levidavidspublic/pomelo/blob/4b3973b4db0f4effc6f804d92126b4174f3976f6/test/store-trim.test.ts#L11) | Cannot verify ioredis#Redis sentinels |
 | 60 | `IOREDIS-010` | [test/tool-usage-retention.test.ts:12](https://github.com/Levidavidspublic/pomelo/blob/4b3973b4db0f4effc6f804d92126b4174f3976f6/test/tool-usage-retention.test.ts#L12) | Cannot verify ioredis#Redis sentinels |
-| 61 | `IOREDIS-011` | [src/app.ts:415](https://github.com/Levidavidspublic/pomelo/blob/4b3973b4db0f4effc6f804d92126b4174f3976f6/src/app.ts#L415) | Cannot verify ioredis#Redis name |
-| 62 | `IOREDIS-011` | [src/app.ts:416](https://github.com/Levidavidspublic/pomelo/blob/4b3973b4db0f4effc6f804d92126b4174f3976f6/src/app.ts#L416) | Cannot verify ioredis#Redis name |
+| 61 | `IOREDIS-011` | [src/app.ts:415](https://github.com/Levidavidspublic/pomelo/blob/4b3973b4db0f4effc6f804d92126b4174f3976f6/src/app.ts#L415) | A condition decides whether ioredis#Redis runs |
+| 62 | `IOREDIS-011` | [src/app.ts:416](https://github.com/Levidavidspublic/pomelo/blob/4b3973b4db0f4effc6f804d92126b4174f3976f6/src/app.ts#L416) | A condition decides whether ioredis#Redis runs |
 | 63 | `IOREDIS-011` | [test/agent-import.test.ts:50](https://github.com/Levidavidspublic/pomelo/blob/4b3973b4db0f4effc6f804d92126b4174f3976f6/test/agent-import.test.ts#L50) | Cannot verify ioredis#Redis name |
 | 64 | `IOREDIS-011` | [test/always-allow.test.ts:20](https://github.com/Levidavidspublic/pomelo/blob/4b3973b4db0f4effc6f804d92126b4174f3976f6/test/always-allow.test.ts#L20) | Cannot verify ioredis#Redis name |
 | 65 | `IOREDIS-011` | [test/always-allow.test.ts:155](https://github.com/Levidavidspublic/pomelo/blob/4b3973b4db0f4effc6f804d92126b4174f3976f6/test/always-allow.test.ts#L155) | Cannot verify ioredis#Redis name |
@@ -129,8 +130,8 @@ The following table groups the open checks by the reason that Code Assist record
 | 87 | `IOREDIS-011` | [test/store-hot-cache.test.ts:43](https://github.com/Levidavidspublic/pomelo/blob/4b3973b4db0f4effc6f804d92126b4174f3976f6/test/store-hot-cache.test.ts#L43) | Cannot verify ioredis#Redis name |
 | 88 | `IOREDIS-011` | [test/store-trim.test.ts:11](https://github.com/Levidavidspublic/pomelo/blob/4b3973b4db0f4effc6f804d92126b4174f3976f6/test/store-trim.test.ts#L11) | Cannot verify ioredis#Redis name |
 | 89 | `IOREDIS-011` | [test/tool-usage-retention.test.ts:12](https://github.com/Levidavidspublic/pomelo/blob/4b3973b4db0f4effc6f804d92126b4174f3976f6/test/tool-usage-retention.test.ts#L12) | Cannot verify ioredis#Redis name |
-| 90 | `IOREDIS-016` | [src/app.ts:415](https://github.com/Levidavidspublic/pomelo/blob/4b3973b4db0f4effc6f804d92126b4174f3976f6/src/app.ts#L415) | Cannot verify ioredis#Redis retryStrategy |
-| 91 | `IOREDIS-016` | [src/app.ts:416](https://github.com/Levidavidspublic/pomelo/blob/4b3973b4db0f4effc6f804d92126b4174f3976f6/src/app.ts#L416) | Cannot verify ioredis#Redis retryStrategy |
+| 90 | `IOREDIS-016` | [src/app.ts:415](https://github.com/Levidavidspublic/pomelo/blob/4b3973b4db0f4effc6f804d92126b4174f3976f6/src/app.ts#L415) | A condition decides whether ioredis#Redis runs |
+| 91 | `IOREDIS-016` | [src/app.ts:416](https://github.com/Levidavidspublic/pomelo/blob/4b3973b4db0f4effc6f804d92126b4174f3976f6/src/app.ts#L416) | A condition decides whether ioredis#Redis runs |
 | 92 | `IOREDIS-016` | [test/agent-import.test.ts:50](https://github.com/Levidavidspublic/pomelo/blob/4b3973b4db0f4effc6f804d92126b4174f3976f6/test/agent-import.test.ts#L50) | Cannot verify ioredis#Redis retryStrategy |
 | 93 | `IOREDIS-016` | [test/always-allow.test.ts:20](https://github.com/Levidavidspublic/pomelo/blob/4b3973b4db0f4effc6f804d92126b4174f3976f6/test/always-allow.test.ts#L20) | Cannot verify ioredis#Redis retryStrategy |
 | 94 | `IOREDIS-016` | [test/always-allow.test.ts:155](https://github.com/Levidavidspublic/pomelo/blob/4b3973b4db0f4effc6f804d92126b4174f3976f6/test/always-allow.test.ts#L155) | Cannot verify ioredis#Redis retryStrategy |
@@ -159,8 +160,8 @@ The following table groups the open checks by the reason that Code Assist record
 | 117 | `IOREDIS-016` | [test/store-hot-cache.test.ts:43](https://github.com/Levidavidspublic/pomelo/blob/4b3973b4db0f4effc6f804d92126b4174f3976f6/test/store-hot-cache.test.ts#L43) | Cannot verify ioredis#Redis retryStrategy |
 | 118 | `IOREDIS-016` | [test/store-trim.test.ts:11](https://github.com/Levidavidspublic/pomelo/blob/4b3973b4db0f4effc6f804d92126b4174f3976f6/test/store-trim.test.ts#L11) | Cannot verify ioredis#Redis retryStrategy |
 | 119 | `IOREDIS-016` | [test/tool-usage-retention.test.ts:12](https://github.com/Levidavidspublic/pomelo/blob/4b3973b4db0f4effc6f804d92126b4174f3976f6/test/tool-usage-retention.test.ts#L12) | Cannot verify ioredis#Redis retryStrategy |
-| 120 | `IOREDIS-017` | [src/app.ts:415](https://github.com/Levidavidspublic/pomelo/blob/4b3973b4db0f4effc6f804d92126b4174f3976f6/src/app.ts#L415) | Cannot verify ioredis#Redis maxRetriesPerRequest |
-| 121 | `IOREDIS-017` | [src/app.ts:416](https://github.com/Levidavidspublic/pomelo/blob/4b3973b4db0f4effc6f804d92126b4174f3976f6/src/app.ts#L416) | Cannot verify ioredis#Redis maxRetriesPerRequest |
+| 120 | `IOREDIS-017` | [src/app.ts:415](https://github.com/Levidavidspublic/pomelo/blob/4b3973b4db0f4effc6f804d92126b4174f3976f6/src/app.ts#L415) | A condition decides whether ioredis#Redis runs |
+| 121 | `IOREDIS-017` | [src/app.ts:416](https://github.com/Levidavidspublic/pomelo/blob/4b3973b4db0f4effc6f804d92126b4174f3976f6/src/app.ts#L416) | A condition decides whether ioredis#Redis runs |
 | 122 | `IOREDIS-017` | [test/agent-import.test.ts:50](https://github.com/Levidavidspublic/pomelo/blob/4b3973b4db0f4effc6f804d92126b4174f3976f6/test/agent-import.test.ts#L50) | Cannot verify ioredis#Redis maxRetriesPerRequest |
 | 123 | `IOREDIS-017` | [test/always-allow.test.ts:20](https://github.com/Levidavidspublic/pomelo/blob/4b3973b4db0f4effc6f804d92126b4174f3976f6/test/always-allow.test.ts#L20) | Cannot verify ioredis#Redis maxRetriesPerRequest |
 | 124 | `IOREDIS-017` | [test/always-allow.test.ts:155](https://github.com/Levidavidspublic/pomelo/blob/4b3973b4db0f4effc6f804d92126b4174f3976f6/test/always-allow.test.ts#L155) | Cannot verify ioredis#Redis maxRetriesPerRequest |
@@ -189,8 +190,8 @@ The following table groups the open checks by the reason that Code Assist record
 | 147 | `IOREDIS-017` | [test/store-hot-cache.test.ts:43](https://github.com/Levidavidspublic/pomelo/blob/4b3973b4db0f4effc6f804d92126b4174f3976f6/test/store-hot-cache.test.ts#L43) | Cannot verify ioredis#Redis maxRetriesPerRequest |
 | 148 | `IOREDIS-017` | [test/store-trim.test.ts:11](https://github.com/Levidavidspublic/pomelo/blob/4b3973b4db0f4effc6f804d92126b4174f3976f6/test/store-trim.test.ts#L11) | Cannot verify ioredis#Redis maxRetriesPerRequest |
 | 149 | `IOREDIS-017` | [test/tool-usage-retention.test.ts:12](https://github.com/Levidavidspublic/pomelo/blob/4b3973b4db0f4effc6f804d92126b4174f3976f6/test/tool-usage-retention.test.ts#L12) | Cannot verify ioredis#Redis maxRetriesPerRequest |
-| 150 | `IOREDIS-019` | [src/app.ts:415](https://github.com/Levidavidspublic/pomelo/blob/4b3973b4db0f4effc6f804d92126b4174f3976f6/src/app.ts#L415) | Cannot verify ioredis#Redis himportFieldsets |
-| 151 | `IOREDIS-019` | [src/app.ts:416](https://github.com/Levidavidspublic/pomelo/blob/4b3973b4db0f4effc6f804d92126b4174f3976f6/src/app.ts#L416) | Cannot verify ioredis#Redis himportFieldsets |
+| 150 | `IOREDIS-019` | [src/app.ts:415](https://github.com/Levidavidspublic/pomelo/blob/4b3973b4db0f4effc6f804d92126b4174f3976f6/src/app.ts#L415) | A condition decides whether ioredis#Redis runs |
+| 151 | `IOREDIS-019` | [src/app.ts:416](https://github.com/Levidavidspublic/pomelo/blob/4b3973b4db0f4effc6f804d92126b4174f3976f6/src/app.ts#L416) | A condition decides whether ioredis#Redis runs |
 | 152 | `IOREDIS-019` | [test/agent-import.test.ts:50](https://github.com/Levidavidspublic/pomelo/blob/4b3973b4db0f4effc6f804d92126b4174f3976f6/test/agent-import.test.ts#L50) | Cannot verify ioredis#Redis himportFieldsets |
 | 153 | `IOREDIS-019` | [test/always-allow.test.ts:20](https://github.com/Levidavidspublic/pomelo/blob/4b3973b4db0f4effc6f804d92126b4174f3976f6/test/always-allow.test.ts#L20) | Cannot verify ioredis#Redis himportFieldsets |
 | 154 | `IOREDIS-019` | [test/always-allow.test.ts:155](https://github.com/Levidavidspublic/pomelo/blob/4b3973b4db0f4effc6f804d92126b4174f3976f6/test/always-allow.test.ts#L155) | Cannot verify ioredis#Redis himportFieldsets |
@@ -233,17 +234,17 @@ The following table groups the open checks by the reason that Code Assist record
 | 191 | `REACT-016` | [src/client/usage-accounts.tsx:99](https://github.com/Levidavidspublic/pomelo/blob/4b3973b4db0f4effc6f804d92126b4174f3976f6/src/client/usage-accounts.tsx#L99) | Unresolved argument of react#useEffect |
 | 192 | `REACT-017` | [src/client/WorkRail.tsx:1530](https://github.com/Levidavidspublic/pomelo/blob/4b3973b4db0f4effc6f804d92126b4174f3976f6/src/client/WorkRail.tsx#L1530) | Unresolved argument of react#useMemo |
 | 193 | `REACT-018` | [src/client/WorkRail.tsx:1530](https://github.com/Levidavidspublic/pomelo/blob/4b3973b4db0f4effc6f804d92126b4174f3976f6/src/client/WorkRail.tsx#L1530) | Unresolved argument of react#useMemo |
-| 194 | `REACT-DOM-003` | [src/client/Activity.tsx:2456](https://github.com/Levidavidspublic/pomelo/blob/4b3973b4db0f4effc6f804d92126b4174f3976f6/src/client/Activity.tsx#L2456) | Unresolved argument of react-dom#createPortal |
-| 195 | `REACT-DOM-003` | [src/client/Activity.tsx:3658](https://github.com/Levidavidspublic/pomelo/blob/4b3973b4db0f4effc6f804d92126b4174f3976f6/src/client/Activity.tsx#L3658) | Unresolved argument of react-dom#createPortal |
-| 196 | `REACT-DOM-003` | [src/client/GoalPill.tsx:83](https://github.com/Levidavidspublic/pomelo/blob/4b3973b4db0f4effc6f804d92126b4174f3976f6/src/client/GoalPill.tsx#L83) | Unresolved argument of react-dom#createPortal |
-| 197 | `REACT-DOM-003` | [src/client/LiveBlock.tsx:423](https://github.com/Levidavidspublic/pomelo/blob/4b3973b4db0f4effc6f804d92126b4174f3976f6/src/client/LiveBlock.tsx#L423) | Unresolved argument of react-dom#createPortal |
-| 198 | `REACT-DOM-003` | [src/client/Overlap.tsx:89](https://github.com/Levidavidspublic/pomelo/blob/4b3973b4db0f4effc6f804d92126b4174f3976f6/src/client/Overlap.tsx#L89) | Unresolved argument of react-dom#createPortal |
-| 199 | `REACT-DOM-003` | [src/client/Preview.tsx:1167](https://github.com/Levidavidspublic/pomelo/blob/4b3973b4db0f4effc6f804d92126b4174f3976f6/src/client/Preview.tsx#L1167) | Unresolved argument of react-dom#createPortal |
-| 200 | `REACT-DOM-003` | [src/client/SessionView.tsx:1797](https://github.com/Levidavidspublic/pomelo/blob/4b3973b4db0f4effc6f804d92126b4174f3976f6/src/client/SessionView.tsx#L1797) | Unresolved argument of react-dom#createPortal |
-| 201 | `REACT-DOM-003` | [src/client/SessionView.tsx:1798](https://github.com/Levidavidspublic/pomelo/blob/4b3973b4db0f4effc6f804d92126b4174f3976f6/src/client/SessionView.tsx#L1798) | Unresolved argument of react-dom#createPortal |
-| 202 | `REACT-DOM-003` | [src/client/Workspace.tsx:575](https://github.com/Levidavidspublic/pomelo/blob/4b3973b4db0f4effc6f804d92126b4174f3976f6/src/client/Workspace.tsx#L575) | Unresolved argument of react-dom#createPortal |
-| 203 | `REACT-DOM-003` | [src/client/ui.tsx:809](https://github.com/Levidavidspublic/pomelo/blob/4b3973b4db0f4effc6f804d92126b4174f3976f6/src/client/ui.tsx#L809) | Unresolved argument of react-dom#createPortal |
-| 204 | `REACT-DOM-003` | [src/client/ui.tsx:1052](https://github.com/Levidavidspublic/pomelo/blob/4b3973b4db0f4effc6f804d92126b4174f3976f6/src/client/ui.tsx#L1052) | Unresolved argument of react-dom#createPortal |
+| 194 | `REACT-DOM-003` | [src/client/Activity.tsx:2456](https://github.com/Levidavidspublic/pomelo/blob/4b3973b4db0f4effc6f804d92126b4174f3976f6/src/client/Activity.tsx#L2456) | A condition decides whether react-dom#createPortal runs |
+| 195 | `REACT-DOM-003` | [src/client/Activity.tsx:3658](https://github.com/Levidavidspublic/pomelo/blob/4b3973b4db0f4effc6f804d92126b4174f3976f6/src/client/Activity.tsx#L3658) | A condition decides whether react-dom#createPortal runs |
+| 196 | `REACT-DOM-003` | [src/client/GoalPill.tsx:83](https://github.com/Levidavidspublic/pomelo/blob/4b3973b4db0f4effc6f804d92126b4174f3976f6/src/client/GoalPill.tsx#L83) | A condition decides whether react-dom#createPortal runs |
+| 197 | `REACT-DOM-003` | [src/client/LiveBlock.tsx:423](https://github.com/Levidavidspublic/pomelo/blob/4b3973b4db0f4effc6f804d92126b4174f3976f6/src/client/LiveBlock.tsx#L423) | A condition decides whether react-dom#createPortal runs |
+| 198 | `REACT-DOM-003` | [src/client/Overlap.tsx:89](https://github.com/Levidavidspublic/pomelo/blob/4b3973b4db0f4effc6f804d92126b4174f3976f6/src/client/Overlap.tsx#L89) | A condition decides whether react-dom#createPortal runs |
+| 199 | `REACT-DOM-003` | [src/client/Preview.tsx:1167](https://github.com/Levidavidspublic/pomelo/blob/4b3973b4db0f4effc6f804d92126b4174f3976f6/src/client/Preview.tsx#L1167) | A condition decides whether react-dom#createPortal runs |
+| 200 | `REACT-DOM-003` | [src/client/SessionView.tsx:1797](https://github.com/Levidavidspublic/pomelo/blob/4b3973b4db0f4effc6f804d92126b4174f3976f6/src/client/SessionView.tsx#L1797) | A condition decides whether react-dom#createPortal runs |
+| 201 | `REACT-DOM-003` | [src/client/SessionView.tsx:1798](https://github.com/Levidavidspublic/pomelo/blob/4b3973b4db0f4effc6f804d92126b4174f3976f6/src/client/SessionView.tsx#L1798) | A condition decides whether react-dom#createPortal runs |
+| 202 | `REACT-DOM-003` | [src/client/Workspace.tsx:575](https://github.com/Levidavidspublic/pomelo/blob/4b3973b4db0f4effc6f804d92126b4174f3976f6/src/client/Workspace.tsx#L575) | A condition decides whether react-dom#createPortal runs |
+| 203 | `REACT-DOM-003` | [src/client/ui.tsx:809](https://github.com/Levidavidspublic/pomelo/blob/4b3973b4db0f4effc6f804d92126b4174f3976f6/src/client/ui.tsx#L809) | A condition decides whether react-dom#createPortal runs |
+| 204 | `REACT-DOM-003` | [src/client/ui.tsx:1052](https://github.com/Levidavidspublic/pomelo/blob/4b3973b4db0f4effc6f804d92126b4174f3976f6/src/client/ui.tsx#L1052) | A condition decides whether react-dom#createPortal runs |
 
 </details>
 
@@ -302,7 +303,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Levidavidspublic/pomelo.git

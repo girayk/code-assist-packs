@@ -6,8 +6,8 @@ The scan reported no problems. 15 of the 96 checks stayed open.
 |---|---|
 | Project | [shakacode/react_on_rails_rsc](https://github.com/shakacode/react_on_rails_rsc), "React Server Components support for react_on_rails Ruby gem" |
 | Commit | [`fe7ce79`](https://github.com/shakacode/react_on_rails_rsc/tree/fe7ce790ed76e68f01faf29de66cbb3edde01921) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 311 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 15 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 12 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 3 | It is added in a way that the source does not show completely. |
 | **Total** | **15** | |
 
 <details>
@@ -48,13 +49,13 @@ The following table groups the open checks by the reason that Code Assist record
 | 6 | `REACT-DOM-015` | [src/resource-hints.ts:73](https://github.com/shakacode/react_on_rails_rsc/blob/fe7ce790ed76e68f01faf29de66cbb3edde01921/src/resource-hints.ts#L73) | Unresolved argument of react-dom#preload |
 | 7 | `REACT-DOM-015` | [src/resource-hints.ts:81](https://github.com/shakacode/react_on_rails_rsc/blob/fe7ce790ed76e68f01faf29de66cbb3edde01921/src/resource-hints.ts#L81) | Unresolved argument of react-dom#preload |
 | 8 | `REACT-DOM-016` | [src/resource-hints.ts:49](https://github.com/shakacode/react_on_rails_rsc/blob/fe7ce790ed76e68f01faf29de66cbb3edde01921/src/resource-hints.ts#L49) | Unresolved argument of react-dom#preload |
-| 9 | `REACT-DOM-018` | [src/flight-stylesheet-hints.ts:29](https://github.com/shakacode/react_on_rails_rsc/blob/fe7ce790ed76e68f01faf29de66cbb3edde01921/src/flight-stylesheet-hints.ts#L29) | Unresolved argument of react-dom#preinit |
+| 9 | `REACT-DOM-018` | [src/flight-stylesheet-hints.ts:29](https://github.com/shakacode/react_on_rails_rsc/blob/fe7ce790ed76e68f01faf29de66cbb3edde01921/src/flight-stylesheet-hints.ts#L29) | A condition decides whether react-dom#preinit runs |
 | 10 | `REACT-DOM-018` | [src/resource-hints.ts:57](https://github.com/shakacode/react_on_rails_rsc/blob/fe7ce790ed76e68f01faf29de66cbb3edde01921/src/resource-hints.ts#L57) | Unresolved argument of react-dom#preinit |
 | 11 | `REACT-DOM-018` | [src/resource-hints.ts:69](https://github.com/shakacode/react_on_rails_rsc/blob/fe7ce790ed76e68f01faf29de66cbb3edde01921/src/resource-hints.ts#L69) | Unresolved argument of react-dom#preinit |
-| 12 | `REACT-DOM-019` | [src/flight-stylesheet-hints.ts:29](https://github.com/shakacode/react_on_rails_rsc/blob/fe7ce790ed76e68f01faf29de66cbb3edde01921/src/flight-stylesheet-hints.ts#L29) | Unresolved argument of react-dom#preinit |
+| 12 | `REACT-DOM-019` | [src/flight-stylesheet-hints.ts:29](https://github.com/shakacode/react_on_rails_rsc/blob/fe7ce790ed76e68f01faf29de66cbb3edde01921/src/flight-stylesheet-hints.ts#L29) | A condition decides whether react-dom#preinit runs |
 | 13 | `REACT-DOM-022` | [src/resource-hints.ts:45](https://github.com/shakacode/react_on_rails_rsc/blob/fe7ce790ed76e68f01faf29de66cbb3edde01921/src/resource-hints.ts#L45) | Unresolved argument of react-dom#preconnect |
 | 14 | `REACT-DOM-025` | [src/resource-hints.ts:49](https://github.com/shakacode/react_on_rails_rsc/blob/fe7ce790ed76e68f01faf29de66cbb3edde01921/src/resource-hints.ts#L49) | Cannot verify react-dom#preload as |
-| 15 | `REACT-DOM-026` | [src/flight-stylesheet-hints.ts:29](https://github.com/shakacode/react_on_rails_rsc/blob/fe7ce790ed76e68f01faf29de66cbb3edde01921/src/flight-stylesheet-hints.ts#L29) | Cannot verify react-dom#preinit as |
+| 15 | `REACT-DOM-026` | [src/flight-stylesheet-hints.ts:29](https://github.com/shakacode/react_on_rails_rsc/blob/fe7ce790ed76e68f01faf29de66cbb3edde01921/src/flight-stylesheet-hints.ts#L29) | A condition decides whether react-dom#preinit runs |
 
 </details>
 
@@ -105,7 +106,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/shakacode/react_on_rails_rsc.git

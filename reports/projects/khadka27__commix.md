@@ -1,13 +1,13 @@
 # khadka27/commix
 
-The scan reported 10 warnings. Nobody has reviewed the warnings yet.
+The scan reported 10 warnings. The review confirmed all of them.
 
 | | |
 |---|---|
 | Project | [khadka27/commix](https://github.com/khadka27/commix) |
 | Commit | [`5c89942`](https://github.com/khadka27/commix/tree/5c899420fdaf533d77a5f19f000c26fcca0111b9) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 101 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -35,7 +35,7 @@ Every check is listed in [khadka27__commix.csv](khadka27__commix.csv). Some rows
 | Rule | `PRISMA-011` ([source](https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/src/runtime/utils/validatePrismaClientOptions.ts#L239-L266)) |
 | Severity | Warning, because this version of the library was not reviewed for the rule |
 | Library | `@prisma/client` 7.0.0 |
-| Review | Not reviewed |
+| Review | Confirmed by reading the code |
 
 **Problem.** new PrismaClient() requires exactly one of adapter or accelerateUrl; providing neither or both throws.
 
@@ -66,7 +66,8 @@ The following table groups the open checks by the reason that Code Assist record
 | An export or result cannot be read | 15 | Another function builds it. |
 | The rendered output cannot be read | 14 | It comes from other components or from a condition. |
 | The call cannot be followed | 11 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
-| A value cannot be read with certainty | 9 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 5 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 4 | It is added in a way that the source does not show completely. |
 | **Total** | **49** | |
 
 <details>
@@ -74,10 +75,10 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `DATEFNS-008` | [src/app/commissions/commissions-client.tsx:248](https://github.com/khadka27/commix/blob/5c899420fdaf533d77a5f19f000c26fcca0111b9/src/app/commissions/commissions-client.tsx#L248) | Unresolved argument of date-fns#format |
+| 1 | `DATEFNS-008` | [src/app/commissions/commissions-client.tsx:248](https://github.com/khadka27/commix/blob/5c899420fdaf533d77a5f19f000c26fcca0111b9/src/app/commissions/commissions-client.tsx#L248) | A condition decides whether date-fns#format runs |
 | 2 | `DATEFNS-008` | [src/app/commissions/commissions-client.tsx:268](https://github.com/khadka27/commix/blob/5c899420fdaf533d77a5f19f000c26fcca0111b9/src/app/commissions/commissions-client.tsx#L268) | Unresolved argument of date-fns#format |
-| 3 | `DATEFNS-008` | [src/app/commissions/commissions-client.tsx:561](https://github.com/khadka27/commix/blob/5c899420fdaf533d77a5f19f000c26fcca0111b9/src/app/commissions/commissions-client.tsx#L561) | Unresolved argument of date-fns#format |
-| 4 | `DATEFNS-008` | [src/app/commissions/commissions-client.tsx:574](https://github.com/khadka27/commix/blob/5c899420fdaf533d77a5f19f000c26fcca0111b9/src/app/commissions/commissions-client.tsx#L574) | Unresolved argument of date-fns#format |
+| 3 | `DATEFNS-008` | [src/app/commissions/commissions-client.tsx:561](https://github.com/khadka27/commix/blob/5c899420fdaf533d77a5f19f000c26fcca0111b9/src/app/commissions/commissions-client.tsx#L561) | A condition decides whether date-fns#format runs |
+| 4 | `DATEFNS-008` | [src/app/commissions/commissions-client.tsx:574](https://github.com/khadka27/commix/blob/5c899420fdaf533d77a5f19f000c26fcca0111b9/src/app/commissions/commissions-client.tsx#L574) | A condition decides whether date-fns#format runs |
 | 5 | `DATEFNS-008` | [src/app/commissions/commissions-client.tsx:664](https://github.com/khadka27/commix/blob/5c899420fdaf533d77a5f19f000c26fcca0111b9/src/app/commissions/commissions-client.tsx#L664) | Unresolved argument of date-fns#format |
 | 6 | `DATEFNS-008` | [src/app/commissions/search/page.tsx:434](https://github.com/khadka27/commix/blob/5c899420fdaf533d77a5f19f000c26fcca0111b9/src/app/commissions/search/page.tsx#L434) | Unresolved argument of date-fns#format |
 | 7 | `DATEFNS-008` | [src/app/sales/page.tsx:78](https://github.com/khadka27/commix/blob/5c899420fdaf533d77a5f19f000c26fcca0111b9/src/app/sales/page.tsx#L78) | Unresolved argument of date-fns#format |
@@ -122,7 +123,7 @@ The following table groups the open checks by the reason that Code Assist record
 | 46 | `NEXT-RSC-001` | [src/app/products/page.tsx:1](https://github.com/khadka27/commix/blob/5c899420fdaf533d77a5f19f000c26fcca0111b9/src/app/products/page.tsx#L1) | Unresolved nested view calls |
 | 47 | `NEXT-RSC-001` | [src/app/sales/page.tsx:1](https://github.com/khadka27/commix/blob/5c899420fdaf533d77a5f19f000c26fcca0111b9/src/app/sales/page.tsx#L1) | Unresolved nested view calls |
 | 48 | `NEXT-RSC-001` | [src/app/sites/page.tsx:1](https://github.com/khadka27/commix/blob/5c899420fdaf533d77a5f19f000c26fcca0111b9/src/app/sites/page.tsx#L1) | Unresolved nested view calls |
-| 49 | `REACT-DOM-003` | [src/components/ui/combobox.tsx:140](https://github.com/khadka27/commix/blob/5c899420fdaf533d77a5f19f000c26fcca0111b9/src/components/ui/combobox.tsx#L140) | Unresolved argument of react-dom#createPortal |
+| 49 | `REACT-DOM-003` | [src/components/ui/combobox.tsx:140](https://github.com/khadka27/commix/blob/5c899420fdaf533d77a5f19f000c26fcca0111b9/src/components/ui/combobox.tsx#L140) | A condition decides whether react-dom#createPortal runs |
 
 </details>
 
@@ -226,7 +227,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/khadka27/commix.git

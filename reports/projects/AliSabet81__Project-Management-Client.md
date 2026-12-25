@@ -6,8 +6,8 @@ The scan reported no problems. 7 of the 279 checks stayed open.
 |---|---|
 | Project | [AliSabet81/Project-Management-Client](https://github.com/AliSabet81/Project-Management-Client) |
 | Commit | [`27d1ba9`](https://github.com/AliSabet81/Project-Management-Client/tree/27d1ba907586f9454f40356a699093679589d5a1) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 37 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 7 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 4 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 3 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | **Total** | **7** | |
 
 <details>
@@ -40,10 +41,10 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `DATEFNS-008` | [src/app/projects/BoardView/index.tsx:137](https://github.com/AliSabet81/Project-Management-Client/blob/27d1ba907586f9454f40356a699093679589d5a1/src/app/projects/BoardView/index.tsx#L137) | Unresolved argument of date-fns#format |
-| 2 | `DATEFNS-008` | [src/app/projects/BoardView/index.tsx:140](https://github.com/AliSabet81/Project-Management-Client/blob/27d1ba907586f9454f40356a699093679589d5a1/src/app/projects/BoardView/index.tsx#L140) | Unresolved argument of date-fns#format |
-| 3 | `DATEFNS-008` | [src/components/TaskCard.tsx:50](https://github.com/AliSabet81/Project-Management-Client/blob/27d1ba907586f9454f40356a699093679589d5a1/src/components/TaskCard.tsx#L50) | Unresolved argument of date-fns#format |
-| 4 | `DATEFNS-008` | [src/components/TaskCard.tsx:54](https://github.com/AliSabet81/Project-Management-Client/blob/27d1ba907586f9454f40356a699093679589d5a1/src/components/TaskCard.tsx#L54) | Unresolved argument of date-fns#format |
+| 1 | `DATEFNS-008` | [src/app/projects/BoardView/index.tsx:137](https://github.com/AliSabet81/Project-Management-Client/blob/27d1ba907586f9454f40356a699093679589d5a1/src/app/projects/BoardView/index.tsx#L137) | A condition decides whether date-fns#format runs |
+| 2 | `DATEFNS-008` | [src/app/projects/BoardView/index.tsx:140](https://github.com/AliSabet81/Project-Management-Client/blob/27d1ba907586f9454f40356a699093679589d5a1/src/app/projects/BoardView/index.tsx#L140) | A condition decides whether date-fns#format runs |
+| 3 | `DATEFNS-008` | [src/components/TaskCard.tsx:50](https://github.com/AliSabet81/Project-Management-Client/blob/27d1ba907586f9454f40356a699093679589d5a1/src/components/TaskCard.tsx#L50) | A condition decides whether date-fns#format runs |
+| 4 | `DATEFNS-008` | [src/components/TaskCard.tsx:54](https://github.com/AliSabet81/Project-Management-Client/blob/27d1ba907586f9454f40356a699093679589d5a1/src/components/TaskCard.tsx#L54) | A condition decides whether date-fns#format runs |
 | 5 | `RTK-001` | [src/app/redux.tsx:59](https://github.com/AliSabet81/Project-Management-Client/blob/27d1ba907586f9454f40356a699093679589d5a1/src/app/redux.tsx#L59) | Cannot verify @reduxjs/toolkit#configureStore reducer |
 | 6 | `RTK-009` | [src/state/index.ts:13](https://github.com/AliSabet81/Project-Management-Client/blob/27d1ba907586f9454f40356a699093679589d5a1/src/state/index.ts#L13) | Cannot verify @reduxjs/toolkit#createSlice initialState |
 | 7 | `RTK-016` | [src/state/api.ts:76](https://github.com/AliSabet81/Project-Management-Client/blob/27d1ba907586f9454f40356a699093679589d5a1/src/state/api.ts#L76) | Cannot verify @reduxjs/toolkit/query/react#createApi baseQuery |
@@ -127,7 +128,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/AliSabet81/Project-Management-Client.git

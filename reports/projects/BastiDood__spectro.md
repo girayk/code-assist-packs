@@ -6,8 +6,8 @@ The scan reported no problems. 183 of the 298 checks stayed open.
 |---|---|
 | Project | [BastiDood/spectro](https://github.com/BastiDood/spectro) |
 | Commit | [`acd2a0f`](https://github.com/BastiDood/spectro/tree/acd2a0f3f13b772e6cd8869238c821fd2ef8080f) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 148 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 183 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 176 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 7 | It is added in a way that the source does not show completely. |
 | **Total** | **183** | |
 
 <details>
@@ -54,20 +55,20 @@ The following table groups the open checks by the reason that Code Assist record
 | 12 | `DRIZZLE-008` | [src/lib/server/inngest/functions/process-channel-setup/index.ts:62](https://github.com/BastiDood/spectro/blob/acd2a0f3f13b772e6cd8869238c821fd2ef8080f/src/lib/server/inngest/functions/process-channel-setup/index.ts#L62) | Unresolved argument of drizzle-orm#sql.raw |
 | 13 | `DRIZZLE-008` | [src/lib/server/inngest/functions/process-channel-setup/index.ts:67](https://github.com/BastiDood/spectro/blob/acd2a0f3f13b772e6cd8869238c821fd2ef8080f/src/lib/server/inngest/functions/process-channel-setup/index.ts#L67) | Unresolved argument of drizzle-orm#sql.raw |
 | 14 | `DRIZZLE-008` | [src/lib/server/inngest/functions/process-channel-setup/index.ts:72](https://github.com/BastiDood/spectro/blob/acd2a0f3f13b772e6cd8869238c821fd2ef8080f/src/lib/server/inngest/functions/process-channel-setup/index.ts#L72) | Unresolved argument of drizzle-orm#sql.raw |
-| 15 | `VALIBOT-006` | [src/lib/server/api/discord.ts:121](https://github.com/BastiDood/spectro/blob/acd2a0f3f13b772e6cd8869238c821fd2ef8080f/src/lib/server/api/discord.ts#L121) | Cannot verify valibot#parse ~run |
+| 15 | `VALIBOT-006` | [src/lib/server/api/discord.ts:121](https://github.com/BastiDood/spectro/blob/acd2a0f3f13b772e6cd8869238c821fd2ef8080f/src/lib/server/api/discord.ts#L121) | A condition decides whether valibot#parse runs |
 | 16 | `VALIBOT-006` | [src/lib/server/api/discord.ts:126](https://github.com/BastiDood/spectro/blob/acd2a0f3f13b772e6cd8869238c821fd2ef8080f/src/lib/server/api/discord.ts#L126) | Cannot verify valibot#parse ~run |
-| 17 | `VALIBOT-006` | [src/lib/server/api/discord.ts:156](https://github.com/BastiDood/spectro/blob/acd2a0f3f13b772e6cd8869238c821fd2ef8080f/src/lib/server/api/discord.ts#L156) | Cannot verify valibot#parse ~run |
+| 17 | `VALIBOT-006` | [src/lib/server/api/discord.ts:156](https://github.com/BastiDood/spectro/blob/acd2a0f3f13b772e6cd8869238c821fd2ef8080f/src/lib/server/api/discord.ts#L156) | A condition decides whether valibot#parse runs |
 | 18 | `VALIBOT-006` | [src/lib/server/api/discord.ts:161](https://github.com/BastiDood/spectro/blob/acd2a0f3f13b772e6cd8869238c821fd2ef8080f/src/lib/server/api/discord.ts#L161) | Cannot verify valibot#parse ~run |
-| 19 | `VALIBOT-006` | [src/lib/server/api/discord.ts:189](https://github.com/BastiDood/spectro/blob/acd2a0f3f13b772e6cd8869238c821fd2ef8080f/src/lib/server/api/discord.ts#L189) | Cannot verify valibot#parse ~run |
+| 19 | `VALIBOT-006` | [src/lib/server/api/discord.ts:189](https://github.com/BastiDood/spectro/blob/acd2a0f3f13b772e6cd8869238c821fd2ef8080f/src/lib/server/api/discord.ts#L189) | A condition decides whether valibot#parse runs |
 | 20 | `VALIBOT-006` | [src/lib/server/api/discord.ts:194](https://github.com/BastiDood/spectro/blob/acd2a0f3f13b772e6cd8869238c821fd2ef8080f/src/lib/server/api/discord.ts#L194) | Cannot verify valibot#parse ~run |
-| 21 | `VALIBOT-006` | [src/lib/server/api/discord.ts:221](https://github.com/BastiDood/spectro/blob/acd2a0f3f13b772e6cd8869238c821fd2ef8080f/src/lib/server/api/discord.ts#L221) | Cannot verify valibot#parse ~run |
+| 21 | `VALIBOT-006` | [src/lib/server/api/discord.ts:221](https://github.com/BastiDood/spectro/blob/acd2a0f3f13b772e6cd8869238c821fd2ef8080f/src/lib/server/api/discord.ts#L221) | A condition decides whether valibot#parse runs |
 | 22 | `VALIBOT-006` | [src/lib/server/api/discord.ts:227](https://github.com/BastiDood/spectro/blob/acd2a0f3f13b772e6cd8869238c821fd2ef8080f/src/lib/server/api/discord.ts#L227) | Cannot verify valibot#parse ~run |
-| 23 | `VALIBOT-006` | [src/lib/server/api/discord.ts:257](https://github.com/BastiDood/spectro/blob/acd2a0f3f13b772e6cd8869238c821fd2ef8080f/src/lib/server/api/discord.ts#L257) | Cannot verify valibot#parse ~run |
+| 23 | `VALIBOT-006` | [src/lib/server/api/discord.ts:257](https://github.com/BastiDood/spectro/blob/acd2a0f3f13b772e6cd8869238c821fd2ef8080f/src/lib/server/api/discord.ts#L257) | A condition decides whether valibot#parse runs |
 | 24 | `VALIBOT-006` | [src/lib/server/api/discord.ts:263](https://github.com/BastiDood/spectro/blob/acd2a0f3f13b772e6cd8869238c821fd2ef8080f/src/lib/server/api/discord.ts#L263) | Cannot verify valibot#parse ~run |
 | 25 | `VALIBOT-006` | [src/lib/server/api/discord.ts:293](https://github.com/BastiDood/spectro/blob/acd2a0f3f13b772e6cd8869238c821fd2ef8080f/src/lib/server/api/discord.ts#L293) | Cannot verify valibot#parse ~run |
 | 26 | `VALIBOT-006` | [src/lib/server/inngest/client/logger.ts:32](https://github.com/BastiDood/spectro/blob/acd2a0f3f13b772e6cd8869238c821fd2ef8080f/src/lib/server/inngest/client/logger.ts#L32) | Cannot verify valibot#parse ~run |
-| 27 | `VALIBOT-006` | [src/routes/webhook/discord/event/+server.ts:81](https://github.com/BastiDood/spectro/blob/acd2a0f3f13b772e6cd8869238c821fd2ef8080f/src/routes/webhook/discord/event/%2Bserver.ts#L81) | Cannot verify valibot#parse ~run |
-| 28 | `VALIBOT-006` | [src/routes/webhook/discord/interaction/+server.ts:276](https://github.com/BastiDood/spectro/blob/acd2a0f3f13b772e6cd8869238c821fd2ef8080f/src/routes/webhook/discord/interaction/%2Bserver.ts#L276) | Cannot verify valibot#parse ~run |
+| 27 | `VALIBOT-006` | [src/routes/webhook/discord/event/+server.ts:81](https://github.com/BastiDood/spectro/blob/acd2a0f3f13b772e6cd8869238c821fd2ef8080f/src/routes/webhook/discord/event/%2Bserver.ts#L81) | A condition decides whether valibot#parse runs |
+| 28 | `VALIBOT-006` | [src/routes/webhook/discord/interaction/+server.ts:276](https://github.com/BastiDood/spectro/blob/acd2a0f3f13b772e6cd8869238c821fd2ef8080f/src/routes/webhook/discord/interaction/%2Bserver.ts#L276) | A condition decides whether valibot#parse runs |
 | 29 | `VALIBOT-007` | [src/env.ts:15](https://github.com/BastiDood/spectro/blob/acd2a0f3f13b772e6cd8869238c821fd2ef8080f/src/env.ts#L15) | Cannot verify valibot#pipe ~run |
 | 30 | `VALIBOT-007` | [src/env.ts:25](https://github.com/BastiDood/spectro/blob/acd2a0f3f13b772e6cd8869238c821fd2ef8080f/src/env.ts#L25) | Cannot verify valibot#pipe ~run |
 | 31 | `VALIBOT-007` | [src/lib/server/models/discord/embed.ts:40](https://github.com/BastiDood/spectro/blob/acd2a0f3f13b772e6cd8869238c821fd2ef8080f/src/lib/server/models/discord/embed.ts#L40) | Cannot verify valibot#pipe ~run |
@@ -283,7 +284,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/BastiDood/spectro.git

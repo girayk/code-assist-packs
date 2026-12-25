@@ -6,8 +6,8 @@ The scan reported no problems. 77 of the 306 checks stayed open.
 |---|---|
 | Project | [Effect-TS/effect](https://github.com/Effect-TS/effect) |
 | Commit | [`c68adb5`](https://github.com/Effect-TS/effect/tree/c68adb5cfad8e78caead531ce9baf1e7ea6c24cf) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 3,557 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 77 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 70 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 7 | It is added in a way that the source does not show completely. |
 | **Total** | **77** | |
 
 <details>
@@ -41,14 +42,14 @@ The following table groups the open checks by the reason that Code Assist record
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
 | 1 | `JOSE-002` | [packages/effect/test/jose/Jws.test.ts:74](https://github.com/Effect-TS/effect/blob/c68adb5cfad8e78caead531ce9baf1e7ea6c24cf/packages/effect/test/jose/Jws.test.ts#L74) | Unresolved argument of jose#importJWK |
-| 2 | `JOSE-002` | [packages/effect/test/jose/Jws.test.ts:132](https://github.com/Effect-TS/effect/blob/c68adb5cfad8e78caead531ce9baf1e7ea6c24cf/packages/effect/test/jose/Jws.test.ts#L132) | Unresolved argument of jose#importJWK |
-| 3 | `JOSE-002` | [packages/effect/test/jose/Jws.test.ts:134](https://github.com/Effect-TS/effect/blob/c68adb5cfad8e78caead531ce9baf1e7ea6c24cf/packages/effect/test/jose/Jws.test.ts#L134) | Unresolved argument of jose#importJWK |
+| 2 | `JOSE-002` | [packages/effect/test/jose/Jws.test.ts:132](https://github.com/Effect-TS/effect/blob/c68adb5cfad8e78caead531ce9baf1e7ea6c24cf/packages/effect/test/jose/Jws.test.ts#L132) | A condition decides whether jose#importJWK runs |
+| 3 | `JOSE-002` | [packages/effect/test/jose/Jws.test.ts:134](https://github.com/Effect-TS/effect/blob/c68adb5cfad8e78caead531ce9baf1e7ea6c24cf/packages/effect/test/jose/Jws.test.ts#L134) | A condition decides whether jose#importJWK runs |
 | 4 | `JOSE-003` | [packages/effect/test/jose/Jws.test.ts:145](https://github.com/Effect-TS/effect/blob/c68adb5cfad8e78caead531ce9baf1e7ea6c24cf/packages/effect/test/jose/Jws.test.ts#L145) | Unresolved argument of jose#CompactSign |
 | 5 | `JOSE-003` | [packages/effect/test/jose/Jwt.test.ts:159](https://github.com/Effect-TS/effect/blob/c68adb5cfad8e78caead531ce9baf1e7ea6c24cf/packages/effect/test/jose/Jwt.test.ts#L159) | Unresolved argument of jose#CompactSign |
 | 6 | `JOSE-004` | [packages/effect/test/jose/Jwe.test.ts:26](https://github.com/Effect-TS/effect/blob/c68adb5cfad8e78caead531ce9baf1e7ea6c24cf/packages/effect/test/jose/Jwe.test.ts#L26) | Unresolved argument of jose#CompactEncrypt |
 | 7 | `JOSE-004` | [packages/effect/test/jose/Jwe.test.ts:61](https://github.com/Effect-TS/effect/blob/c68adb5cfad8e78caead531ce9baf1e7ea6c24cf/packages/effect/test/jose/Jwe.test.ts#L61) | Unresolved argument of jose#CompactEncrypt |
-| 8 | `JOSE-010` | [packages/effect/test/jose/Jws.test.ts:132](https://github.com/Effect-TS/effect/blob/c68adb5cfad8e78caead531ce9baf1e7ea6c24cf/packages/effect/test/jose/Jws.test.ts#L132) | Cannot verify jose#importJWK alg |
-| 9 | `JOSE-010` | [packages/effect/test/jose/Jws.test.ts:134](https://github.com/Effect-TS/effect/blob/c68adb5cfad8e78caead531ce9baf1e7ea6c24cf/packages/effect/test/jose/Jws.test.ts#L134) | Cannot verify jose#importJWK alg |
+| 8 | `JOSE-010` | [packages/effect/test/jose/Jws.test.ts:132](https://github.com/Effect-TS/effect/blob/c68adb5cfad8e78caead531ce9baf1e7ea6c24cf/packages/effect/test/jose/Jws.test.ts#L132) | A condition decides whether jose#importJWK runs |
+| 9 | `JOSE-010` | [packages/effect/test/jose/Jws.test.ts:134](https://github.com/Effect-TS/effect/blob/c68adb5cfad8e78caead531ce9baf1e7ea6c24cf/packages/effect/test/jose/Jws.test.ts#L134) | A condition decides whether jose#importJWK runs |
 | 10 | `MYSQL2-002` | [packages/sql/mysql2/src/MysqlClient.ts:378](https://github.com/Effect-TS/effect/blob/c68adb5cfad8e78caead531ce9baf1e7ea6c24cf/packages/sql/mysql2/src/MysqlClient.ts#L378) | Cannot verify mysql2#createPool ssl |
 | 11 | `MYSQL2-002` | [packages/sql/mysql2/src/MysqlClient.ts:632](https://github.com/Effect-TS/effect/blob/c68adb5cfad8e78caead531ce9baf1e7ea6c24cf/packages/sql/mysql2/src/MysqlClient.ts#L632) | Cannot verify mysql2#createConnection ssl |
 | 12 | `MYSQL2-003` | [packages/sql/mysql2/src/MysqlClient.ts:378](https://github.com/Effect-TS/effect/blob/c68adb5cfad8e78caead531ce9baf1e7ea6c24cf/packages/sql/mysql2/src/MysqlClient.ts#L378) | Cannot verify mysql2#createPool maxPreparedStatements |
@@ -56,14 +57,14 @@ The following table groups the open checks by the reason that Code Assist record
 | 14 | `REACT-013` | [packages/atom/react/src/Hooks.ts:101](https://github.com/Effect-TS/effect/blob/c68adb5cfad8e78caead531ce9baf1e7ea6c24cf/packages/atom/react/src/Hooks.ts#L101) | Unresolved argument of react#useSyncExternalStore |
 | 15 | `REACT-013` | [packages/atom/react/src/Hooks.ts:117](https://github.com/Effect-TS/effect/blob/c68adb5cfad8e78caead531ce9baf1e7ea6c24cf/packages/atom/react/src/Hooks.ts#L117) | Unresolved argument of react#useSyncExternalStore |
 | 16 | `REACT-014` | [packages/atom/react/src/Hooks.ts:101](https://github.com/Effect-TS/effect/blob/c68adb5cfad8e78caead531ce9baf1e7ea6c24cf/packages/atom/react/src/Hooks.ts#L101) | Unresolved argument of react#useSyncExternalStore |
-| 17 | `REACT-018` | [packages/atom/react/src/Hooks.ts:217](https://github.com/Effect-TS/effect/blob/c68adb5cfad8e78caead531ce9baf1e7ea6c24cf/packages/atom/react/src/Hooks.ts#L217) | Unresolved argument of react#useCallback |
+| 17 | `REACT-018` | [packages/atom/react/src/Hooks.ts:217](https://github.com/Effect-TS/effect/blob/c68adb5cfad8e78caead531ce9baf1e7ea6c24cf/packages/atom/react/src/Hooks.ts#L217) | A condition decides whether react#useCallback runs |
 | 18 | `REDIS-002` | [packages/platform/node/src/NodeRedis.ts:86](https://github.com/Effect-TS/effect/blob/c68adb5cfad8e78caead531ce9baf1e7ea6c24cf/packages/platform/node/src/NodeRedis.ts#L86) | Cannot verify redis#createClient unstableResp3, unstableResp3Modules |
 | 19 | `REDIS-003` | [packages/platform/node/src/NodeRedis.ts:86](https://github.com/Effect-TS/effect/blob/c68adb5cfad8e78caead531ce9baf1e7ea6c24cf/packages/platform/node/src/NodeRedis.ts#L86) | Cannot verify redis#createClient RESP |
 | 20 | `REDIS-006` | [packages/platform/node/src/NodeRedis.ts:86](https://github.com/Effect-TS/effect/blob/c68adb5cfad8e78caead531ce9baf1e7ea6c24cf/packages/platform/node/src/NodeRedis.ts#L86) | Cannot verify redis#createClient RESP |
 | 21 | `REDIS-007` | [packages/platform/node/src/NodeRedis.ts:86](https://github.com/Effect-TS/effect/blob/c68adb5cfad8e78caead531ce9baf1e7ea6c24cf/packages/platform/node/src/NodeRedis.ts#L86) | Cannot verify redis#createClient emitInvalidate |
 | 22 | `REDIS-008` | [packages/platform/node/src/NodeRedis.ts:86](https://github.com/Effect-TS/effect/blob/c68adb5cfad8e78caead531ce9baf1e7ea6c24cf/packages/platform/node/src/NodeRedis.ts#L86) | Cannot verify redis#createClient RESP |
-| 23 | `VALIBOT-006` | [packages/effect/runtimeperf/suites/compiler-rebuild/fixtures/valibot.ts:66](https://github.com/Effect-TS/effect/blob/c68adb5cfad8e78caead531ce9baf1e7ea6c24cf/packages/effect/runtimeperf/suites/compiler-rebuild/fixtures/valibot.ts#L66) | Cannot verify valibot#is ~run |
-| 24 | `VALIBOT-006` | [packages/effect/runtimeperf/suites/compiler-rebuild/fixtures/valibot.ts:67](https://github.com/Effect-TS/effect/blob/c68adb5cfad8e78caead531ce9baf1e7ea6c24cf/packages/effect/runtimeperf/suites/compiler-rebuild/fixtures/valibot.ts#L67) | Cannot verify valibot#parse ~run |
+| 23 | `VALIBOT-006` | [packages/effect/runtimeperf/suites/compiler-rebuild/fixtures/valibot.ts:66](https://github.com/Effect-TS/effect/blob/c68adb5cfad8e78caead531ce9baf1e7ea6c24cf/packages/effect/runtimeperf/suites/compiler-rebuild/fixtures/valibot.ts#L66) | A condition decides whether valibot#is runs |
+| 24 | `VALIBOT-006` | [packages/effect/runtimeperf/suites/compiler-rebuild/fixtures/valibot.ts:67](https://github.com/Effect-TS/effect/blob/c68adb5cfad8e78caead531ce9baf1e7ea6c24cf/packages/effect/runtimeperf/suites/compiler-rebuild/fixtures/valibot.ts#L67) | A condition decides whether valibot#parse runs |
 | 25 | `VALIBOT-006` | [packages/effect/runtimeperf/suites/moltar/fixtures/valibot.ts:26](https://github.com/Effect-TS/effect/blob/c68adb5cfad8e78caead531ce9baf1e7ea6c24cf/packages/effect/runtimeperf/suites/moltar/fixtures/valibot.ts#L26) | Cannot verify valibot#parse ~run |
 | 26 | `VALIBOT-006` | [packages/effect/runtimeperf/suites/moltar/fixtures/valibot.ts:32](https://github.com/Effect-TS/effect/blob/c68adb5cfad8e78caead531ce9baf1e7ea6c24cf/packages/effect/runtimeperf/suites/moltar/fixtures/valibot.ts#L32) | Cannot verify valibot#parse ~run |
 | 27 | `VALIBOT-006` | [packages/effect/runtimeperf/suites/moltar/fixtures/valibot.ts:41](https://github.com/Effect-TS/effect/blob/c68adb5cfad8e78caead531ce9baf1e7ea6c24cf/packages/effect/runtimeperf/suites/moltar/fixtures/valibot.ts#L41) | Cannot verify valibot#is ~run |
@@ -219,7 +220,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Effect-TS/effect.git

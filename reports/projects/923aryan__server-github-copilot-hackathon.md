@@ -6,8 +6,8 @@ The scan reported no problems. 26 of the 78 checks stayed open.
 |---|---|
 | Project | [923aryan/server-github-copilot-hackathon](https://github.com/923aryan/server-github-copilot-hackathon) |
 | Commit | [`8a16e68`](https://github.com/923aryan/server-github-copilot-hackathon/tree/8a16e680b69deb8be84b522b64fed2284243a7a5) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 13 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 26 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 16 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 10 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | **Total** | **26** | |
 
 <details>
@@ -40,11 +41,11 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `JWT-001` | [routes/auth/auth.ts:132](https://github.com/923aryan/server-github-copilot-hackathon/blob/8a16e680b69deb8be84b522b64fed2284243a7a5/routes/auth/auth.ts#L132) | Unresolved argument of jsonwebtoken#default.sign |
-| 2 | `JWT-001` | [routes/auth/auth.ts:210](https://github.com/923aryan/server-github-copilot-hackathon/blob/8a16e680b69deb8be84b522b64fed2284243a7a5/routes/auth/auth.ts#L210) | Unresolved argument of jsonwebtoken#default.sign |
+| 1 | `JWT-001` | [routes/auth/auth.ts:132](https://github.com/923aryan/server-github-copilot-hackathon/blob/8a16e680b69deb8be84b522b64fed2284243a7a5/routes/auth/auth.ts#L132) | A condition decides whether jsonwebtoken#default.sign runs |
+| 2 | `JWT-001` | [routes/auth/auth.ts:210](https://github.com/923aryan/server-github-copilot-hackathon/blob/8a16e680b69deb8be84b522b64fed2284243a7a5/routes/auth/auth.ts#L210) | A condition decides whether jsonwebtoken#default.sign runs |
 | 3 | `JWT-002` | [routes/auth/auth.ts:72](https://github.com/923aryan/server-github-copilot-hackathon/blob/8a16e680b69deb8be84b522b64fed2284243a7a5/routes/auth/auth.ts#L72) | Unresolved argument of jsonwebtoken#default.sign |
-| 4 | `JWT-002` | [routes/auth/auth.ts:132](https://github.com/923aryan/server-github-copilot-hackathon/blob/8a16e680b69deb8be84b522b64fed2284243a7a5/routes/auth/auth.ts#L132) | Unresolved argument of jsonwebtoken#default.sign |
-| 5 | `JWT-002` | [routes/auth/auth.ts:210](https://github.com/923aryan/server-github-copilot-hackathon/blob/8a16e680b69deb8be84b522b64fed2284243a7a5/routes/auth/auth.ts#L210) | Unresolved argument of jsonwebtoken#default.sign |
+| 4 | `JWT-002` | [routes/auth/auth.ts:132](https://github.com/923aryan/server-github-copilot-hackathon/blob/8a16e680b69deb8be84b522b64fed2284243a7a5/routes/auth/auth.ts#L132) | A condition decides whether jsonwebtoken#default.sign runs |
+| 5 | `JWT-002` | [routes/auth/auth.ts:210](https://github.com/923aryan/server-github-copilot-hackathon/blob/8a16e680b69deb8be84b522b64fed2284243a7a5/routes/auth/auth.ts#L210) | A condition decides whether jsonwebtoken#default.sign runs |
 | 6 | `JWT-002` | [routes/auth/auth.ts:267](https://github.com/923aryan/server-github-copilot-hackathon/blob/8a16e680b69deb8be84b522b64fed2284243a7a5/routes/auth/auth.ts#L267) | Unresolved argument of jsonwebtoken#default.sign |
 | 7 | `JWT-002` | [routes/auth/auth.ts:331](https://github.com/923aryan/server-github-copilot-hackathon/blob/8a16e680b69deb8be84b522b64fed2284243a7a5/routes/auth/auth.ts#L331) | Unresolved argument of jsonwebtoken#default.sign |
 | 8 | `JWT-002` | [utils.ts:6](https://github.com/923aryan/server-github-copilot-hackathon/blob/8a16e680b69deb8be84b522b64fed2284243a7a5/utils.ts#L6) | Unresolved argument of jsonwebtoken#sign |
@@ -54,18 +55,18 @@ The following table groups the open checks by the reason that Code Assist record
 | 12 | `JWT-004` | [routes/auth/auth.ts:178](https://github.com/923aryan/server-github-copilot-hackathon/blob/8a16e680b69deb8be84b522b64fed2284243a7a5/routes/auth/auth.ts#L178) | Unresolved argument of jsonwebtoken#default.verify |
 | 13 | `JWT-004` | [routes/auth/auth.ts:372](https://github.com/923aryan/server-github-copilot-hackathon/blob/8a16e680b69deb8be84b522b64fed2284243a7a5/routes/auth/auth.ts#L372) | Unresolved argument of jsonwebtoken#default.verify |
 | 14 | `JWT-004` | [utils.ts:19](https://github.com/923aryan/server-github-copilot-hackathon/blob/8a16e680b69deb8be84b522b64fed2284243a7a5/utils.ts#L19) | Unresolved argument of jsonwebtoken#verify |
-| 15 | `JWT-006` | [routes/auth/auth.ts:132](https://github.com/923aryan/server-github-copilot-hackathon/blob/8a16e680b69deb8be84b522b64fed2284243a7a5/routes/auth/auth.ts#L132) | Cannot verify jsonwebtoken#default.sign expiresInSeconds |
-| 16 | `JWT-006` | [routes/auth/auth.ts:210](https://github.com/923aryan/server-github-copilot-hackathon/blob/8a16e680b69deb8be84b522b64fed2284243a7a5/routes/auth/auth.ts#L210) | Cannot verify jsonwebtoken#default.sign expiresInSeconds |
-| 17 | `JWT-007` | [routes/auth/auth.ts:132](https://github.com/923aryan/server-github-copilot-hackathon/blob/8a16e680b69deb8be84b522b64fed2284243a7a5/routes/auth/auth.ts#L132) | Cannot verify jsonwebtoken#default.sign expiresInMinutes, notBeforeInMinutes, notBeforeInSeconds, headers |
-| 18 | `JWT-007` | [routes/auth/auth.ts:210](https://github.com/923aryan/server-github-copilot-hackathon/blob/8a16e680b69deb8be84b522b64fed2284243a7a5/routes/auth/auth.ts#L210) | Cannot verify jsonwebtoken#default.sign expiresInMinutes, notBeforeInMinutes, notBeforeInSeconds, headers |
-| 19 | `JWT-008` | [routes/auth/auth.ts:132](https://github.com/923aryan/server-github-copilot-hackathon/blob/8a16e680b69deb8be84b522b64fed2284243a7a5/routes/auth/auth.ts#L132) | Cannot verify jsonwebtoken#default.sign algorithm |
-| 20 | `JWT-008` | [routes/auth/auth.ts:210](https://github.com/923aryan/server-github-copilot-hackathon/blob/8a16e680b69deb8be84b522b64fed2284243a7a5/routes/auth/auth.ts#L210) | Cannot verify jsonwebtoken#default.sign algorithm |
-| 21 | `JWT-011` | [routes/auth/auth.ts:132](https://github.com/923aryan/server-github-copilot-hackathon/blob/8a16e680b69deb8be84b522b64fed2284243a7a5/routes/auth/auth.ts#L132) | Cannot verify jsonwebtoken#default.sign noTimestamp |
-| 22 | `JWT-011` | [routes/auth/auth.ts:210](https://github.com/923aryan/server-github-copilot-hackathon/blob/8a16e680b69deb8be84b522b64fed2284243a7a5/routes/auth/auth.ts#L210) | Cannot verify jsonwebtoken#default.sign noTimestamp |
-| 23 | `JWT-012` | [routes/auth/auth.ts:132](https://github.com/923aryan/server-github-copilot-hackathon/blob/8a16e680b69deb8be84b522b64fed2284243a7a5/routes/auth/auth.ts#L132) | Cannot verify jsonwebtoken#default.sign mutatePayload, allowInsecureKeySizes, allowInvalidAsymmetricKeyTypes |
-| 24 | `JWT-012` | [routes/auth/auth.ts:210](https://github.com/923aryan/server-github-copilot-hackathon/blob/8a16e680b69deb8be84b522b64fed2284243a7a5/routes/auth/auth.ts#L210) | Cannot verify jsonwebtoken#default.sign mutatePayload, allowInsecureKeySizes, allowInvalidAsymmetricKeyTypes |
-| 25 | `JWT-015` | [routes/auth/auth.ts:132](https://github.com/923aryan/server-github-copilot-hackathon/blob/8a16e680b69deb8be84b522b64fed2284243a7a5/routes/auth/auth.ts#L132) | Cannot verify jsonwebtoken#default.sign header |
-| 26 | `JWT-015` | [routes/auth/auth.ts:210](https://github.com/923aryan/server-github-copilot-hackathon/blob/8a16e680b69deb8be84b522b64fed2284243a7a5/routes/auth/auth.ts#L210) | Cannot verify jsonwebtoken#default.sign header |
+| 15 | `JWT-006` | [routes/auth/auth.ts:132](https://github.com/923aryan/server-github-copilot-hackathon/blob/8a16e680b69deb8be84b522b64fed2284243a7a5/routes/auth/auth.ts#L132) | A condition decides whether jsonwebtoken#default.sign runs |
+| 16 | `JWT-006` | [routes/auth/auth.ts:210](https://github.com/923aryan/server-github-copilot-hackathon/blob/8a16e680b69deb8be84b522b64fed2284243a7a5/routes/auth/auth.ts#L210) | A condition decides whether jsonwebtoken#default.sign runs |
+| 17 | `JWT-007` | [routes/auth/auth.ts:132](https://github.com/923aryan/server-github-copilot-hackathon/blob/8a16e680b69deb8be84b522b64fed2284243a7a5/routes/auth/auth.ts#L132) | A condition decides whether jsonwebtoken#default.sign runs |
+| 18 | `JWT-007` | [routes/auth/auth.ts:210](https://github.com/923aryan/server-github-copilot-hackathon/blob/8a16e680b69deb8be84b522b64fed2284243a7a5/routes/auth/auth.ts#L210) | A condition decides whether jsonwebtoken#default.sign runs |
+| 19 | `JWT-008` | [routes/auth/auth.ts:132](https://github.com/923aryan/server-github-copilot-hackathon/blob/8a16e680b69deb8be84b522b64fed2284243a7a5/routes/auth/auth.ts#L132) | A condition decides whether jsonwebtoken#default.sign runs |
+| 20 | `JWT-008` | [routes/auth/auth.ts:210](https://github.com/923aryan/server-github-copilot-hackathon/blob/8a16e680b69deb8be84b522b64fed2284243a7a5/routes/auth/auth.ts#L210) | A condition decides whether jsonwebtoken#default.sign runs |
+| 21 | `JWT-011` | [routes/auth/auth.ts:132](https://github.com/923aryan/server-github-copilot-hackathon/blob/8a16e680b69deb8be84b522b64fed2284243a7a5/routes/auth/auth.ts#L132) | A condition decides whether jsonwebtoken#default.sign runs |
+| 22 | `JWT-011` | [routes/auth/auth.ts:210](https://github.com/923aryan/server-github-copilot-hackathon/blob/8a16e680b69deb8be84b522b64fed2284243a7a5/routes/auth/auth.ts#L210) | A condition decides whether jsonwebtoken#default.sign runs |
+| 23 | `JWT-012` | [routes/auth/auth.ts:132](https://github.com/923aryan/server-github-copilot-hackathon/blob/8a16e680b69deb8be84b522b64fed2284243a7a5/routes/auth/auth.ts#L132) | A condition decides whether jsonwebtoken#default.sign runs |
+| 24 | `JWT-012` | [routes/auth/auth.ts:210](https://github.com/923aryan/server-github-copilot-hackathon/blob/8a16e680b69deb8be84b522b64fed2284243a7a5/routes/auth/auth.ts#L210) | A condition decides whether jsonwebtoken#default.sign runs |
+| 25 | `JWT-015` | [routes/auth/auth.ts:132](https://github.com/923aryan/server-github-copilot-hackathon/blob/8a16e680b69deb8be84b522b64fed2284243a7a5/routes/auth/auth.ts#L132) | A condition decides whether jsonwebtoken#default.sign runs |
+| 26 | `JWT-015` | [routes/auth/auth.ts:210](https://github.com/923aryan/server-github-copilot-hackathon/blob/8a16e680b69deb8be84b522b64fed2284243a7a5/routes/auth/auth.ts#L210) | A condition decides whether jsonwebtoken#default.sign runs |
 
 </details>
 
@@ -121,7 +122,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/923aryan/server-github-copilot-hackathon.git

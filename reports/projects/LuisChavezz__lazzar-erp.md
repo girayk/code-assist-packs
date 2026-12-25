@@ -1,13 +1,13 @@
 # LuisChavezz/lazzar-erp
 
-The scan reported 88 warnings. Nobody has reviewed the warnings yet.
+The scan reported no problems. 1,858 of the 20,295 checks stayed open.
 
 | | |
 |---|---|
 | Project | [LuisChavezz/lazzar-erp](https://github.com/LuisChavezz/lazzar-erp) |
 | Commit | [`c32539d`](https://github.com/LuisChavezz/lazzar-erp/tree/c32539d87dfac2334bc9c1f04848dbca2599a0d2) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 3,666 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -16,88 +16,15 @@ Code Assist made 20,295 checks. A check is one rule applied to one place in the 
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 88 | Code Assist found that the code breaks the rule |
+| Failed | 0 | Code Assist found that the code breaks the rule |
 | Passed | 4,206 | The code follows the rule |
 | Open | 1,858 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 14,143 | The rule does not concern this place or the installed version |
+| Not applicable | 14,231 | The rule does not concern this place or the installed version |
 | **Total** | **20,295** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
 Every check is listed in [LuisChavezz__lazzar-erp.csv.gz](LuisChavezz__lazzar-erp.csv.gz). Some rows look the same, because a rule can make several checks on one line, for example one per argument.
-
-## Findings
-
-### 1. Warning: `TQ-FORM-014`, 88 places
-
-| | |
-|---|---|
-| Rule | `TQ-FORM-014` ([source](https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/docs/framework/react/guides/reactivity.md#L31-L31)) |
-| Severity | Warning |
-| Library | `@tanstack/react-form` 1.28.5 |
-| Review | Not reviewed |
-
-**Problem.** useStore is a deprecated alias re-exported from @tanstack/react-store; the React guide tells you to replace it with useSelector.
-
-**Fix.** Import useSelector instead: useSelector(form.store, selector) or useSelector(field.store, selector).
-
-<details>
-<summary>The first 50 of 88 places</summary>
-
-- [src/features/absences/hooks/useAbsenceForm.ts:315](https://github.com/LuisChavezz/lazzar-erp/blob/c32539d87dfac2334bc9c1f04848dbca2599a0d2/src/features/absences/hooks/useAbsenceForm.ts#L315)
-- [src/features/accounts-receivable/components/RegisterPendingInvoiceDialog.tsx:76](https://github.com/LuisChavezz/lazzar-erp/blob/c32539d87dfac2334bc9c1f04848dbca2599a0d2/src/features/accounts-receivable/components/RegisterPendingInvoiceDialog.tsx#L76)
-- [src/features/accounts-receivable/components/RegisterPendingInvoiceDialog.tsx:77](https://github.com/LuisChavezz/lazzar-erp/blob/c32539d87dfac2334bc9c1f04848dbca2599a0d2/src/features/accounts-receivable/components/RegisterPendingInvoiceDialog.tsx#L77)
-- [src/features/accounts-receivable/components/RegisterPendingInvoiceDialog.tsx:78](https://github.com/LuisChavezz/lazzar-erp/blob/c32539d87dfac2334bc9c1f04848dbca2599a0d2/src/features/accounts-receivable/components/RegisterPendingInvoiceDialog.tsx#L78)
-- [src/features/accounts-receivable/components/RegisterPendingInvoiceDialog.tsx:79](https://github.com/LuisChavezz/lazzar-erp/blob/c32539d87dfac2334bc9c1f04848dbca2599a0d2/src/features/accounts-receivable/components/RegisterPendingInvoiceDialog.tsx#L79)
-- [src/features/accounts-receivable/components/RegisterPendingInvoiceDialog.tsx:80](https://github.com/LuisChavezz/lazzar-erp/blob/c32539d87dfac2334bc9c1f04848dbca2599a0d2/src/features/accounts-receivable/components/RegisterPendingInvoiceDialog.tsx#L80)
-- [src/features/accounts-receivable/components/RegisterPendingInvoiceDialog.tsx:81](https://github.com/LuisChavezz/lazzar-erp/blob/c32539d87dfac2334bc9c1f04848dbca2599a0d2/src/features/accounts-receivable/components/RegisterPendingInvoiceDialog.tsx#L81)
-- [src/features/bank-accounts/hooks/useBankAccountForm.ts:187](https://github.com/LuisChavezz/lazzar-erp/blob/c32539d87dfac2334bc9c1f04848dbca2599a0d2/src/features/bank-accounts/hooks/useBankAccountForm.ts#L187)
-- [src/features/bank-reconciliations/hooks/usePrepararConciliacionForm.ts:179](https://github.com/LuisChavezz/lazzar-erp/blob/c32539d87dfac2334bc9c1f04848dbca2599a0d2/src/features/bank-reconciliations/hooks/usePrepararConciliacionForm.ts#L179)
-- [src/features/bank-reconciliations/hooks/usePrepararConciliacionForm.ts:183](https://github.com/LuisChavezz/lazzar-erp/blob/c32539d87dfac2334bc9c1f04848dbca2599a0d2/src/features/bank-reconciliations/hooks/usePrepararConciliacionForm.ts#L183)
-- [src/features/bank-reconciliations/hooks/usePrepararConciliacionForm.ts:187](https://github.com/LuisChavezz/lazzar-erp/blob/c32539d87dfac2334bc9c1f04848dbca2599a0d2/src/features/bank-reconciliations/hooks/usePrepararConciliacionForm.ts#L187)
-- [src/features/bom/components/BomStep2.tsx:62](https://github.com/LuisChavezz/lazzar-erp/blob/c32539d87dfac2334bc9c1f04848dbca2599a0d2/src/features/bom/components/BomStep2.tsx#L62)
-- [src/features/collections/components/CreateCobroForm.tsx:123](https://github.com/LuisChavezz/lazzar-erp/blob/c32539d87dfac2334bc9c1f04848dbca2599a0d2/src/features/collections/components/CreateCobroForm.tsx#L123)
-- [src/features/collections/components/CreateCobroForm.tsx:124](https://github.com/LuisChavezz/lazzar-erp/blob/c32539d87dfac2334bc9c1f04848dbca2599a0d2/src/features/collections/components/CreateCobroForm.tsx#L124)
-- [src/features/collections/components/CreateCobroForm.tsx:125](https://github.com/LuisChavezz/lazzar-erp/blob/c32539d87dfac2334bc9c1f04848dbca2599a0d2/src/features/collections/components/CreateCobroForm.tsx#L125)
-- [src/features/collections/hooks/useCreateCobroForm.ts:496](https://github.com/LuisChavezz/lazzar-erp/blob/c32539d87dfac2334bc9c1f04848dbca2599a0d2/src/features/collections/hooks/useCreateCobroForm.ts#L496)
-- [src/features/collections/hooks/useCreateCobroForm.ts:497](https://github.com/LuisChavezz/lazzar-erp/blob/c32539d87dfac2334bc9c1f04848dbca2599a0d2/src/features/collections/hooks/useCreateCobroForm.ts#L497)
-- [src/features/collections/hooks/useCreateCobroForm.ts:500](https://github.com/LuisChavezz/lazzar-erp/blob/c32539d87dfac2334bc9c1f04848dbca2599a0d2/src/features/collections/hooks/useCreateCobroForm.ts#L500)
-- [src/features/collections/hooks/useCreateCobroForm.ts:502](https://github.com/LuisChavezz/lazzar-erp/blob/c32539d87dfac2334bc9c1f04848dbca2599a0d2/src/features/collections/hooks/useCreateCobroForm.ts#L502)
-- [src/features/collections/hooks/useCreateCobroForm.ts:542](https://github.com/LuisChavezz/lazzar-erp/blob/c32539d87dfac2334bc9c1f04848dbca2599a0d2/src/features/collections/hooks/useCreateCobroForm.ts#L542)
-- [src/features/corte-manga/hooks/useCorteMangaStep1Form.ts:104](https://github.com/LuisChavezz/lazzar-erp/blob/c32539d87dfac2334bc9c1f04848dbca2599a0d2/src/features/corte-manga/hooks/useCorteMangaStep1Form.ts#L104)
-- [src/features/credit-notes/components/CreditNoteForm.tsx:132](https://github.com/LuisChavezz/lazzar-erp/blob/c32539d87dfac2334bc9c1f04848dbca2599a0d2/src/features/credit-notes/components/CreditNoteForm.tsx#L132)
-- [src/features/credit-notes/components/CreditNoteForm.tsx:133](https://github.com/LuisChavezz/lazzar-erp/blob/c32539d87dfac2334bc9c1f04848dbca2599a0d2/src/features/credit-notes/components/CreditNoteForm.tsx#L133)
-- [src/features/credit-notes/components/CreditNoteForm.tsx:134](https://github.com/LuisChavezz/lazzar-erp/blob/c32539d87dfac2334bc9c1f04848dbca2599a0d2/src/features/credit-notes/components/CreditNoteForm.tsx#L134)
-- [src/features/credit-notes/components/CreditNoteForm.tsx:135](https://github.com/LuisChavezz/lazzar-erp/blob/c32539d87dfac2334bc9c1f04848dbca2599a0d2/src/features/credit-notes/components/CreditNoteForm.tsx#L135)
-- [src/features/credit-notes/components/CreditNoteForm.tsx:136](https://github.com/LuisChavezz/lazzar-erp/blob/c32539d87dfac2334bc9c1f04848dbca2599a0d2/src/features/credit-notes/components/CreditNoteForm.tsx#L136)
-- [src/features/credit-notes/components/CreditNoteForm.tsx:137](https://github.com/LuisChavezz/lazzar-erp/blob/c32539d87dfac2334bc9c1f04848dbca2599a0d2/src/features/credit-notes/components/CreditNoteForm.tsx#L137)
-- [src/features/credit-notes/components/CreditNoteForm.tsx:138](https://github.com/LuisChavezz/lazzar-erp/blob/c32539d87dfac2334bc9c1f04848dbca2599a0d2/src/features/credit-notes/components/CreditNoteForm.tsx#L138)
-- [src/features/credit-notes/components/CreditNoteForm.tsx:139](https://github.com/LuisChavezz/lazzar-erp/blob/c32539d87dfac2334bc9c1f04848dbca2599a0d2/src/features/credit-notes/components/CreditNoteForm.tsx#L139)
-- [src/features/credit-notes/components/CreditNoteForm.tsx:145](https://github.com/LuisChavezz/lazzar-erp/blob/c32539d87dfac2334bc9c1f04848dbca2599a0d2/src/features/credit-notes/components/CreditNoteForm.tsx#L145)
-- [src/features/customers/components/CustomerForm.tsx:114](https://github.com/LuisChavezz/lazzar-erp/blob/c32539d87dfac2334bc9c1f04848dbca2599a0d2/src/features/customers/components/CustomerForm.tsx#L114)
-- [src/features/customers/components/CustomerForm.tsx:115](https://github.com/LuisChavezz/lazzar-erp/blob/c32539d87dfac2334bc9c1f04848dbca2599a0d2/src/features/customers/components/CustomerForm.tsx#L115)
-- [src/features/customers/components/CustomerForm.tsx:116](https://github.com/LuisChavezz/lazzar-erp/blob/c32539d87dfac2334bc9c1f04848dbca2599a0d2/src/features/customers/components/CustomerForm.tsx#L116)
-- [src/features/embroidery/hooks/useEmbroideryStep1Form.ts:106](https://github.com/LuisChavezz/lazzar-erp/blob/c32539d87dfac2334bc9c1f04848dbca2599a0d2/src/features/embroidery/hooks/useEmbroideryStep1Form.ts#L106)
-- [src/features/google/components/GoogleCalendarEventForm.tsx:28](https://github.com/LuisChavezz/lazzar-erp/blob/c32539d87dfac2334bc9c1f04848dbca2599a0d2/src/features/google/components/GoogleCalendarEventForm.tsx#L28)
-- [src/features/opportunities/hooks/useOpportunityForm.ts:282](https://github.com/LuisChavezz/lazzar-erp/blob/c32539d87dfac2334bc9c1f04848dbca2599a0d2/src/features/opportunities/hooks/useOpportunityForm.ts#L282)
-- [src/features/opportunities/hooks/useOpportunityForm.ts:283](https://github.com/LuisChavezz/lazzar-erp/blob/c32539d87dfac2334bc9c1f04848dbca2599a0d2/src/features/opportunities/hooks/useOpportunityForm.ts#L283)
-- [src/features/orders/hooks/usePedidoMesaControlEditForm.ts:1556](https://github.com/LuisChavezz/lazzar-erp/blob/c32539d87dfac2334bc9c1f04848dbca2599a0d2/src/features/orders/hooks/usePedidoMesaControlEditForm.ts#L1556)
-- [src/features/orders/hooks/usePedidoProgramacionForm.ts:159](https://github.com/LuisChavezz/lazzar-erp/blob/c32539d87dfac2334bc9c1f04848dbca2599a0d2/src/features/orders/hooks/usePedidoProgramacionForm.ts#L159)
-- [src/features/payments/components/PaymentForm.tsx:72](https://github.com/LuisChavezz/lazzar-erp/blob/c32539d87dfac2334bc9c1f04848dbca2599a0d2/src/features/payments/components/PaymentForm.tsx#L72)
-- [src/features/payments/components/PaymentForm.tsx:73](https://github.com/LuisChavezz/lazzar-erp/blob/c32539d87dfac2334bc9c1f04848dbca2599a0d2/src/features/payments/components/PaymentForm.tsx#L73)
-- [src/features/payroll/hooks/usePayrollForm.ts:399](https://github.com/LuisChavezz/lazzar-erp/blob/c32539d87dfac2334bc9c1f04848dbca2599a0d2/src/features/payroll/hooks/usePayrollForm.ts#L399)
-- [src/features/payroll/hooks/usePayrollForm.ts:400](https://github.com/LuisChavezz/lazzar-erp/blob/c32539d87dfac2334bc9c1f04848dbca2599a0d2/src/features/payroll/hooks/usePayrollForm.ts#L400)
-- [src/features/picking/components/PickingWizardStep1.tsx:148](https://github.com/LuisChavezz/lazzar-erp/blob/c32539d87dfac2334bc9c1f04848dbca2599a0d2/src/features/picking/components/PickingWizardStep1.tsx#L148)
-- [src/features/picking/components/PickingWizardStep1.tsx:149](https://github.com/LuisChavezz/lazzar-erp/blob/c32539d87dfac2334bc9c1f04848dbca2599a0d2/src/features/picking/components/PickingWizardStep1.tsx#L149)
-- [src/features/picking/components/PickingWizardStep1.tsx:153](https://github.com/LuisChavezz/lazzar-erp/blob/c32539d87dfac2334bc9c1f04848dbca2599a0d2/src/features/picking/components/PickingWizardStep1.tsx#L153)
-- [src/features/picking/components/PickingWizardStep1.tsx:157](https://github.com/LuisChavezz/lazzar-erp/blob/c32539d87dfac2334bc9c1f04848dbca2599a0d2/src/features/picking/components/PickingWizardStep1.tsx#L157)
-- [src/features/picking/components/PickingWizardStep1.tsx:161](https://github.com/LuisChavezz/lazzar-erp/blob/c32539d87dfac2334bc9c1f04848dbca2599a0d2/src/features/picking/components/PickingWizardStep1.tsx#L161)
-- [src/features/polizas/components/PolizaForm.tsx:134](https://github.com/LuisChavezz/lazzar-erp/blob/c32539d87dfac2334bc9c1f04848dbca2599a0d2/src/features/polizas/components/PolizaForm.tsx#L134)
-- [src/features/polizas/components/PolizaForm.tsx:137](https://github.com/LuisChavezz/lazzar-erp/blob/c32539d87dfac2334bc9c1f04848dbca2599a0d2/src/features/polizas/components/PolizaForm.tsx#L137)
-
-The list of checks contains all of them.
-
-</details>
 
 ## Open checks
 
@@ -107,10 +34,11 @@ The following table groups the open checks by the reason that Code Assist record
 |---|---:|---|
 | The code may not run | 728 | It depends on a condition that the source does not settle. |
 | No separate reason recorded | 710 | Usually a project-wide gap, listed below, keeps these checks open. |
-| A value cannot be read with certainty | 244 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| An export or result cannot be read | 151 | Another function builds it. |
+| A value cannot be read with certainty | 193 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A configuration value cannot be read | 143 | For example, a function builds the configuration. |
+| A module or registration cannot be read | 51 | It is added in a way that the source does not show completely. |
+| An export or result cannot be read | 15 | Another function builds it. |
 | The rendered output cannot be read | 12 | It comes from other components or from a condition. |
-| A configuration value cannot be read | 7 | For example, a function builds the configuration. |
 | The call cannot be followed | 6 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
 | **Total** | **1,858** | |
 
@@ -131,14 +59,14 @@ The following table lists the libraries in this project that have a rule pack.
 | `@tanstack/react-query` | 5.90.20 | 0 | 947 | 135 | 0 |
 | `zod` | 4.6.7 | 0 | 945 | 2 | 2 |
 | `axios` | 1.20.0 | 0 | 596 | 0 | 4 |
-| `@tanstack/react-form` | 1.28.5 | 88 | 335 | 38 | 0 |
+| `@tanstack/react-form` | 1.28.5 | 0 | 335 | 38 | 88 |
 | `date-fns` | 4.1.0 | 0 | 8 | 24 | 0 |
 | `zustand` | 5.0.11 | 0 | 13 | 0 | 0 |
 | `@tanstack/react-table` | 8.21.3 | 0 | 0 | 0 | 9 |
 | `next-auth` | 4.24.15 | 0 | 5 | 2 | 0 |
 | `react-dom` | 19.2.3 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 4.1.18 | 0 | 0 | 0 | 0 |
-| **Total** | | **88** | **4,206** | **1,858** | **14,143** |
+| **Total** | | **0** | **4,206** | **1,858** | **14,231** |
 
 <details>
 <summary>Results by rule (93 rules)</summary>
@@ -202,7 +130,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`REACT-022`](https://react.dev/reference/react/useEffectEvent.md) | 0 | 14 | 3 | 0 |
 | [`TQ-FORM-001`](https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/packages/react-form/src/useForm.tsx#L174-L221) | 0 | 81 | 0 | 0 |
 | [`TQ-FORM-009`](https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/packages/form-core/src/FormApi.ts#L436-L583) | 0 | 81 | 0 | 0 |
-| [`TQ-FORM-014`](https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/docs/framework/react/guides/reactivity.md#L31-L31) | 88 | 0 | 0 | 0 |
+| [`TQ-FORM-014`](https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/docs/framework/react/guides/reactivity.md#L31-L31) | 0 | 0 | 0 | 88 |
 | [`TQ-FORM-015`](https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/packages/form-core/src/FormApi.ts#L2799-L2834) | 0 | 0 | 8 | 0 |
 | [`TQ-FORM-016`](https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/packages/form-core/src/types.ts#L162-L175) | 0 | 173 | 30 | 0 |
 | [`TQ-QUERY-001`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/migrating-to-v5.md#L10-L22) | 0 | 271 | 18 | 0 |
@@ -256,7 +184,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/LuisChavezz/lazzar-erp.git

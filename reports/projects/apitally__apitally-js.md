@@ -6,8 +6,8 @@ The scan reported no problems. 38 of the 411 checks stayed open.
 |---|---|
 | Project | [apitally/apitally-js](https://github.com/apitally/apitally-js), "Simple API monitoring, analytics and request logging for REST APIs built with AdonisJS, Elysia, Express, Fastify, H3, Hapi, Hono, Koa and NestJS." |
 | Commit | [`a81e38c`](https://github.com/apitally/apitally-js/tree/a81e38cd1a8afb4d2b080e9d2bd93ffc83d7a398) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 115 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -164,7 +164,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/apitally/apitally-js.git

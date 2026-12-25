@@ -1,26 +1,26 @@
 # MrHassaanX/ibis
 
-The scan reported 69 warnings. Nobody has reviewed the warnings yet.
+The scan reported 51 warnings. The review confirmed all of them.
 
 | | |
 |---|---|
 | Project | [MrHassaanX/ibis](https://github.com/MrHassaanX/ibis) |
 | Commit | [`0b01802`](https://github.com/MrHassaanX/ibis/tree/0b01802dc2d616620ea886bc0e41c13734ed0f52) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 860 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 5,580 checks. A check is one rule applied to one place in the code.
+Code Assist made 5,562 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 69 | Code Assist found that the code breaks the rule |
+| Failed | 51 | Code Assist found that the code breaks the rule |
 | Passed | 3,734 | The code follows the rule |
 | Open | 1,000 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 777 | The rule does not concern this place or the installed version |
-| **Total** | **5,580** | |
+| **Total** | **5,562** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
@@ -35,7 +35,7 @@ Every check is listed in [MrHassaanX__ibis.csv.gz](MrHassaanX__ibis.csv.gz). Som
 | Rule | `TQ-FORM-014` ([source](https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/docs/framework/react/guides/reactivity.md#L31-L31)) |
 | Severity | Warning |
 | Library | `@tanstack/react-form` 1.33.0 |
-| Review | Not reviewed |
+| Review | Confirmed by a script: 50, Confirmed by reading the code: 1 |
 
 **Problem.** useStore is a deprecated alias re-exported from @tanstack/react-store; the React guide tells you to replace it with useSelector.
 
@@ -99,50 +99,14 @@ The list of checks contains all of them.
 
 </details>
 
-### 2. Warning: `TQ-QUERY-008`, 18 places
-
-| | |
-|---|---|
-| Rule | `TQ-QUERY-008` ([source](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/migrating-to-v5.md#L371-L377)) |
-| Severity | Warning |
-| Library | `@tanstack/react-query` 5.101.0 |
-| Review | Not reviewed |
-
-**Problem.** @tanstack/react-query#infiniteQueryOptions requires getNextPageParam.
-
-**Fix.** Supply a callback that returns the next page parameter or null or undefined at the end.
-
-<details>
-<summary>All 18 places</summary>
-
-- [repositories/panel/resources/scripts/api/generated/@tanstack/react-query.gen.ts:121](https://github.com/MrHassaanX/ibis/blob/0b01802dc2d616620ea886bc0e41c13734ed0f52/repositories/panel/resources/scripts/api/generated/%40tanstack/react-query.gen.ts#L121)
-- [repositories/panel/resources/scripts/api/generated/@tanstack/react-query.gen.ts:714](https://github.com/MrHassaanX/ibis/blob/0b01802dc2d616620ea886bc0e41c13734ed0f52/repositories/panel/resources/scripts/api/generated/%40tanstack/react-query.gen.ts#L714)
-- [repositories/panel/resources/scripts/api/generated/@tanstack/react-query.gen.ts:1020](https://github.com/MrHassaanX/ibis/blob/0b01802dc2d616620ea886bc0e41c13734ed0f52/repositories/panel/resources/scripts/api/generated/%40tanstack/react-query.gen.ts#L1020)
-- [repositories/panel/resources/scripts/api/generated/@tanstack/react-query.gen.ts:1522](https://github.com/MrHassaanX/ibis/blob/0b01802dc2d616620ea886bc0e41c13734ed0f52/repositories/panel/resources/scripts/api/generated/%40tanstack/react-query.gen.ts#L1522)
-- [repositories/panel/resources/scripts/api/generated/@tanstack/react-query.gen.ts:1746](https://github.com/MrHassaanX/ibis/blob/0b01802dc2d616620ea886bc0e41c13734ed0f52/repositories/panel/resources/scripts/api/generated/%40tanstack/react-query.gen.ts#L1746)
-- [repositories/panel/resources/scripts/api/generated/@tanstack/react-query.gen.ts:1926](https://github.com/MrHassaanX/ibis/blob/0b01802dc2d616620ea886bc0e41c13734ed0f52/repositories/panel/resources/scripts/api/generated/%40tanstack/react-query.gen.ts#L1926)
-- [repositories/panel/resources/scripts/api/generated/@tanstack/react-query.gen.ts:2084](https://github.com/MrHassaanX/ibis/blob/0b01802dc2d616620ea886bc0e41c13734ed0f52/repositories/panel/resources/scripts/api/generated/%40tanstack/react-query.gen.ts#L2084)
-- [repositories/panel/resources/scripts/api/generated/@tanstack/react-query.gen.ts:2610](https://github.com/MrHassaanX/ibis/blob/0b01802dc2d616620ea886bc0e41c13734ed0f52/repositories/panel/resources/scripts/api/generated/%40tanstack/react-query.gen.ts#L2610)
-- [repositories/panel/resources/scripts/api/generated/@tanstack/react-query.gen.ts:2748](https://github.com/MrHassaanX/ibis/blob/0b01802dc2d616620ea886bc0e41c13734ed0f52/repositories/panel/resources/scripts/api/generated/%40tanstack/react-query.gen.ts#L2748)
-- [repositories/panel/resources/scripts/api/generated/@tanstack/react-query.gen.ts:3166](https://github.com/MrHassaanX/ibis/blob/0b01802dc2d616620ea886bc0e41c13734ed0f52/repositories/panel/resources/scripts/api/generated/%40tanstack/react-query.gen.ts#L3166)
-- [repositories/panel/resources/scripts/api/generated/@tanstack/react-query.gen.ts:3304](https://github.com/MrHassaanX/ibis/blob/0b01802dc2d616620ea886bc0e41c13734ed0f52/repositories/panel/resources/scripts/api/generated/%40tanstack/react-query.gen.ts#L3304)
-- [repositories/panel/resources/scripts/api/generated/@tanstack/react-query.gen.ts:3356](https://github.com/MrHassaanX/ibis/blob/0b01802dc2d616620ea886bc0e41c13734ed0f52/repositories/panel/resources/scripts/api/generated/%40tanstack/react-query.gen.ts#L3356)
-- [repositories/panel/resources/scripts/api/generated/@tanstack/react-query.gen.ts:3682](https://github.com/MrHassaanX/ibis/blob/0b01802dc2d616620ea886bc0e41c13734ed0f52/repositories/panel/resources/scripts/api/generated/%40tanstack/react-query.gen.ts#L3682)
-- [repositories/panel/resources/scripts/api/generated/@tanstack/react-query.gen.ts:4542](https://github.com/MrHassaanX/ibis/blob/0b01802dc2d616620ea886bc0e41c13734ed0f52/repositories/panel/resources/scripts/api/generated/%40tanstack/react-query.gen.ts#L4542)
-- [repositories/panel/resources/scripts/api/generated/@tanstack/react-query.gen.ts:4848](https://github.com/MrHassaanX/ibis/blob/0b01802dc2d616620ea886bc0e41c13734ed0f52/repositories/panel/resources/scripts/api/generated/%40tanstack/react-query.gen.ts#L4848)
-- [repositories/panel/resources/scripts/api/generated/@tanstack/react-query.gen.ts:5214](https://github.com/MrHassaanX/ibis/blob/0b01802dc2d616620ea886bc0e41c13734ed0f52/repositories/panel/resources/scripts/api/generated/%40tanstack/react-query.gen.ts#L5214)
-- [repositories/panel/resources/scripts/api/generated/@tanstack/react-query.gen.ts:5410](https://github.com/MrHassaanX/ibis/blob/0b01802dc2d616620ea886bc0e41c13734ed0f52/repositories/panel/resources/scripts/api/generated/%40tanstack/react-query.gen.ts#L5410)
-- [repositories/panel/resources/scripts/api/generated/@tanstack/react-query.gen.ts:6298](https://github.com/MrHassaanX/ibis/blob/0b01802dc2d616620ea886bc0e41c13734ed0f52/repositories/panel/resources/scripts/api/generated/%40tanstack/react-query.gen.ts#L6298)
-
-</details>
-
 ## Open checks
 
 The following table groups the open checks by the reason that Code Assist recorded. We did not test these reasons by hand.
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 996 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 988 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 8 | It is added in a way that the source does not show completely. |
 | The rendered output cannot be read | 4 | It comes from other components or from a condition. |
 | **Total** | **1,000** | |
 
@@ -154,7 +118,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 | Library | Installed | Failed | Passed | Open | Not applicable |
 |---|---|---:|---:|---:|---:|
-| `@tanstack/react-query` | 5.101.0 | 18 | 1,023 | 912 | 0 |
+| `@tanstack/react-query` | 5.101.0 | 0 | 1,023 | 912 | 0 |
 | `@testing-library/react` | 16.3.2 | 0 | 1,189 | 0 | 224 |
 | `@tanstack/react-router` | 1.170.17 | 0 | 587 | 51 | 0 |
 | `react` | 19.3.0, 19.3.1 | 0 | 537 | 11 | 0 |
@@ -170,10 +134,10 @@ The following table lists the libraries in this project that have a rule pack.
 | `zustand` | 5.0.14 | 0 | 4 | 0 | 0 |
 | `vite` | 8.0.16 | 0 | 1 | 0 | 0 |
 | `tailwindcss` | 4.3.0 | 0 | 0 | 0 | 0 |
-| **Total** | | **69** | **3,734** | **1,000** | **777** |
+| **Total** | | **51** | **3,734** | **1,000** | **777** |
 
 <details>
-<summary>Results by rule (140 rules)</summary>
+<summary>Results by rule (139 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
@@ -277,7 +241,6 @@ The following table lists the libraries in this project that have a rule pack.
 | [`TQ-QUERY-005`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/packages/react-query/src/queryOptions.ts#L241-L252) | 0 | 136 | 0 | 0 |
 | [`TQ-QUERY-006`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/query-keys.md#L6-L13) | 0 | 13 | 219 | 0 |
 | [`TQ-QUERY-007`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/parallel-queries.md#L31-L45) | 0 | 1 | 1 | 0 |
-| [`TQ-QUERY-008`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/migrating-to-v5.md#L371-L377) | 18 | 0 | 0 | 0 |
 | [`TQ-QUERY-010`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/migrating-to-v5.md#L23-L26) | 0 | 0 | 1 | 0 |
 | [`TQ-QUERY-011`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/parallel-queries.md#L31-L45) | 0 | 2 | 0 | 0 |
 | [`TQ-QUERY-012`](https://github.com/TanStack/query/blob/40991b1632e48d50b43c0016fdf4253bd78bc62e/packages/query-core/src/queryObserver.ts#L203-L213) | 0 | 6 | 85 | 0 |
@@ -337,7 +300,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/MrHassaanX/ibis.git

@@ -3,7 +3,7 @@ axios,AXIOS-005,Passed,server/_core/sdk.ts,68,
 axios,AXIOS-008,Passed,server/_core/sdk.ts,68,
 axios,AXIOS-011,Not applicable,server/_core/sdk.ts,68,
 drizzle-orm,DRIZZLE-002,Passed,drizzle/schema.ts,8,
-drizzle-orm,DRIZZLE-011,Open,server/db.ts,12,Cannot verify drizzle-orm/mysql2#drizzle mode
+drizzle-orm,DRIZZLE-011,Open,server/db.ts,12,A condition decides whether drizzle-orm/mysql2#drizzle runs
 drizzle-orm,DRIZZLE-023,Passed,drizzle/schema.ts,19,
 drizzle-orm,DRIZZLE-024,Passed,drizzle/schema.ts,19,
 express,EXPRESS-005,Not applicable,server/_core/index.ts,35,
@@ -131,7 +131,7 @@ pg,PG-001,Passed,nichevo-backend/src/migrate.ts,30,
 pg,PG-001,Passed,nichevo-backend/src/migrate.ts,31,
 pg,PG-001,Passed,nichevo-backend/src/migrate.ts,34,
 pg,PG-001,Passed,nichevo-backend/test/setup.ts,18,
-pg,PG-001,Open,nichevo-backend/test/setup.ts,19,Unresolved argument of pg#default.Client
+pg,PG-001,Open,nichevo-backend/test/setup.ts,19,A condition decides whether pg#default.Client runs
 pg,PG-002,Passed,nichevo-backend/src/reset-password.ts,13,
 pg,PG-002,Passed,nichevo-backend/src/reset-password.ts,19,
 pg,PG-002,Open,nichevo-backend/src/server.ts,55,Unresolved argument of pg#default.Pool
@@ -145,11 +145,12 @@ pg,PG-004,Passed,nichevo-backend/src/migrate.ts,30,
 pg,PG-004,Passed,nichevo-backend/src/migrate.ts,31,
 pg,PG-004,Passed,nichevo-backend/src/migrate.ts,34,
 pg,PG-004,Passed,nichevo-backend/test/setup.ts,18,
-pg,PG-004,Open,nichevo-backend/test/setup.ts,19,Unresolved argument of pg#default.Client
+pg,PG-004,Open,nichevo-backend/test/setup.ts,19,A condition decides whether pg#default.Client runs
 pg,PG-005,Passed,nichevo-backend/src/reset-password.ts,13,
 pg,PG-005,Passed,nichevo-backend/src/reset-password.ts,19,
 pg,PG-005,Open,nichevo-backend/src/server.ts,55,Unresolved argument of pg#default.Pool
 pg,PG-006,Passed,nichevo-backend/src/migrate.ts,15,
+pg,PG-006,Open,nichevo-backend/src/migrate.ts,22,Unresolved argument of pg#default.Client
 pg,PG-006,Passed,nichevo-backend/src/migrate.ts,23,
 pg,PG-006,Passed,nichevo-backend/src/migrate.ts,24,
 pg,PG-006,Passed,nichevo-backend/src/migrate.ts,27,
@@ -161,7 +162,7 @@ pg,PG-006,Passed,nichevo-backend/src/reset-password.ts,13,
 pg,PG-006,Passed,nichevo-backend/src/reset-password.ts,19,
 pg,PG-006,Open,nichevo-backend/src/server.ts,55,Unresolved argument of pg#default.Pool
 pg,PG-006,Passed,nichevo-backend/test/setup.ts,18,
-pg,PG-006,Open,nichevo-backend/test/setup.ts,19,Unresolved argument of pg#default.Client
+pg,PG-006,Open,nichevo-backend/test/setup.ts,19,A condition decides whether pg#default.Client runs
 pg,PG-008,Not applicable,nichevo-backend/src/migrate.ts,15,
 pg,PG-008,Open,nichevo-backend/src/migrate.ts,22,Cannot verify pg#default.Client text
 pg,PG-008,Not applicable,nichevo-backend/src/migrate.ts,23,
@@ -175,7 +176,7 @@ pg,PG-008,Not applicable,nichevo-backend/src/reset-password.ts,13,
 pg,PG-008,Not applicable,nichevo-backend/src/reset-password.ts,19,
 pg,PG-008,Open,nichevo-backend/src/server.ts,55,Cannot verify pg#default.Pool text
 pg,PG-008,Not applicable,nichevo-backend/test/setup.ts,18,
-pg,PG-008,Open,nichevo-backend/test/setup.ts,19,Cannot verify pg#default.Client text
+pg,PG-008,Open,nichevo-backend/test/setup.ts,19,A condition decides whether pg#default.Client runs
 pg,PG-009,Passed,nichevo-backend/src/migrate.ts,15,
 pg,PG-009,Passed,nichevo-backend/src/migrate.ts,22,
 pg,PG-009,Passed,nichevo-backend/src/migrate.ts,23,
@@ -203,7 +204,7 @@ pg,PG-010,Passed,nichevo-backend/src/reset-password.ts,13,
 pg,PG-010,Passed,nichevo-backend/src/reset-password.ts,19,
 pg,PG-010,Open,nichevo-backend/src/server.ts,55,Unresolved argument of pg#default.Pool
 pg,PG-010,Passed,nichevo-backend/test/setup.ts,18,
-pg,PG-010,Open,nichevo-backend/test/setup.ts,19,Unresolved argument of pg#default.Client
+pg,PG-010,Open,nichevo-backend/test/setup.ts,19,A condition decides whether pg#default.Client runs
 pg,PG-011,Open,nichevo-backend/src/migrate.ts,10,Cannot verify pg#default.Client sslnegotiation
 pg,PG-011,Open,nichevo-backend/test/setup.ts,15,Cannot verify pg#default.Client sslnegotiation
 pg,PG-014,Not applicable,nichevo-backend/src/migrate.ts,10,
@@ -359,26 +360,26 @@ react,REACT-018,Passed,lib/theme-provider.tsx,59,
 @trpc/server,TRPC-009,Open,server/_core/trpc.ts,6,Cannot verify @trpc/server#initTRPC.context transformer
 @trpc/server,TRPC-010,Passed,server/_core/notification.ts,23,
 @trpc/server,TRPC-010,Passed,server/_core/notification.ts,29,
-@trpc/server,TRPC-010,Open,server/_core/notification.ts,39,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-010,Open,server/_core/notification.ts,46,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-010,Open,server/_core/notification.ts,65,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-010,Open,server/_core/notification.ts,72,Cannot verify @trpc/server#TRPCError code
+@trpc/server,TRPC-010,Open,server/_core/notification.ts,39,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-010,Open,server/_core/notification.ts,46,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-010,Open,server/_core/notification.ts,65,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-010,Open,server/_core/notification.ts,72,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-010,Passed,server/_core/trpc.ts,17,
 @trpc/server,TRPC-010,Passed,server/_core/trpc.ts,35,
 @trpc/server,TRPC-011,Passed,server/_core/notification.ts,23,
 @trpc/server,TRPC-011,Passed,server/_core/notification.ts,29,
-@trpc/server,TRPC-011,Open,server/_core/notification.ts,39,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-011,Open,server/_core/notification.ts,46,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-011,Open,server/_core/notification.ts,65,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-011,Open,server/_core/notification.ts,72,Cannot verify @trpc/server#TRPCError code
+@trpc/server,TRPC-011,Open,server/_core/notification.ts,39,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-011,Open,server/_core/notification.ts,46,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-011,Open,server/_core/notification.ts,65,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-011,Open,server/_core/notification.ts,72,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-011,Passed,server/_core/trpc.ts,17,
 @trpc/server,TRPC-011,Passed,server/_core/trpc.ts,35,
 @trpc/server,TRPC-012,Passed,server/_core/notification.ts,23,
 @trpc/server,TRPC-012,Passed,server/_core/notification.ts,29,
-@trpc/server,TRPC-012,Open,server/_core/notification.ts,39,Unresolved argument of @trpc/server#TRPCError
-@trpc/server,TRPC-012,Open,server/_core/notification.ts,46,Unresolved argument of @trpc/server#TRPCError
-@trpc/server,TRPC-012,Open,server/_core/notification.ts,65,Unresolved argument of @trpc/server#TRPCError
-@trpc/server,TRPC-012,Open,server/_core/notification.ts,72,Unresolved argument of @trpc/server#TRPCError
+@trpc/server,TRPC-012,Open,server/_core/notification.ts,39,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-012,Open,server/_core/notification.ts,46,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-012,Open,server/_core/notification.ts,65,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-012,Open,server/_core/notification.ts,72,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-012,Passed,server/_core/trpc.ts,17,
 @trpc/server,TRPC-012,Passed,server/_core/trpc.ts,35,
 vitest,VITEST-002,Passed,app/(tabs)/__tests__/screens.test.ts,4,
@@ -493,4 +494,3 @@ zod,ZOD-056,Passed,nichevo-backend/src/social/routes.ts,185,
 zod,ZOD-056,Passed,server/_core/systemRouter.ts,9,
 zod,ZOD-056,Passed,server/_core/systemRouter.ts,19,
 zod,ZOD-056,Passed,server/_core/systemRouter.ts,20,
-pg,PG-006,Failed,,,location withheld

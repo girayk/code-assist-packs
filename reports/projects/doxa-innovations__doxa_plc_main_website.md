@@ -1,13 +1,13 @@
 # doxa-innovations/doxa_plc_main_website
 
-The scan reported 1 warning. Nobody has reviewed the warning yet.
+The scan reported 1 warning. The review confirmed it.
 
 | | |
 |---|---|
 | Project | [doxa-innovations/doxa_plc_main_website](https://github.com/doxa-innovations/doxa_plc_main_website) |
 | Commit | [`447eacf`](https://github.com/doxa-innovations/doxa_plc_main_website/tree/447eacf3da3bc878b81024ea17ee2dd0fbd54296) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 286 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -35,7 +35,7 @@ Every check is listed in [doxa-innovations__doxa_plc_main_website.csv](doxa-inno
 | Rule | `NEXT-IMAGE-001` ([source](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/02-components/image.mdx#L104-L118)) |
 | Severity | Warning |
 | Library | `next` 16.4.6 |
-| Review | Not reviewed |
+| Review | Confirmed by reading the code |
 
 **Problem.** next/image#default requires width and height.
 
@@ -183,7 +183,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/doxa-innovations/doxa_plc_main_website.git

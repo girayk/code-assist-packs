@@ -6,8 +6,8 @@ The scan reported no problems. 35 of the 457 checks stayed open.
 |---|---|
 | Project | [Edmounds/robviz](https://github.com/Edmounds/robviz), "Web 机器人上位机：浏览器直连 foxglove_bridge 的 rviz/rqt 替代品，含 3D 可视化、地图/点云编辑、布局配置与插件系统" |
 | Commit | [`dcbaa49`](https://github.com/Edmounds/robviz/tree/dcbaa49210302294fadd6c8b9e6feef55bad5d80) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 101 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -17,9 +17,9 @@ Code Assist made 457 checks. A check is one rule applied to one place in the cod
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
-| Passed | 391 | The code follows the rule |
+| Passed | 389 | The code follows the rule |
 | Open | 35 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 31 | The rule does not concern this place or the installed version |
+| Not applicable | 33 | The rule does not concern this place or the installed version |
 | **Total** | **457** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 35 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 28 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 7 | It is added in a way that the source does not show completely. |
 | **Total** | **35** | |
 
 <details>
@@ -68,13 +69,13 @@ The following table groups the open checks by the reason that Code Assist record
 | 26 | `REACT-018` | [plugins/terminal/index.js:13642](https://github.com/Edmounds/robviz/blob/dcbaa49210302294fadd6c8b9e6feef55bad5d80/plugins/terminal/index.js#L13642) | Unresolved argument of react#useEffect |
 | 27 | `REACT-018` | [plugins/terminal/index.js:13782](https://github.com/Edmounds/robviz/blob/dcbaa49210302294fadd6c8b9e6feef55bad5d80/plugins/terminal/index.js#L13782) | Unresolved argument of react#useEffect |
 | 28 | `REACT-018` | [plugins/terminal/index.js:13791](https://github.com/Edmounds/robviz/blob/dcbaa49210302294fadd6c8b9e6feef55bad5d80/plugins/terminal/index.js#L13791) | Unresolved argument of react#useEffect |
-| 29 | `REACT-DOM-003` | [plugins/terminal/index.js:13800](https://github.com/Edmounds/robviz/blob/dcbaa49210302294fadd6c8b9e6feef55bad5d80/plugins/terminal/index.js#L13800) | Unresolved argument of react-dom#createPortal |
-| 30 | `REACT-DOM-003` | [src/app/App.tsx:1391](https://github.com/Edmounds/robviz/blob/dcbaa49210302294fadd6c8b9e6feef55bad5d80/src/app/App.tsx#L1391) | Unresolved argument of react-dom#createPortal |
-| 31 | `ZOD-027` | [scripts/plugin-files.ts:76](https://github.com/Edmounds/robviz/blob/dcbaa49210302294fadd6c8b9e6feef55bad5d80/scripts/plugin-files.ts#L76) | Unresolved argument of zod#z.object |
-| 32 | `ZOD-031` | [scripts/plugin-files.ts:76](https://github.com/Edmounds/robviz/blob/dcbaa49210302294fadd6c8b9e6feef55bad5d80/scripts/plugin-files.ts#L76) | Unresolved argument of zod#z.array |
-| 33 | `ZOD-056` | [scripts/plugin-files.ts:76](https://github.com/Edmounds/robviz/blob/dcbaa49210302294fadd6c8b9e6feef55bad5d80/scripts/plugin-files.ts#L76) | Cannot verify zod#z.string errorMap, invalid_type_error, required_error |
-| 34 | `ZOD-056` | [scripts/plugin-files.ts:76](https://github.com/Edmounds/robviz/blob/dcbaa49210302294fadd6c8b9e6feef55bad5d80/scripts/plugin-files.ts#L76) | Cannot verify zod#z.number errorMap, invalid_type_error, required_error |
-| 35 | `ZOD-056` | [scripts/plugin-files.ts:76](https://github.com/Edmounds/robviz/blob/dcbaa49210302294fadd6c8b9e6feef55bad5d80/scripts/plugin-files.ts#L76) | Cannot verify zod#z.number errorMap, invalid_type_error, required_error |
+| 29 | `REACT-DOM-003` | [plugins/terminal/index.js:13800](https://github.com/Edmounds/robviz/blob/dcbaa49210302294fadd6c8b9e6feef55bad5d80/plugins/terminal/index.js#L13800) | A condition decides whether react-dom#createPortal runs |
+| 30 | `REACT-DOM-003` | [src/app/App.tsx:1391](https://github.com/Edmounds/robviz/blob/dcbaa49210302294fadd6c8b9e6feef55bad5d80/src/app/App.tsx#L1391) | A condition decides whether react-dom#createPortal runs |
+| 31 | `ZOD-027` | [scripts/plugin-files.ts:76](https://github.com/Edmounds/robviz/blob/dcbaa49210302294fadd6c8b9e6feef55bad5d80/scripts/plugin-files.ts#L76) | A condition decides whether zod#z.object runs |
+| 32 | `ZOD-031` | [scripts/plugin-files.ts:76](https://github.com/Edmounds/robviz/blob/dcbaa49210302294fadd6c8b9e6feef55bad5d80/scripts/plugin-files.ts#L76) | A condition decides whether zod#z.array runs |
+| 33 | `ZOD-056` | [scripts/plugin-files.ts:76](https://github.com/Edmounds/robviz/blob/dcbaa49210302294fadd6c8b9e6feef55bad5d80/scripts/plugin-files.ts#L76) | A condition decides whether zod#z.string runs |
+| 34 | `ZOD-056` | [scripts/plugin-files.ts:76](https://github.com/Edmounds/robviz/blob/dcbaa49210302294fadd6c8b9e6feef55bad5d80/scripts/plugin-files.ts#L76) | A condition decides whether zod#z.number runs |
+| 35 | `ZOD-056` | [scripts/plugin-files.ts:76](https://github.com/Edmounds/robviz/blob/dcbaa49210302294fadd6c8b9e6feef55bad5d80/scripts/plugin-files.ts#L76) | A condition decides whether zod#z.number runs |
 
 </details>
 
@@ -87,10 +88,10 @@ The following table lists the libraries in this project that have a rule pack.
 | `react` | 19.2.8 | 0 | 214 | 28 | 0 |
 | `zod` | 4.4.3 | 0 | 164 | 5 | 0 |
 | `vitest` | 4.1.10 | 0 | 0 | 0 | 29 |
-| `@vitejs/plugin-react` | 6.0.5 | 0 | 10 | 0 | 2 |
+| `@vitejs/plugin-react` | 6.0.5 | 0 | 8 | 0 | 4 |
 | `react-dom` | 19.2.8 | 0 | 3 | 2 | 0 |
 | `vite` | 8.2.1 | 0 | 0 | 0 | 0 |
-| **Total** | | **0** | **391** | **35** | **31** |
+| **Total** | | **0** | **389** | **35** | **33** |
 
 <details>
 <summary>Results by rule (28 rules)</summary>
@@ -110,7 +111,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`VITE-REACT-002`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L117-L119) | 0 | 2 | 0 | 0 |
 | [`VITE-REACT-003`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L500-L501) | 0 | 2 | 0 | 0 |
 | [`VITE-REACT-004`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L233-L234) | 0 | 2 | 0 | 0 |
-| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 2 | 0 | 0 |
+| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 0 | 0 | 2 |
 | [`VITE-REACT-006`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L353-L361) | 0 | 2 | 0 | 0 |
 | [`VITE-REACT-007`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L118-L146) | 0 | 0 | 0 | 2 |
 | [`VITEST-001`](https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/packages/spy/src/index.ts#L382-L394) | 0 | 0 | 0 | 6 |
@@ -144,7 +145,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Edmounds/robviz.git

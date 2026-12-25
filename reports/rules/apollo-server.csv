@@ -1,0 +1,2 @@
+rule,repository,commit,file,line,version,severity,verdict,how,reason
+APOLLO-029,graphql/graphql-http,efbb3c51ef99a1b01fe43e4d0aecfb978971d625,implementations/apollo-server/index.mjs,19,6.0.0,warning,right,read,"the promise is dropped, so a failure to start is an unhandled rejection"

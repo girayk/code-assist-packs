@@ -6,8 +6,8 @@ The scan reported no problems. 145 of the 2,603 checks stayed open.
 |---|---|
 | Project | [nellavio/nellavio](https://github.com/nellavio/nellavio), "Open source dashboard starter built with Next.js 16, TypeScript and Tailwind 4" |
 | Commit | [`7791160`](https://github.com/nellavio/nellavio/tree/779116050b96431e7783dc52de3717b30476597f) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 460 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -33,10 +33,10 @@ The following table groups the open checks by the reason that Code Assist record
 | Cause | Checks | Explanation |
 |---|---:|---|
 | No separate reason recorded | 100 | Usually a project-wide gap, listed below, keeps these checks open. |
-| An export or result cannot be read | 24 | Another function builds it. |
+| A configuration value cannot be read | 29 | For example, a function builds the configuration. |
 | A value cannot be read with certainty | 11 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| A configuration value cannot be read | 7 | For example, a function builds the configuration. |
 | The rendered output cannot be read | 2 | It comes from other components or from a condition. |
+| An export or result cannot be read | 2 | Another function builds it. |
 | The call cannot be followed | 1 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
 | **Total** | **145** | |
 
@@ -158,28 +158,28 @@ The scan also recorded these project-wide gaps:
 | 107 | `NEXT-RSC-001` | [src/services/getData.ts:1](https://github.com/nellavio/nellavio/blob/779116050b96431e7783dc52de3717b30476597f/src/services/getData.ts#L1) | - |
 | 108 | `NEXT-RSC-001` | [src/styles/fonts.ts:1](https://github.com/nellavio/nellavio/blob/779116050b96431e7783dc52de3717b30476597f/src/styles/fonts.ts#L1) | - |
 | 109 | `NEXT-RSC-001` | [src/utils/presentationMode.ts:9](https://github.com/nellavio/nellavio/blob/779116050b96431e7783dc52de3717b30476597f/src/utils/presentationMode.ts#L9) | - |
-| 110 | `NEXT-RUNTIME-002` | [src/app/\[locale\]/(auth)/error-401/page.tsx:1](https://github.com/nellavio/nellavio/blob/779116050b96431e7783dc52de3717b30476597f/src/app/%5Blocale%5D/%28auth%29/error-401/page.tsx#L1) | Unresolved file contract |
-| 111 | `NEXT-RUNTIME-002` | [src/app/\[locale\]/(auth)/error-404/page.tsx:1](https://github.com/nellavio/nellavio/blob/779116050b96431e7783dc52de3717b30476597f/src/app/%5Blocale%5D/%28auth%29/error-404/page.tsx#L1) | Unresolved file contract |
-| 112 | `NEXT-RUNTIME-002` | [src/app/\[locale\]/(auth)/error-500/page.tsx:1](https://github.com/nellavio/nellavio/blob/779116050b96431e7783dc52de3717b30476597f/src/app/%5Blocale%5D/%28auth%29/error-500/page.tsx#L1) | Unresolved file contract |
-| 113 | `NEXT-RUNTIME-002` | [src/app/\[locale\]/(auth)/forgot-password/page.tsx:1](https://github.com/nellavio/nellavio/blob/779116050b96431e7783dc52de3717b30476597f/src/app/%5Blocale%5D/%28auth%29/forgot-password/page.tsx#L1) | Unresolved file contract |
-| 114 | `NEXT-RUNTIME-002` | [src/app/\[locale\]/(auth)/login/page.tsx:1](https://github.com/nellavio/nellavio/blob/779116050b96431e7783dc52de3717b30476597f/src/app/%5Blocale%5D/%28auth%29/login/page.tsx#L1) | Unresolved file contract |
-| 115 | `NEXT-RUNTIME-002` | [src/app/\[locale\]/(auth)/register/page.tsx:1](https://github.com/nellavio/nellavio/blob/779116050b96431e7783dc52de3717b30476597f/src/app/%5Blocale%5D/%28auth%29/register/page.tsx#L1) | Unresolved file contract |
-| 116 | `NEXT-RUNTIME-002` | [src/app/\[locale\]/(protected)/\[...notFound\]/page.tsx:1](https://github.com/nellavio/nellavio/blob/779116050b96431e7783dc52de3717b30476597f/src/app/%5Blocale%5D/%28protected%29/%5B...notFound%5D/page.tsx#L1) | Unresolved file contract |
-| 117 | `NEXT-RUNTIME-002` | [src/app/\[locale\]/(protected)/analytics/page.tsx:1](https://github.com/nellavio/nellavio/blob/779116050b96431e7783dc52de3717b30476597f/src/app/%5Blocale%5D/%28protected%29/analytics/page.tsx#L1) | Unresolved file contract |
-| 118 | `NEXT-RUNTIME-002` | [src/app/\[locale\]/(protected)/calendar/page.tsx:1](https://github.com/nellavio/nellavio/blob/779116050b96431e7783dc52de3717b30476597f/src/app/%5Blocale%5D/%28protected%29/calendar/page.tsx#L1) | Unresolved file contract |
-| 119 | `NEXT-RUNTIME-002` | [src/app/\[locale\]/(protected)/charts/page.tsx:1](https://github.com/nellavio/nellavio/blob/779116050b96431e7783dc52de3717b30476597f/src/app/%5Blocale%5D/%28protected%29/charts/page.tsx#L1) | Unresolved file contract |
-| 120 | `NEXT-RUNTIME-002` | [src/app/\[locale\]/(protected)/customers/page.tsx:1](https://github.com/nellavio/nellavio/blob/779116050b96431e7783dc52de3717b30476597f/src/app/%5Blocale%5D/%28protected%29/customers/page.tsx#L1) | Unresolved file contract |
-| 121 | `NEXT-RUNTIME-002` | [src/app/\[locale\]/(protected)/forms/page.tsx:1](https://github.com/nellavio/nellavio/blob/779116050b96431e7783dc52de3717b30476597f/src/app/%5Blocale%5D/%28protected%29/forms/page.tsx#L1) | Unresolved file contract |
-| 122 | `NEXT-RUNTIME-002` | [src/app/\[locale\]/(protected)/layout.tsx:1](https://github.com/nellavio/nellavio/blob/779116050b96431e7783dc52de3717b30476597f/src/app/%5Blocale%5D/%28protected%29/layout.tsx#L1) | Unresolved file contract |
-| 123 | `NEXT-RUNTIME-002` | [src/app/\[locale\]/(protected)/orders/page.tsx:1](https://github.com/nellavio/nellavio/blob/779116050b96431e7783dc52de3717b30476597f/src/app/%5Blocale%5D/%28protected%29/orders/page.tsx#L1) | Unresolved file contract |
-| 124 | `NEXT-RUNTIME-002` | [src/app/\[locale\]/(protected)/page.tsx:1](https://github.com/nellavio/nellavio/blob/779116050b96431e7783dc52de3717b30476597f/src/app/%5Blocale%5D/%28protected%29/page.tsx#L1) | Unresolved file contract |
-| 125 | `NEXT-RUNTIME-002` | [src/app/\[locale\]/(protected)/products/page.tsx:1](https://github.com/nellavio/nellavio/blob/779116050b96431e7783dc52de3717b30476597f/src/app/%5Blocale%5D/%28protected%29/products/page.tsx#L1) | Unresolved file contract |
-| 126 | `NEXT-RUNTIME-002` | [src/app/\[locale\]/(protected)/profile/page.tsx:1](https://github.com/nellavio/nellavio/blob/779116050b96431e7783dc52de3717b30476597f/src/app/%5Blocale%5D/%28protected%29/profile/page.tsx#L1) | Unresolved file contract |
-| 127 | `NEXT-RUNTIME-002` | [src/app/\[locale\]/(protected)/tables/page.tsx:1](https://github.com/nellavio/nellavio/blob/779116050b96431e7783dc52de3717b30476597f/src/app/%5Blocale%5D/%28protected%29/tables/page.tsx#L1) | Unresolved file contract |
-| 128 | `NEXT-RUNTIME-002` | [src/app/\[locale\]/(protected)/ui-elements/page.tsx:1](https://github.com/nellavio/nellavio/blob/779116050b96431e7783dc52de3717b30476597f/src/app/%5Blocale%5D/%28protected%29/ui-elements/page.tsx#L1) | Unresolved file contract |
-| 129 | `NEXT-RUNTIME-002` | [src/app/\[locale\]/(protected)/user-management/page.tsx:1](https://github.com/nellavio/nellavio/blob/779116050b96431e7783dc52de3717b30476597f/src/app/%5Blocale%5D/%28protected%29/user-management/page.tsx#L1) | Unresolved file contract |
-| 130 | `NEXT-RUNTIME-002` | [src/app/\[locale\]/layout.tsx:1](https://github.com/nellavio/nellavio/blob/779116050b96431e7783dc52de3717b30476597f/src/app/%5Blocale%5D/layout.tsx#L1) | Unresolved file contract |
-| 131 | `NEXT-RUNTIME-002` | [src/app/api/notifications/route.ts:1](https://github.com/nellavio/nellavio/blob/779116050b96431e7783dc52de3717b30476597f/src/app/api/notifications/route.ts#L1) | Unresolved file contract |
+| 110 | `NEXT-RUNTIME-002` | [src/app/\[locale\]/(auth)/error-401/page.tsx:1](https://github.com/nellavio/nellavio/blob/779116050b96431e7783dc52de3717b30476597f/src/app/%5Blocale%5D/%28auth%29/error-401/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 111 | `NEXT-RUNTIME-002` | [src/app/\[locale\]/(auth)/error-404/page.tsx:1](https://github.com/nellavio/nellavio/blob/779116050b96431e7783dc52de3717b30476597f/src/app/%5Blocale%5D/%28auth%29/error-404/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 112 | `NEXT-RUNTIME-002` | [src/app/\[locale\]/(auth)/error-500/page.tsx:1](https://github.com/nellavio/nellavio/blob/779116050b96431e7783dc52de3717b30476597f/src/app/%5Blocale%5D/%28auth%29/error-500/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 113 | `NEXT-RUNTIME-002` | [src/app/\[locale\]/(auth)/forgot-password/page.tsx:1](https://github.com/nellavio/nellavio/blob/779116050b96431e7783dc52de3717b30476597f/src/app/%5Blocale%5D/%28auth%29/forgot-password/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 114 | `NEXT-RUNTIME-002` | [src/app/\[locale\]/(auth)/login/page.tsx:1](https://github.com/nellavio/nellavio/blob/779116050b96431e7783dc52de3717b30476597f/src/app/%5Blocale%5D/%28auth%29/login/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 115 | `NEXT-RUNTIME-002` | [src/app/\[locale\]/(auth)/register/page.tsx:1](https://github.com/nellavio/nellavio/blob/779116050b96431e7783dc52de3717b30476597f/src/app/%5Blocale%5D/%28auth%29/register/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 116 | `NEXT-RUNTIME-002` | [src/app/\[locale\]/(protected)/\[...notFound\]/page.tsx:1](https://github.com/nellavio/nellavio/blob/779116050b96431e7783dc52de3717b30476597f/src/app/%5Blocale%5D/%28protected%29/%5B...notFound%5D/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 117 | `NEXT-RUNTIME-002` | [src/app/\[locale\]/(protected)/analytics/page.tsx:1](https://github.com/nellavio/nellavio/blob/779116050b96431e7783dc52de3717b30476597f/src/app/%5Blocale%5D/%28protected%29/analytics/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 118 | `NEXT-RUNTIME-002` | [src/app/\[locale\]/(protected)/calendar/page.tsx:1](https://github.com/nellavio/nellavio/blob/779116050b96431e7783dc52de3717b30476597f/src/app/%5Blocale%5D/%28protected%29/calendar/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 119 | `NEXT-RUNTIME-002` | [src/app/\[locale\]/(protected)/charts/page.tsx:1](https://github.com/nellavio/nellavio/blob/779116050b96431e7783dc52de3717b30476597f/src/app/%5Blocale%5D/%28protected%29/charts/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 120 | `NEXT-RUNTIME-002` | [src/app/\[locale\]/(protected)/customers/page.tsx:1](https://github.com/nellavio/nellavio/blob/779116050b96431e7783dc52de3717b30476597f/src/app/%5Blocale%5D/%28protected%29/customers/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 121 | `NEXT-RUNTIME-002` | [src/app/\[locale\]/(protected)/forms/page.tsx:1](https://github.com/nellavio/nellavio/blob/779116050b96431e7783dc52de3717b30476597f/src/app/%5Blocale%5D/%28protected%29/forms/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 122 | `NEXT-RUNTIME-002` | [src/app/\[locale\]/(protected)/layout.tsx:1](https://github.com/nellavio/nellavio/blob/779116050b96431e7783dc52de3717b30476597f/src/app/%5Blocale%5D/%28protected%29/layout.tsx#L1) | Unresolved configuration field cacheComponents |
+| 123 | `NEXT-RUNTIME-002` | [src/app/\[locale\]/(protected)/orders/page.tsx:1](https://github.com/nellavio/nellavio/blob/779116050b96431e7783dc52de3717b30476597f/src/app/%5Blocale%5D/%28protected%29/orders/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 124 | `NEXT-RUNTIME-002` | [src/app/\[locale\]/(protected)/page.tsx:1](https://github.com/nellavio/nellavio/blob/779116050b96431e7783dc52de3717b30476597f/src/app/%5Blocale%5D/%28protected%29/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 125 | `NEXT-RUNTIME-002` | [src/app/\[locale\]/(protected)/products/page.tsx:1](https://github.com/nellavio/nellavio/blob/779116050b96431e7783dc52de3717b30476597f/src/app/%5Blocale%5D/%28protected%29/products/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 126 | `NEXT-RUNTIME-002` | [src/app/\[locale\]/(protected)/profile/page.tsx:1](https://github.com/nellavio/nellavio/blob/779116050b96431e7783dc52de3717b30476597f/src/app/%5Blocale%5D/%28protected%29/profile/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 127 | `NEXT-RUNTIME-002` | [src/app/\[locale\]/(protected)/tables/page.tsx:1](https://github.com/nellavio/nellavio/blob/779116050b96431e7783dc52de3717b30476597f/src/app/%5Blocale%5D/%28protected%29/tables/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 128 | `NEXT-RUNTIME-002` | [src/app/\[locale\]/(protected)/ui-elements/page.tsx:1](https://github.com/nellavio/nellavio/blob/779116050b96431e7783dc52de3717b30476597f/src/app/%5Blocale%5D/%28protected%29/ui-elements/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 129 | `NEXT-RUNTIME-002` | [src/app/\[locale\]/(protected)/user-management/page.tsx:1](https://github.com/nellavio/nellavio/blob/779116050b96431e7783dc52de3717b30476597f/src/app/%5Blocale%5D/%28protected%29/user-management/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 130 | `NEXT-RUNTIME-002` | [src/app/\[locale\]/layout.tsx:1](https://github.com/nellavio/nellavio/blob/779116050b96431e7783dc52de3717b30476597f/src/app/%5Blocale%5D/layout.tsx#L1) | Unresolved configuration field cacheComponents |
+| 131 | `NEXT-RUNTIME-002` | [src/app/api/notifications/route.ts:1](https://github.com/nellavio/nellavio/blob/779116050b96431e7783dc52de3717b30476597f/src/app/api/notifications/route.ts#L1) | Unresolved configuration field cacheComponents |
 | 132 | `NEXT-SCRIPT-001` | [src/app/\[locale\]/(protected)/\[...notFound\]/page.tsx:1](https://github.com/nellavio/nellavio/blob/779116050b96431e7783dc52de3717b30476597f/src/app/%5Blocale%5D/%28protected%29/%5B...notFound%5D/page.tsx#L1) | - |
 | 133 | `NEXT-TARGET-001` | [next.config.js:1](https://github.com/nellavio/nellavio/blob/779116050b96431e7783dc52de3717b30476597f/next.config.js#L1) | Unresolved configuration field target |
 | 134 | `NEXT-WORKSPACE-001` | [next.config.js:1](https://github.com/nellavio/nellavio/blob/779116050b96431e7783dc52de3717b30476597f/next.config.js#L1) | Unresolved configuration field transpilePackages |
@@ -327,7 +327,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/nellavio/nellavio.git

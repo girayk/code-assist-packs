@@ -14,8 +14,8 @@ ioredis,IOREDIS-016,Open,src/cache/redis/redis.service.ts,20,Cannot verify iored
 ioredis,IOREDIS-017,Open,src/cache/redis/redis.service.ts,20,Cannot verify ioredis#default maxRetriesPerRequest
 ioredis,IOREDIS-019,Open,src/cache/redis/redis.service.ts,20,Cannot verify ioredis#default himportFieldsets
 mongoose,MONGOOSE-001,Passed,package.json,1,
-mongoose,MONGOOSE-005,Open,src/database/database.connection.ts,30,Unresolved argument of mongoose#default.connect
-mongoose,MONGOOSE-012,Open,src/database/database.connection.ts,30,Unresolved argument of mongoose#default.connect
+mongoose,MONGOOSE-005,Open,src/database/database.connection.ts,30,A condition decides whether mongoose#default.connect runs
+mongoose,MONGOOSE-012,Open,src/database/database.connection.ts,30,A condition decides whether mongoose#default.connect runs
 @nestjs/cli,NEST-CLI-001,Passed,nest-cli.json,1,
 @nestjs/config,NEST-CONFIG-001,Passed,src/config/config.module.ts,8,
 @nestjs/config,NEST-CONFIG-004,Passed,src/config/config.module.ts,8,
@@ -43,12 +43,12 @@ mongoose,MONGOOSE-012,Open,src/database/database.connection.ts,30,Unresolved arg
 @nestjs/typeorm,NEST-TYPEORM-003,Passed,src/core/v1/services/core.service.ts,24,
 @nestjs/typeorm,NEST-TYPEORM-004,Passed,package.json,1,
 @nestjs/typeorm,NEST-TYPEORM-005,Passed,src/database/database.module.ts,12,
-@nestjs/platform-fastify,NEST-UPLOAD-003,Open,src/main.ts,27,Unresolved argument of @nestjs/platform-fastify#FastifyAdapter
+@nestjs/platform-fastify,NEST-UPLOAD-003,Open,src/main.ts,27,A condition decides whether @nestjs/platform-fastify#FastifyAdapter runs
 @nestjs/core,NEST-VALIDATE-002,Open,src/core/v1/controllers/core.controller.ts,26,Unresolved argument of @nestjs/common#ValidationPipe
 @nestjs/core,NEST-VALIDATE-002,Open,src/crux/v1/controllers/crux.controller.ts,26,Unresolved argument of @nestjs/common#ValidationPipe
 @nestjs/core,NEST-VALIDATE-002,Passed,src/main.ts,57,
 pg,PG-003,Passed,package.json,1,
-rxjs,RXJS-008,Open,src/interceptors/exception.interceptor.ts,41,Unresolved argument of rxjs#throwError
+rxjs,RXJS-008,Open,src/interceptors/exception.interceptor.ts,41,A condition decides whether rxjs#throwError runs
 rxjs,RXJS-008,Passed,src/interceptors/exception.interceptor.ts,45,
 rxjs,RXJS-011,Failed,src/interceptors/exception.interceptor.ts,12,
 supertest,SUPERTEST-003,Passed,package.json,1,

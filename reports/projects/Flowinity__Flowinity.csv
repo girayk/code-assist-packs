@@ -33,7 +33,7 @@ axios,AXIOS-004,Passed,frontend/src/store/workspaces.store.ts,69,
 axios,AXIOS-005,Passed,frontend/src/plugins/axios.ts,16,
 axios,AXIOS-006,Passed,app/services/billing.service.ts,74,
 axios,AXIOS-006,Passed,app/services/core.service.ts,94,
-axios,AXIOS-006,Open,app/services/mediaProxy.service.ts,14,"Cannot verify axios#default.get baseUrl, withXsrfToken"
+axios,AXIOS-006,Open,app/services/mediaProxy.service.ts,14,A condition decides whether axios#default.get runs
 axios,AXIOS-006,Passed,app/services/provider.service.ts,67,
 axios,AXIOS-006,Passed,app/services/providers/discord.service.ts,90,
 axios,AXIOS-006,Passed,app/services/providers/lastfm.service.ts,34,
@@ -42,10 +42,10 @@ axios,AXIOS-006,Passed,app/services/providers/mal.service.ts,51,
 axios,AXIOS-006,Passed,app/services/providers/mal.service.ts,138,
 axios,AXIOS-006,Passed,app/services/providers/mal.service.ts,184,
 axios,AXIOS-006,Passed,frontend/src/store/app.store.ts,512,
-axios,AXIOS-007,Open,app/controllers/v3/user.controller.ts,212,"Cannot verify axios#default.post baseUrl, withXsrfToken"
-axios,AXIOS-007,Open,app/services/aws.service.ts,286,"Cannot verify axios#default.post baseUrl, withXsrfToken"
+axios,AXIOS-007,Open,app/controllers/v3/user.controller.ts,212,A condition decides whether axios#default.post runs
+axios,AXIOS-007,Open,app/services/aws.service.ts,286,A condition decides whether axios#default.post runs
 axios,AXIOS-007,Passed,app/services/chat.service.ts,308,
-axios,AXIOS-007,Open,app/services/gallery.service.ts,253,"Cannot verify axios#default.post baseUrl, withXsrfToken"
+axios,AXIOS-007,Open,app/services/gallery.service.ts,253,A condition decides whether axios#default.post runs
 axios,AXIOS-007,Passed,app/services/providers/discord.service.ts,37,
 axios,AXIOS-007,Passed,app/services/providers/discord.service.ts,140,
 axios,AXIOS-007,Passed,app/services/providers/mal.service.ts,34,
@@ -54,7 +54,7 @@ axios,AXIOS-007,Passed,app/services/providers/mal.service.ts,216,
 axios,AXIOS-008,Passed,frontend/src/plugins/axios.ts,16,
 axios,AXIOS-009,Passed,app/services/billing.service.ts,74,
 axios,AXIOS-009,Not applicable,app/services/core.service.ts,94,
-axios,AXIOS-009,Open,app/services/mediaProxy.service.ts,14,"Cannot verify axios#default.get transitional.silentJSONParsing, transitional.forcedJSONParsing, transitional.clarifyTimeoutError, transitional.legacyInterceptorReqResOrdering, transitional.advertiseZstdAcceptEncoding, transitional.validateStatusUndefinedResolves, transitional.encodeBasicAuthUsername"
+axios,AXIOS-009,Open,app/services/mediaProxy.service.ts,14,A condition decides whether axios#default.get runs
 axios,AXIOS-009,Passed,app/services/provider.service.ts,67,
 axios,AXIOS-009,Passed,app/services/providers/discord.service.ts,90,
 axios,AXIOS-009,Passed,app/services/providers/lastfm.service.ts,34,
@@ -63,10 +63,10 @@ axios,AXIOS-009,Passed,app/services/providers/mal.service.ts,51,
 axios,AXIOS-009,Passed,app/services/providers/mal.service.ts,138,
 axios,AXIOS-009,Passed,app/services/providers/mal.service.ts,184,
 axios,AXIOS-009,Not applicable,frontend/src/store/app.store.ts,512,
-axios,AXIOS-010,Open,app/controllers/v3/user.controller.ts,212,"Cannot verify axios#default.post transitional.silentJSONParsing, transitional.forcedJSONParsing, transitional.clarifyTimeoutError, transitional.legacyInterceptorReqResOrdering, transitional.advertiseZstdAcceptEncoding, transitional.validateStatusUndefinedResolves, transitional.encodeBasicAuthUsername"
-axios,AXIOS-010,Open,app/services/aws.service.ts,286,"Cannot verify axios#default.post transitional.silentJSONParsing, transitional.forcedJSONParsing, transitional.clarifyTimeoutError, transitional.legacyInterceptorReqResOrdering, transitional.advertiseZstdAcceptEncoding, transitional.validateStatusUndefinedResolves, transitional.encodeBasicAuthUsername"
+axios,AXIOS-010,Open,app/controllers/v3/user.controller.ts,212,A condition decides whether axios#default.post runs
+axios,AXIOS-010,Open,app/services/aws.service.ts,286,A condition decides whether axios#default.post runs
 axios,AXIOS-010,Passed,app/services/chat.service.ts,308,
-axios,AXIOS-010,Open,app/services/gallery.service.ts,253,"Cannot verify axios#default.post transitional.silentJSONParsing, transitional.forcedJSONParsing, transitional.clarifyTimeoutError, transitional.legacyInterceptorReqResOrdering, transitional.advertiseZstdAcceptEncoding, transitional.validateStatusUndefinedResolves, transitional.encodeBasicAuthUsername"
+axios,AXIOS-010,Open,app/services/gallery.service.ts,253,A condition decides whether axios#default.post runs
 axios,AXIOS-010,Passed,app/services/providers/discord.service.ts,37,
 axios,AXIOS-010,Passed,app/services/providers/discord.service.ts,140,
 axios,AXIOS-010,Passed,app/services/providers/mal.service.ts,34,
@@ -75,7 +75,7 @@ axios,AXIOS-010,Passed,app/services/providers/mal.service.ts,216,
 axios,AXIOS-011,Not applicable,frontend/src/plugins/axios.ts,16,
 axios,AXIOS-012,Not applicable,app/services/billing.service.ts,74,
 axios,AXIOS-012,Not applicable,app/services/core.service.ts,94,
-axios,AXIOS-012,Open,app/services/mediaProxy.service.ts,14,Cannot verify axios#default.get validateStatus
+axios,AXIOS-012,Open,app/services/mediaProxy.service.ts,14,A condition decides whether axios#default.get runs
 axios,AXIOS-012,Not applicable,app/services/provider.service.ts,67,
 axios,AXIOS-012,Not applicable,app/services/providers/discord.service.ts,90,
 axios,AXIOS-012,Not applicable,app/services/providers/lastfm.service.ts,34,
@@ -84,10 +84,10 @@ axios,AXIOS-012,Not applicable,app/services/providers/mal.service.ts,51,
 axios,AXIOS-012,Not applicable,app/services/providers/mal.service.ts,138,
 axios,AXIOS-012,Not applicable,app/services/providers/mal.service.ts,184,
 axios,AXIOS-012,Not applicable,frontend/src/store/app.store.ts,512,
-axios,AXIOS-013,Open,app/controllers/v3/user.controller.ts,212,Cannot verify axios#default.post validateStatus
-axios,AXIOS-013,Open,app/services/aws.service.ts,286,Cannot verify axios#default.post validateStatus
+axios,AXIOS-013,Open,app/controllers/v3/user.controller.ts,212,A condition decides whether axios#default.post runs
+axios,AXIOS-013,Open,app/services/aws.service.ts,286,A condition decides whether axios#default.post runs
 axios,AXIOS-013,Not applicable,app/services/chat.service.ts,308,
-axios,AXIOS-013,Open,app/services/gallery.service.ts,253,Cannot verify axios#default.post validateStatus
+axios,AXIOS-013,Open,app/services/gallery.service.ts,253,A condition decides whether axios#default.post runs
 axios,AXIOS-013,Not applicable,app/services/providers/discord.service.ts,37,
 axios,AXIOS-013,Not applicable,app/services/providers/discord.service.ts,140,
 axios,AXIOS-013,Not applicable,app/services/providers/mal.service.ts,34,
@@ -335,13 +335,13 @@ redis,REDIS-010,Not applicable,app/services/gallery.service.ts,571,
 sequelize,SEQUELIZE-005,Passed,app/controllers/v3/setup.controller.ts,37,
 sequelize,SEQUELIZE-009,Passed,app/controllers/v3/setup.controller.ts,37,
 sequelize,SEQUELIZE-010,Not applicable,app/controllers/v3/setup.controller.ts,37,
-socket.io,SOCKETIO-002,Open,app/lib/socket-mock.ts,84,Unresolved argument of socket.io#default
-socket.io,SOCKETIO-002,Open,app/lib/socket-mock.ts,118,Unresolved argument of socket.io#default
-socket.io,SOCKETIO-002,Open,app/lib/socket-mock.ts,133,Unresolved argument of socket.io#default
-socket.io,SOCKETIO-002,Open,app/lib/socket-mock.ts,186,Unresolved argument of socket.io#default
-socket.io,SOCKETIO-002,Open,app/lib/socket-mock.ts,190,Unresolved argument of socket.io#default
-socket.io,SOCKETIO-002,Open,app/lib/socket.ts,84,Unresolved argument of socket.io#default
-socket.io,SOCKETIO-002,Open,app/lib/socket.ts,88,Unresolved argument of socket.io#default
+socket.io,SOCKETIO-002,Open,app/lib/socket-mock.ts,84,A condition decides whether socket.io#default runs
+socket.io,SOCKETIO-002,Open,app/lib/socket-mock.ts,118,A condition decides whether socket.io#default runs
+socket.io,SOCKETIO-002,Open,app/lib/socket-mock.ts,133,A condition decides whether socket.io#default runs
+socket.io,SOCKETIO-002,Open,app/lib/socket-mock.ts,186,A condition decides whether socket.io#default runs
+socket.io,SOCKETIO-002,Open,app/lib/socket-mock.ts,190,A condition decides whether socket.io#default runs
+socket.io,SOCKETIO-002,Open,app/lib/socket.ts,84,A condition decides whether socket.io#default runs
+socket.io,SOCKETIO-002,Open,app/lib/socket.ts,88,A condition decides whether socket.io#default runs
 socket.io,SOCKETIO-002,Passed,app/lib/socket.ts,102,
 socket.io,SOCKETIO-004,Open,app/lib/socket-next.ts,15,Unresolved argument of socket.io#Server
 socket.io,SOCKETIO-009,Passed,app/lib/socket-mock.ts,22,
@@ -354,7 +354,7 @@ vue,VUE-004,Passed,frontend/src/main.ts,41,
 vue,VUE-005,Passed,frontend/src/main.ts,41,
 vue,VUE-006,Passed,frontend/src/main.ts,157,
 vue,VUE-007,Open,frontend/src/main.ts,70,Unresolved argument of vue#createApp
-vue,VUE-007,Open,frontend/src/main.ts,73,Unresolved argument of vue#createApp
+vue,VUE-007,Open,frontend/src/main.ts,73,A condition decides whether vue#createApp runs
 vue,VUE-007,Open,frontend/src/main.ts,128,Unresolved argument of vue#createApp
 vue,VUE-007,Open,frontend/src/main.ts,132,Unresolved argument of vue#createApp
 vue,VUE-007,Open,frontend/src/main.ts,133,Unresolved argument of vue#createApp

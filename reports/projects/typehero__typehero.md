@@ -1,13 +1,13 @@
 # typehero/typehero
 
-The scan reported 1 warning. Nobody has reviewed the warning yet.
+The scan reported 1 warning. The review confirmed it.
 
 | | |
 |---|---|
 | Project | [typehero/typehero](https://github.com/typehero/typehero) |
 | Commit | [`7b6fbc8`](https://github.com/typehero/typehero/tree/7b6fbc8c56642d4c988d604a9a0bc5be38a9652a) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 846 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -35,7 +35,7 @@ Every check is listed in [typehero__typehero.csv.gz](typehero__typehero.csv.gz).
 | Rule | `NEXT-FILE-002` ([source](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/03-file-conventions/error.mdx#L163-L167)) |
 | Severity | Warning |
 | Library | `next` 16.2.10 |
-| Review | Not reviewed |
+| Review | Confirmed by reading the code |
 
 **Problem.** Missing root tags html, body.
 
@@ -55,13 +55,13 @@ The following table groups the open checks by the reason that Code Assist record
 | Cause | Checks | Explanation |
 |---|---:|---|
 | No separate reason recorded | 239 | Usually a project-wide gap, listed below, keeps these checks open. |
-| A value cannot be read with certainty | 148 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| An export or result cannot be read | 78 | Another function builds it. |
+| A value cannot be read with certainty | 138 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | The rendered output cannot be read | 61 | It comes from other components or from a condition. |
+| A configuration value cannot be read | 48 | For example, a function builds the configuration. |
+| An export or result cannot be read | 38 | Another function builds it. |
 | The call cannot be followed | 12 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
-| A configuration value cannot be read | 7 | For example, a function builds the configuration. |
+| A module or registration cannot be read | 10 | It is added in a way that the source does not show completely. |
 | The code may not run | 4 | It depends on a condition that the source does not settle. |
-| A module or registration cannot be read | 1 | It is added in a way that the source does not show completely. |
 | **Total** | **550** | |
 
 The scan also recorded these project-wide gaps:
@@ -211,7 +211,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/typehero/typehero.git

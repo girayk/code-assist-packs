@@ -2,7 +2,7 @@ library,rule,outcome,file,line,reason
 better-auth,BETTER-AUTH-003,Passed,src/server/auth.ts,17,
 better-auth,BETTER-AUTH-004,Open,src/server/auth.ts,17,Cannot verify better-auth#betterAuth secret
 better-auth,BETTER-AUTH-005,Not applicable,src/server/auth.ts,17,
-date-fns,DATEFNS-008,Open,src/components/ui/date-picker.tsx,46,Unresolved argument of date-fns#format
+date-fns,DATEFNS-008,Open,src/components/ui/date-picker.tsx,46,A condition decides whether date-fns#format runs
 date-fns,DATEFNS-008,Passed,src/components/ui/date-range-picker.tsx,18,
 date-fns,DATEFNS-008,Passed,src/components/ui/date-range-picker.tsx,21,
 nodemailer,NODEMAILER-002,Not applicable,src/server/email.ts,8,
@@ -21,10 +21,10 @@ nodemailer,NODEMAILER-011,Not applicable,src/server/email.ts,29,
 @prisma/client,PRISMA-017,Not applicable,src/server/db.ts,9,
 @prisma/client,PRISMA-018,Not applicable,src/server/db.ts,9,
 @prisma/client,PRISMA-019,Not applicable,src/server/db.ts,9,
-react,REACT-002,Open,src/components/props-provider.tsx,13,Unresolved argument of react#cloneElement
+react,REACT-002,Open,src/components/props-provider.tsx,13,A condition decides whether react#cloneElement runs
 react,REACT-005,Passed,src/libs/utils.ts,34,
-react,REACT-007,Open,src/router.ts,73,Unresolved argument of react#lazy
-react,REACT-007,Open,src/router.ts,79,Unresolved argument of react#lazy
+react,REACT-007,Open,src/router.ts,73,A condition decides whether react#lazy runs
+react,REACT-007,Open,src/router.ts,79,A condition decides whether react#lazy runs
 react,REACT-016,Passed,src/components/theme.tsx,50,
 react,REACT-016,Passed,src/components/theme.tsx,62,
 react,REACT-016,Passed,src/components/ui/sidebar.tsx,89,
@@ -80,12 +80,12 @@ react-dom,REACT-DOM-002,Passed,src/entry-client.tsx,11,
 @tanstack/react-query,TQ-QUERY-019,Passed,src/services/i18n.query.ts,6,
 @tanstack/react-query,TQ-QUERY-019,Passed,src/services/preference.query.ts,7,
 @tanstack/react-router,TQ-ROUTER-004,Open,src/router.ts,27,Cannot verify @tanstack/react-router#createRouter routeTree
-@tanstack/react-router,TQ-ROUTER-008,Open,src/routes/admin.tsx,15,Unresolved argument of @tanstack/react-router#redirect
+@tanstack/react-router,TQ-ROUTER-008,Open,src/routes/admin.tsx,15,A condition decides whether @tanstack/react-router#redirect runs
 @tanstack/react-router,TQ-ROUTER-008,Passed,src/routes/admin.tsx,29,
 @tanstack/react-router,TQ-ROUTER-008,Passed,src/routes/admin.tsx,35,
-@tanstack/react-router,TQ-ROUTER-008,Open,src/routes/auth.tsx,21,Unresolved argument of @tanstack/react-router#redirect
-@tanstack/react-router,TQ-ROUTER-008,Open,src/routes/auth.tsx,27,Unresolved argument of @tanstack/react-router#redirect
-@tanstack/react-router,TQ-ROUTER-008,Open,src/routes/user.tsx,15,Unresolved argument of @tanstack/react-router#redirect
+@tanstack/react-router,TQ-ROUTER-008,Open,src/routes/auth.tsx,21,A condition decides whether @tanstack/react-router#redirect runs
+@tanstack/react-router,TQ-ROUTER-008,Open,src/routes/auth.tsx,27,A condition decides whether @tanstack/react-router#redirect runs
+@tanstack/react-router,TQ-ROUTER-008,Open,src/routes/user.tsx,15,A condition decides whether @tanstack/react-router#redirect runs
 @tanstack/react-router,TQ-ROUTER-008,Passed,src/routes/user.tsx,24,
 @tanstack/react-router,TQ-ROUTER-010,Passed,src/router.ts,27,
 @tanstack/react-router,TQ-ROUTER-016,Passed,src/router.ts,27,

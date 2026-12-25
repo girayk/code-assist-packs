@@ -1,8 +1,8 @@
 library,rule,outcome,file,line,reason
 @aws-sdk/client-s3,AWS-S3-004,Open,src/common/r2/r2.service.ts,71,Cannot verify @aws-sdk/client-s3#PutObjectCommand Bucket
 @aws-sdk/client-s3,AWS-S3-005,Passed,src/common/r2/r2.service.ts,71,
-@aws-sdk/client-s3,AWS-S3-007,Open,src/common/r2/r2.service.ts,43,"Cannot verify @aws-sdk/client-s3#S3Client s3ForcePathStyle, s3BucketEndpoint, s3UseArnRegion, maxRetries, signatureVersion, httpOptions, computeChecksums, sslEnabled, convertResponseTypes, correctClockSkew, hostPrefixEnabled, endpointDiscoveryEnabled"
-@aws-sdk/client-s3,AWS-S3-008,Open,src/common/r2/r2.service.ts,43,"Cannot verify @aws-sdk/client-s3#S3Client maxAttempts, retryMode"
+@aws-sdk/client-s3,AWS-S3-007,Open,src/common/r2/r2.service.ts,43,A condition decides whether @aws-sdk/client-s3#S3Client runs
+@aws-sdk/client-s3,AWS-S3-008,Open,src/common/r2/r2.service.ts,43,A condition decides whether @aws-sdk/client-s3#S3Client runs
 helmet,HELMET-002,Not applicable,src/main.ts,24,
 helmet,HELMET-005,Not applicable,src/main.ts,24,
 helmet,HELMET-006,Not applicable,src/main.ts,24,

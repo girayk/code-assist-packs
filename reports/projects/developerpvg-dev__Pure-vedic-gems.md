@@ -1,13 +1,13 @@
 # developerpvg-dev/Pure-vedic-gems
 
-The scan reported 8 warnings. Nobody has reviewed the warnings yet.
+The scan reported no problems. 4,066 of the 15,712 checks stayed open.
 
 | | |
 |---|---|
 | Project | [developerpvg-dev/Pure-vedic-gems](https://github.com/developerpvg-dev/Pure-vedic-gems) |
 | Commit | [`a4fb152`](https://github.com/developerpvg-dev/Pure-vedic-gems/tree/a4fb152dfe182e0f7e86cd338bda2ae04707a542) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 1,244 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -16,9 +16,9 @@ Code Assist made 15,712 checks. A check is one rule applied to one place in the 
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 8 | Code Assist found that the code breaks the rule |
-| Passed | 4,860 | The code follows the rule |
-| Open | 4,059 | The source does not show enough to decide, so nothing is reported |
+| Failed | 0 | Code Assist found that the code breaks the rule |
+| Passed | 4,861 | The code follows the rule |
+| Open | 4,066 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 6,785 | The rule does not concern this place or the installed version |
 | **Total** | **15,712** | |
 
@@ -26,44 +26,27 @@ An open check is not a pass. There may or may not be a problem at that place.
 
 Every check is listed in [developerpvg-dev__Pure-vedic-gems.csv.gz](developerpvg-dev__Pure-vedic-gems.csv.gz). Some rows look the same, because a rule can make several checks on one line, for example one per argument.
 
-## Findings
-
-### 1. Warning: `PG-006`, 8 places
-
-| | |
-|---|---|
-| Rule | `PG-006` ([source](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698)) |
-| Severity | Warning |
-| Library | `pg` 8.21.0 |
-| Review | Not reviewed |
-
-**Problem.** Query text is sent verbatim, so interpolating runtime values into it bypasses parameter binding.
-
-**Fix.** Use parameters instead: client.query('SELECT * FROM t WHERE id = $1', [id]) or a { text, values } config object.
-
-**Locations.** Withheld, because this kind of warning can point to a security weakness. It does not prove one.
-
 ## Open checks
 
 The following table groups the open checks by the reason that Code Assist recorded. We did not test these reasons by hand.
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 1,513 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | No separate reason recorded | 1,359 | Usually a project-wide gap, listed below, keeps these checks open. |
-| An export or result cannot be read | 681 | Another function builds it. |
+| A value cannot be read with certainty | 907 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 613 | It is added in a way that the source does not show completely. |
+| A configuration value cannot be read | 373 | For example, a function builds the configuration. |
+| An export or result cannot be read | 316 | Another function builds it. |
 | The call cannot be followed | 299 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
 | The rendered output cannot be read | 143 | It comes from other components or from a condition. |
 | The code may not run | 56 | It depends on a condition that the source does not settle. |
-| A configuration value cannot be read | 7 | For example, a function builds the configuration. |
-| A module or registration cannot be read | 1 | It is added in a way that the source does not show completely. |
-| **Total** | **4,059** | |
+| **Total** | **4,066** | |
 
 The scan also recorded these project-wide gaps:
 
 - Cannot resolve configuration ([next.config.ts:1](https://github.com/developerpvg-dev/Pure-vedic-gems/blob/a4fb152dfe182e0f7e86cd338bda2ae04707a542/next.config.ts#L1))
 
-To see all 4,059 open checks, filter [developerpvg-dev__Pure-vedic-gems.csv.gz](developerpvg-dev__Pure-vedic-gems.csv.gz) by the outcome `Open`.
+To see all 4,066 open checks, filter [developerpvg-dev__Pure-vedic-gems.csv.gz](developerpvg-dev__Pure-vedic-gems.csv.gz) by the outcome `Open`.
 
 ## Results by library
 
@@ -72,7 +55,7 @@ The following table lists the libraries in this project that have a rule pack.
 | Library | Installed | Failed | Passed | Open | Not applicable |
 |---|---|---:|---:|---:|---:|
 | `next` | 16.3.5 | 0 | 318 | 2,663 | 6,100 |
-| `pg` | 8.21.0 | 8 | 2,670 | 1,303 | 674 |
+| `pg` | 8.21.0 | 0 | 2,671 | 1,310 | 674 |
 | `zod` | 4.3.6 | 0 | 956 | 0 | 0 |
 | `react` | 19.2.4 | 0 | 859 | 3 | 0 |
 | `@supabase/supabase-js` | 2.99.3 | 0 | 32 | 70 | 0 |
@@ -84,7 +67,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `resend` | 6.9.4 | 0 | 0 | 1 | 0 |
 | `date-fns` | 4.3.0 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 4.2.2 | 0 | 0 | 0 | 0 |
-| **Total** | | **8** | **4,860** | **4,059** | **6,785** |
+| **Total** | | **0** | **4,861** | **4,066** | **6,785** |
 
 <details>
 <summary>Results by rule (81 rules)</summary>
@@ -134,7 +117,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`NEXT-WORKSPACE-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/05-config/01-next-config-js/transpilePackages.mdx#L29) | 0 | 0 | 1 | 0 |
 | [`PG-001`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L673-L675) | 0 | 390 | 232 | 0 |
 | [`PG-004`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 371 | 251 | 0 |
-| [`PG-006`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 8 | 371 | 243 | 0 |
+| [`PG-006`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 372 | 250 | 0 |
 | [`PG-008`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/query.js#L152-L155) | 0 | 0 | 251 | 371 |
 | [`PG-009`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 508 | 0 | 114 |
 | [`PG-010`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/query.js#L160-L162) | 0 | 371 | 251 | 0 |
@@ -190,7 +173,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/developerpvg-dev/Pure-vedic-gems.git

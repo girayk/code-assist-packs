@@ -1,26 +1,26 @@
 # KevinBonnoron/sirene
 
-The scan reported no problems. 40 of the 505 checks stayed open.
+The scan reported no problems. 40 of the 504 checks stayed open.
 
 | | |
 |---|---|
 | Project | [KevinBonnoron/sirene](https://github.com/KevinBonnoron/sirene), "Self-hosted multi-backend text-to-speech platform with voice cloning and a modern web UI" |
 | Commit | [`385f5d4`](https://github.com/KevinBonnoron/sirene/tree/385f5d4ebc206fadaa71448c9dae68b0d6ed6172) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 229 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 505 checks. A check is one rule applied to one place in the code.
+Code Assist made 504 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
 | Passed | 364 | The code follows the rule |
 | Open | 40 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 101 | The rule does not concern this place or the installed version |
-| **Total** | **505** | |
+| Not applicable | 100 | The rule does not concern this place or the installed version |
+| **Total** | **504** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 40 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 33 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 7 | It is added in a way that the source does not show completely. |
 | **Total** | **40** | |
 
 <details>
@@ -42,7 +43,7 @@ The following table groups the open checks by the reason that Code Assist record
 |---:|---|---|---|
 | 1 | `REACT-013` | [apps/client/src/hooks/use-jobs.ts:80](https://github.com/KevinBonnoron/sirene/blob/385f5d4ebc206fadaa71448c9dae68b0d6ed6172/apps/client/src/hooks/use-jobs.ts#L80) | Unresolved argument of react#useSyncExternalStore |
 | 2 | `REACT-014` | [apps/client/src/hooks/use-jobs.ts:80](https://github.com/KevinBonnoron/sirene/blob/385f5d4ebc206fadaa71448c9dae68b0d6ed6172/apps/client/src/hooks/use-jobs.ts#L80) | Unresolved argument of react#useSyncExternalStore |
-| 3 | `REACT-DOM-001` | [apps/client/src/main.tsx:29](https://github.com/KevinBonnoron/sirene/blob/385f5d4ebc206fadaa71448c9dae68b0d6ed6172/apps/client/src/main.tsx#L29) | Unresolved argument of react-dom/client#default.createRoot |
+| 3 | `REACT-DOM-001` | [apps/client/src/main.tsx:29](https://github.com/KevinBonnoron/sirene/blob/385f5d4ebc206fadaa71448c9dae68b0d6ed6172/apps/client/src/main.tsx#L29) | A condition decides whether react-dom/client#default.createRoot runs |
 | 4 | `TQ-FORM-006` | [apps/client/src/lib/form.ts:28](https://github.com/KevinBonnoron/sirene/blob/385f5d4ebc206fadaa71448c9dae68b0d6ed6172/apps/client/src/lib/form.ts#L28) | Cannot verify @tanstack/react-form#createFormHook fieldContext, formContext, fieldComponents, formComponents |
 | 5 | `TQ-QUERY-001` | [apps/client/src/hooks/use-setup-status.ts:28](https://github.com/KevinBonnoron/sirene/blob/385f5d4ebc206fadaa71448c9dae68b0d6ed6172/apps/client/src/hooks/use-setup-status.ts#L28) | Unresolved argument of @tanstack/react-query#useQuery |
 | 6 | `TQ-QUERY-001` | [apps/client/src/providers/auth-provider.tsx:82](https://github.com/KevinBonnoron/sirene/blob/385f5d4ebc206fadaa71448c9dae68b0d6ed6172/apps/client/src/providers/auth-provider.tsx#L82) | Unresolved argument of @tanstack/react-query#useQuery |
@@ -74,12 +75,12 @@ The following table groups the open checks by the reason that Code Assist record
 | 32 | `TQ-QUERY-019` | [apps/client/src/providers/auth-provider.tsx:82](https://github.com/KevinBonnoron/sirene/blob/385f5d4ebc206fadaa71448c9dae68b0d6ed6172/apps/client/src/providers/auth-provider.tsx#L82) | Cannot verify @tanstack/react-query#useQuery isDataEqual |
 | 33 | `TQ-ROUTER-004` | [apps/client/src/main.tsx:14](https://github.com/KevinBonnoron/sirene/blob/385f5d4ebc206fadaa71448c9dae68b0d6ed6172/apps/client/src/main.tsx#L14) | Cannot verify @tanstack/react-router#createRouter routeTree |
 | 34 | `TQ-ROUTER-005` | [apps/client/src/main.tsx:32](https://github.com/KevinBonnoron/sirene/blob/385f5d4ebc206fadaa71448c9dae68b0d6ed6172/apps/client/src/main.tsx#L32) | Cannot verify @tanstack/react-router#RouterProvider router |
-| 35 | `TQ-ROUTER-008` | [apps/client/src/routes/\_app.tsx:13](https://github.com/KevinBonnoron/sirene/blob/385f5d4ebc206fadaa71448c9dae68b0d6ed6172/apps/client/src/routes/_app.tsx#L13) | Unresolved argument of @tanstack/react-router#redirect |
-| 36 | `TQ-ROUTER-008` | [apps/client/src/routes/\_app.tsx:17](https://github.com/KevinBonnoron/sirene/blob/385f5d4ebc206fadaa71448c9dae68b0d6ed6172/apps/client/src/routes/_app.tsx#L17) | Unresolved argument of @tanstack/react-router#redirect |
-| 37 | `TQ-ROUTER-008` | [apps/client/src/routes/\_app/admin.tsx:8](https://github.com/KevinBonnoron/sirene/blob/385f5d4ebc206fadaa71448c9dae68b0d6ed6172/apps/client/src/routes/_app/admin.tsx#L8) | Unresolved argument of @tanstack/react-router#redirect |
-| 38 | `TQ-ROUTER-008` | [apps/client/src/routes/\_auth.tsx:12](https://github.com/KevinBonnoron/sirene/blob/385f5d4ebc206fadaa71448c9dae68b0d6ed6172/apps/client/src/routes/_auth.tsx#L12) | Unresolved argument of @tanstack/react-router#redirect |
-| 39 | `TQ-ROUTER-008` | [apps/client/src/routes/\_auth.tsx:16](https://github.com/KevinBonnoron/sirene/blob/385f5d4ebc206fadaa71448c9dae68b0d6ed6172/apps/client/src/routes/_auth.tsx#L16) | Unresolved argument of @tanstack/react-router#redirect |
-| 40 | `TQ-ROUTER-008` | [apps/client/src/routes/setup.tsx:10](https://github.com/KevinBonnoron/sirene/blob/385f5d4ebc206fadaa71448c9dae68b0d6ed6172/apps/client/src/routes/setup.tsx#L10) | Unresolved argument of @tanstack/react-router#redirect |
+| 35 | `TQ-ROUTER-008` | [apps/client/src/routes/\_app.tsx:13](https://github.com/KevinBonnoron/sirene/blob/385f5d4ebc206fadaa71448c9dae68b0d6ed6172/apps/client/src/routes/_app.tsx#L13) | A condition decides whether @tanstack/react-router#redirect runs |
+| 36 | `TQ-ROUTER-008` | [apps/client/src/routes/\_app.tsx:17](https://github.com/KevinBonnoron/sirene/blob/385f5d4ebc206fadaa71448c9dae68b0d6ed6172/apps/client/src/routes/_app.tsx#L17) | A condition decides whether @tanstack/react-router#redirect runs |
+| 37 | `TQ-ROUTER-008` | [apps/client/src/routes/\_app/admin.tsx:8](https://github.com/KevinBonnoron/sirene/blob/385f5d4ebc206fadaa71448c9dae68b0d6ed6172/apps/client/src/routes/_app/admin.tsx#L8) | A condition decides whether @tanstack/react-router#redirect runs |
+| 38 | `TQ-ROUTER-008` | [apps/client/src/routes/\_auth.tsx:12](https://github.com/KevinBonnoron/sirene/blob/385f5d4ebc206fadaa71448c9dae68b0d6ed6172/apps/client/src/routes/_auth.tsx#L12) | A condition decides whether @tanstack/react-router#redirect runs |
+| 39 | `TQ-ROUTER-008` | [apps/client/src/routes/\_auth.tsx:16](https://github.com/KevinBonnoron/sirene/blob/385f5d4ebc206fadaa71448c9dae68b0d6ed6172/apps/client/src/routes/_auth.tsx#L16) | A condition decides whether @tanstack/react-router#redirect runs |
+| 40 | `TQ-ROUTER-008` | [apps/client/src/routes/setup.tsx:10](https://github.com/KevinBonnoron/sirene/blob/385f5d4ebc206fadaa71448c9dae68b0d6ed6172/apps/client/src/routes/setup.tsx#L10) | A condition decides whether @tanstack/react-router#redirect runs |
 
 </details>
 
@@ -96,19 +97,18 @@ The following table lists the libraries in this project that have a rule pack.
 | `zod` | 4.6.5 | 0 | 8 | 0 | 0 |
 | `@vitejs/plugin-react` | 4.7.0 | 0 | 0 | 0 | 6 |
 | `@tanstack/react-form` | 1.33.5 | 0 | 2 | 1 | 0 |
-| `i18next` | 25.10.10 | 0 | 0 | 0 | 2 |
+| `i18next` | 25.10.10 | 0 | 0 | 0 | 1 |
 | `react-dom` | 19.3.0 | 0 | 0 | 1 | 0 |
 | `tailwindcss` | 4.3.3 | 0 | 0 | 0 | 0 |
 | `vite` | 6.4.3 | 0 | 0 | 0 | 0 |
-| **Total** | | **0** | **364** | **40** | **101** |
+| **Total** | | **0** | **364** | **40** | **100** |
 
 <details>
-<summary>Results by rule (43 rules)</summary>
+<summary>Results by rule (42 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
 | [`I18NEXT-001`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L369-L371) | 0 | 0 | 0 | 1 |
-| [`I18NEXT-008`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L520-L534) | 0 | 0 | 0 | 1 |
 | [`REACT-005`](https://github.com/reactjs/react.dev/blob/3d9862bce9612a3aefb110d6e1f623e907e8bce2/src/content/reference/react/useContext.md#L35-L41) | 0 | 4 | 0 | 0 |
 | [`REACT-011`](https://github.com/reactjs/react.dev/blob/3d9862bce9612a3aefb110d6e1f623e907e8bce2/src/content/reference/react/useReducer.md#L39-L43) | 0 | 6 | 0 | 0 |
 | [`REACT-013`](https://github.com/reactjs/react.dev/blob/3d9862bce9612a3aefb110d6e1f623e907e8bce2/src/content/reference/react/useSyncExternalStore.md#L35-L48) | 0 | 1 | 1 | 0 |
@@ -168,7 +168,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/KevinBonnoron/sirene.git

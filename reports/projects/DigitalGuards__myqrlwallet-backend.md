@@ -6,8 +6,8 @@ The scan reported no problems. 10 of the 46 checks stayed open.
 |---|---|
 | Project | [DigitalGuards/myqrlwallet-backend](https://github.com/DigitalGuards/myqrlwallet-backend), "Backend service for QRL Web Wallet" |
 | Commit | [`c65f5fe`](https://github.com/DigitalGuards/myqrlwallet-backend/tree/c65f5fec11cb84adbb9fb4661b9da3e4e0726ded) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 53 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 10 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 7 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 3 | It is added in a way that the source does not show completely. |
 | **Total** | **10** | |
 
 <details>
@@ -46,9 +47,9 @@ The following table groups the open checks by the reason that Code Assist record
 | 4 | `EXPRESS-022` | [src/app.ts:22](https://github.com/DigitalGuards/myqrlwallet-backend/blob/c65f5fec11cb84adbb9fb4661b9da3e4e0726ded/src/app.ts#L22) | Unresolved argument of express#default |
 | 5 | `EXPRESS-022` | [src/routes/app.routes.ts:32](https://github.com/DigitalGuards/myqrlwallet-backend/blob/c65f5fec11cb84adbb9fb4661b9da3e4e0726ded/src/routes/app.routes.ts#L32) | Unresolved argument of express#default.Router |
 | 6 | `PINO-007` | [src/utils/logger.ts:8](https://github.com/DigitalGuards/myqrlwallet-backend/blob/c65f5fec11cb84adbb9fb4661b9da3e4e0726ded/src/utils/logger.ts#L8) | Cannot verify pino#pino transport.targets |
-| 7 | `SOCKETIO-002` | [src/relay/relayServer.ts:500](https://github.com/DigitalGuards/myqrlwallet-backend/blob/c65f5fec11cb84adbb9fb4661b9da3e4e0726ded/src/relay/relayServer.ts#L500) | Unresolved argument of socket.io#Server |
-| 8 | `SOCKETIO-002` | [src/relay/relayServer.ts:723](https://github.com/DigitalGuards/myqrlwallet-backend/blob/c65f5fec11cb84adbb9fb4661b9da3e4e0726ded/src/relay/relayServer.ts#L723) | Unresolved argument of socket.io#Server |
-| 9 | `SOCKETIO-002` | [src/relay/relayServer.ts:819](https://github.com/DigitalGuards/myqrlwallet-backend/blob/c65f5fec11cb84adbb9fb4661b9da3e4e0726ded/src/relay/relayServer.ts#L819) | Unresolved argument of socket.io#Server |
+| 7 | `SOCKETIO-002` | [src/relay/relayServer.ts:500](https://github.com/DigitalGuards/myqrlwallet-backend/blob/c65f5fec11cb84adbb9fb4661b9da3e4e0726ded/src/relay/relayServer.ts#L500) | A condition decides whether socket.io#Server runs |
+| 8 | `SOCKETIO-002` | [src/relay/relayServer.ts:723](https://github.com/DigitalGuards/myqrlwallet-backend/blob/c65f5fec11cb84adbb9fb4661b9da3e4e0726ded/src/relay/relayServer.ts#L723) | A condition decides whether socket.io#Server runs |
+| 9 | `SOCKETIO-002` | [src/relay/relayServer.ts:819](https://github.com/DigitalGuards/myqrlwallet-backend/blob/c65f5fec11cb84adbb9fb4661b9da3e4e0726ded/src/relay/relayServer.ts#L819) | A condition decides whether socket.io#Server runs |
 | 10 | `SOCKETIO-004` | [src/relay/relayServer.ts:119](https://github.com/DigitalGuards/myqrlwallet-backend/blob/c65f5fec11cb84adbb9fb4661b9da3e4e0726ded/src/relay/relayServer.ts#L119) | Unresolved argument of socket.io#Server |
 
 </details>
@@ -112,7 +113,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/DigitalGuards/myqrlwallet-backend.git

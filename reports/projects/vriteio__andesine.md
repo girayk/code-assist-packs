@@ -6,8 +6,8 @@ The scan reported no problems. 61 of the 2,564 checks stayed open.
 |---|---|
 | Project | [vriteio/andesine](https://github.com/vriteio/andesine) |
 | Commit | [`3f852a1`](https://github.com/vriteio/andesine/tree/3f852a18b1d46380d2f12dda4153dabf5b5e2de5) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 1,972 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 61 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 41 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 20 | It is added in a way that the source does not show completely. |
 | **Total** | **61** | |
 
 <details>
@@ -62,16 +63,16 @@ The following table groups the open checks by the reason that Code Assist record
 | 20 | `BULLMQ-016` | [apps/backend/src/lib/queue/schema-migrations.ts:43](https://github.com/vriteio/andesine/blob/3f852a18b1d46380d2f12dda4153dabf5b5e2de5/apps/backend/src/lib/queue/schema-migrations.ts#L43) | Cannot verify bullmq#Queue continueParentOnFailure, ignoreDependencyOnFailure |
 | 21 | `BULLMQ-017` | [apps/backend/src/lib/queue/schema-migrations.ts:43](https://github.com/vriteio/andesine/blob/3f852a18b1d46380d2f12dda4153dabf5b5e2de5/apps/backend/src/lib/queue/schema-migrations.ts#L43) | Cannot verify bullmq#Queue ignoreDependencyOnFailure |
 | 22 | `DATEFNS-008` | [apps/web/src/pages/workspace/settings/billing/usage-section/index.tsx:77](https://github.com/vriteio/andesine/blob/3f852a18b1d46380d2f12dda4153dabf5b5e2de5/apps/web/src/pages/workspace/settings/billing/usage-section/index.tsx#L77) | Unresolved argument of date-fns#format |
-| 23 | `DATEFNS-008` | [apps/web/src/pages/workspace/version-history/groups.ts:31](https://github.com/vriteio/andesine/blob/3f852a18b1d46380d2f12dda4153dabf5b5e2de5/apps/web/src/pages/workspace/version-history/groups.ts#L31) | Unresolved argument of date-fns#format |
-| 24 | `DATEFNS-008` | [apps/web/src/pages/workspace/version-history/groups.ts:31](https://github.com/vriteio/andesine/blob/3f852a18b1d46380d2f12dda4153dabf5b5e2de5/apps/web/src/pages/workspace/version-history/groups.ts#L31) | Unresolved argument of date-fns#format |
-| 25 | `DATEFNS-008` | [apps/web/src/pages/workspace/version-history/groups.ts:38](https://github.com/vriteio/andesine/blob/3f852a18b1d46380d2f12dda4153dabf5b5e2de5/apps/web/src/pages/workspace/version-history/groups.ts#L38) | Unresolved argument of date-fns#format |
-| 26 | `DATEFNS-008` | [apps/web/src/pages/workspace/version-history/groups.ts:47](https://github.com/vriteio/andesine/blob/3f852a18b1d46380d2f12dda4153dabf5b5e2de5/apps/web/src/pages/workspace/version-history/groups.ts#L47) | Unresolved argument of date-fns#format |
-| 27 | `DATEFNS-008` | [apps/web/src/pages/workspace/version-history/groups.ts:47](https://github.com/vriteio/andesine/blob/3f852a18b1d46380d2f12dda4153dabf5b5e2de5/apps/web/src/pages/workspace/version-history/groups.ts#L47) | Unresolved argument of date-fns#format |
-| 28 | `DATEFNS-009` | [packages/private/components/src/primitives/date-picker.tsx:33](https://github.com/vriteio/andesine/blob/3f852a18b1d46380d2f12dda4153dabf5b5e2de5/packages/private/components/src/primitives/date-picker.tsx#L33) | Unresolved argument of date-fns#parseISO |
+| 23 | `DATEFNS-008` | [apps/web/src/pages/workspace/version-history/groups.ts:31](https://github.com/vriteio/andesine/blob/3f852a18b1d46380d2f12dda4153dabf5b5e2de5/apps/web/src/pages/workspace/version-history/groups.ts#L31) | A condition decides whether date-fns#format runs |
+| 24 | `DATEFNS-008` | [apps/web/src/pages/workspace/version-history/groups.ts:31](https://github.com/vriteio/andesine/blob/3f852a18b1d46380d2f12dda4153dabf5b5e2de5/apps/web/src/pages/workspace/version-history/groups.ts#L31) | A condition decides whether date-fns#format runs |
+| 25 | `DATEFNS-008` | [apps/web/src/pages/workspace/version-history/groups.ts:38](https://github.com/vriteio/andesine/blob/3f852a18b1d46380d2f12dda4153dabf5b5e2de5/apps/web/src/pages/workspace/version-history/groups.ts#L38) | A condition decides whether date-fns#format runs |
+| 26 | `DATEFNS-008` | [apps/web/src/pages/workspace/version-history/groups.ts:47](https://github.com/vriteio/andesine/blob/3f852a18b1d46380d2f12dda4153dabf5b5e2de5/apps/web/src/pages/workspace/version-history/groups.ts#L47) | A condition decides whether date-fns#format runs |
+| 27 | `DATEFNS-008` | [apps/web/src/pages/workspace/version-history/groups.ts:47](https://github.com/vriteio/andesine/blob/3f852a18b1d46380d2f12dda4153dabf5b5e2de5/apps/web/src/pages/workspace/version-history/groups.ts#L47) | A condition decides whether date-fns#format runs |
+| 28 | `DATEFNS-009` | [packages/private/components/src/primitives/date-picker.tsx:33](https://github.com/vriteio/andesine/blob/3f852a18b1d46380d2f12dda4153dabf5b5e2de5/packages/private/components/src/primitives/date-picker.tsx#L33) | A condition decides whether date-fns#parseISO runs |
 | 29 | `DRIZZLE-005` | [apps/backend/src/lib/grants/index.ts:65](https://github.com/vriteio/andesine/blob/3f852a18b1d46380d2f12dda4153dabf5b5e2de5/apps/backend/src/lib/grants/index.ts#L65) | Unresolved argument of drizzle-orm#sql.join |
-| 30 | `DRIZZLE-005` | [apps/backend/src/lib/policy/schema-migration.ts:58](https://github.com/vriteio/andesine/blob/3f852a18b1d46380d2f12dda4153dabf5b5e2de5/apps/backend/src/lib/policy/schema-migration.ts#L58) | Unresolved argument of drizzle-orm#sql.join |
+| 30 | `DRIZZLE-005` | [apps/backend/src/lib/policy/schema-migration.ts:58](https://github.com/vriteio/andesine/blob/3f852a18b1d46380d2f12dda4153dabf5b5e2de5/apps/backend/src/lib/policy/schema-migration.ts#L58) | A condition decides whether drizzle-orm#sql.join runs |
 | 31 | `DRIZZLE-005` | [apps/backend/src/lib/publishing/revert-structure.ts:133](https://github.com/vriteio/andesine/blob/3f852a18b1d46380d2f12dda4153dabf5b5e2de5/apps/backend/src/lib/publishing/revert-structure.ts#L133) | Unresolved argument of drizzle-orm#sql.join |
-| 32 | `DRIZZLE-005` | [apps/backend/src/lib/versioning/property-filters.ts:26](https://github.com/vriteio/andesine/blob/3f852a18b1d46380d2f12dda4153dabf5b5e2de5/apps/backend/src/lib/versioning/property-filters.ts#L26) | Unresolved argument of drizzle-orm#sql.join |
+| 32 | `DRIZZLE-005` | [apps/backend/src/lib/versioning/property-filters.ts:26](https://github.com/vriteio/andesine/blob/3f852a18b1d46380d2f12dda4153dabf5b5e2de5/apps/backend/src/lib/versioning/property-filters.ts#L26) | A condition decides whether drizzle-orm#sql.join runs |
 | 33 | `DRIZZLE-005` | [apps/backend/src/services/collections/delete.ts:51](https://github.com/vriteio/andesine/blob/3f852a18b1d46380d2f12dda4153dabf5b5e2de5/apps/backend/src/services/collections/delete.ts#L51) | Unresolved argument of drizzle-orm#sql.join |
 | 34 | `FASTIFY-014` | [apps/backend/src/index.ts:136](https://github.com/vriteio/andesine/blob/3f852a18b1d46380d2f12dda4153dabf5b5e2de5/apps/backend/src/index.ts#L136) | Cannot verify fastify#default handlerTimeout |
 | 35 | `FASTIFY-016` | [apps/backend/src/index.ts:136](https://github.com/vriteio/andesine/blob/3f852a18b1d46380d2f12dda4153dabf5b5e2de5/apps/backend/src/index.ts#L136) | Cannot verify fastify#default bodyLimit |
@@ -79,17 +80,17 @@ The following table groups the open checks by the reason that Code Assist record
 | 37 | `JOSE-002` | [apps/backend/src/lib/extensions/tokens.ts:47](https://github.com/vriteio/andesine/blob/3f852a18b1d46380d2f12dda4153dabf5b5e2de5/apps/backend/src/lib/extensions/tokens.ts#L47) | Unresolved argument of jose#importJWK |
 | 38 | `JOSE-005` | [apps/backend/src/lib/extensions/tokens.ts:30](https://github.com/vriteio/andesine/blob/3f852a18b1d46380d2f12dda4153dabf5b5e2de5/apps/backend/src/lib/extensions/tokens.ts#L30) | Unresolved argument of jose#decodeJwt |
 | 39 | `JOSE-010` | [apps/backend/src/lib/extensions/tokens.ts:47](https://github.com/vriteio/andesine/blob/3f852a18b1d46380d2f12dda4153dabf5b5e2de5/apps/backend/src/lib/extensions/tokens.ts#L47) | Cannot verify jose#importJWK alg |
-| 40 | `NODEMAILER-002` | [apps/backend/src/lib/adapters/email/sender.ts:68](https://github.com/vriteio/andesine/blob/3f852a18b1d46380d2f12dda4153dabf5b5e2de5/apps/backend/src/lib/adapters/email/sender.ts#L68) | Unresolved argument of nodemailer#createTransport |
-| 41 | `NODEMAILER-003` | [apps/backend/src/lib/adapters/email/sender.ts:68](https://github.com/vriteio/andesine/blob/3f852a18b1d46380d2f12dda4153dabf5b5e2de5/apps/backend/src/lib/adapters/email/sender.ts#L68) | Cannot verify nodemailer#createTransport SES.ses |
-| 42 | `NODEMAILER-004` | [apps/backend/src/lib/adapters/email/sender.ts:68](https://github.com/vriteio/andesine/blob/3f852a18b1d46380d2f12dda4153dabf5b5e2de5/apps/backend/src/lib/adapters/email/sender.ts#L68) | Cannot verify nodemailer#createTransport SES.sesClient |
-| 43 | `NODEMAILER-007` | [apps/backend/src/lib/adapters/email/sender.ts:68](https://github.com/vriteio/andesine/blob/3f852a18b1d46380d2f12dda4153dabf5b5e2de5/apps/backend/src/lib/adapters/email/sender.ts#L68) | Cannot verify nodemailer#createTransport pool |
-| 44 | `NODEMAILER-008` | [apps/backend/src/lib/adapters/email/sender.ts:68](https://github.com/vriteio/andesine/blob/3f852a18b1d46380d2f12dda4153dabf5b5e2de5/apps/backend/src/lib/adapters/email/sender.ts#L68) | Cannot verify nodemailer#createTransport sendmail, streamTransport, jsonTransport, SES |
-| 45 | `NODEMAILER-009` | [apps/backend/src/lib/adapters/email/sender.ts:68](https://github.com/vriteio/andesine/blob/3f852a18b1d46380d2f12dda4153dabf5b5e2de5/apps/backend/src/lib/adapters/email/sender.ts#L68) | Cannot verify nodemailer#createTransport secure |
-| 46 | `NODEMAILER-010` | [apps/backend/src/lib/adapters/email/sender.ts:68](https://github.com/vriteio/andesine/blob/3f852a18b1d46380d2f12dda4153dabf5b5e2de5/apps/backend/src/lib/adapters/email/sender.ts#L68) | Cannot verify nodemailer#createTransport tls |
-| 47 | `NODEMAILER-011` | [apps/backend/src/lib/adapters/email/sender.ts:85](https://github.com/vriteio/andesine/blob/3f852a18b1d46380d2f12dda4153dabf5b5e2de5/apps/backend/src/lib/adapters/email/sender.ts#L85) | Cannot verify nodemailer#createTransport otp.code, otp.origin |
+| 40 | `NODEMAILER-002` | [apps/backend/src/lib/adapters/email/sender.ts:68](https://github.com/vriteio/andesine/blob/3f852a18b1d46380d2f12dda4153dabf5b5e2de5/apps/backend/src/lib/adapters/email/sender.ts#L68) | A condition decides whether nodemailer#createTransport runs |
+| 41 | `NODEMAILER-003` | [apps/backend/src/lib/adapters/email/sender.ts:68](https://github.com/vriteio/andesine/blob/3f852a18b1d46380d2f12dda4153dabf5b5e2de5/apps/backend/src/lib/adapters/email/sender.ts#L68) | A condition decides whether nodemailer#createTransport runs |
+| 42 | `NODEMAILER-004` | [apps/backend/src/lib/adapters/email/sender.ts:68](https://github.com/vriteio/andesine/blob/3f852a18b1d46380d2f12dda4153dabf5b5e2de5/apps/backend/src/lib/adapters/email/sender.ts#L68) | A condition decides whether nodemailer#createTransport runs |
+| 43 | `NODEMAILER-007` | [apps/backend/src/lib/adapters/email/sender.ts:68](https://github.com/vriteio/andesine/blob/3f852a18b1d46380d2f12dda4153dabf5b5e2de5/apps/backend/src/lib/adapters/email/sender.ts#L68) | A condition decides whether nodemailer#createTransport runs |
+| 44 | `NODEMAILER-008` | [apps/backend/src/lib/adapters/email/sender.ts:68](https://github.com/vriteio/andesine/blob/3f852a18b1d46380d2f12dda4153dabf5b5e2de5/apps/backend/src/lib/adapters/email/sender.ts#L68) | A condition decides whether nodemailer#createTransport runs |
+| 45 | `NODEMAILER-009` | [apps/backend/src/lib/adapters/email/sender.ts:68](https://github.com/vriteio/andesine/blob/3f852a18b1d46380d2f12dda4153dabf5b5e2de5/apps/backend/src/lib/adapters/email/sender.ts#L68) | A condition decides whether nodemailer#createTransport runs |
+| 46 | `NODEMAILER-010` | [apps/backend/src/lib/adapters/email/sender.ts:68](https://github.com/vriteio/andesine/blob/3f852a18b1d46380d2f12dda4153dabf5b5e2de5/apps/backend/src/lib/adapters/email/sender.ts#L68) | A condition decides whether nodemailer#createTransport runs |
+| 47 | `NODEMAILER-011` | [apps/backend/src/lib/adapters/email/sender.ts:85](https://github.com/vriteio/andesine/blob/3f852a18b1d46380d2f12dda4153dabf5b5e2de5/apps/backend/src/lib/adapters/email/sender.ts#L85) | A condition decides whether nodemailer#createTransport runs |
 | 48 | `OPENAPI-FETCH-007` | [packages/public/sdk/src/client.ts:121](https://github.com/vriteio/andesine/blob/3f852a18b1d46380d2f12dda4153dabf5b5e2de5/packages/public/sdk/src/client.ts#L121) | Cannot verify openapi-fetch#default querySerializer |
-| 49 | `RESEND-004` | [apps/backend/src/lib/adapters/email/sender.ts:26](https://github.com/vriteio/andesine/blob/3f852a18b1d46380d2f12dda4153dabf5b5e2de5/apps/backend/src/lib/adapters/email/sender.ts#L26) | Unresolved argument of resend#Resend |
-| 50 | `RESEND-005` | [apps/backend/src/lib/adapters/email/sender.ts:34](https://github.com/vriteio/andesine/blob/3f852a18b1d46380d2f12dda4153dabf5b5e2de5/apps/backend/src/lib/adapters/email/sender.ts#L34) | Cannot verify resend#Resend idempotencyKey |
+| 49 | `RESEND-004` | [apps/backend/src/lib/adapters/email/sender.ts:26](https://github.com/vriteio/andesine/blob/3f852a18b1d46380d2f12dda4153dabf5b5e2de5/apps/backend/src/lib/adapters/email/sender.ts#L26) | A condition decides whether resend#Resend runs |
+| 50 | `RESEND-005` | [apps/backend/src/lib/adapters/email/sender.ts:34](https://github.com/vriteio/andesine/blob/3f852a18b1d46380d2f12dda4153dabf5b5e2de5/apps/backend/src/lib/adapters/email/sender.ts#L34) | A condition decides whether resend#Resend runs |
 | 51 | `ZOD-023` | [apps/backend/src/lib/billing/config-schema.ts:12](https://github.com/vriteio/andesine/blob/3f852a18b1d46380d2f12dda4153dabf5b5e2de5/apps/backend/src/lib/billing/config-schema.ts#L12) | Unresolved argument of zod#preprocess |
 | 52 | `ZOD-023` | [apps/backend/src/lib/billing/config-schema.ts:15](https://github.com/vriteio/andesine/blob/3f852a18b1d46380d2f12dda4153dabf5b5e2de5/apps/backend/src/lib/billing/config-schema.ts#L15) | Unresolved argument of zod#preprocess |
 | 53 | `ZOD-023` | [apps/backend/src/lib/billing/config-schema.ts:18](https://github.com/vriteio/andesine/blob/3f852a18b1d46380d2f12dda4153dabf5b5e2de5/apps/backend/src/lib/billing/config-schema.ts#L18) | Unresolved argument of zod#preprocess |
@@ -99,8 +100,8 @@ The following table groups the open checks by the reason that Code Assist record
 | 57 | `ZOD-027` | [packages/private/contracts/src/api/entries.ts:319](https://github.com/vriteio/andesine/blob/3f852a18b1d46380d2f12dda4153dabf5b5e2de5/packages/private/contracts/src/api/entries.ts#L319) | Unresolved argument of zod#object |
 | 58 | `ZOD-027` | [packages/private/contracts/src/api/schemas.ts:84](https://github.com/vriteio/andesine/blob/3f852a18b1d46380d2f12dda4153dabf5b5e2de5/packages/private/contracts/src/api/schemas.ts#L84) | Unresolved argument of zod#object |
 | 59 | `ZOD-027` | [packages/private/contracts/src/extensions/registry.ts:80](https://github.com/vriteio/andesine/blob/3f852a18b1d46380d2f12dda4153dabf5b5e2de5/packages/private/contracts/src/extensions/registry.ts#L80) | Unresolved argument of zod#object |
-| 60 | `ZOD-029` | [packages/private/contracts/src/extensions/configuration.ts:144](https://github.com/vriteio/andesine/blob/3f852a18b1d46380d2f12dda4153dabf5b5e2de5/packages/private/contracts/src/extensions/configuration.ts#L144) | Unresolved argument of zod#enum |
-| 61 | `ZOD-031` | [packages/private/contracts/src/extensions/configuration.ts:134](https://github.com/vriteio/andesine/blob/3f852a18b1d46380d2f12dda4153dabf5b5e2de5/packages/private/contracts/src/extensions/configuration.ts#L134) | Unresolved argument of zod#array |
+| 60 | `ZOD-029` | [packages/private/contracts/src/extensions/configuration.ts:144](https://github.com/vriteio/andesine/blob/3f852a18b1d46380d2f12dda4153dabf5b5e2de5/packages/private/contracts/src/extensions/configuration.ts#L144) | A condition decides whether zod#enum runs |
+| 61 | `ZOD-031` | [packages/private/contracts/src/extensions/configuration.ts:134](https://github.com/vriteio/andesine/blob/3f852a18b1d46380d2f12dda4153dabf5b5e2de5/packages/private/contracts/src/extensions/configuration.ts#L134) | A condition decides whether zod#array runs |
 
 </details>
 
@@ -250,7 +251,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/vriteio/andesine.git

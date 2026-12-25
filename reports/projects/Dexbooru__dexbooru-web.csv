@@ -60,13 +60,13 @@ nodemailer,NODEMAILER-011,Open,src/lib/server/helpers/email.ts,62,"Cannot verify
 @prisma/client,PRISMA-003,Passed,scripts/dbSeed.ts,27,
 @prisma/client,PRISMA-003,Open,scripts/syncApplicationConfiguration.ts,91,Unresolved argument of @prisma/client#PrismaClient
 @prisma/client,PRISMA-003,Passed,scripts/syncApplicationConfiguration.ts,126,
-@prisma/client,PRISMA-003,Open,scripts/syncApplicationConfiguration.ts,155,Unresolved argument of @prisma/client#PrismaClient
+@prisma/client,PRISMA-003,Open,scripts/syncApplicationConfiguration.ts,155,A condition decides whether @prisma/client#PrismaClient runs
 @prisma/client,PRISMA-006,Passed,package.json,1,
 @prisma/client,PRISMA-007,Passed,scripts/syncApplicationConfiguration.ts,130,
 @prisma/client,PRISMA-008,Passed,scripts/dbSeed.ts,27,
 @prisma/client,PRISMA-008,Open,scripts/syncApplicationConfiguration.ts,91,Unresolved argument of @prisma/client#PrismaClient
 @prisma/client,PRISMA-008,Passed,scripts/syncApplicationConfiguration.ts,126,
-@prisma/client,PRISMA-008,Open,scripts/syncApplicationConfiguration.ts,155,Unresolved argument of @prisma/client#PrismaClient
+@prisma/client,PRISMA-008,Open,scripts/syncApplicationConfiguration.ts,155,A condition decides whether @prisma/client#PrismaClient runs
 @prisma/client,PRISMA-011,Passed,e2e/steps/changelog.steps.ts,15,
 @prisma/client,PRISMA-011,Passed,scripts/dataMigrations/db.ts,8,
 @prisma/client,PRISMA-011,Passed,scripts/dbSeed.ts,25,
@@ -112,36 +112,36 @@ svelte,SVELTE-001,Passed,package.json,1,
 @sveltejs/kit,SVELTEKIT-002,Passed,src/lib/server/controllers/general/loadSimilaritySearchPage.ts,15,
 @sveltejs/kit,SVELTEKIT-002,Open,src/lib/server/helpers/controllers.ts,230,Unresolved argument of @sveltejs/kit#error
 @sveltejs/kit,SVELTEKIT-002,Passed,src/routes/api/comments/find/user/[authorId]/+server.ts,12,
-@sveltejs/kit,SVELTEKIT-002,Open,src/routes/api/comments/find/user/[authorId]/+server.ts,21,Unresolved argument of @sveltejs/kit#error
-@sveltejs/kit,SVELTEKIT-002,Open,src/routes/api/comments/find/user/[authorId]/+server.ts,32,Unresolved argument of @sveltejs/kit#error
-@sveltejs/kit,SVELTEKIT-003,Open,src/lib/server/controllers/oauth/helpers.ts,45,Unresolved argument of @sveltejs/kit#redirect
+@sveltejs/kit,SVELTEKIT-002,Open,src/routes/api/comments/find/user/[authorId]/+server.ts,21,A condition decides whether @sveltejs/kit#error runs
+@sveltejs/kit,SVELTEKIT-002,Open,src/routes/api/comments/find/user/[authorId]/+server.ts,32,A condition decides whether @sveltejs/kit#error runs
+@sveltejs/kit,SVELTEKIT-003,Open,src/lib/server/controllers/oauth/helpers.ts,45,A condition decides whether @sveltejs/kit#redirect runs
 @sveltejs/kit,SVELTEKIT-003,Passed,src/lib/server/controllers/oauth/helpers.ts,48,
-@sveltejs/kit,SVELTEKIT-003,Open,src/lib/server/controllers/posts/getPosts.ts,47,Unresolved argument of @sveltejs/kit#redirect
-@sveltejs/kit,SVELTEKIT-003,Open,src/lib/server/controllers/strategies/authorCollections.ts,148,Unresolved argument of @sveltejs/kit#redirect
+@sveltejs/kit,SVELTEKIT-003,Open,src/lib/server/controllers/posts/getPosts.ts,47,A condition decides whether @sveltejs/kit#redirect runs
+@sveltejs/kit,SVELTEKIT-003,Open,src/lib/server/controllers/strategies/authorCollections.ts,148,A condition decides whether @sveltejs/kit#redirect runs
 @sveltejs/kit,SVELTEKIT-003,Passed,src/lib/server/controllers/strategies/createCreatePostHandler.ts,164,
-@sveltejs/kit,SVELTEKIT-003,Open,src/lib/server/controllers/users/authentication.ts,91,Unresolved argument of @sveltejs/kit#redirect
+@sveltejs/kit,SVELTEKIT-003,Open,src/lib/server/controllers/users/authentication.ts,91,A condition decides whether @sveltejs/kit#redirect runs
 @sveltejs/kit,SVELTEKIT-003,Passed,src/lib/server/controllers/users/authentication.ts,101,
 @sveltejs/kit,SVELTEKIT-003,Passed,src/lib/server/controllers/users/emailVerification.ts,42,
-@sveltejs/kit,SVELTEKIT-003,Open,src/lib/server/controllers/users/emailVerification.ts,47,Unresolved argument of @sveltejs/kit#redirect
+@sveltejs/kit,SVELTEKIT-003,Open,src/lib/server/controllers/users/emailVerification.ts,47,A condition decides whether @sveltejs/kit#redirect runs
 @sveltejs/kit,SVELTEKIT-003,Passed,src/lib/server/controllers/users/emailVerification.ts,63,
-@sveltejs/kit,SVELTEKIT-003,Open,src/lib/server/controllers/users/getUserSettings.ts,24,Unresolved argument of @sveltejs/kit#redirect
+@sveltejs/kit,SVELTEKIT-003,Open,src/lib/server/controllers/users/getUserSettings.ts,24,A condition decides whether @sveltejs/kit#redirect runs
 @sveltejs/kit,SVELTEKIT-003,Passed,src/lib/server/controllers/users/logout.ts,22,
 @sveltejs/kit,SVELTEKIT-003,Passed,src/lib/server/controllers/users/logout.ts,28,
 @sveltejs/kit,SVELTEKIT-003,Passed,src/lib/server/controllers/users/totp.ts,42,
 @sveltejs/kit,SVELTEKIT-003,Passed,src/lib/server/controllers/users/totp.ts,47,
-@sveltejs/kit,SVELTEKIT-003,Open,src/lib/server/controllers/users/totp.ts,52,Unresolved argument of @sveltejs/kit#redirect
+@sveltejs/kit,SVELTEKIT-003,Open,src/lib/server/controllers/users/totp.ts,52,A condition decides whether @sveltejs/kit#redirect runs
 @sveltejs/kit,SVELTEKIT-003,Passed,src/lib/server/controllers/users/totp.ts,71,
 @sveltejs/kit,SVELTEKIT-003,Passed,src/lib/server/controllers/users/totp.ts,102,
 @sveltejs/kit,SVELTEKIT-003,Passed,src/lib/server/controllers/users/totp.ts,114,
 @sveltejs/kit,SVELTEKIT-003,Passed,src/lib/server/controllers/users/userLifecycle.ts,61,
 @sveltejs/kit,SVELTEKIT-003,Passed,src/lib/server/controllers/users/userLifecycle.ts,182,
-@sveltejs/kit,SVELTEKIT-003,Open,src/routes/admin/instance-configuration/+page.server.ts,10,Unresolved argument of @sveltejs/kit#redirect
+@sveltejs/kit,SVELTEKIT-003,Open,src/routes/admin/instance-configuration/+page.server.ts,10,A condition decides whether @sveltejs/kit#redirect runs
 @sveltejs/kit,SVELTEKIT-003,Passed,src/routes/admin/instance-configuration/+page.server.ts,14,
-@sveltejs/kit,SVELTEKIT-003,Open,src/routes/forgot-password/+page.server.ts,16,Unresolved argument of @sveltejs/kit#redirect
-@sveltejs/kit,SVELTEKIT-003,Open,src/routes/login/+page.server.ts,21,Unresolved argument of @sveltejs/kit#redirect
-@sveltejs/kit,SVELTEKIT-003,Open,src/routes/oauth/process/+page.server.ts,7,Unresolved argument of @sveltejs/kit#redirect
-@sveltejs/kit,SVELTEKIT-003,Open,src/routes/posts/upload/+page.server.ts,16,Unresolved argument of @sveltejs/kit#redirect
-@sveltejs/kit,SVELTEKIT-003,Open,src/routes/register/+page.server.ts,16,Unresolved argument of @sveltejs/kit#redirect
+@sveltejs/kit,SVELTEKIT-003,Open,src/routes/forgot-password/+page.server.ts,16,A condition decides whether @sveltejs/kit#redirect runs
+@sveltejs/kit,SVELTEKIT-003,Open,src/routes/login/+page.server.ts,21,A condition decides whether @sveltejs/kit#redirect runs
+@sveltejs/kit,SVELTEKIT-003,Open,src/routes/oauth/process/+page.server.ts,7,A condition decides whether @sveltejs/kit#redirect runs
+@sveltejs/kit,SVELTEKIT-003,Open,src/routes/posts/upload/+page.server.ts,16,A condition decides whether @sveltejs/kit#redirect runs
+@sveltejs/kit,SVELTEKIT-003,Open,src/routes/register/+page.server.ts,16,A condition decides whether @sveltejs/kit#redirect runs
 vite,VITE-005,Passed,package.json,1,
 vitest,VITEST-001,Passed,tests/lib/client/api/mlApi.test.ts,14,
 vitest,VITEST-001,Passed,tests/lib/client/api/mlApi.test.ts,21,

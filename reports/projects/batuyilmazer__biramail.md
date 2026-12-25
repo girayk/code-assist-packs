@@ -6,8 +6,8 @@ The scan reported no problems. 17 of the 1,185 checks stayed open.
 |---|---|
 | Project | [batuyilmazer/biramail](https://github.com/batuyilmazer/biramail), "biramail: self-hosted multi-tenant mail server with a Resend-compatible API" |
 | Commit | [`e84faba`](https://github.com/batuyilmazer/biramail/tree/e84faba981897cc1951769aeab1acf38aba84375) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 276 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 17 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 11 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 6 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | **Total** | **17** | |
 
 <details>
@@ -41,22 +42,22 @@ The following table groups the open checks by the reason that Code Assist record
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
 | 1 | `DRIZZLE-005` | [src/imap/store.ts:455](https://github.com/batuyilmazer/biramail/blob/e84faba981897cc1951769aeab1acf38aba84375/src/imap/store.ts#L455) | Unresolved argument of drizzle-orm#sql.join |
-| 2 | `DRIZZLE-005` | [src/jmap/methods/email.ts:323](https://github.com/batuyilmazer/biramail/blob/e84faba981897cc1951769aeab1acf38aba84375/src/jmap/methods/email.ts#L323) | Unresolved argument of drizzle-orm#sql.join |
-| 3 | `DRIZZLE-005` | [src/jmap/methods/email.ts:324](https://github.com/batuyilmazer/biramail/blob/e84faba981897cc1951769aeab1acf38aba84375/src/jmap/methods/email.ts#L324) | Unresolved argument of drizzle-orm#sql.join |
-| 4 | `DRIZZLE-005` | [src/jmap/methods/email.ts:325](https://github.com/batuyilmazer/biramail/blob/e84faba981897cc1951769aeab1acf38aba84375/src/jmap/methods/email.ts#L325) | Unresolved argument of drizzle-orm#sql.join |
-| 5 | `DRIZZLE-005` | [src/jmap/methods/email.ts:349](https://github.com/batuyilmazer/biramail/blob/e84faba981897cc1951769aeab1acf38aba84375/src/jmap/methods/email.ts#L349) | Unresolved argument of drizzle-orm#sql.join |
-| 6 | `DRIZZLE-005` | [src/jmap/methods/email.ts:411](https://github.com/batuyilmazer/biramail/blob/e84faba981897cc1951769aeab1acf38aba84375/src/jmap/methods/email.ts#L411) | Unresolved argument of drizzle-orm#sql.join |
-| 7 | `DRIZZLE-005` | [src/jmap/methods/submission.ts:240](https://github.com/batuyilmazer/biramail/blob/e84faba981897cc1951769aeab1acf38aba84375/src/jmap/methods/submission.ts#L240) | Unresolved argument of drizzle-orm#sql.join |
-| 8 | `DRIZZLE-005` | [src/jmap/methods/submission.ts:241](https://github.com/batuyilmazer/biramail/blob/e84faba981897cc1951769aeab1acf38aba84375/src/jmap/methods/submission.ts#L241) | Unresolved argument of drizzle-orm#sql.join |
-| 9 | `DRIZZLE-005` | [src/jmap/methods/submission.ts:242](https://github.com/batuyilmazer/biramail/blob/e84faba981897cc1951769aeab1acf38aba84375/src/jmap/methods/submission.ts#L242) | Unresolved argument of drizzle-orm#sql.join |
-| 10 | `DRIZZLE-005` | [src/jmap/methods/submission.ts:276](https://github.com/batuyilmazer/biramail/blob/e84faba981897cc1951769aeab1acf38aba84375/src/jmap/methods/submission.ts#L276) | Unresolved argument of drizzle-orm#sql.join |
+| 2 | `DRIZZLE-005` | [src/jmap/methods/email.ts:323](https://github.com/batuyilmazer/biramail/blob/e84faba981897cc1951769aeab1acf38aba84375/src/jmap/methods/email.ts#L323) | A condition decides whether drizzle-orm#sql.join runs |
+| 3 | `DRIZZLE-005` | [src/jmap/methods/email.ts:324](https://github.com/batuyilmazer/biramail/blob/e84faba981897cc1951769aeab1acf38aba84375/src/jmap/methods/email.ts#L324) | A condition decides whether drizzle-orm#sql.join runs |
+| 4 | `DRIZZLE-005` | [src/jmap/methods/email.ts:325](https://github.com/batuyilmazer/biramail/blob/e84faba981897cc1951769aeab1acf38aba84375/src/jmap/methods/email.ts#L325) | A condition decides whether drizzle-orm#sql.join runs |
+| 5 | `DRIZZLE-005` | [src/jmap/methods/email.ts:349](https://github.com/batuyilmazer/biramail/blob/e84faba981897cc1951769aeab1acf38aba84375/src/jmap/methods/email.ts#L349) | A condition decides whether drizzle-orm#sql.join runs |
+| 6 | `DRIZZLE-005` | [src/jmap/methods/email.ts:411](https://github.com/batuyilmazer/biramail/blob/e84faba981897cc1951769aeab1acf38aba84375/src/jmap/methods/email.ts#L411) | A condition decides whether drizzle-orm#sql.join runs |
+| 7 | `DRIZZLE-005` | [src/jmap/methods/submission.ts:240](https://github.com/batuyilmazer/biramail/blob/e84faba981897cc1951769aeab1acf38aba84375/src/jmap/methods/submission.ts#L240) | A condition decides whether drizzle-orm#sql.join runs |
+| 8 | `DRIZZLE-005` | [src/jmap/methods/submission.ts:241](https://github.com/batuyilmazer/biramail/blob/e84faba981897cc1951769aeab1acf38aba84375/src/jmap/methods/submission.ts#L241) | A condition decides whether drizzle-orm#sql.join runs |
+| 9 | `DRIZZLE-005` | [src/jmap/methods/submission.ts:242](https://github.com/batuyilmazer/biramail/blob/e84faba981897cc1951769aeab1acf38aba84375/src/jmap/methods/submission.ts#L242) | A condition decides whether drizzle-orm#sql.join runs |
+| 10 | `DRIZZLE-005` | [src/jmap/methods/submission.ts:276](https://github.com/batuyilmazer/biramail/blob/e84faba981897cc1951769aeab1acf38aba84375/src/jmap/methods/submission.ts#L276) | A condition decides whether drizzle-orm#sql.join runs |
 | 11 | `DRIZZLE-008` | [test/mcp-mailbox-grant.test.ts:244](https://github.com/batuyilmazer/biramail/blob/e84faba981897cc1951769aeab1acf38aba84375/test/mcp-mailbox-grant.test.ts#L244) | Unresolved argument of drizzle-orm#sql.raw |
 | 12 | `HONO-016` | [src/routes/console.ts:151](https://github.com/batuyilmazer/biramail/blob/e84faba981897cc1951769aeab1acf38aba84375/src/routes/console.ts#L151) | Cannot verify hono/cookie#setCookie partitioned |
 | 13 | `HONO-016` | [src/routes/console.ts:204](https://github.com/batuyilmazer/biramail/blob/e84faba981897cc1951769aeab1acf38aba84375/src/routes/console.ts#L204) | Cannot verify hono/cookie#setCookie partitioned |
 | 14 | `ZOD-027` | [src/services/broadcasts.ts:59](https://github.com/batuyilmazer/biramail/blob/e84faba981897cc1951769aeab1acf38aba84375/src/services/broadcasts.ts#L59) | Unresolved argument of zod#z.object |
 | 15 | `ZOD-027` | [src/services/subscriptions.ts:52](https://github.com/batuyilmazer/biramail/blob/e84faba981897cc1951769aeab1acf38aba84375/src/services/subscriptions.ts#L52) | Unresolved argument of zod#z.object |
-| 16 | `ZOD-029` | [src/mcp/tools.ts:591](https://github.com/batuyilmazer/biramail/blob/e84faba981897cc1951769aeab1acf38aba84375/src/mcp/tools.ts#L591) | Unresolved argument of zod#z.enum |
-| 17 | `ZOD-029` | [src/mcp/tools.ts:595](https://github.com/batuyilmazer/biramail/blob/e84faba981897cc1951769aeab1acf38aba84375/src/mcp/tools.ts#L595) | Unresolved argument of zod#z.enum |
+| 16 | `ZOD-029` | [src/mcp/tools.ts:591](https://github.com/batuyilmazer/biramail/blob/e84faba981897cc1951769aeab1acf38aba84375/src/mcp/tools.ts#L591) | A condition decides whether zod#z.enum runs |
+| 17 | `ZOD-029` | [src/mcp/tools.ts:595](https://github.com/batuyilmazer/biramail/blob/e84faba981897cc1951769aeab1acf38aba84375/src/mcp/tools.ts#L595) | A condition decides whether zod#z.enum runs |
 
 </details>
 
@@ -129,7 +130,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/batuyilmazer/biramail.git

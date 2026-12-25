@@ -2,21 +2,21 @@ library,rule,outcome,file,line,reason
 cors,CORS-001,Passed,package.json,1,
 cors,CORS-002,Not applicable,server/app.ts,58,
 cors,CORS-003,Not applicable,server/app.ts,58,
-express,EXPRESS-001,Open,server/app.ts,72,Unresolved argument of express#default.static
+express,EXPRESS-001,Open,server/app.ts,72,A condition decides whether express#default.static runs
 express,EXPRESS-002,Passed,package.json,1,
 express,EXPRESS-005,Passed,server/app.ts,35,
 express,EXPRESS-005,Passed,server/app.ts,57,
 express,EXPRESS-005,Passed,server/app.ts,58,
 express,EXPRESS-005,Not applicable,server/app.ts,68,
-express,EXPRESS-005,Open,server/app.ts,71,Unresolved argument of express#default
+express,EXPRESS-005,Open,server/app.ts,71,A condition decides whether express#default runs
 express,EXPRESS-005,Passed,server/app.ts,95,
-express,EXPRESS-007,Open,server/http/api.ts,100,Unresolved argument of express#Router
-express,EXPRESS-007,Open,server/http/api.ts,104,Unresolved argument of express#Router
+express,EXPRESS-007,Open,server/http/api.ts,100,A condition decides whether express#Router runs
+express,EXPRESS-007,Open,server/http/api.ts,104,A condition decides whether express#Router runs
 express,EXPRESS-007,Passed,server/http/api.ts,211,
 express,EXPRESS-013,Not applicable,server/app.ts,61,
 express,EXPRESS-013,Not applicable,server/http/api.ts,206,
 express,EXPRESS-017,Passed,server/http/api.ts,124,
-express,EXPRESS-019,Open,server/app.ts,72,Cannot verify express#default.static setHeaders
+express,EXPRESS-019,Open,server/app.ts,72,A condition decides whether express#default.static runs
 express,EXPRESS-022,Passed,server/app.ts,60,
 express,EXPRESS-022,Passed,server/app.ts,64,
 express,EXPRESS-022,Passed,server/http/api.ts,53,

@@ -6,8 +6,8 @@ The scan reported no problems. 2 of the 421 checks stayed open.
 |---|---|
 | Project | [nbelyh/editsvgcode](https://github.com/nbelyh/editsvgcode) |
 | Commit | [`78c5b13`](https://github.com/nbelyh/editsvgcode/tree/78c5b13a674d8716d471f32cd54c8c78a01143b9) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 237 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -17,9 +17,9 @@ Code Assist made 421 checks. A check is one rule applied to one place in the cod
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
-| Passed | 335 | The code follows the rule |
+| Passed | 334 | The code follows the rule |
 | Open | 2 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 84 | The rule does not concern this place or the installed version |
+| Not applicable | 85 | The rule does not concern this place or the installed version |
 | **Total** | **421** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
@@ -54,11 +54,11 @@ The following table lists the libraries in this project that have a rule pack.
 | `react` | 19.2.8 | 0 | 277 | 2 | 0 |
 | `vitest` | 4.1.10, 4.1.11 | 0 | 0 | 0 | 73 |
 | `@testing-library/react` | 16.3.2 | 0 | 49 | 0 | 10 |
-| `@vitejs/plugin-react` | 6.0.5 | 0 | 5 | 0 | 1 |
+| `@vitejs/plugin-react` | 6.0.5 | 0 | 4 | 0 | 2 |
 | `react-dom` | 19.2.8 | 0 | 4 | 0 | 0 |
 | `vite` | 8.2.1 | 0 | 0 | 0 | 0 |
 | `zod` | 4.6.5 | 0 | 0 | 0 | 0 |
-| **Total** | | **0** | **335** | **2** | **84** |
+| **Total** | | **0** | **334** | **2** | **85** |
 
 <details>
 <summary>Results by rule (27 rules)</summary>
@@ -84,7 +84,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`VITE-REACT-002`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L117-L119) | 0 | 1 | 0 | 0 |
 | [`VITE-REACT-003`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L500-L501) | 0 | 1 | 0 | 0 |
 | [`VITE-REACT-004`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L233-L234) | 0 | 1 | 0 | 0 |
-| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 1 | 0 | 0 |
+| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 0 | 0 | 1 |
 | [`VITE-REACT-006`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L353-L361) | 0 | 1 | 0 | 0 |
 | [`VITE-REACT-007`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L118-L146) | 0 | 0 | 0 | 1 |
 | [`VITEST-002`](https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/packages/vitest/src/runtime/runner/hooks.ts#L74-L203) | 0 | 0 | 0 | 27 |
@@ -110,7 +110,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/nbelyh/editsvgcode.git

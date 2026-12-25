@@ -1,13 +1,13 @@
 # kriasoft/react-starter-kit
 
-The scan reported 1 warning. Nobody has reviewed the warning yet.
+The scan reported no problems. 58 of the 230 checks stayed open.
 
 | | |
 |---|---|
 | Project | [kriasoft/react-starter-kit](https://github.com/kriasoft/react-starter-kit) |
 | Commit | [`6993bca`](https://github.com/kriasoft/react-starter-kit/tree/6993bca04a6f8a89e86f7d4f7384a99c42e745f9) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 136 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -16,9 +16,9 @@ Code Assist made 230 checks. A check is one rule applied to one place in the cod
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 1 | Code Assist found that the code breaks the rule |
+| Failed | 0 | Code Assist found that the code breaks the rule |
 | Passed | 167 | The code follows the rule |
-| Open | 57 | The source does not show enough to decide, so nothing is reported |
+| Open | 58 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 5 | The rule does not concern this place or the installed version |
 | **Total** | **230** | |
 
@@ -26,94 +26,79 @@ An open check is not a pass. There may or may not be a problem at that place.
 
 Every check is listed in [kriasoft__react-starter-kit.csv](kriasoft__react-starter-kit.csv).
 
-## Findings
-
-### 1. Warning: `PG-006`, 1 place
-
-| | |
-|---|---|
-| Rule | `PG-006` ([source](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698)) |
-| Severity | Warning |
-| Library | `pg` 8.23.1 |
-| Review | Not reviewed |
-
-**Problem.** Query text is sent verbatim, so interpolating runtime values into it bypasses parameter binding.
-
-**Fix.** Use parameters instead: client.query('SELECT * FROM t WHERE id = $1', [id]) or a { text, values } config object.
-
-**Locations.** Withheld, because this kind of warning can point to a security weakness. It does not prove one.
-
 ## Open checks
 
 The following table groups the open checks by the reason that Code Assist recorded. We did not test these reasons by hand.
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 57 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| **Total** | **57** | |
+| A value cannot be read with certainty | 55 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 3 | It is added in a way that the source does not show completely. |
+| **Total** | **58** | |
 
 <details>
-<summary>All 57 open checks</summary>
+<summary>All 58 open checks</summary>
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
 | 1 | `BETTER-AUTH-004` | [apps/api/lib/auth.ts:407](https://github.com/kriasoft/react-starter-kit/blob/6993bca04a6f8a89e86f7d4f7384a99c42e745f9/apps/api/lib/auth.ts#L407) | Cannot verify better-auth#betterAuth secret |
 | 2 | `PG-004` | [packages/db/scripts/ensure-database.ts:35](https://github.com/kriasoft/react-starter-kit/blob/6993bca04a6f8a89e86f7d4f7384a99c42e745f9/packages/db/scripts/ensure-database.ts#L35) | Unresolved condition argument of pg#Client |
-| 3 | `PG-007` | [packages/db/scripts/ensure-database.ts:35](https://github.com/kriasoft/react-starter-kit/blob/6993bca04a6f8a89e86f7d4f7384a99c42e745f9/packages/db/scripts/ensure-database.ts#L35) | Unresolved argument of pg#escapeIdentifier |
-| 4 | `PG-008` | [packages/db/scripts/ensure-database.ts:35](https://github.com/kriasoft/react-starter-kit/blob/6993bca04a6f8a89e86f7d4f7384a99c42e745f9/packages/db/scripts/ensure-database.ts#L35) | Cannot verify pg#Client text |
-| 5 | `PG-010` | [packages/db/scripts/ensure-database.ts:35](https://github.com/kriasoft/react-starter-kit/blob/6993bca04a6f8a89e86f7d4f7384a99c42e745f9/packages/db/scripts/ensure-database.ts#L35) | Unresolved condition argument of pg#Client |
-| 6 | `PG-011` | [packages/db/scripts/ensure-database.ts:15](https://github.com/kriasoft/react-starter-kit/blob/6993bca04a6f8a89e86f7d4f7384a99c42e745f9/packages/db/scripts/ensure-database.ts#L15) | Cannot verify pg#Client sslnegotiation |
-| 7 | `PG-011` | [packages/db/scripts/ensure-database.ts:32](https://github.com/kriasoft/react-starter-kit/blob/6993bca04a6f8a89e86f7d4f7384a99c42e745f9/packages/db/scripts/ensure-database.ts#L32) | Cannot verify pg#Client sslnegotiation |
-| 8 | `PG-011` | [packages/db/scripts/guard-push.ts:30](https://github.com/kriasoft/react-starter-kit/blob/6993bca04a6f8a89e86f7d4f7384a99c42e745f9/packages/db/scripts/guard-push.ts#L30) | Cannot verify pg#Client sslnegotiation |
-| 9 | `PG-011` | [packages/db/scripts/local-database.ts:16](https://github.com/kriasoft/react-starter-kit/blob/6993bca04a6f8a89e86f7d4f7384a99c42e745f9/packages/db/scripts/local-database.ts#L16) | Cannot verify pg#Client sslnegotiation |
-| 10 | `PG-014` | [packages/db/scripts/ensure-database.ts:15](https://github.com/kriasoft/react-starter-kit/blob/6993bca04a6f8a89e86f7d4f7384a99c42e745f9/packages/db/scripts/ensure-database.ts#L15) | Cannot verify pg#Client ssl |
-| 11 | `PG-014` | [packages/db/scripts/ensure-database.ts:32](https://github.com/kriasoft/react-starter-kit/blob/6993bca04a6f8a89e86f7d4f7384a99c42e745f9/packages/db/scripts/ensure-database.ts#L32) | Cannot verify pg#Client ssl |
-| 12 | `PG-014` | [packages/db/scripts/guard-push.ts:30](https://github.com/kriasoft/react-starter-kit/blob/6993bca04a6f8a89e86f7d4f7384a99c42e745f9/packages/db/scripts/guard-push.ts#L30) | Cannot verify pg#Client ssl |
-| 13 | `PG-014` | [packages/db/scripts/local-database.ts:16](https://github.com/kriasoft/react-starter-kit/blob/6993bca04a6f8a89e86f7d4f7384a99c42e745f9/packages/db/scripts/local-database.ts#L16) | Cannot verify pg#Client ssl |
-| 14 | `RESEND-004` | [apps/api/lib/email.ts:47](https://github.com/kriasoft/react-starter-kit/blob/6993bca04a6f8a89e86f7d4f7384a99c42e745f9/apps/api/lib/email.ts#L47) | Unresolved argument of resend#Resend |
-| 15 | `STRIPE-002` | [apps/api/lib/auth.ts:128](https://github.com/kriasoft/react-starter-kit/blob/6993bca04a6f8a89e86f7d4f7384a99c42e745f9/apps/api/lib/auth.ts#L128) | Unresolved argument of stripe#default |
-| 16 | `TQ-QUERY-001` | [apps/app/lib/queries/billing.ts:28](https://github.com/kriasoft/react-starter-kit/blob/6993bca04a6f8a89e86f7d4f7384a99c42e745f9/apps/app/lib/queries/billing.ts#L28) | Unresolved argument of @tanstack/react-query#useQuery |
-| 17 | `TQ-QUERY-001` | [apps/app/lib/queries/config.ts:20](https://github.com/kriasoft/react-starter-kit/blob/6993bca04a6f8a89e86f7d4f7384a99c42e745f9/apps/app/lib/queries/config.ts#L20) | Unresolved argument of @tanstack/react-query#useQuery |
-| 18 | `TQ-QUERY-001` | [apps/app/lib/queries/session.ts:50](https://github.com/kriasoft/react-starter-kit/blob/6993bca04a6f8a89e86f7d4f7384a99c42e745f9/apps/app/lib/queries/session.ts#L50) | Unresolved argument of @tanstack/react-query#useQuery |
-| 19 | `TQ-QUERY-006` | [apps/app/lib/queries/billing.ts:28](https://github.com/kriasoft/react-starter-kit/blob/6993bca04a6f8a89e86f7d4f7384a99c42e745f9/apps/app/lib/queries/billing.ts#L28) | Cannot verify @tanstack/react-query#useQuery queryKey |
-| 20 | `TQ-QUERY-006` | [apps/app/lib/queries/config.ts:8](https://github.com/kriasoft/react-starter-kit/blob/6993bca04a6f8a89e86f7d4f7384a99c42e745f9/apps/app/lib/queries/config.ts#L8) | Cannot verify @tanstack/react-query#queryOptions queryKey |
-| 21 | `TQ-QUERY-006` | [apps/app/lib/queries/config.ts:20](https://github.com/kriasoft/react-starter-kit/blob/6993bca04a6f8a89e86f7d4f7384a99c42e745f9/apps/app/lib/queries/config.ts#L20) | Cannot verify @tanstack/react-query#useQuery queryKey |
-| 22 | `TQ-QUERY-006` | [apps/app/lib/queries/organization.ts:42](https://github.com/kriasoft/react-starter-kit/blob/6993bca04a6f8a89e86f7d4f7384a99c42e745f9/apps/app/lib/queries/organization.ts#L42) | Cannot verify @tanstack/react-query#useQuery queryKey |
-| 23 | `TQ-QUERY-006` | [apps/app/lib/queries/session.ts:29](https://github.com/kriasoft/react-starter-kit/blob/6993bca04a6f8a89e86f7d4f7384a99c42e745f9/apps/app/lib/queries/session.ts#L29) | Cannot verify @tanstack/react-query#queryOptions queryKey |
-| 24 | `TQ-QUERY-006` | [apps/app/lib/queries/session.ts:50](https://github.com/kriasoft/react-starter-kit/blob/6993bca04a6f8a89e86f7d4f7384a99c42e745f9/apps/app/lib/queries/session.ts#L50) | Cannot verify @tanstack/react-query#useQuery queryKey |
-| 25 | `TQ-QUERY-012` | [apps/app/lib/queries/billing.ts:28](https://github.com/kriasoft/react-starter-kit/blob/6993bca04a6f8a89e86f7d4f7384a99c42e745f9/apps/app/lib/queries/billing.ts#L28) | Cannot verify @tanstack/react-query#useQuery enabled |
-| 26 | `TQ-QUERY-012` | [apps/app/lib/queries/config.ts:20](https://github.com/kriasoft/react-starter-kit/blob/6993bca04a6f8a89e86f7d4f7384a99c42e745f9/apps/app/lib/queries/config.ts#L20) | Cannot verify @tanstack/react-query#useQuery enabled |
-| 27 | `TQ-QUERY-012` | [apps/app/lib/queries/session.ts:50](https://github.com/kriasoft/react-starter-kit/blob/6993bca04a6f8a89e86f7d4f7384a99c42e745f9/apps/app/lib/queries/session.ts#L50) | Cannot verify @tanstack/react-query#useQuery enabled |
-| 28 | `TQ-QUERY-014` | [apps/app/lib/queries/billing.ts:28](https://github.com/kriasoft/react-starter-kit/blob/6993bca04a6f8a89e86f7d4f7384a99c42e745f9/apps/app/lib/queries/billing.ts#L28) | Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled |
-| 29 | `TQ-QUERY-014` | [apps/app/lib/queries/config.ts:20](https://github.com/kriasoft/react-starter-kit/blob/6993bca04a6f8a89e86f7d4f7384a99c42e745f9/apps/app/lib/queries/config.ts#L20) | Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled |
-| 30 | `TQ-QUERY-014` | [apps/app/lib/queries/session.ts:50](https://github.com/kriasoft/react-starter-kit/blob/6993bca04a6f8a89e86f7d4f7384a99c42e745f9/apps/app/lib/queries/session.ts#L50) | Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled |
-| 31 | `TQ-QUERY-015` | [apps/app/lib/queries/billing.ts:28](https://github.com/kriasoft/react-starter-kit/blob/6993bca04a6f8a89e86f7d4f7384a99c42e745f9/apps/app/lib/queries/billing.ts#L28) | Cannot verify @tanstack/react-query#useQuery useErrorBoundary |
-| 32 | `TQ-QUERY-015` | [apps/app/lib/queries/config.ts:20](https://github.com/kriasoft/react-starter-kit/blob/6993bca04a6f8a89e86f7d4f7384a99c42e745f9/apps/app/lib/queries/config.ts#L20) | Cannot verify @tanstack/react-query#useQuery useErrorBoundary |
-| 33 | `TQ-QUERY-015` | [apps/app/lib/queries/session.ts:50](https://github.com/kriasoft/react-starter-kit/blob/6993bca04a6f8a89e86f7d4f7384a99c42e745f9/apps/app/lib/queries/session.ts#L50) | Cannot verify @tanstack/react-query#useQuery useErrorBoundary |
-| 34 | `TQ-QUERY-016` | [apps/app/lib/queries/billing.ts:28](https://github.com/kriasoft/react-starter-kit/blob/6993bca04a6f8a89e86f7d4f7384a99c42e745f9/apps/app/lib/queries/billing.ts#L28) | Cannot verify @tanstack/react-query#useQuery cacheTime |
-| 35 | `TQ-QUERY-016` | [apps/app/lib/queries/config.ts:20](https://github.com/kriasoft/react-starter-kit/blob/6993bca04a6f8a89e86f7d4f7384a99c42e745f9/apps/app/lib/queries/config.ts#L20) | Cannot verify @tanstack/react-query#useQuery cacheTime |
-| 36 | `TQ-QUERY-016` | [apps/app/lib/queries/session.ts:50](https://github.com/kriasoft/react-starter-kit/blob/6993bca04a6f8a89e86f7d4f7384a99c42e745f9/apps/app/lib/queries/session.ts#L50) | Cannot verify @tanstack/react-query#useQuery cacheTime |
-| 37 | `TQ-QUERY-017` | [apps/app/lib/queries/billing.ts:28](https://github.com/kriasoft/react-starter-kit/blob/6993bca04a6f8a89e86f7d4f7384a99c42e745f9/apps/app/lib/queries/billing.ts#L28) | Cannot verify @tanstack/react-query#useQuery keepPreviousData |
-| 38 | `TQ-QUERY-017` | [apps/app/lib/queries/config.ts:20](https://github.com/kriasoft/react-starter-kit/blob/6993bca04a6f8a89e86f7d4f7384a99c42e745f9/apps/app/lib/queries/config.ts#L20) | Cannot verify @tanstack/react-query#useQuery keepPreviousData |
-| 39 | `TQ-QUERY-017` | [apps/app/lib/queries/session.ts:50](https://github.com/kriasoft/react-starter-kit/blob/6993bca04a6f8a89e86f7d4f7384a99c42e745f9/apps/app/lib/queries/session.ts#L50) | Cannot verify @tanstack/react-query#useQuery keepPreviousData |
-| 40 | `TQ-QUERY-019` | [apps/app/lib/queries/billing.ts:28](https://github.com/kriasoft/react-starter-kit/blob/6993bca04a6f8a89e86f7d4f7384a99c42e745f9/apps/app/lib/queries/billing.ts#L28) | Cannot verify @tanstack/react-query#useQuery isDataEqual |
-| 41 | `TQ-QUERY-019` | [apps/app/lib/queries/config.ts:20](https://github.com/kriasoft/react-starter-kit/blob/6993bca04a6f8a89e86f7d4f7384a99c42e745f9/apps/app/lib/queries/config.ts#L20) | Cannot verify @tanstack/react-query#useQuery isDataEqual |
-| 42 | `TQ-QUERY-019` | [apps/app/lib/queries/session.ts:50](https://github.com/kriasoft/react-starter-kit/blob/6993bca04a6f8a89e86f7d4f7384a99c42e745f9/apps/app/lib/queries/session.ts#L50) | Cannot verify @tanstack/react-query#useQuery isDataEqual |
-| 43 | `TQ-ROUTER-004` | [apps/app/index.tsx:14](https://github.com/kriasoft/react-starter-kit/blob/6993bca04a6f8a89e86f7d4f7384a99c42e745f9/apps/app/index.tsx#L14) | Cannot verify @tanstack/react-router#createRouter routeTree |
-| 44 | `TQ-ROUTER-005` | [apps/app/index.tsx:30](https://github.com/kriasoft/react-starter-kit/blob/6993bca04a6f8a89e86f7d4f7384a99c42e745f9/apps/app/index.tsx#L30) | Cannot verify @tanstack/react-router#RouterProvider router |
-| 45 | `TQ-ROUTER-008` | [apps/app/routes/(app)/route.tsx:32](https://github.com/kriasoft/react-starter-kit/blob/6993bca04a6f8a89e86f7d4f7384a99c42e745f9/apps/app/routes/%28app%29/route.tsx#L32) | Unresolved argument of @tanstack/react-router#redirect |
-| 46 | `TQ-ROUTER-008` | [apps/app/routes/(auth)/login.tsx:46](https://github.com/kriasoft/react-starter-kit/blob/6993bca04a6f8a89e86f7d4f7384a99c42e745f9/apps/app/routes/%28auth%29/login.tsx#L46) | Unresolved argument of @tanstack/react-router#redirect |
-| 47 | `TQ-ROUTER-008` | [apps/app/routes/(auth)/signup.tsx:46](https://github.com/kriasoft/react-starter-kit/blob/6993bca04a6f8a89e86f7d4f7384a99c42e745f9/apps/app/routes/%28auth%29/signup.tsx#L46) | Unresolved argument of @tanstack/react-router#redirect |
-| 48 | `VITE-007` | [apps/app/vite.config.ts:29](https://github.com/kriasoft/react-starter-kit/blob/6993bca04a6f8a89e86f7d4f7384a99c42e745f9/apps/app/vite.config.ts#L29) | Unresolved argument of vite#loadEnv |
-| 49 | `VITE-007` | [apps/site/astro.config.mjs:7](https://github.com/kriasoft/react-starter-kit/blob/6993bca04a6f8a89e86f7d4f7384a99c42e745f9/apps/site/astro.config.mjs#L7) | Unresolved argument of vite#loadEnv |
-| 50 | `VITEST-002` | [apps/api/lib/auth-email-limit.test.ts:44](https://github.com/kriasoft/react-starter-kit/blob/6993bca04a6f8a89e86f7d4f7384a99c42e745f9/apps/api/lib/auth-email-limit.test.ts#L44) | Unresolved argument of vitest#afterAll |
-| 51 | `VITEST-002` | [apps/api/lib/auth.test.ts:9](https://github.com/kriasoft/react-starter-kit/blob/6993bca04a6f8a89e86f7d4f7384a99c42e745f9/apps/api/lib/auth.test.ts#L9) | Unresolved argument of vitest#afterAll |
-| 52 | `VITEST-002` | [apps/api/lib/auth.test.ts:10](https://github.com/kriasoft/react-starter-kit/blob/6993bca04a6f8a89e86f7d4f7384a99c42e745f9/apps/api/lib/auth.test.ts#L10) | Unresolved argument of vitest#beforeEach |
-| 53 | `VITEST-002` | [apps/api/routers/billing.test.ts:13](https://github.com/kriasoft/react-starter-kit/blob/6993bca04a6f8a89e86f7d4f7384a99c42e745f9/apps/api/routers/billing.test.ts#L13) | Unresolved argument of vitest#afterAll |
-| 54 | `VITEST-002` | [apps/api/routers/billing.test.ts:14](https://github.com/kriasoft/react-starter-kit/blob/6993bca04a6f8a89e86f7d4f7384a99c42e745f9/apps/api/routers/billing.test.ts#L14) | Unresolved argument of vitest#beforeEach |
-| 55 | `VITEST-002` | [apps/app/vitest.setup.ts:16](https://github.com/kriasoft/react-starter-kit/blob/6993bca04a6f8a89e86f7d4f7384a99c42e745f9/apps/app/vitest.setup.ts#L16) | Unresolved argument of vitest#afterEach |
-| 56 | `VITEST-002` | [packages/db/schema/index.test.ts:27](https://github.com/kriasoft/react-starter-kit/blob/6993bca04a6f8a89e86f7d4f7384a99c42e745f9/packages/db/schema/index.test.ts#L27) | Unresolved argument of vitest#afterAll |
-| 57 | `VITEST-002` | [packages/db/schema/index.test.ts:28](https://github.com/kriasoft/react-starter-kit/blob/6993bca04a6f8a89e86f7d4f7384a99c42e745f9/packages/db/schema/index.test.ts#L28) | Unresolved argument of vitest#beforeEach |
+| 3 | `PG-006` | [packages/db/scripts/ensure-database.ts:35](https://github.com/kriasoft/react-starter-kit/blob/6993bca04a6f8a89e86f7d4f7384a99c42e745f9/packages/db/scripts/ensure-database.ts#L35) | Unresolved argument of pg#Client |
+| 4 | `PG-007` | [packages/db/scripts/ensure-database.ts:35](https://github.com/kriasoft/react-starter-kit/blob/6993bca04a6f8a89e86f7d4f7384a99c42e745f9/packages/db/scripts/ensure-database.ts#L35) | Unresolved argument of pg#escapeIdentifier |
+| 5 | `PG-008` | [packages/db/scripts/ensure-database.ts:35](https://github.com/kriasoft/react-starter-kit/blob/6993bca04a6f8a89e86f7d4f7384a99c42e745f9/packages/db/scripts/ensure-database.ts#L35) | Cannot verify pg#Client text |
+| 6 | `PG-010` | [packages/db/scripts/ensure-database.ts:35](https://github.com/kriasoft/react-starter-kit/blob/6993bca04a6f8a89e86f7d4f7384a99c42e745f9/packages/db/scripts/ensure-database.ts#L35) | Unresolved condition argument of pg#Client |
+| 7 | `PG-011` | [packages/db/scripts/ensure-database.ts:15](https://github.com/kriasoft/react-starter-kit/blob/6993bca04a6f8a89e86f7d4f7384a99c42e745f9/packages/db/scripts/ensure-database.ts#L15) | Cannot verify pg#Client sslnegotiation |
+| 8 | `PG-011` | [packages/db/scripts/ensure-database.ts:32](https://github.com/kriasoft/react-starter-kit/blob/6993bca04a6f8a89e86f7d4f7384a99c42e745f9/packages/db/scripts/ensure-database.ts#L32) | Cannot verify pg#Client sslnegotiation |
+| 9 | `PG-011` | [packages/db/scripts/guard-push.ts:30](https://github.com/kriasoft/react-starter-kit/blob/6993bca04a6f8a89e86f7d4f7384a99c42e745f9/packages/db/scripts/guard-push.ts#L30) | Cannot verify pg#Client sslnegotiation |
+| 10 | `PG-011` | [packages/db/scripts/local-database.ts:16](https://github.com/kriasoft/react-starter-kit/blob/6993bca04a6f8a89e86f7d4f7384a99c42e745f9/packages/db/scripts/local-database.ts#L16) | Cannot verify pg#Client sslnegotiation |
+| 11 | `PG-014` | [packages/db/scripts/ensure-database.ts:15](https://github.com/kriasoft/react-starter-kit/blob/6993bca04a6f8a89e86f7d4f7384a99c42e745f9/packages/db/scripts/ensure-database.ts#L15) | Cannot verify pg#Client ssl |
+| 12 | `PG-014` | [packages/db/scripts/ensure-database.ts:32](https://github.com/kriasoft/react-starter-kit/blob/6993bca04a6f8a89e86f7d4f7384a99c42e745f9/packages/db/scripts/ensure-database.ts#L32) | Cannot verify pg#Client ssl |
+| 13 | `PG-014` | [packages/db/scripts/guard-push.ts:30](https://github.com/kriasoft/react-starter-kit/blob/6993bca04a6f8a89e86f7d4f7384a99c42e745f9/packages/db/scripts/guard-push.ts#L30) | Cannot verify pg#Client ssl |
+| 14 | `PG-014` | [packages/db/scripts/local-database.ts:16](https://github.com/kriasoft/react-starter-kit/blob/6993bca04a6f8a89e86f7d4f7384a99c42e745f9/packages/db/scripts/local-database.ts#L16) | Cannot verify pg#Client ssl |
+| 15 | `RESEND-004` | [apps/api/lib/email.ts:47](https://github.com/kriasoft/react-starter-kit/blob/6993bca04a6f8a89e86f7d4f7384a99c42e745f9/apps/api/lib/email.ts#L47) | Unresolved argument of resend#Resend |
+| 16 | `STRIPE-002` | [apps/api/lib/auth.ts:128](https://github.com/kriasoft/react-starter-kit/blob/6993bca04a6f8a89e86f7d4f7384a99c42e745f9/apps/api/lib/auth.ts#L128) | Unresolved argument of stripe#default |
+| 17 | `TQ-QUERY-001` | [apps/app/lib/queries/billing.ts:28](https://github.com/kriasoft/react-starter-kit/blob/6993bca04a6f8a89e86f7d4f7384a99c42e745f9/apps/app/lib/queries/billing.ts#L28) | Unresolved argument of @tanstack/react-query#useQuery |
+| 18 | `TQ-QUERY-001` | [apps/app/lib/queries/config.ts:20](https://github.com/kriasoft/react-starter-kit/blob/6993bca04a6f8a89e86f7d4f7384a99c42e745f9/apps/app/lib/queries/config.ts#L20) | Unresolved argument of @tanstack/react-query#useQuery |
+| 19 | `TQ-QUERY-001` | [apps/app/lib/queries/session.ts:50](https://github.com/kriasoft/react-starter-kit/blob/6993bca04a6f8a89e86f7d4f7384a99c42e745f9/apps/app/lib/queries/session.ts#L50) | Unresolved argument of @tanstack/react-query#useQuery |
+| 20 | `TQ-QUERY-006` | [apps/app/lib/queries/billing.ts:28](https://github.com/kriasoft/react-starter-kit/blob/6993bca04a6f8a89e86f7d4f7384a99c42e745f9/apps/app/lib/queries/billing.ts#L28) | Cannot verify @tanstack/react-query#useQuery queryKey |
+| 21 | `TQ-QUERY-006` | [apps/app/lib/queries/config.ts:8](https://github.com/kriasoft/react-starter-kit/blob/6993bca04a6f8a89e86f7d4f7384a99c42e745f9/apps/app/lib/queries/config.ts#L8) | Cannot verify @tanstack/react-query#queryOptions queryKey |
+| 22 | `TQ-QUERY-006` | [apps/app/lib/queries/config.ts:20](https://github.com/kriasoft/react-starter-kit/blob/6993bca04a6f8a89e86f7d4f7384a99c42e745f9/apps/app/lib/queries/config.ts#L20) | Cannot verify @tanstack/react-query#useQuery queryKey |
+| 23 | `TQ-QUERY-006` | [apps/app/lib/queries/organization.ts:42](https://github.com/kriasoft/react-starter-kit/blob/6993bca04a6f8a89e86f7d4f7384a99c42e745f9/apps/app/lib/queries/organization.ts#L42) | Cannot verify @tanstack/react-query#useQuery queryKey |
+| 24 | `TQ-QUERY-006` | [apps/app/lib/queries/session.ts:29](https://github.com/kriasoft/react-starter-kit/blob/6993bca04a6f8a89e86f7d4f7384a99c42e745f9/apps/app/lib/queries/session.ts#L29) | Cannot verify @tanstack/react-query#queryOptions queryKey |
+| 25 | `TQ-QUERY-006` | [apps/app/lib/queries/session.ts:50](https://github.com/kriasoft/react-starter-kit/blob/6993bca04a6f8a89e86f7d4f7384a99c42e745f9/apps/app/lib/queries/session.ts#L50) | Cannot verify @tanstack/react-query#useQuery queryKey |
+| 26 | `TQ-QUERY-012` | [apps/app/lib/queries/billing.ts:28](https://github.com/kriasoft/react-starter-kit/blob/6993bca04a6f8a89e86f7d4f7384a99c42e745f9/apps/app/lib/queries/billing.ts#L28) | Cannot verify @tanstack/react-query#useQuery enabled |
+| 27 | `TQ-QUERY-012` | [apps/app/lib/queries/config.ts:20](https://github.com/kriasoft/react-starter-kit/blob/6993bca04a6f8a89e86f7d4f7384a99c42e745f9/apps/app/lib/queries/config.ts#L20) | Cannot verify @tanstack/react-query#useQuery enabled |
+| 28 | `TQ-QUERY-012` | [apps/app/lib/queries/session.ts:50](https://github.com/kriasoft/react-starter-kit/blob/6993bca04a6f8a89e86f7d4f7384a99c42e745f9/apps/app/lib/queries/session.ts#L50) | Cannot verify @tanstack/react-query#useQuery enabled |
+| 29 | `TQ-QUERY-014` | [apps/app/lib/queries/billing.ts:28](https://github.com/kriasoft/react-starter-kit/blob/6993bca04a6f8a89e86f7d4f7384a99c42e745f9/apps/app/lib/queries/billing.ts#L28) | Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled |
+| 30 | `TQ-QUERY-014` | [apps/app/lib/queries/config.ts:20](https://github.com/kriasoft/react-starter-kit/blob/6993bca04a6f8a89e86f7d4f7384a99c42e745f9/apps/app/lib/queries/config.ts#L20) | Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled |
+| 31 | `TQ-QUERY-014` | [apps/app/lib/queries/session.ts:50](https://github.com/kriasoft/react-starter-kit/blob/6993bca04a6f8a89e86f7d4f7384a99c42e745f9/apps/app/lib/queries/session.ts#L50) | Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled |
+| 32 | `TQ-QUERY-015` | [apps/app/lib/queries/billing.ts:28](https://github.com/kriasoft/react-starter-kit/blob/6993bca04a6f8a89e86f7d4f7384a99c42e745f9/apps/app/lib/queries/billing.ts#L28) | Cannot verify @tanstack/react-query#useQuery useErrorBoundary |
+| 33 | `TQ-QUERY-015` | [apps/app/lib/queries/config.ts:20](https://github.com/kriasoft/react-starter-kit/blob/6993bca04a6f8a89e86f7d4f7384a99c42e745f9/apps/app/lib/queries/config.ts#L20) | Cannot verify @tanstack/react-query#useQuery useErrorBoundary |
+| 34 | `TQ-QUERY-015` | [apps/app/lib/queries/session.ts:50](https://github.com/kriasoft/react-starter-kit/blob/6993bca04a6f8a89e86f7d4f7384a99c42e745f9/apps/app/lib/queries/session.ts#L50) | Cannot verify @tanstack/react-query#useQuery useErrorBoundary |
+| 35 | `TQ-QUERY-016` | [apps/app/lib/queries/billing.ts:28](https://github.com/kriasoft/react-starter-kit/blob/6993bca04a6f8a89e86f7d4f7384a99c42e745f9/apps/app/lib/queries/billing.ts#L28) | Cannot verify @tanstack/react-query#useQuery cacheTime |
+| 36 | `TQ-QUERY-016` | [apps/app/lib/queries/config.ts:20](https://github.com/kriasoft/react-starter-kit/blob/6993bca04a6f8a89e86f7d4f7384a99c42e745f9/apps/app/lib/queries/config.ts#L20) | Cannot verify @tanstack/react-query#useQuery cacheTime |
+| 37 | `TQ-QUERY-016` | [apps/app/lib/queries/session.ts:50](https://github.com/kriasoft/react-starter-kit/blob/6993bca04a6f8a89e86f7d4f7384a99c42e745f9/apps/app/lib/queries/session.ts#L50) | Cannot verify @tanstack/react-query#useQuery cacheTime |
+| 38 | `TQ-QUERY-017` | [apps/app/lib/queries/billing.ts:28](https://github.com/kriasoft/react-starter-kit/blob/6993bca04a6f8a89e86f7d4f7384a99c42e745f9/apps/app/lib/queries/billing.ts#L28) | Cannot verify @tanstack/react-query#useQuery keepPreviousData |
+| 39 | `TQ-QUERY-017` | [apps/app/lib/queries/config.ts:20](https://github.com/kriasoft/react-starter-kit/blob/6993bca04a6f8a89e86f7d4f7384a99c42e745f9/apps/app/lib/queries/config.ts#L20) | Cannot verify @tanstack/react-query#useQuery keepPreviousData |
+| 40 | `TQ-QUERY-017` | [apps/app/lib/queries/session.ts:50](https://github.com/kriasoft/react-starter-kit/blob/6993bca04a6f8a89e86f7d4f7384a99c42e745f9/apps/app/lib/queries/session.ts#L50) | Cannot verify @tanstack/react-query#useQuery keepPreviousData |
+| 41 | `TQ-QUERY-019` | [apps/app/lib/queries/billing.ts:28](https://github.com/kriasoft/react-starter-kit/blob/6993bca04a6f8a89e86f7d4f7384a99c42e745f9/apps/app/lib/queries/billing.ts#L28) | Cannot verify @tanstack/react-query#useQuery isDataEqual |
+| 42 | `TQ-QUERY-019` | [apps/app/lib/queries/config.ts:20](https://github.com/kriasoft/react-starter-kit/blob/6993bca04a6f8a89e86f7d4f7384a99c42e745f9/apps/app/lib/queries/config.ts#L20) | Cannot verify @tanstack/react-query#useQuery isDataEqual |
+| 43 | `TQ-QUERY-019` | [apps/app/lib/queries/session.ts:50](https://github.com/kriasoft/react-starter-kit/blob/6993bca04a6f8a89e86f7d4f7384a99c42e745f9/apps/app/lib/queries/session.ts#L50) | Cannot verify @tanstack/react-query#useQuery isDataEqual |
+| 44 | `TQ-ROUTER-004` | [apps/app/index.tsx:14](https://github.com/kriasoft/react-starter-kit/blob/6993bca04a6f8a89e86f7d4f7384a99c42e745f9/apps/app/index.tsx#L14) | Cannot verify @tanstack/react-router#createRouter routeTree |
+| 45 | `TQ-ROUTER-005` | [apps/app/index.tsx:30](https://github.com/kriasoft/react-starter-kit/blob/6993bca04a6f8a89e86f7d4f7384a99c42e745f9/apps/app/index.tsx#L30) | Cannot verify @tanstack/react-router#RouterProvider router |
+| 46 | `TQ-ROUTER-008` | [apps/app/routes/(app)/route.tsx:32](https://github.com/kriasoft/react-starter-kit/blob/6993bca04a6f8a89e86f7d4f7384a99c42e745f9/apps/app/routes/%28app%29/route.tsx#L32) | A condition decides whether @tanstack/react-router#redirect runs |
+| 47 | `TQ-ROUTER-008` | [apps/app/routes/(auth)/login.tsx:46](https://github.com/kriasoft/react-starter-kit/blob/6993bca04a6f8a89e86f7d4f7384a99c42e745f9/apps/app/routes/%28auth%29/login.tsx#L46) | A condition decides whether @tanstack/react-router#redirect runs |
+| 48 | `TQ-ROUTER-008` | [apps/app/routes/(auth)/signup.tsx:46](https://github.com/kriasoft/react-starter-kit/blob/6993bca04a6f8a89e86f7d4f7384a99c42e745f9/apps/app/routes/%28auth%29/signup.tsx#L46) | A condition decides whether @tanstack/react-router#redirect runs |
+| 49 | `VITE-007` | [apps/app/vite.config.ts:29](https://github.com/kriasoft/react-starter-kit/blob/6993bca04a6f8a89e86f7d4f7384a99c42e745f9/apps/app/vite.config.ts#L29) | Unresolved argument of vite#loadEnv |
+| 50 | `VITE-007` | [apps/site/astro.config.mjs:7](https://github.com/kriasoft/react-starter-kit/blob/6993bca04a6f8a89e86f7d4f7384a99c42e745f9/apps/site/astro.config.mjs#L7) | Unresolved argument of vite#loadEnv |
+| 51 | `VITEST-002` | [apps/api/lib/auth-email-limit.test.ts:44](https://github.com/kriasoft/react-starter-kit/blob/6993bca04a6f8a89e86f7d4f7384a99c42e745f9/apps/api/lib/auth-email-limit.test.ts#L44) | Unresolved argument of vitest#afterAll |
+| 52 | `VITEST-002` | [apps/api/lib/auth.test.ts:9](https://github.com/kriasoft/react-starter-kit/blob/6993bca04a6f8a89e86f7d4f7384a99c42e745f9/apps/api/lib/auth.test.ts#L9) | Unresolved argument of vitest#afterAll |
+| 53 | `VITEST-002` | [apps/api/lib/auth.test.ts:10](https://github.com/kriasoft/react-starter-kit/blob/6993bca04a6f8a89e86f7d4f7384a99c42e745f9/apps/api/lib/auth.test.ts#L10) | Unresolved argument of vitest#beforeEach |
+| 54 | `VITEST-002` | [apps/api/routers/billing.test.ts:13](https://github.com/kriasoft/react-starter-kit/blob/6993bca04a6f8a89e86f7d4f7384a99c42e745f9/apps/api/routers/billing.test.ts#L13) | Unresolved argument of vitest#afterAll |
+| 55 | `VITEST-002` | [apps/api/routers/billing.test.ts:14](https://github.com/kriasoft/react-starter-kit/blob/6993bca04a6f8a89e86f7d4f7384a99c42e745f9/apps/api/routers/billing.test.ts#L14) | Unresolved argument of vitest#beforeEach |
+| 56 | `VITEST-002` | [apps/app/vitest.setup.ts:16](https://github.com/kriasoft/react-starter-kit/blob/6993bca04a6f8a89e86f7d4f7384a99c42e745f9/apps/app/vitest.setup.ts#L16) | Unresolved argument of vitest#afterEach |
+| 57 | `VITEST-002` | [packages/db/schema/index.test.ts:27](https://github.com/kriasoft/react-starter-kit/blob/6993bca04a6f8a89e86f7d4f7384a99c42e745f9/packages/db/schema/index.test.ts#L27) | Unresolved argument of vitest#afterAll |
+| 58 | `VITEST-002` | [packages/db/schema/index.test.ts:28](https://github.com/kriasoft/react-starter-kit/blob/6993bca04a6f8a89e86f7d4f7384a99c42e745f9/packages/db/schema/index.test.ts#L28) | Unresolved argument of vitest#beforeEach |
 
 </details>
 
@@ -126,7 +111,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `@tanstack/react-query` | 5.108.9 | 0 | 35 | 27 | 0 |
 | `vitest` | 5.1.2 | 0 | 28 | 8 | 1 |
 | `zod` | 4.6.7 | 0 | 23 | 0 | 0 |
-| `pg` | 8.23.1 | 1 | 7 | 12 | 0 |
+| `pg` | 8.23.1 | 0 | 7 | 13 | 0 |
 | `drizzle-orm` | 0.45.4 | 0 | 18 | 0 | 0 |
 | `@tanstack/react-router` | 1.171.0 | 0 | 8 | 5 | 0 |
 | `react` | 19.3.1 | 0 | 13 | 0 | 0 |
@@ -142,7 +127,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `@testing-library/user-event` | 14.6.15 | 0 | 0 | 0 | 0 |
 | `hono` | 5.0.3 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 4.3.5 | 0 | 0 | 0 | 0 |
-| **Total** | | **1** | **167** | **57** | **5** |
+| **Total** | | **0** | **167** | **58** | **5** |
 
 <details>
 <summary>Results by rule (82 rules)</summary>
@@ -158,7 +143,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`DRIZZLE-010`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/node-postgres/driver.ts#L91-L140) | 0 | 2 | 0 | 0 |
 | [`PG-001`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L673-L675) | 0 | 1 | 0 | 0 |
 | [`PG-004`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 0 | 1 | 0 |
-| [`PG-006`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 1 | 0 | 0 | 0 |
+| [`PG-006`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 0 | 1 | 0 |
 | [`PG-007`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/utils.js#L179-L181) | 0 | 0 | 1 | 0 |
 | [`PG-008`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/query.js#L152-L155) | 0 | 0 | 1 | 0 |
 | [`PG-009`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 1 | 0 | 0 |
@@ -248,7 +233,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/kriasoft/react-starter-kit.git

@@ -6,8 +6,8 @@ The scan reported no problems. 5 of the 2,334 checks stayed open.
 |---|---|
 | Project | [ReBoticsAI/GodMode](https://github.com/ReBoticsAI/GodMode) |
 | Commit | [`bb4d811`](https://github.com/ReBoticsAI/GodMode/tree/bb4d811d5ef27c746ae7a1eb2468dc023d7bba88) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 1,253 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 5 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 4 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 1 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | **Total** | **5** | |
 
 <details>
@@ -41,10 +42,10 @@ The following table groups the open checks by the reason that Code Assist record
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
 | 1 | `MULTER-004` | [apps/bridge/src/routes/dm.ts:73](https://github.com/ReBoticsAI/GodMode/blob/bb4d811d5ef27c746ae7a1eb2468dc023d7bba88/apps/bridge/src/routes/dm.ts#L73) | Cannot verify multer#default limits.fileSize |
-| 2 | `REACT-001` | [apps/web/src/App.tsx:343](https://github.com/ReBoticsAI/GodMode/blob/bb4d811d5ef27c746ae7a1eb2468dc023d7bba88/apps/web/src/App.tsx#L343) | Unresolved argument of react#createElement |
-| 3 | `REACT-001` | [apps/web/src/components/chat-shell/ChatShellDrawer.tsx:317](https://github.com/ReBoticsAI/GodMode/blob/bb4d811d5ef27c746ae7a1eb2468dc023d7bba88/apps/web/src/components/chat-shell/ChatShellDrawer.tsx#L317) | Unresolved argument of react#createElement |
-| 4 | `REACT-DOM-003` | [apps/web/src/components/intelligence/AgentSearch.tsx:255](https://github.com/ReBoticsAI/GodMode/blob/bb4d811d5ef27c746ae7a1eb2468dc023d7bba88/apps/web/src/components/intelligence/AgentSearch.tsx#L255) | Unresolved argument of react-dom#createPortal |
-| 5 | `REACT-DOM-003` | [apps/web/src/components/intelligence/ChatTargetSearch.tsx:401](https://github.com/ReBoticsAI/GodMode/blob/bb4d811d5ef27c746ae7a1eb2468dc023d7bba88/apps/web/src/components/intelligence/ChatTargetSearch.tsx#L401) | Unresolved argument of react-dom#createPortal |
+| 2 | `REACT-001` | [apps/web/src/App.tsx:343](https://github.com/ReBoticsAI/GodMode/blob/bb4d811d5ef27c746ae7a1eb2468dc023d7bba88/apps/web/src/App.tsx#L343) | A condition decides whether react#createElement runs |
+| 3 | `REACT-001` | [apps/web/src/components/chat-shell/ChatShellDrawer.tsx:317](https://github.com/ReBoticsAI/GodMode/blob/bb4d811d5ef27c746ae7a1eb2468dc023d7bba88/apps/web/src/components/chat-shell/ChatShellDrawer.tsx#L317) | A condition decides whether react#createElement runs |
+| 4 | `REACT-DOM-003` | [apps/web/src/components/intelligence/AgentSearch.tsx:255](https://github.com/ReBoticsAI/GodMode/blob/bb4d811d5ef27c746ae7a1eb2468dc023d7bba88/apps/web/src/components/intelligence/AgentSearch.tsx#L255) | A condition decides whether react-dom#createPortal runs |
+| 5 | `REACT-DOM-003` | [apps/web/src/components/intelligence/ChatTargetSearch.tsx:401](https://github.com/ReBoticsAI/GodMode/blob/bb4d811d5ef27c746ae7a1eb2468dc023d7bba88/apps/web/src/components/intelligence/ChatTargetSearch.tsx#L401) | A condition decides whether react-dom#createPortal runs |
 
 </details>
 
@@ -128,7 +129,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/ReBoticsAI/GodMode.git

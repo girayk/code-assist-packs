@@ -1,13 +1,13 @@
 # laststance/nsx
 
-The scan reported 1 warning. Nobody has reviewed the warning yet.
+The scan reported 1 warning. The review confirmed it.
 
 | | |
 |---|---|
 | Project | [laststance/nsx](https://github.com/laststance/nsx), "Auto post of web page list you read that day." |
 | Commit | [`5715160`](https://github.com/laststance/nsx/tree/5715160cb2453dc9568efc331ae350b4b6170207) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 286 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -35,7 +35,7 @@ Every check is listed in [laststance__nsx.csv](laststance__nsx.csv).
 | Rule | `SENTRY-NODE-009` ([source](https://github.com/getsentry/sentry-javascript/blob/5de8a7284fa68d83585022218b1a2d69db575441/packages/server-utils/src/integrations/express/error-handler.ts#L75-L79)) |
 | Severity | Warning |
 | Library | `@sentry/node` 11.29.0 |
-| Review | Not reviewed |
+| Review | Confirmed by reading the code |
 
 **Problem.** The framework error-handler setup helpers are deprecated in v11: expressIntegration(), fastifyIntegration(), koaIntegration() and hapiIntegration() capture route errors themselves. They still work but are documented for removal in the next major version.
 
@@ -54,7 +54,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 61 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 32 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 29 | It is added in a way that the source does not show completely. |
 | **Total** | **61** | |
 
 <details>
@@ -69,36 +70,36 @@ The following table groups the open checks by the reason that Code Assist record
 | 5 | `AXIOS-012` | [browser-extension/src/entrypoints/popup/App.tsx:102](https://github.com/laststance/nsx/blob/5715160cb2453dc9568efc331ae350b4b6170207/browser-extension/src/entrypoints/popup/App.tsx#L102) | Cannot verify axios#default.get validateStatus |
 | 6 | `AXIOS-013` | [browser-extension/src/entrypoints/popup/App.tsx:196](https://github.com/laststance/nsx/blob/5715160cb2453dc9568efc331ae350b4b6170207/browser-extension/src/entrypoints/popup/App.tsx#L196) | Cannot verify axios#default.post validateStatus |
 | 7 | `CORS-002` | [server/index.ts:76](https://github.com/laststance/nsx/blob/5715160cb2453dc9568efc331ae350b4b6170207/server/index.ts#L76) | Cannot verify cors#default origin |
-| 8 | `EXPRESS-001` | [server/index.ts:101](https://github.com/laststance/nsx/blob/5715160cb2453dc9568efc331ae350b4b6170207/server/index.ts#L101) | Unresolved argument of express#default.static |
-| 9 | `EXPRESS-001` | [server/index.ts:102](https://github.com/laststance/nsx/blob/5715160cb2453dc9568efc331ae350b4b6170207/server/index.ts#L102) | Unresolved argument of express#default.static |
-| 10 | `EXPRESS-005` | [server/index.ts:62](https://github.com/laststance/nsx/blob/5715160cb2453dc9568efc331ae350b4b6170207/server/index.ts#L62) | Unresolved argument of express#default |
+| 8 | `EXPRESS-001` | [server/index.ts:101](https://github.com/laststance/nsx/blob/5715160cb2453dc9568efc331ae350b4b6170207/server/index.ts#L101) | A condition decides whether express#default.static runs |
+| 9 | `EXPRESS-001` | [server/index.ts:102](https://github.com/laststance/nsx/blob/5715160cb2453dc9568efc331ae350b4b6170207/server/index.ts#L102) | A condition decides whether express#default.static runs |
+| 10 | `EXPRESS-005` | [server/index.ts:62](https://github.com/laststance/nsx/blob/5715160cb2453dc9568efc331ae350b4b6170207/server/index.ts#L62) | A condition decides whether express#default runs |
 | 11 | `EXPRESS-005` | [server/index.ts:87](https://github.com/laststance/nsx/blob/5715160cb2453dc9568efc331ae350b4b6170207/server/index.ts#L87) | Unresolved condition argument of express#default |
-| 12 | `EXPRESS-005` | [server/index.ts:101](https://github.com/laststance/nsx/blob/5715160cb2453dc9568efc331ae350b4b6170207/server/index.ts#L101) | Unresolved argument of express#default |
-| 13 | `EXPRESS-005` | [server/index.ts:102](https://github.com/laststance/nsx/blob/5715160cb2453dc9568efc331ae350b4b6170207/server/index.ts#L102) | Unresolved argument of express#default |
-| 14 | `EXPRESS-007` | [server/routes/post.ts:51](https://github.com/laststance/nsx/blob/5715160cb2453dc9568efc331ae350b4b6170207/server/routes/post.ts#L51) | Unresolved argument of express#default.Router |
-| 15 | `EXPRESS-007` | [server/routes/post.ts:64](https://github.com/laststance/nsx/blob/5715160cb2453dc9568efc331ae350b4b6170207/server/routes/post.ts#L64) | Unresolved argument of express#default.Router |
-| 16 | `EXPRESS-007` | [server/routes/post.ts:72](https://github.com/laststance/nsx/blob/5715160cb2453dc9568efc331ae350b4b6170207/server/routes/post.ts#L72) | Unresolved argument of express#default.Router |
-| 17 | `EXPRESS-007` | [server/routes/post.ts:75](https://github.com/laststance/nsx/blob/5715160cb2453dc9568efc331ae350b4b6170207/server/routes/post.ts#L75) | Unresolved argument of express#default.Router |
-| 18 | `EXPRESS-007` | [server/routes/post.ts:97](https://github.com/laststance/nsx/blob/5715160cb2453dc9568efc331ae350b4b6170207/server/routes/post.ts#L97) | Unresolved argument of express#default.Router |
-| 19 | `EXPRESS-007` | [server/routes/post.ts:102](https://github.com/laststance/nsx/blob/5715160cb2453dc9568efc331ae350b4b6170207/server/routes/post.ts#L102) | Unresolved argument of express#default.Router |
-| 20 | `EXPRESS-007` | [server/routes/post.ts:154](https://github.com/laststance/nsx/blob/5715160cb2453dc9568efc331ae350b4b6170207/server/routes/post.ts#L154) | Unresolved argument of express#default.Router |
-| 21 | `EXPRESS-007` | [server/routes/post.ts:157](https://github.com/laststance/nsx/blob/5715160cb2453dc9568efc331ae350b4b6170207/server/routes/post.ts#L157) | Unresolved argument of express#default.Router |
-| 22 | `EXPRESS-007` | [server/routes/post.ts:188](https://github.com/laststance/nsx/blob/5715160cb2453dc9568efc331ae350b4b6170207/server/routes/post.ts#L188) | Unresolved argument of express#default.Router |
-| 23 | `EXPRESS-007` | [server/routes/post.ts:191](https://github.com/laststance/nsx/blob/5715160cb2453dc9568efc331ae350b4b6170207/server/routes/post.ts#L191) | Unresolved argument of express#default.Router |
-| 24 | `EXPRESS-007` | [server/routes/stock.ts:221](https://github.com/laststance/nsx/blob/5715160cb2453dc9568efc331ae350b4b6170207/server/routes/stock.ts#L221) | Unresolved argument of express#default.Router |
-| 25 | `EXPRESS-007` | [server/routes/stock.ts:226](https://github.com/laststance/nsx/blob/5715160cb2453dc9568efc331ae350b4b6170207/server/routes/stock.ts#L226) | Unresolved argument of express#default.Router |
-| 26 | `EXPRESS-007` | [server/routes/tweet.ts:164](https://github.com/laststance/nsx/blob/5715160cb2453dc9568efc331ae350b4b6170207/server/routes/tweet.ts#L164) | Unresolved argument of express#default.Router |
-| 27 | `EXPRESS-007` | [server/routes/tweet.ts:169](https://github.com/laststance/nsx/blob/5715160cb2453dc9568efc331ae350b4b6170207/server/routes/tweet.ts#L169) | Unresolved argument of express#default.Router |
-| 28 | `EXPRESS-007` | [server/routes/user.ts:281](https://github.com/laststance/nsx/blob/5715160cb2453dc9568efc331ae350b4b6170207/server/routes/user.ts#L281) | Unresolved argument of express#default.Router |
-| 29 | `EXPRESS-007` | [server/routes/user.ts:294](https://github.com/laststance/nsx/blob/5715160cb2453dc9568efc331ae350b4b6170207/server/routes/user.ts#L294) | Unresolved argument of express#default.Router |
-| 30 | `EXPRESS-007` | [server/routes/user.ts:296](https://github.com/laststance/nsx/blob/5715160cb2453dc9568efc331ae350b4b6170207/server/routes/user.ts#L296) | Unresolved argument of express#default.Router |
-| 31 | `EXPRESS-007` | [server/routes/user.ts:311](https://github.com/laststance/nsx/blob/5715160cb2453dc9568efc331ae350b4b6170207/server/routes/user.ts#L311) | Unresolved argument of express#default.Router |
-| 32 | `EXPRESS-007` | [server/routes/user.ts:341](https://github.com/laststance/nsx/blob/5715160cb2453dc9568efc331ae350b4b6170207/server/routes/user.ts#L341) | Unresolved argument of express#default.Router |
-| 33 | `EXPRESS-014` | [server/index.ts:106](https://github.com/laststance/nsx/blob/5715160cb2453dc9568efc331ae350b4b6170207/server/index.ts#L106) | Unresolved argument of express#default |
-| 34 | `EXPRESS-019` | [server/index.ts:101](https://github.com/laststance/nsx/blob/5715160cb2453dc9568efc331ae350b4b6170207/server/index.ts#L101) | Cannot verify express#default.static setHeaders |
-| 35 | `EXPRESS-019` | [server/index.ts:102](https://github.com/laststance/nsx/blob/5715160cb2453dc9568efc331ae350b4b6170207/server/index.ts#L102) | Cannot verify express#default.static setHeaders |
-| 36 | `EXPRESS-021` | [server/index.ts:106](https://github.com/laststance/nsx/blob/5715160cb2453dc9568efc331ae350b4b6170207/server/index.ts#L106) | Unresolved argument of express#default |
-| 37 | `EXPRESS-022` | [server/index.ts:105](https://github.com/laststance/nsx/blob/5715160cb2453dc9568efc331ae350b4b6170207/server/index.ts#L105) | Unresolved argument of express#default |
+| 12 | `EXPRESS-005` | [server/index.ts:101](https://github.com/laststance/nsx/blob/5715160cb2453dc9568efc331ae350b4b6170207/server/index.ts#L101) | A condition decides whether express#default runs |
+| 13 | `EXPRESS-005` | [server/index.ts:102](https://github.com/laststance/nsx/blob/5715160cb2453dc9568efc331ae350b4b6170207/server/index.ts#L102) | A condition decides whether express#default runs |
+| 14 | `EXPRESS-007` | [server/routes/post.ts:51](https://github.com/laststance/nsx/blob/5715160cb2453dc9568efc331ae350b4b6170207/server/routes/post.ts#L51) | A condition decides whether express#default.Router runs |
+| 15 | `EXPRESS-007` | [server/routes/post.ts:64](https://github.com/laststance/nsx/blob/5715160cb2453dc9568efc331ae350b4b6170207/server/routes/post.ts#L64) | A condition decides whether express#default.Router runs |
+| 16 | `EXPRESS-007` | [server/routes/post.ts:72](https://github.com/laststance/nsx/blob/5715160cb2453dc9568efc331ae350b4b6170207/server/routes/post.ts#L72) | A condition decides whether express#default.Router runs |
+| 17 | `EXPRESS-007` | [server/routes/post.ts:75](https://github.com/laststance/nsx/blob/5715160cb2453dc9568efc331ae350b4b6170207/server/routes/post.ts#L75) | A condition decides whether express#default.Router runs |
+| 18 | `EXPRESS-007` | [server/routes/post.ts:97](https://github.com/laststance/nsx/blob/5715160cb2453dc9568efc331ae350b4b6170207/server/routes/post.ts#L97) | A condition decides whether express#default.Router runs |
+| 19 | `EXPRESS-007` | [server/routes/post.ts:102](https://github.com/laststance/nsx/blob/5715160cb2453dc9568efc331ae350b4b6170207/server/routes/post.ts#L102) | A condition decides whether express#default.Router runs |
+| 20 | `EXPRESS-007` | [server/routes/post.ts:154](https://github.com/laststance/nsx/blob/5715160cb2453dc9568efc331ae350b4b6170207/server/routes/post.ts#L154) | A condition decides whether express#default.Router runs |
+| 21 | `EXPRESS-007` | [server/routes/post.ts:157](https://github.com/laststance/nsx/blob/5715160cb2453dc9568efc331ae350b4b6170207/server/routes/post.ts#L157) | A condition decides whether express#default.Router runs |
+| 22 | `EXPRESS-007` | [server/routes/post.ts:188](https://github.com/laststance/nsx/blob/5715160cb2453dc9568efc331ae350b4b6170207/server/routes/post.ts#L188) | A condition decides whether express#default.Router runs |
+| 23 | `EXPRESS-007` | [server/routes/post.ts:191](https://github.com/laststance/nsx/blob/5715160cb2453dc9568efc331ae350b4b6170207/server/routes/post.ts#L191) | A condition decides whether express#default.Router runs |
+| 24 | `EXPRESS-007` | [server/routes/stock.ts:221](https://github.com/laststance/nsx/blob/5715160cb2453dc9568efc331ae350b4b6170207/server/routes/stock.ts#L221) | A condition decides whether express#default.Router runs |
+| 25 | `EXPRESS-007` | [server/routes/stock.ts:226](https://github.com/laststance/nsx/blob/5715160cb2453dc9568efc331ae350b4b6170207/server/routes/stock.ts#L226) | A condition decides whether express#default.Router runs |
+| 26 | `EXPRESS-007` | [server/routes/tweet.ts:164](https://github.com/laststance/nsx/blob/5715160cb2453dc9568efc331ae350b4b6170207/server/routes/tweet.ts#L164) | A condition decides whether express#default.Router runs |
+| 27 | `EXPRESS-007` | [server/routes/tweet.ts:169](https://github.com/laststance/nsx/blob/5715160cb2453dc9568efc331ae350b4b6170207/server/routes/tweet.ts#L169) | A condition decides whether express#default.Router runs |
+| 28 | `EXPRESS-007` | [server/routes/user.ts:281](https://github.com/laststance/nsx/blob/5715160cb2453dc9568efc331ae350b4b6170207/server/routes/user.ts#L281) | A condition decides whether express#default.Router runs |
+| 29 | `EXPRESS-007` | [server/routes/user.ts:294](https://github.com/laststance/nsx/blob/5715160cb2453dc9568efc331ae350b4b6170207/server/routes/user.ts#L294) | A condition decides whether express#default.Router runs |
+| 30 | `EXPRESS-007` | [server/routes/user.ts:296](https://github.com/laststance/nsx/blob/5715160cb2453dc9568efc331ae350b4b6170207/server/routes/user.ts#L296) | A condition decides whether express#default.Router runs |
+| 31 | `EXPRESS-007` | [server/routes/user.ts:311](https://github.com/laststance/nsx/blob/5715160cb2453dc9568efc331ae350b4b6170207/server/routes/user.ts#L311) | A condition decides whether express#default.Router runs |
+| 32 | `EXPRESS-007` | [server/routes/user.ts:341](https://github.com/laststance/nsx/blob/5715160cb2453dc9568efc331ae350b4b6170207/server/routes/user.ts#L341) | A condition decides whether express#default.Router runs |
+| 33 | `EXPRESS-014` | [server/index.ts:106](https://github.com/laststance/nsx/blob/5715160cb2453dc9568efc331ae350b4b6170207/server/index.ts#L106) | A condition decides whether express#default runs |
+| 34 | `EXPRESS-019` | [server/index.ts:101](https://github.com/laststance/nsx/blob/5715160cb2453dc9568efc331ae350b4b6170207/server/index.ts#L101) | A condition decides whether express#default.static runs |
+| 35 | `EXPRESS-019` | [server/index.ts:102](https://github.com/laststance/nsx/blob/5715160cb2453dc9568efc331ae350b4b6170207/server/index.ts#L102) | A condition decides whether express#default.static runs |
+| 36 | `EXPRESS-021` | [server/index.ts:106](https://github.com/laststance/nsx/blob/5715160cb2453dc9568efc331ae350b4b6170207/server/index.ts#L106) | A condition decides whether express#default runs |
+| 37 | `EXPRESS-022` | [server/index.ts:105](https://github.com/laststance/nsx/blob/5715160cb2453dc9568efc331ae350b4b6170207/server/index.ts#L105) | A condition decides whether express#default runs |
 | 38 | `EXPRESS-022` | [server/routes/personalAccessToken.ts:217](https://github.com/laststance/nsx/blob/5715160cb2453dc9568efc331ae350b4b6170207/server/routes/personalAccessToken.ts#L217) | Unresolved argument of express#default.Router |
 | 39 | `EXPRESS-022` | [server/routes/translate.ts:54](https://github.com/laststance/nsx/blob/5715160cb2453dc9568efc331ae350b4b6170207/server/routes/translate.ts#L54) | Unresolved argument of express#default.Router |
 | 40 | `EXPRESS-022` | [server/routes/user.ts:182](https://github.com/laststance/nsx/blob/5715160cb2453dc9568efc331ae350b4b6170207/server/routes/user.ts#L182) | Unresolved argument of express#default.Router |
@@ -295,7 +296,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/laststance/nsx.git

@@ -6,8 +6,8 @@ The scan reported no problems. 16 of the 124 checks stayed open.
 |---|---|
 | Project | [ArtiGaund/studysprout-realtime-server](https://github.com/ArtiGaund/studysprout-realtime-server) |
 | Commit | [`f0dcd7e`](https://github.com/ArtiGaund/studysprout-realtime-server/tree/f0dcd7ed9ceedd09fa70d2a06e290a6b91fed2fe) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 4 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 16 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 14 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 2 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | **Total** | **16** | |
 
 <details>
@@ -41,20 +42,20 @@ The following table groups the open checks by the reason that Code Assist record
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
 | 1 | `CORS-002` | [server.ts:34](https://github.com/ArtiGaund/studysprout-realtime-server/blob/f0dcd7ed9ceedd09fa70d2a06e290a6b91fed2fe/server.ts#L34) | Cannot verify cors#default origin |
-| 2 | `EXPRESS-007` | [server.ts:1075](https://github.com/ArtiGaund/studysprout-realtime-server/blob/f0dcd7ed9ceedd09fa70d2a06e290a6b91fed2fe/server.ts#L1075) | Unresolved argument of express#default |
-| 3 | `EXPRESS-007` | [server.ts:1094](https://github.com/ArtiGaund/studysprout-realtime-server/blob/f0dcd7ed9ceedd09fa70d2a06e290a6b91fed2fe/server.ts#L1094) | Unresolved argument of express#default |
-| 4 | `EXPRESS-007` | [server.ts:1107](https://github.com/ArtiGaund/studysprout-realtime-server/blob/f0dcd7ed9ceedd09fa70d2a06e290a6b91fed2fe/server.ts#L1107) | Unresolved argument of express#default |
-| 5 | `SOCKETIO-001` | [server.ts:336](https://github.com/ArtiGaund/studysprout-realtime-server/blob/f0dcd7ed9ceedd09fa70d2a06e290a6b91fed2fe/server.ts#L336) | Unresolved argument of socket.io#Server |
-| 6 | `SOCKETIO-001` | [server.ts:599](https://github.com/ArtiGaund/studysprout-realtime-server/blob/f0dcd7ed9ceedd09fa70d2a06e290a6b91fed2fe/server.ts#L599) | Unresolved argument of socket.io#Server |
-| 7 | `SOCKETIO-001` | [server.ts:634](https://github.com/ArtiGaund/studysprout-realtime-server/blob/f0dcd7ed9ceedd09fa70d2a06e290a6b91fed2fe/server.ts#L634) | Unresolved argument of socket.io#Server |
-| 8 | `SOCKETIO-001` | [server.ts:668](https://github.com/ArtiGaund/studysprout-realtime-server/blob/f0dcd7ed9ceedd09fa70d2a06e290a6b91fed2fe/server.ts#L668) | Unresolved argument of socket.io#Server |
-| 9 | `SOCKETIO-001` | [server.ts:792](https://github.com/ArtiGaund/studysprout-realtime-server/blob/f0dcd7ed9ceedd09fa70d2a06e290a6b91fed2fe/server.ts#L792) | Unresolved argument of socket.io#Server |
-| 10 | `SOCKETIO-001` | [server.ts:1167](https://github.com/ArtiGaund/studysprout-realtime-server/blob/f0dcd7ed9ceedd09fa70d2a06e290a6b91fed2fe/server.ts#L1167) | Unresolved argument of socket.io#Server |
-| 11 | `SOCKETIO-002` | [server.ts:193](https://github.com/ArtiGaund/studysprout-realtime-server/blob/f0dcd7ed9ceedd09fa70d2a06e290a6b91fed2fe/server.ts#L193) | Unresolved argument of socket.io#Server |
-| 12 | `SOCKETIO-002` | [server.ts:258](https://github.com/ArtiGaund/studysprout-realtime-server/blob/f0dcd7ed9ceedd09fa70d2a06e290a6b91fed2fe/server.ts#L258) | Unresolved argument of socket.io#Server |
-| 13 | `SOCKETIO-002` | [server.ts:267](https://github.com/ArtiGaund/studysprout-realtime-server/blob/f0dcd7ed9ceedd09fa70d2a06e290a6b91fed2fe/server.ts#L267) | Unresolved argument of socket.io#Server |
-| 14 | `SOCKETIO-002` | [server.ts:276](https://github.com/ArtiGaund/studysprout-realtime-server/blob/f0dcd7ed9ceedd09fa70d2a06e290a6b91fed2fe/server.ts#L276) | Unresolved argument of socket.io#Server |
-| 15 | `SOCKETIO-002` | [server.ts:690](https://github.com/ArtiGaund/studysprout-realtime-server/blob/f0dcd7ed9ceedd09fa70d2a06e290a6b91fed2fe/server.ts#L690) | Unresolved argument of socket.io#Server |
+| 2 | `EXPRESS-007` | [server.ts:1075](https://github.com/ArtiGaund/studysprout-realtime-server/blob/f0dcd7ed9ceedd09fa70d2a06e290a6b91fed2fe/server.ts#L1075) | A condition decides whether express#default runs |
+| 3 | `EXPRESS-007` | [server.ts:1094](https://github.com/ArtiGaund/studysprout-realtime-server/blob/f0dcd7ed9ceedd09fa70d2a06e290a6b91fed2fe/server.ts#L1094) | A condition decides whether express#default runs |
+| 4 | `EXPRESS-007` | [server.ts:1107](https://github.com/ArtiGaund/studysprout-realtime-server/blob/f0dcd7ed9ceedd09fa70d2a06e290a6b91fed2fe/server.ts#L1107) | A condition decides whether express#default runs |
+| 5 | `SOCKETIO-001` | [server.ts:336](https://github.com/ArtiGaund/studysprout-realtime-server/blob/f0dcd7ed9ceedd09fa70d2a06e290a6b91fed2fe/server.ts#L336) | A condition decides whether socket.io#Server runs |
+| 6 | `SOCKETIO-001` | [server.ts:599](https://github.com/ArtiGaund/studysprout-realtime-server/blob/f0dcd7ed9ceedd09fa70d2a06e290a6b91fed2fe/server.ts#L599) | A condition decides whether socket.io#Server runs |
+| 7 | `SOCKETIO-001` | [server.ts:634](https://github.com/ArtiGaund/studysprout-realtime-server/blob/f0dcd7ed9ceedd09fa70d2a06e290a6b91fed2fe/server.ts#L634) | A condition decides whether socket.io#Server runs |
+| 8 | `SOCKETIO-001` | [server.ts:668](https://github.com/ArtiGaund/studysprout-realtime-server/blob/f0dcd7ed9ceedd09fa70d2a06e290a6b91fed2fe/server.ts#L668) | A condition decides whether socket.io#Server runs |
+| 9 | `SOCKETIO-001` | [server.ts:792](https://github.com/ArtiGaund/studysprout-realtime-server/blob/f0dcd7ed9ceedd09fa70d2a06e290a6b91fed2fe/server.ts#L792) | A condition decides whether socket.io#Server runs |
+| 10 | `SOCKETIO-001` | [server.ts:1167](https://github.com/ArtiGaund/studysprout-realtime-server/blob/f0dcd7ed9ceedd09fa70d2a06e290a6b91fed2fe/server.ts#L1167) | A condition decides whether socket.io#Server runs |
+| 11 | `SOCKETIO-002` | [server.ts:193](https://github.com/ArtiGaund/studysprout-realtime-server/blob/f0dcd7ed9ceedd09fa70d2a06e290a6b91fed2fe/server.ts#L193) | A condition decides whether socket.io#Server runs |
+| 12 | `SOCKETIO-002` | [server.ts:258](https://github.com/ArtiGaund/studysprout-realtime-server/blob/f0dcd7ed9ceedd09fa70d2a06e290a6b91fed2fe/server.ts#L258) | A condition decides whether socket.io#Server runs |
+| 13 | `SOCKETIO-002` | [server.ts:267](https://github.com/ArtiGaund/studysprout-realtime-server/blob/f0dcd7ed9ceedd09fa70d2a06e290a6b91fed2fe/server.ts#L267) | A condition decides whether socket.io#Server runs |
+| 14 | `SOCKETIO-002` | [server.ts:276](https://github.com/ArtiGaund/studysprout-realtime-server/blob/f0dcd7ed9ceedd09fa70d2a06e290a6b91fed2fe/server.ts#L276) | A condition decides whether socket.io#Server runs |
+| 15 | `SOCKETIO-002` | [server.ts:690](https://github.com/ArtiGaund/studysprout-realtime-server/blob/f0dcd7ed9ceedd09fa70d2a06e290a6b91fed2fe/server.ts#L690) | A condition decides whether socket.io#Server runs |
 | 16 | `SOCKETIO-004` | [server.ts:93](https://github.com/ArtiGaund/studysprout-realtime-server/blob/f0dcd7ed9ceedd09fa70d2a06e290a6b91fed2fe/server.ts#L93) | Unresolved argument of socket.io#Server |
 
 </details>
@@ -125,7 +126,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/ArtiGaund/studysprout-realtime-server.git

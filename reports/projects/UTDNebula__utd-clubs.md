@@ -1,26 +1,26 @@
 # UTDNebula/utd-clubs
 
-The scan reported 11 warnings. Nobody has reviewed the warnings yet.
+The scan reported 11 warnings. The review confirmed all of them.
 
 | | |
 |---|---|
 | Project | [UTDNebula/utd-clubs](https://github.com/UTDNebula/utd-clubs) |
 | Commit | [`0a5e5a6`](https://github.com/UTDNebula/utd-clubs/tree/0a5e5a610973dd3fe007d6a303f143b58c147b7c) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 326 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 2,549 checks. A check is one rule applied to one place in the code.
+Code Assist made 2,542 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 11 | Code Assist found that the code breaks the rule |
-| Passed | 605 | The code follows the rule |
+| Passed | 598 | The code follows the rule |
 | Open | 645 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 1,288 | The rule does not concern this place or the installed version |
-| **Total** | **2,549** | |
+| **Total** | **2,542** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
@@ -35,7 +35,7 @@ Every check is listed in [UTDNebula__utd-clubs.csv](UTDNebula__utd-clubs.csv). S
 | Rule | `TQ-FORM-014` ([source](https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/docs/framework/react/guides/reactivity.md#L31-L31)) |
 | Severity | Warning |
 | Library | `@tanstack/react-form` 1.33.2 |
-| Review | Not reviewed |
+| Review | Confirmed by a script: 10, Confirmed by reading the code: 1 |
 
 **Problem.** useStore is a deprecated alias re-exported from @tanstack/react-store; the React guide tells you to replace it with useSelector.
 
@@ -64,14 +64,14 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 306 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | No separate reason recorded | 238 | Usually a project-wide gap, listed below, keeps these checks open. |
-| An export or result cannot be read | 45 | Another function builds it. |
+| A value cannot be read with certainty | 221 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 85 | It is added in a way that the source does not show completely. |
+| A configuration value cannot be read | 44 | For example, a function builds the configuration. |
 | The rendered output cannot be read | 43 | It comes from other components or from a condition. |
-| A configuration value cannot be read | 7 | For example, a function builds the configuration. |
+| An export or result cannot be read | 9 | Another function builds it. |
 | The call cannot be followed | 3 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
 | The code may not run | 2 | It depends on a condition that the source does not settle. |
-| A module or registration cannot be read | 1 | It is added in a way that the source does not show completely. |
 | **Total** | **645** | |
 
 The scan also recorded these project-wide gaps:
@@ -91,7 +91,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `@tanstack/react-query` | 5.100.13 | 0 | 14 | 200 | 0 |
 | `react` | 19.2.6 | 0 | 150 | 5 | 0 |
 | `@trpc/server` | 11.17.0 | 0 | 29 | 58 | 0 |
-| `drizzle-orm` | 0.45.2 | 0 | 77 | 3 | 0 |
+| `drizzle-orm` | 0.45.2 | 0 | 70 | 3 | 0 |
 | `date-fns` | 4.3.0 | 0 | 2 | 19 | 0 |
 | `@tanstack/react-form` | 1.33.2 | 11 | 2 | 1 | 0 |
 | `zustand` | 5.0.13 | 0 | 8 | 0 | 0 |
@@ -99,10 +99,10 @@ The following table lists the libraries in this project that have a rule pack.
 | `better-auth` | 1.7.5 | 0 | 2 | 0 | 1 |
 | `react-dom` | 19.2.6 | 0 | 0 | 1 | 0 |
 | `tailwindcss` | 4.3.0 | 0 | 0 | 0 | 0 |
-| **Total** | | **11** | **605** | **645** | **1,288** |
+| **Total** | | **11** | **598** | **645** | **1,288** |
 
 <details>
-<summary>Results by rule (96 rules)</summary>
+<summary>Results by rule (95 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
@@ -120,7 +120,6 @@ The following table lists the libraries in this project that have a rule pack.
 | [`DRIZZLE-008`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L508-L513) | 0 | 0 | 2 | 0 |
 | [`DRIZZLE-012`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/query-promise.ts#L27-L34) | 0 | 20 | 0 | 0 |
 | [`DRIZZLE-018`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/insert.ts#L84-L90) | 0 | 3 | 0 | 0 |
-| [`DRIZZLE-019`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/dialect.ts#L140-L149) | 0 | 7 | 0 | 0 |
 | [`DRIZZLE-025`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/query.ts#L65-L67) | 0 | 15 | 0 | 0 |
 | [`NEXT-ACTION-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/01-directives/use-server.mdx#L48) | 0 | 0 | 5 | 584 |
 | [`NEXT-APP-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/01-getting-started/15-route-handlers.mdx#L140-L171) | 0 | 0 | 30 | 0 |
@@ -220,7 +219,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/UTDNebula/utd-clubs.git

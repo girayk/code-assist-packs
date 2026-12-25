@@ -1,13 +1,13 @@
 # Flowinity/Flowinity
 
-The scan reported 3 warnings. Nobody has reviewed the warnings yet.
+The scan reported 3 warnings. The review confirmed all of them.
 
 | | |
 |---|---|
 | Project | [Flowinity/Flowinity](https://github.com/Flowinity/Flowinity), "TPUv2 Server" |
 | Commit | [`f75f446`](https://github.com/Flowinity/Flowinity/tree/f75f446adc7739761aeab3f2bcd0e92acf8d0602) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 551 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -35,7 +35,7 @@ Every check is listed in [Flowinity__Flowinity.csv](Flowinity__Flowinity.csv). S
 | Rule | `AXIOS-003` ([source](https://github.com/axios/axios/blob/c3ce6ee3de8fe82bed2141f14846e2722021865a/lib/core/Axios.js#L326-L365)) |
 | Severity | Warning |
 | Library | `axios` 1.22.0 |
-| Review | Not reviewed |
+| Review | Confirmed by reading the code |
 
 **Problem.** Every method alias of the default axios object (get, delete, head, options, post, put, patch, query, postForm, putForm, patchForm) and axios.request are async and return the promise from this.request(). Used as a bare statement the promise is discarded, so neither the response nor a rejection ever reaches the caller.
 
@@ -56,7 +56,7 @@ Every check is listed in [Flowinity__Flowinity.csv](Flowinity__Flowinity.csv). S
 | Rule | `AXIOS-004` ([source](https://github.com/axios/axios/blob/c3ce6ee3de8fe82bed2141f14846e2722021865a/lib/axios.js#L28-L44)) |
 | Severity | Warning |
 | Library | `axios` 1.22.0 |
-| Review | Not reviewed |
+| Review | Confirmed by reading the code |
 
 **Problem.** An instance returned by axios.create(config) exposes the same async request methods as the default object (each alias awaits/returns this.request()). Called as a bare statement the returned promise is discarded, so a failed request becomes an unhandled rejection and the data is never read.
 
@@ -75,7 +75,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 30 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 20 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 10 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | **Total** | **30** | |
 
 <details>
@@ -83,33 +84,33 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `AXIOS-006` | [app/services/mediaProxy.service.ts:14](https://github.com/Flowinity/Flowinity/blob/f75f446adc7739761aeab3f2bcd0e92acf8d0602/app/services/mediaProxy.service.ts#L14) | Cannot verify axios#default.get baseUrl, withXsrfToken |
-| 2 | `AXIOS-007` | [app/controllers/v3/user.controller.ts:212](https://github.com/Flowinity/Flowinity/blob/f75f446adc7739761aeab3f2bcd0e92acf8d0602/app/controllers/v3/user.controller.ts#L212) | Cannot verify axios#default.post baseUrl, withXsrfToken |
-| 3 | `AXIOS-007` | [app/services/aws.service.ts:286](https://github.com/Flowinity/Flowinity/blob/f75f446adc7739761aeab3f2bcd0e92acf8d0602/app/services/aws.service.ts#L286) | Cannot verify axios#default.post baseUrl, withXsrfToken |
-| 4 | `AXIOS-007` | [app/services/gallery.service.ts:253](https://github.com/Flowinity/Flowinity/blob/f75f446adc7739761aeab3f2bcd0e92acf8d0602/app/services/gallery.service.ts#L253) | Cannot verify axios#default.post baseUrl, withXsrfToken |
-| 5 | `AXIOS-009` | [app/services/mediaProxy.service.ts:14](https://github.com/Flowinity/Flowinity/blob/f75f446adc7739761aeab3f2bcd0e92acf8d0602/app/services/mediaProxy.service.ts#L14) | Cannot verify axios#default.get transitional.silentJSONParsing, transitional.forcedJSONParsing, transitional.clarifyTimeoutError, transitional.legacyInterceptor |
-| 6 | `AXIOS-010` | [app/controllers/v3/user.controller.ts:212](https://github.com/Flowinity/Flowinity/blob/f75f446adc7739761aeab3f2bcd0e92acf8d0602/app/controllers/v3/user.controller.ts#L212) | Cannot verify axios#default.post transitional.silentJSONParsing, transitional.forcedJSONParsing, transitional.clarifyTimeoutError, transitional.legacyIntercepto |
-| 7 | `AXIOS-010` | [app/services/aws.service.ts:286](https://github.com/Flowinity/Flowinity/blob/f75f446adc7739761aeab3f2bcd0e92acf8d0602/app/services/aws.service.ts#L286) | Cannot verify axios#default.post transitional.silentJSONParsing, transitional.forcedJSONParsing, transitional.clarifyTimeoutError, transitional.legacyIntercepto |
-| 8 | `AXIOS-010` | [app/services/gallery.service.ts:253](https://github.com/Flowinity/Flowinity/blob/f75f446adc7739761aeab3f2bcd0e92acf8d0602/app/services/gallery.service.ts#L253) | Cannot verify axios#default.post transitional.silentJSONParsing, transitional.forcedJSONParsing, transitional.clarifyTimeoutError, transitional.legacyIntercepto |
-| 9 | `AXIOS-012` | [app/services/mediaProxy.service.ts:14](https://github.com/Flowinity/Flowinity/blob/f75f446adc7739761aeab3f2bcd0e92acf8d0602/app/services/mediaProxy.service.ts#L14) | Cannot verify axios#default.get validateStatus |
-| 10 | `AXIOS-013` | [app/controllers/v3/user.controller.ts:212](https://github.com/Flowinity/Flowinity/blob/f75f446adc7739761aeab3f2bcd0e92acf8d0602/app/controllers/v3/user.controller.ts#L212) | Cannot verify axios#default.post validateStatus |
-| 11 | `AXIOS-013` | [app/services/aws.service.ts:286](https://github.com/Flowinity/Flowinity/blob/f75f446adc7739761aeab3f2bcd0e92acf8d0602/app/services/aws.service.ts#L286) | Cannot verify axios#default.post validateStatus |
-| 12 | `AXIOS-013` | [app/services/gallery.service.ts:253](https://github.com/Flowinity/Flowinity/blob/f75f446adc7739761aeab3f2bcd0e92acf8d0602/app/services/gallery.service.ts#L253) | Cannot verify axios#default.post validateStatus |
+| 1 | `AXIOS-006` | [app/services/mediaProxy.service.ts:14](https://github.com/Flowinity/Flowinity/blob/f75f446adc7739761aeab3f2bcd0e92acf8d0602/app/services/mediaProxy.service.ts#L14) | A condition decides whether axios#default.get runs |
+| 2 | `AXIOS-007` | [app/controllers/v3/user.controller.ts:212](https://github.com/Flowinity/Flowinity/blob/f75f446adc7739761aeab3f2bcd0e92acf8d0602/app/controllers/v3/user.controller.ts#L212) | A condition decides whether axios#default.post runs |
+| 3 | `AXIOS-007` | [app/services/aws.service.ts:286](https://github.com/Flowinity/Flowinity/blob/f75f446adc7739761aeab3f2bcd0e92acf8d0602/app/services/aws.service.ts#L286) | A condition decides whether axios#default.post runs |
+| 4 | `AXIOS-007` | [app/services/gallery.service.ts:253](https://github.com/Flowinity/Flowinity/blob/f75f446adc7739761aeab3f2bcd0e92acf8d0602/app/services/gallery.service.ts#L253) | A condition decides whether axios#default.post runs |
+| 5 | `AXIOS-009` | [app/services/mediaProxy.service.ts:14](https://github.com/Flowinity/Flowinity/blob/f75f446adc7739761aeab3f2bcd0e92acf8d0602/app/services/mediaProxy.service.ts#L14) | A condition decides whether axios#default.get runs |
+| 6 | `AXIOS-010` | [app/controllers/v3/user.controller.ts:212](https://github.com/Flowinity/Flowinity/blob/f75f446adc7739761aeab3f2bcd0e92acf8d0602/app/controllers/v3/user.controller.ts#L212) | A condition decides whether axios#default.post runs |
+| 7 | `AXIOS-010` | [app/services/aws.service.ts:286](https://github.com/Flowinity/Flowinity/blob/f75f446adc7739761aeab3f2bcd0e92acf8d0602/app/services/aws.service.ts#L286) | A condition decides whether axios#default.post runs |
+| 8 | `AXIOS-010` | [app/services/gallery.service.ts:253](https://github.com/Flowinity/Flowinity/blob/f75f446adc7739761aeab3f2bcd0e92acf8d0602/app/services/gallery.service.ts#L253) | A condition decides whether axios#default.post runs |
+| 9 | `AXIOS-012` | [app/services/mediaProxy.service.ts:14](https://github.com/Flowinity/Flowinity/blob/f75f446adc7739761aeab3f2bcd0e92acf8d0602/app/services/mediaProxy.service.ts#L14) | A condition decides whether axios#default.get runs |
+| 10 | `AXIOS-013` | [app/controllers/v3/user.controller.ts:212](https://github.com/Flowinity/Flowinity/blob/f75f446adc7739761aeab3f2bcd0e92acf8d0602/app/controllers/v3/user.controller.ts#L212) | A condition decides whether axios#default.post runs |
+| 11 | `AXIOS-013` | [app/services/aws.service.ts:286](https://github.com/Flowinity/Flowinity/blob/f75f446adc7739761aeab3f2bcd0e92acf8d0602/app/services/aws.service.ts#L286) | A condition decides whether axios#default.post runs |
+| 12 | `AXIOS-013` | [app/services/gallery.service.ts:253](https://github.com/Flowinity/Flowinity/blob/f75f446adc7739761aeab3f2bcd0e92acf8d0602/app/services/gallery.service.ts#L253) | A condition decides whether axios#default.post runs |
 | 13 | `JWT-002` | [app/lib/embedParser.ts:63](https://github.com/Flowinity/Flowinity/blob/f75f446adc7739761aeab3f2bcd0e92acf8d0602/app/lib/embedParser.ts#L63) | Unresolved argument of jsonwebtoken#default.sign |
 | 14 | `JWT-002` | [app/services/oauth.service.ts:155](https://github.com/Flowinity/Flowinity/blob/f75f446adc7739761aeab3f2bcd0e92acf8d0602/app/services/oauth.service.ts#L155) | Unresolved argument of jsonwebtoken#default.sign |
 | 15 | `JWT-003` | [app/services/mediaProxy.service.ts:11](https://github.com/Flowinity/Flowinity/blob/f75f446adc7739761aeab3f2bcd0e92acf8d0602/app/services/mediaProxy.service.ts#L11) | Unresolved argument of jsonwebtoken#default.verify |
 | 16 | `JWT-004` | [app/services/mediaProxy.service.ts:11](https://github.com/Flowinity/Flowinity/blob/f75f446adc7739761aeab3f2bcd0e92acf8d0602/app/services/mediaProxy.service.ts#L11) | Unresolved argument of jsonwebtoken#default.verify |
 | 17 | `NODEMAILER-009` | [app/services/admin.service.ts:366](https://github.com/Flowinity/Flowinity/blob/f75f446adc7739761aeab3f2bcd0e92acf8d0602/app/services/admin.service.ts#L366) | Cannot verify nodemailer#default.createTransport secure |
-| 18 | `SOCKETIO-002` | [app/lib/socket-mock.ts:84](https://github.com/Flowinity/Flowinity/blob/f75f446adc7739761aeab3f2bcd0e92acf8d0602/app/lib/socket-mock.ts#L84) | Unresolved argument of socket.io#default |
-| 19 | `SOCKETIO-002` | [app/lib/socket-mock.ts:118](https://github.com/Flowinity/Flowinity/blob/f75f446adc7739761aeab3f2bcd0e92acf8d0602/app/lib/socket-mock.ts#L118) | Unresolved argument of socket.io#default |
-| 20 | `SOCKETIO-002` | [app/lib/socket-mock.ts:133](https://github.com/Flowinity/Flowinity/blob/f75f446adc7739761aeab3f2bcd0e92acf8d0602/app/lib/socket-mock.ts#L133) | Unresolved argument of socket.io#default |
-| 21 | `SOCKETIO-002` | [app/lib/socket-mock.ts:186](https://github.com/Flowinity/Flowinity/blob/f75f446adc7739761aeab3f2bcd0e92acf8d0602/app/lib/socket-mock.ts#L186) | Unresolved argument of socket.io#default |
-| 22 | `SOCKETIO-002` | [app/lib/socket-mock.ts:190](https://github.com/Flowinity/Flowinity/blob/f75f446adc7739761aeab3f2bcd0e92acf8d0602/app/lib/socket-mock.ts#L190) | Unresolved argument of socket.io#default |
-| 23 | `SOCKETIO-002` | [app/lib/socket.ts:84](https://github.com/Flowinity/Flowinity/blob/f75f446adc7739761aeab3f2bcd0e92acf8d0602/app/lib/socket.ts#L84) | Unresolved argument of socket.io#default |
-| 24 | `SOCKETIO-002` | [app/lib/socket.ts:88](https://github.com/Flowinity/Flowinity/blob/f75f446adc7739761aeab3f2bcd0e92acf8d0602/app/lib/socket.ts#L88) | Unresolved argument of socket.io#default |
+| 18 | `SOCKETIO-002` | [app/lib/socket-mock.ts:84](https://github.com/Flowinity/Flowinity/blob/f75f446adc7739761aeab3f2bcd0e92acf8d0602/app/lib/socket-mock.ts#L84) | A condition decides whether socket.io#default runs |
+| 19 | `SOCKETIO-002` | [app/lib/socket-mock.ts:118](https://github.com/Flowinity/Flowinity/blob/f75f446adc7739761aeab3f2bcd0e92acf8d0602/app/lib/socket-mock.ts#L118) | A condition decides whether socket.io#default runs |
+| 20 | `SOCKETIO-002` | [app/lib/socket-mock.ts:133](https://github.com/Flowinity/Flowinity/blob/f75f446adc7739761aeab3f2bcd0e92acf8d0602/app/lib/socket-mock.ts#L133) | A condition decides whether socket.io#default runs |
+| 21 | `SOCKETIO-002` | [app/lib/socket-mock.ts:186](https://github.com/Flowinity/Flowinity/blob/f75f446adc7739761aeab3f2bcd0e92acf8d0602/app/lib/socket-mock.ts#L186) | A condition decides whether socket.io#default runs |
+| 22 | `SOCKETIO-002` | [app/lib/socket-mock.ts:190](https://github.com/Flowinity/Flowinity/blob/f75f446adc7739761aeab3f2bcd0e92acf8d0602/app/lib/socket-mock.ts#L190) | A condition decides whether socket.io#default runs |
+| 23 | `SOCKETIO-002` | [app/lib/socket.ts:84](https://github.com/Flowinity/Flowinity/blob/f75f446adc7739761aeab3f2bcd0e92acf8d0602/app/lib/socket.ts#L84) | A condition decides whether socket.io#default runs |
+| 24 | `SOCKETIO-002` | [app/lib/socket.ts:88](https://github.com/Flowinity/Flowinity/blob/f75f446adc7739761aeab3f2bcd0e92acf8d0602/app/lib/socket.ts#L88) | A condition decides whether socket.io#default runs |
 | 25 | `SOCKETIO-004` | [app/lib/socket-next.ts:15](https://github.com/Flowinity/Flowinity/blob/f75f446adc7739761aeab3f2bcd0e92acf8d0602/app/lib/socket-next.ts#L15) | Unresolved argument of socket.io#Server |
 | 26 | `VUE-007` | [frontend/src/main.ts:70](https://github.com/Flowinity/Flowinity/blob/f75f446adc7739761aeab3f2bcd0e92acf8d0602/frontend/src/main.ts#L70) | Unresolved argument of vue#createApp |
-| 27 | `VUE-007` | [frontend/src/main.ts:73](https://github.com/Flowinity/Flowinity/blob/f75f446adc7739761aeab3f2bcd0e92acf8d0602/frontend/src/main.ts#L73) | Unresolved argument of vue#createApp |
+| 27 | `VUE-007` | [frontend/src/main.ts:73](https://github.com/Flowinity/Flowinity/blob/f75f446adc7739761aeab3f2bcd0e92acf8d0602/frontend/src/main.ts#L73) | A condition decides whether vue#createApp runs |
 | 28 | `VUE-007` | [frontend/src/main.ts:128](https://github.com/Flowinity/Flowinity/blob/f75f446adc7739761aeab3f2bcd0e92acf8d0602/frontend/src/main.ts#L128) | Unresolved argument of vue#createApp |
 | 29 | `VUE-007` | [frontend/src/main.ts:132](https://github.com/Flowinity/Flowinity/blob/f75f446adc7739761aeab3f2bcd0e92acf8d0602/frontend/src/main.ts#L132) | Unresolved argument of vue#createApp |
 | 30 | `VUE-007` | [frontend/src/main.ts:133](https://github.com/Flowinity/Flowinity/blob/f75f446adc7739761aeab3f2bcd0e92acf8d0602/frontend/src/main.ts#L133) | Unresolved argument of vue#createApp |
@@ -259,7 +260,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Flowinity/Flowinity.git

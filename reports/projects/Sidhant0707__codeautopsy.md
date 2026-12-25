@@ -6,8 +6,8 @@ The scan reported no problems. 91 of the 1,599 checks stayed open.
 |---|---|
 | Project | [Sidhant0707/codeautopsy](https://github.com/Sidhant0707/codeautopsy), "&lt;div align="center"> &lt;img src="./public/codeautopsy-logo1.png" alt="CodeAutopsy Logo" width="80" height="80" /> &lt;h1>CodeAutopsy&lt;/h1> &lt;p>&lt;b>An AI-powered diagnostic engine that revers" |
 | Commit | [`3cfbc8d`](https://github.com/Sidhant0707/codeautopsy/tree/3cfbc8d5b56c6e2b3554599774028ef62085ba4e) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 227 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -34,9 +34,10 @@ The following table groups the open checks by the reason that Code Assist record
 |---|---:|---|
 | The call cannot be followed | 24 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
 | An export or result cannot be read | 23 | Another function builds it. |
-| A value cannot be read with certainty | 22 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 21 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | The code may not run | 16 | It depends on a condition that the source does not settle. |
 | The rendered output cannot be read | 6 | It comes from other components or from a condition. |
+| A module or registration cannot be read | 1 | It is added in a way that the source does not show completely. |
 | **Total** | **91** | |
 
 <details>
@@ -122,7 +123,7 @@ The following table groups the open checks by the reason that Code Assist record
 | 76 | `NEXT-RSC-001` | [app/layout.tsx:1](https://github.com/Sidhant0707/codeautopsy/blob/3cfbc8d5b56c6e2b3554599774028ef62085ba4e/app/layout.tsx#L1) | Unresolved nested view calls |
 | 77 | `NEXT-RSC-001` | [app/view/\[...slug\]/page.tsx:1](https://github.com/Sidhant0707/codeautopsy/blob/3cfbc8d5b56c6e2b3554599774028ef62085ba4e/app/view/%5B...slug%5D/page.tsx#L1) | Unresolved nested view calls |
 | 78 | `NEXT-RUNTIME-001` | [app/api/badge/route.ts:13](https://github.com/Sidhant0707/codeautopsy/blob/3cfbc8d5b56c6e2b3554599774028ef62085ba4e/app/api/badge/route.ts#L13) | Unsupported invocation path |
-| 79 | `REACT-DOM-003` | [components/InfoTooltip.tsx:170](https://github.com/Sidhant0707/codeautopsy/blob/3cfbc8d5b56c6e2b3554599774028ef62085ba4e/components/InfoTooltip.tsx#L170) | Unresolved argument of react-dom#createPortal |
+| 79 | `REACT-DOM-003` | [components/InfoTooltip.tsx:170](https://github.com/Sidhant0707/codeautopsy/blob/3cfbc8d5b56c6e2b3554599774028ef62085ba4e/components/InfoTooltip.tsx#L170) | A condition decides whether react-dom#createPortal runs |
 | 80 | `SUPABASE-002` | [app/api/action-sync/route.ts:5](https://github.com/Sidhant0707/codeautopsy/blob/3cfbc8d5b56c6e2b3554599774028ef62085ba4e/app/api/action-sync/route.ts#L5) | Unresolved argument of @supabase/supabase-js#createClient |
 | 81 | `SUPABASE-002` | [app/api/badge/route.ts:8](https://github.com/Sidhant0707/codeautopsy/blob/3cfbc8d5b56c6e2b3554599774028ef62085ba4e/app/api/badge/route.ts#L8) | Unresolved argument of @supabase/supabase-js#createClient |
 | 82 | `SUPABASE-002` | [app/api/webhooks/lemonsqueezy/route.ts:13](https://github.com/Sidhant0707/codeautopsy/blob/3cfbc8d5b56c6e2b3554599774028ef62085ba4e/app/api/webhooks/lemonsqueezy/route.ts#L13) | Unresolved argument of @supabase/supabase-js#createClient |
@@ -220,7 +221,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Sidhant0707/codeautopsy.git

@@ -6,8 +6,8 @@ The scan reported no problems. 217 of the 1,304 checks stayed open.
 |---|---|
 | Project | [1gr14/point0](https://github.com/1gr14/point0) |
 | Commit | [`6c4e561`](https://github.com/1gr14/point0/tree/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 532 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -17,9 +17,9 @@ Code Assist made 1,304 checks. A check is one rule applied to one place in the c
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
-| Passed | 1,056 | The code follows the rule |
+| Passed | 1,053 | The code follows the rule |
 | Open | 217 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 31 | The rule does not concern this place or the installed version |
+| Not applicable | 34 | The rule does not concern this place or the installed version |
 | **Total** | **1,304** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 217 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 133 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 84 | It is added in a way that the source does not show completely. |
 | **Total** | **217** | |
 
 <details>
@@ -53,61 +54,61 @@ The following table groups the open checks by the reason that Code Assist record
 | 11 | `IOREDIS-017` | [packages/engine/tests/backplane-redis-clients.int.test.ts:136](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/engine/tests/backplane-redis-clients.int.test.ts#L136) | Cannot verify ioredis#Redis maxRetriesPerRequest |
 | 12 | `IOREDIS-019` | [packages/engine/tests/backplane-redis-clients.int.test.ts:135](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/engine/tests/backplane-redis-clients.int.test.ts#L135) | Cannot verify ioredis#Redis himportFieldsets |
 | 13 | `IOREDIS-019` | [packages/engine/tests/backplane-redis-clients.int.test.ts:136](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/engine/tests/backplane-redis-clients.int.test.ts#L136) | Cannot verify ioredis#Redis himportFieldsets |
-| 14 | `REACT-001` | [packages/core/src/point0.ts:824](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L824) | Unresolved argument of react#createElement |
-| 15 | `REACT-001` | [packages/core/src/point0.ts:20986](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L20986) | Unresolved argument of react#createElement |
-| 16 | `REACT-001` | [packages/core/src/point0.ts:21558](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L21558) | Unresolved argument of react#createElement |
-| 17 | `REACT-001` | [packages/core/src/point0.ts:21575](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L21575) | Unresolved argument of react#createElement |
-| 18 | `REACT-001` | [packages/core/src/point0.ts:21587](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L21587) | Unresolved argument of react#createElement |
-| 19 | `REACT-001` | [packages/core/src/point0.ts:21591](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L21591) | Unresolved argument of react#createElement |
-| 20 | `REACT-001` | [packages/core/src/point0.ts:21607](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L21607) | Unresolved argument of react#createElement |
-| 21 | `REACT-001` | [packages/core/src/point0.ts:21625](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L21625) | Unresolved argument of react#createElement |
-| 22 | `REACT-001` | [packages/core/src/point0.ts:21629](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L21629) | Unresolved argument of react#createElement |
-| 23 | `REACT-001` | [packages/core/src/point0.ts:21645](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L21645) | Unresolved argument of react#createElement |
-| 24 | `REACT-001` | [packages/core/src/point0.ts:21657](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L21657) | Unresolved argument of react#createElement |
-| 25 | `REACT-001` | [packages/core/src/point0.ts:21661](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L21661) | Unresolved argument of react#createElement |
-| 26 | `REACT-001` | [packages/core/src/point0.ts:21701](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L21701) | Unresolved argument of react#createElement |
-| 27 | `REACT-001` | [packages/core/src/point0.ts:21729](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L21729) | Unresolved argument of react#createElement |
-| 28 | `REACT-001` | [packages/core/src/point0.ts:21732](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L21732) | Unresolved argument of react#createElement |
-| 29 | `REACT-001` | [packages/core/src/point0.ts:21752](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L21752) | Unresolved argument of react#createElement |
-| 30 | `REACT-001` | [packages/core/src/point0.ts:21755](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L21755) | Unresolved argument of react#createElement |
-| 31 | `REACT-001` | [packages/core/src/point0.ts:21780](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L21780) | Unresolved argument of react#createElement |
-| 32 | `REACT-001` | [packages/core/src/point0.ts:21791](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L21791) | Unresolved argument of react#createElement |
-| 33 | `REACT-001` | [packages/core/src/point0.ts:21794](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L21794) | Unresolved argument of react#createElement |
-| 34 | `REACT-001` | [packages/core/src/point0.ts:21799](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L21799) | Unresolved argument of react#createElement |
-| 35 | `REACT-001` | [packages/core/src/point0.ts:21832](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L21832) | Unresolved argument of react#createElement |
-| 36 | `REACT-001` | [packages/core/src/point0.ts:21833](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L21833) | Unresolved argument of react#createElement |
-| 37 | `REACT-001` | [packages/core/src/point0.ts:21837](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L21837) | Unresolved argument of react#createElement |
-| 38 | `REACT-001` | [packages/core/src/point0.ts:21838](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L21838) | Unresolved argument of react#createElement |
-| 39 | `REACT-001` | [packages/core/src/point0.ts:21877](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L21877) | Unresolved argument of react#createElement |
-| 40 | `REACT-001` | [packages/core/src/point0.ts:21878](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L21878) | Unresolved argument of react#createElement |
-| 41 | `REACT-001` | [packages/core/src/point0.ts:21882](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L21882) | Unresolved argument of react#createElement |
-| 42 | `REACT-001` | [packages/core/src/point0.ts:21883](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L21883) | Unresolved argument of react#createElement |
-| 43 | `REACT-001` | [packages/core/src/point0.ts:21985](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L21985) | Unresolved argument of react#createElement |
-| 44 | `REACT-001` | [packages/core/src/point0.ts:21992](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L21992) | Unresolved argument of react#createElement |
-| 45 | `REACT-001` | [packages/core/src/point0.ts:22000](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L22000) | Unresolved argument of react#createElement |
-| 46 | `REACT-001` | [packages/core/src/point0.ts:22008](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L22008) | Unresolved argument of react#createElement |
-| 47 | `REACT-001` | [packages/core/src/rsc.ts:595](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/rsc.ts#L595) | Unresolved argument of react#createElement |
-| 48 | `REACT-001` | [packages/core/src/rsc.ts:771](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/rsc.ts#L771) | Unresolved argument of react#createElement |
-| 49 | `REACT-001` | [packages/core/src/rsc.ts:1025](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/rsc.ts#L1025) | Unresolved argument of react#createElement |
-| 50 | `REACT-001` | [packages/core/src/rsc.ts:1028](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/rsc.ts#L1028) | Unresolved argument of react#createElement |
-| 51 | `REACT-001` | [packages/core/src/rsc.ts:1217](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/rsc.ts#L1217) | Unresolved argument of react#createElement |
-| 52 | `REACT-001` | [packages/core/src/unhead.ts:15](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/unhead.ts#L15) | Unresolved argument of react#createElement |
-| 53 | `REACT-001` | [packages/core/src/unhead.ts:18](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/unhead.ts#L18) | Unresolved argument of react#createElement |
-| 54 | `REACT-001` | [packages/engine/src/document.ts:438](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/engine/src/document.ts#L438) | Unresolved argument of react#createElement |
-| 55 | `REACT-001` | [packages/engine/src/document.ts:441](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/engine/src/document.ts#L441) | Unresolved argument of react#createElement |
-| 56 | `REACT-001` | [packages/engine/src/document.ts:456](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/engine/src/document.ts#L456) | Unresolved argument of react#createElement |
-| 57 | `REACT-001` | [packages/engine/src/document.ts:459](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/engine/src/document.ts#L459) | Unresolved argument of react#createElement |
-| 58 | `REACT-001` | [packages/engine/src/document.ts:576](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/engine/src/document.ts#L576) | Unresolved argument of react#createElement |
-| 59 | `REACT-001` | [packages/engine/src/document.ts:580](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/engine/src/document.ts#L580) | Unresolved argument of react#createElement |
-| 60 | `REACT-001` | [packages/engine/src/document.ts:580](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/engine/src/document.ts#L580) | Unresolved argument of react#createElement |
-| 61 | `REACT-001` | [packages/engine/src/document.ts:585](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/engine/src/document.ts#L585) | Unresolved argument of react#createElement |
+| 14 | `REACT-001` | [packages/core/src/point0.ts:824](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L824) | A condition decides whether react#createElement runs |
+| 15 | `REACT-001` | [packages/core/src/point0.ts:20986](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L20986) | A condition decides whether react#createElement runs |
+| 16 | `REACT-001` | [packages/core/src/point0.ts:21558](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L21558) | A condition decides whether react#createElement runs |
+| 17 | `REACT-001` | [packages/core/src/point0.ts:21575](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L21575) | A condition decides whether react#createElement runs |
+| 18 | `REACT-001` | [packages/core/src/point0.ts:21587](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L21587) | A condition decides whether react#createElement runs |
+| 19 | `REACT-001` | [packages/core/src/point0.ts:21591](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L21591) | A condition decides whether react#createElement runs |
+| 20 | `REACT-001` | [packages/core/src/point0.ts:21607](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L21607) | A condition decides whether react#createElement runs |
+| 21 | `REACT-001` | [packages/core/src/point0.ts:21625](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L21625) | A condition decides whether react#createElement runs |
+| 22 | `REACT-001` | [packages/core/src/point0.ts:21629](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L21629) | A condition decides whether react#createElement runs |
+| 23 | `REACT-001` | [packages/core/src/point0.ts:21645](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L21645) | A condition decides whether react#createElement runs |
+| 24 | `REACT-001` | [packages/core/src/point0.ts:21657](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L21657) | A condition decides whether react#createElement runs |
+| 25 | `REACT-001` | [packages/core/src/point0.ts:21661](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L21661) | A condition decides whether react#createElement runs |
+| 26 | `REACT-001` | [packages/core/src/point0.ts:21701](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L21701) | A condition decides whether react#createElement runs |
+| 27 | `REACT-001` | [packages/core/src/point0.ts:21729](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L21729) | A condition decides whether react#createElement runs |
+| 28 | `REACT-001` | [packages/core/src/point0.ts:21732](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L21732) | A condition decides whether react#createElement runs |
+| 29 | `REACT-001` | [packages/core/src/point0.ts:21752](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L21752) | A condition decides whether react#createElement runs |
+| 30 | `REACT-001` | [packages/core/src/point0.ts:21755](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L21755) | A condition decides whether react#createElement runs |
+| 31 | `REACT-001` | [packages/core/src/point0.ts:21780](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L21780) | A condition decides whether react#createElement runs |
+| 32 | `REACT-001` | [packages/core/src/point0.ts:21791](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L21791) | A condition decides whether react#createElement runs |
+| 33 | `REACT-001` | [packages/core/src/point0.ts:21794](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L21794) | A condition decides whether react#createElement runs |
+| 34 | `REACT-001` | [packages/core/src/point0.ts:21799](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L21799) | A condition decides whether react#createElement runs |
+| 35 | `REACT-001` | [packages/core/src/point0.ts:21832](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L21832) | A condition decides whether react#createElement runs |
+| 36 | `REACT-001` | [packages/core/src/point0.ts:21833](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L21833) | A condition decides whether react#createElement runs |
+| 37 | `REACT-001` | [packages/core/src/point0.ts:21837](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L21837) | A condition decides whether react#createElement runs |
+| 38 | `REACT-001` | [packages/core/src/point0.ts:21838](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L21838) | A condition decides whether react#createElement runs |
+| 39 | `REACT-001` | [packages/core/src/point0.ts:21877](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L21877) | A condition decides whether react#createElement runs |
+| 40 | `REACT-001` | [packages/core/src/point0.ts:21878](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L21878) | A condition decides whether react#createElement runs |
+| 41 | `REACT-001` | [packages/core/src/point0.ts:21882](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L21882) | A condition decides whether react#createElement runs |
+| 42 | `REACT-001` | [packages/core/src/point0.ts:21883](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L21883) | A condition decides whether react#createElement runs |
+| 43 | `REACT-001` | [packages/core/src/point0.ts:21985](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L21985) | A condition decides whether react#createElement runs |
+| 44 | `REACT-001` | [packages/core/src/point0.ts:21992](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L21992) | A condition decides whether react#createElement runs |
+| 45 | `REACT-001` | [packages/core/src/point0.ts:22000](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L22000) | A condition decides whether react#createElement runs |
+| 46 | `REACT-001` | [packages/core/src/point0.ts:22008](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L22008) | A condition decides whether react#createElement runs |
+| 47 | `REACT-001` | [packages/core/src/rsc.ts:595](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/rsc.ts#L595) | A condition decides whether react#createElement runs |
+| 48 | `REACT-001` | [packages/core/src/rsc.ts:771](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/rsc.ts#L771) | A condition decides whether react#createElement runs |
+| 49 | `REACT-001` | [packages/core/src/rsc.ts:1025](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/rsc.ts#L1025) | A condition decides whether react#createElement runs |
+| 50 | `REACT-001` | [packages/core/src/rsc.ts:1028](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/rsc.ts#L1028) | A condition decides whether react#createElement runs |
+| 51 | `REACT-001` | [packages/core/src/rsc.ts:1217](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/rsc.ts#L1217) | A condition decides whether react#createElement runs |
+| 52 | `REACT-001` | [packages/core/src/unhead.ts:15](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/unhead.ts#L15) | A condition decides whether react#createElement runs |
+| 53 | `REACT-001` | [packages/core/src/unhead.ts:18](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/unhead.ts#L18) | A condition decides whether react#createElement runs |
+| 54 | `REACT-001` | [packages/engine/src/document.ts:438](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/engine/src/document.ts#L438) | A condition decides whether react#createElement runs |
+| 55 | `REACT-001` | [packages/engine/src/document.ts:441](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/engine/src/document.ts#L441) | A condition decides whether react#createElement runs |
+| 56 | `REACT-001` | [packages/engine/src/document.ts:456](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/engine/src/document.ts#L456) | A condition decides whether react#createElement runs |
+| 57 | `REACT-001` | [packages/engine/src/document.ts:459](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/engine/src/document.ts#L459) | A condition decides whether react#createElement runs |
+| 58 | `REACT-001` | [packages/engine/src/document.ts:576](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/engine/src/document.ts#L576) | A condition decides whether react#createElement runs |
+| 59 | `REACT-001` | [packages/engine/src/document.ts:580](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/engine/src/document.ts#L580) | A condition decides whether react#createElement runs |
+| 60 | `REACT-001` | [packages/engine/src/document.ts:580](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/engine/src/document.ts#L580) | A condition decides whether react#createElement runs |
+| 61 | `REACT-001` | [packages/engine/src/document.ts:585](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/engine/src/document.ts#L585) | A condition decides whether react#createElement runs |
 | 62 | `REACT-006` | [packages/engine/tests/rsc.int.test.tsx:1502](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/engine/tests/rsc.int.test.tsx#L1502) | Unresolved argument of react#use |
 | 63 | `REACT-006` | [packages/engine/tests/rsc.int.test.tsx:1558](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/engine/tests/rsc.int.test.tsx#L1558) | Unresolved argument of react#use |
 | 64 | `REACT-006` | [packages/engine/tests/rsc.int.test.tsx:1602](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/engine/tests/rsc.int.test.tsx#L1602) | Unresolved argument of react#use |
-| 65 | `REACT-007` | [packages/core/src/points-manager.ts:259](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/points-manager.ts#L259) | Unresolved argument of react#lazy |
-| 66 | `REACT-007` | [packages/core/src/points-manager.ts:265](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/points-manager.ts#L265) | Unresolved argument of react#lazy |
-| 67 | `REACT-007` | [packages/core/src/points-manager.ts:271](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/points-manager.ts#L271) | Unresolved argument of react#lazy |
-| 68 | `REACT-007` | [packages/core/src/points-manager.ts:277](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/points-manager.ts#L277) | Unresolved argument of react#lazy |
+| 65 | `REACT-007` | [packages/core/src/points-manager.ts:259](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/points-manager.ts#L259) | A condition decides whether react#lazy runs |
+| 66 | `REACT-007` | [packages/core/src/points-manager.ts:265](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/points-manager.ts#L265) | A condition decides whether react#lazy runs |
+| 67 | `REACT-007` | [packages/core/src/points-manager.ts:271](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/points-manager.ts#L271) | A condition decides whether react#lazy runs |
+| 68 | `REACT-007` | [packages/core/src/points-manager.ts:277](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/points-manager.ts#L277) | A condition decides whether react#lazy runs |
 | 69 | `REACT-013` | [packages/core/src/socket.ts:3247](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/socket.ts#L3247) | Unresolved argument of react#useSyncExternalStore |
 | 70 | `REACT-013` | [packages/core/src/socket.ts:4893](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/socket.ts#L4893) | Unresolved argument of react#useSyncExternalStore |
 | 71 | `REACT-013` | [packages/core/src/socket.ts:4923](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/socket.ts#L4923) | Unresolved argument of react#useSyncExternalStore |
@@ -117,21 +118,21 @@ The following table groups the open checks by the reason that Code Assist record
 | 75 | `REACT-014` | [packages/core/src/socket.ts:4893](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/socket.ts#L4893) | Unresolved argument of react#useSyncExternalStore |
 | 76 | `REACT-014` | [packages/core/src/socket.ts:4923](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/socket.ts#L4923) | Unresolved argument of react#useSyncExternalStore |
 | 77 | `REACT-014` | [packages/core/src/socket.ts:5410](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/socket.ts#L5410) | Unresolved argument of react#useSyncExternalStore |
-| 78 | `REACT-016` | [packages/core/src/helpers.ts:68](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/helpers.ts#L68) | Unresolved argument of react#useLayoutEffect |
-| 79 | `REACT-016` | [packages/core/src/helpers.ts:86](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/helpers.ts#L86) | Unresolved argument of react#useEffect |
-| 80 | `REACT-017` | [packages/react-dom/src/router.tsx:1268](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/react-dom/src/router.tsx#L1268) | Unresolved argument of react#useMemo |
-| 81 | `REACT-018` | [packages/core/src/helpers.ts:68](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/helpers.ts#L68) | Unresolved argument of react#useLayoutEffect |
-| 82 | `REACT-018` | [packages/core/src/helpers.ts:86](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/helpers.ts#L86) | Unresolved argument of react#useEffect |
+| 78 | `REACT-016` | [packages/core/src/helpers.ts:68](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/helpers.ts#L68) | A condition decides whether react#useLayoutEffect runs |
+| 79 | `REACT-016` | [packages/core/src/helpers.ts:86](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/helpers.ts#L86) | A condition decides whether react#useEffect runs |
+| 80 | `REACT-017` | [packages/react-dom/src/router.tsx:1268](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/react-dom/src/router.tsx#L1268) | A condition decides whether react#useMemo runs |
+| 81 | `REACT-018` | [packages/core/src/helpers.ts:68](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/helpers.ts#L68) | A condition decides whether react#useLayoutEffect runs |
+| 82 | `REACT-018` | [packages/core/src/helpers.ts:86](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/helpers.ts#L86) | A condition decides whether react#useEffect runs |
 | 83 | `REACT-018` | [packages/core/src/helpers.ts:109](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/helpers.ts#L109) | Unresolved argument of react#useEffect |
-| 84 | `REACT-018` | [packages/core/src/point0.ts:21308](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L21308) | Unresolved argument of react#useCallback |
-| 85 | `REACT-018` | [packages/core/src/point0.ts:21320](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L21320) | Unresolved argument of react#useCallback |
-| 86 | `REACT-018` | [packages/react-dom/src/router.tsx:1268](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/react-dom/src/router.tsx#L1268) | Unresolved argument of react#useMemo |
-| 87 | `REACT-DOM-001` | [packages/react-dom/src/mount.ts:113](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/react-dom/src/mount.ts#L113) | Unresolved argument of react-dom/client#createRoot |
-| 88 | `REACT-DOM-002` | [packages/react-dom/src/mount.ts:96](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/react-dom/src/mount.ts#L96) | Unresolved argument of react-dom/client#hydrateRoot |
+| 84 | `REACT-018` | [packages/core/src/point0.ts:21308](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L21308) | A condition decides whether react#useCallback runs |
+| 85 | `REACT-018` | [packages/core/src/point0.ts:21320](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L21320) | A condition decides whether react#useCallback runs |
+| 86 | `REACT-018` | [packages/react-dom/src/router.tsx:1268](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/react-dom/src/router.tsx#L1268) | A condition decides whether react#useMemo runs |
+| 87 | `REACT-DOM-001` | [packages/react-dom/src/mount.ts:113](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/react-dom/src/mount.ts#L113) | A condition decides whether react-dom/client#createRoot runs |
+| 88 | `REACT-DOM-002` | [packages/react-dom/src/mount.ts:96](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/react-dom/src/mount.ts#L96) | A condition decides whether react-dom/client#hydrateRoot runs |
 | 89 | `TQ-QUERY-001` | [packages/core/src/point0.ts:13338](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L13338) | Unresolved argument of @tanstack/react-query#useQuery |
 | 90 | `TQ-QUERY-001` | [packages/core/src/point0.ts:13366](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L13366) | Unresolved argument of @tanstack/react-query#useInfiniteQuery |
-| 91 | `TQ-QUERY-001` | [packages/core/src/point0.ts:13435](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L13435) | Unresolved argument of @tanstack/react-query#useQuery |
-| 92 | `TQ-QUERY-001` | [packages/core/src/point0.ts:13435](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L13435) | Unresolved argument of @tanstack/react-query#useInfiniteQuery |
+| 91 | `TQ-QUERY-001` | [packages/core/src/point0.ts:13435](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L13435) | A condition decides whether @tanstack/react-query#useQuery runs |
+| 92 | `TQ-QUERY-001` | [packages/core/src/point0.ts:13435](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L13435) | A condition decides whether @tanstack/react-query#useInfiniteQuery runs |
 | 93 | `TQ-QUERY-001` | [packages/core/src/point0.ts:13547](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L13547) | Unresolved argument of @tanstack/react-query#useMutation |
 | 94 | `TQ-QUERY-001` | [packages/core/src/point0.ts:17171](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L17171) | Unresolved argument of @tanstack/react-query#useQuery |
 | 95 | `TQ-QUERY-001` | [packages/core/src/point0.ts:17184](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L17184) | Unresolved argument of @tanstack/react-query#useQuery |
@@ -151,8 +152,8 @@ The following table groups the open checks by the reason that Code Assist record
 | 109 | `TQ-QUERY-002` | [packages/engine/tests/utils/internal-testing.tsx:392](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/engine/tests/utils/internal-testing.tsx#L392) | Cannot verify @tanstack/react-query#QueryClientProvider client |
 | 110 | `TQ-QUERY-006` | [packages/core/src/point0.ts:13338](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L13338) | Cannot verify @tanstack/react-query#useQuery queryKey |
 | 111 | `TQ-QUERY-006` | [packages/core/src/point0.ts:13366](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L13366) | Cannot verify @tanstack/react-query#useInfiniteQuery queryKey |
-| 112 | `TQ-QUERY-006` | [packages/core/src/point0.ts:13435](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L13435) | Cannot verify @tanstack/react-query#useQuery queryKey |
-| 113 | `TQ-QUERY-006` | [packages/core/src/point0.ts:13435](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L13435) | Cannot verify @tanstack/react-query#useInfiniteQuery queryKey |
+| 112 | `TQ-QUERY-006` | [packages/core/src/point0.ts:13435](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L13435) | A condition decides whether @tanstack/react-query#useQuery runs |
+| 113 | `TQ-QUERY-006` | [packages/core/src/point0.ts:13435](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L13435) | A condition decides whether @tanstack/react-query#useInfiniteQuery runs |
 | 114 | `TQ-QUERY-006` | [packages/core/src/point0.ts:17171](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L17171) | Cannot verify @tanstack/react-query#useQuery queryKey |
 | 115 | `TQ-QUERY-006` | [packages/core/src/point0.ts:17184](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L17184) | Cannot verify @tanstack/react-query#useQuery queryKey |
 | 116 | `TQ-QUERY-006` | [packages/core/src/point0.ts:17306](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L17306) | Cannot verify @tanstack/react-query#useInfiniteQuery queryKey |
@@ -162,15 +163,15 @@ The following table groups the open checks by the reason that Code Assist record
 | 120 | `TQ-QUERY-006` | [packages/core/src/point0.ts:18823](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L18823) | Cannot verify @tanstack/react-query#useInfiniteQuery queryKey |
 | 121 | `TQ-QUERY-006` | [packages/core/src/point0.ts:18854](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L18854) | Cannot verify @tanstack/react-query#useInfiniteQuery queryKey |
 | 122 | `TQ-QUERY-008` | [packages/core/src/point0.ts:13366](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L13366) | Cannot verify @tanstack/react-query#useInfiniteQuery getNextPageParam |
-| 123 | `TQ-QUERY-008` | [packages/core/src/point0.ts:13435](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L13435) | Cannot verify @tanstack/react-query#useInfiniteQuery getNextPageParam |
+| 123 | `TQ-QUERY-008` | [packages/core/src/point0.ts:13435](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L13435) | A condition decides whether @tanstack/react-query#useInfiniteQuery runs |
 | 124 | `TQ-QUERY-008` | [packages/core/src/point0.ts:17306](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L17306) | Cannot verify @tanstack/react-query#useInfiniteQuery getNextPageParam |
 | 125 | `TQ-QUERY-008` | [packages/core/src/point0.ts:17319](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L17319) | Cannot verify @tanstack/react-query#useInfiniteQuery getNextPageParam |
 | 126 | `TQ-QUERY-008` | [packages/core/src/point0.ts:18823](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L18823) | Cannot verify @tanstack/react-query#useInfiniteQuery getNextPageParam |
 | 127 | `TQ-QUERY-008` | [packages/core/src/point0.ts:18854](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L18854) | Cannot verify @tanstack/react-query#useInfiniteQuery getNextPageParam |
 | 128 | `TQ-QUERY-012` | [packages/core/src/point0.ts:13338](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L13338) | Cannot verify @tanstack/react-query#useQuery enabled |
 | 129 | `TQ-QUERY-012` | [packages/core/src/point0.ts:13366](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L13366) | Cannot verify @tanstack/react-query#useInfiniteQuery enabled |
-| 130 | `TQ-QUERY-012` | [packages/core/src/point0.ts:13435](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L13435) | Cannot verify @tanstack/react-query#useQuery enabled |
-| 131 | `TQ-QUERY-012` | [packages/core/src/point0.ts:13435](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L13435) | Cannot verify @tanstack/react-query#useInfiniteQuery enabled |
+| 130 | `TQ-QUERY-012` | [packages/core/src/point0.ts:13435](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L13435) | A condition decides whether @tanstack/react-query#useQuery runs |
+| 131 | `TQ-QUERY-012` | [packages/core/src/point0.ts:13435](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L13435) | A condition decides whether @tanstack/react-query#useInfiniteQuery runs |
 | 132 | `TQ-QUERY-012` | [packages/core/src/point0.ts:17171](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L17171) | Cannot verify @tanstack/react-query#useQuery enabled |
 | 133 | `TQ-QUERY-012` | [packages/core/src/point0.ts:17184](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L17184) | Cannot verify @tanstack/react-query#useQuery enabled |
 | 134 | `TQ-QUERY-012` | [packages/core/src/point0.ts:17306](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L17306) | Cannot verify @tanstack/react-query#useInfiniteQuery enabled |
@@ -179,11 +180,11 @@ The following table groups the open checks by the reason that Code Assist record
 | 137 | `TQ-QUERY-012` | [packages/core/src/point0.ts:18786](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L18786) | Cannot verify @tanstack/react-query#useQuery enabled |
 | 138 | `TQ-QUERY-012` | [packages/core/src/point0.ts:18823](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L18823) | Cannot verify @tanstack/react-query#useInfiniteQuery enabled |
 | 139 | `TQ-QUERY-012` | [packages/core/src/point0.ts:18854](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L18854) | Cannot verify @tanstack/react-query#useInfiniteQuery enabled |
-| 140 | `TQ-QUERY-013` | [packages/core/src/query-client.ts:166](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/query-client.ts#L166) | Cannot verify @tanstack/react-query#QueryClient queryCache, mutationCache, defaultOptions |
+| 140 | `TQ-QUERY-013` | [packages/core/src/query-client.ts:166](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/query-client.ts#L166) | A condition decides whether @tanstack/react-query#QueryClient runs |
 | 141 | `TQ-QUERY-014` | [packages/core/src/point0.ts:13338](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L13338) | Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled |
 | 142 | `TQ-QUERY-014` | [packages/core/src/point0.ts:13366](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L13366) | Cannot verify @tanstack/react-query#useInfiniteQuery onSuccess, onError, onSettled |
-| 143 | `TQ-QUERY-014` | [packages/core/src/point0.ts:13435](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L13435) | Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled |
-| 144 | `TQ-QUERY-014` | [packages/core/src/point0.ts:13435](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L13435) | Cannot verify @tanstack/react-query#useInfiniteQuery onSuccess, onError, onSettled |
+| 143 | `TQ-QUERY-014` | [packages/core/src/point0.ts:13435](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L13435) | A condition decides whether @tanstack/react-query#useQuery runs |
+| 144 | `TQ-QUERY-014` | [packages/core/src/point0.ts:13435](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L13435) | A condition decides whether @tanstack/react-query#useInfiniteQuery runs |
 | 145 | `TQ-QUERY-014` | [packages/core/src/point0.ts:17171](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L17171) | Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled |
 | 146 | `TQ-QUERY-014` | [packages/core/src/point0.ts:17184](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L17184) | Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled |
 | 147 | `TQ-QUERY-014` | [packages/core/src/point0.ts:17306](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L17306) | Cannot verify @tanstack/react-query#useInfiniteQuery onSuccess, onError, onSettled |
@@ -194,8 +195,8 @@ The following table groups the open checks by the reason that Code Assist record
 | 152 | `TQ-QUERY-014` | [packages/core/src/point0.ts:18854](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L18854) | Cannot verify @tanstack/react-query#useInfiniteQuery onSuccess, onError, onSettled |
 | 153 | `TQ-QUERY-015` | [packages/core/src/point0.ts:13338](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L13338) | Cannot verify @tanstack/react-query#useQuery useErrorBoundary |
 | 154 | `TQ-QUERY-015` | [packages/core/src/point0.ts:13366](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L13366) | Cannot verify @tanstack/react-query#useInfiniteQuery useErrorBoundary |
-| 155 | `TQ-QUERY-015` | [packages/core/src/point0.ts:13435](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L13435) | Cannot verify @tanstack/react-query#useQuery useErrorBoundary |
-| 156 | `TQ-QUERY-015` | [packages/core/src/point0.ts:13435](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L13435) | Cannot verify @tanstack/react-query#useInfiniteQuery useErrorBoundary |
+| 155 | `TQ-QUERY-015` | [packages/core/src/point0.ts:13435](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L13435) | A condition decides whether @tanstack/react-query#useQuery runs |
+| 156 | `TQ-QUERY-015` | [packages/core/src/point0.ts:13435](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L13435) | A condition decides whether @tanstack/react-query#useInfiniteQuery runs |
 | 157 | `TQ-QUERY-015` | [packages/core/src/point0.ts:13547](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L13547) | Cannot verify @tanstack/react-query#useMutation useErrorBoundary |
 | 158 | `TQ-QUERY-015` | [packages/core/src/point0.ts:17171](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L17171) | Cannot verify @tanstack/react-query#useQuery useErrorBoundary |
 | 159 | `TQ-QUERY-015` | [packages/core/src/point0.ts:17184](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L17184) | Cannot verify @tanstack/react-query#useQuery useErrorBoundary |
@@ -208,8 +209,8 @@ The following table groups the open checks by the reason that Code Assist record
 | 166 | `TQ-QUERY-015` | [packages/core/src/point0.ts:19178](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L19178) | Cannot verify @tanstack/react-query#useMutation useErrorBoundary |
 | 167 | `TQ-QUERY-016` | [packages/core/src/point0.ts:13338](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L13338) | Cannot verify @tanstack/react-query#useQuery cacheTime |
 | 168 | `TQ-QUERY-016` | [packages/core/src/point0.ts:13366](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L13366) | Cannot verify @tanstack/react-query#useInfiniteQuery cacheTime |
-| 169 | `TQ-QUERY-016` | [packages/core/src/point0.ts:13435](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L13435) | Cannot verify @tanstack/react-query#useQuery cacheTime |
-| 170 | `TQ-QUERY-016` | [packages/core/src/point0.ts:13435](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L13435) | Cannot verify @tanstack/react-query#useInfiniteQuery cacheTime |
+| 169 | `TQ-QUERY-016` | [packages/core/src/point0.ts:13435](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L13435) | A condition decides whether @tanstack/react-query#useQuery runs |
+| 170 | `TQ-QUERY-016` | [packages/core/src/point0.ts:13435](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L13435) | A condition decides whether @tanstack/react-query#useInfiniteQuery runs |
 | 171 | `TQ-QUERY-016` | [packages/core/src/point0.ts:17171](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L17171) | Cannot verify @tanstack/react-query#useQuery cacheTime |
 | 172 | `TQ-QUERY-016` | [packages/core/src/point0.ts:17184](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L17184) | Cannot verify @tanstack/react-query#useQuery cacheTime |
 | 173 | `TQ-QUERY-016` | [packages/core/src/point0.ts:17306](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L17306) | Cannot verify @tanstack/react-query#useInfiniteQuery cacheTime |
@@ -220,8 +221,8 @@ The following table groups the open checks by the reason that Code Assist record
 | 178 | `TQ-QUERY-016` | [packages/core/src/point0.ts:18854](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L18854) | Cannot verify @tanstack/react-query#useInfiniteQuery cacheTime |
 | 179 | `TQ-QUERY-017` | [packages/core/src/point0.ts:13338](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L13338) | Cannot verify @tanstack/react-query#useQuery keepPreviousData |
 | 180 | `TQ-QUERY-017` | [packages/core/src/point0.ts:13366](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L13366) | Cannot verify @tanstack/react-query#useInfiniteQuery keepPreviousData |
-| 181 | `TQ-QUERY-017` | [packages/core/src/point0.ts:13435](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L13435) | Cannot verify @tanstack/react-query#useQuery keepPreviousData |
-| 182 | `TQ-QUERY-017` | [packages/core/src/point0.ts:13435](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L13435) | Cannot verify @tanstack/react-query#useInfiniteQuery keepPreviousData |
+| 181 | `TQ-QUERY-017` | [packages/core/src/point0.ts:13435](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L13435) | A condition decides whether @tanstack/react-query#useQuery runs |
+| 182 | `TQ-QUERY-017` | [packages/core/src/point0.ts:13435](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L13435) | A condition decides whether @tanstack/react-query#useInfiniteQuery runs |
 | 183 | `TQ-QUERY-017` | [packages/core/src/point0.ts:17171](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L17171) | Cannot verify @tanstack/react-query#useQuery keepPreviousData |
 | 184 | `TQ-QUERY-017` | [packages/core/src/point0.ts:17184](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L17184) | Cannot verify @tanstack/react-query#useQuery keepPreviousData |
 | 185 | `TQ-QUERY-017` | [packages/core/src/point0.ts:17306](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L17306) | Cannot verify @tanstack/react-query#useInfiniteQuery keepPreviousData |
@@ -232,8 +233,8 @@ The following table groups the open checks by the reason that Code Assist record
 | 190 | `TQ-QUERY-017` | [packages/core/src/point0.ts:18854](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L18854) | Cannot verify @tanstack/react-query#useInfiniteQuery keepPreviousData |
 | 191 | `TQ-QUERY-019` | [packages/core/src/point0.ts:13338](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L13338) | Cannot verify @tanstack/react-query#useQuery isDataEqual |
 | 192 | `TQ-QUERY-019` | [packages/core/src/point0.ts:13366](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L13366) | Cannot verify @tanstack/react-query#useInfiniteQuery isDataEqual |
-| 193 | `TQ-QUERY-019` | [packages/core/src/point0.ts:13435](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L13435) | Cannot verify @tanstack/react-query#useQuery isDataEqual |
-| 194 | `TQ-QUERY-019` | [packages/core/src/point0.ts:13435](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L13435) | Cannot verify @tanstack/react-query#useInfiniteQuery isDataEqual |
+| 193 | `TQ-QUERY-019` | [packages/core/src/point0.ts:13435](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L13435) | A condition decides whether @tanstack/react-query#useQuery runs |
+| 194 | `TQ-QUERY-019` | [packages/core/src/point0.ts:13435](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L13435) | A condition decides whether @tanstack/react-query#useInfiniteQuery runs |
 | 195 | `TQ-QUERY-019` | [packages/core/src/point0.ts:17171](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L17171) | Cannot verify @tanstack/react-query#useQuery isDataEqual |
 | 196 | `TQ-QUERY-019` | [packages/core/src/point0.ts:17184](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L17184) | Cannot verify @tanstack/react-query#useQuery isDataEqual |
 | 197 | `TQ-QUERY-019` | [packages/core/src/point0.ts:17306](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/core/src/point0.ts#L17306) | Cannot verify @tanstack/react-query#useInfiniteQuery isDataEqual |
@@ -253,10 +254,10 @@ The following table groups the open checks by the reason that Code Assist record
 | 211 | `ZOD-027` | [packages/create-app/template/src/lib/env/utils.ts:41](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/create-app/template/src/lib/env/utils.ts#L41) | Unresolved argument of zod#z.object |
 | 212 | `ZOD-027` | [packages/engine/src/analyzer.ts:137](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/engine/src/analyzer.ts#L137) | Unresolved argument of zod#z.object |
 | 213 | `ZOD-027` | [packages/engine/src/analyzer.ts:145](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/engine/src/analyzer.ts#L145) | Unresolved argument of zod#z.object |
-| 214 | `ZOD-056` | [packages/create-app/template/src/lib/env/server.ts:22](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/create-app/template/src/lib/env/server.ts#L22) | Cannot verify zod#z.string errorMap, invalid_type_error, required_error |
-| 215 | `ZOD-056` | [packages/create-app/template/src/lib/env/server.ts:22](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/create-app/template/src/lib/env/server.ts#L22) | Cannot verify zod#z.string errorMap, invalid_type_error, required_error |
-| 216 | `ZOD-056` | [packages/create-app/template/src/lib/env/server.ts:23](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/create-app/template/src/lib/env/server.ts#L23) | Cannot verify zod#z.string errorMap, invalid_type_error, required_error |
-| 217 | `ZOD-056` | [packages/create-app/template/src/lib/env/server.ts:23](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/create-app/template/src/lib/env/server.ts#L23) | Cannot verify zod#z.string errorMap, invalid_type_error, required_error |
+| 214 | `ZOD-056` | [packages/create-app/template/src/lib/env/server.ts:22](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/create-app/template/src/lib/env/server.ts#L22) | A condition decides whether zod#z.string runs |
+| 215 | `ZOD-056` | [packages/create-app/template/src/lib/env/server.ts:22](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/create-app/template/src/lib/env/server.ts#L22) | A condition decides whether zod#z.string runs |
+| 216 | `ZOD-056` | [packages/create-app/template/src/lib/env/server.ts:23](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/create-app/template/src/lib/env/server.ts#L23) | A condition decides whether zod#z.string runs |
+| 217 | `ZOD-056` | [packages/create-app/template/src/lib/env/server.ts:23](https://github.com/1gr14/point0/blob/6c4e561fd24a5ce6f0c6c6e48da6538ac7412404/packages/create-app/template/src/lib/env/server.ts#L23) | A condition decides whether zod#z.string runs |
 
 </details>
 
@@ -270,7 +271,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `react` | 19.2.8 | 0 | 202 | 73 | 0 |
 | `@tanstack/react-query` | 5.101.4 | 0 | 18 | 114 | 0 |
 | `@prisma/client` | 7.9.1 | 0 | 49 | 0 | 5 |
-| `@vitejs/plugin-react` | 6.0.5 | 0 | 15 | 0 | 6 |
+| `@vitejs/plugin-react` | 6.0.5 | 0 | 12 | 0 | 9 |
 | `valibot` | 1.4.2 | 0 | 11 | 6 | 0 |
 | `ioredis` | 6.0.0 | 0 | 1 | 12 | 1 |
 | `redis` | 6.2.0 | 0 | 4 | 0 | 9 |
@@ -281,7 +282,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `yup` | 1.7.1 | 0 | 0 | 0 | 2 |
 | `@testing-library/react` | 16.3.2 | 0 | 0 | 0 | 1 |
 | `tailwindcss` | 4.3.3 | 0 | 0 | 0 | 0 |
-| **Total** | | **0** | **1,056** | **217** | **31** |
+| **Total** | | **0** | **1,053** | **217** | **34** |
 
 <details>
 <summary>Results by rule (76 rules)</summary>
@@ -354,7 +355,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`VITE-REACT-002`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L117-L119) | 0 | 3 | 0 | 0 |
 | [`VITE-REACT-003`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L500-L501) | 0 | 3 | 0 | 0 |
 | [`VITE-REACT-004`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L233-L234) | 0 | 3 | 0 | 0 |
-| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 3 | 0 | 0 |
+| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 0 | 0 | 3 |
 | [`VITE-REACT-006`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L353-L361) | 0 | 3 | 0 | 0 |
 | [`VITE-REACT-007`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L118-L146) | 0 | 0 | 0 | 3 |
 | [`YUP-003`](https://github.com/jquense/yup/blob/b413bf65ecdbea965a8e22060a16b5caa9b2c39b/src/schema.ts#L790-L796) | 0 | 0 | 0 | 1 |
@@ -381,7 +382,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/1gr14/point0.git

@@ -6,8 +6,8 @@ The scan reported no problems. 54 of the 610 checks stayed open.
 |---|---|
 | Project | [Lomray-Software/vite-ssr-boost](https://github.com/Lomray-Software/vite-ssr-boost), "SSR and streaming for existing Vite + React Router apps in Data mode, without Framework mode" |
 | Commit | [`c3e9d78`](https://github.com/Lomray-Software/vite-ssr-boost/tree/c3e9d78ce31b426ccd845f2bac63c37ea7f91e49) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 363 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 54 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 50 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 4 | It is added in a way that the source does not show completely. |
 | **Total** | **54** | |
 
 <details>
@@ -72,7 +73,7 @@ The following table groups the open checks by the reason that Code Assist record
 | 30 | `REACT-001` | [\_\_tests\_\_/edge/render-to-stream.tsx:26](https://github.com/Lomray-Software/vite-ssr-boost/blob/c3e9d78ce31b426ccd845f2bac63c37ea7f91e49/__tests__/edge/render-to-stream.tsx#L26) | Unresolved argument of react#default.createElement |
 | 31 | `REACT-006` | [\_\_fixtures\_\_/browser-template/routes.jsx:17](https://github.com/Lomray-Software/vite-ssr-boost/blob/c3e9d78ce31b426ccd845f2bac63c37ea7f91e49/__fixtures__/browser-template/routes.jsx#L17) | Unresolved argument of react#default.use |
 | 32 | `REACT-006` | [\_\_helpers\_\_/data-stream.tsx:215](https://github.com/Lomray-Software/vite-ssr-boost/blob/c3e9d78ce31b426ccd845f2bac63c37ea7f91e49/__helpers__/data-stream.tsx#L215) | Unresolved argument of react#default.use |
-| 33 | `REACT-DOM-001` | [src/browser/entry.tsx:150](https://github.com/Lomray-Software/vite-ssr-boost/blob/c3e9d78ce31b426ccd845f2bac63c37ea7f91e49/src/browser/entry.tsx#L150) | Unresolved argument of react-dom/client#default.createRoot |
+| 33 | `REACT-DOM-001` | [src/browser/entry.tsx:150](https://github.com/Lomray-Software/vite-ssr-boost/blob/c3e9d78ce31b426ccd845f2bac63c37ea7f91e49/src/browser/entry.tsx#L150) | A condition decides whether react-dom/client#default.createRoot runs |
 | 34 | `REACT-ROUTER-005` | [\_\_tests\_\_/components/scroll-to-top.tsx:45](https://github.com/Lomray-Software/vite-ssr-boost/blob/c3e9d78ce31b426ccd845f2bac63c37ea7f91e49/__tests__/components/scroll-to-top.tsx#L45) | Unresolved argument of react-router#createBrowserRouter |
 | 35 | `REACT-ROUTER-005` | [\_\_tests\_\_/components/scroll-to-top.tsx:74](https://github.com/Lomray-Software/vite-ssr-boost/blob/c3e9d78ce31b426ccd845f2bac63c37ea7f91e49/__tests__/components/scroll-to-top.tsx#L74) | Unresolved argument of react-router#createBrowserRouter |
 | 36 | `REACT-ROUTER-006` | [\_\_fixtures\_\_/browser-template/server.jsx:12](https://github.com/Lomray-Software/vite-ssr-boost/blob/c3e9d78ce31b426ccd845f2bac63c37ea7f91e49/__fixtures__/browser-template/server.jsx#L12) | Unresolved argument of react-router#createStaticHandler |
@@ -84,7 +85,7 @@ The following table groups the open checks by the reason that Code Assist record
 | 42 | `REACT-ROUTER-006` | [src/core/entry.ts:57](https://github.com/Lomray-Software/vite-ssr-boost/blob/c3e9d78ce31b426ccd845f2bac63c37ea7f91e49/src/core/entry.ts#L57) | Unresolved argument of react-router#createStaticHandler |
 | 43 | `REACT-ROUTER-006` | [src/testing/create-handler.tsx:62](https://github.com/Lomray-Software/vite-ssr-boost/blob/c3e9d78ce31b426ccd845f2bac63c37ea7f91e49/src/testing/create-handler.tsx#L62) | Unresolved argument of react-router#createStaticHandler |
 | 44 | `REACT-ROUTER-007` | [src/core/render.tsx:441](https://github.com/Lomray-Software/vite-ssr-boost/blob/c3e9d78ce31b426ccd845f2bac63c37ea7f91e49/src/core/render.tsx#L441) | Unresolved argument of react-router#createStaticRouter |
-| 45 | `REACT-ROUTER-008` | [\_\_tests\_\_/integration/incremental-ssr.tsx:106](https://github.com/Lomray-Software/vite-ssr-boost/blob/c3e9d78ce31b426ccd845f2bac63c37ea7f91e49/__tests__/integration/incremental-ssr.tsx#L106) | Unresolved argument of react-router#redirect |
+| 45 | `REACT-ROUTER-008` | [\_\_tests\_\_/integration/incremental-ssr.tsx:106](https://github.com/Lomray-Software/vite-ssr-boost/blob/c3e9d78ce31b426ccd845f2bac63c37ea7f91e49/__tests__/integration/incremental-ssr.tsx#L106) | A condition decides whether react-router#redirect runs |
 | 46 | `REACT-ROUTER-010` | [\_\_tests\_\_/components/navigate.tsx:21](https://github.com/Lomray-Software/vite-ssr-boost/blob/c3e9d78ce31b426ccd845f2bac63c37ea7f91e49/__tests__/components/navigate.tsx#L21) | Cannot verify react-router#RouterProvider router |
 | 47 | `REACT-ROUTER-010` | [\_\_tests\_\_/components/scroll-to-top.tsx:44](https://github.com/Lomray-Software/vite-ssr-boost/blob/c3e9d78ce31b426ccd845f2bac63c37ea7f91e49/__tests__/components/scroll-to-top.tsx#L44) | Cannot verify react-router#RouterProvider router |
 | 48 | `REACT-ROUTER-010` | [\_\_tests\_\_/components/scroll-to-top.tsx:73](https://github.com/Lomray-Software/vite-ssr-boost/blob/c3e9d78ce31b426ccd845f2bac63c37ea7f91e49/__tests__/components/scroll-to-top.tsx#L73) | Cannot verify react-router#RouterProvider router |
@@ -92,8 +93,8 @@ The following table groups the open checks by the reason that Code Assist record
 | 50 | `REACT-ROUTER-010` | [src/core/render.tsx:445](https://github.com/Lomray-Software/vite-ssr-boost/blob/c3e9d78ce31b426ccd845f2bac63c37ea7f91e49/src/core/render.tsx#L445) | Cannot verify react-router#StaticRouterProvider router |
 | 51 | `REACT-ROUTER-012` | [\_\_tests\_\_/components/scroll-to-top.tsx:45](https://github.com/Lomray-Software/vite-ssr-boost/blob/c3e9d78ce31b426ccd845f2bac63c37ea7f91e49/__tests__/components/scroll-to-top.tsx#L45) | Cannot verify react-router#createBrowserRouter basename, getContext, future, hydrationData, instrumentations, dataStrategy, patchRoutesOnNavigation, window |
 | 52 | `REACT-ROUTER-012` | [\_\_tests\_\_/components/scroll-to-top.tsx:74](https://github.com/Lomray-Software/vite-ssr-boost/blob/c3e9d78ce31b426ccd845f2bac63c37ea7f91e49/__tests__/components/scroll-to-top.tsx#L74) | Cannot verify react-router#createBrowserRouter basename, getContext, future, hydrationData, instrumentations, dataStrategy, patchRoutesOnNavigation, window |
-| 53 | `VITEST-001` | [\_\_tests\_\_/core/transform-html.ts:128](https://github.com/Lomray-Software/vite-ssr-boost/blob/c3e9d78ce31b426ccd845f2bac63c37ea7f91e49/__tests__/core/transform-html.ts#L128) | Unresolved argument of vitest#vi.spyOn |
-| 54 | `VITEST-001` | [\_\_tests\_\_/core/transform-html.ts:226](https://github.com/Lomray-Software/vite-ssr-boost/blob/c3e9d78ce31b426ccd845f2bac63c37ea7f91e49/__tests__/core/transform-html.ts#L226) | Unresolved argument of vitest#vi.spyOn |
+| 53 | `VITEST-001` | [\_\_tests\_\_/core/transform-html.ts:128](https://github.com/Lomray-Software/vite-ssr-boost/blob/c3e9d78ce31b426ccd845f2bac63c37ea7f91e49/__tests__/core/transform-html.ts#L128) | A condition decides whether vitest#vi.spyOn runs |
+| 54 | `VITEST-001` | [\_\_tests\_\_/core/transform-html.ts:226](https://github.com/Lomray-Software/vite-ssr-boost/blob/c3e9d78ce31b426ccd845f2bac63c37ea7f91e49/__tests__/core/transform-html.ts#L226) | A condition decides whether vitest#vi.spyOn runs |
 
 </details>
 
@@ -190,7 +191,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Lomray-Software/vite-ssr-boost.git

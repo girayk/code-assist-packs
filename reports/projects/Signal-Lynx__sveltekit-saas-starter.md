@@ -1,13 +1,13 @@
 # Signal-Lynx/sveltekit-saas-starter
 
-The scan reported 14 warnings. Nobody has reviewed the warnings yet.
+The scan reported 14 warnings. The review confirmed all of them.
 
 | | |
 |---|---|
 | Project | [Signal-Lynx/sveltekit-saas-starter](https://github.com/Signal-Lynx/sveltekit-saas-starter) |
 | Commit | [`7bdf36c`](https://github.com/Signal-Lynx/sveltekit-saas-starter/tree/7bdf36c4cb3f948d9ce5163ee3acf2f39e6c82c2) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 148 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -35,7 +35,7 @@ Every check is listed in [Signal-Lynx__sveltekit-saas-starter.csv](Signal-Lynx__
 | Rule | `SVELTEKIT-010` ([source](https://github.com/sveltejs/kit/blob/b7148c5cafb8540304dee66bd9c8032f4990afa5/packages/kit/src/exports/index.js#L153-L186)) |
 | Severity | Warning |
 | Library | `@sveltejs/kit` 3.5.2 |
-| Review | Not reviewed |
+| Review | Confirmed by reading the code: 7, Confirmed by a script: 7 |
 
 **Problem.** json() and text() are deprecated in SvelteKit 3.
 
@@ -67,7 +67,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 29 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 18 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 11 | It is added in a way that the source does not show completely. |
 | **Total** | **29** | |
 
 <details>
@@ -93,17 +94,17 @@ The following table groups the open checks by the reason that Code Assist record
 | 16 | `SUPABASE-002` | [src/lib/server/supabaseAdmin.ts:41](https://github.com/Signal-Lynx/sveltekit-saas-starter/blob/7bdf36c4cb3f948d9ce5163ee3acf2f39e6c82c2/src/lib/server/supabaseAdmin.ts#L41) | Unresolved argument of @supabase/supabase-js#createClient |
 | 17 | `SUPABASE-003` | [src/lib/server/password-proof.ts:18](https://github.com/Signal-Lynx/sveltekit-saas-starter/blob/7bdf36c4cb3f948d9ce5163ee3acf2f39e6c82c2/src/lib/server/password-proof.ts#L18) | Unresolved argument of @supabase/supabase-js#createClient |
 | 18 | `SUPABASE-003` | [src/lib/server/supabaseAdmin.ts:41](https://github.com/Signal-Lynx/sveltekit-saas-starter/blob/7bdf36c4cb3f948d9ce5163ee3acf2f39e6c82c2/src/lib/server/supabaseAdmin.ts#L41) | Unresolved argument of @supabase/supabase-js#createClient |
-| 19 | `SVELTEKIT-003` | [src/hooks.server.ts:189](https://github.com/Signal-Lynx/sveltekit-saas-starter/blob/7bdf36c4cb3f948d9ce5163ee3acf2f39e6c82c2/src/hooks.server.ts#L189) | Unresolved argument of @sveltejs/kit#redirect |
-| 20 | `SVELTEKIT-003` | [src/hooks.server.ts:201](https://github.com/Signal-Lynx/sveltekit-saas-starter/blob/7bdf36c4cb3f948d9ce5163ee3acf2f39e6c82c2/src/hooks.server.ts#L201) | Unresolved argument of @sveltejs/kit#redirect |
-| 21 | `SVELTEKIT-003` | [src/hooks.server.ts:218](https://github.com/Signal-Lynx/sveltekit-saas-starter/blob/7bdf36c4cb3f948d9ce5163ee3acf2f39e6c82c2/src/hooks.server.ts#L218) | Unresolved argument of @sveltejs/kit#redirect |
-| 22 | `SVELTEKIT-003` | [src/hooks.server.ts:746](https://github.com/Signal-Lynx/sveltekit-saas-starter/blob/7bdf36c4cb3f948d9ce5163ee3acf2f39e6c82c2/src/hooks.server.ts#L746) | Unresolved argument of @sveltejs/kit#redirect |
-| 23 | `SVELTEKIT-003` | [src/routes/(admin)/account/+layout.server.ts:20](https://github.com/Signal-Lynx/sveltekit-saas-starter/blob/7bdf36c4cb3f948d9ce5163ee3acf2f39e6c82c2/src/routes/%28admin%29/account/%2Blayout.server.ts#L20) | Unresolved argument of @sveltejs/kit#redirect |
-| 24 | `SVELTEKIT-003` | [src/routes/(admin)/account/purchase-success/+page.server.ts:22](https://github.com/Signal-Lynx/sveltekit-saas-starter/blob/7bdf36c4cb3f948d9ce5163ee3acf2f39e6c82c2/src/routes/%28admin%29/account/purchase-success/%2Bpage.server.ts#L22) | Unresolved argument of @sveltejs/kit#redirect |
-| 25 | `SVELTEKIT-003` | [src/routes/(admin)/account/subscribe/\[slug\]/+page.server.ts:45](https://github.com/Signal-Lynx/sveltekit-saas-starter/blob/7bdf36c4cb3f948d9ce5163ee3acf2f39e6c82c2/src/routes/%28admin%29/account/subscribe/%5Bslug%5D/%2Bpage.server.ts#L45) | Unresolved argument of @sveltejs/kit#redirect |
-| 26 | `SVELTEKIT-003` | [src/routes/(admin)/account/subscribe/\[slug\]/+page.server.ts:66](https://github.com/Signal-Lynx/sveltekit-saas-starter/blob/7bdf36c4cb3f948d9ce5163ee3acf2f39e6c82c2/src/routes/%28admin%29/account/subscribe/%5Bslug%5D/%2Bpage.server.ts#L66) | Unresolved argument of @sveltejs/kit#redirect |
-| 27 | `SVELTEKIT-003` | [src/routes/access/+page.server.ts:61](https://github.com/Signal-Lynx/sveltekit-saas-starter/blob/7bdf36c4cb3f948d9ce5163ee3acf2f39e6c82c2/src/routes/access/%2Bpage.server.ts#L61) | Unresolved argument of @sveltejs/kit#redirect |
-| 28 | `SVELTEKIT-003` | [src/routes/access/+page.server.ts:92](https://github.com/Signal-Lynx/sveltekit-saas-starter/blob/7bdf36c4cb3f948d9ce5163ee3acf2f39e6c82c2/src/routes/access/%2Bpage.server.ts#L92) | Unresolved argument of @sveltejs/kit#redirect |
-| 29 | `SVELTEKIT-003` | [src/routes/test/purchase-success/+server.ts:20](https://github.com/Signal-Lynx/sveltekit-saas-starter/blob/7bdf36c4cb3f948d9ce5163ee3acf2f39e6c82c2/src/routes/test/purchase-success/%2Bserver.ts#L20) | Unresolved argument of @sveltejs/kit#redirect |
+| 19 | `SVELTEKIT-003` | [src/hooks.server.ts:189](https://github.com/Signal-Lynx/sveltekit-saas-starter/blob/7bdf36c4cb3f948d9ce5163ee3acf2f39e6c82c2/src/hooks.server.ts#L189) | A condition decides whether @sveltejs/kit#redirect runs |
+| 20 | `SVELTEKIT-003` | [src/hooks.server.ts:201](https://github.com/Signal-Lynx/sveltekit-saas-starter/blob/7bdf36c4cb3f948d9ce5163ee3acf2f39e6c82c2/src/hooks.server.ts#L201) | A condition decides whether @sveltejs/kit#redirect runs |
+| 21 | `SVELTEKIT-003` | [src/hooks.server.ts:218](https://github.com/Signal-Lynx/sveltekit-saas-starter/blob/7bdf36c4cb3f948d9ce5163ee3acf2f39e6c82c2/src/hooks.server.ts#L218) | A condition decides whether @sveltejs/kit#redirect runs |
+| 22 | `SVELTEKIT-003` | [src/hooks.server.ts:746](https://github.com/Signal-Lynx/sveltekit-saas-starter/blob/7bdf36c4cb3f948d9ce5163ee3acf2f39e6c82c2/src/hooks.server.ts#L746) | A condition decides whether @sveltejs/kit#redirect runs |
+| 23 | `SVELTEKIT-003` | [src/routes/(admin)/account/+layout.server.ts:20](https://github.com/Signal-Lynx/sveltekit-saas-starter/blob/7bdf36c4cb3f948d9ce5163ee3acf2f39e6c82c2/src/routes/%28admin%29/account/%2Blayout.server.ts#L20) | A condition decides whether @sveltejs/kit#redirect runs |
+| 24 | `SVELTEKIT-003` | [src/routes/(admin)/account/purchase-success/+page.server.ts:22](https://github.com/Signal-Lynx/sveltekit-saas-starter/blob/7bdf36c4cb3f948d9ce5163ee3acf2f39e6c82c2/src/routes/%28admin%29/account/purchase-success/%2Bpage.server.ts#L22) | A condition decides whether @sveltejs/kit#redirect runs |
+| 25 | `SVELTEKIT-003` | [src/routes/(admin)/account/subscribe/\[slug\]/+page.server.ts:45](https://github.com/Signal-Lynx/sveltekit-saas-starter/blob/7bdf36c4cb3f948d9ce5163ee3acf2f39e6c82c2/src/routes/%28admin%29/account/subscribe/%5Bslug%5D/%2Bpage.server.ts#L45) | A condition decides whether @sveltejs/kit#redirect runs |
+| 26 | `SVELTEKIT-003` | [src/routes/(admin)/account/subscribe/\[slug\]/+page.server.ts:66](https://github.com/Signal-Lynx/sveltekit-saas-starter/blob/7bdf36c4cb3f948d9ce5163ee3acf2f39e6c82c2/src/routes/%28admin%29/account/subscribe/%5Bslug%5D/%2Bpage.server.ts#L66) | A condition decides whether @sveltejs/kit#redirect runs |
+| 27 | `SVELTEKIT-003` | [src/routes/access/+page.server.ts:61](https://github.com/Signal-Lynx/sveltekit-saas-starter/blob/7bdf36c4cb3f948d9ce5163ee3acf2f39e6c82c2/src/routes/access/%2Bpage.server.ts#L61) | A condition decides whether @sveltejs/kit#redirect runs |
+| 28 | `SVELTEKIT-003` | [src/routes/access/+page.server.ts:92](https://github.com/Signal-Lynx/sveltekit-saas-starter/blob/7bdf36c4cb3f948d9ce5163ee3acf2f39e6c82c2/src/routes/access/%2Bpage.server.ts#L92) | A condition decides whether @sveltejs/kit#redirect runs |
+| 29 | `SVELTEKIT-003` | [src/routes/test/purchase-success/+server.ts:20](https://github.com/Signal-Lynx/sveltekit-saas-starter/blob/7bdf36c4cb3f948d9ce5163ee3acf2f39e6c82c2/src/routes/test/purchase-success/%2Bserver.ts#L20) | A condition decides whether @sveltejs/kit#redirect runs |
 
 </details>
 
@@ -178,7 +179,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Signal-Lynx/sveltekit-saas-starter.git

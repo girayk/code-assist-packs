@@ -141,13 +141,13 @@ helmet,HELMET-017,Passed,apps/api-gateway/src/app.setup.ts,21,
 @nestjs/core,NEST-VALIDATE-002,Not applicable,apps/orders/src/main.ts,26,
 @nestjs/core,NEST-VALIDATE-002,Not applicable,apps/users/src/main.ts,23,
 nodemailer,NODEMAILER-001,Passed,package.json,1,
-nodemailer,NODEMAILER-002,Open,apps/notifications/src/mail/mailer.service.ts,23,Unresolved argument of nodemailer#createTransport
-nodemailer,NODEMAILER-003,Open,apps/notifications/src/mail/mailer.service.ts,23,Cannot verify nodemailer#createTransport SES.ses
-nodemailer,NODEMAILER-004,Open,apps/notifications/src/mail/mailer.service.ts,23,Cannot verify nodemailer#createTransport SES.sesClient
-nodemailer,NODEMAILER-007,Open,apps/notifications/src/mail/mailer.service.ts,23,Cannot verify nodemailer#createTransport pool
-nodemailer,NODEMAILER-008,Open,apps/notifications/src/mail/mailer.service.ts,23,"Cannot verify nodemailer#createTransport sendmail, streamTransport, jsonTransport, SES"
-nodemailer,NODEMAILER-009,Open,apps/notifications/src/mail/mailer.service.ts,23,Cannot verify nodemailer#createTransport secure
-nodemailer,NODEMAILER-010,Open,apps/notifications/src/mail/mailer.service.ts,23,Cannot verify nodemailer#createTransport tls
+nodemailer,NODEMAILER-002,Open,apps/notifications/src/mail/mailer.service.ts,23,A condition decides whether nodemailer#createTransport runs
+nodemailer,NODEMAILER-003,Open,apps/notifications/src/mail/mailer.service.ts,23,A condition decides whether nodemailer#createTransport runs
+nodemailer,NODEMAILER-004,Open,apps/notifications/src/mail/mailer.service.ts,23,A condition decides whether nodemailer#createTransport runs
+nodemailer,NODEMAILER-007,Open,apps/notifications/src/mail/mailer.service.ts,23,A condition decides whether nodemailer#createTransport runs
+nodemailer,NODEMAILER-008,Open,apps/notifications/src/mail/mailer.service.ts,23,A condition decides whether nodemailer#createTransport runs
+nodemailer,NODEMAILER-009,Open,apps/notifications/src/mail/mailer.service.ts,23,A condition decides whether nodemailer#createTransport runs
+nodemailer,NODEMAILER-010,Open,apps/notifications/src/mail/mailer.service.ts,23,A condition decides whether nodemailer#createTransport runs
 pg,PG-003,Passed,package.json,1,
 rxjs,RXJS-006,Passed,apps/api-gateway/src/common/downstream-client.ts,28,
 rxjs,RXJS-006,Passed,web/src/app/api/api.ts,82,
@@ -165,8 +165,8 @@ rxjs,RXJS-008,Passed,libs/common/src/messaging/event-ack.interceptor.spec.ts,124
 rxjs,RXJS-008,Passed,libs/common/src/messaging/event-ack.interceptor.spec.ts,137,
 rxjs,RXJS-008,Passed,libs/common/src/messaging/event-ack.interceptor.spec.ts,149,
 rxjs,RXJS-008,Passed,libs/common/src/messaging/event-ack.interceptor.spec.ts,156,
-rxjs,RXJS-008,Open,web/src/app/core/auth/interceptors/session-expired.interceptor.ts,23,Unresolved argument of rxjs#throwError
-rxjs,RXJS-008,Open,web/src/app/core/auth/interceptors/session-expired.interceptor.ts,30,Unresolved argument of rxjs#throwError
+rxjs,RXJS-008,Open,web/src/app/core/auth/interceptors/session-expired.interceptor.ts,23,A condition decides whether rxjs#throwError runs
+rxjs,RXJS-008,Open,web/src/app/core/auth/interceptors/session-expired.interceptor.ts,30,A condition decides whether rxjs#throwError runs
 rxjs,RXJS-008,Passed,web/src/app/core/auth/interceptors/session-expired.interceptor.ts,39,
 rxjs,RXJS-011,Failed,web/src/app/api/api.ts,4,
 rxjs,RXJS-011,Failed,web/src/app/api/fn/auth/auth-login.ts,3,

@@ -72,55 +72,45 @@ drizzle-orm,DRIZZLE-018,Not applicable,app/api/groups/[id]/users/route.ts,36,
 drizzle-orm,DRIZZLE-018,Not applicable,app/api/groups/route.ts,55,
 drizzle-orm,DRIZZLE-018,Not applicable,app/api/items/route.ts,124,
 drizzle-orm,DRIZZLE-018,Not applicable,app/api/lists/route.ts,67,
-drizzle-orm,DRIZZLE-019,Not applicable,app/api/auth/logout/route.ts,28,
-drizzle-orm,DRIZZLE-019,Not applicable,app/api/auth/refresh/route.tsx,72,
-drizzle-orm,DRIZZLE-019,Not applicable,app/api/groups/[id]/route.ts,52,
-drizzle-orm,DRIZZLE-019,Not applicable,app/api/groups/[id]/route.ts,73,
-drizzle-orm,DRIZZLE-019,Not applicable,app/api/groups/[id]/route.ts,74,
-drizzle-orm,DRIZZLE-019,Not applicable,app/api/groups/[id]/users/[userId]/route.ts,24,
-drizzle-orm,DRIZZLE-019,Not applicable,app/api/items/[id]/route.ts,37,
-drizzle-orm,DRIZZLE-019,Not applicable,app/api/items/[id]/route.ts,93,
-drizzle-orm,DRIZZLE-019,Not applicable,app/api/lists/[id]/route.ts,76,
-drizzle-orm,DRIZZLE-019,Not applicable,app/api/lists/[id]/route.ts,106,
 jsonwebtoken,JWT-001,Passed,utils/jwt.ts,26,
 jsonwebtoken,JWT-002,Open,utils/jwt.ts,26,Unresolved argument of jsonwebtoken#default.sign
 jsonwebtoken,JWT-003,Open,app/api/auth/logout/route.ts,21,Unresolved argument of jsonwebtoken#default.verify
 jsonwebtoken,JWT-003,Open,app/api/auth/refresh/route.tsx,29,Unresolved argument of jsonwebtoken#default.verify
-jsonwebtoken,JWT-003,Open,proxy.ts,30,Unresolved argument of jsonwebtoken#verify
+jsonwebtoken,JWT-003,Open,proxy.ts,30,A condition decides whether jsonwebtoken#verify runs
 jsonwebtoken,JWT-003,Open,utils/jwt.ts,49,Unresolved argument of jsonwebtoken#default.verify
 jsonwebtoken,JWT-004,Open,app/api/auth/logout/route.ts,21,Unresolved argument of jsonwebtoken#default.verify
 jsonwebtoken,JWT-004,Open,app/api/auth/refresh/route.tsx,29,Unresolved argument of jsonwebtoken#default.verify
-jsonwebtoken,JWT-004,Open,proxy.ts,30,Unresolved argument of jsonwebtoken#verify
+jsonwebtoken,JWT-004,Open,proxy.ts,30,A condition decides whether jsonwebtoken#verify runs
 jsonwebtoken,JWT-004,Open,utils/jwt.ts,49,Unresolved argument of jsonwebtoken#default.verify
 jsonwebtoken,JWT-006,Passed,utils/jwt.ts,26,
 jsonwebtoken,JWT-007,Passed,utils/jwt.ts,26,
 jsonwebtoken,JWT-008,Passed,utils/jwt.ts,26,
 jsonwebtoken,JWT-009,Passed,app/api/auth/logout/route.ts,21,
 jsonwebtoken,JWT-009,Passed,app/api/auth/refresh/route.tsx,29,
-jsonwebtoken,JWT-009,Open,proxy.ts,30,Cannot verify jsonwebtoken#verify algorithms
+jsonwebtoken,JWT-009,Open,proxy.ts,30,A condition decides whether jsonwebtoken#verify runs
 jsonwebtoken,JWT-009,Passed,utils/jwt.ts,49,
 jsonwebtoken,JWT-010,Not applicable,app/api/auth/logout/route.ts,21,
 jsonwebtoken,JWT-010,Not applicable,app/api/auth/refresh/route.tsx,29,
-jsonwebtoken,JWT-010,Open,proxy.ts,30,Cannot verify jsonwebtoken#verify nonce
+jsonwebtoken,JWT-010,Open,proxy.ts,30,A condition decides whether jsonwebtoken#verify runs
 jsonwebtoken,JWT-010,Not applicable,utils/jwt.ts,49,
 jsonwebtoken,JWT-011,Passed,utils/jwt.ts,26,
 jsonwebtoken,JWT-012,Passed,utils/jwt.ts,26,
 jsonwebtoken,JWT-013,Not applicable,app/api/auth/logout/route.ts,21,
 jsonwebtoken,JWT-013,Not applicable,app/api/auth/refresh/route.tsx,29,
-jsonwebtoken,JWT-013,Open,proxy.ts,30,Cannot verify jsonwebtoken#verify clockTimestamp
+jsonwebtoken,JWT-013,Open,proxy.ts,30,A condition decides whether jsonwebtoken#verify runs
 jsonwebtoken,JWT-013,Not applicable,utils/jwt.ts,49,
 jsonwebtoken,JWT-014,Not applicable,app/api/auth/logout/route.ts,21,
 jsonwebtoken,JWT-014,Not applicable,app/api/auth/refresh/route.tsx,29,
-jsonwebtoken,JWT-014,Open,proxy.ts,30,Cannot verify jsonwebtoken#verify allowInvalidAsymmetricKeyTypes
+jsonwebtoken,JWT-014,Open,proxy.ts,30,A condition decides whether jsonwebtoken#verify runs
 jsonwebtoken,JWT-014,Not applicable,utils/jwt.ts,49,
 jsonwebtoken,JWT-015,Passed,utils/jwt.ts,26,
 jsonwebtoken,JWT-016,Not applicable,app/api/auth/logout/route.ts,21,
 jsonwebtoken,JWT-016,Not applicable,app/api/auth/refresh/route.tsx,29,
-jsonwebtoken,JWT-016,Open,proxy.ts,30,Cannot verify jsonwebtoken#verify algorithms
+jsonwebtoken,JWT-016,Open,proxy.ts,30,A condition decides whether jsonwebtoken#verify runs
 jsonwebtoken,JWT-016,Not applicable,utils/jwt.ts,49,
 jsonwebtoken,JWT-017,Not applicable,app/api/auth/logout/route.ts,21,
 jsonwebtoken,JWT-017,Not applicable,app/api/auth/refresh/route.tsx,29,
-jsonwebtoken,JWT-017,Open,proxy.ts,30,"Cannot verify jsonwebtoken#verify ignoreExpiration, ignoreNotBefore"
+jsonwebtoken,JWT-017,Open,proxy.ts,30,A condition decides whether jsonwebtoken#verify runs
 jsonwebtoken,JWT-017,Not applicable,utils/jwt.ts,49,
 next,NEXT-ACTION-001,Not applicable,app/(app)/groups/page.tsx,38,
 next,NEXT-ACTION-001,Not applicable,app/(app)/layout.tsx,21,

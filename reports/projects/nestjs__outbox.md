@@ -1,13 +1,13 @@
 # nestjs/outbox
 
-The scan reported 1 warning. Nobody has reviewed the warning yet.
+The scan reported no problems. 66 of the 309 checks stayed open.
 
 | | |
 |---|---|
 | Project | [nestjs/outbox](https://github.com/nestjs/outbox), "Transactional outbox for NestJS: publish events reliably by saving them in the same database transaction as your data, then relaying them with retries." |
 | Commit | [`360b9f3`](https://github.com/nestjs/outbox/tree/360b9f3c3c5aeb37a581fda00ed7df02b2e2f107) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 141 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -16,9 +16,9 @@ Code Assist made 309 checks. A check is one rule applied to one place in the cod
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 1 | Code Assist found that the code breaks the rule |
+| Failed | 0 | Code Assist found that the code breaks the rule |
 | Passed | 234 | The code follows the rule |
-| Open | 65 | The source does not show enough to decide, so nothing is reported |
+| Open | 66 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 9 | The rule does not concern this place or the installed version |
 | **Total** | **309** | |
 
@@ -26,34 +26,17 @@ An open check is not a pass. There may or may not be a problem at that place.
 
 Every check is listed in [nestjs__outbox.csv](nestjs__outbox.csv). Some rows look the same, because a rule can make several checks on one line, for example one per argument.
 
-## Findings
-
-### 1. Warning: `MYSQL2-004`, 1 place
-
-| | |
-|---|---|
-| Rule | `MYSQL2-004` ([source](https://github.com/sidorares/node-mysql2/blob/be78792dd66536256d6eaf40c95cea1a6845d4ff/lib/promise/connection.js#L31)) |
-| Severity | Warning |
-| Library | `mysql2` 3.27.0 |
-| Review | Not reviewed |
-
-**Problem.** mysql2/promise query() and execute() send the SQL text verbatim, so interpolating runtime values bypasses placeholder binding.
-
-**Fix.** Bind values with placeholders: await conn.execute('SELECT * FROM t WHERE id = ?', [id]), or escape identifiers with escapeId().
-
-**Locations.** Withheld, because this kind of warning can point to a security weakness. It does not prove one.
-
 ## Open checks
 
 The following table groups the open checks by the reason that Code Assist recorded. We did not test these reasons by hand.
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 65 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| **Total** | **65** | |
+| A value cannot be read with certainty | 66 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| **Total** | **66** | |
 
 <details>
-<summary>All 65 open checks</summary>
+<summary>All 66 open checks</summary>
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
@@ -74,54 +57,55 @@ The following table groups the open checks by the reason that Code Assist record
 | 15 | `MYSQL2-003` | [tests/support/mysql.ts:125](https://github.com/nestjs/outbox/blob/360b9f3c3c5aeb37a581fda00ed7df02b2e2f107/tests/support/mysql.ts#L125) | Cannot verify mysql2/promise#default.createConnection maxPreparedStatements |
 | 16 | `MYSQL2-004` | [tests/integration.ts:532](https://github.com/nestjs/outbox/blob/360b9f3c3c5aeb37a581fda00ed7df02b2e2f107/tests/integration.ts#L532) | Unresolved argument of mysql2/promise#default.createPool |
 | 17 | `MYSQL2-004` | [tests/integration.ts:535](https://github.com/nestjs/outbox/blob/360b9f3c3c5aeb37a581fda00ed7df02b2e2f107/tests/integration.ts#L535) | Unresolved argument of mysql2/promise#default.createPool |
-| 18 | `NEST-LOG-001` | [tests/outbox.e2e.spec.ts:493](https://github.com/nestjs/outbox/blob/360b9f3c3c5aeb37a581fda00ed7df02b2e2f107/tests/outbox.e2e.spec.ts#L493) | Unresolved argument of @nestjs/common#Logger.overrideLogger |
-| 19 | `PG-002` | [tests/integration.ts:412](https://github.com/nestjs/outbox/blob/360b9f3c3c5aeb37a581fda00ed7df02b2e2f107/tests/integration.ts#L412) | Unresolved argument of pg#default.Pool |
-| 20 | `PG-002` | [tests/integration.ts:436](https://github.com/nestjs/outbox/blob/360b9f3c3c5aeb37a581fda00ed7df02b2e2f107/tests/integration.ts#L436) | Unresolved argument of pg#default.Pool |
-| 21 | `PG-002` | [tests/integration.ts:461](https://github.com/nestjs/outbox/blob/360b9f3c3c5aeb37a581fda00ed7df02b2e2f107/tests/integration.ts#L461) | Unresolved argument of pg#default.Pool |
-| 22 | `PG-002` | [tests/postgres/support.ts:270](https://github.com/nestjs/outbox/blob/360b9f3c3c5aeb37a581fda00ed7df02b2e2f107/tests/postgres/support.ts#L270) | Unresolved argument of pg#default.Pool |
-| 23 | `PG-005` | [tests/integration.ts:412](https://github.com/nestjs/outbox/blob/360b9f3c3c5aeb37a581fda00ed7df02b2e2f107/tests/integration.ts#L412) | Unresolved argument of pg#default.Pool |
-| 24 | `PG-005` | [tests/integration.ts:436](https://github.com/nestjs/outbox/blob/360b9f3c3c5aeb37a581fda00ed7df02b2e2f107/tests/integration.ts#L436) | Unresolved argument of pg#default.Pool |
-| 25 | `PG-005` | [tests/integration.ts:461](https://github.com/nestjs/outbox/blob/360b9f3c3c5aeb37a581fda00ed7df02b2e2f107/tests/integration.ts#L461) | Unresolved argument of pg#default.Pool |
-| 26 | `PG-005` | [tests/postgres/support.ts:270](https://github.com/nestjs/outbox/blob/360b9f3c3c5aeb37a581fda00ed7df02b2e2f107/tests/postgres/support.ts#L270) | Unresolved argument of pg#default.Pool |
-| 27 | `PG-006` | [tests/integration.ts:200](https://github.com/nestjs/outbox/blob/360b9f3c3c5aeb37a581fda00ed7df02b2e2f107/tests/integration.ts#L200) | Unresolved argument of pg#default.Pool |
-| 28 | `PG-006` | [tests/integration.ts:204](https://github.com/nestjs/outbox/blob/360b9f3c3c5aeb37a581fda00ed7df02b2e2f107/tests/integration.ts#L204) | Unresolved argument of pg#default.Pool |
-| 29 | `PG-006` | [tests/integration.ts:346](https://github.com/nestjs/outbox/blob/360b9f3c3c5aeb37a581fda00ed7df02b2e2f107/tests/integration.ts#L346) | Unresolved argument of pg#default.Pool |
-| 30 | `PG-006` | [tests/integration.ts:349](https://github.com/nestjs/outbox/blob/360b9f3c3c5aeb37a581fda00ed7df02b2e2f107/tests/integration.ts#L349) | Unresolved argument of pg#default.Pool |
-| 31 | `PG-006` | [tests/integration.ts:354](https://github.com/nestjs/outbox/blob/360b9f3c3c5aeb37a581fda00ed7df02b2e2f107/tests/integration.ts#L354) | Unresolved argument of pg#default.Pool |
-| 32 | `PG-006` | [tests/integration.ts:412](https://github.com/nestjs/outbox/blob/360b9f3c3c5aeb37a581fda00ed7df02b2e2f107/tests/integration.ts#L412) | Unresolved argument of pg#default.Pool |
-| 33 | `PG-006` | [tests/integration.ts:436](https://github.com/nestjs/outbox/blob/360b9f3c3c5aeb37a581fda00ed7df02b2e2f107/tests/integration.ts#L436) | Unresolved argument of pg#default.Pool |
-| 34 | `PG-006` | [tests/integration.ts:461](https://github.com/nestjs/outbox/blob/360b9f3c3c5aeb37a581fda00ed7df02b2e2f107/tests/integration.ts#L461) | Unresolved argument of pg#default.Pool |
-| 35 | `PG-006` | [tests/postgres/support.ts:270](https://github.com/nestjs/outbox/blob/360b9f3c3c5aeb37a581fda00ed7df02b2e2f107/tests/postgres/support.ts#L270) | Unresolved argument of pg#default.Pool |
-| 36 | `PG-008` | [tests/integration.ts:200](https://github.com/nestjs/outbox/blob/360b9f3c3c5aeb37a581fda00ed7df02b2e2f107/tests/integration.ts#L200) | Cannot verify pg#default.Pool text |
-| 37 | `PG-008` | [tests/integration.ts:204](https://github.com/nestjs/outbox/blob/360b9f3c3c5aeb37a581fda00ed7df02b2e2f107/tests/integration.ts#L204) | Cannot verify pg#default.Pool text |
-| 38 | `PG-008` | [tests/integration.ts:346](https://github.com/nestjs/outbox/blob/360b9f3c3c5aeb37a581fda00ed7df02b2e2f107/tests/integration.ts#L346) | Cannot verify pg#default.Pool text |
-| 39 | `PG-008` | [tests/integration.ts:349](https://github.com/nestjs/outbox/blob/360b9f3c3c5aeb37a581fda00ed7df02b2e2f107/tests/integration.ts#L349) | Cannot verify pg#default.Pool text |
-| 40 | `PG-008` | [tests/integration.ts:354](https://github.com/nestjs/outbox/blob/360b9f3c3c5aeb37a581fda00ed7df02b2e2f107/tests/integration.ts#L354) | Cannot verify pg#default.Pool text |
-| 41 | `PG-008` | [tests/integration.ts:412](https://github.com/nestjs/outbox/blob/360b9f3c3c5aeb37a581fda00ed7df02b2e2f107/tests/integration.ts#L412) | Cannot verify pg#default.Pool text |
-| 42 | `PG-008` | [tests/integration.ts:436](https://github.com/nestjs/outbox/blob/360b9f3c3c5aeb37a581fda00ed7df02b2e2f107/tests/integration.ts#L436) | Cannot verify pg#default.Pool text |
-| 43 | `PG-008` | [tests/integration.ts:461](https://github.com/nestjs/outbox/blob/360b9f3c3c5aeb37a581fda00ed7df02b2e2f107/tests/integration.ts#L461) | Cannot verify pg#default.Pool text |
-| 44 | `PG-008` | [tests/postgres/support.ts:270](https://github.com/nestjs/outbox/blob/360b9f3c3c5aeb37a581fda00ed7df02b2e2f107/tests/postgres/support.ts#L270) | Cannot verify pg#default.Pool text |
-| 45 | `PG-010` | [tests/integration.ts:200](https://github.com/nestjs/outbox/blob/360b9f3c3c5aeb37a581fda00ed7df02b2e2f107/tests/integration.ts#L200) | Unresolved condition argument of pg#default.Pool |
-| 46 | `PG-010` | [tests/integration.ts:204](https://github.com/nestjs/outbox/blob/360b9f3c3c5aeb37a581fda00ed7df02b2e2f107/tests/integration.ts#L204) | Unresolved condition argument of pg#default.Pool |
-| 47 | `PG-010` | [tests/integration.ts:346](https://github.com/nestjs/outbox/blob/360b9f3c3c5aeb37a581fda00ed7df02b2e2f107/tests/integration.ts#L346) | Unresolved condition argument of pg#default.Pool |
-| 48 | `PG-010` | [tests/integration.ts:349](https://github.com/nestjs/outbox/blob/360b9f3c3c5aeb37a581fda00ed7df02b2e2f107/tests/integration.ts#L349) | Unresolved condition argument of pg#default.Pool |
-| 49 | `PG-010` | [tests/integration.ts:354](https://github.com/nestjs/outbox/blob/360b9f3c3c5aeb37a581fda00ed7df02b2e2f107/tests/integration.ts#L354) | Unresolved condition argument of pg#default.Pool |
-| 50 | `PG-010` | [tests/integration.ts:412](https://github.com/nestjs/outbox/blob/360b9f3c3c5aeb37a581fda00ed7df02b2e2f107/tests/integration.ts#L412) | Unresolved argument of pg#default.Pool |
-| 51 | `PG-010` | [tests/integration.ts:436](https://github.com/nestjs/outbox/blob/360b9f3c3c5aeb37a581fda00ed7df02b2e2f107/tests/integration.ts#L436) | Unresolved argument of pg#default.Pool |
-| 52 | `PG-010` | [tests/integration.ts:461](https://github.com/nestjs/outbox/blob/360b9f3c3c5aeb37a581fda00ed7df02b2e2f107/tests/integration.ts#L461) | Unresolved argument of pg#default.Pool |
-| 53 | `PG-010` | [tests/postgres/support.ts:270](https://github.com/nestjs/outbox/blob/360b9f3c3c5aeb37a581fda00ed7df02b2e2f107/tests/postgres/support.ts#L270) | Unresolved argument of pg#default.Pool |
-| 54 | `PG-019` | [tests/integration.ts:200](https://github.com/nestjs/outbox/blob/360b9f3c3c5aeb37a581fda00ed7df02b2e2f107/tests/integration.ts#L200) | Unresolved argument of pg#default.Pool |
-| 55 | `PG-019` | [tests/integration.ts:204](https://github.com/nestjs/outbox/blob/360b9f3c3c5aeb37a581fda00ed7df02b2e2f107/tests/integration.ts#L204) | Unresolved argument of pg#default.Pool |
-| 56 | `PG-019` | [tests/integration.ts:346](https://github.com/nestjs/outbox/blob/360b9f3c3c5aeb37a581fda00ed7df02b2e2f107/tests/integration.ts#L346) | Unresolved argument of pg#default.Pool |
-| 57 | `PG-019` | [tests/integration.ts:349](https://github.com/nestjs/outbox/blob/360b9f3c3c5aeb37a581fda00ed7df02b2e2f107/tests/integration.ts#L349) | Unresolved argument of pg#default.Pool |
-| 58 | `PG-019` | [tests/integration.ts:354](https://github.com/nestjs/outbox/blob/360b9f3c3c5aeb37a581fda00ed7df02b2e2f107/tests/integration.ts#L354) | Unresolved argument of pg#default.Pool |
-| 59 | `PG-019` | [tests/integration.ts:412](https://github.com/nestjs/outbox/blob/360b9f3c3c5aeb37a581fda00ed7df02b2e2f107/tests/integration.ts#L412) | Unresolved argument of pg#default.Pool |
-| 60 | `PG-019` | [tests/integration.ts:436](https://github.com/nestjs/outbox/blob/360b9f3c3c5aeb37a581fda00ed7df02b2e2f107/tests/integration.ts#L436) | Unresolved argument of pg#default.Pool |
-| 61 | `PG-019` | [tests/integration.ts:461](https://github.com/nestjs/outbox/blob/360b9f3c3c5aeb37a581fda00ed7df02b2e2f107/tests/integration.ts#L461) | Unresolved argument of pg#default.Pool |
-| 62 | `PG-019` | [tests/postgres/support.ts:270](https://github.com/nestjs/outbox/blob/360b9f3c3c5aeb37a581fda00ed7df02b2e2f107/tests/postgres/support.ts#L270) | Unresolved argument of pg#default.Pool |
-| 63 | `TYPEORM-010` | [tests/fixtures/typeorm/typeorm-outbox.store.ts:121](https://github.com/nestjs/outbox/blob/360b9f3c3c5aeb37a581fda00ed7df02b2e2f107/tests/fixtures/typeorm/typeorm-outbox.store.ts#L121) | Unresolved argument of typeorm#DataSource |
-| 64 | `TYPEORM-010` | [tests/fixtures/typeorm/typeorm-outbox.store.ts:179](https://github.com/nestjs/outbox/blob/360b9f3c3c5aeb37a581fda00ed7df02b2e2f107/tests/fixtures/typeorm/typeorm-outbox.store.ts#L179) | Unresolved argument of typeorm#DataSource |
-| 65 | `TYPEORM-010` | [tests/fixtures/typeorm/typeorm-outbox.store.ts:278](https://github.com/nestjs/outbox/blob/360b9f3c3c5aeb37a581fda00ed7df02b2e2f107/tests/fixtures/typeorm/typeorm-outbox.store.ts#L278) | Unresolved argument of typeorm#DataSource |
+| 18 | `MYSQL2-004` | [tests/integration.ts:548](https://github.com/nestjs/outbox/blob/360b9f3c3c5aeb37a581fda00ed7df02b2e2f107/tests/integration.ts#L548) | Unresolved argument of mysql2/promise#default.createPool |
+| 19 | `NEST-LOG-001` | [tests/outbox.e2e.spec.ts:493](https://github.com/nestjs/outbox/blob/360b9f3c3c5aeb37a581fda00ed7df02b2e2f107/tests/outbox.e2e.spec.ts#L493) | Unresolved argument of @nestjs/common#Logger.overrideLogger |
+| 20 | `PG-002` | [tests/integration.ts:412](https://github.com/nestjs/outbox/blob/360b9f3c3c5aeb37a581fda00ed7df02b2e2f107/tests/integration.ts#L412) | Unresolved argument of pg#default.Pool |
+| 21 | `PG-002` | [tests/integration.ts:436](https://github.com/nestjs/outbox/blob/360b9f3c3c5aeb37a581fda00ed7df02b2e2f107/tests/integration.ts#L436) | Unresolved argument of pg#default.Pool |
+| 22 | `PG-002` | [tests/integration.ts:461](https://github.com/nestjs/outbox/blob/360b9f3c3c5aeb37a581fda00ed7df02b2e2f107/tests/integration.ts#L461) | Unresolved argument of pg#default.Pool |
+| 23 | `PG-002` | [tests/postgres/support.ts:270](https://github.com/nestjs/outbox/blob/360b9f3c3c5aeb37a581fda00ed7df02b2e2f107/tests/postgres/support.ts#L270) | Unresolved argument of pg#default.Pool |
+| 24 | `PG-005` | [tests/integration.ts:412](https://github.com/nestjs/outbox/blob/360b9f3c3c5aeb37a581fda00ed7df02b2e2f107/tests/integration.ts#L412) | Unresolved argument of pg#default.Pool |
+| 25 | `PG-005` | [tests/integration.ts:436](https://github.com/nestjs/outbox/blob/360b9f3c3c5aeb37a581fda00ed7df02b2e2f107/tests/integration.ts#L436) | Unresolved argument of pg#default.Pool |
+| 26 | `PG-005` | [tests/integration.ts:461](https://github.com/nestjs/outbox/blob/360b9f3c3c5aeb37a581fda00ed7df02b2e2f107/tests/integration.ts#L461) | Unresolved argument of pg#default.Pool |
+| 27 | `PG-005` | [tests/postgres/support.ts:270](https://github.com/nestjs/outbox/blob/360b9f3c3c5aeb37a581fda00ed7df02b2e2f107/tests/postgres/support.ts#L270) | Unresolved argument of pg#default.Pool |
+| 28 | `PG-006` | [tests/integration.ts:200](https://github.com/nestjs/outbox/blob/360b9f3c3c5aeb37a581fda00ed7df02b2e2f107/tests/integration.ts#L200) | Unresolved argument of pg#default.Pool |
+| 29 | `PG-006` | [tests/integration.ts:204](https://github.com/nestjs/outbox/blob/360b9f3c3c5aeb37a581fda00ed7df02b2e2f107/tests/integration.ts#L204) | Unresolved argument of pg#default.Pool |
+| 30 | `PG-006` | [tests/integration.ts:346](https://github.com/nestjs/outbox/blob/360b9f3c3c5aeb37a581fda00ed7df02b2e2f107/tests/integration.ts#L346) | Unresolved argument of pg#default.Pool |
+| 31 | `PG-006` | [tests/integration.ts:349](https://github.com/nestjs/outbox/blob/360b9f3c3c5aeb37a581fda00ed7df02b2e2f107/tests/integration.ts#L349) | Unresolved argument of pg#default.Pool |
+| 32 | `PG-006` | [tests/integration.ts:354](https://github.com/nestjs/outbox/blob/360b9f3c3c5aeb37a581fda00ed7df02b2e2f107/tests/integration.ts#L354) | Unresolved argument of pg#default.Pool |
+| 33 | `PG-006` | [tests/integration.ts:412](https://github.com/nestjs/outbox/blob/360b9f3c3c5aeb37a581fda00ed7df02b2e2f107/tests/integration.ts#L412) | Unresolved argument of pg#default.Pool |
+| 34 | `PG-006` | [tests/integration.ts:436](https://github.com/nestjs/outbox/blob/360b9f3c3c5aeb37a581fda00ed7df02b2e2f107/tests/integration.ts#L436) | Unresolved argument of pg#default.Pool |
+| 35 | `PG-006` | [tests/integration.ts:461](https://github.com/nestjs/outbox/blob/360b9f3c3c5aeb37a581fda00ed7df02b2e2f107/tests/integration.ts#L461) | Unresolved argument of pg#default.Pool |
+| 36 | `PG-006` | [tests/postgres/support.ts:270](https://github.com/nestjs/outbox/blob/360b9f3c3c5aeb37a581fda00ed7df02b2e2f107/tests/postgres/support.ts#L270) | Unresolved argument of pg#default.Pool |
+| 37 | `PG-008` | [tests/integration.ts:200](https://github.com/nestjs/outbox/blob/360b9f3c3c5aeb37a581fda00ed7df02b2e2f107/tests/integration.ts#L200) | Cannot verify pg#default.Pool text |
+| 38 | `PG-008` | [tests/integration.ts:204](https://github.com/nestjs/outbox/blob/360b9f3c3c5aeb37a581fda00ed7df02b2e2f107/tests/integration.ts#L204) | Cannot verify pg#default.Pool text |
+| 39 | `PG-008` | [tests/integration.ts:346](https://github.com/nestjs/outbox/blob/360b9f3c3c5aeb37a581fda00ed7df02b2e2f107/tests/integration.ts#L346) | Cannot verify pg#default.Pool text |
+| 40 | `PG-008` | [tests/integration.ts:349](https://github.com/nestjs/outbox/blob/360b9f3c3c5aeb37a581fda00ed7df02b2e2f107/tests/integration.ts#L349) | Cannot verify pg#default.Pool text |
+| 41 | `PG-008` | [tests/integration.ts:354](https://github.com/nestjs/outbox/blob/360b9f3c3c5aeb37a581fda00ed7df02b2e2f107/tests/integration.ts#L354) | Cannot verify pg#default.Pool text |
+| 42 | `PG-008` | [tests/integration.ts:412](https://github.com/nestjs/outbox/blob/360b9f3c3c5aeb37a581fda00ed7df02b2e2f107/tests/integration.ts#L412) | Cannot verify pg#default.Pool text |
+| 43 | `PG-008` | [tests/integration.ts:436](https://github.com/nestjs/outbox/blob/360b9f3c3c5aeb37a581fda00ed7df02b2e2f107/tests/integration.ts#L436) | Cannot verify pg#default.Pool text |
+| 44 | `PG-008` | [tests/integration.ts:461](https://github.com/nestjs/outbox/blob/360b9f3c3c5aeb37a581fda00ed7df02b2e2f107/tests/integration.ts#L461) | Cannot verify pg#default.Pool text |
+| 45 | `PG-008` | [tests/postgres/support.ts:270](https://github.com/nestjs/outbox/blob/360b9f3c3c5aeb37a581fda00ed7df02b2e2f107/tests/postgres/support.ts#L270) | Cannot verify pg#default.Pool text |
+| 46 | `PG-010` | [tests/integration.ts:200](https://github.com/nestjs/outbox/blob/360b9f3c3c5aeb37a581fda00ed7df02b2e2f107/tests/integration.ts#L200) | Unresolved condition argument of pg#default.Pool |
+| 47 | `PG-010` | [tests/integration.ts:204](https://github.com/nestjs/outbox/blob/360b9f3c3c5aeb37a581fda00ed7df02b2e2f107/tests/integration.ts#L204) | Unresolved condition argument of pg#default.Pool |
+| 48 | `PG-010` | [tests/integration.ts:346](https://github.com/nestjs/outbox/blob/360b9f3c3c5aeb37a581fda00ed7df02b2e2f107/tests/integration.ts#L346) | Unresolved condition argument of pg#default.Pool |
+| 49 | `PG-010` | [tests/integration.ts:349](https://github.com/nestjs/outbox/blob/360b9f3c3c5aeb37a581fda00ed7df02b2e2f107/tests/integration.ts#L349) | Unresolved condition argument of pg#default.Pool |
+| 50 | `PG-010` | [tests/integration.ts:354](https://github.com/nestjs/outbox/blob/360b9f3c3c5aeb37a581fda00ed7df02b2e2f107/tests/integration.ts#L354) | Unresolved condition argument of pg#default.Pool |
+| 51 | `PG-010` | [tests/integration.ts:412](https://github.com/nestjs/outbox/blob/360b9f3c3c5aeb37a581fda00ed7df02b2e2f107/tests/integration.ts#L412) | Unresolved argument of pg#default.Pool |
+| 52 | `PG-010` | [tests/integration.ts:436](https://github.com/nestjs/outbox/blob/360b9f3c3c5aeb37a581fda00ed7df02b2e2f107/tests/integration.ts#L436) | Unresolved argument of pg#default.Pool |
+| 53 | `PG-010` | [tests/integration.ts:461](https://github.com/nestjs/outbox/blob/360b9f3c3c5aeb37a581fda00ed7df02b2e2f107/tests/integration.ts#L461) | Unresolved argument of pg#default.Pool |
+| 54 | `PG-010` | [tests/postgres/support.ts:270](https://github.com/nestjs/outbox/blob/360b9f3c3c5aeb37a581fda00ed7df02b2e2f107/tests/postgres/support.ts#L270) | Unresolved argument of pg#default.Pool |
+| 55 | `PG-019` | [tests/integration.ts:200](https://github.com/nestjs/outbox/blob/360b9f3c3c5aeb37a581fda00ed7df02b2e2f107/tests/integration.ts#L200) | Unresolved argument of pg#default.Pool |
+| 56 | `PG-019` | [tests/integration.ts:204](https://github.com/nestjs/outbox/blob/360b9f3c3c5aeb37a581fda00ed7df02b2e2f107/tests/integration.ts#L204) | Unresolved argument of pg#default.Pool |
+| 57 | `PG-019` | [tests/integration.ts:346](https://github.com/nestjs/outbox/blob/360b9f3c3c5aeb37a581fda00ed7df02b2e2f107/tests/integration.ts#L346) | Unresolved argument of pg#default.Pool |
+| 58 | `PG-019` | [tests/integration.ts:349](https://github.com/nestjs/outbox/blob/360b9f3c3c5aeb37a581fda00ed7df02b2e2f107/tests/integration.ts#L349) | Unresolved argument of pg#default.Pool |
+| 59 | `PG-019` | [tests/integration.ts:354](https://github.com/nestjs/outbox/blob/360b9f3c3c5aeb37a581fda00ed7df02b2e2f107/tests/integration.ts#L354) | Unresolved argument of pg#default.Pool |
+| 60 | `PG-019` | [tests/integration.ts:412](https://github.com/nestjs/outbox/blob/360b9f3c3c5aeb37a581fda00ed7df02b2e2f107/tests/integration.ts#L412) | Unresolved argument of pg#default.Pool |
+| 61 | `PG-019` | [tests/integration.ts:436](https://github.com/nestjs/outbox/blob/360b9f3c3c5aeb37a581fda00ed7df02b2e2f107/tests/integration.ts#L436) | Unresolved argument of pg#default.Pool |
+| 62 | `PG-019` | [tests/integration.ts:461](https://github.com/nestjs/outbox/blob/360b9f3c3c5aeb37a581fda00ed7df02b2e2f107/tests/integration.ts#L461) | Unresolved argument of pg#default.Pool |
+| 63 | `PG-019` | [tests/postgres/support.ts:270](https://github.com/nestjs/outbox/blob/360b9f3c3c5aeb37a581fda00ed7df02b2e2f107/tests/postgres/support.ts#L270) | Unresolved argument of pg#default.Pool |
+| 64 | `TYPEORM-010` | [tests/fixtures/typeorm/typeorm-outbox.store.ts:121](https://github.com/nestjs/outbox/blob/360b9f3c3c5aeb37a581fda00ed7df02b2e2f107/tests/fixtures/typeorm/typeorm-outbox.store.ts#L121) | Unresolved argument of typeorm#DataSource |
+| 65 | `TYPEORM-010` | [tests/fixtures/typeorm/typeorm-outbox.store.ts:179](https://github.com/nestjs/outbox/blob/360b9f3c3c5aeb37a581fda00ed7df02b2e2f107/tests/fixtures/typeorm/typeorm-outbox.store.ts#L179) | Unresolved argument of typeorm#DataSource |
+| 66 | `TYPEORM-010` | [tests/fixtures/typeorm/typeorm-outbox.store.ts:278](https://github.com/nestjs/outbox/blob/360b9f3c3c5aeb37a581fda00ed7df02b2e2f107/tests/fixtures/typeorm/typeorm-outbox.store.ts#L278) | Unresolved argument of typeorm#DataSource |
 
 </details>
 
@@ -133,7 +117,7 @@ The following table lists the libraries in this project that have a rule pack.
 |---|---|---:|---:|---:|---:|
 | `pg` | 8.23.1 | 0 | 39 | 44 | 6 |
 | `supertest` | 7.3.2 | 0 | 74 | 0 | 0 |
-| `mysql2` | 3.27.0 | 1 | 32 | 12 | 0 |
+| `mysql2` | 3.27.0 | 0 | 32 | 13 | 0 |
 | `drizzle-orm` | 0.45.4 | 0 | 20 | 3 | 3 |
 | `@nestjs/testing` | 12.7.3 | 0 | 23 | 0 | 0 |
 | `@prisma/client` | 7.10.1 | 0 | 17 | 0 | 0 |
@@ -148,7 +132,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `vitest` | 5.1.2 | 0 | 1 | 0 | 0 |
 | `@nestjs/microservices` | 12.7.3 | 0 | 0 | 0 | 0 |
 | `@nestjs/platform-fastify` | 12.7.3 | 0 | 0 | 0 | 0 |
-| **Total** | | **1** | **234** | **65** | **9** |
+| **Total** | | **0** | **234** | **66** | **9** |
 
 <details>
 <summary>Results by rule (61 rules)</summary>
@@ -172,7 +156,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`MYSQL2-001`](https://github.com/sidorares/node-mysql2/blob/be78792dd66536256d6eaf40c95cea1a6845d4ff/package.json#L56-L58) | 0 | 1 | 0 | 0 |
 | [`MYSQL2-002`](https://github.com/sidorares/node-mysql2/blob/be78792dd66536256d6eaf40c95cea1a6845d4ff/lib/connection_config.js#L204-L212) | 0 | 11 | 1 | 0 |
 | [`MYSQL2-003`](https://github.com/sidorares/node-mysql2/blob/be78792dd66536256d6eaf40c95cea1a6845d4ff/lib/connection_config.js#L239-L242) | 0 | 3 | 9 | 0 |
-| [`MYSQL2-004`](https://github.com/sidorares/node-mysql2/blob/be78792dd66536256d6eaf40c95cea1a6845d4ff/lib/promise/connection.js#L31) | 1 | 2 | 2 | 0 |
+| [`MYSQL2-004`](https://github.com/sidorares/node-mysql2/blob/be78792dd66536256d6eaf40c95cea1a6845d4ff/lib/promise/connection.js#L31) | 0 | 2 | 3 | 0 |
 | [`MYSQL2-006`](https://github.com/sidorares/node-mysql2/blob/be78792dd66536256d6eaf40c95cea1a6845d4ff/lib/promise/connection.js#L31) | 0 | 12 | 0 | 0 |
 | [`MYSQL2-007`](https://github.com/sidorares/node-mysql2/blob/be78792dd66536256d6eaf40c95cea1a6845d4ff/lib/promise/pool.js#L21) | 0 | 3 | 0 | 0 |
 | [`NEST-ASYNC-CONTEXT-001`](https://nodejs.org/docs/latest-v22.x/api/async_context.html#asynclocalstoragerunstore-callback-args) | 0 | 2 | 0 | 0 |
@@ -233,7 +217,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/nestjs/outbox.git

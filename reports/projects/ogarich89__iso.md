@@ -1,26 +1,26 @@
 # ogarich89/iso
 
-The scan reported no problems. 34 of the 305 checks stayed open.
+The scan reported no problems. 34 of the 304 checks stayed open.
 
 | | |
 |---|---|
 | Project | [ogarich89/iso](https://github.com/ogarich89/iso), "Iso is a framework for creating isomorphic single-page applications with SSR, running on Bun." |
 | Commit | [`c83140c`](https://github.com/ogarich89/iso/tree/c83140c7eda3f97ffabfe63dedc818d6bc80c34a) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 91 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 305 checks. A check is one rule applied to one place in the code.
+Code Assist made 304 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
-| Passed | 193 | The code follows the rule |
+| Passed | 191 | The code follows the rule |
 | Open | 34 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 78 | The rule does not concern this place or the installed version |
-| **Total** | **305** | |
+| Not applicable | 79 | The rule does not concern this place or the installed version |
+| **Total** | **304** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
@@ -87,9 +87,9 @@ The following table lists the libraries in this project that have a rule pack.
 | `@tanstack/react-query` | 5.103.1 | 0 | 22 | 17 | 0 |
 | `fastify` | 5.12.5 | 0 | 5 | 5 | 5 |
 | `zod` | 4.6.5 | 0 | 14 | 0 | 0 |
-| `@vitejs/plugin-react` | 6.1.1 | 0 | 10 | 0 | 3 |
-| `i18next` | 26.4.2 | 0 | 0 | 0 | 12 |
+| `@vitejs/plugin-react` | 6.1.1 | 0 | 8 | 0 | 5 |
 | `axios` | 1.20.0 | 0 | 2 | 9 | 0 |
+| `i18next` | 26.4.2 | 0 | 0 | 0 | 11 |
 | `react` | 19.3.0 | 0 | 9 | 1 | 0 |
 | `react-i18next` | 17.0.14 | 0 | 0 | 0 | 10 |
 | `redis` | 6.2.1 | 0 | 2 | 0 | 5 |
@@ -98,10 +98,10 @@ The following table lists the libraries in this project that have a rule pack.
 | `vitest` | 5.0.1 | 0 | 1 | 0 | 1 |
 | `react-dom` | 19.3.0 | 0 | 1 | 0 | 0 |
 | `react-router` | 8.4.0 | 0 | 0 | 0 | 1 |
-| **Total** | | **0** | **193** | **34** | **78** |
+| **Total** | | **0** | **191** | **34** | **79** |
 
 <details>
-<summary>Results by rule (82 rules)</summary>
+<summary>Results by rule (81 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
@@ -129,7 +129,6 @@ The following table lists the libraries in this project that have a rule pack.
 | [`I18NEXT-001`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L369-L371) | 0 | 0 | 0 | 2 |
 | [`I18NEXT-006`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/package.json#L59-L61) | 0 | 0 | 0 | 1 |
 | [`I18NEXT-007`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L297-L304) | 0 | 0 | 0 | 2 |
-| [`I18NEXT-008`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L520-L534) | 0 | 0 | 0 | 1 |
 | [`I18NEXT-012`](https://www.i18next.com/misc/migration-guide.md) | 0 | 0 | 0 | 2 |
 | [`I18NEXT-013`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/CHANGELOG.md#L140-L142) | 0 | 0 | 0 | 2 |
 | [`I18NEXT-014`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L194-L200) | 0 | 0 | 0 | 2 |
@@ -175,7 +174,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`VITE-REACT-002`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L117-L119) | 0 | 2 | 0 | 0 |
 | [`VITE-REACT-003`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L500-L501) | 0 | 2 | 0 | 0 |
 | [`VITE-REACT-004`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L233-L234) | 0 | 2 | 0 | 0 |
-| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 2 | 0 | 0 |
+| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 0 | 0 | 2 |
 | [`VITE-REACT-006`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L353-L361) | 0 | 2 | 0 | 0 |
 | [`VITE-REACT-007`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L118-L146) | 0 | 0 | 0 | 2 |
 | [`VITEST-004`](https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/packages/vitest/src/integrations/vi.ts#L637-L691) | 0 | 1 | 0 | 0 |
@@ -204,7 +203,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/ogarich89/iso.git

@@ -1,26 +1,26 @@
 # carbon-design-system/carbon-react-router-starter
 
-The scan reported no problems. 26 of the 233 checks stayed open.
+The scan reported no problems. 26 of the 232 checks stayed open.
 
 | | |
 |---|---|
 | Project | [carbon-design-system/carbon-react-router-starter](https://github.com/carbon-design-system/carbon-react-router-starter) |
 | Commit | [`4d55f37`](https://github.com/carbon-design-system/carbon-react-router-starter/tree/4d55f37132ab8d1f38d114b84b2dc382e9ded02b) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 70 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 233 checks. A check is one rule applied to one place in the code.
+Code Assist made 232 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
-| Passed | 189 | The code follows the rule |
+| Passed | 188 | The code follows the rule |
 | Open | 26 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 18 | The rule does not concern this place or the installed version |
-| **Total** | **233** | |
+| **Total** | **232** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 26 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 14 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 12 | It is added in a way that the source does not show completely. |
 | **Total** | **26** | |
 
 <details>
@@ -40,11 +41,11 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `EXPRESS-005` | [src/server.ts:60](https://github.com/carbon-design-system/carbon-react-router-starter/blob/4d55f37132ab8d1f38d114b84b2dc382e9ded02b/src/server.ts#L60) | Unresolved argument of express#default |
-| 2 | `EXPRESS-005` | [src/server.ts:64](https://github.com/carbon-design-system/carbon-react-router-starter/blob/4d55f37132ab8d1f38d114b84b2dc382e9ded02b/src/server.ts#L64) | Unresolved argument of express#default |
-| 3 | `EXPRESS-005` | [src/server.ts:65](https://github.com/carbon-design-system/carbon-react-router-starter/blob/4d55f37132ab8d1f38d114b84b2dc382e9ded02b/src/server.ts#L65) | Unresolved argument of express#default |
+| 1 | `EXPRESS-005` | [src/server.ts:60](https://github.com/carbon-design-system/carbon-react-router-starter/blob/4d55f37132ab8d1f38d114b84b2dc382e9ded02b/src/server.ts#L60) | A condition decides whether express#default runs |
+| 2 | `EXPRESS-005` | [src/server.ts:64](https://github.com/carbon-design-system/carbon-react-router-starter/blob/4d55f37132ab8d1f38d114b84b2dc382e9ded02b/src/server.ts#L64) | A condition decides whether express#default runs |
+| 3 | `EXPRESS-005` | [src/server.ts:65](https://github.com/carbon-design-system/carbon-react-router-starter/blob/4d55f37132ab8d1f38d114b84b2dc382e9ded02b/src/server.ts#L65) | A condition decides whether express#default runs |
 | 4 | `EXPRESS-007` | [src/server.ts:129](https://github.com/carbon-design-system/carbon-react-router-starter/blob/4d55f37132ab8d1f38d114b84b2dc382e9ded02b/src/server.ts#L129) | Unresolved argument of express#default |
-| 5 | `I18NEXT-003` | [src/entry-client.tsx:45](https://github.com/carbon-design-system/carbon-react-router-starter/blob/4d55f37132ab8d1f38d114b84b2dc382e9ded02b/src/entry-client.tsx#L45) | Unresolved argument of i18next#default.addResourceBundle |
+| 5 | `I18NEXT-003` | [src/entry-client.tsx:45](https://github.com/carbon-design-system/carbon-react-router-starter/blob/4d55f37132ab8d1f38d114b84b2dc382e9ded02b/src/entry-client.tsx#L45) | A condition decides whether i18next#default.addResourceBundle runs |
 | 6 | `REACT-I18NEXT-001` | [src/\_\_tests\_\_/Dashboard.test.tsx:23](https://github.com/carbon-design-system/carbon-react-router-starter/blob/4d55f37132ab8d1f38d114b84b2dc382e9ded02b/src/__tests__/Dashboard.test.tsx#L23) | Cannot verify react-i18next#I18nextProvider i18n |
 | 7 | `REACT-I18NEXT-001` | [src/\_\_tests\_\_/Dashboard.test.tsx:36](https://github.com/carbon-design-system/carbon-react-router-starter/blob/4d55f37132ab8d1f38d114b84b2dc382e9ded02b/src/__tests__/Dashboard.test.tsx#L36) | Cannot verify react-i18next#I18nextProvider i18n |
 | 8 | `REACT-I18NEXT-001` | [src/\_\_tests\_\_/Nav.test.tsx:22](https://github.com/carbon-design-system/carbon-react-router-starter/blob/4d55f37132ab8d1f38d114b84b2dc382e9ded02b/src/__tests__/Nav.test.tsx#L22) | Cannot verify react-i18next#I18nextProvider i18n |
@@ -58,14 +59,14 @@ The following table groups the open checks by the reason that Code Assist record
 | 16 | `TLR-007` | [src/test/test-utils.tsx:46](https://github.com/carbon-design-system/carbon-react-router-starter/blob/4d55f37132ab8d1f38d114b84b2dc382e9ded02b/src/test/test-utils.tsx#L46) | Cannot verify @testing-library/react#render legacyRoot |
 | 17 | `TLR-014` | [src/test/test-utils.tsx:34](https://github.com/carbon-design-system/carbon-react-router-starter/blob/4d55f37132ab8d1f38d114b84b2dc382e9ded02b/src/test/test-utils.tsx#L34) | Cannot verify @testing-library/react#render container, baseElement, legacyRoot, onCaughtError, onUncaughtError, onRecoverableError, queries, hydrate, wrapper, r |
 | 18 | `TLR-014` | [src/test/test-utils.tsx:46](https://github.com/carbon-design-system/carbon-react-router-starter/blob/4d55f37132ab8d1f38d114b84b2dc382e9ded02b/src/test/test-utils.tsx#L46) | Cannot verify @testing-library/react#render container, baseElement, legacyRoot, onCaughtError, onUncaughtError, onRecoverableError, queries, hydrate, wrapper, r |
-| 19 | `TLUE-011` | [src/\_\_tests\_\_/ProfilePanel.test.tsx:88](https://github.com/carbon-design-system/carbon-react-router-starter/blob/4d55f37132ab8d1f38d114b84b2dc382e9ded02b/src/__tests__/ProfilePanel.test.tsx#L88) | Unresolved argument of @testing-library/user-event#default.setup |
-| 20 | `TLUE-011` | [src/\_\_tests\_\_/ProfilePanel.test.tsx:131](https://github.com/carbon-design-system/carbon-react-router-starter/blob/4d55f37132ab8d1f38d114b84b2dc382e9ded02b/src/__tests__/ProfilePanel.test.tsx#L131) | Unresolved argument of @testing-library/user-event#default.setup |
-| 21 | `TLUE-011` | [src/\_\_tests\_\_/ProfilePanel.test.tsx:141](https://github.com/carbon-design-system/carbon-react-router-starter/blob/4d55f37132ab8d1f38d114b84b2dc382e9ded02b/src/__tests__/ProfilePanel.test.tsx#L141) | Unresolved argument of @testing-library/user-event#default.setup |
-| 22 | `TLUE-030` | [src/\_\_tests\_\_/ProfilePanel.test.tsx:88](https://github.com/carbon-design-system/carbon-react-router-starter/blob/4d55f37132ab8d1f38d114b84b2dc382e9ded02b/src/__tests__/ProfilePanel.test.tsx#L88) | Cannot verify @testing-library/user-event#default.setup ctrlKey, shiftKey, altKey, metaKey, skipHover, skipClick, delay, advanceTimers, applyAccept, autoModify, |
-| 23 | `TLUE-030` | [src/\_\_tests\_\_/ProfilePanel.test.tsx:131](https://github.com/carbon-design-system/carbon-react-router-starter/blob/4d55f37132ab8d1f38d114b84b2dc382e9ded02b/src/__tests__/ProfilePanel.test.tsx#L131) | Cannot verify @testing-library/user-event#default.setup ctrlKey, shiftKey, altKey, metaKey, skipHover, skipClick, delay, advanceTimers, applyAccept, autoModify, |
-| 24 | `TLUE-030` | [src/\_\_tests\_\_/ProfilePanel.test.tsx:141](https://github.com/carbon-design-system/carbon-react-router-starter/blob/4d55f37132ab8d1f38d114b84b2dc382e9ded02b/src/__tests__/ProfilePanel.test.tsx#L141) | Cannot verify @testing-library/user-event#default.setup ctrlKey, shiftKey, altKey, metaKey, skipHover, skipClick, delay, advanceTimers, applyAccept, autoModify, |
-| 25 | `VITEST-001` | [src/\_\_tests\_\_/routes.utils.test.ts:127](https://github.com/carbon-design-system/carbon-react-router-starter/blob/4d55f37132ab8d1f38d114b84b2dc382e9ded02b/src/__tests__/routes.utils.test.ts#L127) | Unresolved argument of vitest#vi.spyOn |
-| 26 | `VITEST-001` | [src/\_\_tests\_\_/routes.utils.test.ts:133](https://github.com/carbon-design-system/carbon-react-router-starter/blob/4d55f37132ab8d1f38d114b84b2dc382e9ded02b/src/__tests__/routes.utils.test.ts#L133) | Unresolved argument of vitest#vi.spyOn |
+| 19 | `TLUE-011` | [src/\_\_tests\_\_/ProfilePanel.test.tsx:88](https://github.com/carbon-design-system/carbon-react-router-starter/blob/4d55f37132ab8d1f38d114b84b2dc382e9ded02b/src/__tests__/ProfilePanel.test.tsx#L88) | A condition decides whether @testing-library/user-event#default.setup runs |
+| 20 | `TLUE-011` | [src/\_\_tests\_\_/ProfilePanel.test.tsx:131](https://github.com/carbon-design-system/carbon-react-router-starter/blob/4d55f37132ab8d1f38d114b84b2dc382e9ded02b/src/__tests__/ProfilePanel.test.tsx#L131) | A condition decides whether @testing-library/user-event#default.setup runs |
+| 21 | `TLUE-011` | [src/\_\_tests\_\_/ProfilePanel.test.tsx:141](https://github.com/carbon-design-system/carbon-react-router-starter/blob/4d55f37132ab8d1f38d114b84b2dc382e9ded02b/src/__tests__/ProfilePanel.test.tsx#L141) | A condition decides whether @testing-library/user-event#default.setup runs |
+| 22 | `TLUE-030` | [src/\_\_tests\_\_/ProfilePanel.test.tsx:88](https://github.com/carbon-design-system/carbon-react-router-starter/blob/4d55f37132ab8d1f38d114b84b2dc382e9ded02b/src/__tests__/ProfilePanel.test.tsx#L88) | A condition decides whether @testing-library/user-event#default.setup runs |
+| 23 | `TLUE-030` | [src/\_\_tests\_\_/ProfilePanel.test.tsx:131](https://github.com/carbon-design-system/carbon-react-router-starter/blob/4d55f37132ab8d1f38d114b84b2dc382e9ded02b/src/__tests__/ProfilePanel.test.tsx#L131) | A condition decides whether @testing-library/user-event#default.setup runs |
+| 24 | `TLUE-030` | [src/\_\_tests\_\_/ProfilePanel.test.tsx:141](https://github.com/carbon-design-system/carbon-react-router-starter/blob/4d55f37132ab8d1f38d114b84b2dc382e9ded02b/src/__tests__/ProfilePanel.test.tsx#L141) | A condition decides whether @testing-library/user-event#default.setup runs |
+| 25 | `VITEST-001` | [src/\_\_tests\_\_/routes.utils.test.ts:127](https://github.com/carbon-design-system/carbon-react-router-starter/blob/4d55f37132ab8d1f38d114b84b2dc382e9ded02b/src/__tests__/routes.utils.test.ts#L127) | A condition decides whether vitest#vi.spyOn runs |
+| 26 | `VITEST-001` | [src/\_\_tests\_\_/routes.utils.test.ts:133](https://github.com/carbon-design-system/carbon-react-router-starter/blob/4d55f37132ab8d1f38d114b84b2dc382e9ded02b/src/__tests__/routes.utils.test.ts#L133) | A condition decides whether vitest#vi.spyOn runs |
 
 </details>
 
@@ -82,14 +83,14 @@ The following table lists the libraries in this project that have a rule pack.
 | `express` | 5.3.0 | 0 | 4 | 4 | 3 |
 | `@vitejs/plugin-react` | 6.3.1 | 0 | 5 | 0 | 1 |
 | `react` | 19.3.1 | 0 | 6 | 0 | 0 |
-| `i18next` | 27.1.3 | 0 | 3 | 1 | 0 |
+| `i18next` | 27.1.3 | 0 | 2 | 1 | 0 |
 | `react-dom` | 19.3.1 | 0 | 1 | 0 | 0 |
 | `react-router` | 8.5.5 | 0 | 0 | 0 | 0 |
 | `vite` | 8.3.8 | 0 | 0 | 0 | 0 |
-| **Total** | | **0** | **189** | **26** | **18** |
+| **Total** | | **0** | **188** | **26** | **18** |
 
 <details>
-<summary>Results by rule (32 rules)</summary>
+<summary>Results by rule (31 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
@@ -98,7 +99,6 @@ The following table lists the libraries in this project that have a rule pack.
 | [`EXPRESS-013`](https://github.com/expressjs/express/blob/cf6722bf89a86905281d9160b6482e08166b5ef0/lib/response.js#L678-L681) | 0 | 1 | 0 | 2 |
 | [`I18NEXT-001`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L369-L371) | 0 | 2 | 0 | 0 |
 | [`I18NEXT-003`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/ResourceStore.js#L105-L113) | 0 | 0 | 1 | 0 |
-| [`I18NEXT-008`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L520-L534) | 0 | 1 | 0 | 0 |
 | [`REACT-007`](https://github.com/reactjs/react.dev/blob/3d9862bce9612a3aefb110d6e1f623e907e8bce2/src/content/reference/react/lazy.md#L33-L39) | 0 | 4 | 0 | 0 |
 | [`REACT-016`](https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react-reconciler/src/ReactFiberCommitEffects.js#L173-L176) | 0 | 1 | 0 | 0 |
 | [`REACT-018`](https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react-reconciler/src/ReactFiberHooks.js#L336-L349) | 0 | 1 | 0 | 0 |
@@ -142,7 +142,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/carbon-design-system/carbon-react-router-starter.git

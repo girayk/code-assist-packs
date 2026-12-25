@@ -1,13 +1,13 @@
 # Sarthak816/NextFlow
 
-The scan reported 2 warnings. Nobody has reviewed the warnings yet.
+The scan reported no problems. 10 of the 199 checks stayed open.
 
 | | |
 |---|---|
 | Project | [Sarthak816/NextFlow](https://github.com/Sarthak816/NextFlow) |
 | Commit | [`1434b1f`](https://github.com/Sarthak816/NextFlow/tree/1434b1f52c05b2793fcb3cc1a90feea5efec5342) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 32 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -16,32 +16,15 @@ Code Assist made 199 checks. A check is one rule applied to one place in the cod
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 2 | Code Assist found that the code breaks the rule |
+| Failed | 0 | Code Assist found that the code breaks the rule |
 | Passed | 58 | The code follows the rule |
 | Open | 10 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 129 | The rule does not concern this place or the installed version |
+| Not applicable | 131 | The rule does not concern this place or the installed version |
 | **Total** | **199** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
 Every check is listed in [Sarthak816__NextFlow.csv](Sarthak816__NextFlow.csv). Some rows look the same, because a rule can make several checks on one line, for example one per argument.
-
-## Findings
-
-### 1. Warning: `CLERK-NEXT-005`, 2 places
-
-| | |
-|---|---|
-| Rule | `CLERK-NEXT-005` ([source](https://github.com/clerk/javascript/blob/985ed9be05fb3d105bce9fd33563139ee0a60328/packages/nextjs/src/server/routeMatcher.ts#L26-L42)) |
-| Severity | Warning |
-| Library | `@clerk/nextjs` 7.0.8 |
-| Review | Not reviewed |
-
-**Problem.** createRouteMatcher() is deprecated since 7.5.14: it emits a deprecation warning and middleware-based path matching can diverge from how Next.js routes requests.
-
-**Fix.** Move the auth check into each page, layout, Route Handler or Server Action that accesses protected data.
-
-**Locations.** Withheld, because this kind of warning can point to a security weakness. It does not prove one.
 
 ## Open checks
 
@@ -79,21 +62,21 @@ The following table lists the libraries in this project that have a rule pack.
 |---|---|---:|---:|---:|---:|
 | `next` | 16.2.2 | 0 | 29 | 10 | 122 |
 | `react` | 19.2.4 | 0 | 13 | 0 | 0 |
-| `@clerk/nextjs` | 7.0.8 | 2 | 6 | 0 | 0 |
+| `@clerk/nextjs` | 7.0.8 | 0 | 6 | 0 | 2 |
 | `zod` | 4.3.6 | 0 | 8 | 0 | 0 |
 | `@prisma/client` | 5.22.0 | 0 | 0 | 0 | 7 |
 | `zustand` | 5.0.12 | 0 | 2 | 0 | 0 |
 | `date-fns` | 4.1.0 | 0 | 0 | 0 | 0 |
 | `react-dom` | 19.2.4 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 4.2.2 | 0 | 0 | 0 | 0 |
-| **Total** | | **2** | **58** | **10** | **129** |
+| **Total** | | **0** | **58** | **10** | **131** |
 
 <details>
 <summary>Results by rule (41 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
-| [`CLERK-NEXT-005`](https://github.com/clerk/javascript/blob/985ed9be05fb3d105bce9fd33563139ee0a60328/packages/nextjs/src/server/routeMatcher.ts#L26-L42) | 2 | 0 | 0 | 0 |
+| [`CLERK-NEXT-005`](https://github.com/clerk/javascript/blob/985ed9be05fb3d105bce9fd33563139ee0a60328/packages/nextjs/src/server/routeMatcher.ts#L26-L42) | 0 | 0 | 0 | 2 |
 | [`CLERK-NEXT-006`](https://github.com/clerk/javascript/blob/985ed9be05fb3d105bce9fd33563139ee0a60328/packages/nextjs/src/app-router/server/auth.ts#L74-L81) | 0 | 6 | 0 | 0 |
 | [`NEXT-ACTION-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/01-directives/use-server.mdx#L48) | 0 | 0 | 0 | 45 |
 | [`NEXT-APP-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/01-getting-started/15-route-handlers.mdx#L140-L171) | 0 | 7 | 0 | 0 |
@@ -152,7 +135,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Sarthak816/NextFlow.git

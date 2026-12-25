@@ -6,8 +6,8 @@ The scan reported no problems. 101 of the 3,103 checks stayed open.
 |---|---|
 | Project | [bluesky-social/atproto](https://github.com/bluesky-social/atproto) |
 | Commit | [`ffb1c16`](https://github.com/bluesky-social/atproto/tree/ffb1c16a9db8ce50130efab334747d501015afb2) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 2,978 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,8 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 100 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| A module or registration cannot be read | 1 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 75 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 26 | It is added in a way that the source does not show completely. |
 | **Total** | **101** | |
 
 <details>
@@ -45,35 +45,35 @@ The following table groups the open checks by the reason that Code Assist record
 | 2 | `AWS-S3-005` | [packages/aws/src/s3.ts:340](https://github.com/bluesky-social/atproto/blob/ffb1c16a9db8ce50130efab334747d501015afb2/packages/aws/src/s3.ts#L340) | Cannot verify @aws-sdk/client-s3#GetObjectCommand Key |
 | 3 | `AWS-S3-007` | [packages/aws/src/s3.ts:117](https://github.com/bluesky-social/atproto/blob/ffb1c16a9db8ce50130efab334747d501015afb2/packages/aws/src/s3.ts#L117) | Cannot verify @aws-sdk/client-s3#S3 s3ForcePathStyle, s3BucketEndpoint, s3UseArnRegion, maxRetries, signatureVersion, httpOptions, computeChecksums, sslEnabled, |
 | 4 | `AWS-S3-008` | [packages/aws/src/s3.ts:117](https://github.com/bluesky-social/atproto/blob/ffb1c16a9db8ce50130efab334747d501015afb2/packages/aws/src/s3.ts#L117) | Cannot verify @aws-sdk/client-s3#S3 maxAttempts, retryMode |
-| 5 | `IOREDIS-009` | [packages/bsky/src/redis.ts:22](https://github.com/bluesky-social/atproto/blob/ffb1c16a9db8ce50130efab334747d501015afb2/packages/bsky/src/redis.ts#L22) | Cannot verify ioredis#Redis protocol |
-| 6 | `IOREDIS-009` | [packages/bsky/src/redis.ts:32](https://github.com/bluesky-social/atproto/blob/ffb1c16a9db8ce50130efab334747d501015afb2/packages/bsky/src/redis.ts#L32) | Cannot verify ioredis#Redis protocol |
-| 7 | `IOREDIS-009` | [packages/oauth/oauth-provider/src/lib/redis.ts:19](https://github.com/bluesky-social/atproto/blob/ffb1c16a9db8ce50130efab334747d501015afb2/packages/oauth/oauth-provider/src/lib/redis.ts#L19) | Cannot verify ioredis#Redis protocol |
-| 8 | `IOREDIS-009` | [packages/oauth/oauth-provider/src/lib/redis.ts:30](https://github.com/bluesky-social/atproto/blob/ffb1c16a9db8ce50130efab334747d501015afb2/packages/oauth/oauth-provider/src/lib/redis.ts#L30) | Cannot verify ioredis#Redis protocol |
+| 5 | `IOREDIS-009` | [packages/bsky/src/redis.ts:22](https://github.com/bluesky-social/atproto/blob/ffb1c16a9db8ce50130efab334747d501015afb2/packages/bsky/src/redis.ts#L22) | A condition decides whether ioredis#Redis runs |
+| 6 | `IOREDIS-009` | [packages/bsky/src/redis.ts:32](https://github.com/bluesky-social/atproto/blob/ffb1c16a9db8ce50130efab334747d501015afb2/packages/bsky/src/redis.ts#L32) | A condition decides whether ioredis#Redis runs |
+| 7 | `IOREDIS-009` | [packages/oauth/oauth-provider/src/lib/redis.ts:19](https://github.com/bluesky-social/atproto/blob/ffb1c16a9db8ce50130efab334747d501015afb2/packages/oauth/oauth-provider/src/lib/redis.ts#L19) | A condition decides whether ioredis#Redis runs |
+| 8 | `IOREDIS-009` | [packages/oauth/oauth-provider/src/lib/redis.ts:30](https://github.com/bluesky-social/atproto/blob/ffb1c16a9db8ce50130efab334747d501015afb2/packages/oauth/oauth-provider/src/lib/redis.ts#L30) | A condition decides whether ioredis#Redis runs |
 | 9 | `IOREDIS-009` | [packages/pds/src/redis.ts:9](https://github.com/bluesky-social/atproto/blob/ffb1c16a9db8ce50130efab334747d501015afb2/packages/pds/src/redis.ts#L9) | Cannot verify ioredis#Redis protocol |
-| 10 | `IOREDIS-010` | [packages/bsky/src/redis.ts:22](https://github.com/bluesky-social/atproto/blob/ffb1c16a9db8ce50130efab334747d501015afb2/packages/bsky/src/redis.ts#L22) | Cannot verify ioredis#Redis sentinels |
-| 11 | `IOREDIS-010` | [packages/bsky/src/redis.ts:32](https://github.com/bluesky-social/atproto/blob/ffb1c16a9db8ce50130efab334747d501015afb2/packages/bsky/src/redis.ts#L32) | Cannot verify ioredis#Redis sentinels |
-| 12 | `IOREDIS-010` | [packages/oauth/oauth-provider/src/lib/redis.ts:19](https://github.com/bluesky-social/atproto/blob/ffb1c16a9db8ce50130efab334747d501015afb2/packages/oauth/oauth-provider/src/lib/redis.ts#L19) | Cannot verify ioredis#Redis sentinels |
-| 13 | `IOREDIS-010` | [packages/oauth/oauth-provider/src/lib/redis.ts:30](https://github.com/bluesky-social/atproto/blob/ffb1c16a9db8ce50130efab334747d501015afb2/packages/oauth/oauth-provider/src/lib/redis.ts#L30) | Cannot verify ioredis#Redis sentinels |
+| 10 | `IOREDIS-010` | [packages/bsky/src/redis.ts:22](https://github.com/bluesky-social/atproto/blob/ffb1c16a9db8ce50130efab334747d501015afb2/packages/bsky/src/redis.ts#L22) | A condition decides whether ioredis#Redis runs |
+| 11 | `IOREDIS-010` | [packages/bsky/src/redis.ts:32](https://github.com/bluesky-social/atproto/blob/ffb1c16a9db8ce50130efab334747d501015afb2/packages/bsky/src/redis.ts#L32) | A condition decides whether ioredis#Redis runs |
+| 12 | `IOREDIS-010` | [packages/oauth/oauth-provider/src/lib/redis.ts:19](https://github.com/bluesky-social/atproto/blob/ffb1c16a9db8ce50130efab334747d501015afb2/packages/oauth/oauth-provider/src/lib/redis.ts#L19) | A condition decides whether ioredis#Redis runs |
+| 13 | `IOREDIS-010` | [packages/oauth/oauth-provider/src/lib/redis.ts:30](https://github.com/bluesky-social/atproto/blob/ffb1c16a9db8ce50130efab334747d501015afb2/packages/oauth/oauth-provider/src/lib/redis.ts#L30) | A condition decides whether ioredis#Redis runs |
 | 14 | `IOREDIS-010` | [packages/pds/src/redis.ts:9](https://github.com/bluesky-social/atproto/blob/ffb1c16a9db8ce50130efab334747d501015afb2/packages/pds/src/redis.ts#L9) | Cannot verify ioredis#Redis sentinels |
-| 15 | `IOREDIS-011` | [packages/bsky/src/redis.ts:22](https://github.com/bluesky-social/atproto/blob/ffb1c16a9db8ce50130efab334747d501015afb2/packages/bsky/src/redis.ts#L22) | Cannot verify ioredis#Redis name |
-| 16 | `IOREDIS-011` | [packages/bsky/src/redis.ts:32](https://github.com/bluesky-social/atproto/blob/ffb1c16a9db8ce50130efab334747d501015afb2/packages/bsky/src/redis.ts#L32) | Cannot verify ioredis#Redis name |
-| 17 | `IOREDIS-011` | [packages/oauth/oauth-provider/src/lib/redis.ts:19](https://github.com/bluesky-social/atproto/blob/ffb1c16a9db8ce50130efab334747d501015afb2/packages/oauth/oauth-provider/src/lib/redis.ts#L19) | Cannot verify ioredis#Redis name |
-| 18 | `IOREDIS-011` | [packages/oauth/oauth-provider/src/lib/redis.ts:30](https://github.com/bluesky-social/atproto/blob/ffb1c16a9db8ce50130efab334747d501015afb2/packages/oauth/oauth-provider/src/lib/redis.ts#L30) | Cannot verify ioredis#Redis name |
+| 15 | `IOREDIS-011` | [packages/bsky/src/redis.ts:22](https://github.com/bluesky-social/atproto/blob/ffb1c16a9db8ce50130efab334747d501015afb2/packages/bsky/src/redis.ts#L22) | A condition decides whether ioredis#Redis runs |
+| 16 | `IOREDIS-011` | [packages/bsky/src/redis.ts:32](https://github.com/bluesky-social/atproto/blob/ffb1c16a9db8ce50130efab334747d501015afb2/packages/bsky/src/redis.ts#L32) | A condition decides whether ioredis#Redis runs |
+| 17 | `IOREDIS-011` | [packages/oauth/oauth-provider/src/lib/redis.ts:19](https://github.com/bluesky-social/atproto/blob/ffb1c16a9db8ce50130efab334747d501015afb2/packages/oauth/oauth-provider/src/lib/redis.ts#L19) | A condition decides whether ioredis#Redis runs |
+| 18 | `IOREDIS-011` | [packages/oauth/oauth-provider/src/lib/redis.ts:30](https://github.com/bluesky-social/atproto/blob/ffb1c16a9db8ce50130efab334747d501015afb2/packages/oauth/oauth-provider/src/lib/redis.ts#L30) | A condition decides whether ioredis#Redis runs |
 | 19 | `IOREDIS-011` | [packages/pds/src/redis.ts:9](https://github.com/bluesky-social/atproto/blob/ffb1c16a9db8ce50130efab334747d501015afb2/packages/pds/src/redis.ts#L9) | Cannot verify ioredis#Redis name |
-| 20 | `IOREDIS-016` | [packages/bsky/src/redis.ts:22](https://github.com/bluesky-social/atproto/blob/ffb1c16a9db8ce50130efab334747d501015afb2/packages/bsky/src/redis.ts#L22) | Cannot verify ioredis#Redis retryStrategy |
-| 21 | `IOREDIS-016` | [packages/bsky/src/redis.ts:32](https://github.com/bluesky-social/atproto/blob/ffb1c16a9db8ce50130efab334747d501015afb2/packages/bsky/src/redis.ts#L32) | Cannot verify ioredis#Redis retryStrategy |
-| 22 | `IOREDIS-016` | [packages/oauth/oauth-provider/src/lib/redis.ts:19](https://github.com/bluesky-social/atproto/blob/ffb1c16a9db8ce50130efab334747d501015afb2/packages/oauth/oauth-provider/src/lib/redis.ts#L19) | Cannot verify ioredis#Redis retryStrategy |
-| 23 | `IOREDIS-016` | [packages/oauth/oauth-provider/src/lib/redis.ts:30](https://github.com/bluesky-social/atproto/blob/ffb1c16a9db8ce50130efab334747d501015afb2/packages/oauth/oauth-provider/src/lib/redis.ts#L30) | Cannot verify ioredis#Redis retryStrategy |
+| 20 | `IOREDIS-016` | [packages/bsky/src/redis.ts:22](https://github.com/bluesky-social/atproto/blob/ffb1c16a9db8ce50130efab334747d501015afb2/packages/bsky/src/redis.ts#L22) | A condition decides whether ioredis#Redis runs |
+| 21 | `IOREDIS-016` | [packages/bsky/src/redis.ts:32](https://github.com/bluesky-social/atproto/blob/ffb1c16a9db8ce50130efab334747d501015afb2/packages/bsky/src/redis.ts#L32) | A condition decides whether ioredis#Redis runs |
+| 22 | `IOREDIS-016` | [packages/oauth/oauth-provider/src/lib/redis.ts:19](https://github.com/bluesky-social/atproto/blob/ffb1c16a9db8ce50130efab334747d501015afb2/packages/oauth/oauth-provider/src/lib/redis.ts#L19) | A condition decides whether ioredis#Redis runs |
+| 23 | `IOREDIS-016` | [packages/oauth/oauth-provider/src/lib/redis.ts:30](https://github.com/bluesky-social/atproto/blob/ffb1c16a9db8ce50130efab334747d501015afb2/packages/oauth/oauth-provider/src/lib/redis.ts#L30) | A condition decides whether ioredis#Redis runs |
 | 24 | `IOREDIS-016` | [packages/pds/src/redis.ts:9](https://github.com/bluesky-social/atproto/blob/ffb1c16a9db8ce50130efab334747d501015afb2/packages/pds/src/redis.ts#L9) | Cannot verify ioredis#Redis retryStrategy |
-| 25 | `IOREDIS-017` | [packages/bsky/src/redis.ts:22](https://github.com/bluesky-social/atproto/blob/ffb1c16a9db8ce50130efab334747d501015afb2/packages/bsky/src/redis.ts#L22) | Cannot verify ioredis#Redis maxRetriesPerRequest |
-| 26 | `IOREDIS-017` | [packages/bsky/src/redis.ts:32](https://github.com/bluesky-social/atproto/blob/ffb1c16a9db8ce50130efab334747d501015afb2/packages/bsky/src/redis.ts#L32) | Cannot verify ioredis#Redis maxRetriesPerRequest |
-| 27 | `IOREDIS-017` | [packages/oauth/oauth-provider/src/lib/redis.ts:19](https://github.com/bluesky-social/atproto/blob/ffb1c16a9db8ce50130efab334747d501015afb2/packages/oauth/oauth-provider/src/lib/redis.ts#L19) | Cannot verify ioredis#Redis maxRetriesPerRequest |
-| 28 | `IOREDIS-017` | [packages/oauth/oauth-provider/src/lib/redis.ts:30](https://github.com/bluesky-social/atproto/blob/ffb1c16a9db8ce50130efab334747d501015afb2/packages/oauth/oauth-provider/src/lib/redis.ts#L30) | Cannot verify ioredis#Redis maxRetriesPerRequest |
+| 25 | `IOREDIS-017` | [packages/bsky/src/redis.ts:22](https://github.com/bluesky-social/atproto/blob/ffb1c16a9db8ce50130efab334747d501015afb2/packages/bsky/src/redis.ts#L22) | A condition decides whether ioredis#Redis runs |
+| 26 | `IOREDIS-017` | [packages/bsky/src/redis.ts:32](https://github.com/bluesky-social/atproto/blob/ffb1c16a9db8ce50130efab334747d501015afb2/packages/bsky/src/redis.ts#L32) | A condition decides whether ioredis#Redis runs |
+| 27 | `IOREDIS-017` | [packages/oauth/oauth-provider/src/lib/redis.ts:19](https://github.com/bluesky-social/atproto/blob/ffb1c16a9db8ce50130efab334747d501015afb2/packages/oauth/oauth-provider/src/lib/redis.ts#L19) | A condition decides whether ioredis#Redis runs |
+| 28 | `IOREDIS-017` | [packages/oauth/oauth-provider/src/lib/redis.ts:30](https://github.com/bluesky-social/atproto/blob/ffb1c16a9db8ce50130efab334747d501015afb2/packages/oauth/oauth-provider/src/lib/redis.ts#L30) | A condition decides whether ioredis#Redis runs |
 | 29 | `IOREDIS-017` | [packages/pds/src/redis.ts:9](https://github.com/bluesky-social/atproto/blob/ffb1c16a9db8ce50130efab334747d501015afb2/packages/pds/src/redis.ts#L9) | Cannot verify ioredis#Redis maxRetriesPerRequest |
-| 30 | `IOREDIS-019` | [packages/bsky/src/redis.ts:22](https://github.com/bluesky-social/atproto/blob/ffb1c16a9db8ce50130efab334747d501015afb2/packages/bsky/src/redis.ts#L22) | Cannot verify ioredis#Redis himportFieldsets |
-| 31 | `IOREDIS-019` | [packages/bsky/src/redis.ts:32](https://github.com/bluesky-social/atproto/blob/ffb1c16a9db8ce50130efab334747d501015afb2/packages/bsky/src/redis.ts#L32) | Cannot verify ioredis#Redis himportFieldsets |
-| 32 | `IOREDIS-019` | [packages/oauth/oauth-provider/src/lib/redis.ts:19](https://github.com/bluesky-social/atproto/blob/ffb1c16a9db8ce50130efab334747d501015afb2/packages/oauth/oauth-provider/src/lib/redis.ts#L19) | Cannot verify ioredis#Redis himportFieldsets |
-| 33 | `IOREDIS-019` | [packages/oauth/oauth-provider/src/lib/redis.ts:30](https://github.com/bluesky-social/atproto/blob/ffb1c16a9db8ce50130efab334747d501015afb2/packages/oauth/oauth-provider/src/lib/redis.ts#L30) | Cannot verify ioredis#Redis himportFieldsets |
+| 30 | `IOREDIS-019` | [packages/bsky/src/redis.ts:22](https://github.com/bluesky-social/atproto/blob/ffb1c16a9db8ce50130efab334747d501015afb2/packages/bsky/src/redis.ts#L22) | A condition decides whether ioredis#Redis runs |
+| 31 | `IOREDIS-019` | [packages/bsky/src/redis.ts:32](https://github.com/bluesky-social/atproto/blob/ffb1c16a9db8ce50130efab334747d501015afb2/packages/bsky/src/redis.ts#L32) | A condition decides whether ioredis#Redis runs |
+| 32 | `IOREDIS-019` | [packages/oauth/oauth-provider/src/lib/redis.ts:19](https://github.com/bluesky-social/atproto/blob/ffb1c16a9db8ce50130efab334747d501015afb2/packages/oauth/oauth-provider/src/lib/redis.ts#L19) | A condition decides whether ioredis#Redis runs |
+| 33 | `IOREDIS-019` | [packages/oauth/oauth-provider/src/lib/redis.ts:30](https://github.com/bluesky-social/atproto/blob/ffb1c16a9db8ce50130efab334747d501015afb2/packages/oauth/oauth-provider/src/lib/redis.ts#L30) | A condition decides whether ioredis#Redis runs |
 | 34 | `IOREDIS-019` | [packages/pds/src/redis.ts:9](https://github.com/bluesky-social/atproto/blob/ffb1c16a9db8ce50130efab334747d501015afb2/packages/pds/src/redis.ts#L9) | Cannot verify ioredis#Redis himportFieldsets |
 | 35 | `KYSELY-003` | [packages/ozone/src/db/migrations/20250211T003647759Z-add-reporter-stats-index.ts:9](https://github.com/bluesky-social/atproto/blob/ffb1c16a9db8ce50130efab334747d501015afb2/packages/ozone/src/db/migrations/20250211T003647759Z-add-reporter-stats-index.ts#L9) | Unresolved argument of kysely#sql.lit |
 | 36 | `KYSELY-003` | [packages/ozone/src/db/migrations/20250211T003647759Z-add-reporter-stats-index.ts:16](https://github.com/bluesky-social/atproto/blob/ffb1c16a9db8ce50130efab334747d501015afb2/packages/ozone/src/db/migrations/20250211T003647759Z-add-reporter-stats-index.ts#L16) | Unresolved argument of kysely#sql.lit |
@@ -141,7 +141,7 @@ The following table groups the open checks by the reason that Code Assist record
 | 98 | `TQ-QUERY-019` | [packages/oauth/oauth-client-browser-example/src/queries/use-lex-query.ts:58](https://github.com/bluesky-social/atproto/blob/ffb1c16a9db8ce50130efab334747d501015afb2/packages/oauth/oauth-client-browser-example/src/queries/use-lex-query.ts#L58) | Cannot verify @tanstack/react-query#useQuery isDataEqual |
 | 99 | `TQ-ROUTER-004` | [packages/oauth/oauth-provider-ui/src/router.tsx:7](https://github.com/bluesky-social/atproto/blob/ffb1c16a9db8ce50130efab334747d501015afb2/packages/oauth/oauth-provider-ui/src/router.tsx#L7) | Cannot verify @tanstack/react-router#createRouter routeTree |
 | 100 | `TQ-ROUTER-005` | [packages/oauth/oauth-provider-ui/src/account-page.tsx:79](https://github.com/bluesky-social/atproto/blob/ffb1c16a9db8ce50130efab334747d501015afb2/packages/oauth/oauth-provider-ui/src/account-page.tsx#L79) | Cannot verify @tanstack/react-router#RouterProvider router |
-| 101 | `TQ-ROUTER-008` | [packages/oauth/oauth-provider-ui/src/routes/account/index.tsx:15](https://github.com/bluesky-social/atproto/blob/ffb1c16a9db8ce50130efab334747d501015afb2/packages/oauth/oauth-provider-ui/src/routes/account/index.tsx#L15) | Unresolved argument of @tanstack/react-router#redirect |
+| 101 | `TQ-ROUTER-008` | [packages/oauth/oauth-provider-ui/src/routes/account/index.tsx:15](https://github.com/bluesky-social/atproto/blob/ffb1c16a9db8ce50130efab334747d501015afb2/packages/oauth/oauth-provider-ui/src/routes/account/index.tsx#L15) | A condition decides whether @tanstack/react-router#redirect runs |
 
 </details>
 
@@ -323,7 +323,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/bluesky-social/atproto.git

@@ -6,8 +6,8 @@ The scan reported no problems. 39 of the 205 checks stayed open.
 |---|---|
 | Project | [hydrogencms/hydrogen](https://github.com/hydrogencms/hydrogen) |
 | Commit | [`da1a6d3`](https://github.com/hydrogencms/hydrogen/tree/da1a6d3e3679e3b9e548ac0887496da3d618b1fa) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 381 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 39 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 24 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 15 | It is added in a way that the source does not show completely. |
 | **Total** | **39** | |
 
 <details>
@@ -40,18 +41,18 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `NUXT-006` | [packages/nuxt/src/composables.ts:59](https://github.com/hydrogencms/hydrogen/blob/da1a6d3e3679e3b9e548ac0887496da3d618b1fa/packages/nuxt/src/composables.ts#L59) | Cannot verify nuxt/app#createError statusCode, statusMessage |
-| 2 | `REACT-001` | [packages/next/src/index.ts:147](https://github.com/hydrogencms/hydrogen/blob/da1a6d3e3679e3b9e548ac0887496da3d618b1fa/packages/next/src/index.ts#L147) | Unresolved argument of react#createElement |
-| 3 | `REACT-001` | [packages/next/src/index.ts:148](https://github.com/hydrogencms/hydrogen/blob/da1a6d3e3679e3b9e548ac0887496da3d618b1fa/packages/next/src/index.ts#L148) | Unresolved argument of react#createElement |
-| 4 | `REACT-001` | [packages/next/src/index.ts:149](https://github.com/hydrogencms/hydrogen/blob/da1a6d3e3679e3b9e548ac0887496da3d618b1fa/packages/next/src/index.ts#L149) | Unresolved argument of react#createElement |
-| 5 | `REACT-001` | [packages/next/src/index.ts:149](https://github.com/hydrogencms/hydrogen/blob/da1a6d3e3679e3b9e548ac0887496da3d618b1fa/packages/next/src/index.ts#L149) | Unresolved argument of react#createElement |
-| 6 | `REACT-001` | [packages/next/src/index.ts:158](https://github.com/hydrogencms/hydrogen/blob/da1a6d3e3679e3b9e548ac0887496da3d618b1fa/packages/next/src/index.ts#L158) | Unresolved argument of react#createElement |
-| 7 | `REACT-001` | [packages/react/src/blocks.ts:37](https://github.com/hydrogencms/hydrogen/blob/da1a6d3e3679e3b9e548ac0887496da3d618b1fa/packages/react/src/blocks.ts#L37) | Unresolved argument of react#createElement |
-| 8 | `REACT-001` | [packages/react/src/blocks.ts:66](https://github.com/hydrogencms/hydrogen/blob/da1a6d3e3679e3b9e548ac0887496da3d618b1fa/packages/react/src/blocks.ts#L66) | Unresolved argument of react#createElement |
-| 9 | `REACT-001` | [packages/react/src/blocks.ts:79](https://github.com/hydrogencms/hydrogen/blob/da1a6d3e3679e3b9e548ac0887496da3d618b1fa/packages/react/src/blocks.ts#L79) | Unresolved argument of react#createElement |
-| 10 | `REACT-001` | [packages/react/src/blocks.ts:79](https://github.com/hydrogencms/hydrogen/blob/da1a6d3e3679e3b9e548ac0887496da3d618b1fa/packages/react/src/blocks.ts#L79) | Unresolved argument of react#createElement |
-| 11 | `REACT-001` | [packages/react/src/richtext.ts:21](https://github.com/hydrogencms/hydrogen/blob/da1a6d3e3679e3b9e548ac0887496da3d618b1fa/packages/react/src/richtext.ts#L21) | Unresolved argument of react#createElement |
-| 12 | `REACT-001` | [packages/react/src/richtext.ts:27](https://github.com/hydrogencms/hydrogen/blob/da1a6d3e3679e3b9e548ac0887496da3d618b1fa/packages/react/src/richtext.ts#L27) | Unresolved argument of react#createElement |
+| 1 | `NUXT-006` | [packages/nuxt/src/composables.ts:59](https://github.com/hydrogencms/hydrogen/blob/da1a6d3e3679e3b9e548ac0887496da3d618b1fa/packages/nuxt/src/composables.ts#L59) | A condition decides whether nuxt/app#createError runs |
+| 2 | `REACT-001` | [packages/next/src/index.ts:147](https://github.com/hydrogencms/hydrogen/blob/da1a6d3e3679e3b9e548ac0887496da3d618b1fa/packages/next/src/index.ts#L147) | A condition decides whether react#createElement runs |
+| 3 | `REACT-001` | [packages/next/src/index.ts:148](https://github.com/hydrogencms/hydrogen/blob/da1a6d3e3679e3b9e548ac0887496da3d618b1fa/packages/next/src/index.ts#L148) | A condition decides whether react#createElement runs |
+| 4 | `REACT-001` | [packages/next/src/index.ts:149](https://github.com/hydrogencms/hydrogen/blob/da1a6d3e3679e3b9e548ac0887496da3d618b1fa/packages/next/src/index.ts#L149) | A condition decides whether react#createElement runs |
+| 5 | `REACT-001` | [packages/next/src/index.ts:149](https://github.com/hydrogencms/hydrogen/blob/da1a6d3e3679e3b9e548ac0887496da3d618b1fa/packages/next/src/index.ts#L149) | A condition decides whether react#createElement runs |
+| 6 | `REACT-001` | [packages/next/src/index.ts:158](https://github.com/hydrogencms/hydrogen/blob/da1a6d3e3679e3b9e548ac0887496da3d618b1fa/packages/next/src/index.ts#L158) | A condition decides whether react#createElement runs |
+| 7 | `REACT-001` | [packages/react/src/blocks.ts:37](https://github.com/hydrogencms/hydrogen/blob/da1a6d3e3679e3b9e548ac0887496da3d618b1fa/packages/react/src/blocks.ts#L37) | A condition decides whether react#createElement runs |
+| 8 | `REACT-001` | [packages/react/src/blocks.ts:66](https://github.com/hydrogencms/hydrogen/blob/da1a6d3e3679e3b9e548ac0887496da3d618b1fa/packages/react/src/blocks.ts#L66) | A condition decides whether react#createElement runs |
+| 9 | `REACT-001` | [packages/react/src/blocks.ts:79](https://github.com/hydrogencms/hydrogen/blob/da1a6d3e3679e3b9e548ac0887496da3d618b1fa/packages/react/src/blocks.ts#L79) | A condition decides whether react#createElement runs |
+| 10 | `REACT-001` | [packages/react/src/blocks.ts:79](https://github.com/hydrogencms/hydrogen/blob/da1a6d3e3679e3b9e548ac0887496da3d618b1fa/packages/react/src/blocks.ts#L79) | A condition decides whether react#createElement runs |
+| 11 | `REACT-001` | [packages/react/src/richtext.ts:21](https://github.com/hydrogencms/hydrogen/blob/da1a6d3e3679e3b9e548ac0887496da3d618b1fa/packages/react/src/richtext.ts#L21) | A condition decides whether react#createElement runs |
+| 12 | `REACT-001` | [packages/react/src/richtext.ts:27](https://github.com/hydrogencms/hydrogen/blob/da1a6d3e3679e3b9e548ac0887496da3d618b1fa/packages/react/src/richtext.ts#L27) | A condition decides whether react#createElement runs |
 | 13 | `SVELTE-006` | [admin/ui/src/lib/diff/DiffView.test.ts:10](https://github.com/hydrogencms/hydrogen/blob/da1a6d3e3679e3b9e548ac0887496da3d618b1fa/admin/ui/src/lib/diff/DiffView.test.ts#L10) | Cannot verify svelte#mount target, anchor, renderer |
 | 14 | `SVELTE-006` | [admin/ui/src/lib/extensions.test.ts:231](https://github.com/hydrogencms/hydrogen/blob/da1a6d3e3679e3b9e548ac0887496da3d618b1fa/admin/ui/src/lib/extensions.test.ts#L231) | Cannot verify svelte#mount target, anchor, renderer |
 | 15 | `SVELTE-006` | [admin/ui/src/lib/extensions.test.ts:259](https://github.com/hydrogencms/hydrogen/blob/da1a6d3e3679e3b9e548ac0887496da3d618b1fa/admin/ui/src/lib/extensions.test.ts#L259) | Cannot verify svelte#mount target, anchor, renderer |
@@ -76,9 +77,9 @@ The following table groups the open checks by the reason that Code Assist record
 | 34 | `SVELTE-006` | [admin/ui/src/lib/ui/select.test.ts:15](https://github.com/hydrogencms/hydrogen/blob/da1a6d3e3679e3b9e548ac0887496da3d618b1fa/admin/ui/src/lib/ui/select.test.ts#L15) | Cannot verify svelte#mount target, anchor, renderer |
 | 35 | `SVELTE-006` | [admin/ui/src/lib/ui/tree.test.ts:33](https://github.com/hydrogencms/hydrogen/blob/da1a6d3e3679e3b9e548ac0887496da3d618b1fa/admin/ui/src/lib/ui/tree.test.ts#L33) | Cannot verify svelte#mount target, anchor, renderer |
 | 36 | `SVELTE-006` | [admin/ui/src/main.ts:60](https://github.com/hydrogencms/hydrogen/blob/da1a6d3e3679e3b9e548ac0887496da3d618b1fa/admin/ui/src/main.ts#L60) | Cannot verify svelte#mount target, anchor, renderer |
-| 37 | `SVELTE-008` | [admin/ui/src/lib/fields/overlay.row.test.ts:9](https://github.com/hydrogencms/hydrogen/blob/da1a6d3e3679e3b9e548ac0887496da3d618b1fa/admin/ui/src/lib/fields/overlay.row.test.ts#L9) | Unresolved argument of svelte#unmount |
-| 38 | `SVELTE-008` | [admin/ui/src/lib/media/AssetPicker.test.ts:30](https://github.com/hydrogencms/hydrogen/blob/da1a6d3e3679e3b9e548ac0887496da3d618b1fa/admin/ui/src/lib/media/AssetPicker.test.ts#L30) | Unresolved argument of svelte#unmount |
-| 39 | `SVELTE-008` | [admin/ui/src/lib/media/FocalPicker.test.ts:8](https://github.com/hydrogencms/hydrogen/blob/da1a6d3e3679e3b9e548ac0887496da3d618b1fa/admin/ui/src/lib/media/FocalPicker.test.ts#L8) | Unresolved argument of svelte#unmount |
+| 37 | `SVELTE-008` | [admin/ui/src/lib/fields/overlay.row.test.ts:9](https://github.com/hydrogencms/hydrogen/blob/da1a6d3e3679e3b9e548ac0887496da3d618b1fa/admin/ui/src/lib/fields/overlay.row.test.ts#L9) | A condition decides whether svelte#unmount runs |
+| 38 | `SVELTE-008` | [admin/ui/src/lib/media/AssetPicker.test.ts:30](https://github.com/hydrogencms/hydrogen/blob/da1a6d3e3679e3b9e548ac0887496da3d618b1fa/admin/ui/src/lib/media/AssetPicker.test.ts#L30) | A condition decides whether svelte#unmount runs |
+| 39 | `SVELTE-008` | [admin/ui/src/lib/media/FocalPicker.test.ts:8](https://github.com/hydrogencms/hydrogen/blob/da1a6d3e3679e3b9e548ac0887496da3d618b1fa/admin/ui/src/lib/media/FocalPicker.test.ts#L8) | A condition decides whether svelte#unmount runs |
 
 </details>
 
@@ -147,7 +148,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/hydrogencms/hydrogen.git

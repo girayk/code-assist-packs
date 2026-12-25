@@ -1,13 +1,13 @@
 # hofstadter-io/hof
 
-The scan reported 6 warnings. Nobody has reviewed the warnings yet.
+The scan reported 1 warning. The review confirmed it.
 
 | | |
 |---|---|
 | Project | [hofstadter-io/hof](https://github.com/hofstadter-io/hof) |
 | Commit | [`52feda8`](https://github.com/hofstadter-io/hof/tree/52feda8ce076ec6a3501811c72dde0ca599b798d) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 163 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -16,10 +16,10 @@ Code Assist made 157 checks. A check is one rule applied to one place in the cod
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 6 | Code Assist found that the code breaks the rule |
+| Failed | 1 | Code Assist found that the code breaks the rule |
 | Passed | 107 | The code follows the rule |
 | Open | 6 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 38 | The rule does not concern this place or the installed version |
+| Not applicable | 43 | The rule does not concern this place or the installed version |
 | **Total** | **157** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
@@ -28,38 +28,14 @@ Every check is listed in [hofstadter-io__hof.csv](hofstadter-io__hof.csv).
 
 ## Findings
 
-### 1. Warning: `TQ-FORM-014`, 5 places
-
-| | |
-|---|---|
-| Rule | `TQ-FORM-014` ([source](https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/docs/framework/react/guides/reactivity.md#L31-L31)) |
-| Severity | Warning |
-| Library | `@tanstack/react-form` 1.27.1 |
-| Review | Not reviewed |
-
-**Problem.** useStore is a deprecated alias re-exported from @tanstack/react-store; the React guide tells you to replace it with useSelector.
-
-**Fix.** Import useSelector instead: useSelector(form.store, selector) or useSelector(field.store, selector).
-
-<details>
-<summary>All 5 places</summary>
-
-- [docs/src/components/demo.FormComponents.tsx:53](https://github.com/hofstadter-io/hof/blob/52feda8ce076ec6a3501811c72dde0ca599b798d/docs/src/components/demo.FormComponents.tsx#L53)
-- [docs/src/components/demo.FormComponents.tsx:79](https://github.com/hofstadter-io/hof/blob/52feda8ce076ec6a3501811c72dde0ca599b798d/docs/src/components/demo.FormComponents.tsx#L79)
-- [docs/src/components/demo.FormComponents.tsx:108](https://github.com/hofstadter-io/hof/blob/52feda8ce076ec6a3501811c72dde0ca599b798d/docs/src/components/demo.FormComponents.tsx#L108)
-- [docs/src/components/demo.FormComponents.tsx:138](https://github.com/hofstadter-io/hof/blob/52feda8ce076ec6a3501811c72dde0ca599b798d/docs/src/components/demo.FormComponents.tsx#L138)
-- [docs/src/components/demo.FormComponents.tsx:158](https://github.com/hofstadter-io/hof/blob/52feda8ce076ec6a3501811c72dde0ca599b798d/docs/src/components/demo.FormComponents.tsx#L158)
-
-</details>
-
-### 2. Warning: `PLAYWRIGHT-009`, 1 place
+### 1. Warning: `PLAYWRIGHT-009`, 1 place
 
 | | |
 |---|---|
 | Rule | `PLAYWRIGHT-009` ([source](https://github.com/microsoft/playwright/blob/4222ebe7f99e30789ee65f29b14ac9f29f7ff9bd/packages/playwright-core/types/types.d.ts#L11323-L11323)) |
 | Severity | Warning |
 | Library | `playwright` 1.57.0 |
-| Review | Not reviewed |
+| Review | Confirmed by reading the code |
 
 **Problem.** Browser.close(), Browser.newContext(), Browser.newPage(), BrowserContext.newPage() and BrowserContext.close() are asynchronous (Promise-returning); dropping the awaited call tears down or opens a context concurrently with the rest of the test.
 
@@ -78,7 +54,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 6 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 4 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 2 | It is added in a way that the source does not show completely. |
 | **Total** | **6** | |
 
 <details>
@@ -86,8 +63,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `JOSE-005` | [extensions/vscode/webviews/common/src/provider/authr.tsx:66](https://github.com/hofstadter-io/hof/blob/52feda8ce076ec6a3501811c72dde0ca599b798d/extensions/vscode/webviews/common/src/provider/authr.tsx#L66) | Unresolved argument of jose#decodeJwt |
-| 2 | `REACT-DOM-001` | [docs/src/main.tsx:69](https://github.com/hofstadter-io/hof/blob/52feda8ce076ec6a3501811c72dde0ca599b798d/docs/src/main.tsx#L69) | Unresolved argument of react-dom/client#default.createRoot |
+| 1 | `JOSE-005` | [extensions/vscode/webviews/common/src/provider/authr.tsx:66](https://github.com/hofstadter-io/hof/blob/52feda8ce076ec6a3501811c72dde0ca599b798d/extensions/vscode/webviews/common/src/provider/authr.tsx#L66) | A condition decides whether jose#decodeJwt runs |
+| 2 | `REACT-DOM-001` | [docs/src/main.tsx:69](https://github.com/hofstadter-io/hof/blob/52feda8ce076ec6a3501811c72dde0ca599b798d/docs/src/main.tsx#L69) | A condition decides whether react-dom/client#default.createRoot runs |
 | 3 | `TQ-FORM-006` | [docs/src/hooks/demo.form.ts:11](https://github.com/hofstadter-io/hof/blob/52feda8ce076ec6a3501811c72dde0ca599b798d/docs/src/hooks/demo.form.ts#L11) | Cannot verify @tanstack/react-form#createFormHook fieldContext, formContext, fieldComponents, formComponents |
 | 4 | `TQ-QUERY-002` | [docs/src/integrations/tanstack-query/root-provider.tsx:18](https://github.com/hofstadter-io/hof/blob/52feda8ce076ec6a3501811c72dde0ca599b798d/docs/src/integrations/tanstack-query/root-provider.tsx#L18) | Cannot verify @tanstack/react-query#QueryClientProvider client |
 | 5 | `TQ-ROUTER-004` | [docs/src/main.tsx:50](https://github.com/hofstadter-io/hof/blob/52feda8ce076ec6a3501811c72dde0ca599b798d/docs/src/main.tsx#L50) | Cannot verify @tanstack/react-router#createRouter routeTree |
@@ -105,7 +82,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `@tanstack/react-router` | 1.139.16 | 0 | 31 | 2 | 0 |
 | `@vitejs/plugin-react` | 5.1.1 | 0 | 0 | 0 | 24 |
 | `@tanstack/react-query` | 5.90.12 | 0 | 12 | 1 | 0 |
-| `@tanstack/react-form` | 1.27.1 | 5 | 4 | 1 | 0 |
+| `@tanstack/react-form` | 1.27.1 | 0 | 4 | 1 | 5 |
 | `@testing-library/react` | 16.3.0 | 0 | 6 | 0 | 2 |
 | `express` | 4.21.2 | 0 | 0 | 0 | 8 |
 | `playwright` | 1.57.0 | 1 | 4 | 0 | 1 |
@@ -115,7 +92,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `tailwindcss` | 4.1.17, 4.1.18 | 0 | 0 | 0 | 0 |
 | `vite` | 6.4.1, 7.2.2, 7.2.6 | 0 | 0 | 0 | 0 |
 | `vitest` | 3.2.4 | 0 | 0 | 0 | 0 |
-| **Total** | | **6** | **107** | **6** | **38** |
+| **Total** | | **1** | **107** | **6** | **43** |
 
 <details>
 <summary>Results by rule (57 rules)</summary>
@@ -148,7 +125,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`TQ-FORM-006`](https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/packages/react-form/src/createFormHook.tsx#L136-L144) | 0 | 0 | 1 | 0 |
 | [`TQ-FORM-009`](https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/packages/form-core/src/FormApi.ts#L436-L583) | 0 | 1 | 0 | 0 |
 | [`TQ-FORM-013`](https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/packages/react-form/src/createFormHook.tsx#L293-L301) | 0 | 1 | 0 | 0 |
-| [`TQ-FORM-014`](https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/docs/framework/react/guides/reactivity.md#L31-L31) | 5 | 0 | 0 | 0 |
+| [`TQ-FORM-014`](https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/docs/framework/react/guides/reactivity.md#L31-L31) | 0 | 0 | 0 | 5 |
 | [`TQ-QUERY-001`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/migrating-to-v5.md#L10-L22) | 0 | 2 | 0 | 0 |
 | [`TQ-QUERY-002`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/reference/functions/QueryClientProvider.md#L23-L36) | 0 | 0 | 1 | 0 |
 | [`TQ-QUERY-006`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/query-keys.md#L6-L13) | 0 | 1 | 0 | 0 |
@@ -198,7 +175,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/hofstadter-io/hof.git

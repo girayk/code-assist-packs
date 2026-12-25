@@ -1,13 +1,13 @@
 # nathonius/obsidian-trello
 
-The scan reported 10 warnings. Nobody has reviewed the warnings yet.
+The scan reported 10 warnings. The review confirmed all of them.
 
 | | |
 |---|---|
 | Project | [nathonius/obsidian-trello](https://github.com/nathonius/obsidian-trello), "Connect an existing or new Trello card to an Obsidian note. Once connected, see basic info, add and view comments, and check off checklist items." |
 | Commit | [`18c15f4`](https://github.com/nathonius/obsidian-trello/tree/18c15f4ef59f4656e9be1bd0fe59a4b002388dde) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 25 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -35,7 +35,7 @@ Every check is listed in [nathonius__obsidian-trello.csv](nathonius__obsidian-tr
 | Rule | `RXJS-011` ([source](https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/docs_app/content/guide/importing.md#L11-L30)) |
 | Severity | Warning |
 | Library | `rxjs` 7.8.2 |
-| Review | Not reviewed |
+| Review | Confirmed by a script |
 
 **Problem.** Since RxJS 7.2 the documented import site for pipeable operators is 'rxjs'; importing from 'rxjs/operators' is deprecated for almost all operators (only a few old operators such as merge/concat/zip/race/combineLatest/onErrorResumeNext/partition remain there) and the path is announced for removal in a future major. The module is still exported in 7.8.2, so the rule is advisory.
 
@@ -63,7 +63,7 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 1 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 1 | It is added in a way that the source does not show completely. |
 | **Total** | **1** | |
 
 <details>
@@ -71,7 +71,7 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `RXJS-006` | [src/plugin.ts:184](https://github.com/nathonius/obsidian-trello/blob/18c15f4ef59f4656e9be1bd0fe59a4b002388dde/src/plugin.ts#L184) | Unresolved argument of rxjs#firstValueFrom |
+| 1 | `RXJS-006` | [src/plugin.ts:184](https://github.com/nathonius/obsidian-trello/blob/18c15f4ef59f4656e9be1bd0fe59a4b002388dde/src/plugin.ts#L184) | A condition decides whether rxjs#firstValueFrom runs |
 
 </details>
 
@@ -108,7 +108,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/nathonius/obsidian-trello.git

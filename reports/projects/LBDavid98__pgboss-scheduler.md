@@ -6,8 +6,8 @@ The scan reported no problems. 58 of the 112 checks stayed open.
 |---|---|
 | Project | [LBDavid98/pgboss-scheduler](https://github.com/LBDavid98/pgboss-scheduler), "Scheduled and queued work behind an HTTP API: pg-boss on Postgres, with push or pull delivery, signed deliveries, cron schedules and a dead-letter queue per queue." |
 | Commit | [`37f399b`](https://github.com/LBDavid98/pgboss-scheduler/tree/37f399b4c48387ce337472fac209265a9b05cfa6) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 18 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -161,7 +161,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/LBDavid98/pgboss-scheduler.git

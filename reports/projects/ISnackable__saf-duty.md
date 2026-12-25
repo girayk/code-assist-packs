@@ -6,8 +6,8 @@ The scan reported no problems. 249 of the 1,693 checks stayed open.
 |---|---|
 | Project | [ISnackable/saf-duty](https://github.com/ISnackable/saf-duty) |
 | Commit | [`52ec234`](https://github.com/ISnackable/saf-duty/tree/52ec2344450a728e91d3b427671c199529519717) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 169 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -33,8 +33,9 @@ The following table groups the open checks by the reason that Code Assist record
 | Cause | Checks | Explanation |
 |---|---:|---|
 | No separate reason recorded | 168 | Usually a project-wide gap, listed below, keeps these checks open. |
-| A value cannot be read with certainty | 43 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | An export or result cannot be read | 26 | Another function builds it. |
+| A value cannot be read with certainty | 25 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 18 | It is added in a way that the source does not show completely. |
 | A configuration value cannot be read | 6 | For example, a function builds the configuration. |
 | The rendered output cannot be read | 6 | It comes from other components or from a condition. |
 | **Total** | **249** | |
@@ -51,37 +52,37 @@ The scan also recorded these project-wide gaps:
 | 1 | `DATEFNS-008` | [app/(dashboard)/admin/schedule-duty/loading.tsx:37](https://github.com/ISnackable/saf-duty/blob/52ec2344450a728e91d3b427671c199529519717/app/%28dashboard%29/admin/schedule-duty/loading.tsx#L37) | Unresolved argument of date-fns#format |
 | 2 | `DATEFNS-008` | [components/dashboard-overview.tsx:160](https://github.com/ISnackable/saf-duty/blob/52ec2344450a728e91d3b427671c199529519717/components/dashboard-overview.tsx#L160) | Unresolved argument of date-fns#format |
 | 3 | `DATEFNS-008` | [components/dashboard-overview.tsx:164](https://github.com/ISnackable/saf-duty/blob/52ec2344450a728e91d3b427671c199529519717/components/dashboard-overview.tsx#L164) | Unresolved argument of date-fns#format |
-| 4 | `DATEFNS-008` | [components/date-picker.tsx:72](https://github.com/ISnackable/saf-duty/blob/52ec2344450a728e91d3b427671c199529519717/components/date-picker.tsx#L72) | Unresolved argument of date-fns#format |
-| 5 | `DATEFNS-008` | [components/date-picker.tsx:76](https://github.com/ISnackable/saf-duty/blob/52ec2344450a728e91d3b427671c199529519717/components/date-picker.tsx#L76) | Unresolved argument of date-fns#format |
-| 6 | `DATEFNS-008` | [components/date-picker.tsx:83](https://github.com/ISnackable/saf-duty/blob/52ec2344450a728e91d3b427671c199529519717/components/date-picker.tsx#L83) | Unresolved argument of date-fns#format |
-| 7 | `DATEFNS-008` | [components/date-picker.tsx:83](https://github.com/ISnackable/saf-duty/blob/52ec2344450a728e91d3b427671c199529519717/components/date-picker.tsx#L83) | Unresolved argument of date-fns#format |
-| 8 | `DATEFNS-008` | [components/date-picker.tsx:89](https://github.com/ISnackable/saf-duty/blob/52ec2344450a728e91d3b427671c199529519717/components/date-picker.tsx#L89) | Unresolved argument of date-fns#format |
-| 9 | `DATEFNS-008` | [components/duty-roster.tsx:209](https://github.com/ISnackable/saf-duty/blob/52ec2344450a728e91d3b427671c199529519717/components/duty-roster.tsx#L209) | Unresolved argument of date-fns#format |
-| 10 | `DATEFNS-008` | [components/duty-roster.tsx:347](https://github.com/ISnackable/saf-duty/blob/52ec2344450a728e91d3b427671c199529519717/components/duty-roster.tsx#L347) | Unresolved argument of date-fns#format |
-| 11 | `DATEFNS-008` | [components/duty-roster.tsx:394](https://github.com/ISnackable/saf-duty/blob/52ec2344450a728e91d3b427671c199529519717/components/duty-roster.tsx#L394) | Unresolved argument of date-fns#format |
+| 4 | `DATEFNS-008` | [components/date-picker.tsx:72](https://github.com/ISnackable/saf-duty/blob/52ec2344450a728e91d3b427671c199529519717/components/date-picker.tsx#L72) | A condition decides whether date-fns#format runs |
+| 5 | `DATEFNS-008` | [components/date-picker.tsx:76](https://github.com/ISnackable/saf-duty/blob/52ec2344450a728e91d3b427671c199529519717/components/date-picker.tsx#L76) | A condition decides whether date-fns#format runs |
+| 6 | `DATEFNS-008` | [components/date-picker.tsx:83](https://github.com/ISnackable/saf-duty/blob/52ec2344450a728e91d3b427671c199529519717/components/date-picker.tsx#L83) | A condition decides whether date-fns#format runs |
+| 7 | `DATEFNS-008` | [components/date-picker.tsx:83](https://github.com/ISnackable/saf-duty/blob/52ec2344450a728e91d3b427671c199529519717/components/date-picker.tsx#L83) | A condition decides whether date-fns#format runs |
+| 8 | `DATEFNS-008` | [components/date-picker.tsx:89](https://github.com/ISnackable/saf-duty/blob/52ec2344450a728e91d3b427671c199529519717/components/date-picker.tsx#L89) | A condition decides whether date-fns#format runs |
+| 9 | `DATEFNS-008` | [components/duty-roster.tsx:209](https://github.com/ISnackable/saf-duty/blob/52ec2344450a728e91d3b427671c199529519717/components/duty-roster.tsx#L209) | A condition decides whether date-fns#format runs |
+| 10 | `DATEFNS-008` | [components/duty-roster.tsx:347](https://github.com/ISnackable/saf-duty/blob/52ec2344450a728e91d3b427671c199529519717/components/duty-roster.tsx#L347) | A condition decides whether date-fns#format runs |
+| 11 | `DATEFNS-008` | [components/duty-roster.tsx:394](https://github.com/ISnackable/saf-duty/blob/52ec2344450a728e91d3b427671c199529519717/components/duty-roster.tsx#L394) | A condition decides whether date-fns#format runs |
 | 12 | `DATEFNS-008` | [components/month-picker.tsx:60](https://github.com/ISnackable/saf-duty/blob/52ec2344450a728e91d3b427671c199529519717/components/month-picker.tsx#L60) | Unresolved argument of date-fns#format |
 | 13 | `DATEFNS-008` | [components/month-picker.tsx:146](https://github.com/ISnackable/saf-duty/blob/52ec2344450a728e91d3b427671c199529519717/components/month-picker.tsx#L146) | Unresolved argument of date-fns#format |
-| 14 | `DATEFNS-008` | [components/month-picker.tsx:176](https://github.com/ISnackable/saf-duty/blob/52ec2344450a728e91d3b427671c199529519717/components/month-picker.tsx#L176) | Unresolved argument of date-fns#format |
-| 15 | `DATEFNS-008` | [components/month-picker.tsx:198](https://github.com/ISnackable/saf-duty/blob/52ec2344450a728e91d3b427671c199529519717/components/month-picker.tsx#L198) | Unresolved argument of date-fns#format |
+| 14 | `DATEFNS-008` | [components/month-picker.tsx:176](https://github.com/ISnackable/saf-duty/blob/52ec2344450a728e91d3b427671c199529519717/components/month-picker.tsx#L176) | A condition decides whether date-fns#format runs |
+| 15 | `DATEFNS-008` | [components/month-picker.tsx:198](https://github.com/ISnackable/saf-duty/blob/52ec2344450a728e91d3b427671c199529519717/components/month-picker.tsx#L198) | A condition decides whether date-fns#format runs |
 | 16 | `DATEFNS-008` | [components/swap-duty.tsx:181](https://github.com/ISnackable/saf-duty/blob/52ec2344450a728e91d3b427671c199529519717/components/swap-duty.tsx#L181) | Unresolved argument of date-fns#format |
 | 17 | `DATEFNS-008` | [components/swap-duty.tsx:216](https://github.com/ISnackable/saf-duty/blob/52ec2344450a728e91d3b427671c199529519717/components/swap-duty.tsx#L216) | Unresolved argument of date-fns#format |
 | 18 | `DATEFNS-008` | [components/swap-duty.tsx:267](https://github.com/ISnackable/saf-duty/blob/52ec2344450a728e91d3b427671c199529519717/components/swap-duty.tsx#L267) | Unresolved argument of date-fns#format |
 | 19 | `DATEFNS-008` | [components/swap-duty.tsx:302](https://github.com/ISnackable/saf-duty/blob/52ec2344450a728e91d3b427671c199529519717/components/swap-duty.tsx#L302) | Unresolved argument of date-fns#format |
-| 20 | `DATEFNS-008` | [components/swap-duty.tsx:398](https://github.com/ISnackable/saf-duty/blob/52ec2344450a728e91d3b427671c199529519717/components/swap-duty.tsx#L398) | Unresolved argument of date-fns#format |
-| 21 | `DATEFNS-008` | [components/swap-duty.tsx:441](https://github.com/ISnackable/saf-duty/blob/52ec2344450a728e91d3b427671c199529519717/components/swap-duty.tsx#L441) | Unresolved argument of date-fns#format |
-| 22 | `DATEFNS-010` | [app/(dashboard)/api/profiles/\[id\]/swap-requests/route.ts:225](https://github.com/ISnackable/saf-duty/blob/52ec2344450a728e91d3b427671c199529519717/app/%28dashboard%29/api/profiles/%5Bid%5D/swap-requests/route.ts#L225) | Unresolved argument of date-fns#addDays |
+| 20 | `DATEFNS-008` | [components/swap-duty.tsx:398](https://github.com/ISnackable/saf-duty/blob/52ec2344450a728e91d3b427671c199529519717/components/swap-duty.tsx#L398) | A condition decides whether date-fns#format runs |
+| 21 | `DATEFNS-008` | [components/swap-duty.tsx:441](https://github.com/ISnackable/saf-duty/blob/52ec2344450a728e91d3b427671c199529519717/components/swap-duty.tsx#L441) | A condition decides whether date-fns#format runs |
+| 22 | `DATEFNS-010` | [app/(dashboard)/api/profiles/\[id\]/swap-requests/route.ts:225](https://github.com/ISnackable/saf-duty/blob/52ec2344450a728e91d3b427671c199529519717/app/%28dashboard%29/api/profiles/%5Bid%5D/swap-requests/route.ts#L225) | A condition decides whether date-fns#addDays runs |
 | 23 | `DATEFNS-010` | [components/date-picker.tsx:145](https://github.com/ISnackable/saf-duty/blob/52ec2344450a728e91d3b427671c199529519717/components/date-picker.tsx#L145) | Unresolved argument of date-fns#addDays |
 | 24 | `DATEFNS-010` | [components/date-picker.tsx:147](https://github.com/ISnackable/saf-duty/blob/52ec2344450a728e91d3b427671c199529519717/components/date-picker.tsx#L147) | Unresolved argument of date-fns#addDays |
 | 25 | `DATEFNS-010` | [components/date-picker.tsx:204](https://github.com/ISnackable/saf-duty/blob/52ec2344450a728e91d3b427671c199529519717/components/date-picker.tsx#L204) | Unresolved argument of date-fns#addDays |
 | 26 | `DATEFNS-010` | [components/date-picker.tsx:206](https://github.com/ISnackable/saf-duty/blob/52ec2344450a728e91d3b427671c199529519717/components/date-picker.tsx#L206) | Unresolved argument of date-fns#addDays |
 | 27 | `DATEFNS-010` | [lib/duty-roster.ts:48](https://github.com/ISnackable/saf-duty/blob/52ec2344450a728e91d3b427671c199529519717/lib/duty-roster.ts#L48) | Unresolved argument of date-fns#addDays |
-| 28 | `DATEFNS-011` | [components/duty-roster.tsx:179](https://github.com/ISnackable/saf-duty/blob/52ec2344450a728e91d3b427671c199529519717/components/duty-roster.tsx#L179) | Unresolved argument of date-fns#parse |
+| 28 | `DATEFNS-011` | [components/duty-roster.tsx:179](https://github.com/ISnackable/saf-duty/blob/52ec2344450a728e91d3b427671c199529519717/components/duty-roster.tsx#L179) | A condition decides whether date-fns#parse runs |
 | 29 | `DATEFNS-012` | [components/manage-blockout.tsx:33](https://github.com/ISnackable/saf-duty/blob/52ec2344450a728e91d3b427671c199529519717/components/manage-blockout.tsx#L33) | Cannot verify date-fns#eachDayOfInterval start, end |
 | 30 | `DATEFNS-015` | [components/notifications-popover.tsx:177](https://github.com/ISnackable/saf-duty/blob/52ec2344450a728e91d3b427671c199529519717/components/notifications-popover.tsx#L177) | Unresolved argument of date-fns#formatDistanceToNow |
-| 31 | `DATEFNS-016` | [utils/helper.ts:37](https://github.com/ISnackable/saf-duty/blob/52ec2344450a728e91d3b427671c199529519717/utils/helper.ts#L37) | Unresolved argument of date-fns#isMatch |
-| 32 | `DATEFNS-016` | [utils/helper.ts:51](https://github.com/ISnackable/saf-duty/blob/52ec2344450a728e91d3b427671c199529519717/utils/helper.ts#L51) | Unresolved argument of date-fns#isMatch |
-| 33 | `DATEFNS-016` | [utils/helper.ts:53](https://github.com/ISnackable/saf-duty/blob/52ec2344450a728e91d3b427671c199529519717/utils/helper.ts#L53) | Unresolved argument of date-fns#isMatch |
-| 34 | `DATEFNS-016` | [utils/helper.ts:56](https://github.com/ISnackable/saf-duty/blob/52ec2344450a728e91d3b427671c199529519717/utils/helper.ts#L56) | Unresolved argument of date-fns#isMatch |
+| 31 | `DATEFNS-016` | [utils/helper.ts:37](https://github.com/ISnackable/saf-duty/blob/52ec2344450a728e91d3b427671c199529519717/utils/helper.ts#L37) | A condition decides whether date-fns#isMatch runs |
+| 32 | `DATEFNS-016` | [utils/helper.ts:51](https://github.com/ISnackable/saf-duty/blob/52ec2344450a728e91d3b427671c199529519717/utils/helper.ts#L51) | A condition decides whether date-fns#isMatch runs |
+| 33 | `DATEFNS-016` | [utils/helper.ts:53](https://github.com/ISnackable/saf-duty/blob/52ec2344450a728e91d3b427671c199529519717/utils/helper.ts#L53) | A condition decides whether date-fns#isMatch runs |
+| 34 | `DATEFNS-016` | [utils/helper.ts:56](https://github.com/ISnackable/saf-duty/blob/52ec2344450a728e91d3b427671c199529519717/utils/helper.ts#L56) | A condition decides whether date-fns#isMatch runs |
 | 35 | `NEXT-ACTION-001` | [app/(auth)/actions.ts:21](https://github.com/ISnackable/saf-duty/blob/52ec2344450a728e91d3b427671c199529519717/app/%28auth%29/actions.ts#L21) | - |
 | 36 | `NEXT-ACTION-001` | [app/(auth)/actions.ts:57](https://github.com/ISnackable/saf-duty/blob/52ec2344450a728e91d3b427671c199529519717/app/%28auth%29/actions.ts#L57) | - |
 | 37 | `NEXT-ACTION-001` | [app/(auth)/actions.ts:97](https://github.com/ISnackable/saf-duty/blob/52ec2344450a728e91d3b427671c199529519717/app/%28auth%29/actions.ts#L97) | - |
@@ -398,7 +399,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/ISnackable/saf-duty.git

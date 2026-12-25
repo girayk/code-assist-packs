@@ -1,13 +1,13 @@
 # rschaniel/rxjs_in_x_lessons
 
-The scan reported 153 warnings. Nobody has reviewed the warnings yet.
+The scan reported 153 warnings. The review confirmed all of them.
 
 | | |
 |---|---|
 | Project | [rschaniel/rxjs_in_x_lessons](https://github.com/rschaniel/rxjs_in_x_lessons) |
 | Commit | [`6b80086`](https://github.com/rschaniel/rxjs_in_x_lessons/tree/6b80086293204ff72858558629c8360f92d0be1d) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 201 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -35,7 +35,7 @@ Every check is listed in [rschaniel__rxjs_in_x_lessons.csv](rschaniel__rxjs_in_x
 | Rule | `RXJS-011` ([source](https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/docs_app/content/guide/importing.md#L11-L30)) |
 | Severity | Warning |
 | Library | `rxjs` 7.8.1 |
-| Review | Not reviewed |
+| Review | Confirmed by a script: 146, Confirmed by reading the code: 2 |
 
 **Problem.** Since RxJS 7.2 the documented import site for pipeable operators is 'rxjs'; importing from 'rxjs/operators' is deprecated for almost all operators (only a few old operators such as merge/concat/zip/race/combineLatest/onErrorResumeNext/partition remain there) and the path is announced for removal in a future major. The module is still exported in 7.8.2, so the rule is advisory.
 
@@ -106,7 +106,7 @@ The list of checks contains all of them.
 | Rule | `RXJS-008` ([source](https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/src/internal/observable/throwError.ts#L100-L108)) |
 | Severity | Warning |
 | Library | `rxjs` 7.8.1 |
-| Review | Not reviewed |
+| Review | Confirmed by reading the code |
 
 **Problem.** throwError() should receive an error factory; passing an error value is deprecated in RxJS 7.
 
@@ -129,7 +129,7 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 1 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 1 | It is added in a way that the source does not show completely. |
 | No separate reason recorded | 1 | Usually a project-wide gap, listed below, keeps these checks open. |
 | **Total** | **2** | |
 
@@ -144,7 +144,7 @@ The scan also recorded these project-wide gaps:
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `RXJS-008` | [src/common\_mistakes/side\_effcts.spec.ts:23](https://github.com/rschaniel/rxjs_in_x_lessons/blob/6b80086293204ff72858558629c8360f92d0be1d/src/common_mistakes/side_effcts.spec.ts#L23) | Unresolved argument of rxjs#throwError |
+| 1 | `RXJS-008` | [src/common\_mistakes/side\_effcts.spec.ts:23](https://github.com/rschaniel/rxjs_in_x_lessons/blob/6b80086293204ff72858558629c8360f92d0be1d/src/common_mistakes/side_effcts.spec.ts#L23) | A condition decides whether rxjs#throwError runs |
 | 2 | `RXJS-011` | [src/common\_mistakes/unnecessary\_rxjs.ts:2](https://github.com/rschaniel/rxjs_in_x_lessons/blob/6b80086293204ff72858558629c8360f92d0be1d/src/common_mistakes/unnecessary_rxjs.ts#L2) | - |
 
 </details>
@@ -193,7 +193,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/rschaniel/rxjs_in_x_lessons.git

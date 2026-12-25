@@ -1,13 +1,13 @@
 # tivanov/nestjs-angular-starter
 
-The scan reported 3 warnings. Nobody has reviewed the warnings yet.
+The scan reported 3 warnings. The review confirmed all of them.
 
 | | |
 |---|---|
 | Project | [tivanov/nestjs-angular-starter](https://github.com/tivanov/nestjs-angular-starter) |
 | Commit | [`e49b75d`](https://github.com/tivanov/nestjs-angular-starter/tree/e49b75d72069a3ae4320da3fc65edae40af39bac) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 363 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -35,7 +35,7 @@ Every check is listed in [tivanov__nestjs-angular-starter.csv](tivanov__nestjs-a
 | Rule | `RXJS-011` ([source](https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/docs_app/content/guide/importing.md#L11-L30)) |
 | Severity | Warning |
 | Library | `rxjs` 7.8.2 |
-| Review | Not reviewed |
+| Review | Confirmed by a script |
 
 **Problem.** Since RxJS 7.2 the documented import site for pipeable operators is 'rxjs'; importing from 'rxjs/operators' is deprecated for almost all operators (only a few old operators such as merge/concat/zip/race/combineLatest/onErrorResumeNext/partition remain there) and the path is announced for removal in a future major. The module is still exported in 7.8.2, so the rule is advisory.
 
@@ -56,8 +56,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 21 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| A module or registration cannot be read | 12 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 18 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 15 | It is added in a way that the source does not show completely. |
 | The call cannot be followed | 1 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
 | **Total** | **34** | |
 
@@ -67,7 +67,7 @@ The following table groups the open checks by the reason that Code Assist record
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
 | 1 | `NEST-AXIOS-003` | [backend/src/users/services/iplocation.service.ts:17](https://github.com/tivanov/nestjs-angular-starter/blob/e49b75d72069a3ae4320da3fc65edae40af39bac/backend/src/users/services/iplocation.service.ts#L17) | Unresolved argument of @nestjs/axios#HttpService |
-| 2 | `NEST-CONFIG-003` | [backend/config/index.ts:36](https://github.com/tivanov/nestjs-angular-starter/blob/e49b75d72069a3ae4320da3fc65edae40af39bac/backend/config/index.ts#L36) | Unresolved argument of @nestjs/config#registerAs |
+| 2 | `NEST-CONFIG-003` | [backend/config/index.ts:36](https://github.com/tivanov/nestjs-angular-starter/blob/e49b75d72069a3ae4320da3fc65edae40af39bac/backend/config/index.ts#L36) | A condition decides whether @nestjs/config#registerAs runs |
 | 3 | `NEST-INT-001` | [backend/src/users/controllers/users.controller.ts:145](https://github.com/tivanov/nestjs-angular-starter/blob/e49b75d72069a3ae4320da3fc65edae40af39bac/backend/src/users/controllers/users.controller.ts#L145) | Unresolved callable member intercept |
 | 4 | `NEST-JWT-001` | [backend/src/auth/services/auth.service.ts:143](https://github.com/tivanov/nestjs-angular-starter/blob/e49b75d72069a3ae4320da3fc65edae40af39bac/backend/src/auth/services/auth.service.ts#L143) | Unresolved payload or options |
 | 5 | `NEST-JWT-001` | [backend/src/auth/services/auth.service.ts:154](https://github.com/tivanov/nestjs-angular-starter/blob/e49b75d72069a3ae4320da3fc65edae40af39bac/backend/src/auth/services/auth.service.ts#L154) | Unresolved payload or options |
@@ -98,8 +98,8 @@ The following table groups the open checks by the reason that Code Assist record
 | 30 | `NEST-PASSPORT-001` | [backend/src/auth/strategies/jwt.strategy.ts:16](https://github.com/tivanov/nestjs-angular-starter/blob/e49b75d72069a3ae4320da3fc65edae40af39bac/backend/src/auth/strategies/jwt.strategy.ts#L16) | Unresolved argument of @nestjs/passport#PassportStrategy |
 | 31 | `NEST-PASSPORT-001` | [backend/src/auth/strategies/local-username-password.strategy.ts:10](https://github.com/tivanov/nestjs-angular-starter/blob/e49b75d72069a3ae4320da3fc65edae40af39bac/backend/src/auth/strategies/local-username-password.strategy.ts#L10) | Unresolved argument of @nestjs/passport#PassportStrategy |
 | 32 | `NEST-REFLECTOR-001` | [backend/src/auth/guards/roles-guard.ts:10](https://github.com/tivanov/nestjs-angular-starter/blob/e49b75d72069a3ae4320da3fc65edae40af39bac/backend/src/auth/guards/roles-guard.ts#L10) | Unresolved argument of @nestjs/core#Reflector |
-| 33 | `RXJS-006` | [frontend/projects/admin-ui/src/app/features/tasks/tasks-list/tasks-list.component.ts:147](https://github.com/tivanov/nestjs-angular-starter/blob/e49b75d72069a3ae4320da3fc65edae40af39bac/frontend/projects/admin-ui/src/app/features/tasks/tasks-list/tasks-list.component.ts#L147) | Unresolved argument of rxjs#firstValueFrom |
-| 34 | `RXJS-006` | [frontend/projects/admin-ui/src/app/features/tasks/tasks-list/tasks-list.component.ts:152](https://github.com/tivanov/nestjs-angular-starter/blob/e49b75d72069a3ae4320da3fc65edae40af39bac/frontend/projects/admin-ui/src/app/features/tasks/tasks-list/tasks-list.component.ts#L152) | Unresolved argument of rxjs#firstValueFrom |
+| 33 | `RXJS-006` | [frontend/projects/admin-ui/src/app/features/tasks/tasks-list/tasks-list.component.ts:147](https://github.com/tivanov/nestjs-angular-starter/blob/e49b75d72069a3ae4320da3fc65edae40af39bac/frontend/projects/admin-ui/src/app/features/tasks/tasks-list/tasks-list.component.ts#L147) | A condition decides whether rxjs#firstValueFrom runs |
+| 34 | `RXJS-006` | [frontend/projects/admin-ui/src/app/features/tasks/tasks-list/tasks-list.component.ts:152](https://github.com/tivanov/nestjs-angular-starter/blob/e49b75d72069a3ae4320da3fc65edae40af39bac/frontend/projects/admin-ui/src/app/features/tasks/tasks-list/tasks-list.component.ts#L152) | A condition decides whether rxjs#firstValueFrom runs |
 
 </details>
 
@@ -188,7 +188,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/tivanov/nestjs-angular-starter.git

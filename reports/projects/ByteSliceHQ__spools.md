@@ -6,8 +6,8 @@ The scan reported no problems. 38 of the 988 checks stayed open.
 |---|---|
 | Project | [ByteSliceHQ/spools](https://github.com/ByteSliceHQ/spools), "Open source backend for custom business software, built for coding agents" |
 | Commit | [`768fae9`](https://github.com/ByteSliceHQ/spools/tree/768fae93acab100cd2b562278c003beccc62900b) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 468 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 38 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 34 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 4 | It is added in a way that the source does not show completely. |
 | **Total** | **38** | |
 
 <details>
@@ -41,7 +42,7 @@ The following table groups the open checks by the reason that Code Assist record
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
 | 1 | `BETTER-AUTH-004` | [packages/spools/src/adapters/auth/better-auth/server.ts:83](https://github.com/ByteSliceHQ/spools/blob/768fae93acab100cd2b562278c003beccc62900b/packages/spools/src/adapters/auth/better-auth/server.ts#L83) | Cannot verify better-auth/minimal#betterAuth secret |
-| 2 | `RESEND-004` | [packages/spools/src/adapters/email/resend/server.ts:66](https://github.com/ByteSliceHQ/spools/blob/768fae93acab100cd2b562278c003beccc62900b/packages/spools/src/adapters/email/resend/server.ts#L66) | Unresolved argument of resend#Resend |
+| 2 | `RESEND-004` | [packages/spools/src/adapters/email/resend/server.ts:66](https://github.com/ByteSliceHQ/spools/blob/768fae93acab100cd2b562278c003beccc62900b/packages/spools/src/adapters/email/resend/server.ts#L66) | A condition decides whether resend#Resend runs |
 | 3 | `TQ-QUERY-001` | [examples/tanstack-start/src/routes/new.tsx:36](https://github.com/ByteSliceHQ/spools/blob/768fae93acab100cd2b562278c003beccc62900b/examples/tanstack-start/src/routes/new.tsx#L36) | Unresolved argument of @tanstack/react-query#useMutation |
 | 4 | `TQ-QUERY-003` | [examples/tanstack-start/src/routes/index.tsx:45](https://github.com/ByteSliceHQ/spools/blob/768fae93acab100cd2b562278c003beccc62900b/examples/tanstack-start/src/routes/index.tsx#L45) | Unresolved argument of @tanstack/react-query#useSuspenseQuery |
 | 5 | `TQ-QUERY-003` | [examples/tanstack-start/src/routes/new.tsx:21](https://github.com/ByteSliceHQ/spools/blob/768fae93acab100cd2b562278c003beccc62900b/examples/tanstack-start/src/routes/new.tsx#L21) | Unresolved argument of @tanstack/react-query#useSuspenseQuery |
@@ -73,11 +74,11 @@ The following table groups the open checks by the reason that Code Assist record
 | 31 | `ZOD-027` | [packages/spools/src/server/marketing-networks.ts:240](https://github.com/ByteSliceHQ/spools/blob/768fae93acab100cd2b562278c003beccc62900b/packages/spools/src/server/marketing-networks.ts#L240) | Unresolved argument of zod#z.object |
 | 32 | `ZOD-027` | [packages/spools/src/server/marketing.ts:110](https://github.com/ByteSliceHQ/spools/blob/768fae93acab100cd2b562278c003beccc62900b/packages/spools/src/server/marketing.ts#L110) | Unresolved argument of zod#z.object |
 | 33 | `ZOD-027` | [packages/spools/src/server/records.ts:178](https://github.com/ByteSliceHQ/spools/blob/768fae93acab100cd2b562278c003beccc62900b/packages/spools/src/server/records.ts#L178) | Unresolved argument of zod#z.object |
-| 34 | `ZOD-031` | [packages/spools/src/server/record-rules.ts:384](https://github.com/ByteSliceHQ/spools/blob/768fae93acab100cd2b562278c003beccc62900b/packages/spools/src/server/record-rules.ts#L384) | Unresolved argument of zod#z.array |
+| 34 | `ZOD-031` | [packages/spools/src/server/record-rules.ts:384](https://github.com/ByteSliceHQ/spools/blob/768fae93acab100cd2b562278c003beccc62900b/packages/spools/src/server/record-rules.ts#L384) | A condition decides whether zod#z.array runs |
 | 35 | `ZOD-056` | [packages/spools/src/server/app-vault.ts:48](https://github.com/ByteSliceHQ/spools/blob/768fae93acab100cd2b562278c003beccc62900b/packages/spools/src/server/app-vault.ts#L48) | Cannot verify zod#z.string errorMap, invalid_type_error, required_error |
 | 36 | `ZOD-056` | [packages/spools/src/server/idempotency.ts:183](https://github.com/ByteSliceHQ/spools/blob/768fae93acab100cd2b562278c003beccc62900b/packages/spools/src/server/idempotency.ts#L183) | Cannot verify zod#z.string errorMap, invalid_type_error, required_error |
-| 37 | `ZOD-056` | [packages/spools/src/server/marketing-networks.ts:83](https://github.com/ByteSliceHQ/spools/blob/768fae93acab100cd2b562278c003beccc62900b/packages/spools/src/server/marketing-networks.ts#L83) | Cannot verify zod#z.string errorMap, invalid_type_error, required_error |
-| 38 | `ZOD-056` | [packages/spools/src/server/record-rules.ts:384](https://github.com/ByteSliceHQ/spools/blob/768fae93acab100cd2b562278c003beccc62900b/packages/spools/src/server/record-rules.ts#L384) | Cannot verify zod#z.string errorMap, invalid_type_error, required_error |
+| 37 | `ZOD-056` | [packages/spools/src/server/marketing-networks.ts:83](https://github.com/ByteSliceHQ/spools/blob/768fae93acab100cd2b562278c003beccc62900b/packages/spools/src/server/marketing-networks.ts#L83) | A condition decides whether zod#z.string runs |
+| 38 | `ZOD-056` | [packages/spools/src/server/record-rules.ts:384](https://github.com/ByteSliceHQ/spools/blob/768fae93acab100cd2b562278c003beccc62900b/packages/spools/src/server/record-rules.ts#L384) | A condition decides whether zod#z.string runs |
 
 </details>
 
@@ -172,7 +173,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/ByteSliceHQ/spools.git

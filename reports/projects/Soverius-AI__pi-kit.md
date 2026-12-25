@@ -1,13 +1,13 @@
 # Soverius-AI/pi-kit
 
-The scan reported no problems. 1,246 of the 3,737 checks stayed open.
+The scan reported no problems. 1,245 of the 3,737 checks stayed open.
 
 | | |
 |---|---|
 | Project | [Soverius-AI/pi-kit](https://github.com/Soverius-AI/pi-kit) |
 | Commit | [`a15cf5f`](https://github.com/Soverius-AI/pi-kit/tree/a15cf5f6ee046cc274730fb5294b9673384e9526) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 2,821 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -18,8 +18,8 @@ Code Assist made 3,737 checks. A check is one rule applied to one place in the c
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
 | Passed | 2,483 | The code follows the rule |
-| Open | 1,246 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 8 | The rule does not concern this place or the installed version |
+| Open | 1,245 | The source does not show enough to decide, so nothing is reported |
+| Not applicable | 9 | The rule does not concern this place or the installed version |
 | **Total** | **3,737** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
@@ -32,12 +32,12 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 1,138 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| A module or registration cannot be read | 86 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 1,129 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 94 | It is added in a way that the source does not show completely. |
 | An export or result cannot be read | 22 | Another function builds it. |
-| **Total** | **1,246** | |
+| **Total** | **1,245** | |
 
-To see all 1,246 open checks, filter [Soverius-AI__pi-kit.csv.gz](Soverius-AI__pi-kit.csv.gz) by the outcome `Open`.
+To see all 1,245 open checks, filter [Soverius-AI__pi-kit.csv.gz](Soverius-AI__pi-kit.csv.gz) by the outcome `Open`.
 
 ## Results by library
 
@@ -50,7 +50,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `zod` | 4.6.7 | 0 | 431 | 9 | 0 |
 | `rxjs` | 7.8.1 | 0 | 67 | 1 | 0 |
 | `playwright` | 1.64.1 | 0 | 28 | 2 | 2 |
-| `drizzle-orm` | 0.45.4 | 0 | 25 | 2 | 0 |
+| `drizzle-orm` | 0.45.4 | 0 | 25 | 1 | 1 |
 | `express` | 5.2.1 | 0 | 13 | 5 | 2 |
 | `jose` | 6.2.12 | 0 | 10 | 2 | 0 |
 | `@nestjs/testing` | 12.2.0 | 0 | 8 | 0 | 0 |
@@ -60,7 +60,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `react` | 19.3.1 | 0 | 0 | 0 | 0 |
 | `react-dom` | 19.3.1 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 4.3.3 | 0 | 0 | 0 | 0 |
-| **Total** | | **0** | **2,483** | **1,246** | **8** |
+| **Total** | | **0** | **2,483** | **1,245** | **9** |
 
 <details>
 <summary>Results by rule (72 rules)</summary>
@@ -69,7 +69,7 @@ The following table lists the libraries in this project that have a rule pack.
 |---|---:|---:|---:|---:|
 | [`DRIZZLE-001`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/table.ts#L96-L106) | 0 | 23 | 0 | 0 |
 | [`DRIZZLE-003`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sqlite-core/table.ts#L189-L199) | 0 | 2 | 0 | 0 |
-| [`DRIZZLE-008`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L508-L513) | 0 | 0 | 1 | 0 |
+| [`DRIZZLE-008`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L508-L513) | 0 | 0 | 0 | 1 |
 | [`DRIZZLE-015`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/db.ts#L636-L641) | 0 | 0 | 1 | 0 |
 | [`EXPRESS-001`](https://github.com/expressjs/serve-static/blob/76312e12c2754c226a685201ff43d785455d0590/index.js#L38-L44) | 0 | 1 | 0 | 0 |
 | [`EXPRESS-002`](https://github.com/expressjs/express/blob/cf6722bf89a86905281d9160b6482e08166b5ef0/package.json#L82-L84) | 0 | 1 | 0 | 0 |
@@ -159,7 +159,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Soverius-AI/pi-kit.git

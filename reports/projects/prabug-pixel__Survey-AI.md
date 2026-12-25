@@ -6,8 +6,8 @@ The scan reported no problems. 5 of the 202 checks stayed open.
 |---|---|
 | Project | [prabug-pixel/Survey-AI](https://github.com/prabug-pixel/Survey-AI) |
 | Commit | [`cabb373`](https://github.com/prabug-pixel/Survey-AI/tree/cabb3737c88f186a58ecd8205d6ab68585310722) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 170 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -17,9 +17,9 @@ Code Assist made 202 checks. A check is one rule applied to one place in the cod
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
-| Passed | 176 | The code follows the rule |
+| Passed | 175 | The code follows the rule |
 | Open | 5 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 21 | The rule does not concern this place or the installed version |
+| Not applicable | 22 | The rule does not concern this place or the installed version |
 | **Total** | **202** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 5 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 4 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 1 | It is added in a way that the source does not show completely. |
 | **Total** | **5** | |
 
 <details>
@@ -41,7 +42,7 @@ The following table groups the open checks by the reason that Code Assist record
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
 | 1 | `EXPRESS-005` | [server/index.ts:13](https://github.com/prabug-pixel/Survey-AI/blob/cabb3737c88f186a58ecd8205d6ab68585310722/server/index.ts#L13) | Unresolved condition argument of express#default |
-| 2 | `REACT-DOM-003` | [src/components/Ticketing/TicketDateField.tsx:104](https://github.com/prabug-pixel/Survey-AI/blob/cabb3737c88f186a58ecd8205d6ab68585310722/src/components/Ticketing/TicketDateField.tsx#L104) | Unresolved argument of react-dom#createPortal |
+| 2 | `REACT-DOM-003` | [src/components/Ticketing/TicketDateField.tsx:104](https://github.com/prabug-pixel/Survey-AI/blob/cabb3737c88f186a58ecd8205d6ab68585310722/src/components/Ticketing/TicketDateField.tsx#L104) | A condition decides whether react-dom#createPortal runs |
 | 3 | `RTK-001` | [src/store/index.ts:59](https://github.com/prabug-pixel/Survey-AI/blob/cabb3737c88f186a58ecd8205d6ab68585310722/src/store/index.ts#L59) | Cannot verify @reduxjs/toolkit#configureStore reducer |
 | 4 | `RTK-009` | [src/store/chatSlice.ts:45](https://github.com/prabug-pixel/Survey-AI/blob/cabb3737c88f186a58ecd8205d6ab68585310722/src/store/chatSlice.ts#L45) | Cannot verify @reduxjs/toolkit#createSlice initialState |
 | 5 | `RTK-009` | [src/store/surveySlice.ts:39](https://github.com/prabug-pixel/Survey-AI/blob/cabb3737c88f186a58ecd8205d6ab68585310722/src/store/surveySlice.ts#L39) | Cannot verify @reduxjs/toolkit#createSlice initialState |
@@ -58,14 +59,14 @@ The following table lists the libraries in this project that have a rule pack.
 | `@reduxjs/toolkit` | 2.11.2 | 0 | 45 | 3 | 0 |
 | `@anthropic-ai/sdk` | 0.82.0 | 0 | 0 | 0 | 18 |
 | `express` | 5.2.1 | 0 | 12 | 1 | 1 |
-| `@vitejs/plugin-react` | 6.0.1 | 0 | 5 | 0 | 1 |
+| `@vitejs/plugin-react` | 6.0.1 | 0 | 4 | 0 | 2 |
 | `react-dom` | 19.2.4 | 0 | 3 | 1 | 0 |
 | `cors` | 2.8.6 | 0 | 1 | 0 | 1 |
 | `playwright` | 1.59.1 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 4.2.2 | 0 | 0 | 0 | 0 |
 | `vite` | 8.0.3 | 0 | 0 | 0 | 0 |
 | `vitest` | 4.1.4 | 0 | 0 | 0 | 0 |
-| **Total** | | **0** | **176** | **5** | **21** |
+| **Total** | | **0** | **175** | **5** | **22** |
 
 <details>
 <summary>Results by rule (33 rules)</summary>
@@ -102,7 +103,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`VITE-REACT-002`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L117-L119) | 0 | 1 | 0 | 0 |
 | [`VITE-REACT-003`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L500-L501) | 0 | 1 | 0 | 0 |
 | [`VITE-REACT-004`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L233-L234) | 0 | 1 | 0 | 0 |
-| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 1 | 0 | 0 |
+| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 0 | 0 | 1 |
 | [`VITE-REACT-006`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L353-L361) | 0 | 1 | 0 | 0 |
 | [`VITE-REACT-007`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L118-L146) | 0 | 0 | 0 | 1 |
 
@@ -123,7 +124,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/prabug-pixel/Survey-AI.git

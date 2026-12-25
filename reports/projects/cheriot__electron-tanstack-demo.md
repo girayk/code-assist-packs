@@ -1,13 +1,13 @@
 # cheriot/electron-tanstack-demo
 
-The scan reported 5 warnings. Nobody has reviewed the warnings yet.
+The scan reported no problems. 12 of the 213 checks stayed open.
 
 | | |
 |---|---|
 | Project | [cheriot/electron-tanstack-demo](https://github.com/cheriot/electron-tanstack-demo) |
 | Commit | [`1925b43`](https://github.com/cheriot/electron-tanstack-demo/tree/1925b43a23bdabcec5814c9494b12c4b393c272c) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 128 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -16,41 +16,15 @@ Code Assist made 213 checks. A check is one rule applied to one place in the cod
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 5 | Code Assist found that the code breaks the rule |
+| Failed | 0 | Code Assist found that the code breaks the rule |
 | Passed | 177 | The code follows the rule |
 | Open | 12 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 19 | The rule does not concern this place or the installed version |
+| Not applicable | 24 | The rule does not concern this place or the installed version |
 | **Total** | **213** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
 Every check is listed in [cheriot__electron-tanstack-demo.csv](cheriot__electron-tanstack-demo.csv).
-
-## Findings
-
-### 1. Warning: `TQ-FORM-014`, 5 places
-
-| | |
-|---|---|
-| Rule | `TQ-FORM-014` ([source](https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/docs/framework/react/guides/reactivity.md#L31-L31)) |
-| Severity | Warning |
-| Library | `@tanstack/react-form` 1.27.7 |
-| Review | Not reviewed |
-
-**Problem.** useStore is a deprecated alias re-exported from @tanstack/react-store; the React guide tells you to replace it with useSelector.
-
-**Fix.** Import useSelector instead: useSelector(form.store, selector) or useSelector(field.store, selector).
-
-<details>
-<summary>All 5 places</summary>
-
-- [web-ui/src/components/demo.FormComponents.tsx:53](https://github.com/cheriot/electron-tanstack-demo/blob/1925b43a23bdabcec5814c9494b12c4b393c272c/web-ui/src/components/demo.FormComponents.tsx#L53)
-- [web-ui/src/components/demo.FormComponents.tsx:79](https://github.com/cheriot/electron-tanstack-demo/blob/1925b43a23bdabcec5814c9494b12c4b393c272c/web-ui/src/components/demo.FormComponents.tsx#L79)
-- [web-ui/src/components/demo.FormComponents.tsx:108](https://github.com/cheriot/electron-tanstack-demo/blob/1925b43a23bdabcec5814c9494b12c4b393c272c/web-ui/src/components/demo.FormComponents.tsx#L108)
-- [web-ui/src/components/demo.FormComponents.tsx:138](https://github.com/cheriot/electron-tanstack-demo/blob/1925b43a23bdabcec5814c9494b12c4b393c272c/web-ui/src/components/demo.FormComponents.tsx#L138)
-- [web-ui/src/components/demo.FormComponents.tsx:158](https://github.com/cheriot/electron-tanstack-demo/blob/1925b43a23bdabcec5814c9494b12c4b393c272c/web-ui/src/components/demo.FormComponents.tsx#L158)
-
-</details>
 
 ## Open checks
 
@@ -91,7 +65,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `@tanstack/react-query` | 5.90.16 | 0 | 22 | 9 | 0 |
 | `@tanstack/react-router` | 1.147.3 | 0 | 23 | 1 | 0 |
 | `zod` | 4.3.4 | 0 | 20 | 0 | 0 |
-| `@tanstack/react-form` | 1.27.7 | 5 | 2 | 1 | 0 |
+| `@tanstack/react-form` | 1.27.7 | 0 | 2 | 1 | 5 |
 | `@vitejs/plugin-react` | 5.1.2 | 0 | 0 | 0 | 6 |
 | `ai` | 6.0.27 | 0 | 0 | 0 | 6 |
 | `drizzle-orm` | 0.45.1 | 0 | 6 | 0 | 0 |
@@ -102,7 +76,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `react-dom` | 19.2.3 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 4.1.18 | 0 | 0 | 0 | 0 |
 | `vite` | 7.3.0 | 0 | 0 | 0 | 0 |
-| **Total** | | **5** | **177** | **12** | **19** |
+| **Total** | | **0** | **177** | **12** | **24** |
 
 <details>
 <summary>Results by rule (46 rules)</summary>
@@ -125,7 +99,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`TQ-FORM-005`](https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/packages/react-form/src/createFormHook.tsx#L293-L301) | 0 | 1 | 0 | 0 |
 | [`TQ-FORM-006`](https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/packages/react-form/src/createFormHook.tsx#L136-L144) | 0 | 0 | 1 | 0 |
 | [`TQ-FORM-013`](https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/packages/react-form/src/createFormHook.tsx#L293-L301) | 0 | 1 | 0 | 0 |
-| [`TQ-FORM-014`](https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/docs/framework/react/guides/reactivity.md#L31-L31) | 5 | 0 | 0 | 0 |
+| [`TQ-FORM-014`](https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/docs/framework/react/guides/reactivity.md#L31-L31) | 0 | 0 | 0 | 5 |
 | [`TQ-QUERY-001`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/migrating-to-v5.md#L10-L22) | 0 | 4 | 1 | 0 |
 | [`TQ-QUERY-002`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/reference/functions/QueryClientProvider.md#L23-L36) | 0 | 0 | 1 | 0 |
 | [`TQ-QUERY-006`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/query-keys.md#L6-L13) | 0 | 2 | 1 | 0 |
@@ -173,7 +147,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/cheriot/electron-tanstack-demo.git

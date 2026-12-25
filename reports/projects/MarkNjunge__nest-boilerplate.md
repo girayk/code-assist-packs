@@ -1,13 +1,13 @@
 # MarkNjunge/nest-boilerplate
 
-The scan reported 1 warning. Nobody has reviewed the warning yet.
+The scan reported 1 warning. The review confirmed it.
 
 | | |
 |---|---|
 | Project | [MarkNjunge/nest-boilerplate](https://github.com/MarkNjunge/nest-boilerplate), "A starter template for NestJS with support for database, swagger, config, logging, validation, exception handling, docker, testing and CI." |
 | Commit | [`2afe8dc`](https://github.com/MarkNjunge/nest-boilerplate/tree/2afe8dca21cb8041adf4ebc55f4ac3c69a28c2bb) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 130 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -35,7 +35,7 @@ Every check is listed in [MarkNjunge__nest-boilerplate.csv](MarkNjunge__nest-boi
 | Rule | `RXJS-011` ([source](https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/docs_app/content/guide/importing.md#L11-L30)) |
 | Severity | Warning |
 | Library | `rxjs` 7.8.2 |
-| Review | Not reviewed |
+| Review | Confirmed by a script |
 
 **Problem.** Since RxJS 7.2 the documented import site for pipeable operators is 'rxjs'; importing from 'rxjs/operators' is deprecated for almost all operators (only a few old operators such as merge/concat/zip/race/combineLatest/onErrorResumeNext/partition remain there) and the path is announced for removal in a future major. The module is still exported in 7.8.2, so the rule is advisory.
 
@@ -54,7 +54,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 22 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 16 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 6 | It is added in a way that the source does not show completely. |
 | **Total** | **22** | |
 
 <details>
@@ -66,12 +67,12 @@ The following table groups the open checks by the reason that Code Assist record
 | 2 | `NEST-REFLECTOR-001` | [src/guards/auth.guard.ts:29](https://github.com/MarkNjunge/nest-boilerplate/blob/2afe8dca21cb8041adf4ebc55f4ac3c69a28c2bb/src/guards/auth.guard.ts#L29) | Unresolved argument of @nestjs/core#Reflector |
 | 3 | `NEST-REFLECTOR-002` | [src/interceptors/global.interceptor.ts:33](https://github.com/MarkNjunge/nest-boilerplate/blob/2afe8dca21cb8041adf4ebc55f4ac3c69a28c2bb/src/interceptors/global.interceptor.ts#L33) | Unresolved argument of @nestjs/core#Reflector |
 | 4 | `NEST-TYPEORM-002` | [src/modules/user/user.service.ts:10](https://github.com/MarkNjunge/nest-boilerplate/blob/2afe8dca21cb8041adf4ebc55f4ac3c69a28c2bb/src/modules/user/user.service.ts#L10) | Unresolved argument of @nestjs/typeorm#InjectRepository |
-| 5 | `SUPERTEST-001` | [e2e-test/spec/pagination.e2e-spec.ts:62](https://github.com/MarkNjunge/nest-boilerplate/blob/2afe8dca21cb8041adf4ebc55f4ac3c69a28c2bb/e2e-test/spec/pagination.e2e-spec.ts#L62) | Unresolved argument of supertest#default |
-| 6 | `SUPERTEST-001` | [e2e-test/spec/pagination.e2e-spec.ts:91](https://github.com/MarkNjunge/nest-boilerplate/blob/2afe8dca21cb8041adf4ebc55f4ac3c69a28c2bb/e2e-test/spec/pagination.e2e-spec.ts#L91) | Unresolved argument of supertest#default |
-| 7 | `SUPERTEST-001` | [e2e-test/spec/pagination.e2e-spec.ts:96](https://github.com/MarkNjunge/nest-boilerplate/blob/2afe8dca21cb8041adf4ebc55f4ac3c69a28c2bb/e2e-test/spec/pagination.e2e-spec.ts#L96) | Unresolved argument of supertest#default |
-| 8 | `SUPERTEST-007` | [e2e-test/spec/pagination.e2e-spec.ts:62](https://github.com/MarkNjunge/nest-boilerplate/blob/2afe8dca21cb8041adf4ebc55f4ac3c69a28c2bb/e2e-test/spec/pagination.e2e-spec.ts#L62) | Unresolved argument of supertest#default |
-| 9 | `SUPERTEST-007` | [e2e-test/spec/pagination.e2e-spec.ts:91](https://github.com/MarkNjunge/nest-boilerplate/blob/2afe8dca21cb8041adf4ebc55f4ac3c69a28c2bb/e2e-test/spec/pagination.e2e-spec.ts#L91) | Unresolved argument of supertest#default |
-| 10 | `SUPERTEST-007` | [e2e-test/spec/pagination.e2e-spec.ts:96](https://github.com/MarkNjunge/nest-boilerplate/blob/2afe8dca21cb8041adf4ebc55f4ac3c69a28c2bb/e2e-test/spec/pagination.e2e-spec.ts#L96) | Unresolved argument of supertest#default |
+| 5 | `SUPERTEST-001` | [e2e-test/spec/pagination.e2e-spec.ts:62](https://github.com/MarkNjunge/nest-boilerplate/blob/2afe8dca21cb8041adf4ebc55f4ac3c69a28c2bb/e2e-test/spec/pagination.e2e-spec.ts#L62) | A condition decides whether supertest#default runs |
+| 6 | `SUPERTEST-001` | [e2e-test/spec/pagination.e2e-spec.ts:91](https://github.com/MarkNjunge/nest-boilerplate/blob/2afe8dca21cb8041adf4ebc55f4ac3c69a28c2bb/e2e-test/spec/pagination.e2e-spec.ts#L91) | A condition decides whether supertest#default runs |
+| 7 | `SUPERTEST-001` | [e2e-test/spec/pagination.e2e-spec.ts:96](https://github.com/MarkNjunge/nest-boilerplate/blob/2afe8dca21cb8041adf4ebc55f4ac3c69a28c2bb/e2e-test/spec/pagination.e2e-spec.ts#L96) | A condition decides whether supertest#default runs |
+| 8 | `SUPERTEST-007` | [e2e-test/spec/pagination.e2e-spec.ts:62](https://github.com/MarkNjunge/nest-boilerplate/blob/2afe8dca21cb8041adf4ebc55f4ac3c69a28c2bb/e2e-test/spec/pagination.e2e-spec.ts#L62) | A condition decides whether supertest#default runs |
+| 9 | `SUPERTEST-007` | [e2e-test/spec/pagination.e2e-spec.ts:91](https://github.com/MarkNjunge/nest-boilerplate/blob/2afe8dca21cb8041adf4ebc55f4ac3c69a28c2bb/e2e-test/spec/pagination.e2e-spec.ts#L91) | A condition decides whether supertest#default runs |
+| 10 | `SUPERTEST-007` | [e2e-test/spec/pagination.e2e-spec.ts:96](https://github.com/MarkNjunge/nest-boilerplate/blob/2afe8dca21cb8041adf4ebc55f4ac3c69a28c2bb/e2e-test/spec/pagination.e2e-spec.ts#L96) | A condition decides whether supertest#default runs |
 | 11 | `TYPEORM-007` | [src/lib/crud/service/base.service.ts:116](https://github.com/MarkNjunge/nest-boilerplate/blob/2afe8dca21cb8041adf4ebc55f4ac3c69a28c2bb/src/lib/crud/service/base.service.ts#L116) | Cannot verify typeorm#Repository where |
 | 12 | `TYPEORM-007` | [src/lib/crud/service/base.service.ts:127](https://github.com/MarkNjunge/nest-boilerplate/blob/2afe8dca21cb8041adf4ebc55f4ac3c69a28c2bb/src/lib/crud/service/base.service.ts#L127) | Cannot verify typeorm#Repository where |
 | 13 | `TYPEORM-007` | [src/lib/crud/service/base.service.ts:260](https://github.com/MarkNjunge/nest-boilerplate/blob/2afe8dca21cb8041adf4ebc55f4ac3c69a28c2bb/src/lib/crud/service/base.service.ts#L260) | Cannot verify typeorm#Repository where |
@@ -154,7 +155,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/MarkNjunge/nest-boilerplate.git

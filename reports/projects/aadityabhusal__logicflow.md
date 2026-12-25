@@ -6,8 +6,8 @@ The scan reported no problems. 6 of the 665 checks stayed open.
 |---|---|
 | Project | [aadityabhusal/logicflow](https://github.com/aadityabhusal/logicflow), "A live, block-based visual programming environment built around data transformation through chained operations" |
 | Commit | [`0fe942f`](https://github.com/aadityabhusal/logicflow/tree/0fe942fc03c2d97225e16c9b675bb0eaf1341d9c) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 145 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 6 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 5 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 1 | It is added in a way that the source does not show completely. |
 | **Total** | **6** | |
 
 <details>
@@ -41,7 +42,7 @@ The following table groups the open checks by the reason that Code Assist record
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
 | 1 | `DATEFNS-008` | [src/lib/checkpoints.ts:18](https://github.com/aadityabhusal/logicflow/blob/0fe942fc03c2d97225e16c9b675bb0eaf1341d9c/src/lib/checkpoints.ts#L18) | Unresolved argument of date-fns#format |
-| 2 | `DATEFNS-015` | [src/pages/Dashboard.tsx:272](https://github.com/aadityabhusal/logicflow/blob/0fe942fc03c2d97225e16c9b675bb0eaf1341d9c/src/pages/Dashboard.tsx#L272) | Unresolved argument of date-fns#formatDistanceToNow |
+| 2 | `DATEFNS-015` | [src/pages/Dashboard.tsx:272](https://github.com/aadityabhusal/logicflow/blob/0fe942fc03c2d97225e16c9b675bb0eaf1341d9c/src/pages/Dashboard.tsx#L272) | A condition decides whether date-fns#formatDistanceToNow runs |
 | 3 | `DATEFNS-015` | [src/ui/ProjectCheckpoints.tsx:99](https://github.com/aadityabhusal/logicflow/blob/0fe942fc03c2d97225e16c9b675bb0eaf1341d9c/src/ui/ProjectCheckpoints.tsx#L99) | Unresolved argument of date-fns#formatDistanceToNow |
 | 4 | `SUPABASE-002` | [src/lib/operations/supabase.ts:237](https://github.com/aadityabhusal/logicflow/blob/0fe942fc03c2d97225e16c9b675bb0eaf1341d9c/src/lib/operations/supabase.ts#L237) | Unresolved argument of @supabase/supabase-js#createClient |
 | 5 | `SUPABASE-003` | [src/lib/operations/supabase.ts:237](https://github.com/aadityabhusal/logicflow/blob/0fe942fc03c2d97225e16c9b675bb0eaf1341d9c/src/lib/operations/supabase.ts#L237) | Unresolved argument of @supabase/supabase-js#createClient |
@@ -146,7 +147,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/aadityabhusal/logicflow.git

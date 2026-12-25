@@ -1,13 +1,13 @@
 # Codeinwp/woocommerce-product-addon
 
-The scan reported 1 warning. Nobody has reviewed the warning yet.
+The scan reported no problems. 1 of the 4 checks stayed open.
 
 | | |
 |---|---|
 | Project | [Codeinwp/woocommerce-product-addon](https://github.com/Codeinwp/woocommerce-product-addon), "PPOM for WooCommerce" |
 | Commit | [`a8ed7d0`](https://github.com/Codeinwp/woocommerce-product-addon/tree/a8ed7d08a5e4dc3c3bbfd8eb2323e348a027f22a) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 257 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -16,37 +16,15 @@ Code Assist made 4 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 1 | Code Assist found that the code breaks the rule |
+| Failed | 0 | Code Assist found that the code breaks the rule |
 | Passed | 2 | The code follows the rule |
 | Open | 1 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 0 | The rule does not concern this place or the installed version |
+| Not applicable | 1 | The rule does not concern this place or the installed version |
 | **Total** | **4** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
 Every check is listed in [Codeinwp__woocommerce-product-addon.csv](Codeinwp__woocommerce-product-addon.csv).
-
-## Findings
-
-### 1. Warning: `TQ-FORM-014`, 1 place
-
-| | |
-|---|---|
-| Rule | `TQ-FORM-014` ([source](https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/docs/framework/react/guides/reactivity.md#L31-L31)) |
-| Severity | Warning |
-| Library | `@tanstack/react-form` 1.32.0 |
-| Review | Not reviewed |
-
-**Problem.** useStore is a deprecated alias re-exported from @tanstack/react-store; the React guide tells you to replace it with useSelector.
-
-**Fix.** Import useSelector instead: useSelector(form.store, selector) or useSelector(field.store, selector).
-
-<details>
-<summary>The place</summary>
-
-- [packages/admin/field-modal/src/hooks/useFieldRowFormAdapter.ts:76](https://github.com/Codeinwp/woocommerce-product-addon/blob/a8ed7d08a5e4dc3c3bbfd8eb2323e348a027f22a/packages/admin/field-modal/src/hooks/useFieldRowFormAdapter.ts#L76)
-
-</details>
 
 ## Open checks
 
@@ -72,8 +50,8 @@ The following table lists the libraries in this project that have a rule pack.
 
 | Library | Installed | Failed | Passed | Open | Not applicable |
 |---|---|---:|---:|---:|---:|
-| `@tanstack/react-form` | 1.32.0 | 1 | 2 | 1 | 0 |
-| **Total** | | **1** | **2** | **1** | **0** |
+| `@tanstack/react-form` | 1.32.0 | 0 | 2 | 1 | 1 |
+| **Total** | | **0** | **2** | **1** | **1** |
 
 <details>
 <summary>Results by rule (4 rules)</summary>
@@ -83,7 +61,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`TQ-FORM-005`](https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/packages/react-form/src/createFormHook.tsx#L293-L301) | 0 | 1 | 0 | 0 |
 | [`TQ-FORM-006`](https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/packages/react-form/src/createFormHook.tsx#L136-L144) | 0 | 0 | 1 | 0 |
 | [`TQ-FORM-013`](https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/packages/react-form/src/createFormHook.tsx#L293-L301) | 0 | 1 | 0 | 0 |
-| [`TQ-FORM-014`](https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/docs/framework/react/guides/reactivity.md#L31-L31) | 1 | 0 | 0 | 0 |
+| [`TQ-FORM-014`](https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/docs/framework/react/guides/reactivity.md#L31-L31) | 0 | 0 | 0 | 1 |
 
 </details>
 
@@ -101,7 +79,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Codeinwp/woocommerce-product-addon.git

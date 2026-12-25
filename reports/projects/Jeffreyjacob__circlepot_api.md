@@ -1,13 +1,13 @@
 # Jeffreyjacob/circlepot_api
 
-The scan reported 2 warnings. Nobody has reviewed the warnings yet.
+The scan reported no problems. 130 of the 614 checks stayed open.
 
 | | |
 |---|---|
 | Project | [Jeffreyjacob/circlepot_api](https://github.com/Jeffreyjacob/circlepot_api) |
 | Commit | [`b74d7f4`](https://github.com/Jeffreyjacob/circlepot_api/tree/b74d7f4e418e305e9d01d6e7a0b5b08d0b4c076e) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 109 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -16,8 +16,8 @@ Code Assist made 614 checks. A check is one rule applied to one place in the cod
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 2 | Code Assist found that the code breaks the rule |
-| Passed | 458 | The code follows the rule |
+| Failed | 0 | Code Assist found that the code breaks the rule |
+| Passed | 460 | The code follows the rule |
 | Open | 130 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 24 | The rule does not concern this place or the installed version |
 | **Total** | **614** | |
@@ -25,29 +25,6 @@ Code Assist made 614 checks. A check is one rule applied to one place in the cod
 An open check is not a pass. There may or may not be a problem at that place.
 
 Every check is listed in [Jeffreyjacob__circlepot_api.csv](Jeffreyjacob__circlepot_api.csv). Some rows look the same, because a rule can make several checks on one line, for example one per argument.
-
-## Findings
-
-### 1. Warning: `NEST-QUEUE-004`, 2 places
-
-| | |
-|---|---|
-| Rule | `NEST-QUEUE-004` ([source](https://github.com/nestjs/bull/blob/e1161aa41c204d583d8d4869a6234efc942464c8/packages/bullmq/lib/bull.module.ts#L194-L209)) |
-| Severity | Warning |
-| Library | `@nestjs/bullmq` 12.0.1 |
-| Review | Not reviewed |
-
-**Problem.** "webhooks" (context: default) is not registered via BullModule.registerQueue in CyclesModule.
-
-**Fix.** Register the queue with BullModule.registerQueue in the owning module, or import a module that exports the queue provider.
-
-<details>
-<summary>All 2 places</summary>
-
-- [src/modules/cycles/cycle-engine.service.ts:34](https://github.com/Jeffreyjacob/circlepot_api/blob/b74d7f4e418e305e9d01d6e7a0b5b08d0b4c076e/src/modules/cycles/cycle-engine.service.ts#L34)
-- [src/modules/webhooks/sweeper/sweeper.scheduler.ts:10](https://github.com/Jeffreyjacob/circlepot_api/blob/b74d7f4e418e305e9d01d6e7a0b5b08d0b4c076e/src/modules/webhooks/sweeper/sweeper.scheduler.ts#L10)
-
-</details>
 
 ## Open checks
 
@@ -207,7 +184,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `@nestjs/core` | 12.3.2 | 0 | 403 | 85 | 0 |
 | `bullmq` | 6.7.2 | 0 | 1 | 30 | 0 |
 | `@nestjs/throttler` | 6.7.1 | 0 | 21 | 0 | 0 |
-| `@nestjs/bullmq` | 12.0.1 | 2 | 9 | 5 | 0 |
+| `@nestjs/bullmq` | 12.0.1 | 0 | 11 | 5 | 0 |
 | `helmet` | 8.3.0 | 0 | 0 | 0 | 15 |
 | `ioredis` | 6.0.0 | 0 | 1 | 6 | 2 |
 | `nodemailer` | 10.4.0 | 0 | 4 | 1 | 3 |
@@ -221,7 +198,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `cookie-parser` | 1.4.7 | 0 | 1 | 0 | 0 |
 | `pg` | 8.23.1 | 0 | 1 | 0 | 0 |
 | `rxjs` | 7.8.2 | 0 | 0 | 0 | 0 |
-| **Total** | | **2** | **458** | **130** | **24** |
+| **Total** | | **0** | **460** | **130** | **24** |
 
 <details>
 <summary>Results by rule (95 rules)</summary>
@@ -297,7 +274,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`NEST-PIPE-002`](https://github.com/nestjs/nest/blob/v12.7.2/packages/core/application-config.ts#L69-L78) | 0 | 0 | 1 | 0 |
 | [`NEST-PRV-001`](https://github.com/nestjs/nest/blob/v12.7.2/packages/core/injector/module.ts#L310-L351) | 0 | 1 | 1 | 0 |
 | [`NEST-QUEUE-001`](https://github.com/nestjs/bull/blob/e1161aa41c204d583d8d4869a6234efc942464c8/packages/bullmq/lib/bull.explorer.ts#L112-L113) | 0 | 0 | 5 | 0 |
-| [`NEST-QUEUE-004`](https://github.com/nestjs/bull/blob/e1161aa41c204d583d8d4869a6234efc942464c8/packages/bullmq/lib/bull.module.ts#L194-L209) | 2 | 4 | 0 | 0 |
+| [`NEST-QUEUE-004`](https://github.com/nestjs/bull/blob/e1161aa41c204d583d8d4869a6234efc942464c8/packages/bullmq/lib/bull.module.ts#L194-L209) | 0 | 6 | 0 | 0 |
 | [`NEST-QUEUE-005`](https://github.com/nestjs/bull/blob/e1161aa41c204d583d8d4869a6234efc942464c8/packages/bullmq/lib/bull.providers.ts#L141-L164) | 0 | 4 | 0 | 0 |
 | [`NEST-QUEUE-006`](https://github.com/nestjs/bull/blob/e1161aa41c204d583d8d4869a6234efc942464c8/packages/bullmq/lib/bull.module.ts#L114-L141) | 0 | 1 | 0 | 0 |
 | [`NEST-TEST-001`](https://github.com/nestjs/nest/blob/v12.7.2/packages/core/injector/abstract-instance-resolver.ts#L26-L33) | 0 | 0 | 2 | 0 |
@@ -341,7 +318,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Jeffreyjacob/circlepot_api.git

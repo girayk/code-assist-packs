@@ -35,7 +35,7 @@ helmet,HELMET-017,Not applicable,src/main.ts,34,
 @nestjs/jwt,NEST-JWT-005,Passed,src/auth/auth.module.ts,20,
 @nestjs/core,NEST-NODE-001,Passed,package.json,1,
 @nestjs/swagger,NEST-OAS-003,Passed,package.json,1,
-@nestjs/swagger,NEST-OAS-006,Open,src/main.ts,65,Cannot verify @nestjs/swagger#SwaggerModule.setup patchDocumentOnRequest
+@nestjs/swagger,NEST-OAS-006,Open,src/main.ts,65,A condition decides whether @nestjs/swagger#SwaggerModule.setup runs
 @nestjs/passport,NEST-PASSPORT-001,Open,src/auth/strategy/jwt.strategy.ts,14,Unresolved argument of @nestjs/passport#PassportStrategy
 @nestjs/core,NEST-PIPE-002,Open,src/main.ts,46,Unproven argument context
 @nestjs/core,NEST-REFLECTOR-001,Open,src/auth/strategy/roles.guard.ts,11,Unresolved argument of @nestjs/core#Reflector
@@ -83,7 +83,7 @@ pg,PG-003,Passed,package.json,1,
 pino,PINO-001,Passed,src/logger/pino.ts,40,
 pino,PINO-002,Not applicable,src/logger/pino.ts,40,
 pino,PINO-003,Open,src/logger/pino.ts,40,Cannot verify pino#default transport
-pino,PINO-006,Open,src/logger/pino.ts,22,Cannot verify pino#default.transport targets
+pino,PINO-006,Open,src/logger/pino.ts,22,A condition decides whether pino#default.transport runs
 pino,PINO-007,Not applicable,src/logger/pino.ts,40,
 pino,PINO-009,Not applicable,src/logger/pino.ts,40,
 pino,PINO-010,Passed,src/logger/pino.ts,40,

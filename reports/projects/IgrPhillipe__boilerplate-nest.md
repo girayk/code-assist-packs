@@ -6,8 +6,8 @@ The scan reported no problems. 39 of the 225 checks stayed open.
 |---|---|
 | Project | [IgrPhillipe/boilerplate-nest](https://github.com/IgrPhillipe/boilerplate-nest) |
 | Commit | [`4540e1e`](https://github.com/IgrPhillipe/boilerplate-nest/tree/4540e1e485aad18682401dbbfb3d5b4525ea0479) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 92 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,8 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A module or registration cannot be read | 15 | It is added in a way that the source does not show completely. |
-| A value cannot be read with certainty | 14 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 16 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 13 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | An export or result cannot be read | 10 | Another function builds it. |
 | **Total** | **39** | |
 
@@ -77,7 +77,7 @@ The following table groups the open checks by the reason that Code Assist record
 | 33 | `NEST-MOD-005` | [src/modules/auth/auth.module.ts:21](https://github.com/IgrPhillipe/boilerplate-nest/blob/4540e1e485aad18682401dbbfb3d5b4525ea0479/src/modules/auth/auth.module.ts#L21) | Unresolved collection entry |
 | 34 | `NEST-MOD-008` | [src/modules/auth/auth.module.ts:44](https://github.com/IgrPhillipe/boilerplate-nest/blob/4540e1e485aad18682401dbbfb3d5b4525ea0479/src/modules/auth/auth.module.ts#L44) | Unresolved collection entry |
 | 35 | `NEST-MOD-009` | [src/modules/auth/auth.module.ts:44](https://github.com/IgrPhillipe/boilerplate-nest/blob/4540e1e485aad18682401dbbfb3d5b4525ea0479/src/modules/auth/auth.module.ts#L44) | Unresolved local export token |
-| 36 | `NEST-OAS-006` | [src/app.setup.ts:64](https://github.com/IgrPhillipe/boilerplate-nest/blob/4540e1e485aad18682401dbbfb3d5b4525ea0479/src/app.setup.ts#L64) | Cannot verify @nestjs/swagger#SwaggerModule.setup patchDocumentOnRequest |
+| 36 | `NEST-OAS-006` | [src/app.setup.ts:64](https://github.com/IgrPhillipe/boilerplate-nest/blob/4540e1e485aad18682401dbbfb3d5b4525ea0479/src/app.setup.ts#L64) | A condition decides whether @nestjs/swagger#SwaggerModule.setup runs |
 | 37 | `NEST-PASSPORT-001` | [src/modules/auth/strategies/jwt-access.strategy.ts:17](https://github.com/IgrPhillipe/boilerplate-nest/blob/4540e1e485aad18682401dbbfb3d5b4525ea0479/src/modules/auth/strategies/jwt-access.strategy.ts#L17) | Unresolved argument of @nestjs/passport#PassportStrategy |
 | 38 | `NEST-PASSPORT-001` | [src/modules/auth/strategies/jwt-refresh.strategy.ts:18](https://github.com/IgrPhillipe/boilerplate-nest/blob/4540e1e485aad18682401dbbfb3d5b4525ea0479/src/modules/auth/strategies/jwt-refresh.strategy.ts#L18) | Unresolved argument of @nestjs/passport#PassportStrategy |
 | 39 | `PRISMA-011` | [src/infra/prisma/seed.ts:15](https://github.com/IgrPhillipe/boilerplate-nest/blob/4540e1e485aad18682401dbbfb3d5b4525ea0479/src/infra/prisma/seed.ts#L15) | Unresolved argument of @prisma/client#PrismaClient |
@@ -201,7 +201,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/IgrPhillipe/boilerplate-nest.git

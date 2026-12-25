@@ -6,8 +6,8 @@ The scan reported no problems. 12 of the 74 checks stayed open.
 |---|---|
 | Project | [julianmaggio/personal-website](https://github.com/julianmaggio/personal-website) |
 | Commit | [`8546b05`](https://github.com/julianmaggio/personal-website/tree/8546b051cab3b77e82e9ead80785af16a87fcc17) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 61 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -17,9 +17,9 @@ Code Assist made 74 checks. A check is one rule applied to one place in the code
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
-| Passed | 46 | The code follows the rule |
+| Passed | 44 | The code follows the rule |
 | Open | 12 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 16 | The rule does not concern this place or the installed version |
+| Not applicable | 18 | The rule does not concern this place or the installed version |
 | **Total** | **74** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 12 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 6 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 6 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | **Total** | **12** | |
 
 <details>
@@ -40,14 +41,14 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `REACT-001` | [core/client/router-core.ts:163](https://github.com/julianmaggio/personal-website/blob/8546b051cab3b77e82e9ead80785af16a87fcc17/core/client/router-core.ts#L163) | Unresolved argument of react#createElement |
-| 2 | `REACT-001` | [core/client/router-core.ts:164](https://github.com/julianmaggio/personal-website/blob/8546b051cab3b77e82e9ead80785af16a87fcc17/core/client/router-core.ts#L164) | Unresolved argument of react#createElement |
-| 3 | `REACT-001` | [src/app/notes/\_notes.ts:126](https://github.com/julianmaggio/personal-website/blob/8546b051cab3b77e82e9ead80785af16a87fcc17/src/app/notes/_notes.ts#L126) | Unresolved argument of react#createElement |
-| 4 | `REACT-001` | [src/app/notes/\_notes.ts:129](https://github.com/julianmaggio/personal-website/blob/8546b051cab3b77e82e9ead80785af16a87fcc17/src/app/notes/_notes.ts#L129) | Unresolved argument of react#createElement |
+| 1 | `REACT-001` | [core/client/router-core.ts:163](https://github.com/julianmaggio/personal-website/blob/8546b051cab3b77e82e9ead80785af16a87fcc17/core/client/router-core.ts#L163) | A condition decides whether react#createElement runs |
+| 2 | `REACT-001` | [core/client/router-core.ts:164](https://github.com/julianmaggio/personal-website/blob/8546b051cab3b77e82e9ead80785af16a87fcc17/core/client/router-core.ts#L164) | A condition decides whether react#createElement runs |
+| 3 | `REACT-001` | [src/app/notes/\_notes.ts:126](https://github.com/julianmaggio/personal-website/blob/8546b051cab3b77e82e9ead80785af16a87fcc17/src/app/notes/_notes.ts#L126) | A condition decides whether react#createElement runs |
+| 4 | `REACT-001` | [src/app/notes/\_notes.ts:129](https://github.com/julianmaggio/personal-website/blob/8546b051cab3b77e82e9ead80785af16a87fcc17/src/app/notes/_notes.ts#L129) | A condition decides whether react#createElement runs |
 | 5 | `REACT-013` | [core/client/snag.ts:489](https://github.com/julianmaggio/personal-website/blob/8546b051cab3b77e82e9ead80785af16a87fcc17/core/client/snag.ts#L489) | Unresolved argument of react#useSyncExternalStore |
 | 6 | `REACT-014` | [core/client/snag.ts:489](https://github.com/julianmaggio/personal-website/blob/8546b051cab3b77e82e9ead80785af16a87fcc17/core/client/snag.ts#L489) | Unresolved argument of react#useSyncExternalStore |
-| 7 | `REACT-DOM-001` | [core/client/entry.tsx:53](https://github.com/julianmaggio/personal-website/blob/8546b051cab3b77e82e9ead80785af16a87fcc17/core/client/entry.tsx#L53) | Unresolved argument of react-dom/client#createRoot |
-| 8 | `REACT-DOM-002` | [core/client/entry.tsx:51](https://github.com/julianmaggio/personal-website/blob/8546b051cab3b77e82e9ead80785af16a87fcc17/core/client/entry.tsx#L51) | Unresolved argument of react-dom/client#hydrateRoot |
+| 7 | `REACT-DOM-001` | [core/client/entry.tsx:53](https://github.com/julianmaggio/personal-website/blob/8546b051cab3b77e82e9ead80785af16a87fcc17/core/client/entry.tsx#L53) | A condition decides whether react-dom/client#createRoot runs |
+| 8 | `REACT-DOM-002` | [core/client/entry.tsx:51](https://github.com/julianmaggio/personal-website/blob/8546b051cab3b77e82e9ead80785af16a87fcc17/core/client/entry.tsx#L51) | A condition decides whether react-dom/client#hydrateRoot runs |
 | 9 | `REACT-ROUTER-005` | [core/client/router.ts:40](https://github.com/julianmaggio/personal-website/blob/8546b051cab3b77e82e9ead80785af16a87fcc17/core/client/router.ts#L40) | Unresolved argument of react-router#createBrowserRouter |
 | 10 | `REACT-ROUTER-006` | [core/client/entry-server.ts:63](https://github.com/julianmaggio/personal-website/blob/8546b051cab3b77e82e9ead80785af16a87fcc17/core/client/entry-server.ts#L63) | Unresolved argument of react-router#createStaticHandler |
 | 11 | `REACT-ROUTER-007` | [core/client/entry-server.ts:71](https://github.com/julianmaggio/personal-website/blob/8546b051cab3b77e82e9ead80785af16a87fcc17/core/client/entry-server.ts#L71) | Unresolved argument of react-router#createStaticRouter |
@@ -63,11 +64,11 @@ The following table lists the libraries in this project that have a rule pack.
 |---|---|---:|---:|---:|---:|
 | `react` | 19.2.8 | 0 | 34 | 6 | 0 |
 | `elysia` | 1.4.29 | 0 | 0 | 0 | 14 |
-| `@vitejs/plugin-react` | 6.0.5 | 0 | 10 | 0 | 2 |
+| `@vitejs/plugin-react` | 6.0.5 | 0 | 8 | 0 | 4 |
 | `react-router` | 8.5.3 | 0 | 2 | 4 | 0 |
 | `react-dom` | 19.2.8 | 0 | 0 | 2 | 0 |
 | `vite` | 8.2.1 | 0 | 0 | 0 | 0 |
-| **Total** | | **0** | **46** | **12** | **16** |
+| **Total** | | **0** | **44** | **12** | **18** |
 
 <details>
 <summary>Results by rule (21 rules)</summary>
@@ -92,7 +93,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`VITE-REACT-002`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L117-L119) | 0 | 2 | 0 | 0 |
 | [`VITE-REACT-003`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L500-L501) | 0 | 2 | 0 | 0 |
 | [`VITE-REACT-004`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L233-L234) | 0 | 2 | 0 | 0 |
-| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 2 | 0 | 0 |
+| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 0 | 0 | 2 |
 | [`VITE-REACT-006`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L353-L361) | 0 | 2 | 0 | 0 |
 | [`VITE-REACT-007`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L118-L146) | 0 | 0 | 0 | 2 |
 
@@ -112,7 +113,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/julianmaggio/personal-website.git

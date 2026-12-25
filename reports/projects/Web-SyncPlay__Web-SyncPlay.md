@@ -6,8 +6,8 @@ The scan reported no problems. 117 of the 3,382 checks stayed open.
 |---|---|
 | Project | [Web-SyncPlay/Web-SyncPlay](https://github.com/Web-SyncPlay/Web-SyncPlay) |
 | Commit | [`2cccd39`](https://github.com/Web-SyncPlay/Web-SyncPlay/tree/2cccd395acd689211a4c03f9846c98416c6b752b) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 548 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -35,8 +35,9 @@ The following table groups the open checks by the reason that Code Assist record
 | The code may not run | 80 | It depends on a condition that the source does not settle. |
 | An export or result cannot be read | 13 | Another function builds it. |
 | The call cannot be followed | 13 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
-| A value cannot be read with certainty | 7 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 6 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | The rendered output cannot be read | 4 | It comes from other components or from a condition. |
+| A module or registration cannot be read | 1 | It is added in a way that the source does not show completely. |
 | **Total** | **117** | |
 
 <details>
@@ -159,7 +160,7 @@ The following table groups the open checks by the reason that Code Assist record
 | 113 | `NEXT-LINK-001` | [src/components/layout/SiteFooterClient.tsx:113](https://github.com/Web-SyncPlay/Web-SyncPlay/blob/2cccd395acd689211a4c03f9846c98416c6b752b/src/components/layout/SiteFooterClient.tsx#L113) | Cannot verify next/link#default href, as |
 | 114 | `NEXT-RSC-001` | [src/app/room/\[roomId\]/control/page.tsx:1](https://github.com/Web-SyncPlay/Web-SyncPlay/blob/2cccd395acd689211a4c03f9846c98416c6b752b/src/app/room/%5BroomId%5D/control/page.tsx#L1) | Unresolved nested view calls |
 | 115 | `NEXT-RSC-001` | [src/app/room/\[roomId\]/player/page.tsx:1](https://github.com/Web-SyncPlay/Web-SyncPlay/blob/2cccd395acd689211a4c03f9846c98416c6b752b/src/app/room/%5BroomId%5D/player/page.tsx#L1) | Unresolved nested view calls |
-| 116 | `REACT-002` | [src/components/panel/control/SeekScrubber.tsx:63](https://github.com/Web-SyncPlay/Web-SyncPlay/blob/2cccd395acd689211a4c03f9846c98416c6b752b/src/components/panel/control/SeekScrubber.tsx#L63) | Unresolved argument of react#cloneElement |
+| 116 | `REACT-002` | [src/components/panel/control/SeekScrubber.tsx:63](https://github.com/Web-SyncPlay/Web-SyncPlay/blob/2cccd395acd689211a4c03f9846c98416c6b752b/src/components/panel/control/SeekScrubber.tsx#L63) | A condition decides whether react#cloneElement runs |
 | 117 | `ZOD-027` | [src/env.ts:139](https://github.com/Web-SyncPlay/Web-SyncPlay/blob/2cccd395acd689211a4c03f9846c98416c6b752b/src/env.ts#L139) | Unresolved argument of zod#z.object |
 
 </details>
@@ -258,7 +259,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Web-SyncPlay/Web-SyncPlay.git

@@ -6,8 +6,8 @@ The scan reported no problems. 22 of the 215 checks stayed open.
 |---|---|
 | Project | [cityssm/EMILE](https://github.com/cityssm/EMILE), "EMILE (Energy Monitoring in Less Effort) - An application to aggregate energy consumption data across several municipal assets and report usage to monitor and manage emissions. Makes bringing together" |
 | Commit | [`26c5962`](https://github.com/cityssm/EMILE/tree/26c59621662ab9d200624dd75f618949547d1631) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 350 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 22 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 20 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 2 | It is added in a way that the source does not show completely. |
 | **Total** | **22** | |
 
 <details>
@@ -58,8 +59,8 @@ The following table groups the open checks by the reason that Code Assist record
 | 16 | `EXPRESS-005` | [app.ts:143](https://github.com/cityssm/EMILE/blob/26c59621662ab9d200624dd75f618949547d1631/app.ts#L143) | Unresolved condition argument of express#default |
 | 17 | `EXPRESS-005` | [app.ts:220](https://github.com/cityssm/EMILE/blob/26c59621662ab9d200624dd75f618949547d1631/app.ts#L220) | Unresolved condition argument of express#default |
 | 18 | `EXPRESS-005` | [app.ts:235](https://github.com/cityssm/EMILE/blob/26c59621662ab9d200624dd75f618949547d1631/app.ts#L235) | Unresolved condition argument of express#default |
-| 19 | `EXPRESS-022` | [app.js:116](https://github.com/cityssm/EMILE/blob/26c59621662ab9d200624dd75f618949547d1631/app.js#L116) | Unresolved argument of express#default |
-| 20 | `EXPRESS-022` | [app.ts:230](https://github.com/cityssm/EMILE/blob/26c59621662ab9d200624dd75f618949547d1631/app.ts#L230) | Unresolved argument of express#default |
+| 19 | `EXPRESS-022` | [app.js:116](https://github.com/cityssm/EMILE/blob/26c59621662ab9d200624dd75f618949547d1631/app.js#L116) | A condition decides whether express#default runs |
+| 20 | `EXPRESS-022` | [app.ts:230](https://github.com/cityssm/EMILE/blob/26c59621662ab9d200624dd75f618949547d1631/app.ts#L230) | A condition decides whether express#default runs |
 | 21 | `EXPRESS-022` | [routes/data.js:12](https://github.com/cityssm/EMILE/blob/26c59621662ab9d200624dd75f618949547d1631/routes/data.js#L12) | Unresolved argument of express#Router |
 | 22 | `EXPRESS-022` | [routes/data.ts:16](https://github.com/cityssm/EMILE/blob/26c59621662ab9d200624dd75f618949547d1631/routes/data.ts#L16) | Unresolved argument of express#Router |
 
@@ -116,7 +117,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/cityssm/EMILE.git

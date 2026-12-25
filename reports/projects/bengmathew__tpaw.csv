@@ -20,12 +20,12 @@ library,rule,outcome,file,line,reason
 cors,CORS-002,Not applicable,packages/server/src/gql/serve.ts,47,
 cors,CORS-003,Passed,packages/server/src/gql/serve.ts,47,
 date-fns,DATEFNS-013,Open,packages/web/src/Pages/PlanRoot/PlanServerImpl/PlanServerImplSyncState.tsx,115,"Cannot verify date-fns#intervalToDuration start, end"
-express,EXPRESS-005,Open,packages/printserver/src/HTTP/serve.ts,26,Unresolved argument of express#default
-express,EXPRESS-005,Open,packages/server/src/gql/serve.ts,43,Unresolved argument of express#default
+express,EXPRESS-005,Open,packages/printserver/src/HTTP/serve.ts,26,A condition decides whether express#default runs
+express,EXPRESS-005,Open,packages/server/src/gql/serve.ts,43,A condition decides whether express#default runs
 express,EXPRESS-005,Open,packages/server/src/gql/serve.ts,45,Unresolved condition argument of express#default
 express,EXPRESS-005,Not applicable,packages/server/src/gql/serve.ts,94,
-express,EXPRESS-007,Open,packages/printserver/src/HTTP/serve.ts,72,Unresolved argument of express#default
-express,EXPRESS-007,Open,packages/server/src/gql/serve.ts,104,Unresolved argument of express#default
+express,EXPRESS-007,Open,packages/printserver/src/HTTP/serve.ts,72,A condition decides whether express#default runs
+express,EXPRESS-007,Open,packages/server/src/gql/serve.ts,104,A condition decides whether express#default runs
 express,EXPRESS-007,Passed,packages/server/src/gql/serve.ts,114,
 express,EXPRESS-013,Passed,packages/printserver/src/HTTP/serve.ts,32,
 express,EXPRESS-013,Passed,packages/server/src/gql/serve.ts,68,
@@ -1406,36 +1406,36 @@ next,NEXT-DYN-003,Open,packages/web/pages/learn/[[...slug]].tsx,1,
 next,NEXT-DYN-003,Open,packages/web/pages/link/[[...section]].tsx,1,
 next,NEXT-DYN-003,Open,packages/web/pages/plan/[[...section]].tsx,1,
 next,NEXT-EXPORT-001,Open,packages/web/next.config.js,1,Unresolved configuration combination
-next,NEXT-EXPORT-API,Open,packages/web/pages/api/hello.ts,1,Unresolved file contract
-next,NEXT-EXPORT-SSR,Open,packages/web/pages/about.tsx,1,Unresolved file contract
-next,NEXT-EXPORT-SSR,Open,packages/web/pages/account.tsx,1,Unresolved file contract
-next,NEXT-EXPORT-SSR,Open,packages/web/pages/alt-plan/[[...section]].tsx,1,Unresolved file contract
-next,NEXT-EXPORT-SSR,Open,packages/web/pages/auth/email.tsx,1,Unresolved file contract
-next,NEXT-EXPORT-SSR,Open,packages/web/pages/convert-long-links.tsx,1,Unresolved file contract
-next,NEXT-EXPORT-SSR,Open,packages/web/pages/crash-on-click.tsx,1,Unresolved file contract
-next,NEXT-EXPORT-SSR,Open,packages/web/pages/crash.tsx,1,Unresolved file contract
-next,NEXT-EXPORT-SSR,Open,packages/web/pages/disclaimer.tsx,1,Unresolved file contract
-next,NEXT-EXPORT-SSR,Open,packages/web/pages/file/[[...section]].tsx,1,Unresolved file contract
-next,NEXT-EXPORT-SSR,Open,packages/web/pages/guest/[[...section]].tsx,1,Unresolved file contract
-next,NEXT-EXPORT-SSR,Open,packages/web/pages/index.tsx,1,Unresolved file contract
-next,NEXT-EXPORT-SSR,Open,packages/web/pages/learn/[[...slug]].tsx,1,Unresolved file contract
-next,NEXT-EXPORT-SSR,Open,packages/web/pages/license.tsx,1,Unresolved file contract
-next,NEXT-EXPORT-SSR,Open,packages/web/pages/link/[[...section]].tsx,1,Unresolved file contract
-next,NEXT-EXPORT-SSR,Open,packages/web/pages/login.tsx,1,Unresolved file contract
-next,NEXT-EXPORT-SSR,Open,packages/web/pages/logout.tsx,1,Unresolved file contract
-next,NEXT-EXPORT-SSR,Open,packages/web/pages/pdf-report.tsx,1,Unresolved file contract
-next,NEXT-EXPORT-SSR,Open,packages/web/pages/plan/[[...section]].tsx,1,Unresolved file contract
-next,NEXT-EXPORT-SSR,Open,packages/web/pages/plans.tsx,1,Unresolved file contract
-next,NEXT-EXPORT-SSR,Open,packages/web/pages/privacy.tsx,1,Unresolved file contract
-next,NEXT-EXPORT-SSR,Open,packages/web/pages/relaytest.tsx,1,Unresolved file contract
-next,NEXT-EXPORT-SSR,Open,packages/web/pages/scratch.tsx,1,Unresolved file contract
-next,NEXT-EXPORT-SSR,Open,packages/web/pages/server-side-print.tsx,1,Unresolved file contract
+next,NEXT-EXPORT-API,Open,packages/web/pages/api/hello.ts,1,Unresolved configuration field output
+next,NEXT-EXPORT-SSR,Open,packages/web/pages/about.tsx,1,Unresolved configuration field output
+next,NEXT-EXPORT-SSR,Open,packages/web/pages/account.tsx,1,Unresolved configuration field output
+next,NEXT-EXPORT-SSR,Open,packages/web/pages/alt-plan/[[...section]].tsx,1,Unresolved configuration field output
+next,NEXT-EXPORT-SSR,Open,packages/web/pages/auth/email.tsx,1,Unresolved configuration field output
+next,NEXT-EXPORT-SSR,Open,packages/web/pages/convert-long-links.tsx,1,Unresolved configuration field output
+next,NEXT-EXPORT-SSR,Open,packages/web/pages/crash-on-click.tsx,1,Unresolved configuration field output
+next,NEXT-EXPORT-SSR,Open,packages/web/pages/crash.tsx,1,Unresolved configuration field output
+next,NEXT-EXPORT-SSR,Open,packages/web/pages/disclaimer.tsx,1,Unresolved configuration field output
+next,NEXT-EXPORT-SSR,Open,packages/web/pages/file/[[...section]].tsx,1,Unresolved configuration field output
+next,NEXT-EXPORT-SSR,Open,packages/web/pages/guest/[[...section]].tsx,1,Unresolved configuration field output
+next,NEXT-EXPORT-SSR,Open,packages/web/pages/index.tsx,1,Unresolved configuration field output
+next,NEXT-EXPORT-SSR,Open,packages/web/pages/learn/[[...slug]].tsx,1,Unresolved configuration field output
+next,NEXT-EXPORT-SSR,Open,packages/web/pages/license.tsx,1,Unresolved configuration field output
+next,NEXT-EXPORT-SSR,Open,packages/web/pages/link/[[...section]].tsx,1,Unresolved configuration field output
+next,NEXT-EXPORT-SSR,Open,packages/web/pages/login.tsx,1,Unresolved configuration field output
+next,NEXT-EXPORT-SSR,Open,packages/web/pages/logout.tsx,1,Unresolved configuration field output
+next,NEXT-EXPORT-SSR,Open,packages/web/pages/pdf-report.tsx,1,Unresolved configuration field output
+next,NEXT-EXPORT-SSR,Open,packages/web/pages/plan/[[...section]].tsx,1,Unresolved configuration field output
+next,NEXT-EXPORT-SSR,Open,packages/web/pages/plans.tsx,1,Unresolved configuration field output
+next,NEXT-EXPORT-SSR,Open,packages/web/pages/privacy.tsx,1,Unresolved configuration field output
+next,NEXT-EXPORT-SSR,Open,packages/web/pages/relaytest.tsx,1,Unresolved configuration field output
+next,NEXT-EXPORT-SSR,Open,packages/web/pages/scratch.tsx,1,Unresolved configuration field output
+next,NEXT-EXPORT-SSR,Open,packages/web/pages/server-side-print.tsx,1,Unresolved configuration field output
 next,NEXT-IMAGE-001,Not applicable,packages/web/src/Pages/About.tsx,37,
 next,NEXT-IMAGE-001,Not applicable,packages/web/src/Pages/About.tsx,66,
 next,NEXT-IMAGE-001,Not applicable,packages/web/src/Pages/App/GlobalErrorBoundary.tsx,307,
 next,NEXT-IMAGE-001,Not applicable,packages/web/src/Pages/PlanRoot/Plan/PlanContact/PlanContactContent.tsx,55,
 next,NEXT-IMAGE-001,Not applicable,packages/web/src/Pages/PlanRoot/Plan/PlanContact/PlanContactContent.tsx,88,
-next,NEXT-INSTRUMENT-001,Open,packages/web/instrumentation.ts,3,Unresolved optional hook register
+next,NEXT-INSTRUMENT-001,Open,packages/web/instrumentation.ts,3,Unresolved configuration field output
 next,NEXT-LINK-001,Open,packages/web/src/Pages/Account/Account.tsx,44,"Cannot verify next/link#default href, as"
 next,NEXT-LINK-001,Passed,packages/web/src/Pages/App/Footer.tsx,12,
 next,NEXT-LINK-001,Passed,packages/web/src/Pages/App/Footer.tsx,15,
@@ -1541,7 +1541,7 @@ next,NEXT-WORKSPACE-001,Open,packages/web/next.config.js,1,Unresolved configurat
 @prisma/client,PRISMA-017,Passed,packages/server/src/Clients.ts,13,
 @prisma/client,PRISMA-018,Passed,packages/server/src/Clients.ts,13,
 @prisma/client,PRISMA-019,Passed,packages/server/src/Clients.ts,13,
-react,REACT-002,Open,packages/web/src/Utils/Contentful.tsx,424,Unresolved argument of react#cloneElement
+react,REACT-002,Open,packages/web/src/Utils/Contentful.tsx,424,A condition decides whether react#cloneElement runs
 react,REACT-003,Passed,packages/web/pages/_app.tsx,21,
 react,REACT-003,Passed,packages/web/pages/account.tsx,5,
 react,REACT-003,Passed,packages/web/pages/alt-plan/[[...section]].tsx,15,
@@ -2362,9 +2362,9 @@ react,REACT-018,Passed,packages/web/src/Utils/UseURLPathWithParams.ts,6,
 react,REACT-018,Passed,packages/web/src/Utils/UseURLPathWithParams.ts,15,
 react,REACT-018,Passed,packages/web/src/Utils/View/HeightsForWidths.tsx,21,
 react-dom,REACT-DOM-001,Passed,packages/web/src/Pages/PlanRoot/PlanRootServer/PlanRootServer.test.tsx,63,
-react-dom,REACT-DOM-003,Open,packages/web/src/Pages/App/Header.tsx,38,Unresolved argument of react-dom#default.createPortal
+react-dom,REACT-DOM-003,Open,packages/web/src/Pages/App/Header.tsx,38,A condition decides whether react-dom#default.createPortal runs
 react-dom,REACT-DOM-003,Open,packages/web/src/Pages/App/Header.tsx,56,Unresolved argument of react-dom#default.createPortal
-react-dom,REACT-DOM-003,Open,packages/web/src/Pages/Common/Inputs/AmountInput.tsx,39,Unresolved argument of react-dom#default.createPortal
+react-dom,REACT-DOM-003,Open,packages/web/src/Pages/Common/Inputs/AmountInput.tsx,39,A condition decides whether react-dom#default.createPortal runs
 react-dom,REACT-DOM-003,Passed,packages/web/src/Pages/Common/Modal/CenteredModal.tsx,31,
 react-dom,REACT-DOM-003,Open,packages/web/src/Pages/Common/Modal/ContextModal.tsx,106,Unresolved argument of react-dom#default.createPortal
 react-dom,REACT-DOM-003,Passed,packages/web/src/Pages/Common/Modal/ModalBase.tsx,34,

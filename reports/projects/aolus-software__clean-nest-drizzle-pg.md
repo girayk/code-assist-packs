@@ -1,26 +1,26 @@
 # aolus-software/clean-nest-drizzle-pg
 
-The scan reported no problems. 97 of the 345 checks stayed open.
+The scan reported no problems. 97 of the 343 checks stayed open.
 
 | | |
 |---|---|
 | Project | [aolus-software/clean-nest-drizzle-pg](https://github.com/aolus-software/clean-nest-drizzle-pg) |
 | Commit | [`f4f8862`](https://github.com/aolus-software/clean-nest-drizzle-pg/tree/f4f8862a6030fd8746f9f3efe1509d4d69e0b956) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 117 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 345 checks. A check is one rule applied to one place in the code.
+Code Assist made 343 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
-| Passed | 234 | The code follows the rule |
+| Passed | 232 | The code follows the rule |
 | Open | 97 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 14 | The rule does not concern this place or the installed version |
-| **Total** | **345** | |
+| **Total** | **343** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
@@ -150,7 +150,7 @@ The following table lists the libraries in this project that have a rule pack.
 | Library | Installed | Failed | Passed | Open | Not applicable |
 |---|---|---:|---:|---:|---:|
 | `@nestjs/core` | 12.3.2 | 0 | 158 | 81 | 4 |
-| `drizzle-orm` | 0.45.4 | 0 | 56 | 0 | 0 |
+| `drizzle-orm` | 0.45.4 | 0 | 54 | 0 | 0 |
 | `jsonwebtoken` | 9.0.3 | 0 | 16 | 6 | 10 |
 | `bullmq` | 6.5.3 | 0 | 0 | 6 | 0 |
 | `@nestjs/bullmq` | 12.0.0 | 0 | 2 | 1 | 0 |
@@ -172,10 +172,10 @@ The following table lists the libraries in this project that have a rule pack.
 | `pg` | 8.23.1 | 0 | 0 | 0 | 0 |
 | `rxjs` | 7.8.2 | 0 | 0 | 0 | 0 |
 | `supertest` | 7.3.1 | 0 | 0 | 0 | 0 |
-| **Total** | | **0** | **234** | **97** | **14** |
+| **Total** | | **0** | **232** | **97** | **14** |
 
 <details>
-<summary>Results by rule (56 rules)</summary>
+<summary>Results by rule (55 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
@@ -192,7 +192,6 @@ The following table lists the libraries in this project that have a rule pack.
 | [`DRIZZLE-010`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/node-postgres/driver.ts#L91-L140) | 0 | 1 | 0 | 0 |
 | [`DRIZZLE-012`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/query-promise.ts#L27-L34) | 0 | 7 | 0 | 0 |
 | [`DRIZZLE-018`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/insert.ts#L84-L90) | 0 | 2 | 0 | 0 |
-| [`DRIZZLE-019`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/dialect.ts#L140-L149) | 0 | 2 | 0 | 0 |
 | [`DRIZZLE-025`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/query.ts#L65-L67) | 0 | 13 | 0 | 0 |
 | [`JWT-001`](https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/sign.js#L140-L141) | 0 | 2 | 0 | 0 |
 | [`JWT-002`](https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/sign.js#L110-L112) | 0 | 0 | 2 | 0 |
@@ -252,7 +251,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/aolus-software/clean-nest-drizzle-pg.git

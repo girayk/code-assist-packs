@@ -6,8 +6,8 @@ The scan reported no problems. 36 of the 1,616 checks stayed open.
 |---|---|
 | Project | [AgenticPilot/boilerplate-next](https://github.com/AgenticPilot/boilerplate-next), "Boilerplate Next.js App Router, boilerplates-ui, TanStack Query, react-hook-form et zod, avec lint, tests unitaires, e2e, accessibilité et Lighthouse" |
 | Commit | [`a83883f`](https://github.com/AgenticPilot/boilerplate-next/tree/a83883f9ac418dcdd2a96324f2014514976f6e09) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 308 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -34,9 +34,9 @@ The following table groups the open checks by the reason that Code Assist record
 |---|---:|---|
 | The rendered output cannot be read | 22 | It comes from other components or from a condition. |
 | An export or result cannot be read | 6 | Another function builds it. |
-| A configuration value cannot be read | 3 | For example, a function builds the configuration. |
-| A module or registration cannot be read | 2 | It is added in a way that the source does not show completely. |
+| A configuration value cannot be read | 4 | For example, a function builds the configuration. |
 | A value cannot be read with certainty | 2 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 1 | It is added in a way that the source does not show completely. |
 | The call cannot be followed | 1 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
 | **Total** | **36** | |
 
@@ -61,7 +61,7 @@ The following table groups the open checks by the reason that Code Assist record
 | 14 | `NEXT-HANDLER-001` | [src/app/api/csp-report/route.ts:3](https://github.com/AgenticPilot/boilerplate-next/blob/a83883f9ac418dcdd2a96324f2014514976f6e09/src/app/api/csp-report/route.ts#L3) | Unresolved entry POST |
 | 15 | `NEXT-HANDLER-001` | [src/modules/site/ui/siteTheme.ts:22](https://github.com/AgenticPilot/boilerplate-next/blob/a83883f9ac418dcdd2a96324f2014514976f6e09/src/modules/site/ui/siteTheme.ts#L22) | Unresolved result flow for GET |
 | 16 | `NEXT-HEADER-001` | [next.config.ts:26](https://github.com/AgenticPilot/boilerplate-next/blob/a83883f9ac418dcdd2a96324f2014514976f6e09/next.config.ts#L26) | Unresolved collection headers |
-| 17 | `NEXT-INSTRUMENT-001` | [src/instrumentation.ts:3](https://github.com/AgenticPilot/boilerplate-next/blob/a83883f9ac418dcdd2a96324f2014514976f6e09/src/instrumentation.ts#L3) | Unresolved optional hook register |
+| 17 | `NEXT-INSTRUMENT-001` | [src/instrumentation.ts:3](https://github.com/AgenticPilot/boilerplate-next/blob/a83883f9ac418dcdd2a96324f2014514976f6e09/src/instrumentation.ts#L3) | Unresolved configuration field output |
 | 18 | `NEXT-ISR-001` | [src/app/api/csp-report/route.ts:3](https://github.com/AgenticPilot/boilerplate-next/blob/a83883f9ac418dcdd2a96324f2014514976f6e09/src/app/api/csp-report/route.ts#L3) | Unresolved entry POST |
 | 19 | `NEXT-ISR-001` | [src/app/theme.css/route.ts:5](https://github.com/AgenticPilot/boilerplate-next/blob/a83883f9ac418dcdd2a96324f2014514976f6e09/src/app/theme.css/route.ts#L5) | Unresolved invocation target |
 | 20 | `NEXT-LINK-001` | [src/shared/ui/kit/Link.tsx:14](https://github.com/AgenticPilot/boilerplate-next/blob/a83883f9ac418dcdd2a96324f2014514976f6e09/src/shared/ui/kit/Link.tsx#L14) | Cannot verify next/link#default href, as |
@@ -216,7 +216,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/AgenticPilot/boilerplate-next.git

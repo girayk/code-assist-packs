@@ -19,10 +19,6 @@ drizzle-orm,DRIZZLE-012,Passed,e2e/helpers/db.ts,16,
 drizzle-orm,DRIZZLE-012,Passed,e2e/helpers/db.ts,17,
 drizzle-orm,DRIZZLE-012,Passed,e2e/helpers/settings.ts,34,
 drizzle-orm,DRIZZLE-018,Passed,e2e/fixtures/fixtures.ts,8,
-drizzle-orm,DRIZZLE-019,Failed,e2e/helpers/db.ts,15,
-drizzle-orm,DRIZZLE-019,Failed,e2e/helpers/db.ts,16,
-drizzle-orm,DRIZZLE-019,Failed,e2e/helpers/db.ts,17,
-drizzle-orm,DRIZZLE-019,Failed,e2e/helpers/settings.ts,34,
 drizzle-orm,DRIZZLE-025,Passed,e2e/0005-guest-dashboard.spec.ts,28,
 drizzle-orm,DRIZZLE-025,Passed,e2e/tests/0006-backup-restore.spec.ts,17,
 drizzle-orm,DRIZZLE-025,Passed,e2e/tests/0006-backup-restore.spec.ts,31,
@@ -31,25 +27,24 @@ drizzle-orm,DRIZZLE-025,Passed,e2e/tests/0006-backup-restore.spec.ts,77,
 drizzle-orm,DRIZZLE-025,Passed,e2e/tests/0006-backup-restore.spec.ts,98,
 i18next,I18NEXT-001,Passed,packages/backend/src/modules/i18n/i18n.service.ts,17,
 i18next,I18NEXT-001,Passed,packages/frontend/src/components/providers/i18n/i18n-provider.tsx,11,
-i18next,I18NEXT-008,Open,packages/frontend/src/components/language-selector/language-selector.tsx,33,Unresolved callback argument of i18next#default.changeLanguage
 i18next,I18NEXT-015,Passed,packages/frontend/src/modules/app/pages/app-update-page.test.tsx,103,
 i18next,I18NEXT-015,Passed,packages/frontend/src/modules/settings/components/agent-credentials/__tests__/agent-credentials.test.tsx,26,
 jsonwebtoken,JWT-001,Passed,packages/backend/src/modules/auth/__tests__/cli-auth.security.test.ts,26,
 jsonwebtoken,JWT-002,Open,packages/backend/src/modules/auth/__tests__/cli-auth.security.test.ts,26,Unresolved condition argument of jsonwebtoken#default.sign
-jsonwebtoken,JWT-003,Open,packages/backend/src/modules/auth/auth.middleware.ts,78,Unresolved argument of jsonwebtoken#default.verify
-jsonwebtoken,JWT-004,Open,packages/backend/src/modules/auth/auth.middleware.ts,78,Unresolved argument of jsonwebtoken#default.verify
+jsonwebtoken,JWT-003,Open,packages/backend/src/modules/auth/auth.middleware.ts,78,A condition decides whether jsonwebtoken#default.verify runs
+jsonwebtoken,JWT-004,Open,packages/backend/src/modules/auth/auth.middleware.ts,78,A condition decides whether jsonwebtoken#default.verify runs
 jsonwebtoken,JWT-006,Passed,packages/backend/src/modules/auth/__tests__/cli-auth.security.test.ts,26,
 jsonwebtoken,JWT-007,Passed,packages/backend/src/modules/auth/__tests__/cli-auth.security.test.ts,26,
 jsonwebtoken,JWT-008,Open,packages/backend/src/modules/auth/__tests__/cli-auth.security.test.ts,26,Cannot verify jsonwebtoken#default.sign algorithm
-jsonwebtoken,JWT-009,Open,packages/backend/src/modules/auth/auth.middleware.ts,78,Cannot verify jsonwebtoken#default.verify algorithms
-jsonwebtoken,JWT-010,Open,packages/backend/src/modules/auth/auth.middleware.ts,78,Cannot verify jsonwebtoken#default.verify nonce
+jsonwebtoken,JWT-009,Open,packages/backend/src/modules/auth/auth.middleware.ts,78,A condition decides whether jsonwebtoken#default.verify runs
+jsonwebtoken,JWT-010,Open,packages/backend/src/modules/auth/auth.middleware.ts,78,A condition decides whether jsonwebtoken#default.verify runs
 jsonwebtoken,JWT-011,Passed,packages/backend/src/modules/auth/__tests__/cli-auth.security.test.ts,26,
 jsonwebtoken,JWT-012,Passed,packages/backend/src/modules/auth/__tests__/cli-auth.security.test.ts,26,
-jsonwebtoken,JWT-013,Open,packages/backend/src/modules/auth/auth.middleware.ts,78,Cannot verify jsonwebtoken#default.verify clockTimestamp
-jsonwebtoken,JWT-014,Open,packages/backend/src/modules/auth/auth.middleware.ts,78,Cannot verify jsonwebtoken#default.verify allowInvalidAsymmetricKeyTypes
+jsonwebtoken,JWT-013,Open,packages/backend/src/modules/auth/auth.middleware.ts,78,A condition decides whether jsonwebtoken#default.verify runs
+jsonwebtoken,JWT-014,Open,packages/backend/src/modules/auth/auth.middleware.ts,78,A condition decides whether jsonwebtoken#default.verify runs
 jsonwebtoken,JWT-015,Passed,packages/backend/src/modules/auth/__tests__/cli-auth.security.test.ts,26,
-jsonwebtoken,JWT-016,Open,packages/backend/src/modules/auth/auth.middleware.ts,78,Cannot verify jsonwebtoken#default.verify algorithms
-jsonwebtoken,JWT-017,Open,packages/backend/src/modules/auth/auth.middleware.ts,78,"Cannot verify jsonwebtoken#default.verify ignoreExpiration, ignoreNotBefore"
+jsonwebtoken,JWT-016,Open,packages/backend/src/modules/auth/auth.middleware.ts,78,A condition decides whether jsonwebtoken#default.verify runs
+jsonwebtoken,JWT-017,Open,packages/backend/src/modules/auth/auth.middleware.ts,78,A condition decides whether jsonwebtoken#default.verify runs
 @nestjs/core,NEST-CIRC-002,Open,packages/backend/src/app.module.ts,98,Unresolved factory cycle in open module
 @nestjs/core,NEST-CIRC-003,Open,packages/backend/src/app.module.ts,98,Unresolved factory cycle in open module
 @nestjs/cli,NEST-CLI-001,Passed,packages/backend/nest-cli.json,1,
@@ -181,7 +176,7 @@ jsonwebtoken,JWT-017,Open,packages/backend/src/modules/auth/auth.middleware.ts,7
 @nestjs/core,NEST-PRV-001,Open,packages/backend/src/app.module.ts,94,Unresolved registration strategy
 @nestjs/core,NEST-PRV-001,Passed,packages/backend/src/app.module.ts,98,
 @nestjs/core,NEST-PRV-001,Open,packages/backend/src/app.module.ts,103,Unresolved registration strategy
-@nestjs/serve-static,NEST-STATIC-002,Open,packages/backend/src/app.module.ts,80,Unresolved argument of @nestjs/serve-static#ServeStaticModule.forRoot
+@nestjs/serve-static,NEST-STATIC-002,Open,packages/backend/src/app.module.ts,80,A condition decides whether @nestjs/serve-static#ServeStaticModule.forRoot runs
 @nestjs/testing,NEST-TEST-002,Passed,packages/backend/src/__tests__/app.service.test.ts,51,
 @nestjs/testing,NEST-TEST-002,Passed,packages/backend/src/__tests__/bootstrap-marketplace.test.ts,26,
 @nestjs/testing,NEST-TEST-002,Passed,packages/backend/src/common/helpers/__tests__/proxy-helpers.test.ts,12,
@@ -224,6 +219,9 @@ pg,PG-001,Passed,packages/backend/src/tests/utils/create-test-database.ts,45,
 pg,PG-004,Open,packages/backend/src/tests/utils/create-test-database.ts,24,Unresolved condition argument of pg#Client
 pg,PG-004,Open,packages/backend/src/tests/utils/create-test-database.ts,25,Unresolved condition argument of pg#Client
 pg,PG-004,Open,packages/backend/src/tests/utils/create-test-database.ts,45,Unresolved condition argument of pg#Client
+pg,PG-006,Open,packages/backend/src/tests/utils/create-test-database.ts,24,Unresolved argument of pg#Client
+pg,PG-006,Open,packages/backend/src/tests/utils/create-test-database.ts,25,Unresolved argument of pg#Client
+pg,PG-006,Open,packages/backend/src/tests/utils/create-test-database.ts,45,Unresolved argument of pg#Client
 pg,PG-008,Open,packages/backend/src/tests/utils/create-test-database.ts,24,Cannot verify pg#Client text
 pg,PG-008,Open,packages/backend/src/tests/utils/create-test-database.ts,25,Cannot verify pg#Client text
 pg,PG-008,Open,packages/backend/src/tests/utils/create-test-database.ts,45,Cannot verify pg#Client text
@@ -1076,8 +1074,6 @@ supertest,SUPERTEST-009,Passed,packages/backend/src/modules/app-lifecycle/__test
 @tanstack/react-query,TQ-QUERY-006,Passed,packages/frontend/src/modules/settings/api/__tests__/use-credential-change.test.tsx,25,
 @tanstack/react-query,TQ-QUERY-006,Open,packages/frontend/src/modules/settings/components/agent-credentials/agent-credentials.tsx,24,Cannot verify @tanstack/react-query#useQuery queryKey
 @tanstack/react-query,TQ-QUERY-006,Open,packages/frontend/src/modules/settings/containers/app-stores-container.tsx,11,Cannot verify @tanstack/react-query#useSuspenseQuery queryKey
-@tanstack/react-query,TQ-QUERY-008,Failed,packages/frontend/src/api-client/@tanstack/react-query.gen.ts,506,
-@tanstack/react-query,TQ-QUERY-008,Failed,packages/frontend/src/api-client/@tanstack/react-query.gen.ts,1024,
 @tanstack/react-query,TQ-QUERY-008,Passed,packages/frontend/src/modules/app/pages/app-store-page.tsx,59,
 @tanstack/react-query,TQ-QUERY-010,Passed,packages/frontend/src/components/header/header.tsx,14,
 @tanstack/react-query,TQ-QUERY-012,Passed,packages/frontend/src/modules/app/components/app-job-progress/app-job-progress.tsx,27,
@@ -1375,7 +1371,7 @@ vitest,VITEST-001,Passed,packages/backend/src/core/local-tls/__tests__/local-tls
 vitest,VITEST-001,Passed,packages/backend/src/modules/agent-credentials/integration/__tests__/agent-credentials.test.ts,170,
 vitest,VITEST-001,Passed,packages/backend/src/modules/app-lifecycle/__tests__/app-lifecycle-command.factory.test.ts,47,
 vitest,VITEST-001,Passed,packages/backend/src/modules/app-lifecycle/__tests__/app-lifecycle-command.factory.test.ts,89,
-vitest,VITEST-001,Open,packages/backend/src/modules/app-lifecycle/commands/__tests__/update-app-command.test.ts,121,Unresolved argument of vitest#vi.spyOn
+vitest,VITEST-001,Open,packages/backend/src/modules/app-lifecycle/commands/__tests__/update-app-command.test.ts,121,A condition decides whether vitest#vi.spyOn runs
 vitest,VITEST-001,Passed,packages/backend/src/modules/app-stores/__tests__/app-store-files-manager.security.test.ts,117,
 vitest,VITEST-001,Passed,packages/backend/src/modules/app-stores/__tests__/app-store-files-manager.security.test.ts,118,
 vitest,VITEST-001,Passed,packages/backend/src/modules/app-stores/__tests__/app-store-files-manager.security.test.ts,119,
@@ -1646,6 +1642,3 @@ zustand,ZUSTAND-003,Passed,packages/frontend/src/stores/ui-store.ts,11,
 zustand,ZUSTAND-004,Passed,packages/frontend/src/stores/app-store.ts,25,
 zustand,ZUSTAND-004,Passed,packages/frontend/src/stores/multiServiceStore.ts,60,
 zustand,ZUSTAND-004,Passed,packages/frontend/src/stores/ui-store.ts,11,
-pg,PG-006,Failed,,,location withheld
-pg,PG-006,Failed,,,location withheld
-pg,PG-006,Failed,,,location withheld

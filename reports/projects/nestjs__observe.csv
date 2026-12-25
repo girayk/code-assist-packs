@@ -36,31 +36,31 @@ ioredis,IOREDIS-018,Passed,src/instrument/create-instance-decorator.instrument.s
 ioredis,IOREDIS-019,Open,src/instrument/client-providers.int-spec.ts,90,Cannot verify ioredis#Redis himportFieldsets
 ioredis,IOREDIS-019,Passed,src/instrument/create-instance-decorator.instrument.spec.ts,2498,
 ioredis,IOREDIS-021,Passed,src/instrument/create-instance-decorator.instrument.spec.ts,2504,
-@mikro-orm/core,MIKRO-001,Open,src/outgoing/orm-coverage.int-spec.ts,325,Unresolved argument of @mikro-orm/core#MikroORM.init
-@mikro-orm/core,MIKRO-001,Open,src/outgoing/orm-coverage.int-spec.ts,359,Unresolved argument of @mikro-orm/core#MikroORM.init
+@mikro-orm/core,MIKRO-001,Open,src/outgoing/orm-coverage.int-spec.ts,325,A condition decides whether @mikro-orm/core#MikroORM.init runs
+@mikro-orm/core,MIKRO-001,Open,src/outgoing/orm-coverage.int-spec.ts,359,A condition decides whether @mikro-orm/core#MikroORM.init runs
 @mikro-orm/core,MIKRO-002,Passed,package.json,1,
 @mikro-orm/core,MIKRO-006,Passed,src/outgoing/orm-coverage.int-spec.ts,104,
-@mikro-orm/core,MIKRO-008,Open,src/outgoing/orm-coverage.int-spec.ts,325,Cannot verify @mikro-orm/core#MikroORM.init driver
-@mikro-orm/core,MIKRO-008,Open,src/outgoing/orm-coverage.int-spec.ts,359,Cannot verify @mikro-orm/core#MikroORM.init driver
-@mikro-orm/core,MIKRO-009,Open,src/outgoing/orm-coverage.int-spec.ts,325,"Cannot verify @mikro-orm/core#MikroORM.init dbName, clientUrl"
-@mikro-orm/core,MIKRO-009,Open,src/outgoing/orm-coverage.int-spec.ts,359,"Cannot verify @mikro-orm/core#MikroORM.init dbName, clientUrl"
+@mikro-orm/core,MIKRO-008,Open,src/outgoing/orm-coverage.int-spec.ts,325,A condition decides whether @mikro-orm/core#MikroORM.init runs
+@mikro-orm/core,MIKRO-008,Open,src/outgoing/orm-coverage.int-spec.ts,359,A condition decides whether @mikro-orm/core#MikroORM.init runs
+@mikro-orm/core,MIKRO-009,Open,src/outgoing/orm-coverage.int-spec.ts,325,A condition decides whether @mikro-orm/core#MikroORM.init runs
+@mikro-orm/core,MIKRO-009,Open,src/outgoing/orm-coverage.int-spec.ts,359,A condition decides whether @mikro-orm/core#MikroORM.init runs
 @mikro-orm/core,MIKRO-012,Open,src/outgoing/orm-coverage.int-spec.ts,179,"Cannot verify @mikro-orm/core#MikroORM fields, exclude"
 mongoose,MONGOOSE-001,Passed,package.json,1,
-mongoose,MONGOOSE-005,Open,src/outgoing/orm-coverage.int-spec.ts,381,Unresolved argument of mongoose#default.connect
-mongoose,MONGOOSE-012,Open,src/outgoing/orm-coverage.int-spec.ts,381,Unresolved argument of mongoose#default.connect
+mongoose,MONGOOSE-005,Open,src/outgoing/orm-coverage.int-spec.ts,381,A condition decides whether mongoose#default.connect runs
+mongoose,MONGOOSE-012,Open,src/outgoing/orm-coverage.int-spec.ts,381,A condition decides whether mongoose#default.connect runs
 mysql2,MYSQL2-001,Passed,package.json,1,
 mysql2,MYSQL2-002,Open,src/outgoing/mysql2-scenarios.int-spec.ts,212,Cannot verify mysql2#default.createPool ssl
 mysql2,MYSQL2-002,Open,src/outgoing/mysql2-scenarios.int-spec.ts,213,Cannot verify mysql2/promise#default.createPool ssl
 mysql2,MYSQL2-002,Open,src/outgoing/mysql2-scenarios.int-spec.ts,214,Cannot verify mysql2/promise#default.createConnection ssl
-mysql2,MYSQL2-002,Open,src/outgoing/orm-coverage.int-spec.ts,347,Cannot verify mysql2/promise#default.createPool ssl
-mysql2,MYSQL2-002,Open,src/outgoing/outgoing-drivers.int-spec.ts,275,Cannot verify mysql2/promise#default.createPool ssl
-mysql2,MYSQL2-002,Open,src/outgoing/outgoing-drivers.int-spec.ts,276,Cannot verify mysql2#default.createConnection ssl
+mysql2,MYSQL2-002,Open,src/outgoing/orm-coverage.int-spec.ts,347,A condition decides whether mysql2/promise#default.createPool runs
+mysql2,MYSQL2-002,Open,src/outgoing/outgoing-drivers.int-spec.ts,275,A condition decides whether mysql2/promise#default.createPool runs
+mysql2,MYSQL2-002,Open,src/outgoing/outgoing-drivers.int-spec.ts,276,A condition decides whether mysql2#default.createConnection runs
 mysql2,MYSQL2-003,Open,src/outgoing/mysql2-scenarios.int-spec.ts,212,Cannot verify mysql2#default.createPool maxPreparedStatements
 mysql2,MYSQL2-003,Open,src/outgoing/mysql2-scenarios.int-spec.ts,213,Cannot verify mysql2/promise#default.createPool maxPreparedStatements
 mysql2,MYSQL2-003,Open,src/outgoing/mysql2-scenarios.int-spec.ts,214,Cannot verify mysql2/promise#default.createConnection maxPreparedStatements
-mysql2,MYSQL2-003,Open,src/outgoing/orm-coverage.int-spec.ts,347,Cannot verify mysql2/promise#default.createPool maxPreparedStatements
-mysql2,MYSQL2-003,Open,src/outgoing/outgoing-drivers.int-spec.ts,275,Cannot verify mysql2/promise#default.createPool maxPreparedStatements
-mysql2,MYSQL2-003,Open,src/outgoing/outgoing-drivers.int-spec.ts,276,Cannot verify mysql2#default.createConnection maxPreparedStatements
+mysql2,MYSQL2-003,Open,src/outgoing/orm-coverage.int-spec.ts,347,A condition decides whether mysql2/promise#default.createPool runs
+mysql2,MYSQL2-003,Open,src/outgoing/outgoing-drivers.int-spec.ts,275,A condition decides whether mysql2/promise#default.createPool runs
+mysql2,MYSQL2-003,Open,src/outgoing/outgoing-drivers.int-spec.ts,276,A condition decides whether mysql2#default.createConnection runs
 @nestjs/core,NEST-ASYNC-CONTEXT-001,Passed,src/outgoing/http.integration.spec.ts,54,
 @nestjs/core,NEST-ASYNC-CONTEXT-001,Passed,src/outgoing/http.integration.spec.ts,56,
 @nestjs/core,NEST-ASYNC-CONTEXT-001,Passed,src/outgoing/http.integration.spec.ts,68,
@@ -115,7 +115,7 @@ mysql2,MYSQL2-003,Open,src/outgoing/outgoing-drivers.int-spec.ts,276,Cannot veri
 @nestjs/bullmq,NEST-QUEUE-004,Open,src/protocols/bullmq-trace-scenarios.int-spec.ts,165,Unresolved token in InjectQueue
 @nestjs/bullmq,NEST-QUEUE-004,Open,src/protocols/queue-trace-inheritance.int-spec.ts,58,Unresolved token in InjectQueue
 @nestjs/bullmq,NEST-QUEUE-005,Open,src/otlp/otlp-export-jobs-and-messages.int-spec.ts,189,Unresolved argument of @nestjs/bullmq#BullModule.registerQueue
-@nestjs/bullmq,NEST-QUEUE-005,Open,src/outgoing/cross-service-scenarios.int-spec.ts,119,Unresolved argument of @nestjs/bullmq#BullModule.registerQueue
+@nestjs/bullmq,NEST-QUEUE-005,Open,src/outgoing/cross-service-scenarios.int-spec.ts,119,A condition decides whether @nestjs/bullmq#BullModule.registerQueue runs
 @nestjs/bullmq,NEST-QUEUE-005,Passed,src/outgoing/cross-service-scenarios.int-spec.ts,197,
 @nestjs/bullmq,NEST-QUEUE-005,Open,src/outgoing/opentelemetry-e2e-bullmq-otel.int-spec.ts,182,Unresolved argument of @nestjs/bullmq#BullModule.registerQueue
 @nestjs/bullmq,NEST-QUEUE-005,Open,src/outgoing/opentelemetry-e2e-jobs-and-messages.int-spec.ts,273,Unresolved argument of @nestjs/bullmq#BullModule.registerQueue
@@ -123,7 +123,7 @@ mysql2,MYSQL2-003,Open,src/outgoing/outgoing-drivers.int-spec.ts,276,Cannot veri
 @nestjs/bullmq,NEST-QUEUE-005,Passed,src/protocols/bullmq-trace-scenarios.int-spec.ts,180,
 @nestjs/bullmq,NEST-QUEUE-005,Passed,src/protocols/queue-trace-inheritance.int-spec.ts,81,
 @nestjs/bullmq,NEST-QUEUE-006,Open,src/otlp/otlp-export-jobs-and-messages.int-spec.ts,186,Unresolved argument of @nestjs/bullmq#BullModule.forRoot
-@nestjs/bullmq,NEST-QUEUE-006,Open,src/outgoing/cross-service-scenarios.int-spec.ts,116,Unresolved argument of @nestjs/bullmq#BullModule.forRoot
+@nestjs/bullmq,NEST-QUEUE-006,Open,src/outgoing/cross-service-scenarios.int-spec.ts,116,A condition decides whether @nestjs/bullmq#BullModule.forRoot runs
 @nestjs/bullmq,NEST-QUEUE-006,Passed,src/outgoing/cross-service-scenarios.int-spec.ts,194,
 @nestjs/bullmq,NEST-QUEUE-006,Open,src/outgoing/opentelemetry-e2e-bullmq-otel.int-spec.ts,179,Unresolved argument of @nestjs/bullmq#BullModule.forRoot
 @nestjs/bullmq,NEST-QUEUE-006,Open,src/outgoing/opentelemetry-e2e-jobs-and-messages.int-spec.ts,270,Unresolved argument of @nestjs/bullmq#BullModule.forRoot
@@ -250,8 +250,8 @@ rxjs,RXJS-006,Passed,src/protocols/microservice-tcp-collection.int-spec.ts,242,
 rxjs,RXJS-006,Passed,src/protocols/microservice-tcp-collection.int-spec.ts,243,
 rxjs,RXJS-006,Passed,src/protocols/microservice-trace-propagation.int-spec.ts,76,
 rxjs,RXJS-006,Passed,src/protocols/microservice-trace-propagation.int-spec.ts,81,
-rxjs,RXJS-006,Open,src/protocols/rpc-trace-isolation.int-spec.ts,143,Unresolved argument of rxjs#firstValueFrom
-rxjs,RXJS-006,Open,src/protocols/rpc-trace-isolation.int-spec.ts,144,Unresolved argument of rxjs#firstValueFrom
+rxjs,RXJS-006,Open,src/protocols/rpc-trace-isolation.int-spec.ts,143,A condition decides whether rxjs#firstValueFrom runs
+rxjs,RXJS-006,Open,src/protocols/rpc-trace-isolation.int-spec.ts,144,A condition decides whether rxjs#firstValueFrom runs
 rxjs,RXJS-006,Passed,src/protocols/user-callback-failures.int-spec.ts,415,
 rxjs,RXJS-006,Passed,src/protocols/user-callback-failures.int-spec.ts,425,
 rxjs,RXJS-007,Passed,src/instrument/client-providers.int-spec.ts,66,
@@ -1414,8 +1414,8 @@ supertest,SUPERTEST-009,Passed,src/protocols/user-callback-failures.int-spec.ts,
 supertest,SUPERTEST-009,Passed,src/protocols/user-callback-failures.int-spec.ts,349,
 supertest,SUPERTEST-009,Passed,src/protocols/user-callback-failures.int-spec.ts,374,
 typeorm,TYPEORM-001,Passed,package.json,1,
-typeorm,TYPEORM-013,Open,src/outgoing/orm-coverage.int-spec.ts,296,Unresolved argument of typeorm#DataSource
-typeorm,TYPEORM-013,Open,src/outgoing/orm-coverage.int-spec.ts,305,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-013,Open,src/outgoing/orm-coverage.int-spec.ts,296,A condition decides whether typeorm#DataSource runs
+typeorm,TYPEORM-013,Open,src/outgoing/orm-coverage.int-spec.ts,305,A condition decides whether typeorm#DataSource runs
 vitest,VITEST-001,Not applicable,src/agent/observe-agent.connected-notice.spec.ts,36,
 vitest,VITEST-001,Not applicable,src/agent/observe-agent.connected-notice.spec.ts,37,
 vitest,VITEST-001,Not applicable,src/agent/observe-agent.connected-notice.spec.ts,38,

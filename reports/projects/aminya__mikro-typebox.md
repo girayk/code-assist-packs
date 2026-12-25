@@ -1,13 +1,13 @@
 # aminya/mikro-typebox
 
-The scan reported 71 warnings. Nobody has reviewed the warnings yet.
+The scan reported 71 warnings. The review confirmed all of them.
 
 | | |
 |---|---|
 | Project | [aminya/mikro-typebox](https://github.com/aminya/mikro-typebox), "Generate validation schemas from Mikro-ORM entities. Supports TypeBox, Zod, Valibot, ArkType, Effect, io-ts, Yup, and more." |
 | Commit | [`a2c75cc`](https://github.com/aminya/mikro-typebox/tree/a2c75cc350ff7482ace3a268f9a97dd044e52cfb) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 29 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -35,7 +35,7 @@ Every check is listed in [aminya__mikro-typebox.csv](aminya__mikro-typebox.csv).
 | Rule | `MIKRO-016` ([source](https://github.com/mikro-orm/mikro-orm/blob/7dcd1b2d820af61c60ef1932e942f5a921889c46/docs/docs/upgrading-v6-to-v7.md#L49-L65)) |
 | Severity | Warning, because this version of the library was not reviewed for the rule |
 | Library | `@mikro-orm/core` 7.2.8 |
-| Review | Not reviewed |
+| Review | Confirmed by a script: 58, Confirmed by reading the code: 13 |
 
 **Problem.** MikroORM 7 has no decorators in @mikro-orm/core and the driver packages. The import fails, or the decorator is not a function.
 
@@ -132,7 +132,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/aminya/mikro-typebox.git

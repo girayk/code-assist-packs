@@ -6,8 +6,8 @@ The scan reported no problems. 10 of the 19 checks stayed open.
 |---|---|
 | Project | [Bitpify/Bitpify](https://github.com/Bitpify/Bitpify), "Bitcoin-only store back office on Cloudflare Workers: admin, customer accounts, BTCPay invoices, sealed customer data." |
 | Commit | [`da9e2cb`](https://github.com/Bitpify/Bitpify/tree/da9e2cb0a08aa976902c6bbfe9b59cfec0ff4227) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 310 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 10 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 8 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 2 | It is added in a way that the source does not show completely. |
 | **Total** | **10** | |
 
 <details>
@@ -47,8 +48,8 @@ The following table groups the open checks by the reason that Code Assist record
 | 5 | `HONO-016` | [src/lib/storefrontLock.ts:62](https://github.com/Bitpify/Bitpify/blob/da9e2cb0a08aa976902c6bbfe9b59cfec0ff4227/src/lib/storefrontLock.ts#L62) | Cannot verify hono/cookie#setCookie partitioned |
 | 6 | `HONO-016` | [src/routes/account.tsx:260](https://github.com/Bitpify/Bitpify/blob/da9e2cb0a08aa976902c6bbfe9b59cfec0ff4227/src/routes/account.tsx#L260) | Cannot verify hono/cookie#setCookie partitioned |
 | 7 | `HONO-016` | [src/routes/admin/index.tsx:269](https://github.com/Bitpify/Bitpify/blob/da9e2cb0a08aa976902c6bbfe9b59cfec0ff4227/src/routes/admin/index.tsx#L269) | Cannot verify hono/cookie#setCookie partitioned |
-| 8 | `JOSE-007` | [src/lib/access.ts:46](https://github.com/Bitpify/Bitpify/blob/da9e2cb0a08aa976902c6bbfe9b59cfec0ff4227/src/lib/access.ts#L46) | Cannot verify jose#createRemoteJWKSet timeoutDuration |
-| 9 | `JOSE-009` | [src/lib/access.ts:46](https://github.com/Bitpify/Bitpify/blob/da9e2cb0a08aa976902c6bbfe9b59cfec0ff4227/src/lib/access.ts#L46) | Unresolved argument of jose#createRemoteJWKSet |
+| 8 | `JOSE-007` | [src/lib/access.ts:46](https://github.com/Bitpify/Bitpify/blob/da9e2cb0a08aa976902c6bbfe9b59cfec0ff4227/src/lib/access.ts#L46) | A condition decides whether jose#createRemoteJWKSet runs |
+| 9 | `JOSE-009` | [src/lib/access.ts:46](https://github.com/Bitpify/Bitpify/blob/da9e2cb0a08aa976902c6bbfe9b59cfec0ff4227/src/lib/access.ts#L46) | A condition decides whether jose#createRemoteJWKSet runs |
 | 10 | `JOSE-011` | [test/access.test.ts:23](https://github.com/Bitpify/Bitpify/blob/da9e2cb0a08aa976902c6bbfe9b59cfec0ff4227/test/access.test.ts#L23) | Unresolved argument of jose#SignJWT |
 
 </details>
@@ -96,7 +97,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Bitpify/Bitpify.git

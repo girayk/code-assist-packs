@@ -6,8 +6,8 @@ The scan reported no problems. 19 of the 89 checks stayed open.
 |---|---|
 | Project | [getshlink/shlink-dashboard](https://github.com/getshlink/shlink-dashboard) |
 | Commit | [`4964a89`](https://github.com/getshlink/shlink-dashboard/tree/4964a89282701c610a92af6d5f74eb8413f36b7a) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 164 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 19 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 11 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 8 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | **Total** | **19** | |
 
 <details>
@@ -40,25 +41,25 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `EXPRESS-001` | [server.ts:32](https://github.com/getshlink/shlink-dashboard/blob/4964a89282701c610a92af6d5f74eb8413f36b7a/server.ts#L32) | Unresolved argument of express#default.static |
-| 2 | `EXPRESS-010` | [server.ts:30](https://github.com/getshlink/shlink-dashboard/blob/4964a89282701c610a92af6d5f74eb8413f36b7a/server.ts#L30) | Unresolved argument of express#default |
-| 3 | `EXPRESS-011` | [server.ts:30](https://github.com/getshlink/shlink-dashboard/blob/4964a89282701c610a92af6d5f74eb8413f36b7a/server.ts#L30) | Unresolved argument of express#default |
-| 4 | `EXPRESS-019` | [server.ts:32](https://github.com/getshlink/shlink-dashboard/blob/4964a89282701c610a92af6d5f74eb8413f36b7a/server.ts#L32) | Cannot verify express#default.static setHeaders |
+| 1 | `EXPRESS-001` | [server.ts:32](https://github.com/getshlink/shlink-dashboard/blob/4964a89282701c610a92af6d5f74eb8413f36b7a/server.ts#L32) | A condition decides whether express#default.static runs |
+| 2 | `EXPRESS-010` | [server.ts:30](https://github.com/getshlink/shlink-dashboard/blob/4964a89282701c610a92af6d5f74eb8413f36b7a/server.ts#L30) | A condition decides whether express#default runs |
+| 3 | `EXPRESS-011` | [server.ts:30](https://github.com/getshlink/shlink-dashboard/blob/4964a89282701c610a92af6d5f74eb8413f36b7a/server.ts#L30) | A condition decides whether express#default runs |
+| 4 | `EXPRESS-019` | [server.ts:32](https://github.com/getshlink/shlink-dashboard/blob/4964a89282701c610a92af6d5f74eb8413f36b7a/server.ts#L32) | A condition decides whether express#default.static runs |
 | 5 | `EXPRESS-022` | [server.ts:39](https://github.com/getshlink/shlink-dashboard/blob/4964a89282701c610a92af6d5f74eb8413f36b7a/server.ts#L39) | Unresolved argument of express#default |
 | 6 | `MIKRO-004` | [app/middleware/fork-em-middleware.server.ts:7](https://github.com/getshlink/shlink-dashboard/blob/4964a89282701c610a92af6d5f74eb8413f36b7a/app/middleware/fork-em-middleware.server.ts#L7) | Unresolved argument of @mikro-orm/core#RequestContext.create |
 | 7 | `MIKRO-010` | [app/db/db.server.ts:6](https://github.com/getshlink/shlink-dashboard/blob/4964a89282701c610a92af6d5f74eb8413f36b7a/app/db/db.server.ts#L6) | Cannot verify @mikro-orm/core#MikroORM driver |
 | 8 | `MIKRO-011` | [app/db/db.server.ts:6](https://github.com/getshlink/shlink-dashboard/blob/4964a89282701c610a92af6d5f74eb8413f36b7a/app/db/db.server.ts#L6) | Cannot verify @mikro-orm/core#MikroORM dbName, clientUrl |
 | 9 | `REACT-ROUTER-008` | [app/auth/auth-helper.server.ts:31](https://github.com/getshlink/shlink-dashboard/blob/4964a89282701c610a92af6d5f74eb8413f36b7a/app/auth/auth-helper.server.ts#L31) | Unresolved argument of react-router#redirect |
-| 10 | `REACT-ROUTER-008` | [app/auth/auth-helper.server.ts:48](https://github.com/getshlink/shlink-dashboard/blob/4964a89282701c610a92af6d5f74eb8413f36b7a/app/auth/auth-helper.server.ts#L48) | Unresolved argument of react-router#redirect |
+| 10 | `REACT-ROUTER-008` | [app/auth/auth-helper.server.ts:48](https://github.com/getshlink/shlink-dashboard/blob/4964a89282701c610a92af6d5f74eb8413f36b7a/app/auth/auth-helper.server.ts#L48) | A condition decides whether react-router#redirect runs |
 | 11 | `REACT-ROUTER-009` | [app/root.tsx:33](https://github.com/getshlink/shlink-dashboard/blob/4964a89282701c610a92af6d5f74eb8413f36b7a/app/root.tsx#L33) | Unresolved argument of react-router#data |
 | 12 | `REACT-ROUTER-009` | [app/routes/change-password.tsx:34](https://github.com/getshlink/shlink-dashboard/blob/4964a89282701c610a92af6d5f74eb8413f36b7a/app/routes/change-password.tsx#L34) | Unresolved argument of react-router#data |
 | 13 | `REACT-ROUTER-009` | [app/routes/profile/profile.tsx:32](https://github.com/getshlink/shlink-dashboard/blob/4964a89282701c610a92af6d5f74eb8413f36b7a/app/routes/profile/profile.tsx#L32) | Unresolved argument of react-router#data |
-| 14 | `VITE-REACT-002` | [vite.config.ts:11](https://github.com/getshlink/shlink-dashboard/blob/4964a89282701c610a92af6d5f74eb8413f36b7a/vite.config.ts#L11) | Cannot verify @vitejs/plugin-react#default babel |
-| 15 | `VITE-REACT-003` | [vite.config.ts:11](https://github.com/getshlink/shlink-dashboard/blob/4964a89282701c610a92af6d5f74eb8413f36b7a/vite.config.ts#L11) | Cannot verify @vitejs/plugin-react#default fastRefresh, jsxPure |
-| 16 | `VITE-REACT-004` | [vite.config.ts:11](https://github.com/getshlink/shlink-dashboard/blob/4964a89282701c610a92af6d5f74eb8413f36b7a/vite.config.ts#L11) | Cannot verify @vitejs/plugin-react#default disableOxcRecommendation |
-| 17 | `VITE-REACT-005` | [vite.config.ts:11](https://github.com/getshlink/shlink-dashboard/blob/4964a89282701c610a92af6d5f74eb8413f36b7a/vite.config.ts#L11) | Cannot verify @vitejs/plugin-react#default compiler.logDiagnostics |
-| 18 | `VITE-REACT-006` | [vite.config.ts:11](https://github.com/getshlink/shlink-dashboard/blob/4964a89282701c610a92af6d5f74eb8413f36b7a/vite.config.ts#L11) | Cannot verify @vitejs/plugin-react#default compiler |
-| 19 | `VITE-REACT-007` | [vite.config.ts:11](https://github.com/getshlink/shlink-dashboard/blob/4964a89282701c610a92af6d5f74eb8413f36b7a/vite.config.ts#L11) | Cannot verify @vitejs/plugin-react#default jsxImportSource |
+| 14 | `VITE-REACT-002` | [vite.config.ts:11](https://github.com/getshlink/shlink-dashboard/blob/4964a89282701c610a92af6d5f74eb8413f36b7a/vite.config.ts#L11) | A condition decides whether @vitejs/plugin-react#default runs |
+| 15 | `VITE-REACT-003` | [vite.config.ts:11](https://github.com/getshlink/shlink-dashboard/blob/4964a89282701c610a92af6d5f74eb8413f36b7a/vite.config.ts#L11) | A condition decides whether @vitejs/plugin-react#default runs |
+| 16 | `VITE-REACT-004` | [vite.config.ts:11](https://github.com/getshlink/shlink-dashboard/blob/4964a89282701c610a92af6d5f74eb8413f36b7a/vite.config.ts#L11) | A condition decides whether @vitejs/plugin-react#default runs |
+| 17 | `VITE-REACT-005` | [vite.config.ts:11](https://github.com/getshlink/shlink-dashboard/blob/4964a89282701c610a92af6d5f74eb8413f36b7a/vite.config.ts#L11) | A condition decides whether @vitejs/plugin-react#default runs |
+| 18 | `VITE-REACT-006` | [vite.config.ts:11](https://github.com/getshlink/shlink-dashboard/blob/4964a89282701c610a92af6d5f74eb8413f36b7a/vite.config.ts#L11) | A condition decides whether @vitejs/plugin-react#default runs |
+| 19 | `VITE-REACT-007` | [vite.config.ts:11](https://github.com/getshlink/shlink-dashboard/blob/4964a89282701c610a92af6d5f74eb8413f36b7a/vite.config.ts#L11) | A condition decides whether @vitejs/plugin-react#default runs |
 
 </details>
 
@@ -131,7 +132,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/getshlink/shlink-dashboard.git

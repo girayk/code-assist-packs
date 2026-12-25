@@ -14,15 +14,15 @@ drizzle-orm,DRIZZLE-001,Passed,src/modules/application/user/channel/channel.sche
 drizzle-orm,DRIZZLE-001,Passed,src/modules/application/user/user-source/user-source.schema.ts,9,
 drizzle-orm,DRIZZLE-001,Passed,src/modules/application/user/user.schema.ts,31,
 drizzle-orm,DRIZZLE-005,Open,src/modules/application/trait/trait.schema.ts,35,Unresolved argument of drizzle-orm#sql.join
-drizzle-orm,DRIZZLE-008,Open,src/modules/application/report/template/template.schema.ts,20,Unresolved argument of drizzle-orm#sql.raw
-drizzle-orm,DRIZZLE-008,Open,src/modules/application/report/template/template.schema.ts,24,Unresolved argument of drizzle-orm#sql.raw
-drizzle-orm,DRIZZLE-008,Open,src/modules/application/settings/settings.schema.ts,17,Unresolved argument of drizzle-orm#sql.raw
-drizzle-orm,DRIZZLE-008,Open,src/modules/application/trait/trait-name/trait-name.schema.ts,23,Unresolved argument of drizzle-orm#sql.raw
-drizzle-orm,DRIZZLE-008,Open,src/modules/application/trait/trait.schema.ts,31,Unresolved argument of drizzle-orm#sql.raw
+drizzle-orm,DRIZZLE-008,Not applicable,src/modules/application/report/template/template.schema.ts,20,
+drizzle-orm,DRIZZLE-008,Not applicable,src/modules/application/report/template/template.schema.ts,24,
+drizzle-orm,DRIZZLE-008,Not applicable,src/modules/application/settings/settings.schema.ts,17,
+drizzle-orm,DRIZZLE-008,Not applicable,src/modules/application/trait/trait-name/trait-name.schema.ts,23,
+drizzle-orm,DRIZZLE-008,Not applicable,src/modules/application/trait/trait.schema.ts,31,
 drizzle-orm,DRIZZLE-008,Open,src/modules/application/trait/trait.schema.ts,38,Unresolved argument of drizzle-orm#sql.raw
 drizzle-orm,DRIZZLE-008,Open,src/modules/application/trait/trait.schema.ts,38,Unresolved argument of drizzle-orm#sql.raw
-drizzle-orm,DRIZZLE-008,Open,src/modules/application/user/user.schema.ts,55,Unresolved argument of drizzle-orm#sql.raw
-drizzle-orm,DRIZZLE-008,Open,src/modules/application/user/user.schema.ts,59,Unresolved argument of drizzle-orm#sql.raw
+drizzle-orm,DRIZZLE-008,Not applicable,src/modules/application/user/user.schema.ts,55,
+drizzle-orm,DRIZZLE-008,Not applicable,src/modules/application/user/user.schema.ts,59,
 drizzle-orm,DRIZZLE-010,Passed,src/modules/infrastructure/database/database.client.ts,24,
 drizzle-orm,DRIZZLE-010,Passed,src/modules/infrastructure/database/database.client.ts,33,
 ioredis,IOREDIS-004,Passed,package.json,1,
@@ -68,7 +68,7 @@ ioredis,IOREDIS-019,Open,src/modules/infrastructure/redis/redis.client.ts,19,Can
 @nestjs/core,NEST-LOG-001,Open,src/modules/vendors/llm/__test__/llm.service.spec.ts,108,Unresolved argument of @nestjs/common#Logger.overrideLogger
 @nestjs/core,NEST-NODE-001,Passed,package.json,1,
 @nestjs/bullmq,NEST-QUEUE-004,Passed,src/modules/queue/delivery/delivery-queue.producer.ts,26,
-@nestjs/bullmq,NEST-QUEUE-004,Open,src/modules/queue/delivery/delivery-queue.producer.ts,27,"Unproven registration of ""delivery-slack"" in DeliveryQueueProducer"
+@nestjs/bullmq,NEST-QUEUE-004,Passed,src/modules/queue/delivery/delivery-queue.producer.ts,27,
 @nestjs/bullmq,NEST-QUEUE-004,Passed,src/modules/queue/inbound/inbound-queue.producer.ts,16,
 @nestjs/bullmq,NEST-QUEUE-004,Passed,src/modules/queue/report/report-queue.producer.ts,16,
 @nestjs/bullmq,NEST-QUEUE-005,Passed,src/modules/queue/delivery/delivery-queue.module.ts,11,

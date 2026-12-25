@@ -1,13 +1,13 @@
 # nest-boot/nest-boot
 
-The scan reported 3 warnings. Nobody has reviewed the warnings yet.
+The scan reported no problems. 544 of the 3,973 checks stayed open.
 
 | | |
 |---|---|
 | Project | [nest-boot/nest-boot](https://github.com/nest-boot/nest-boot) |
 | Commit | [`9f06206`](https://github.com/nest-boot/nest-boot/tree/9f06206baf85519d687d74bc52d87b6422fbed10) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 3,269 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -16,9 +16,9 @@ Code Assist made 3,973 checks. A check is one rule applied to one place in the c
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 3 | Code Assist found that the code breaks the rule |
+| Failed | 0 | Code Assist found that the code breaks the rule |
 | Passed | 3,314 | The code follows the rule |
-| Open | 541 | The source does not show enough to decide, so nothing is reported |
+| Open | 544 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 115 | The rule does not concern this place or the installed version |
 | **Total** | **3,973** | |
 
@@ -26,34 +26,18 @@ An open check is not a pass. There may or may not be a problem at that place.
 
 Every check is listed in [nest-boot__nest-boot.csv.gz](nest-boot__nest-boot.csv.gz). Some rows look the same, because a rule can make several checks on one line, for example one per argument.
 
-## Findings
-
-### 1. Warning: `PG-006`, 3 places
-
-| | |
-|---|---|
-| Rule | `PG-006` ([source](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698)) |
-| Severity | Warning |
-| Library | `pg` 8.23.1 |
-| Review | Not reviewed |
-
-**Problem.** Query text is sent verbatim, so interpolating runtime values into it bypasses parameter binding.
-
-**Fix.** Use parameters instead: client.query('SELECT * FROM t WHERE id = $1', [id]) or a { text, values } config object.
-
-**Locations.** Withheld, because this kind of warning can point to a security weakness. It does not prove one.
-
 ## Open checks
 
 The following table groups the open checks by the reason that Code Assist recorded. We did not test these reasons by hand.
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 538 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 463 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 78 | It is added in a way that the source does not show completely. |
 | The call cannot be followed | 3 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
-| **Total** | **541** | |
+| **Total** | **544** | |
 
-To see all 541 open checks, filter [nest-boot__nest-boot.csv.gz](nest-boot__nest-boot.csv.gz) by the outcome `Open`.
+To see all 544 open checks, filter [nest-boot__nest-boot.csv.gz](nest-boot__nest-boot.csv.gz) by the outcome `Open`.
 
 ## Results by library
 
@@ -69,7 +53,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `react` | 19.3.1 | 0 | 172 | 2 | 0 |
 | `@mikro-orm/core` | 7.2.13 | 0 | 105 | 62 | 0 |
 | `react-i18next` | 18.0.3 | 0 | 139 | 5 | 0 |
-| `pg` | 8.23.1 | 3 | 90 | 28 | 16 |
+| `pg` | 8.23.1 | 0 | 90 | 31 | 16 |
 | `vitest` | 5.1.2 | 0 | 96 | 6 | 0 |
 | `@nestjs/core` | 12.6.2 | 0 | 47 | 23 | 3 |
 | `@tanstack/react-router` | 1.171.0 | 0 | 58 | 15 | 0 |
@@ -93,7 +77,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `@mikro-orm/nestjs` | 7.1.0 | 0 | 0 | 0 | 0 |
 | `react-dom` | 19.3.1 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 4.3.5 | 0 | 0 | 0 | 0 |
-| **Total** | | **3** | **3,314** | **541** | **115** |
+| **Total** | | **0** | **3,314** | **544** | **115** |
 
 <details>
 <summary>Results by rule (197 rules)</summary>
@@ -188,7 +172,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`PG-003`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/package.json#L72-L74) | 0 | 2 | 0 | 0 |
 | [`PG-004`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 8 | 5 | 0 |
 | [`PG-005`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg-pool/index.js#L431-L446) | 0 | 3 | 0 | 0 |
-| [`PG-006`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 3 | 10 | 3 | 0 |
+| [`PG-006`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 10 | 6 | 0 |
 | [`PG-008`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/query.js#L152-L155) | 0 | 0 | 8 | 8 |
 | [`PG-009`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 15 | 0 | 1 |
 | [`PG-010`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/query.js#L160-L162) | 0 | 9 | 7 | 0 |
@@ -315,7 +299,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/nest-boot/nest-boot.git

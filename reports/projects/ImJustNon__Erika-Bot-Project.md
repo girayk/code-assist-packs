@@ -1,13 +1,13 @@
 # ImJustNon/Erika-Bot-Project
 
-The scan reported 1 warning. Nobody has reviewed the warning yet.
+The scan reported no problems. 26 of the 170 checks stayed open.
 
 | | |
 |---|---|
 | Project | [ImJustNon/Erika-Bot-Project](https://github.com/ImJustNon/Erika-Bot-Project) |
 | Commit | [`cc4f6c8`](https://github.com/ImJustNon/Erika-Bot-Project/tree/cc4f6c83e2cb996bc0d6e42957f929acfddad225) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 584 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -16,8 +16,8 @@ Code Assist made 170 checks. A check is one rule applied to one place in the cod
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 1 | Code Assist found that the code breaks the rule |
-| Passed | 15 | The code follows the rule |
+| Failed | 0 | Code Assist found that the code breaks the rule |
+| Passed | 16 | The code follows the rule |
 | Open | 26 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 128 | The rule does not concern this place or the installed version |
 | **Total** | **170** | |
@@ -26,36 +26,14 @@ An open check is not a pass. There may or may not be a problem at that place.
 
 Every check is listed in [ImJustNon__Erika-Bot-Project.csv](ImJustNon__Erika-Bot-Project.csv). Some rows look the same, because a rule can make several checks on one line, for example one per argument.
 
-## Findings
-
-### 1. Warning: `MYSQL2-007`, 1 place
-
-| | |
-|---|---|
-| Rule | `MYSQL2-007` ([source](https://github.com/sidorares/node-mysql2/blob/be78792dd66536256d6eaf40c95cea1a6845d4ff/lib/promise/pool.js#L21)) |
-| Severity | Warning |
-| Library | `mysql2` 3.6.0 |
-| Review | Not reviewed |
-
-**Problem.** A connection acquired with await pool.getConnection() must be released with connection.release(); a leaked handle exhausts the pool.
-
-**Fix.** Release the connection in a finally block: const conn = await pool.getConnection(); try { ... } finally { conn.release(); }.
-
-<details>
-<summary>The place</summary>
-
-- [database/mysql\_connection.js:7](https://github.com/ImJustNon/Erika-Bot-Project/blob/cc4f6c83e2cb996bc0d6e42957f929acfddad225/database/mysql_connection.js#L7)
-
-</details>
-
 ## Open checks
 
 The following table groups the open checks by the reason that Code Assist recorded. We did not test these reasons by hand.
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 25 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| A module or registration cannot be read | 1 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 23 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 3 | It is added in a way that the source does not show completely. |
 | **Total** | **26** | |
 
 <details>
@@ -63,8 +41,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `CORS-002` | [app/public/libs/socket.io/lib/index.ts:278](https://github.com/ImJustNon/Erika-Bot-Project/blob/cc4f6c83e2cb996bc0d6e42957f929acfddad225/app/public/libs/socket.io/lib/index.ts#L278) | Cannot verify cors#default origin |
-| 2 | `CORS-003` | [app/public/libs/socket.io/lib/index.ts:278](https://github.com/ImJustNon/Erika-Bot-Project/blob/cc4f6c83e2cb996bc0d6e42957f929acfddad225/app/public/libs/socket.io/lib/index.ts#L278) | Cannot verify cors#default origin, methods, allowedHeaders, exposedHeaders, credentials, maxAge, preflightContinue, optionsSuccessStatus, headers |
+| 1 | `CORS-002` | [app/public/libs/socket.io/lib/index.ts:278](https://github.com/ImJustNon/Erika-Bot-Project/blob/cc4f6c83e2cb996bc0d6e42957f929acfddad225/app/public/libs/socket.io/lib/index.ts#L278) | A condition decides whether cors#default runs |
+| 2 | `CORS-003` | [app/public/libs/socket.io/lib/index.ts:278](https://github.com/ImJustNon/Erika-Bot-Project/blob/cc4f6c83e2cb996bc0d6e42957f929acfddad225/app/public/libs/socket.io/lib/index.ts#L278) | A condition decides whether cors#default runs |
 | 3 | `MYSQL2-002` | [database/mysql\_connection.js:4](https://github.com/ImJustNon/Erika-Bot-Project/blob/cc4f6c83e2cb996bc0d6e42957f929acfddad225/database/mysql_connection.js#L4) | Cannot verify mysql2/promise#default.createPool ssl |
 | 4 | `MYSQL2-003` | [database/mysql\_connection.js:4](https://github.com/ImJustNon/Erika-Bot-Project/blob/cc4f6c83e2cb996bc0d6e42957f929acfddad225/database/mysql_connection.js#L4) | Cannot verify mysql2/promise#default.createPool maxPreparedStatements |
 | 5 | `MYSQL2-007` | [database/mysql\_connection.js:20](https://github.com/ImJustNon/Erika-Bot-Project/blob/cc4f6c83e2cb996bc0d6e42957f929acfddad225/database/mysql_connection.js#L20) | Unresolved chain completion for mysql2/promise#default.createPool.getConnection |
@@ -106,14 +84,14 @@ The following table lists the libraries in this project that have a rule pack.
 | `multer` | 1.4.4 | 0 | 0 | 0 | 8 |
 | `cors` | 2.8.5 | 0 | 1 | 2 | 2 |
 | `vue` | 3.3.4 | 0 | 4 | 1 | 0 |
-| `mysql2` | 3.6.0 | 1 | 0 | 3 | 0 |
+| `mysql2` | 3.6.0 | 0 | 1 | 3 | 0 |
 | `@testing-library/react` | 14.0.0 | 0 | 0 | 0 | 3 |
 | `react-dom` | 18.2.0 | 0 | 0 | 0 | 2 |
 | `vite` | 4.3.9 | 0 | 0 | 0 | 1 |
 | `@testing-library/user-event` | 14.4.3 | 0 | 0 | 0 | 0 |
 | `mongoose` | 7.4.5 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 3.3.3 | 0 | 0 | 0 | 0 |
-| **Total** | | **1** | **15** | **26** | **128** |
+| **Total** | | **0** | **16** | **26** | **128** |
 
 <details>
 <summary>Results by rule (53 rules)</summary>
@@ -147,7 +125,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`MULTER-009`](https://github.com/expressjs/multer/blob/2c380d06cdaacc68bbef8b36244493a3d33d6b88/index.js#L99-L99) | 0 | 0 | 0 | 1 |
 | [`MYSQL2-002`](https://github.com/sidorares/node-mysql2/blob/be78792dd66536256d6eaf40c95cea1a6845d4ff/lib/connection_config.js#L204-L212) | 0 | 0 | 1 | 0 |
 | [`MYSQL2-003`](https://github.com/sidorares/node-mysql2/blob/be78792dd66536256d6eaf40c95cea1a6845d4ff/lib/connection_config.js#L239-L242) | 0 | 0 | 1 | 0 |
-| [`MYSQL2-007`](https://github.com/sidorares/node-mysql2/blob/be78792dd66536256d6eaf40c95cea1a6845d4ff/lib/promise/pool.js#L21) | 1 | 0 | 1 | 0 |
+| [`MYSQL2-007`](https://github.com/sidorares/node-mysql2/blob/be78792dd66536256d6eaf40c95cea1a6845d4ff/lib/promise/pool.js#L21) | 0 | 1 | 1 | 0 |
 | [`REACT-001`](https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react/src/jsx/ReactJSXElement.js#L610-L624) | 0 | 0 | 0 | 1 |
 | [`REACT-002`](https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react/src/jsx/ReactJSXElement.js#L769-L775) | 0 | 0 | 0 | 2 |
 | [`REACT-005`](https://github.com/reactjs/react.dev/blob/3d9862bce9612a3aefb110d6e1f623e907e8bce2/src/content/reference/react/useContext.md#L35-L41) | 0 | 0 | 0 | 2 |
@@ -193,7 +171,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/ImJustNon/Erika-Bot-Project.git

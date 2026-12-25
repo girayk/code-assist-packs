@@ -1,13 +1,13 @@
 # ever-co/traduora
 
-The scan reported 66 warnings. Nobody has reviewed the warnings yet.
+The scan reported 66 warnings. The review confirmed all of them.
 
 | | |
 |---|---|
 | Project | [ever-co/traduora](https://github.com/ever-co/traduora), "Ever® Traduora - Open Translation Management Platform" |
 | Commit | [`70e86b5`](https://github.com/ever-co/traduora/tree/70e86b5a3b28365c56109336ab19a4b557b3ded6) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 613 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -35,7 +35,7 @@ Every check is listed in [ever-co__traduora.csv](ever-co__traduora.csv). Some ro
 | Rule | `RXJS-011` ([source](https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/docs_app/content/guide/importing.md#L11-L30)) |
 | Severity | Warning |
 | Library | `rxjs` 7.8.2 |
-| Review | Not reviewed |
+| Review | Confirmed by a script: 65, Confirmed by reading the code: 1 |
 
 **Problem.** Since RxJS 7.2 the documented import site for pipeable operators is 'rxjs'; importing from 'rxjs/operators' is deprecated for almost all operators (only a few old operators such as merge/concat/zip/race/combineLatest/onErrorResumeNext/partition remain there) and the path is announced for removal in a future major. The module is still exported in 7.8.2, so the rule is advisory.
 
@@ -105,7 +105,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 81 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 67 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 14 | It is added in a way that the source does not show completely. |
 | **Total** | **81** | |
 
 <details>
@@ -133,17 +134,17 @@ The following table groups the open checks by the reason that Code Assist record
 | 18 | `IOREDIS-016` | [api/src/redis/redis.module.ts:35](https://github.com/ever-co/traduora/blob/70e86b5a3b28365c56109336ab19a4b557b3ded6/api/src/redis/redis.module.ts#L35) | Cannot verify ioredis#default retryStrategy |
 | 19 | `IOREDIS-017` | [api/src/redis/redis.module.ts:35](https://github.com/ever-co/traduora/blob/70e86b5a3b28365c56109336ab19a4b557b3ded6/api/src/redis/redis.module.ts#L35) | Cannot verify ioredis#default maxRetriesPerRequest |
 | 20 | `IOREDIS-019` | [api/src/redis/redis.module.ts:35](https://github.com/ever-co/traduora/blob/70e86b5a3b28365c56109336ab19a4b557b3ded6/api/src/redis/redis.module.ts#L35) | Cannot verify ioredis#default himportFieldsets |
-| 21 | `NODEMAILER-002` | [api/src/services/mail.service.ts:49](https://github.com/ever-co/traduora/blob/70e86b5a3b28365c56109336ab19a4b557b3ded6/api/src/services/mail.service.ts#L49) | Unresolved argument of nodemailer#createTransport |
-| 22 | `NODEMAILER-003` | [api/src/services/mail.service.ts:49](https://github.com/ever-co/traduora/blob/70e86b5a3b28365c56109336ab19a4b557b3ded6/api/src/services/mail.service.ts#L49) | Cannot verify nodemailer#createTransport SES.ses |
-| 23 | `NODEMAILER-004` | [api/src/services/mail.service.ts:49](https://github.com/ever-co/traduora/blob/70e86b5a3b28365c56109336ab19a4b557b3ded6/api/src/services/mail.service.ts#L49) | Cannot verify nodemailer#createTransport SES.sesClient |
-| 24 | `NODEMAILER-007` | [api/src/services/mail.service.ts:49](https://github.com/ever-co/traduora/blob/70e86b5a3b28365c56109336ab19a4b557b3ded6/api/src/services/mail.service.ts#L49) | Cannot verify nodemailer#createTransport pool |
-| 25 | `NODEMAILER-008` | [api/src/services/mail.service.ts:49](https://github.com/ever-co/traduora/blob/70e86b5a3b28365c56109336ab19a4b557b3ded6/api/src/services/mail.service.ts#L49) | Cannot verify nodemailer#createTransport sendmail, streamTransport, jsonTransport, SES |
-| 26 | `NODEMAILER-009` | [api/src/services/mail.service.ts:49](https://github.com/ever-co/traduora/blob/70e86b5a3b28365c56109336ab19a4b557b3ded6/api/src/services/mail.service.ts#L49) | Cannot verify nodemailer#createTransport secure |
-| 27 | `NODEMAILER-010` | [api/src/services/mail.service.ts:49](https://github.com/ever-co/traduora/blob/70e86b5a3b28365c56109336ab19a4b557b3ded6/api/src/services/mail.service.ts#L49) | Cannot verify nodemailer#createTransport tls |
-| 28 | `RXJS-006` | [webapp/src/app/auth/guards/account-ready.guard.spec.ts:17](https://github.com/ever-co/traduora/blob/70e86b5a3b28365c56109336ab19a4b557b3ded6/webapp/src/app/auth/guards/account-ready.guard.spec.ts#L17) | Unresolved argument of rxjs#firstValueFrom |
-| 29 | `RXJS-006` | [webapp/src/app/auth/guards/no-auth.guard.spec.ts:17](https://github.com/ever-co/traduora/blob/70e86b5a3b28365c56109336ab19a4b557b3ded6/webapp/src/app/auth/guards/no-auth.guard.spec.ts#L17) | Unresolved argument of rxjs#firstValueFrom |
-| 30 | `RXJS-006` | [webapp/src/app/operator/guards/operator.guard.spec.ts:19](https://github.com/ever-co/traduora/blob/70e86b5a3b28365c56109336ab19a4b557b3ded6/webapp/src/app/operator/guards/operator.guard.spec.ts#L19) | Unresolved argument of rxjs#firstValueFrom |
-| 31 | `RXJS-006` | [webapp/src/app/organizations/guards/organization.guards.spec.ts:18](https://github.com/ever-co/traduora/blob/70e86b5a3b28365c56109336ab19a4b557b3ded6/webapp/src/app/organizations/guards/organization.guards.spec.ts#L18) | Unresolved argument of rxjs#firstValueFrom |
+| 21 | `NODEMAILER-002` | [api/src/services/mail.service.ts:49](https://github.com/ever-co/traduora/blob/70e86b5a3b28365c56109336ab19a4b557b3ded6/api/src/services/mail.service.ts#L49) | A condition decides whether nodemailer#createTransport runs |
+| 22 | `NODEMAILER-003` | [api/src/services/mail.service.ts:49](https://github.com/ever-co/traduora/blob/70e86b5a3b28365c56109336ab19a4b557b3ded6/api/src/services/mail.service.ts#L49) | A condition decides whether nodemailer#createTransport runs |
+| 23 | `NODEMAILER-004` | [api/src/services/mail.service.ts:49](https://github.com/ever-co/traduora/blob/70e86b5a3b28365c56109336ab19a4b557b3ded6/api/src/services/mail.service.ts#L49) | A condition decides whether nodemailer#createTransport runs |
+| 24 | `NODEMAILER-007` | [api/src/services/mail.service.ts:49](https://github.com/ever-co/traduora/blob/70e86b5a3b28365c56109336ab19a4b557b3ded6/api/src/services/mail.service.ts#L49) | A condition decides whether nodemailer#createTransport runs |
+| 25 | `NODEMAILER-008` | [api/src/services/mail.service.ts:49](https://github.com/ever-co/traduora/blob/70e86b5a3b28365c56109336ab19a4b557b3ded6/api/src/services/mail.service.ts#L49) | A condition decides whether nodemailer#createTransport runs |
+| 26 | `NODEMAILER-009` | [api/src/services/mail.service.ts:49](https://github.com/ever-co/traduora/blob/70e86b5a3b28365c56109336ab19a4b557b3ded6/api/src/services/mail.service.ts#L49) | A condition decides whether nodemailer#createTransport runs |
+| 27 | `NODEMAILER-010` | [api/src/services/mail.service.ts:49](https://github.com/ever-co/traduora/blob/70e86b5a3b28365c56109336ab19a4b557b3ded6/api/src/services/mail.service.ts#L49) | A condition decides whether nodemailer#createTransport runs |
+| 28 | `RXJS-006` | [webapp/src/app/auth/guards/account-ready.guard.spec.ts:17](https://github.com/ever-co/traduora/blob/70e86b5a3b28365c56109336ab19a4b557b3ded6/webapp/src/app/auth/guards/account-ready.guard.spec.ts#L17) | A condition decides whether rxjs#firstValueFrom runs |
+| 29 | `RXJS-006` | [webapp/src/app/auth/guards/no-auth.guard.spec.ts:17](https://github.com/ever-co/traduora/blob/70e86b5a3b28365c56109336ab19a4b557b3ded6/webapp/src/app/auth/guards/no-auth.guard.spec.ts#L17) | A condition decides whether rxjs#firstValueFrom runs |
+| 30 | `RXJS-006` | [webapp/src/app/operator/guards/operator.guard.spec.ts:19](https://github.com/ever-co/traduora/blob/70e86b5a3b28365c56109336ab19a4b557b3ded6/webapp/src/app/operator/guards/operator.guard.spec.ts#L19) | A condition decides whether rxjs#firstValueFrom runs |
+| 31 | `RXJS-006` | [webapp/src/app/organizations/guards/organization.guards.spec.ts:18](https://github.com/ever-co/traduora/blob/70e86b5a3b28365c56109336ab19a4b557b3ded6/webapp/src/app/organizations/guards/organization.guards.spec.ts#L18) | A condition decides whether rxjs#firstValueFrom runs |
 | 32 | `RXJS-008` | [webapp/src/app/auth/services/error.interceptor.ts:31](https://github.com/ever-co/traduora/blob/70e86b5a3b28365c56109336ab19a4b557b3ded6/webapp/src/app/auth/services/error.interceptor.ts#L31) | Unresolved argument of rxjs#throwError |
 | 33 | `RXJS-008` | [webapp/src/app/auth/stores/auth.state.ts:317](https://github.com/ever-co/traduora/blob/70e86b5a3b28365c56109336ab19a4b557b3ded6/webapp/src/app/auth/stores/auth.state.ts#L317) | Unresolved argument of rxjs#throwError |
 | 34 | `RXJS-008` | [webapp/src/app/auth/stores/auth.state.ts:332](https://github.com/ever-co/traduora/blob/70e86b5a3b28365c56109336ab19a4b557b3ded6/webapp/src/app/auth/stores/auth.state.ts#L332) | Unresolved argument of rxjs#throwError |
@@ -154,8 +155,8 @@ The following table groups the open checks by the reason that Code Assist record
 | 39 | `RXJS-008` | [webapp/src/app/auth/stores/auth.state.ts:584](https://github.com/ever-co/traduora/blob/70e86b5a3b28365c56109336ab19a4b557b3ded6/webapp/src/app/auth/stores/auth.state.ts#L584) | Unresolved argument of rxjs#throwError |
 | 40 | `RXJS-008` | [webapp/src/app/auth/stores/auth.state.ts:596](https://github.com/ever-co/traduora/blob/70e86b5a3b28365c56109336ab19a4b557b3ded6/webapp/src/app/auth/stores/auth.state.ts#L596) | Unresolved argument of rxjs#throwError |
 | 41 | `RXJS-008` | [webapp/src/app/auth/stores/auth.state.ts:629](https://github.com/ever-co/traduora/blob/70e86b5a3b28365c56109336ab19a4b557b3ded6/webapp/src/app/auth/stores/auth.state.ts#L629) | Unresolved argument of rxjs#throwError |
-| 42 | `RXJS-008` | [webapp/src/app/ever-platform/services/ever-platform.service.ts:197](https://github.com/ever-co/traduora/blob/70e86b5a3b28365c56109336ab19a4b557b3ded6/webapp/src/app/ever-platform/services/ever-platform.service.ts#L197) | Unresolved argument of rxjs#throwError |
-| 43 | `RXJS-008` | [webapp/src/app/organizations/services/organization-ever-connect.service.ts:55](https://github.com/ever-co/traduora/blob/70e86b5a3b28365c56109336ab19a4b557b3ded6/webapp/src/app/organizations/services/organization-ever-connect.service.ts#L55) | Unresolved argument of rxjs#throwError |
+| 42 | `RXJS-008` | [webapp/src/app/ever-platform/services/ever-platform.service.ts:197](https://github.com/ever-co/traduora/blob/70e86b5a3b28365c56109336ab19a4b557b3ded6/webapp/src/app/ever-platform/services/ever-platform.service.ts#L197) | A condition decides whether rxjs#throwError runs |
+| 43 | `RXJS-008` | [webapp/src/app/organizations/services/organization-ever-connect.service.ts:55](https://github.com/ever-co/traduora/blob/70e86b5a3b28365c56109336ab19a4b557b3ded6/webapp/src/app/organizations/services/organization-ever-connect.service.ts#L55) | A condition decides whether rxjs#throwError runs |
 | 44 | `RXJS-008` | [webapp/src/app/projects/components/export-locale/export-locale.component.ts:63](https://github.com/ever-co/traduora/blob/70e86b5a3b28365c56109336ab19a4b557b3ded6/webapp/src/app/projects/components/export-locale/export-locale.component.ts#L63) | Unresolved argument of rxjs#throwError |
 | 45 | `RXJS-008` | [webapp/src/app/projects/stores/project-client.state.ts:97](https://github.com/ever-co/traduora/blob/70e86b5a3b28365c56109336ab19a4b557b3ded6/webapp/src/app/projects/stores/project-client.state.ts#L97) | Unresolved argument of rxjs#throwError |
 | 46 | `RXJS-008` | [webapp/src/app/projects/stores/project-client.state.ts:110](https://github.com/ever-co/traduora/blob/70e86b5a3b28365c56109336ab19a4b557b3ded6/webapp/src/app/projects/stores/project-client.state.ts#L110) | Unresolved argument of rxjs#throwError |
@@ -193,7 +194,7 @@ The following table groups the open checks by the reason that Code Assist record
 | 78 | `RXJS-008` | [webapp/src/app/projects/stores/translations.state.ts:173](https://github.com/ever-co/traduora/blob/70e86b5a3b28365c56109336ab19a4b557b3ded6/webapp/src/app/projects/stores/translations.state.ts#L173) | Unresolved argument of rxjs#throwError |
 | 79 | `RXJS-008` | [webapp/src/app/projects/stores/translations.state.ts:193](https://github.com/ever-co/traduora/blob/70e86b5a3b28365c56109336ab19a4b557b3ded6/webapp/src/app/projects/stores/translations.state.ts#L193) | Unresolved argument of rxjs#throwError |
 | 80 | `RXJS-008` | [webapp/src/app/projects/stores/translations.state.ts:237](https://github.com/ever-co/traduora/blob/70e86b5a3b28365c56109336ab19a4b557b3ded6/webapp/src/app/projects/stores/translations.state.ts#L237) | Unresolved argument of rxjs#throwError |
-| 81 | `RXJS-008` | [webapp/src/app/shared/guards/can.guard.spec.ts:32](https://github.com/ever-co/traduora/blob/70e86b5a3b28365c56109336ab19a4b557b3ded6/webapp/src/app/shared/guards/can.guard.spec.ts#L32) | Unresolved argument of rxjs#throwError |
+| 81 | `RXJS-008` | [webapp/src/app/shared/guards/can.guard.spec.ts:32](https://github.com/ever-co/traduora/blob/70e86b5a3b28365c56109336ab19a4b557b3ded6/webapp/src/app/shared/guards/can.guard.spec.ts#L32) | A condition decides whether rxjs#throwError runs |
 
 </details>
 
@@ -364,7 +365,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/ever-co/traduora.git

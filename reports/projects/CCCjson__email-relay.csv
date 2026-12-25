@@ -181,22 +181,22 @@ next,NEXT-TARGET-001,Not applicable,next.config.mjs,1,
 next,NEXT-WORKSPACE-001,Not applicable,next.config.mjs,1,
 openai,OPENAI-002,Passed,lib/filter/stage2.ts,81,
 openai,OPENAI-003,Passed,lib/filter/stage2.ts,81,
-pg,PG-001,Open,scripts/purge-threads.mjs,30,Unresolved argument of pg#Client
+pg,PG-001,Open,scripts/purge-threads.mjs,30,A condition decides whether pg#Client runs
 pg,PG-001,Passed,scripts/purge-threads.mjs,32,
 pg,PG-001,Passed,scripts/purge-threads.mjs,41,
 pg,PG-001,Passed,scripts/purge-threads.mjs,42,
 pg,PG-001,Passed,scripts/purge-threads.mjs,44,
-pg,PG-004,Open,scripts/purge-threads.mjs,30,Unresolved argument of pg#Client
+pg,PG-004,Open,scripts/purge-threads.mjs,30,A condition decides whether pg#Client runs
 pg,PG-004,Passed,scripts/purge-threads.mjs,32,
 pg,PG-004,Passed,scripts/purge-threads.mjs,41,
 pg,PG-004,Passed,scripts/purge-threads.mjs,42,
 pg,PG-004,Passed,scripts/purge-threads.mjs,44,
-pg,PG-006,Open,scripts/purge-threads.mjs,30,Unresolved argument of pg#Client
+pg,PG-006,Open,scripts/purge-threads.mjs,30,A condition decides whether pg#Client runs
 pg,PG-006,Passed,scripts/purge-threads.mjs,32,
 pg,PG-006,Passed,scripts/purge-threads.mjs,41,
 pg,PG-006,Passed,scripts/purge-threads.mjs,42,
 pg,PG-006,Passed,scripts/purge-threads.mjs,44,
-pg,PG-008,Open,scripts/purge-threads.mjs,30,Cannot verify pg#Client text
+pg,PG-008,Open,scripts/purge-threads.mjs,30,A condition decides whether pg#Client runs
 pg,PG-008,Not applicable,scripts/purge-threads.mjs,32,
 pg,PG-008,Not applicable,scripts/purge-threads.mjs,41,
 pg,PG-008,Not applicable,scripts/purge-threads.mjs,42,
@@ -206,7 +206,7 @@ pg,PG-009,Passed,scripts/purge-threads.mjs,32,
 pg,PG-009,Passed,scripts/purge-threads.mjs,41,
 pg,PG-009,Passed,scripts/purge-threads.mjs,42,
 pg,PG-009,Passed,scripts/purge-threads.mjs,44,
-pg,PG-010,Open,scripts/purge-threads.mjs,30,Unresolved argument of pg#Client
+pg,PG-010,Open,scripts/purge-threads.mjs,30,A condition decides whether pg#Client runs
 pg,PG-010,Passed,scripts/purge-threads.mjs,32,
 pg,PG-010,Passed,scripts/purge-threads.mjs,41,
 pg,PG-010,Passed,scripts/purge-threads.mjs,42,
@@ -220,19 +220,19 @@ pg,PG-020,Passed,scripts/purge-threads.mjs,32,
 pg,PG-020,Passed,scripts/purge-threads.mjs,41,
 pg,PG-020,Passed,scripts/purge-threads.mjs,42,
 pg,PG-020,Passed,scripts/purge-threads.mjs,44,
-@prisma/client,PRISMA-011,Open,lib/db.ts,49,Unresolved argument of @prisma/client#PrismaClient
+@prisma/client,PRISMA-011,Open,lib/db.ts,49,A condition decides whether @prisma/client#PrismaClient runs
 @prisma/client,PRISMA-011,Passed,lib/db.ts,79,
-@prisma/client,PRISMA-012,Open,lib/db.ts,49,"Cannot verify @prisma/client#PrismaClient datasourceUrl, datasources"
+@prisma/client,PRISMA-012,Open,lib/db.ts,49,A condition decides whether @prisma/client#PrismaClient runs
 @prisma/client,PRISMA-012,Passed,lib/db.ts,79,
-@prisma/client,PRISMA-015,Open,lib/db.ts,49,"Cannot verify @prisma/client#PrismaClient errorFormat, adapter, accelerateUrl, log, transactionOptions, omit, comments, queryPlanCacheMaxSize, __internal"
+@prisma/client,PRISMA-015,Open,lib/db.ts,49,A condition decides whether @prisma/client#PrismaClient runs
 @prisma/client,PRISMA-015,Passed,lib/db.ts,79,
-@prisma/client,PRISMA-016,Open,lib/db.ts,49,Cannot verify @prisma/client#PrismaClient comments
+@prisma/client,PRISMA-016,Open,lib/db.ts,49,A condition decides whether @prisma/client#PrismaClient runs
 @prisma/client,PRISMA-016,Passed,lib/db.ts,79,
-@prisma/client,PRISMA-017,Open,lib/db.ts,49,Cannot verify @prisma/client#PrismaClient queryPlanCacheMaxSize
+@prisma/client,PRISMA-017,Open,lib/db.ts,49,A condition decides whether @prisma/client#PrismaClient runs
 @prisma/client,PRISMA-017,Passed,lib/db.ts,79,
-@prisma/client,PRISMA-018,Open,lib/db.ts,49,Cannot verify @prisma/client#PrismaClient accelerateUrl
+@prisma/client,PRISMA-018,Open,lib/db.ts,49,A condition decides whether @prisma/client#PrismaClient runs
 @prisma/client,PRISMA-018,Passed,lib/db.ts,79,
-@prisma/client,PRISMA-019,Open,lib/db.ts,49,Cannot verify @prisma/client#PrismaClient omit
+@prisma/client,PRISMA-019,Open,lib/db.ts,49,A condition decides whether @prisma/client#PrismaClient runs
 @prisma/client,PRISMA-019,Passed,lib/db.ts,79,
 react,REACT-016,Not applicable,app/admin/page.tsx,29,
 react,REACT-016,Not applicable,app/admin/page.tsx,33,
@@ -256,8 +256,8 @@ react,REACT-018,Not applicable,app/page.tsx,118,
 react,REACT-018,Not applicable,app/page.tsx,132,
 react,REACT-018,Not applicable,app/page.tsx,141,
 react,REACT-018,Not applicable,app/page.tsx,358,
-resend,RESEND-004,Open,lib/mail/resend.ts,21,Unresolved argument of resend#Resend
-resend,RESEND-004,Open,lib/mail/resend.ts,22,Unresolved argument of resend#Resend
+resend,RESEND-004,Open,lib/mail/resend.ts,21,A condition decides whether resend#Resend runs
+resend,RESEND-004,Open,lib/mail/resend.ts,22,A condition decides whether resend#Resend runs
 vitest,VITEST-002,Passed,tests/filter-orchestration.test.ts,19,
 vitest,VITEST-002,Passed,tests/loopback.test.ts,40,
 vitest,VITEST-003,Passed,tests/filter-orchestration.test.ts,6,

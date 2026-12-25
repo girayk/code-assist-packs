@@ -6,8 +6,8 @@ The scan reported no problems. 22 of the 515 checks stayed open.
 |---|---|
 | Project | [Adjalma/instagram-automation-titan](https://github.com/Adjalma/instagram-automation-titan) |
 | Commit | [`197deed`](https://github.com/Adjalma/instagram-automation-titan/tree/197deedfa11380afa1286cee79628f00ddf5f957) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 147 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 22 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 13 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 9 | It is added in a way that the source does not show completely. |
 | **Total** | **22** | |
 
 <details>
@@ -40,23 +41,23 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `DATEFNS-008` | [client/src/pages/ComponentShowcase.tsx:485](https://github.com/Adjalma/instagram-automation-titan/blob/197deedfa11380afa1286cee79628f00ddf5f957/client/src/pages/ComponentShowcase.tsx#L485) | Unresolved argument of date-fns#format |
-| 2 | `DATEFNS-008` | [client/src/pages/ComponentShowcase.tsx:508](https://github.com/Adjalma/instagram-automation-titan/blob/197deedfa11380afa1286cee79628f00ddf5f957/client/src/pages/ComponentShowcase.tsx#L508) | Unresolved argument of date-fns#format |
-| 3 | `DATEFNS-008` | [client/src/pages/ComponentShowcase.tsx:530](https://github.com/Adjalma/instagram-automation-titan/blob/197deedfa11380afa1286cee79628f00ddf5f957/client/src/pages/ComponentShowcase.tsx#L530) | Unresolved argument of date-fns#format |
-| 4 | `MYSQL2-002` | [api/server.js:252](https://github.com/Adjalma/instagram-automation-titan/blob/197deedfa11380afa1286cee79628f00ddf5f957/api/server.js#L252) | Cannot verify mysql2#createPool ssl |
+| 1 | `DATEFNS-008` | [client/src/pages/ComponentShowcase.tsx:485](https://github.com/Adjalma/instagram-automation-titan/blob/197deedfa11380afa1286cee79628f00ddf5f957/client/src/pages/ComponentShowcase.tsx#L485) | A condition decides whether date-fns#format runs |
+| 2 | `DATEFNS-008` | [client/src/pages/ComponentShowcase.tsx:508](https://github.com/Adjalma/instagram-automation-titan/blob/197deedfa11380afa1286cee79628f00ddf5f957/client/src/pages/ComponentShowcase.tsx#L508) | A condition decides whether date-fns#format runs |
+| 3 | `DATEFNS-008` | [client/src/pages/ComponentShowcase.tsx:530](https://github.com/Adjalma/instagram-automation-titan/blob/197deedfa11380afa1286cee79628f00ddf5f957/client/src/pages/ComponentShowcase.tsx#L530) | A condition decides whether date-fns#format runs |
+| 4 | `MYSQL2-002` | [api/server.js:252](https://github.com/Adjalma/instagram-automation-titan/blob/197deedfa11380afa1286cee79628f00ddf5f957/api/server.js#L252) | A condition decides whether mysql2#createPool runs |
 | 5 | `MYSQL2-002` | [fix-linkedin-jwt.mjs:4](https://github.com/Adjalma/instagram-automation-titan/blob/197deedfa11380afa1286cee79628f00ddf5f957/fix-linkedin-jwt.mjs#L4) | Cannot verify mysql2/promise#default.createConnection ssl |
 | 6 | `MYSQL2-002` | [fix-linkedin-urn.mjs:4](https://github.com/Adjalma/instagram-automation-titan/blob/197deedfa11380afa1286cee79628f00ddf5f957/fix-linkedin-urn.mjs#L4) | Cannot verify mysql2/promise#default.createConnection ssl |
 | 7 | `MYSQL2-002` | [get-media-urls.mjs:5](https://github.com/Adjalma/instagram-automation-titan/blob/197deedfa11380afa1286cee79628f00ddf5f957/get-media-urls.mjs#L5) | Cannot verify mysql2/promise#createPool ssl |
 | 8 | `MYSQL2-002` | [migrate.mjs:7](https://github.com/Adjalma/instagram-automation-titan/blob/197deedfa11380afa1286cee79628f00ddf5f957/migrate.mjs#L7) | Cannot verify mysql2/promise#default.createConnection ssl |
-| 9 | `MYSQL2-002` | [server/db.ts:45](https://github.com/Adjalma/instagram-automation-titan/blob/197deedfa11380afa1286cee79628f00ddf5f957/server/db.ts#L45) | Cannot verify mysql2#createPool ssl |
-| 10 | `MYSQL2-003` | [api/server.js:252](https://github.com/Adjalma/instagram-automation-titan/blob/197deedfa11380afa1286cee79628f00ddf5f957/api/server.js#L252) | Cannot verify mysql2#createPool maxPreparedStatements |
+| 9 | `MYSQL2-002` | [server/db.ts:45](https://github.com/Adjalma/instagram-automation-titan/blob/197deedfa11380afa1286cee79628f00ddf5f957/server/db.ts#L45) | A condition decides whether mysql2#createPool runs |
+| 10 | `MYSQL2-003` | [api/server.js:252](https://github.com/Adjalma/instagram-automation-titan/blob/197deedfa11380afa1286cee79628f00ddf5f957/api/server.js#L252) | A condition decides whether mysql2#createPool runs |
 | 11 | `MYSQL2-003` | [fix-linkedin-jwt.mjs:4](https://github.com/Adjalma/instagram-automation-titan/blob/197deedfa11380afa1286cee79628f00ddf5f957/fix-linkedin-jwt.mjs#L4) | Cannot verify mysql2/promise#default.createConnection maxPreparedStatements |
 | 12 | `MYSQL2-003` | [fix-linkedin-urn.mjs:4](https://github.com/Adjalma/instagram-automation-titan/blob/197deedfa11380afa1286cee79628f00ddf5f957/fix-linkedin-urn.mjs#L4) | Cannot verify mysql2/promise#default.createConnection maxPreparedStatements |
 | 13 | `MYSQL2-003` | [get-media-urls.mjs:5](https://github.com/Adjalma/instagram-automation-titan/blob/197deedfa11380afa1286cee79628f00ddf5f957/get-media-urls.mjs#L5) | Cannot verify mysql2/promise#createPool maxPreparedStatements |
 | 14 | `MYSQL2-003` | [migrate.mjs:7](https://github.com/Adjalma/instagram-automation-titan/blob/197deedfa11380afa1286cee79628f00ddf5f957/migrate.mjs#L7) | Cannot verify mysql2/promise#default.createConnection maxPreparedStatements |
-| 15 | `MYSQL2-003` | [server/db.ts:45](https://github.com/Adjalma/instagram-automation-titan/blob/197deedfa11380afa1286cee79628f00ddf5f957/server/db.ts#L45) | Cannot verify mysql2#createPool maxPreparedStatements |
-| 16 | `MYSQL2-004` | [fix-linkedin-urn.mjs:24](https://github.com/Adjalma/instagram-automation-titan/blob/197deedfa11380afa1286cee79628f00ddf5f957/fix-linkedin-urn.mjs#L24) | Unresolved argument of mysql2/promise#default.createConnection |
-| 17 | `MYSQL2-004` | [fix-linkedin-urn.mjs:36](https://github.com/Adjalma/instagram-automation-titan/blob/197deedfa11380afa1286cee79628f00ddf5f957/fix-linkedin-urn.mjs#L36) | Unresolved argument of mysql2/promise#default.createConnection |
+| 15 | `MYSQL2-003` | [server/db.ts:45](https://github.com/Adjalma/instagram-automation-titan/blob/197deedfa11380afa1286cee79628f00ddf5f957/server/db.ts#L45) | A condition decides whether mysql2#createPool runs |
+| 16 | `MYSQL2-004` | [fix-linkedin-urn.mjs:24](https://github.com/Adjalma/instagram-automation-titan/blob/197deedfa11380afa1286cee79628f00ddf5f957/fix-linkedin-urn.mjs#L24) | A condition decides whether mysql2/promise#default.createConnection runs |
+| 17 | `MYSQL2-004` | [fix-linkedin-urn.mjs:36](https://github.com/Adjalma/instagram-automation-titan/blob/197deedfa11380afa1286cee79628f00ddf5f957/fix-linkedin-urn.mjs#L36) | A condition decides whether mysql2/promise#default.createConnection runs |
 | 18 | `MYSQL2-004` | [migrate.mjs:72](https://github.com/Adjalma/instagram-automation-titan/blob/197deedfa11380afa1286cee79628f00ddf5f957/migrate.mjs#L72) | Unresolved argument of mysql2/promise#default.createConnection |
 | 19 | `RHF-001` | [client/src/components/ui/form.tsx:40](https://github.com/Adjalma/instagram-automation-titan/blob/197deedfa11380afa1286cee79628f00ddf5f957/client/src/components/ui/form.tsx#L40) | Cannot verify react-hook-form#Controller render |
 | 20 | `RHF-010` | [client/src/components/ui/form.tsx:40](https://github.com/Adjalma/instagram-automation-titan/blob/197deedfa11380afa1286cee79628f00ddf5f957/client/src/components/ui/form.tsx#L40) | Cannot verify react-hook-form#Controller name |
@@ -163,7 +164,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Adjalma/instagram-automation-titan.git

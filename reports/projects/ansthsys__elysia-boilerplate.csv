@@ -19,7 +19,7 @@ drizzle-orm,DRIZZLE-004,Passed,src/infra/db/schema/relations.ts,8,
 drizzle-orm,DRIZZLE-004,Passed,src/infra/db/schema/relations.ts,13,
 drizzle-orm,DRIZZLE-004,Passed,src/infra/db/schema/relations.ts,17,
 drizzle-orm,DRIZZLE-004,Passed,src/infra/db/schema/relations.ts,21,
-drizzle-orm,DRIZZLE-006,Open,src/infra/db/factories/users.ts,20,Unresolved argument of drizzle-orm/bun-sql#drizzle
+drizzle-orm,DRIZZLE-006,Open,src/infra/db/factories/users.ts,20,A condition decides whether drizzle-orm/bun-sql#drizzle runs
 drizzle-orm,DRIZZLE-006,Passed,src/modules/categories/repository.ts,26,
 drizzle-orm,DRIZZLE-006,Passed,src/modules/notifications/repository.ts,37,
 drizzle-orm,DRIZZLE-006,Passed,src/modules/notifications/repository.ts,46,
@@ -154,15 +154,6 @@ drizzle-orm,DRIZZLE-018,Open,src/modules/categories/repository.ts,21,Unresolved 
 drizzle-orm,DRIZZLE-018,Open,src/modules/files/repository.ts,23,Unresolved argument of drizzle-orm/bun-sql#drizzle
 drizzle-orm,DRIZZLE-018,Open,src/modules/notifications/repository.ts,9,Unresolved argument of drizzle-orm/bun-sql#drizzle
 drizzle-orm,DRIZZLE-018,Passed,src/modules/posts/repository.ts,50,
-drizzle-orm,DRIZZLE-019,Passed,src/infra/db/factories/users.ts,20,
-drizzle-orm,DRIZZLE-019,Passed,src/modules/categories/repository.ts,26,
-drizzle-orm,DRIZZLE-019,Passed,src/modules/categories/repository.ts,35,
-drizzle-orm,DRIZZLE-019,Passed,src/modules/files/repository.ts,28,
-drizzle-orm,DRIZZLE-019,Passed,src/modules/notifications/repository.ts,37,
-drizzle-orm,DRIZZLE-019,Passed,src/modules/notifications/repository.ts,46,
-drizzle-orm,DRIZZLE-019,Passed,src/modules/posts/repository.ts,58,
-drizzle-orm,DRIZZLE-019,Passed,src/modules/posts/repository.ts,67,
-drizzle-orm,DRIZZLE-019,Passed,test/fixtures/cache.ts,19,
 elysia,ELYSIA-004,Not applicable,.agents/skills/elysiajs-v1/examples/basic.ts,3,
 elysia,ELYSIA-004,Not applicable,.agents/skills/elysiajs-v1/examples/body-parser.ts,3,
 elysia,ELYSIA-004,Not applicable,.agents/skills/elysiajs-v1/examples/complex.ts,3,
@@ -185,7 +176,7 @@ elysia,ELYSIA-004,Not applicable,src/app.ts,21,
 elysia,ELYSIA-004,Not applicable,src/http/plugins/auth-guard.ts,57,
 elysia,ELYSIA-004,Not applicable,src/http/plugins/auth-routes.ts,6,
 elysia,ELYSIA-004,Not applicable,src/http/plugins/error-handler.ts,12,
-elysia,ELYSIA-004,Open,src/http/plugins/openapi.ts,46,Cannot verify elysia#Elysia cookie.secrets
+elysia,ELYSIA-004,Open,src/http/plugins/openapi.ts,46,A condition decides whether elysia#Elysia runs
 elysia,ELYSIA-004,Not applicable,src/http/plugins/rate-limit.ts,13,
 elysia,ELYSIA-004,Not applicable,src/http/plugins/request-logger.ts,15,
 elysia,ELYSIA-004,Not applicable,src/http/plugins/security-headers.ts,4,
@@ -207,20 +198,20 @@ elysia,ELYSIA-004,Not applicable,test/guards.test.ts,7,
 elysia,ELYSIA-004,Not applicable,test/request-logger.test.ts,28,
 elysia,ELYSIA-006,Passed,.agents/skills/elysiajs-v1/examples/map-response.ts,3,
 nodemailer,NODEMAILER-001,Not applicable,package.json,1,
-nodemailer,NODEMAILER-002,Open,src/infra/mail.ts,16,Unresolved argument of nodemailer#default.createTransport
-nodemailer,NODEMAILER-003,Open,src/infra/mail.ts,16,Cannot verify nodemailer#default.createTransport SES.ses
-nodemailer,NODEMAILER-004,Open,src/infra/mail.ts,16,Cannot verify nodemailer#default.createTransport SES.sesClient
-nodemailer,NODEMAILER-007,Open,src/infra/mail.ts,16,Cannot verify nodemailer#default.createTransport pool
-nodemailer,NODEMAILER-008,Open,src/infra/mail.ts,16,"Cannot verify nodemailer#default.createTransport sendmail, streamTransport, jsonTransport, SES"
-nodemailer,NODEMAILER-009,Open,src/infra/mail.ts,16,Cannot verify nodemailer#default.createTransport secure
-nodemailer,NODEMAILER-010,Open,src/infra/mail.ts,16,Cannot verify nodemailer#default.createTransport tls
+nodemailer,NODEMAILER-002,Open,src/infra/mail.ts,16,A condition decides whether nodemailer#default.createTransport runs
+nodemailer,NODEMAILER-003,Open,src/infra/mail.ts,16,A condition decides whether nodemailer#default.createTransport runs
+nodemailer,NODEMAILER-004,Open,src/infra/mail.ts,16,A condition decides whether nodemailer#default.createTransport runs
+nodemailer,NODEMAILER-007,Open,src/infra/mail.ts,16,A condition decides whether nodemailer#default.createTransport runs
+nodemailer,NODEMAILER-008,Open,src/infra/mail.ts,16,A condition decides whether nodemailer#default.createTransport runs
+nodemailer,NODEMAILER-009,Open,src/infra/mail.ts,16,A condition decides whether nodemailer#default.createTransport runs
+nodemailer,NODEMAILER-010,Open,src/infra/mail.ts,16,A condition decides whether nodemailer#default.createTransport runs
 pg-boss,PGBOSS-001,Passed,src/infra/boss.ts,4,
 pg-boss,PGBOSS-002,Passed,src/jobs/send-mail.ts,15,
 pg-boss,PGBOSS-002,Passed,test/jobs.test.ts,67,
 pg-boss,PGBOSS-003,Passed,src/jobs/posts-digest.ts,23,
 pg-boss,PGBOSS-003,Passed,src/jobs/send-mail.ts,25,
 pg-boss,PGBOSS-003,Passed,test/jobs.test.ts,63,
-pg-boss,PGBOSS-004,Open,src/jobs/posts-digest.ts,31,Unresolved argument of pg-boss#PgBoss
+pg-boss,PGBOSS-004,Open,src/jobs/posts-digest.ts,31,A condition decides whether pg-boss#PgBoss runs
 pg-boss,PGBOSS-006,Not applicable,package.json,1,
 pg-boss,PGBOSS-007,Passed,src/jobs/send-mail.ts,15,
 pg-boss,PGBOSS-007,Passed,test/jobs.test.ts,67,

@@ -6,8 +6,8 @@ The scan reported no problems. 4 of the 17 checks stayed open.
 |---|---|
 | Project | [cesarwerlich/creator-intel-pipeline](https://github.com/cesarwerlich/creator-intel-pipeline), "Creator intelligence and data-ingestion pipeline. Connects to subreddits, Discord communities, and Skool learning bootcamps to extract workflows, visual benchmark configurations, and monetization insi" |
 | Commit | [`1cad287`](https://github.com/cesarwerlich/creator-intel-pipeline/tree/1cad287b292e3b3807048ddd74d125d45191e6ed) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 16 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 4 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 2 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 2 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | **Total** | **4** | |
 
 <details>
@@ -40,8 +41,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `PLAYWRIGHT-007` | [src/scripts/ingest-playwright.ts:100](https://github.com/cesarwerlich/creator-intel-pipeline/blob/1cad287b292e3b3807048ddd74d125d45191e6ed/src/scripts/ingest-playwright.ts#L100) | Cannot verify playwright#chromium.launch devtools |
-| 2 | `PLAYWRIGHT-007` | [src/scripts/ingest-playwright.ts:105](https://github.com/cesarwerlich/creator-intel-pipeline/blob/1cad287b292e3b3807048ddd74d125d45191e6ed/src/scripts/ingest-playwright.ts#L105) | Cannot verify playwright#chromium.launch devtools |
+| 1 | `PLAYWRIGHT-007` | [src/scripts/ingest-playwright.ts:100](https://github.com/cesarwerlich/creator-intel-pipeline/blob/1cad287b292e3b3807048ddd74d125d45191e6ed/src/scripts/ingest-playwright.ts#L100) | A condition decides whether playwright#chromium.launch runs |
+| 2 | `PLAYWRIGHT-007` | [src/scripts/ingest-playwright.ts:105](https://github.com/cesarwerlich/creator-intel-pipeline/blob/1cad287b292e3b3807048ddd74d125d45191e6ed/src/scripts/ingest-playwright.ts#L105) | A condition decides whether playwright#chromium.launch runs |
 | 3 | `SUPABASE-002` | [src/db.ts:29](https://github.com/cesarwerlich/creator-intel-pipeline/blob/1cad287b292e3b3807048ddd74d125d45191e6ed/src/db.ts#L29) | Unresolved argument of @supabase/supabase-js#createClient |
 | 4 | `SUPABASE-003` | [src/db.ts:29](https://github.com/cesarwerlich/creator-intel-pipeline/blob/1cad287b292e3b3807048ddd74d125d45191e6ed/src/db.ts#L29) | Unresolved argument of @supabase/supabase-js#createClient |
 
@@ -94,7 +95,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/cesarwerlich/creator-intel-pipeline.git

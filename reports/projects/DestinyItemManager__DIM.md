@@ -1,53 +1,30 @@
 # DestinyItemManager/DIM
 
-The scan reported 2 warnings. Nobody has reviewed the warnings yet.
+The scan reported no problems. 8 of the 668 checks stayed open.
 
 | | |
 |---|---|
 | Project | [DestinyItemManager/DIM](https://github.com/DestinyItemManager/DIM), "An item manager for Destiny." |
 | Commit | [`6d19cdf`](https://github.com/DestinyItemManager/DIM/tree/6d19cdf86972abba25f12e870bad1aea3c973c03) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 861 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 677 checks. A check is one rule applied to one place in the code.
+Code Assist made 668 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 2 | Code Assist found that the code breaks the rule |
-| Passed | 663 | The code follows the rule |
-| Open | 9 | The source does not show enough to decide, so nothing is reported |
+| Failed | 0 | Code Assist found that the code breaks the rule |
+| Passed | 657 | The code follows the rule |
+| Open | 8 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 3 | The rule does not concern this place or the installed version |
-| **Total** | **677** | |
+| **Total** | **668** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
 Every check is listed in [DestinyItemManager__DIM.csv](DestinyItemManager__DIM.csv).
-
-## Findings
-
-### 1. Warning: `I18NEXT-008`, 2 places
-
-| | |
-|---|---|
-| Rule | `I18NEXT-008` ([source](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L520-L534)) |
-| Severity | Warning |
-| Library | `i18next` 27.2.15 |
-| Review | Not reviewed |
-
-**Problem.** i18next.changeLanguage() returns a promise that settles once the new language's bundles are loaded.
-
-**Fix.** Await changeLanguage(), or pass the callback as its second argument, before reading translations.
-
-<details>
-<summary>All 2 places</summary>
-
-- [src/app/utils/time.test.ts:34](https://github.com/DestinyItemManager/DIM/blob/6d19cdf86972abba25f12e870bad1aea3c973c03/src/app/utils/time.test.ts#L34)
-- [src/app/utils/time.test.ts:69](https://github.com/DestinyItemManager/DIM/blob/6d19cdf86972abba25f12e870bad1aea3c973c03/src/app/utils/time.test.ts#L69)
-
-</details>
 
 ## Open checks
 
@@ -55,23 +32,23 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 9 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| **Total** | **9** | |
+| A value cannot be read with certainty | 5 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 3 | It is added in a way that the source does not show completely. |
+| **Total** | **8** | |
 
 <details>
-<summary>All 9 open checks</summary>
+<summary>All 8 open checks</summary>
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `I18NEXT-008` | [src/app/i18n.ts:149](https://github.com/DestinyItemManager/DIM/blob/6d19cdf86972abba25f12e870bad1aea3c973c03/src/app/i18n.ts#L149) | Unresolved callback argument of i18next#default.changeLanguage |
-| 2 | `REACT-002` | [src/app/utils/react.ts:9](https://github.com/DestinyItemManager/DIM/blob/6d19cdf86972abba25f12e870bad1aea3c973c03/src/app/utils/react.ts#L9) | Unresolved argument of react#cloneElement |
-| 3 | `REACT-011` | [src/app/utils/undo-redo-history.ts:80](https://github.com/DestinyItemManager/DIM/blob/6d19cdf86972abba25f12e870bad1aea3c973c03/src/app/utils/undo-redo-history.ts#L80) | Unresolved argument of react#useReducer |
-| 4 | `REACT-013` | [src/app/loadout-analyzer/hooks.tsx:133](https://github.com/DestinyItemManager/DIM/blob/6d19cdf86972abba25f12e870bad1aea3c973c03/src/app/loadout-analyzer/hooks.tsx#L133) | Unresolved argument of react#useSyncExternalStore |
-| 5 | `REACT-013` | [src/app/loadout-analyzer/hooks.tsx:155](https://github.com/DestinyItemManager/DIM/blob/6d19cdf86972abba25f12e870bad1aea3c973c03/src/app/loadout-analyzer/hooks.tsx#L155) | Unresolved argument of react#useSyncExternalStore |
-| 6 | `REACT-014` | [src/app/loadout-analyzer/hooks.tsx:133](https://github.com/DestinyItemManager/DIM/blob/6d19cdf86972abba25f12e870bad1aea3c973c03/src/app/loadout-analyzer/hooks.tsx#L133) | Unresolved argument of react#useSyncExternalStore |
-| 7 | `REACT-014` | [src/app/loadout-analyzer/hooks.tsx:155](https://github.com/DestinyItemManager/DIM/blob/6d19cdf86972abba25f12e870bad1aea3c973c03/src/app/loadout-analyzer/hooks.tsx#L155) | Unresolved argument of react#useSyncExternalStore |
-| 8 | `REACT-DOM-003` | [src/app/dim-ui/PressTip.tsx:122](https://github.com/DestinyItemManager/DIM/blob/6d19cdf86972abba25f12e870bad1aea3c973c03/src/app/dim-ui/PressTip.tsx#L122) | Unresolved argument of react-dom#createPortal |
-| 9 | `REACT-DOM-003` | [src/app/dim-ui/destiny-symbols/SymbolsPicker.tsx:160](https://github.com/DestinyItemManager/DIM/blob/6d19cdf86972abba25f12e870bad1aea3c973c03/src/app/dim-ui/destiny-symbols/SymbolsPicker.tsx#L160) | Unresolved argument of react-dom#createPortal |
+| 1 | `REACT-002` | [src/app/utils/react.ts:9](https://github.com/DestinyItemManager/DIM/blob/6d19cdf86972abba25f12e870bad1aea3c973c03/src/app/utils/react.ts#L9) | A condition decides whether react#cloneElement runs |
+| 2 | `REACT-011` | [src/app/utils/undo-redo-history.ts:80](https://github.com/DestinyItemManager/DIM/blob/6d19cdf86972abba25f12e870bad1aea3c973c03/src/app/utils/undo-redo-history.ts#L80) | Unresolved argument of react#useReducer |
+| 3 | `REACT-013` | [src/app/loadout-analyzer/hooks.tsx:133](https://github.com/DestinyItemManager/DIM/blob/6d19cdf86972abba25f12e870bad1aea3c973c03/src/app/loadout-analyzer/hooks.tsx#L133) | Unresolved argument of react#useSyncExternalStore |
+| 4 | `REACT-013` | [src/app/loadout-analyzer/hooks.tsx:155](https://github.com/DestinyItemManager/DIM/blob/6d19cdf86972abba25f12e870bad1aea3c973c03/src/app/loadout-analyzer/hooks.tsx#L155) | Unresolved argument of react#useSyncExternalStore |
+| 5 | `REACT-014` | [src/app/loadout-analyzer/hooks.tsx:133](https://github.com/DestinyItemManager/DIM/blob/6d19cdf86972abba25f12e870bad1aea3c973c03/src/app/loadout-analyzer/hooks.tsx#L133) | Unresolved argument of react#useSyncExternalStore |
+| 6 | `REACT-014` | [src/app/loadout-analyzer/hooks.tsx:155](https://github.com/DestinyItemManager/DIM/blob/6d19cdf86972abba25f12e870bad1aea3c973c03/src/app/loadout-analyzer/hooks.tsx#L155) | Unresolved argument of react#useSyncExternalStore |
+| 7 | `REACT-DOM-003` | [src/app/dim-ui/PressTip.tsx:122](https://github.com/DestinyItemManager/DIM/blob/6d19cdf86972abba25f12e870bad1aea3c973c03/src/app/dim-ui/PressTip.tsx#L122) | A condition decides whether react-dom#createPortal runs |
+| 8 | `REACT-DOM-003` | [src/app/dim-ui/destiny-symbols/SymbolsPicker.tsx:160](https://github.com/DestinyItemManager/DIM/blob/6d19cdf86972abba25f12e870bad1aea3c973c03/src/app/dim-ui/destiny-symbols/SymbolsPicker.tsx#L160) | A condition decides whether react-dom#createPortal runs |
 
 </details>
 
@@ -82,21 +59,20 @@ The following table lists the libraries in this project that have a rule pack.
 | Library | Installed | Failed | Passed | Open | Not applicable |
 |---|---|---:|---:|---:|---:|
 | `react` | 19.3.1 | 0 | 637 | 6 | 0 |
-| `i18next` | 27.2.15 | 2 | 13 | 1 | 0 |
 | `@testing-library/react` | 16.3.3 | 0 | 10 | 0 | 3 |
+| `i18next` | 27.2.15 | 0 | 7 | 0 | 0 |
 | `react-dom` | 19.3.1 | 0 | 2 | 2 | 0 |
 | `react-router` | 8.5.4 | 0 | 1 | 0 | 0 |
-| **Total** | | **2** | **663** | **9** | **3** |
+| **Total** | | **0** | **657** | **8** | **3** |
 
 <details>
-<summary>Results by rule (31 rules)</summary>
+<summary>Results by rule (30 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
 | [`I18NEXT-001`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L369-L371) | 0 | 1 | 0 | 0 |
 | [`I18NEXT-006`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/package.json#L59-L61) | 0 | 1 | 0 | 0 |
 | [`I18NEXT-007`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L297-L304) | 0 | 1 | 0 | 0 |
-| [`I18NEXT-008`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L520-L534) | 2 | 6 | 1 | 0 |
 | [`I18NEXT-011`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L338-L367) | 0 | 1 | 0 | 0 |
 | [`I18NEXT-012`](https://www.i18next.com/misc/migration-guide.md) | 0 | 1 | 0 | 0 |
 | [`I18NEXT-013`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/CHANGELOG.md#L140-L142) | 0 | 1 | 0 | 0 |
@@ -140,7 +116,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/DestinyItemManager/DIM.git

@@ -1,26 +1,26 @@
 # rmyndharis/OpenWA
 
-The scan reported no problems. 1,530 of the 7,162 checks stayed open.
+The scan reported no problems. 1,529 of the 7,160 checks stayed open.
 
 | | |
 |---|---|
 | Project | [rmyndharis/OpenWA](https://github.com/rmyndharis/OpenWA), "Open Source WhatsApp API Gateway - Free, Self-Hosted HTTP API for WhatsApp" |
 | Commit | [`ebbcb8a`](https://github.com/rmyndharis/OpenWA/tree/ebbcb8a7a3f48c53adbdd51a9f4a04cb9b70e737) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 2,323 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 7,162 checks. A check is one rule applied to one place in the code.
+Code Assist made 7,160 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
-| Passed | 5,109 | The code follows the rule |
-| Open | 1,530 | The source does not show enough to decide, so nothing is reported |
+| Passed | 5,108 | The code follows the rule |
+| Open | 1,529 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 523 | The rule does not concern this place or the installed version |
-| **Total** | **7,162** | |
+| **Total** | **7,160** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
@@ -32,11 +32,11 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 1,529 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| A module or registration cannot be read | 1 | It is added in a way that the source does not show completely. |
-| **Total** | **1,530** | |
+| A value cannot be read with certainty | 1,502 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 27 | It is added in a way that the source does not show completely. |
+| **Total** | **1,529** | |
 
-To see all 1,530 open checks, filter [rmyndharis__OpenWA.csv.gz](rmyndharis__OpenWA.csv.gz) by the outcome `Open`.
+To see all 1,529 open checks, filter [rmyndharis__OpenWA.csv.gz](rmyndharis__OpenWA.csv.gz) by the outcome `Open`.
 
 ## Results by library
 
@@ -61,13 +61,13 @@ The following table lists the libraries in this project that have a rule pack.
 | `@nestjs/bullmq` | 11.0.5 | 0 | 0 | 0 | 16 |
 | `helmet` | 9.0.0 | 0 | 15 | 0 | 0 |
 | `@nestjs/config` | 4.0.4 | 0 | 0 | 0 | 9 |
-| `pg` | 8.23.1 | 0 | 5 | 3 | 0 |
+| `pg` | 8.23.1 | 0 | 6 | 2 | 0 |
 | `@tanstack/react-table` | 9.3.1 | 0 | 5 | 1 | 0 |
 | `@vitejs/plugin-react` | 6.3.1 | 0 | 5 | 0 | 1 |
-| `i18next` | 27.2.15 | 0 | 6 | 0 | 0 |
 | `vitest` | 5.1.2 | 0 | 6 | 0 | 0 |
 | `socket.io` | 4.8.4 | 0 | 3 | 2 | 0 |
 | `@nestjs/websockets` | 11.2.14 | 0 | 0 | 0 | 4 |
+| `i18next` | 27.2.15 | 0 | 4 | 0 | 0 |
 | `@nestjs/serve-static` | 5.0.5 | 0 | 0 | 0 | 3 |
 | `@nestjs/swagger` | 11.4.8 | 0 | 0 | 0 | 3 |
 | `@nestjs/throttler` | 6.8.0 | 0 | 3 | 0 | 0 |
@@ -75,10 +75,10 @@ The following table lists the libraries in this project that have a rule pack.
 | `react-dom` | 19.3.1 | 0 | 1 | 0 | 0 |
 | `@testing-library/react` | 16.3.3 | 0 | 0 | 0 | 0 |
 | `vite` | 8.4.4 | 0 | 0 | 0 | 0 |
-| **Total** | | **0** | **5,109** | **1,530** | **523** |
+| **Total** | | **0** | **5,108** | **1,529** | **523** |
 
 <details>
-<summary>Results by rule (152 rules)</summary>
+<summary>Results by rule (151 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
@@ -118,7 +118,6 @@ The following table lists the libraries in this project that have a rule pack.
 | [`HELMET-016`](https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/index.ts#L210-L225) | 0 | 1 | 0 | 0 |
 | [`HELMET-017`](https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/index.ts#L334-L347) | 0 | 1 | 0 | 0 |
 | [`I18NEXT-001`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L369-L371) | 0 | 1 | 0 | 0 |
-| [`I18NEXT-008`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L520-L534) | 0 | 2 | 0 | 0 |
 | [`I18NEXT-015`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L810-L814) | 0 | 2 | 0 | 0 |
 | [`I18NEXT-016`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/EventEmitter.js#L17-L24) | 0 | 1 | 0 | 0 |
 | [`IOREDIS-004`](https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/package.json#L88-L90) | 0 | 1 | 0 | 0 |
@@ -166,7 +165,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`NEST-WS-006`](https://github.com/nestjs/nest/blob/v12.7.2/packages/websockets/decorators/subscribe-message.decorator.ts#L8-L17) | 0 | 0 | 0 | 1 |
 | [`PG-003`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/package.json#L72-L74) | 0 | 1 | 0 | 0 |
 | [`PG-011`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/connection-parameters.js#L104-L113) | 0 | 0 | 1 | 0 |
-| [`PG-012`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg-pool/index.js#L26-L28) | 0 | 0 | 1 | 0 |
+| [`PG-012`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg-pool/index.js#L26-L28) | 0 | 1 | 0 | 0 |
 | [`PG-014`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/connection-parameters.js#L110-L112) | 0 | 0 | 1 | 0 |
 | [`PG-017`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg-pool/index.js#L190-L238) | 0 | 1 | 0 | 0 |
 | [`PG-018`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg-pool/index.js#L488-L499) | 0 | 1 | 0 | 0 |
@@ -252,7 +251,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/rmyndharis/OpenWA.git

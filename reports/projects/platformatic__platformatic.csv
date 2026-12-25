@@ -9,8 +9,8 @@ express,EXPRESS-022,Not applicable,packages/runtime/fixtures/express/services/a/
 fastify,FASTIFY-004,Open,packages/gateway/test/helper.js,408,Cannot verify fastify#default handler
 fastify,FASTIFY-004,Passed,packages/runtime/lib/prom-server.js,227,
 fastify,FASTIFY-004,Passed,packages/runtime/lib/prom-server.js,252,
-fastify,FASTIFY-004,Open,packages/runtime/lib/prom-server.js,274,Cannot verify fastify#default handler
-fastify,FASTIFY-004,Open,packages/runtime/lib/prom-server.js,313,Cannot verify fastify#default handler
+fastify,FASTIFY-004,Open,packages/runtime/lib/prom-server.js,274,A condition decides whether fastify#default runs
+fastify,FASTIFY-004,Open,packages/runtime/lib/prom-server.js,313,A condition decides whether fastify#default runs
 fastify,FASTIFY-004,Passed,packages/runtime/test/scheduler-control.test.js,39,
 fastify,FASTIFY-005,Passed,packages/gateway/test/openapi/validation.test.js,152,
 fastify,FASTIFY-005,Passed,packages/runtime/fixtures/dynamic-applications/application-1/index.mjs,8,
@@ -28,8 +28,8 @@ fastify,FASTIFY-008,Passed,packages/gateway/test/openapi/routes-composition.test
 fastify,FASTIFY-009,Open,packages/gateway/test/helper.js,408,Cannot verify fastify#default errorHandler
 fastify,FASTIFY-009,Not applicable,packages/runtime/lib/prom-server.js,227,
 fastify,FASTIFY-009,Not applicable,packages/runtime/lib/prom-server.js,252,
-fastify,FASTIFY-009,Open,packages/runtime/lib/prom-server.js,274,Cannot verify fastify#default errorHandler
-fastify,FASTIFY-009,Open,packages/runtime/lib/prom-server.js,313,Cannot verify fastify#default errorHandler
+fastify,FASTIFY-009,Open,packages/runtime/lib/prom-server.js,274,A condition decides whether fastify#default runs
+fastify,FASTIFY-009,Open,packages/runtime/lib/prom-server.js,313,A condition decides whether fastify#default runs
 fastify,FASTIFY-009,Not applicable,packages/runtime/test/scheduler-control.test.js,39,
 fastify,FASTIFY-010,Passed,packages/gateway/test/helper.js,191,
 fastify,FASTIFY-010,Passed,packages/gateway/test/helper.js,201,
@@ -431,11 +431,11 @@ fastify,FASTIFY-013,Not applicable,packages/runtime/fixtures/interceptors/idp.js
 fastify,FASTIFY-013,Not applicable,packages/runtime/fixtures/replace-stop-first-retry/main/index.mjs,17,
 fastify,FASTIFY-013,Passed,packages/runtime/lib/prom-server.js,227,
 fastify,FASTIFY-013,Passed,packages/runtime/lib/prom-server.js,252,
-fastify,FASTIFY-013,Open,packages/runtime/lib/prom-server.js,274,Cannot verify fastify#default handlerTimeout
-fastify,FASTIFY-013,Open,packages/runtime/lib/prom-server.js,313,Cannot verify fastify#default handlerTimeout
+fastify,FASTIFY-013,Open,packages/runtime/lib/prom-server.js,274,A condition decides whether fastify#default runs
+fastify,FASTIFY-013,Open,packages/runtime/lib/prom-server.js,313,A condition decides whether fastify#default runs
 fastify,FASTIFY-013,Not applicable,packages/runtime/lib/runtime.js,452,
 fastify,FASTIFY-013,Not applicable,packages/runtime/lib/runtime.js,453,
-fastify,FASTIFY-013,Open,packages/runtime/lib/runtime.js,454,Cannot verify fastify#default handlerTimeout
+fastify,FASTIFY-013,Open,packages/runtime/lib/runtime.js,454,A condition decides whether fastify#default runs
 fastify,FASTIFY-013,Not applicable,packages/runtime/test/logger.test.js,781,
 fastify,FASTIFY-013,Passed,packages/runtime/test/scheduler-control.test.js,39,
 fastify,FASTIFY-013,Not applicable,packages/runtime/test/scheduler.test.js,33,
@@ -530,11 +530,11 @@ fastify,FASTIFY-014,Open,packages/runtime/fixtures/interceptors/idp.js,22,Cannot
 fastify,FASTIFY-014,Open,packages/runtime/fixtures/replace-stop-first-retry/main/index.mjs,17,Cannot verify fastify#default handlerTimeout
 fastify,FASTIFY-014,Not applicable,packages/runtime/lib/prom-server.js,227,
 fastify,FASTIFY-014,Not applicable,packages/runtime/lib/prom-server.js,252,
-fastify,FASTIFY-014,Open,packages/runtime/lib/prom-server.js,274,Cannot verify fastify#default handlerTimeout
-fastify,FASTIFY-014,Open,packages/runtime/lib/prom-server.js,313,Cannot verify fastify#default handlerTimeout
+fastify,FASTIFY-014,Open,packages/runtime/lib/prom-server.js,274,A condition decides whether fastify#default runs
+fastify,FASTIFY-014,Open,packages/runtime/lib/prom-server.js,313,A condition decides whether fastify#default runs
 fastify,FASTIFY-014,Open,packages/runtime/lib/runtime.js,452,Cannot verify fastify#default handlerTimeout
 fastify,FASTIFY-014,Open,packages/runtime/lib/runtime.js,453,Cannot verify fastify#default handlerTimeout
-fastify,FASTIFY-014,Open,packages/runtime/lib/runtime.js,454,Cannot verify fastify#default handlerTimeout
+fastify,FASTIFY-014,Open,packages/runtime/lib/runtime.js,454,A condition decides whether fastify#default runs
 fastify,FASTIFY-014,Open,packages/runtime/test/logger.test.js,781,Cannot verify fastify#fastify handlerTimeout
 fastify,FASTIFY-014,Not applicable,packages/runtime/test/scheduler-control.test.js,39,
 fastify,FASTIFY-014,Open,packages/runtime/test/scheduler.test.js,33,Cannot verify fastify#default handlerTimeout
@@ -629,11 +629,11 @@ fastify,FASTIFY-015,Not applicable,packages/runtime/fixtures/interceptors/idp.js
 fastify,FASTIFY-015,Not applicable,packages/runtime/fixtures/replace-stop-first-retry/main/index.mjs,17,
 fastify,FASTIFY-015,Passed,packages/runtime/lib/prom-server.js,227,
 fastify,FASTIFY-015,Passed,packages/runtime/lib/prom-server.js,252,
-fastify,FASTIFY-015,Open,packages/runtime/lib/prom-server.js,274,Cannot verify fastify#default bodyLimit
-fastify,FASTIFY-015,Open,packages/runtime/lib/prom-server.js,313,Cannot verify fastify#default bodyLimit
+fastify,FASTIFY-015,Open,packages/runtime/lib/prom-server.js,274,A condition decides whether fastify#default runs
+fastify,FASTIFY-015,Open,packages/runtime/lib/prom-server.js,313,A condition decides whether fastify#default runs
 fastify,FASTIFY-015,Not applicable,packages/runtime/lib/runtime.js,452,
 fastify,FASTIFY-015,Not applicable,packages/runtime/lib/runtime.js,453,
-fastify,FASTIFY-015,Open,packages/runtime/lib/runtime.js,454,Cannot verify fastify#default bodyLimit
+fastify,FASTIFY-015,Open,packages/runtime/lib/runtime.js,454,A condition decides whether fastify#default runs
 fastify,FASTIFY-015,Not applicable,packages/runtime/test/logger.test.js,781,
 fastify,FASTIFY-015,Passed,packages/runtime/test/scheduler-control.test.js,39,
 fastify,FASTIFY-015,Not applicable,packages/runtime/test/scheduler.test.js,33,
@@ -728,11 +728,11 @@ fastify,FASTIFY-016,Open,packages/runtime/fixtures/interceptors/idp.js,22,Cannot
 fastify,FASTIFY-016,Open,packages/runtime/fixtures/replace-stop-first-retry/main/index.mjs,17,Cannot verify fastify#default bodyLimit
 fastify,FASTIFY-016,Not applicable,packages/runtime/lib/prom-server.js,227,
 fastify,FASTIFY-016,Not applicable,packages/runtime/lib/prom-server.js,252,
-fastify,FASTIFY-016,Open,packages/runtime/lib/prom-server.js,274,Cannot verify fastify#default bodyLimit
-fastify,FASTIFY-016,Open,packages/runtime/lib/prom-server.js,313,Cannot verify fastify#default bodyLimit
+fastify,FASTIFY-016,Open,packages/runtime/lib/prom-server.js,274,A condition decides whether fastify#default runs
+fastify,FASTIFY-016,Open,packages/runtime/lib/prom-server.js,313,A condition decides whether fastify#default runs
 fastify,FASTIFY-016,Open,packages/runtime/lib/runtime.js,452,Cannot verify fastify#default bodyLimit
 fastify,FASTIFY-016,Open,packages/runtime/lib/runtime.js,453,Cannot verify fastify#default bodyLimit
-fastify,FASTIFY-016,Open,packages/runtime/lib/runtime.js,454,Cannot verify fastify#default bodyLimit
+fastify,FASTIFY-016,Open,packages/runtime/lib/runtime.js,454,A condition decides whether fastify#default runs
 fastify,FASTIFY-016,Open,packages/runtime/test/logger.test.js,781,Cannot verify fastify#fastify bodyLimit
 fastify,FASTIFY-016,Not applicable,packages/runtime/test/scheduler-control.test.js,39,
 fastify,FASTIFY-016,Open,packages/runtime/test/scheduler.test.js,33,Cannot verify fastify#default bodyLimit
@@ -764,8 +764,8 @@ fastify,FASTIFY-019,Passed,packages/gateway/test/openapi/routes-composition.test
 fastify,FASTIFY-020,Open,packages/gateway/test/helper.js,408,Cannot verify fastify#default method
 fastify,FASTIFY-020,Passed,packages/runtime/lib/prom-server.js,227,
 fastify,FASTIFY-020,Passed,packages/runtime/lib/prom-server.js,252,
-fastify,FASTIFY-020,Open,packages/runtime/lib/prom-server.js,274,Cannot verify fastify#default method
-fastify,FASTIFY-020,Open,packages/runtime/lib/prom-server.js,313,Cannot verify fastify#default method
+fastify,FASTIFY-020,Open,packages/runtime/lib/prom-server.js,274,A condition decides whether fastify#default runs
+fastify,FASTIFY-020,Open,packages/runtime/lib/prom-server.js,313,A condition decides whether fastify#default runs
 fastify,FASTIFY-020,Passed,packages/runtime/test/scheduler-control.test.js,39,
 fastify,FASTIFY-021,Open,packages/db-authorization/test/jwt-webhook.test.js,78,Cannot verify fastify#default schema.body
 fastify,FASTIFY-021,Open,packages/db-authorization/test/jwt.test.js,20,Cannot verify fastify#default schema.body
@@ -819,7 +819,7 @@ fastify,FASTIFY-021,Open,packages/runtime/fixtures/interceptors/external.js,9,Ca
 fastify,FASTIFY-021,Open,packages/runtime/fixtures/replace-stop-first-retry/main/index.mjs,17,Cannot verify fastify#default schema.body
 fastify,FASTIFY-021,Open,packages/runtime/lib/runtime.js,452,Cannot verify fastify#default schema.body
 fastify,FASTIFY-021,Open,packages/runtime/lib/runtime.js,453,Cannot verify fastify#default schema.body
-fastify,FASTIFY-021,Open,packages/runtime/lib/runtime.js,454,Cannot verify fastify#default schema.body
+fastify,FASTIFY-021,Open,packages/runtime/lib/runtime.js,454,A condition decides whether fastify#default runs
 fastify,FASTIFY-021,Open,packages/runtime/test/scheduler.test.js,33,Cannot verify fastify#default schema.body
 fastify,FASTIFY-021,Open,packages/runtime/test/scheduler.test.js,61,Cannot verify fastify#default schema.body
 fastify,FASTIFY-021,Open,packages/runtime/test/scheduler.test.js,89,Cannot verify fastify#default schema.body
@@ -837,8 +837,8 @@ fastify,FASTIFY-021,Open,packages/wattpm/test/scheduler.test.js,12,Cannot verify
 fastify,FASTIFY-023,Open,packages/gateway/test/helper.js,408,Cannot verify fastify#default version
 fastify,FASTIFY-023,Passed,packages/runtime/lib/prom-server.js,227,
 fastify,FASTIFY-023,Passed,packages/runtime/lib/prom-server.js,252,
-fastify,FASTIFY-023,Open,packages/runtime/lib/prom-server.js,274,Cannot verify fastify#default version
-fastify,FASTIFY-023,Open,packages/runtime/lib/prom-server.js,313,Cannot verify fastify#default version
+fastify,FASTIFY-023,Open,packages/runtime/lib/prom-server.js,274,A condition decides whether fastify#default runs
+fastify,FASTIFY-023,Open,packages/runtime/lib/prom-server.js,313,A condition decides whether fastify#default runs
 fastify,FASTIFY-023,Passed,packages/runtime/test/scheduler-control.test.js,39,
 graphql,GRAPHQL-001,Not applicable,packages/db/package.json,1,
 graphql,GRAPHQL-001,Not applicable,packages/gateway/package.json,1,
@@ -1041,7 +1041,7 @@ next,NEXT-CACHE-001,Not applicable,packages/next/test/caching/helper.js,81,
 next,NEXT-CACHE-001,Not applicable,packages/next/test/integration/development.test.js,33,
 nuxt,NUXT-001,Passed,packages/nuxt/package.json,1,
 pino,PINO-001,Open,packages/basic/lib/capability.js,811,Cannot verify pino#default prettyPrint
-pino,PINO-001,Open,packages/basic/lib/modules.js,81,Cannot verify pino#default prettyPrint
+pino,PINO-001,Open,packages/basic/lib/modules.js,81,A condition decides whether pino#default runs
 pino,PINO-001,Open,packages/basic/lib/worker/child-process.js,625,Cannot verify pino#default prettyPrint
 pino,PINO-001,Open,packages/create-wattpm/lib/index.js,220,Cannot verify pino#default prettyPrint
 pino,PINO-001,Passed,packages/db/test/cli/executables/cli.js,30,
@@ -1051,12 +1051,12 @@ pino,PINO-001,Passed,packages/db/test/cli/gen-migration.test.js,131,
 pino,PINO-001,Passed,packages/db/test/cli/gen-migration.test.js,170,
 pino,PINO-001,Open,packages/db/test/migrate/migrator.test.js,30,Cannot verify pino#default prettyPrint
 pino,PINO-001,Passed,packages/runtime/fixtures/stdio/plugin.js,18,
-pino,PINO-001,Open,packages/runtime/lib/logger.js,206,Cannot verify pino#default prettyPrint
+pino,PINO-001,Open,packages/runtime/lib/logger.js,206,A condition decides whether pino#default runs
 pino,PINO-001,Open,packages/runtime/lib/logger.js,245,Cannot verify pino#default prettyPrint
 pino,PINO-001,Open,packages/runtime/lib/worker/main.js,111,Cannot verify pino#default prettyPrint
 pino,PINO-001,Open,packages/service/lib/capability.js,319,Cannot verify pino#default prettyPrint
 pino,PINO-002,Open,packages/basic/lib/capability.js,811,Cannot verify pino#default customLevels
-pino,PINO-002,Open,packages/basic/lib/modules.js,81,Cannot verify pino#default customLevels
+pino,PINO-002,Open,packages/basic/lib/modules.js,81,A condition decides whether pino#default runs
 pino,PINO-002,Open,packages/basic/lib/worker/child-process.js,625,Cannot verify pino#default customLevels
 pino,PINO-002,Open,packages/create-wattpm/lib/index.js,220,Cannot verify pino#default customLevels
 pino,PINO-002,Not applicable,packages/db/test/cli/executables/cli.js,30,
@@ -1066,12 +1066,12 @@ pino,PINO-002,Not applicable,packages/db/test/cli/gen-migration.test.js,131,
 pino,PINO-002,Not applicable,packages/db/test/cli/gen-migration.test.js,170,
 pino,PINO-002,Open,packages/db/test/migrate/migrator.test.js,30,Cannot verify pino#default customLevels
 pino,PINO-002,Not applicable,packages/runtime/fixtures/stdio/plugin.js,18,
-pino,PINO-002,Open,packages/runtime/lib/logger.js,206,Cannot verify pino#default customLevels
+pino,PINO-002,Open,packages/runtime/lib/logger.js,206,A condition decides whether pino#default runs
 pino,PINO-002,Open,packages/runtime/lib/logger.js,245,Cannot verify pino#default customLevels
 pino,PINO-002,Open,packages/runtime/lib/worker/main.js,111,Cannot verify pino#default customLevels
 pino,PINO-002,Open,packages/service/lib/capability.js,319,Cannot verify pino#default customLevels
 pino,PINO-003,Open,packages/basic/lib/capability.js,811,Cannot verify pino#default transport
-pino,PINO-003,Open,packages/basic/lib/modules.js,81,Cannot verify pino#default transport
+pino,PINO-003,Open,packages/basic/lib/modules.js,81,A condition decides whether pino#default runs
 pino,PINO-003,Not applicable,packages/basic/lib/worker/child-process.js,625,
 pino,PINO-003,Not applicable,packages/create-wattpm/lib/index.js,220,
 pino,PINO-003,Open,packages/db/test/cli/executables/cli.js,30,Cannot verify pino#pino transport
@@ -1081,14 +1081,14 @@ pino,PINO-003,Not applicable,packages/db/test/cli/gen-migration.test.js,131,
 pino,PINO-003,Not applicable,packages/db/test/cli/gen-migration.test.js,170,
 pino,PINO-003,Not applicable,packages/db/test/migrate/migrator.test.js,30,
 pino,PINO-003,Not applicable,packages/runtime/fixtures/stdio/plugin.js,18,
-pino,PINO-003,Open,packages/runtime/lib/logger.js,206,Cannot verify pino#default transport
+pino,PINO-003,Open,packages/runtime/lib/logger.js,206,A condition decides whether pino#default runs
 pino,PINO-003,Open,packages/runtime/lib/logger.js,245,Cannot verify pino#default transport
 pino,PINO-003,Not applicable,packages/runtime/lib/worker/main.js,111,
 pino,PINO-003,Not applicable,packages/service/lib/capability.js,319,
 pino,PINO-006,Open,packages/runtime/lib/logger.js,160,Cannot verify pino#default.transport targets
 pino,PINO-006,Open,packages/runtime/lib/logger.js,164,Cannot verify pino#default.transport targets
 pino,PINO-007,Open,packages/basic/lib/capability.js,811,Cannot verify pino#default transport.targets
-pino,PINO-007,Open,packages/basic/lib/modules.js,81,Cannot verify pino#default transport.targets
+pino,PINO-007,Open,packages/basic/lib/modules.js,81,A condition decides whether pino#default runs
 pino,PINO-007,Open,packages/basic/lib/worker/child-process.js,625,Cannot verify pino#default transport.targets
 pino,PINO-007,Open,packages/create-wattpm/lib/index.js,220,Cannot verify pino#default transport.targets
 pino,PINO-007,Not applicable,packages/db/test/cli/executables/cli.js,30,
@@ -1098,12 +1098,12 @@ pino,PINO-007,Not applicable,packages/db/test/cli/gen-migration.test.js,131,
 pino,PINO-007,Not applicable,packages/db/test/cli/gen-migration.test.js,170,
 pino,PINO-007,Open,packages/db/test/migrate/migrator.test.js,30,Cannot verify pino#default transport.targets
 pino,PINO-007,Not applicable,packages/runtime/fixtures/stdio/plugin.js,18,
-pino,PINO-007,Open,packages/runtime/lib/logger.js,206,Cannot verify pino#default transport.targets
+pino,PINO-007,Open,packages/runtime/lib/logger.js,206,A condition decides whether pino#default runs
 pino,PINO-007,Open,packages/runtime/lib/logger.js,245,Cannot verify pino#default transport.targets
 pino,PINO-007,Open,packages/runtime/lib/worker/main.js,111,Cannot verify pino#default transport.targets
 pino,PINO-007,Open,packages/service/lib/capability.js,319,Cannot verify pino#default transport.targets
 pino,PINO-009,Open,packages/basic/lib/capability.js,811,Cannot verify pino#default mixin
-pino,PINO-009,Open,packages/basic/lib/modules.js,81,Cannot verify pino#default mixin
+pino,PINO-009,Open,packages/basic/lib/modules.js,81,A condition decides whether pino#default runs
 pino,PINO-009,Open,packages/basic/lib/worker/child-process.js,625,Cannot verify pino#default mixin
 pino,PINO-009,Open,packages/create-wattpm/lib/index.js,220,Cannot verify pino#default mixin
 pino,PINO-009,Not applicable,packages/db/test/cli/executables/cli.js,30,
@@ -1113,12 +1113,12 @@ pino,PINO-009,Not applicable,packages/db/test/cli/gen-migration.test.js,131,
 pino,PINO-009,Not applicable,packages/db/test/cli/gen-migration.test.js,170,
 pino,PINO-009,Open,packages/db/test/migrate/migrator.test.js,30,Cannot verify pino#default mixin
 pino,PINO-009,Not applicable,packages/runtime/fixtures/stdio/plugin.js,18,
-pino,PINO-009,Open,packages/runtime/lib/logger.js,206,Cannot verify pino#default mixin
+pino,PINO-009,Open,packages/runtime/lib/logger.js,206,A condition decides whether pino#default runs
 pino,PINO-009,Open,packages/runtime/lib/logger.js,245,Cannot verify pino#default mixin
 pino,PINO-009,Open,packages/runtime/lib/worker/main.js,111,Cannot verify pino#default mixin
 pino,PINO-009,Open,packages/service/lib/capability.js,319,Cannot verify pino#default mixin
 pino,PINO-010,Open,packages/basic/lib/capability.js,811,Cannot verify pino#default levelComparison
-pino,PINO-010,Open,packages/basic/lib/modules.js,81,Cannot verify pino#default levelComparison
+pino,PINO-010,Open,packages/basic/lib/modules.js,81,A condition decides whether pino#default runs
 pino,PINO-010,Open,packages/basic/lib/worker/child-process.js,625,Cannot verify pino#default levelComparison
 pino,PINO-010,Open,packages/create-wattpm/lib/index.js,220,Cannot verify pino#default levelComparison
 pino,PINO-010,Passed,packages/db/test/cli/executables/cli.js,30,
@@ -1128,12 +1128,12 @@ pino,PINO-010,Passed,packages/db/test/cli/gen-migration.test.js,131,
 pino,PINO-010,Passed,packages/db/test/cli/gen-migration.test.js,170,
 pino,PINO-010,Open,packages/db/test/migrate/migrator.test.js,30,Cannot verify pino#default levelComparison
 pino,PINO-010,Passed,packages/runtime/fixtures/stdio/plugin.js,18,
-pino,PINO-010,Open,packages/runtime/lib/logger.js,206,Cannot verify pino#default levelComparison
+pino,PINO-010,Open,packages/runtime/lib/logger.js,206,A condition decides whether pino#default runs
 pino,PINO-010,Open,packages/runtime/lib/logger.js,245,Cannot verify pino#default levelComparison
 pino,PINO-010,Open,packages/runtime/lib/worker/main.js,111,Cannot verify pino#default levelComparison
 pino,PINO-010,Open,packages/service/lib/capability.js,319,Cannot verify pino#default levelComparison
 pino,PINO-011,Open,packages/basic/lib/capability.js,811,Cannot verify pino#default redact.paths
-pino,PINO-011,Open,packages/basic/lib/modules.js,81,Cannot verify pino#default redact.paths
+pino,PINO-011,Open,packages/basic/lib/modules.js,81,A condition decides whether pino#default runs
 pino,PINO-011,Open,packages/basic/lib/worker/child-process.js,625,Cannot verify pino#default redact.paths
 pino,PINO-011,Open,packages/create-wattpm/lib/index.js,220,Cannot verify pino#default redact.paths
 pino,PINO-011,Passed,packages/db/test/cli/executables/cli.js,30,
@@ -1143,7 +1143,7 @@ pino,PINO-011,Passed,packages/db/test/cli/gen-migration.test.js,131,
 pino,PINO-011,Passed,packages/db/test/cli/gen-migration.test.js,170,
 pino,PINO-011,Open,packages/db/test/migrate/migrator.test.js,30,Cannot verify pino#default redact.paths
 pino,PINO-011,Passed,packages/runtime/fixtures/stdio/plugin.js,18,
-pino,PINO-011,Open,packages/runtime/lib/logger.js,206,Cannot verify pino#default redact.paths
+pino,PINO-011,Open,packages/runtime/lib/logger.js,206,A condition decides whether pino#default runs
 pino,PINO-011,Open,packages/runtime/lib/logger.js,245,Cannot verify pino#default redact.paths
 pino,PINO-011,Open,packages/runtime/lib/worker/main.js,111,Cannot verify pino#default redact.paths
 pino,PINO-011,Open,packages/service/lib/capability.js,319,Cannot verify pino#default redact.paths

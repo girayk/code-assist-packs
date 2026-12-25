@@ -1,13 +1,13 @@
 # daetojecactus/report-daily
 
-The scan reported no problems. 51 of the 440 checks stayed open.
+The scan reported no problems. 43 of the 440 checks stayed open.
 
 | | |
 |---|---|
 | Project | [daetojecactus/report-daily](https://github.com/daetojecactus/report-daily) |
 | Commit | [`0f9ba7c`](https://github.com/daetojecactus/report-daily/tree/0f9ba7ce7b64b11ab98d958042432bacd658cd8d) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 510 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -17,9 +17,9 @@ Code Assist made 440 checks. A check is one rule applied to one place in the cod
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
-| Passed | 383 | The code follows the rule |
-| Open | 51 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 6 | The rule does not concern this place or the installed version |
+| Passed | 384 | The code follows the rule |
+| Open | 43 | The source does not show enough to decide, so nothing is reported |
+| Not applicable | 13 | The rule does not concern this place or the installed version |
 | **Total** | **440** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
@@ -32,12 +32,11 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 50 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| A module or registration cannot be read | 1 | It is added in a way that the source does not show completely. |
-| **Total** | **51** | |
+| A value cannot be read with certainty | 43 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| **Total** | **43** | |
 
 <details>
-<summary>All 51 open checks</summary>
+<summary>All 43 open checks</summary>
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
@@ -46,52 +45,44 @@ The following table groups the open checks by the reason that Code Assist record
 | 3 | `ANTHROPIC-002` | [src/modules/vendors/llm/\_\_test\_\_/llm.service.spec.ts:88](https://github.com/daetojecactus/report-daily/blob/0f9ba7ce7b64b11ab98d958042432bacd658cd8d/src/modules/vendors/llm/__test__/llm.service.spec.ts#L88) | Cannot verify @anthropic-ai/sdk#default maxRetries |
 | 4 | `ANTHROPIC-002` | [src/modules/vendors/llm/llm.client.ts:30](https://github.com/daetojecactus/report-daily/blob/0f9ba7ce7b64b11ab98d958042432bacd658cd8d/src/modules/vendors/llm/llm.client.ts#L30) | Cannot verify @anthropic-ai/sdk#default maxRetries |
 | 5 | `DRIZZLE-005` | [src/modules/application/trait/trait.schema.ts:35](https://github.com/daetojecactus/report-daily/blob/0f9ba7ce7b64b11ab98d958042432bacd658cd8d/src/modules/application/trait/trait.schema.ts#L35) | Unresolved argument of drizzle-orm#sql.join |
-| 6 | `DRIZZLE-008` | [src/modules/application/report/template/template.schema.ts:20](https://github.com/daetojecactus/report-daily/blob/0f9ba7ce7b64b11ab98d958042432bacd658cd8d/src/modules/application/report/template/template.schema.ts#L20) | Unresolved argument of drizzle-orm#sql.raw |
-| 7 | `DRIZZLE-008` | [src/modules/application/report/template/template.schema.ts:24](https://github.com/daetojecactus/report-daily/blob/0f9ba7ce7b64b11ab98d958042432bacd658cd8d/src/modules/application/report/template/template.schema.ts#L24) | Unresolved argument of drizzle-orm#sql.raw |
-| 8 | `DRIZZLE-008` | [src/modules/application/settings/settings.schema.ts:17](https://github.com/daetojecactus/report-daily/blob/0f9ba7ce7b64b11ab98d958042432bacd658cd8d/src/modules/application/settings/settings.schema.ts#L17) | Unresolved argument of drizzle-orm#sql.raw |
-| 9 | `DRIZZLE-008` | [src/modules/application/trait/trait-name/trait-name.schema.ts:23](https://github.com/daetojecactus/report-daily/blob/0f9ba7ce7b64b11ab98d958042432bacd658cd8d/src/modules/application/trait/trait-name/trait-name.schema.ts#L23) | Unresolved argument of drizzle-orm#sql.raw |
-| 10 | `DRIZZLE-008` | [src/modules/application/trait/trait.schema.ts:31](https://github.com/daetojecactus/report-daily/blob/0f9ba7ce7b64b11ab98d958042432bacd658cd8d/src/modules/application/trait/trait.schema.ts#L31) | Unresolved argument of drizzle-orm#sql.raw |
-| 11 | `DRIZZLE-008` | [src/modules/application/trait/trait.schema.ts:38](https://github.com/daetojecactus/report-daily/blob/0f9ba7ce7b64b11ab98d958042432bacd658cd8d/src/modules/application/trait/trait.schema.ts#L38) | Unresolved argument of drizzle-orm#sql.raw |
-| 12 | `DRIZZLE-008` | [src/modules/application/trait/trait.schema.ts:38](https://github.com/daetojecactus/report-daily/blob/0f9ba7ce7b64b11ab98d958042432bacd658cd8d/src/modules/application/trait/trait.schema.ts#L38) | Unresolved argument of drizzle-orm#sql.raw |
-| 13 | `DRIZZLE-008` | [src/modules/application/user/user.schema.ts:55](https://github.com/daetojecactus/report-daily/blob/0f9ba7ce7b64b11ab98d958042432bacd658cd8d/src/modules/application/user/user.schema.ts#L55) | Unresolved argument of drizzle-orm#sql.raw |
-| 14 | `DRIZZLE-008` | [src/modules/application/user/user.schema.ts:59](https://github.com/daetojecactus/report-daily/blob/0f9ba7ce7b64b11ab98d958042432bacd658cd8d/src/modules/application/user/user.schema.ts#L59) | Unresolved argument of drizzle-orm#sql.raw |
-| 15 | `IOREDIS-009` | [src/modules/api/telegram/\_\_test\_\_/telegram.poller.int.spec.ts:148](https://github.com/daetojecactus/report-daily/blob/0f9ba7ce7b64b11ab98d958042432bacd658cd8d/src/modules/api/telegram/__test__/telegram.poller.int.spec.ts#L148) | Cannot verify ioredis#Redis protocol |
-| 16 | `IOREDIS-009` | [src/modules/infrastructure/redis/redis.client.ts:19](https://github.com/daetojecactus/report-daily/blob/0f9ba7ce7b64b11ab98d958042432bacd658cd8d/src/modules/infrastructure/redis/redis.client.ts#L19) | Cannot verify ioredis#Redis protocol |
-| 17 | `IOREDIS-010` | [src/modules/api/telegram/\_\_test\_\_/telegram.poller.int.spec.ts:148](https://github.com/daetojecactus/report-daily/blob/0f9ba7ce7b64b11ab98d958042432bacd658cd8d/src/modules/api/telegram/__test__/telegram.poller.int.spec.ts#L148) | Cannot verify ioredis#Redis sentinels |
-| 18 | `IOREDIS-010` | [src/modules/infrastructure/redis/redis.client.ts:19](https://github.com/daetojecactus/report-daily/blob/0f9ba7ce7b64b11ab98d958042432bacd658cd8d/src/modules/infrastructure/redis/redis.client.ts#L19) | Cannot verify ioredis#Redis sentinels |
-| 19 | `IOREDIS-011` | [src/modules/api/telegram/\_\_test\_\_/telegram.poller.int.spec.ts:148](https://github.com/daetojecactus/report-daily/blob/0f9ba7ce7b64b11ab98d958042432bacd658cd8d/src/modules/api/telegram/__test__/telegram.poller.int.spec.ts#L148) | Cannot verify ioredis#Redis name |
-| 20 | `IOREDIS-016` | [src/modules/api/telegram/\_\_test\_\_/telegram.poller.int.spec.ts:148](https://github.com/daetojecactus/report-daily/blob/0f9ba7ce7b64b11ab98d958042432bacd658cd8d/src/modules/api/telegram/__test__/telegram.poller.int.spec.ts#L148) | Cannot verify ioredis#Redis retryStrategy |
-| 21 | `IOREDIS-016` | [src/modules/infrastructure/redis/redis.client.ts:19](https://github.com/daetojecactus/report-daily/blob/0f9ba7ce7b64b11ab98d958042432bacd658cd8d/src/modules/infrastructure/redis/redis.client.ts#L19) | Cannot verify ioredis#Redis retryStrategy |
-| 22 | `IOREDIS-017` | [src/modules/api/telegram/\_\_test\_\_/telegram.poller.int.spec.ts:148](https://github.com/daetojecactus/report-daily/blob/0f9ba7ce7b64b11ab98d958042432bacd658cd8d/src/modules/api/telegram/__test__/telegram.poller.int.spec.ts#L148) | Cannot verify ioredis#Redis maxRetriesPerRequest |
-| 23 | `IOREDIS-017` | [src/modules/infrastructure/redis/redis.client.ts:19](https://github.com/daetojecactus/report-daily/blob/0f9ba7ce7b64b11ab98d958042432bacd658cd8d/src/modules/infrastructure/redis/redis.client.ts#L19) | Cannot verify ioredis#Redis maxRetriesPerRequest |
-| 24 | `IOREDIS-019` | [src/modules/api/telegram/\_\_test\_\_/telegram.poller.int.spec.ts:148](https://github.com/daetojecactus/report-daily/blob/0f9ba7ce7b64b11ab98d958042432bacd658cd8d/src/modules/api/telegram/__test__/telegram.poller.int.spec.ts#L148) | Cannot verify ioredis#Redis himportFieldsets |
-| 25 | `IOREDIS-019` | [src/modules/infrastructure/redis/redis.client.ts:19](https://github.com/daetojecactus/report-daily/blob/0f9ba7ce7b64b11ab98d958042432bacd658cd8d/src/modules/infrastructure/redis/redis.client.ts#L19) | Cannot verify ioredis#Redis himportFieldsets |
-| 26 | `NEST-LOG-001` | [src/modules/api/slack/\_\_test\_\_/slack.listener.spec.ts:40](https://github.com/daetojecactus/report-daily/blob/0f9ba7ce7b64b11ab98d958042432bacd658cd8d/src/modules/api/slack/__test__/slack.listener.spec.ts#L40) | Unresolved argument of @nestjs/common#Logger.overrideLogger |
-| 27 | `NEST-LOG-001` | [src/modules/api/telegram/\_\_test\_\_/telegram.poller.int.spec.ts:42](https://github.com/daetojecactus/report-daily/blob/0f9ba7ce7b64b11ab98d958042432bacd658cd8d/src/modules/api/telegram/__test__/telegram.poller.int.spec.ts#L42) | Unresolved argument of @nestjs/common#Logger.overrideLogger |
-| 28 | `NEST-LOG-001` | [src/modules/application/ai/\_\_test\_\_/ai.service.spec.ts:75](https://github.com/daetojecactus/report-daily/blob/0f9ba7ce7b64b11ab98d958042432bacd658cd8d/src/modules/application/ai/__test__/ai.service.spec.ts#L75) | Unresolved argument of @nestjs/common#Logger.overrideLogger |
-| 29 | `NEST-LOG-001` | [src/modules/application/bot/\_\_test\_\_/bot.service.spec.ts:162](https://github.com/daetojecactus/report-daily/blob/0f9ba7ce7b64b11ab98d958042432bacd658cd8d/src/modules/application/bot/__test__/bot.service.spec.ts#L162) | Unresolved argument of @nestjs/common#Logger.overrideLogger |
-| 30 | `NEST-LOG-001` | [src/modules/application/bot/admin/broadcast/\_\_test\_\_/broadcast.handler.spec.ts:65](https://github.com/daetojecactus/report-daily/blob/0f9ba7ce7b64b11ab98d958042432bacd658cd8d/src/modules/application/bot/admin/broadcast/__test__/broadcast.handler.spec.ts#L65) | Unresolved argument of @nestjs/common#Logger.overrideLogger |
-| 31 | `NEST-LOG-001` | [src/modules/application/bot/admin/settings/\_\_test\_\_/admin-settings.handler.spec.ts:74](https://github.com/daetojecactus/report-daily/blob/0f9ba7ce7b64b11ab98d958042432bacd658cd8d/src/modules/application/bot/admin/settings/__test__/admin-settings.handler.spec.ts#L74) | Unresolved argument of @nestjs/common#Logger.overrideLogger |
-| 32 | `NEST-LOG-001` | [src/modules/application/bot/employees/add/\_\_test\_\_/employee-add.handler.spec.ts:89](https://github.com/daetojecactus/report-daily/blob/0f9ba7ce7b64b11ab98d958042432bacd658cd8d/src/modules/application/bot/employees/add/__test__/employee-add.handler.spec.ts#L89) | Unresolved argument of @nestjs/common#Logger.overrideLogger |
-| 33 | `NEST-LOG-001` | [src/modules/application/bot/employees/bind/\_\_test\_\_/employee-bind.handler.spec.ts:92](https://github.com/daetojecactus/report-daily/blob/0f9ba7ce7b64b11ab98d958042432bacd658cd8d/src/modules/application/bot/employees/bind/__test__/employee-bind.handler.spec.ts#L92) | Unresolved argument of @nestjs/common#Logger.overrideLogger |
-| 34 | `NEST-LOG-001` | [src/modules/application/bot/employees/manage/\_\_test\_\_/employee-manage.handler.spec.ts:79](https://github.com/daetojecactus/report-daily/blob/0f9ba7ce7b64b11ab98d958042432bacd658cd8d/src/modules/application/bot/employees/manage/__test__/employee-manage.handler.spec.ts#L79) | Unresolved argument of @nestjs/common#Logger.overrideLogger |
-| 35 | `NEST-LOG-001` | [src/modules/application/bot/templates/add/\_\_test\_\_/template-add.handler.spec.ts:83](https://github.com/daetojecactus/report-daily/blob/0f9ba7ce7b64b11ab98d958042432bacd658cd8d/src/modules/application/bot/templates/add/__test__/template-add.handler.spec.ts#L83) | Unresolved argument of @nestjs/common#Logger.overrideLogger |
-| 36 | `NEST-LOG-001` | [src/modules/application/bot/templates/edit/\_\_test\_\_/template-edit.handler.spec.ts:95](https://github.com/daetojecactus/report-daily/blob/0f9ba7ce7b64b11ab98d958042432bacd658cd8d/src/modules/application/bot/templates/edit/__test__/template-edit.handler.spec.ts#L95) | Unresolved argument of @nestjs/common#Logger.overrideLogger |
-| 37 | `NEST-LOG-001` | [src/modules/application/bot/templates/shared/\_\_test\_\_/shared-templates.handler.spec.ts:57](https://github.com/daetojecactus/report-daily/blob/0f9ba7ce7b64b11ab98d958042432bacd658cd8d/src/modules/application/bot/templates/shared/__test__/shared-templates.handler.spec.ts#L57) | Unresolved argument of @nestjs/common#Logger.overrideLogger |
-| 38 | `NEST-LOG-001` | [src/modules/application/report/\_\_test\_\_/report.composer.spec.ts:82](https://github.com/daetojecactus/report-daily/blob/0f9ba7ce7b64b11ab98d958042432bacd658cd8d/src/modules/application/report/__test__/report.composer.spec.ts#L82) | Unresolved argument of @nestjs/common#Logger.overrideLogger |
-| 39 | `NEST-LOG-001` | [src/modules/application/schedule/\_\_test\_\_/schedule.service.spec.ts:37](https://github.com/daetojecactus/report-daily/blob/0f9ba7ce7b64b11ab98d958042432bacd658cd8d/src/modules/application/schedule/__test__/schedule.service.spec.ts#L37) | Unresolved argument of @nestjs/common#Logger.overrideLogger |
-| 40 | `NEST-LOG-001` | [src/modules/application/source/gitlab/\_\_test\_\_/gitlab-source.builder.spec.ts:125](https://github.com/daetojecactus/report-daily/blob/0f9ba7ce7b64b11ab98d958042432bacd658cd8d/src/modules/application/source/gitlab/__test__/gitlab-source.builder.spec.ts#L125) | Unresolved argument of @nestjs/common#Logger.overrideLogger |
-| 41 | `NEST-LOG-001` | [src/modules/application/source/gitlab/\_\_test\_\_/gitlab-source.scanner.spec.ts:75](https://github.com/daetojecactus/report-daily/blob/0f9ba7ce7b64b11ab98d958042432bacd658cd8d/src/modules/application/source/gitlab/__test__/gitlab-source.scanner.spec.ts#L75) | Unresolved argument of @nestjs/common#Logger.overrideLogger |
-| 42 | `NEST-LOG-001` | [src/modules/application/system/\_\_test\_\_/system.cleanup.spec.ts:20](https://github.com/daetojecactus/report-daily/blob/0f9ba7ce7b64b11ab98d958042432bacd658cd8d/src/modules/application/system/__test__/system.cleanup.spec.ts#L20) | Unresolved argument of @nestjs/common#Logger.overrideLogger |
-| 43 | `NEST-LOG-001` | [src/modules/application/system/\_\_test\_\_/system.service.spec.ts:29](https://github.com/daetojecactus/report-daily/blob/0f9ba7ce7b64b11ab98d958042432bacd658cd8d/src/modules/application/system/__test__/system.service.spec.ts#L29) | Unresolved argument of @nestjs/common#Logger.overrideLogger |
-| 44 | `NEST-LOG-001` | [src/modules/queue/\_\_test\_\_/queue.host.spec.ts:23](https://github.com/daetojecactus/report-daily/blob/0f9ba7ce7b64b11ab98d958042432bacd658cd8d/src/modules/queue/__test__/queue.host.spec.ts#L23) | Unresolved argument of @nestjs/common#Logger.overrideLogger |
-| 45 | `NEST-LOG-001` | [src/modules/queue/inbound/\_\_test\_\_/inbound-queue.processor.spec.ts:35](https://github.com/daetojecactus/report-daily/blob/0f9ba7ce7b64b11ab98d958042432bacd658cd8d/src/modules/queue/inbound/__test__/inbound-queue.processor.spec.ts#L35) | Unresolved argument of @nestjs/common#Logger.overrideLogger |
-| 46 | `NEST-LOG-001` | [src/modules/tasks/cleanup/\_\_test\_\_/cleanup.task.spec.ts:14](https://github.com/daetojecactus/report-daily/blob/0f9ba7ce7b64b11ab98d958042432bacd658cd8d/src/modules/tasks/cleanup/__test__/cleanup.task.spec.ts#L14) | Unresolved argument of @nestjs/common#Logger.overrideLogger |
-| 47 | `NEST-LOG-001` | [src/modules/tasks/schedule/\_\_test\_\_/schedule.task.spec.ts:14](https://github.com/daetojecactus/report-daily/blob/0f9ba7ce7b64b11ab98d958042432bacd658cd8d/src/modules/tasks/schedule/__test__/schedule.task.spec.ts#L14) | Unresolved argument of @nestjs/common#Logger.overrideLogger |
-| 48 | `NEST-LOG-001` | [src/modules/vendors/gitlab/\_\_test\_\_/gitlab.repository.spec.ts:40](https://github.com/daetojecactus/report-daily/blob/0f9ba7ce7b64b11ab98d958042432bacd658cd8d/src/modules/vendors/gitlab/__test__/gitlab.repository.spec.ts#L40) | Unresolved argument of @nestjs/common#Logger.overrideLogger |
-| 49 | `NEST-LOG-001` | [src/modules/vendors/llm/\_\_test\_\_/llm.service.spec.ts:108](https://github.com/daetojecactus/report-daily/blob/0f9ba7ce7b64b11ab98d958042432bacd658cd8d/src/modules/vendors/llm/__test__/llm.service.spec.ts#L108) | Unresolved argument of @nestjs/common#Logger.overrideLogger |
-| 50 | `NEST-QUEUE-004` | [src/modules/queue/delivery/delivery-queue.producer.ts:27](https://github.com/daetojecactus/report-daily/blob/0f9ba7ce7b64b11ab98d958042432bacd658cd8d/src/modules/queue/delivery/delivery-queue.producer.ts#L27) | Unproven registration of "delivery-slack" in DeliveryQueueProducer |
-| 51 | `PINO-011` | [src/modules/infrastructure/logger/\_\_test\_\_/logger.constants.spec.ts:15](https://github.com/daetojecactus/report-daily/blob/0f9ba7ce7b64b11ab98d958042432bacd658cd8d/src/modules/infrastructure/logger/__test__/logger.constants.spec.ts#L15) | Cannot verify pino#pino redact.paths |
+| 6 | `DRIZZLE-008` | [src/modules/application/trait/trait.schema.ts:38](https://github.com/daetojecactus/report-daily/blob/0f9ba7ce7b64b11ab98d958042432bacd658cd8d/src/modules/application/trait/trait.schema.ts#L38) | Unresolved argument of drizzle-orm#sql.raw |
+| 7 | `DRIZZLE-008` | [src/modules/application/trait/trait.schema.ts:38](https://github.com/daetojecactus/report-daily/blob/0f9ba7ce7b64b11ab98d958042432bacd658cd8d/src/modules/application/trait/trait.schema.ts#L38) | Unresolved argument of drizzle-orm#sql.raw |
+| 8 | `IOREDIS-009` | [src/modules/api/telegram/\_\_test\_\_/telegram.poller.int.spec.ts:148](https://github.com/daetojecactus/report-daily/blob/0f9ba7ce7b64b11ab98d958042432bacd658cd8d/src/modules/api/telegram/__test__/telegram.poller.int.spec.ts#L148) | Cannot verify ioredis#Redis protocol |
+| 9 | `IOREDIS-009` | [src/modules/infrastructure/redis/redis.client.ts:19](https://github.com/daetojecactus/report-daily/blob/0f9ba7ce7b64b11ab98d958042432bacd658cd8d/src/modules/infrastructure/redis/redis.client.ts#L19) | Cannot verify ioredis#Redis protocol |
+| 10 | `IOREDIS-010` | [src/modules/api/telegram/\_\_test\_\_/telegram.poller.int.spec.ts:148](https://github.com/daetojecactus/report-daily/blob/0f9ba7ce7b64b11ab98d958042432bacd658cd8d/src/modules/api/telegram/__test__/telegram.poller.int.spec.ts#L148) | Cannot verify ioredis#Redis sentinels |
+| 11 | `IOREDIS-010` | [src/modules/infrastructure/redis/redis.client.ts:19](https://github.com/daetojecactus/report-daily/blob/0f9ba7ce7b64b11ab98d958042432bacd658cd8d/src/modules/infrastructure/redis/redis.client.ts#L19) | Cannot verify ioredis#Redis sentinels |
+| 12 | `IOREDIS-011` | [src/modules/api/telegram/\_\_test\_\_/telegram.poller.int.spec.ts:148](https://github.com/daetojecactus/report-daily/blob/0f9ba7ce7b64b11ab98d958042432bacd658cd8d/src/modules/api/telegram/__test__/telegram.poller.int.spec.ts#L148) | Cannot verify ioredis#Redis name |
+| 13 | `IOREDIS-016` | [src/modules/api/telegram/\_\_test\_\_/telegram.poller.int.spec.ts:148](https://github.com/daetojecactus/report-daily/blob/0f9ba7ce7b64b11ab98d958042432bacd658cd8d/src/modules/api/telegram/__test__/telegram.poller.int.spec.ts#L148) | Cannot verify ioredis#Redis retryStrategy |
+| 14 | `IOREDIS-016` | [src/modules/infrastructure/redis/redis.client.ts:19](https://github.com/daetojecactus/report-daily/blob/0f9ba7ce7b64b11ab98d958042432bacd658cd8d/src/modules/infrastructure/redis/redis.client.ts#L19) | Cannot verify ioredis#Redis retryStrategy |
+| 15 | `IOREDIS-017` | [src/modules/api/telegram/\_\_test\_\_/telegram.poller.int.spec.ts:148](https://github.com/daetojecactus/report-daily/blob/0f9ba7ce7b64b11ab98d958042432bacd658cd8d/src/modules/api/telegram/__test__/telegram.poller.int.spec.ts#L148) | Cannot verify ioredis#Redis maxRetriesPerRequest |
+| 16 | `IOREDIS-017` | [src/modules/infrastructure/redis/redis.client.ts:19](https://github.com/daetojecactus/report-daily/blob/0f9ba7ce7b64b11ab98d958042432bacd658cd8d/src/modules/infrastructure/redis/redis.client.ts#L19) | Cannot verify ioredis#Redis maxRetriesPerRequest |
+| 17 | `IOREDIS-019` | [src/modules/api/telegram/\_\_test\_\_/telegram.poller.int.spec.ts:148](https://github.com/daetojecactus/report-daily/blob/0f9ba7ce7b64b11ab98d958042432bacd658cd8d/src/modules/api/telegram/__test__/telegram.poller.int.spec.ts#L148) | Cannot verify ioredis#Redis himportFieldsets |
+| 18 | `IOREDIS-019` | [src/modules/infrastructure/redis/redis.client.ts:19](https://github.com/daetojecactus/report-daily/blob/0f9ba7ce7b64b11ab98d958042432bacd658cd8d/src/modules/infrastructure/redis/redis.client.ts#L19) | Cannot verify ioredis#Redis himportFieldsets |
+| 19 | `NEST-LOG-001` | [src/modules/api/slack/\_\_test\_\_/slack.listener.spec.ts:40](https://github.com/daetojecactus/report-daily/blob/0f9ba7ce7b64b11ab98d958042432bacd658cd8d/src/modules/api/slack/__test__/slack.listener.spec.ts#L40) | Unresolved argument of @nestjs/common#Logger.overrideLogger |
+| 20 | `NEST-LOG-001` | [src/modules/api/telegram/\_\_test\_\_/telegram.poller.int.spec.ts:42](https://github.com/daetojecactus/report-daily/blob/0f9ba7ce7b64b11ab98d958042432bacd658cd8d/src/modules/api/telegram/__test__/telegram.poller.int.spec.ts#L42) | Unresolved argument of @nestjs/common#Logger.overrideLogger |
+| 21 | `NEST-LOG-001` | [src/modules/application/ai/\_\_test\_\_/ai.service.spec.ts:75](https://github.com/daetojecactus/report-daily/blob/0f9ba7ce7b64b11ab98d958042432bacd658cd8d/src/modules/application/ai/__test__/ai.service.spec.ts#L75) | Unresolved argument of @nestjs/common#Logger.overrideLogger |
+| 22 | `NEST-LOG-001` | [src/modules/application/bot/\_\_test\_\_/bot.service.spec.ts:162](https://github.com/daetojecactus/report-daily/blob/0f9ba7ce7b64b11ab98d958042432bacd658cd8d/src/modules/application/bot/__test__/bot.service.spec.ts#L162) | Unresolved argument of @nestjs/common#Logger.overrideLogger |
+| 23 | `NEST-LOG-001` | [src/modules/application/bot/admin/broadcast/\_\_test\_\_/broadcast.handler.spec.ts:65](https://github.com/daetojecactus/report-daily/blob/0f9ba7ce7b64b11ab98d958042432bacd658cd8d/src/modules/application/bot/admin/broadcast/__test__/broadcast.handler.spec.ts#L65) | Unresolved argument of @nestjs/common#Logger.overrideLogger |
+| 24 | `NEST-LOG-001` | [src/modules/application/bot/admin/settings/\_\_test\_\_/admin-settings.handler.spec.ts:74](https://github.com/daetojecactus/report-daily/blob/0f9ba7ce7b64b11ab98d958042432bacd658cd8d/src/modules/application/bot/admin/settings/__test__/admin-settings.handler.spec.ts#L74) | Unresolved argument of @nestjs/common#Logger.overrideLogger |
+| 25 | `NEST-LOG-001` | [src/modules/application/bot/employees/add/\_\_test\_\_/employee-add.handler.spec.ts:89](https://github.com/daetojecactus/report-daily/blob/0f9ba7ce7b64b11ab98d958042432bacd658cd8d/src/modules/application/bot/employees/add/__test__/employee-add.handler.spec.ts#L89) | Unresolved argument of @nestjs/common#Logger.overrideLogger |
+| 26 | `NEST-LOG-001` | [src/modules/application/bot/employees/bind/\_\_test\_\_/employee-bind.handler.spec.ts:92](https://github.com/daetojecactus/report-daily/blob/0f9ba7ce7b64b11ab98d958042432bacd658cd8d/src/modules/application/bot/employees/bind/__test__/employee-bind.handler.spec.ts#L92) | Unresolved argument of @nestjs/common#Logger.overrideLogger |
+| 27 | `NEST-LOG-001` | [src/modules/application/bot/employees/manage/\_\_test\_\_/employee-manage.handler.spec.ts:79](https://github.com/daetojecactus/report-daily/blob/0f9ba7ce7b64b11ab98d958042432bacd658cd8d/src/modules/application/bot/employees/manage/__test__/employee-manage.handler.spec.ts#L79) | Unresolved argument of @nestjs/common#Logger.overrideLogger |
+| 28 | `NEST-LOG-001` | [src/modules/application/bot/templates/add/\_\_test\_\_/template-add.handler.spec.ts:83](https://github.com/daetojecactus/report-daily/blob/0f9ba7ce7b64b11ab98d958042432bacd658cd8d/src/modules/application/bot/templates/add/__test__/template-add.handler.spec.ts#L83) | Unresolved argument of @nestjs/common#Logger.overrideLogger |
+| 29 | `NEST-LOG-001` | [src/modules/application/bot/templates/edit/\_\_test\_\_/template-edit.handler.spec.ts:95](https://github.com/daetojecactus/report-daily/blob/0f9ba7ce7b64b11ab98d958042432bacd658cd8d/src/modules/application/bot/templates/edit/__test__/template-edit.handler.spec.ts#L95) | Unresolved argument of @nestjs/common#Logger.overrideLogger |
+| 30 | `NEST-LOG-001` | [src/modules/application/bot/templates/shared/\_\_test\_\_/shared-templates.handler.spec.ts:57](https://github.com/daetojecactus/report-daily/blob/0f9ba7ce7b64b11ab98d958042432bacd658cd8d/src/modules/application/bot/templates/shared/__test__/shared-templates.handler.spec.ts#L57) | Unresolved argument of @nestjs/common#Logger.overrideLogger |
+| 31 | `NEST-LOG-001` | [src/modules/application/report/\_\_test\_\_/report.composer.spec.ts:82](https://github.com/daetojecactus/report-daily/blob/0f9ba7ce7b64b11ab98d958042432bacd658cd8d/src/modules/application/report/__test__/report.composer.spec.ts#L82) | Unresolved argument of @nestjs/common#Logger.overrideLogger |
+| 32 | `NEST-LOG-001` | [src/modules/application/schedule/\_\_test\_\_/schedule.service.spec.ts:37](https://github.com/daetojecactus/report-daily/blob/0f9ba7ce7b64b11ab98d958042432bacd658cd8d/src/modules/application/schedule/__test__/schedule.service.spec.ts#L37) | Unresolved argument of @nestjs/common#Logger.overrideLogger |
+| 33 | `NEST-LOG-001` | [src/modules/application/source/gitlab/\_\_test\_\_/gitlab-source.builder.spec.ts:125](https://github.com/daetojecactus/report-daily/blob/0f9ba7ce7b64b11ab98d958042432bacd658cd8d/src/modules/application/source/gitlab/__test__/gitlab-source.builder.spec.ts#L125) | Unresolved argument of @nestjs/common#Logger.overrideLogger |
+| 34 | `NEST-LOG-001` | [src/modules/application/source/gitlab/\_\_test\_\_/gitlab-source.scanner.spec.ts:75](https://github.com/daetojecactus/report-daily/blob/0f9ba7ce7b64b11ab98d958042432bacd658cd8d/src/modules/application/source/gitlab/__test__/gitlab-source.scanner.spec.ts#L75) | Unresolved argument of @nestjs/common#Logger.overrideLogger |
+| 35 | `NEST-LOG-001` | [src/modules/application/system/\_\_test\_\_/system.cleanup.spec.ts:20](https://github.com/daetojecactus/report-daily/blob/0f9ba7ce7b64b11ab98d958042432bacd658cd8d/src/modules/application/system/__test__/system.cleanup.spec.ts#L20) | Unresolved argument of @nestjs/common#Logger.overrideLogger |
+| 36 | `NEST-LOG-001` | [src/modules/application/system/\_\_test\_\_/system.service.spec.ts:29](https://github.com/daetojecactus/report-daily/blob/0f9ba7ce7b64b11ab98d958042432bacd658cd8d/src/modules/application/system/__test__/system.service.spec.ts#L29) | Unresolved argument of @nestjs/common#Logger.overrideLogger |
+| 37 | `NEST-LOG-001` | [src/modules/queue/\_\_test\_\_/queue.host.spec.ts:23](https://github.com/daetojecactus/report-daily/blob/0f9ba7ce7b64b11ab98d958042432bacd658cd8d/src/modules/queue/__test__/queue.host.spec.ts#L23) | Unresolved argument of @nestjs/common#Logger.overrideLogger |
+| 38 | `NEST-LOG-001` | [src/modules/queue/inbound/\_\_test\_\_/inbound-queue.processor.spec.ts:35](https://github.com/daetojecactus/report-daily/blob/0f9ba7ce7b64b11ab98d958042432bacd658cd8d/src/modules/queue/inbound/__test__/inbound-queue.processor.spec.ts#L35) | Unresolved argument of @nestjs/common#Logger.overrideLogger |
+| 39 | `NEST-LOG-001` | [src/modules/tasks/cleanup/\_\_test\_\_/cleanup.task.spec.ts:14](https://github.com/daetojecactus/report-daily/blob/0f9ba7ce7b64b11ab98d958042432bacd658cd8d/src/modules/tasks/cleanup/__test__/cleanup.task.spec.ts#L14) | Unresolved argument of @nestjs/common#Logger.overrideLogger |
+| 40 | `NEST-LOG-001` | [src/modules/tasks/schedule/\_\_test\_\_/schedule.task.spec.ts:14](https://github.com/daetojecactus/report-daily/blob/0f9ba7ce7b64b11ab98d958042432bacd658cd8d/src/modules/tasks/schedule/__test__/schedule.task.spec.ts#L14) | Unresolved argument of @nestjs/common#Logger.overrideLogger |
+| 41 | `NEST-LOG-001` | [src/modules/vendors/gitlab/\_\_test\_\_/gitlab.repository.spec.ts:40](https://github.com/daetojecactus/report-daily/blob/0f9ba7ce7b64b11ab98d958042432bacd658cd8d/src/modules/vendors/gitlab/__test__/gitlab.repository.spec.ts#L40) | Unresolved argument of @nestjs/common#Logger.overrideLogger |
+| 42 | `NEST-LOG-001` | [src/modules/vendors/llm/\_\_test\_\_/llm.service.spec.ts:108](https://github.com/daetojecactus/report-daily/blob/0f9ba7ce7b64b11ab98d958042432bacd658cd8d/src/modules/vendors/llm/__test__/llm.service.spec.ts#L108) | Unresolved argument of @nestjs/common#Logger.overrideLogger |
+| 43 | `PINO-011` | [src/modules/infrastructure/logger/\_\_test\_\_/logger.constants.spec.ts:15](https://github.com/daetojecactus/report-daily/blob/0f9ba7ce7b64b11ab98d958042432bacd658cd8d/src/modules/infrastructure/logger/__test__/logger.constants.spec.ts#L15) | Cannot verify pino#pino redact.paths |
 
 </details>
 
@@ -104,9 +95,9 @@ The following table lists the libraries in this project that have a rule pack.
 | `zod` | 4.6.7 | 0 | 192 | 0 | 0 |
 | `vitest` | 5.0.5 | 0 | 153 | 0 | 0 |
 | `@nestjs/core` | 12.3.2 | 0 | 1 | 24 | 0 |
-| `drizzle-orm` | 0.45.4 | 0 | 11 | 10 | 0 |
+| `drizzle-orm` | 0.45.4 | 0 | 11 | 3 | 7 |
 | `ioredis` | 6.0.0 | 0 | 1 | 11 | 1 |
-| `@nestjs/bullmq` | 12.0.0 | 0 | 7 | 1 | 0 |
+| `@nestjs/bullmq` | 12.0.0 | 0 | 8 | 0 | 0 |
 | `pino` | 10.4.0 | 0 | 3 | 1 | 3 |
 | `openai` | 7.45.1 | 0 | 5 | 0 | 0 |
 | `@anthropic-ai/sdk` | 1.3.0 | 0 | 0 | 4 | 0 |
@@ -119,7 +110,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `@nestjs/schedule` | 12.0.2 | 0 | 0 | 0 | 0 |
 | `fastify` | 5.12.7 | 0 | 0 | 0 | 0 |
 | `rxjs` | 7.8.2 | 0 | 0 | 0 | 0 |
-| **Total** | | **0** | **383** | **51** | **6** |
+| **Total** | | **0** | **384** | **43** | **13** |
 
 <details>
 <summary>Results by rule (48 rules)</summary>
@@ -131,7 +122,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`BULLMQ-001`](https://github.com/taskforcesh/bullmq/blob/ee008a781fbed509c7ae3392f196eff5acde1b1a/package.json#L22-L24) | 0 | 1 | 0 | 0 |
 | [`DRIZZLE-001`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/table.ts#L96-L106) | 0 | 9 | 0 | 0 |
 | [`DRIZZLE-005`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L528-L537) | 0 | 0 | 1 | 0 |
-| [`DRIZZLE-008`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L508-L513) | 0 | 0 | 9 | 0 |
+| [`DRIZZLE-008`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L508-L513) | 0 | 0 | 2 | 7 |
 | [`DRIZZLE-010`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/node-postgres/driver.ts#L91-L140) | 0 | 2 | 0 | 0 |
 | [`IOREDIS-004`](https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/package.json#L88-L90) | 0 | 1 | 0 | 0 |
 | [`IOREDIS-009`](https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/lib/Redis.ts#L1486-L1490) | 0 | 0 | 2 | 0 |
@@ -146,7 +137,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`NEST-CONFIG-005`](https://github.com/nestjs/config/blob/c264bc814aaaebbae3b126b097e37c6edab7eab5/lib/utils/validate-with-schema.util.ts#L35-L43) | 0 | 0 | 0 | 1 |
 | [`NEST-LOG-001`](https://github.com/nestjs/nest/blob/v12.7.2/packages/common/services/logger.service.ts#L304-L309) | 0 | 0 | 24 | 0 |
 | [`NEST-NODE-001`](https://github.com/nestjs/nest/blob/v12.7.2/packages/core/package.json) | 0 | 1 | 0 | 0 |
-| [`NEST-QUEUE-004`](https://github.com/nestjs/bull/blob/e1161aa41c204d583d8d4869a6234efc942464c8/packages/bullmq/lib/bull.module.ts#L194-L209) | 0 | 3 | 1 | 0 |
+| [`NEST-QUEUE-004`](https://github.com/nestjs/bull/blob/e1161aa41c204d583d8d4869a6234efc942464c8/packages/bullmq/lib/bull.module.ts#L194-L209) | 0 | 4 | 0 | 0 |
 | [`NEST-QUEUE-005`](https://github.com/nestjs/bull/blob/e1161aa41c204d583d8d4869a6234efc942464c8/packages/bullmq/lib/bull.providers.ts#L141-L164) | 0 | 3 | 0 | 0 |
 | [`NEST-QUEUE-006`](https://github.com/nestjs/bull/blob/e1161aa41c204d583d8d4869a6234efc942464c8/packages/bullmq/lib/bull.module.ts#L114-L141) | 0 | 1 | 0 | 0 |
 | [`NEST-TEST-002`](https://github.com/nestjs/nest/blob/v12.7.2/packages/testing/test.ts#L11-L16) | 0 | 4 | 0 | 0 |
@@ -191,7 +182,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/daetojecactus/report-daily.git

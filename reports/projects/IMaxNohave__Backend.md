@@ -1,26 +1,26 @@
 # IMaxNohave/Backend
 
-The scan reported no problems. 3 of the 277 checks stayed open.
+The scan reported no problems. 3 of the 262 checks stayed open.
 
 | | |
 |---|---|
 | Project | [IMaxNohave/Backend](https://github.com/IMaxNohave/Backend) |
 | Commit | [`a4c16e2`](https://github.com/IMaxNohave/Backend/tree/a4c16e2f937fbdb0ae053c8244ae7f02a063da00) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 40 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 277 checks. A check is one rule applied to one place in the code.
+Code Assist made 262 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
 | Passed | 7 | The code follows the rule |
 | Open | 3 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 267 | The rule does not concern this place or the installed version |
-| **Total** | **277** | |
+| Not applicable | 252 | The rule does not concern this place or the installed version |
+| **Total** | **262** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
@@ -52,7 +52,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 | Library | Installed | Failed | Passed | Open | Not applicable |
 |---|---|---:|---:|---:|---:|
-| `drizzle-orm` | 0.44.5 | 0 | 0 | 0 | 218 |
+| `drizzle-orm` | 0.44.5 | 0 | 0 | 0 | 203 |
 | `bullmq` | 5.61.0 | 0 | 0 | 0 | 23 |
 | `elysia` | 1.4.9 | 0 | 0 | 0 | 17 |
 | `ioredis` | 5.8.1 | 0 | 0 | 0 | 6 |
@@ -61,10 +61,10 @@ The following table lists the libraries in this project that have a rule pack.
 | `better-auth` | 1.3.9 | 0 | 2 | 0 | 1 |
 | `mysql2` | 3.15.1 | 0 | 0 | 2 | 0 |
 | `redis` | 5.8.3 | 0 | 0 | 0 | 0 |
-| **Total** | | **0** | **7** | **3** | **267** |
+| **Total** | | **0** | **7** | **3** | **252** |
 
 <details>
-<summary>Results by rule (38 rules)</summary>
+<summary>Results by rule (37 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
@@ -95,7 +95,6 @@ The following table lists the libraries in this project that have a rule pack.
 | [`DRIZZLE-016`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/utils.ts#L115-L132) | 0 | 0 | 0 | 14 |
 | [`DRIZZLE-017`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/mysql-core/db.ts#L480-L488) | 0 | 0 | 0 | 8 |
 | [`DRIZZLE-018`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/insert.ts#L84-L90) | 0 | 0 | 0 | 11 |
-| [`DRIZZLE-019`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/dialect.ts#L140-L149) | 0 | 0 | 0 | 15 |
 | [`DRIZZLE-025`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/query.ts#L65-L67) | 0 | 0 | 0 | 6 |
 | [`ELYSIA-004`](https://github.com/elysiajs/elysia/blob/e3e1697659c4cd8a0559bdea91acb8da0987834b/src/compose.ts#L649-L664) | 0 | 0 | 0 | 17 |
 | [`IOREDIS-009`](https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/lib/Redis.ts#L1486-L1490) | 0 | 0 | 0 | 1 |
@@ -123,7 +122,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/IMaxNohave/Backend.git

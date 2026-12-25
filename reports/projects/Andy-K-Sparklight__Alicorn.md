@@ -1,26 +1,26 @@
 # Andy-K-Sparklight/Alicorn
 
-The scan reported no problems. 4 of the 181 checks stayed open.
+The scan reported no problems. 4 of the 180 checks stayed open.
 
 | | |
 |---|---|
 | Project | [Andy-K-Sparklight/Alicorn](https://github.com/Andy-K-Sparklight/Alicorn), "That launcher of the block game, once with the magic of friendship." |
 | Commit | [`2cdb0da`](https://github.com/Andy-K-Sparklight/Alicorn/tree/2cdb0da4f43fac61c583fb97d55a72041d5f598f) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 237 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 181 checks. A check is one rule applied to one place in the code.
+Code Assist made 180 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
-| Passed | 89 | The code follows the rule |
+| Passed | 87 | The code follows the rule |
 | Open | 4 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 88 | The rule does not concern this place or the installed version |
-| **Total** | **181** | |
+| Not applicable | 89 | The rule does not concern this place or the installed version |
+| **Total** | **180** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
@@ -56,20 +56,19 @@ The following table lists the libraries in this project that have a rule pack.
 | `react-i18next` | 17.0.15 | 0 | 0 | 0 | 83 |
 | `react` | 19.3.0 | 0 | 53 | 4 | 0 |
 | `@reduxjs/toolkit` | 2.12.0 | 0 | 25 | 0 | 0 |
-| `@vitejs/plugin-react` | 6.1.1 | 0 | 10 | 0 | 2 |
-| `i18next` | 26.4.2 | 0 | 0 | 0 | 3 |
+| `@vitejs/plugin-react` | 6.1.1 | 0 | 8 | 0 | 4 |
+| `i18next` | 26.4.2 | 0 | 0 | 0 | 2 |
 | `react-dom` | 19.3.0 | 0 | 1 | 0 | 0 |
 | `tailwindcss` | 4.3.3 | 0 | 0 | 0 | 0 |
 | `vite` | 8.3.0 | 0 | 0 | 0 | 0 |
-| **Total** | | **0** | **89** | **4** | **88** |
+| **Total** | | **0** | **87** | **4** | **89** |
 
 <details>
-<summary>Results by rule (27 rules)</summary>
+<summary>Results by rule (26 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
 | [`I18NEXT-001`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L369-L371) | 0 | 0 | 0 | 1 |
-| [`I18NEXT-008`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L520-L534) | 0 | 0 | 0 | 1 |
 | [`I18NEXT-011`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L338-L367) | 0 | 0 | 0 | 1 |
 | [`REACT-003`](https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react/src/ReactMemo.js#L12-L29) | 0 | 3 | 0 | 0 |
 | [`REACT-005`](https://github.com/reactjs/react.dev/blob/3d9862bce9612a3aefb110d6e1f623e907e8bce2/src/content/reference/react/useContext.md#L35-L41) | 0 | 6 | 0 | 0 |
@@ -92,7 +91,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`VITE-REACT-002`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L117-L119) | 0 | 2 | 0 | 0 |
 | [`VITE-REACT-003`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L500-L501) | 0 | 2 | 0 | 0 |
 | [`VITE-REACT-004`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L233-L234) | 0 | 2 | 0 | 0 |
-| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 2 | 0 | 0 |
+| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 0 | 0 | 2 |
 | [`VITE-REACT-006`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L353-L361) | 0 | 2 | 0 | 0 |
 | [`VITE-REACT-007`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L118-L146) | 0 | 0 | 0 | 2 |
 
@@ -113,7 +112,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Andy-K-Sparklight/Alicorn.git

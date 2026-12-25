@@ -3,7 +3,7 @@ library,rule,outcome,file,line,reason
 @nestjs/cli,NEST-CLI-001,Passed,backend/nest-cli.json,1,
 @nestjs/config,NEST-CONFIG-001,Passed,backend/src/app.module.ts,22,
 @nestjs/config,NEST-CONFIG-001,Passed,backend/src/maintenance/maintenance.module.ts,14,
-@nestjs/config,NEST-CONFIG-003,Open,backend/config/index.ts,36,Unresolved argument of @nestjs/config#registerAs
+@nestjs/config,NEST-CONFIG-003,Open,backend/config/index.ts,36,A condition decides whether @nestjs/config#registerAs runs
 @nestjs/config,NEST-CONFIG-004,Passed,backend/src/app.module.ts,22,
 @nestjs/config,NEST-CONFIG-004,Passed,backend/src/maintenance/maintenance.module.ts,14,
 @nestjs/config,NEST-CONFIG-005,Passed,backend/src/app.module.ts,22,
@@ -101,8 +101,8 @@ library,rule,outcome,file,line,reason
 @nestjs/core,NEST-VALIDATE-002,Passed,backend/test/support/create-test-app.ts,24,
 rxjs,RXJS-006,Passed,backend/src/users/services/iplocation.service.ts,16,
 rxjs,RXJS-006,Passed,frontend/projects/admin-ui/src/app/features/auth/login/login.component.ts,74,
-rxjs,RXJS-006,Open,frontend/projects/admin-ui/src/app/features/tasks/tasks-list/tasks-list.component.ts,147,Unresolved argument of rxjs#firstValueFrom
-rxjs,RXJS-006,Open,frontend/projects/admin-ui/src/app/features/tasks/tasks-list/tasks-list.component.ts,152,Unresolved argument of rxjs#firstValueFrom
+rxjs,RXJS-006,Open,frontend/projects/admin-ui/src/app/features/tasks/tasks-list/tasks-list.component.ts,147,A condition decides whether rxjs#firstValueFrom runs
+rxjs,RXJS-006,Open,frontend/projects/admin-ui/src/app/features/tasks/tasks-list/tasks-list.component.ts,152,A condition decides whether rxjs#firstValueFrom runs
 rxjs,RXJS-008,Passed,frontend/projects/common-ui/auth/http-auth.interceptor.ts,69,
 rxjs,RXJS-008,Passed,frontend/projects/common-ui/auth/http-auth.interceptor.ts,74,
 rxjs,RXJS-011,Failed,frontend/projects/admin-ui/src/app/layout/layout.component.ts,20,

@@ -1,26 +1,26 @@
 # nextjs/saas-starter
 
-The scan reported no problems. 27 of the 492 checks stayed open.
+The scan reported no problems. 27 of the 484 checks stayed open.
 
 | | |
 |---|---|
 | Project | [nextjs/saas-starter](https://github.com/nextjs/saas-starter) |
 | Commit | [`6e33e58`](https://github.com/nextjs/saas-starter/tree/6e33e58b1e553a41fe22e6b941a7229a002de361) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 42 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 492 checks. A check is one rule applied to one place in the code.
+Code Assist made 484 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
 | Passed | 77 | The code follows the rule |
 | Open | 27 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 388 | The rule does not concern this place or the installed version |
-| **Total** | **492** | |
+| Not applicable | 380 | The rule does not concern this place or the installed version |
+| **Total** | **484** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
@@ -79,17 +79,17 @@ The following table lists the libraries in this project that have a rule pack.
 | Library | Installed | Failed | Passed | Open | Not applicable |
 |---|---|---:|---:|---:|---:|
 | `next` | 15.6.0-canary.59 | 0 | 73 | 20 | 262 |
-| `drizzle-orm` | 0.43.1 | 0 | 0 | 0 | 89 |
+| `drizzle-orm` | 0.43.1 | 0 | 0 | 0 | 81 |
 | `zod` | 3.24.4 | 0 | 0 | 0 | 21 |
 | `stripe` | 18.1.0 | 0 | 0 | 0 | 16 |
 | `react` | 19.1.0 | 0 | 2 | 6 | 0 |
 | `jose` | 6.0.11 | 0 | 2 | 1 | 0 |
 | `react-dom` | 19.1.0 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 4.1.7 | 0 | 0 | 0 | 0 |
-| **Total** | | **0** | **77** | **27** | **388** |
+| **Total** | | **0** | **77** | **27** | **380** |
 
 <details>
-<summary>Results by rule (51 rules)</summary>
+<summary>Results by rule (50 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
@@ -98,7 +98,6 @@ The following table lists the libraries in this project that have a rule pack.
 | [`DRIZZLE-012`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/query-promise.ts#L27-L34) | 0 | 0 | 0 | 56 |
 | [`DRIZZLE-014`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/utils.ts#L115-L132) | 0 | 0 | 0 | 6 |
 | [`DRIZZLE-018`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/insert.ts#L84-L90) | 0 | 0 | 0 | 8 |
-| [`DRIZZLE-019`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/dialect.ts#L140-L149) | 0 | 0 | 0 | 8 |
 | [`DRIZZLE-025`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/query.ts#L65-L67) | 0 | 0 | 0 | 1 |
 | [`JOSE-011`](https://github.com/panva/jose/blob/c7c6a996b2eb16f4c9a0ee51ebc50509a25f00eb/src/lib/jwt_claims_set.ts#L301-L307) | 0 | 0 | 1 | 0 |
 | [`JOSE-012`](https://github.com/panva/jose/blob/c7c6a996b2eb16f4c9a0ee51ebc50509a25f00eb/src/jwt/verify.ts#L36-L40) | 0 | 1 | 0 | 0 |
@@ -162,7 +161,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/nextjs/saas-starter.git

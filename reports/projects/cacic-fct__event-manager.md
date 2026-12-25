@@ -1,13 +1,13 @@
 # cacic-fct/event-manager
 
-The scan reported 4 warnings. Nobody has reviewed the warnings yet.
+The scan reported 2 warnings. The review confirmed all of them.
 
 | | |
 |---|---|
 | Project | [cacic-fct/event-manager](https://github.com/cacic-fct/event-manager) |
 | Commit | [`99458d0`](https://github.com/cacic-fct/event-manager/tree/99458d03d4b699993aa6d029c7e3e4209f46550c) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 2,925 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -16,9 +16,9 @@ Code Assist made 3,061 checks. A check is one rule applied to one place in the c
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 4 | Code Assist found that the code breaks the rule |
+| Failed | 2 | Code Assist found that the code breaks the rule |
 | Passed | 1,996 | The code follows the rule |
-| Open | 591 | The source does not show enough to decide, so nothing is reported |
+| Open | 593 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 470 | The rule does not concern this place or the installed version |
 | **Total** | **3,061** | |
 
@@ -28,29 +28,14 @@ Every check is listed in [cacic-fct__event-manager.csv.gz](cacic-fct__event-mana
 
 ## Findings
 
-### 1. Warning: `PG-006`, 2 places
-
-| | |
-|---|---|
-| Rule | `PG-006` ([source](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698)) |
-| Severity | Warning |
-| Library | `pg` 8.23.1 |
-| Review | Not reviewed |
-
-**Problem.** Query text is sent verbatim, so interpolating runtime values into it bypasses parameter binding.
-
-**Fix.** Use parameters instead: client.query('SELECT * FROM t WHERE id = $1', [id]) or a { text, values } config object.
-
-**Locations.** Withheld, because this kind of warning can point to a security weakness. It does not prove one.
-
-### 2. Warning: `RXJS-011`, 2 places
+### 1. Warning: `RXJS-011`, 2 places
 
 | | |
 |---|---|
 | Rule | `RXJS-011` ([source](https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/docs_app/content/guide/importing.md#L11-L30)) |
 | Severity | Warning |
 | Library | `rxjs` 7.8.2 |
-| Review | Not reviewed |
+| Review | Confirmed by a script |
 
 **Problem.** Since RxJS 7.2 the documented import site for pipeable operators is 'rxjs'; importing from 'rxjs/operators' is deprecated for almost all operators (only a few old operators such as merge/concat/zip/race/combineLatest/onErrorResumeNext/partition remain there) and the path is announced for removal in a future major. The module is still exported in 7.8.2, so the rule is advisory.
 
@@ -70,11 +55,12 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 585 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 446 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 141 | It is added in a way that the source does not show completely. |
 | The call cannot be followed | 6 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
-| **Total** | **591** | |
+| **Total** | **593** | |
 
-To see all 591 open checks, filter [cacic-fct__event-manager.csv.gz](cacic-fct__event-manager.csv.gz) by the outcome `Open`.
+To see all 593 open checks, filter [cacic-fct__event-manager.csv.gz](cacic-fct__event-manager.csv.gz) by the outcome `Open`.
 
 ## Results by library
 
@@ -83,7 +69,7 @@ The following table lists the libraries in this project that have a rule pack.
 | Library | Installed | Failed | Passed | Open | Not applicable |
 |---|---|---:|---:|---:|---:|
 | `rxjs` | 7.8.2 | 2 | 1,135 | 95 | 0 |
-| `pg` | 8.23.1 | 2 | 53 | 346 | 157 |
+| `pg` | 8.23.1 | 0 | 53 | 348 | 157 |
 | `@nestjs/core` | 12.7.2 | 0 | 213 | 49 | 2 |
 | `zod` | 4.6.7 | 0 | 236 | 4 | 0 |
 | `axios` | 1.22.0 | 0 | 138 | 0 | 9 |
@@ -110,7 +96,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `react` | 19.2.6 | 0 | 0 | 0 | 0 |
 | `react-dom` | 19.2.6 | 0 | 0 | 0 | 0 |
 | `redis` | 5.12.5 | 0 | 0 | 0 | 0 |
-| **Total** | | **4** | **1,996** | **591** | **470** |
+| **Total** | | **2** | **1,996** | **593** | **470** |
 
 <details>
 <summary>Results by rule (152 rules)</summary>
@@ -221,7 +207,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`PG-002`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg-pool/index.js#L467-L483) | 0 | 2 | 0 | 0 |
 | [`PG-004`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 5 | 67 | 0 |
 | [`PG-005`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg-pool/index.js#L431-L446) | 0 | 2 | 0 | 0 |
-| [`PG-006`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 2 | 5 | 67 | 0 |
+| [`PG-006`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 5 | 69 | 0 |
 | [`PG-008`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/query.js#L152-L155) | 0 | 0 | 69 | 5 |
 | [`PG-009`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 7 | 0 | 67 |
 | [`PG-010`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/query.js#L160-L162) | 0 | 5 | 69 | 0 |
@@ -287,7 +273,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/cacic-fct/event-manager.git

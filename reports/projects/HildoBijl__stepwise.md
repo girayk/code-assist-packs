@@ -6,8 +6,8 @@ The scan reported no problems. 44 of the 1,881 checks stayed open.
 |---|---|
 | Project | [HildoBijl/stepwise](https://github.com/HildoBijl/stepwise) |
 | Commit | [`9709b80`](https://github.com/HildoBijl/stepwise/tree/9709b807f8e6dccd2452726051d397035d6a5747) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 3,017 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -17,9 +17,9 @@ Code Assist made 1,881 checks. A check is one rule applied to one place in the c
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
-| Passed | 1,643 | The code follows the rule |
+| Passed | 1,642 | The code follows the rule |
 | Open | 44 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 194 | The rule does not concern this place or the installed version |
+| Not applicable | 195 | The rule does not concern this place or the installed version |
 | **Total** | **1,881** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 44 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 41 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 3 | It is added in a way that the source does not show completely. |
 | **Total** | **44** | |
 
 <details>
@@ -43,8 +44,8 @@ The following table groups the open checks by the reason that Code Assist record
 | 1 | `CORS-002` | [api/src/server/createServer.ts:46](https://github.com/HildoBijl/stepwise/blob/9709b807f8e6dccd2452726051d397035d6a5747/api/src/server/createServer.ts#L46) | Cannot verify cors#default origin |
 | 2 | `EXPRESS-005` | [api/src/server/createServer.ts:52](https://github.com/HildoBijl/stepwise/blob/9709b807f8e6dccd2452726051d397035d6a5747/api/src/server/createServer.ts#L52) | Unresolved condition argument of express#default |
 | 3 | `EXPRESS-005` | [api/src/server/createServer.ts:93](https://github.com/HildoBijl/stepwise/blob/9709b807f8e6dccd2452726051d397035d6a5747/api/src/server/createServer.ts#L93) | Unresolved condition argument of express#default |
-| 4 | `EXPRESS-022` | [api/src/server/createServer.ts:55](https://github.com/HildoBijl/stepwise/blob/9709b807f8e6dccd2452726051d397035d6a5747/api/src/server/createServer.ts#L55) | Unresolved argument of express#default |
-| 5 | `REACT-002` | [packages/i18n/src/react/conversion/messageToReact.tsx:48](https://github.com/HildoBijl/stepwise/blob/9709b807f8e6dccd2452726051d397035d6a5747/packages/i18n/src/react/conversion/messageToReact.tsx#L48) | Unresolved argument of react#cloneElement |
+| 4 | `EXPRESS-022` | [api/src/server/createServer.ts:55](https://github.com/HildoBijl/stepwise/blob/9709b807f8e6dccd2452726051d397035d6a5747/api/src/server/createServer.ts#L55) | A condition decides whether express#default runs |
+| 5 | `REACT-002` | [packages/i18n/src/react/conversion/messageToReact.tsx:48](https://github.com/HildoBijl/stepwise/blob/9709b807f8e6dccd2452726051d397035d6a5747/packages/i18n/src/react/conversion/messageToReact.tsx#L48) | A condition decides whether react#cloneElement runs |
 | 6 | `REACT-005` | [packages/input-components/src/feedback/useFieldFeedback.ts:12](https://github.com/HildoBijl/stepwise/blob/9709b807f8e6dccd2452726051d397035d6a5747/packages/input-components/src/feedback/useFieldFeedback.ts#L12) | Unresolved argument of react#useContext |
 | 7 | `REACT-013` | [packages/drawing/src/DrawingTargets/registrationHooks.ts:113](https://github.com/HildoBijl/stepwise/blob/9709b807f8e6dccd2452726051d397035d6a5747/packages/drawing/src/DrawingTargets/registrationHooks.ts#L113) | Unresolved argument of react#useSyncExternalStore |
 | 8 | `REACT-013` | [packages/drawing/src/DrawingTargets/renderBoundsHooks.ts:17](https://github.com/HildoBijl/stepwise/blob/9709b807f8e6dccd2452726051d397035d6a5747/packages/drawing/src/DrawingTargets/renderBoundsHooks.ts#L17) | Unresolved argument of react#useSyncExternalStore |
@@ -64,7 +65,7 @@ The following table groups the open checks by the reason that Code Assist record
 | 22 | `REACT-016` | [frontend/src/ui/form/Keyboard/handlers/positioning.js:14](https://github.com/HildoBijl/stepwise/blob/9709b807f8e6dccd2452726051d397035d6a5747/frontend/src/ui/form/Keyboard/handlers/positioning.js#L14) | Unresolved argument of react#useLayoutEffect |
 | 23 | `REACT-022` | [packages/basic-inputs/src/IntegerInput/IntegerInput.tsx:87](https://github.com/HildoBijl/stepwise/blob/9709b807f8e6dccd2452726051d397035d6a5747/packages/basic-inputs/src/IntegerInput/IntegerInput.tsx#L87) | Unresolved argument of react#useEffectEvent |
 | 24 | `REACT-022` | [packages/physics-inputs/src/usePhysicsEditorHistory.ts:30](https://github.com/HildoBijl/stepwise/blob/9709b807f8e6dccd2452726051d397035d6a5747/packages/physics-inputs/src/usePhysicsEditorHistory.ts#L30) | Unresolved argument of react#useEffectEvent |
-| 25 | `REACT-DOM-003` | [packages/react-utils/src/content.ts:21](https://github.com/HildoBijl/stepwise/blob/9709b807f8e6dccd2452726051d397035d6a5747/packages/react-utils/src/content.ts#L21) | Unresolved argument of react-dom#createPortal |
+| 25 | `REACT-DOM-003` | [packages/react-utils/src/content.ts:21](https://github.com/HildoBijl/stepwise/blob/9709b807f8e6dccd2452726051d397035d6a5747/packages/react-utils/src/content.ts#L21) | A condition decides whether react-dom#createPortal runs |
 | 26 | `SEQUELIZE-005` | [api/scripts/sequelize.ts:10](https://github.com/HildoBijl/stepwise/blob/9709b807f8e6dccd2452726051d397035d6a5747/api/scripts/sequelize.ts#L10) | Cannot verify sequelize#Sequelize operatorsAliases |
 | 27 | `SEQUELIZE-009` | [api/scripts/sequelize.ts:10](https://github.com/HildoBijl/stepwise/blob/9709b807f8e6dccd2452726051d397035d6a5747/api/scripts/sequelize.ts#L10) | Cannot verify sequelize#Sequelize dialect |
 | 28 | `SEQUELIZE-010` | [api/scripts/sequelize.ts:10](https://github.com/HildoBijl/stepwise/blob/9709b807f8e6dccd2452726051d397035d6a5747/api/scripts/sequelize.ts#L10) | Cannot verify sequelize#Sequelize timezone |
@@ -101,7 +102,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `express` | 5.2.1 | 0 | 10 | 3 | 3 |
 | `sequelize` | 6.37.8 | 0 | 3 | 3 | 2 |
 | `redis` | 6.2.1 | 0 | 3 | 0 | 4 |
-| `@vitejs/plugin-react` | 6.1.1 | 0 | 5 | 0 | 1 |
+| `@vitejs/plugin-react` | 6.1.1 | 0 | 4 | 0 | 2 |
 | `cors` | 2.8.6 | 0 | 2 | 1 | 0 |
 | `react-dom` | 19.2.8 | 0 | 1 | 1 | 0 |
 | `cookie-parser` | 1.4.7 | 0 | 1 | 0 | 0 |
@@ -109,7 +110,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `pg` | 8.23.0 | 0 | 1 | 0 | 0 |
 | `vite` | 8.3.5 | 0 | 1 | 0 | 0 |
 | `rxjs` | 7.8.2 | 0 | 0 | 0 | 0 |
-| **Total** | | **0** | **1,643** | **44** | **194** |
+| **Total** | | **0** | **1,642** | **44** | **195** |
 
 <details>
 <summary>Results by rule (91 rules)</summary>
@@ -198,7 +199,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`VITE-REACT-002`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L117-L119) | 0 | 1 | 0 | 0 |
 | [`VITE-REACT-003`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L500-L501) | 0 | 1 | 0 | 0 |
 | [`VITE-REACT-004`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L233-L234) | 0 | 1 | 0 | 0 |
-| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 1 | 0 | 0 |
+| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 0 | 0 | 1 |
 | [`VITE-REACT-006`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L353-L361) | 0 | 1 | 0 | 0 |
 | [`VITE-REACT-007`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L118-L146) | 0 | 0 | 0 | 1 |
 | [`VITEST-001`](https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/packages/spy/src/index.ts#L382-L394) | 0 | 51 | 0 | 0 |
@@ -225,7 +226,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/HildoBijl/stepwise.git

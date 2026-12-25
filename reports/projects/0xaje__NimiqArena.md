@@ -6,8 +6,8 @@ The scan reported no problems. 50 of the 525 checks stayed open.
 |---|---|
 | Project | [0xaje/NimiqArena](https://github.com/0xaje/NimiqArena) |
 | Commit | [`b5ff450`](https://github.com/0xaje/NimiqArena/tree/b5ff450ad9f928bb0b14a03502f5d60d33b4ed91) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 200 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 50 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 39 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 11 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | **Total** | **50** | |
 
 <details>
@@ -47,49 +48,49 @@ The following table groups the open checks by the reason that Code Assist record
 | 5 | `RHF-001` | [client/src/components/ui/form.tsx:40](https://github.com/0xaje/NimiqArena/blob/b5ff450ad9f928bb0b14a03502f5d60d33b4ed91/client/src/components/ui/form.tsx#L40) | Cannot verify react-hook-form#Controller render |
 | 6 | `RHF-010` | [client/src/components/ui/form.tsx:40](https://github.com/0xaje/NimiqArena/blob/b5ff450ad9f928bb0b14a03502f5d60d33b4ed91/client/src/components/ui/form.tsx#L40) | Cannot verify react-hook-form#Controller name |
 | 7 | `TRPC-009` | [server/\_core/trpc.ts:7](https://github.com/0xaje/NimiqArena/blob/b5ff450ad9f928bb0b14a03502f5d60d33b4ed91/server/_core/trpc.ts#L7) | Cannot verify @trpc/server#initTRPC.context transformer |
-| 8 | `TRPC-010` | [server/\_core/heartbeat.ts:47](https://github.com/0xaje/NimiqArena/blob/b5ff450ad9f928bb0b14a03502f5d60d33b4ed91/server/_core/heartbeat.ts#L47) | Cannot verify @trpc/server#TRPCError code |
-| 9 | `TRPC-010` | [server/\_core/heartbeat.ts:54](https://github.com/0xaje/NimiqArena/blob/b5ff450ad9f928bb0b14a03502f5d60d33b4ed91/server/_core/heartbeat.ts#L54) | Cannot verify @trpc/server#TRPCError code |
+| 8 | `TRPC-010` | [server/\_core/heartbeat.ts:47](https://github.com/0xaje/NimiqArena/blob/b5ff450ad9f928bb0b14a03502f5d60d33b4ed91/server/_core/heartbeat.ts#L47) | A condition decides whether @trpc/server#TRPCError runs |
+| 9 | `TRPC-010` | [server/\_core/heartbeat.ts:54](https://github.com/0xaje/NimiqArena/blob/b5ff450ad9f928bb0b14a03502f5d60d33b4ed91/server/_core/heartbeat.ts#L54) | A condition decides whether @trpc/server#TRPCError runs |
 | 10 | `TRPC-010` | [server/\_core/heartbeat.ts:117](https://github.com/0xaje/NimiqArena/blob/b5ff450ad9f928bb0b14a03502f5d60d33b4ed91/server/_core/heartbeat.ts#L117) | Cannot verify @trpc/server#TRPCError code |
-| 11 | `TRPC-010` | [server/\_core/notification.ts:42](https://github.com/0xaje/NimiqArena/blob/b5ff450ad9f928bb0b14a03502f5d60d33b4ed91/server/_core/notification.ts#L42) | Cannot verify @trpc/server#TRPCError code |
-| 12 | `TRPC-010` | [server/\_core/notification.ts:49](https://github.com/0xaje/NimiqArena/blob/b5ff450ad9f928bb0b14a03502f5d60d33b4ed91/server/_core/notification.ts#L49) | Cannot verify @trpc/server#TRPCError code |
-| 13 | `TRPC-010` | [server/\_core/notification.ts:70](https://github.com/0xaje/NimiqArena/blob/b5ff450ad9f928bb0b14a03502f5d60d33b4ed91/server/_core/notification.ts#L70) | Cannot verify @trpc/server#TRPCError code |
-| 14 | `TRPC-010` | [server/\_core/notification.ts:77](https://github.com/0xaje/NimiqArena/blob/b5ff450ad9f928bb0b14a03502f5d60d33b4ed91/server/_core/notification.ts#L77) | Cannot verify @trpc/server#TRPCError code |
-| 15 | `TRPC-010` | [server/\_core/trpc.ts:58](https://github.com/0xaje/NimiqArena/blob/b5ff450ad9f928bb0b14a03502f5d60d33b4ed91/server/_core/trpc.ts#L58) | Cannot verify @trpc/server#TRPCError code |
-| 16 | `TRPC-010` | [server/routers.ts:379](https://github.com/0xaje/NimiqArena/blob/b5ff450ad9f928bb0b14a03502f5d60d33b4ed91/server/routers.ts#L379) | Cannot verify @trpc/server#TRPCError code |
-| 17 | `TRPC-010` | [server/routers.ts:501](https://github.com/0xaje/NimiqArena/blob/b5ff450ad9f928bb0b14a03502f5d60d33b4ed91/server/routers.ts#L501) | Cannot verify @trpc/server#TRPCError code |
+| 11 | `TRPC-010` | [server/\_core/notification.ts:42](https://github.com/0xaje/NimiqArena/blob/b5ff450ad9f928bb0b14a03502f5d60d33b4ed91/server/_core/notification.ts#L42) | A condition decides whether @trpc/server#TRPCError runs |
+| 12 | `TRPC-010` | [server/\_core/notification.ts:49](https://github.com/0xaje/NimiqArena/blob/b5ff450ad9f928bb0b14a03502f5d60d33b4ed91/server/_core/notification.ts#L49) | A condition decides whether @trpc/server#TRPCError runs |
+| 13 | `TRPC-010` | [server/\_core/notification.ts:70](https://github.com/0xaje/NimiqArena/blob/b5ff450ad9f928bb0b14a03502f5d60d33b4ed91/server/_core/notification.ts#L70) | A condition decides whether @trpc/server#TRPCError runs |
+| 14 | `TRPC-010` | [server/\_core/notification.ts:77](https://github.com/0xaje/NimiqArena/blob/b5ff450ad9f928bb0b14a03502f5d60d33b4ed91/server/_core/notification.ts#L77) | A condition decides whether @trpc/server#TRPCError runs |
+| 15 | `TRPC-010` | [server/\_core/trpc.ts:58](https://github.com/0xaje/NimiqArena/blob/b5ff450ad9f928bb0b14a03502f5d60d33b4ed91/server/_core/trpc.ts#L58) | A condition decides whether @trpc/server#TRPCError runs |
+| 16 | `TRPC-010` | [server/routers.ts:379](https://github.com/0xaje/NimiqArena/blob/b5ff450ad9f928bb0b14a03502f5d60d33b4ed91/server/routers.ts#L379) | A condition decides whether @trpc/server#TRPCError runs |
+| 17 | `TRPC-010` | [server/routers.ts:501](https://github.com/0xaje/NimiqArena/blob/b5ff450ad9f928bb0b14a03502f5d60d33b4ed91/server/routers.ts#L501) | A condition decides whether @trpc/server#TRPCError runs |
 | 18 | `TRPC-010` | [server/routers.ts:938](https://github.com/0xaje/NimiqArena/blob/b5ff450ad9f928bb0b14a03502f5d60d33b4ed91/server/routers.ts#L938) | Cannot verify @trpc/server#TRPCError code |
 | 19 | `TRPC-010` | [server/routers.ts:960](https://github.com/0xaje/NimiqArena/blob/b5ff450ad9f928bb0b14a03502f5d60d33b4ed91/server/routers.ts#L960) | Cannot verify @trpc/server#TRPCError code |
-| 20 | `TRPC-010` | [server/routers.ts:1098](https://github.com/0xaje/NimiqArena/blob/b5ff450ad9f928bb0b14a03502f5d60d33b4ed91/server/routers.ts#L1098) | Cannot verify @trpc/server#TRPCError code |
-| 21 | `TRPC-010` | [server/routers.ts:1124](https://github.com/0xaje/NimiqArena/blob/b5ff450ad9f928bb0b14a03502f5d60d33b4ed91/server/routers.ts#L1124) | Cannot verify @trpc/server#TRPCError code |
-| 22 | `TRPC-010` | [server/routers.ts:1147](https://github.com/0xaje/NimiqArena/blob/b5ff450ad9f928bb0b14a03502f5d60d33b4ed91/server/routers.ts#L1147) | Cannot verify @trpc/server#TRPCError code |
-| 23 | `TRPC-010` | [server/routers.ts:1215](https://github.com/0xaje/NimiqArena/blob/b5ff450ad9f928bb0b14a03502f5d60d33b4ed91/server/routers.ts#L1215) | Cannot verify @trpc/server#TRPCError code |
-| 24 | `TRPC-011` | [server/\_core/heartbeat.ts:47](https://github.com/0xaje/NimiqArena/blob/b5ff450ad9f928bb0b14a03502f5d60d33b4ed91/server/_core/heartbeat.ts#L47) | Cannot verify @trpc/server#TRPCError code |
-| 25 | `TRPC-011` | [server/\_core/heartbeat.ts:54](https://github.com/0xaje/NimiqArena/blob/b5ff450ad9f928bb0b14a03502f5d60d33b4ed91/server/_core/heartbeat.ts#L54) | Cannot verify @trpc/server#TRPCError code |
+| 20 | `TRPC-010` | [server/routers.ts:1098](https://github.com/0xaje/NimiqArena/blob/b5ff450ad9f928bb0b14a03502f5d60d33b4ed91/server/routers.ts#L1098) | A condition decides whether @trpc/server#TRPCError runs |
+| 21 | `TRPC-010` | [server/routers.ts:1124](https://github.com/0xaje/NimiqArena/blob/b5ff450ad9f928bb0b14a03502f5d60d33b4ed91/server/routers.ts#L1124) | A condition decides whether @trpc/server#TRPCError runs |
+| 22 | `TRPC-010` | [server/routers.ts:1147](https://github.com/0xaje/NimiqArena/blob/b5ff450ad9f928bb0b14a03502f5d60d33b4ed91/server/routers.ts#L1147) | A condition decides whether @trpc/server#TRPCError runs |
+| 23 | `TRPC-010` | [server/routers.ts:1215](https://github.com/0xaje/NimiqArena/blob/b5ff450ad9f928bb0b14a03502f5d60d33b4ed91/server/routers.ts#L1215) | A condition decides whether @trpc/server#TRPCError runs |
+| 24 | `TRPC-011` | [server/\_core/heartbeat.ts:47](https://github.com/0xaje/NimiqArena/blob/b5ff450ad9f928bb0b14a03502f5d60d33b4ed91/server/_core/heartbeat.ts#L47) | A condition decides whether @trpc/server#TRPCError runs |
+| 25 | `TRPC-011` | [server/\_core/heartbeat.ts:54](https://github.com/0xaje/NimiqArena/blob/b5ff450ad9f928bb0b14a03502f5d60d33b4ed91/server/_core/heartbeat.ts#L54) | A condition decides whether @trpc/server#TRPCError runs |
 | 26 | `TRPC-011` | [server/\_core/heartbeat.ts:117](https://github.com/0xaje/NimiqArena/blob/b5ff450ad9f928bb0b14a03502f5d60d33b4ed91/server/_core/heartbeat.ts#L117) | Cannot verify @trpc/server#TRPCError code |
-| 27 | `TRPC-011` | [server/\_core/notification.ts:42](https://github.com/0xaje/NimiqArena/blob/b5ff450ad9f928bb0b14a03502f5d60d33b4ed91/server/_core/notification.ts#L42) | Cannot verify @trpc/server#TRPCError code |
-| 28 | `TRPC-011` | [server/\_core/notification.ts:49](https://github.com/0xaje/NimiqArena/blob/b5ff450ad9f928bb0b14a03502f5d60d33b4ed91/server/_core/notification.ts#L49) | Cannot verify @trpc/server#TRPCError code |
-| 29 | `TRPC-011` | [server/\_core/notification.ts:70](https://github.com/0xaje/NimiqArena/blob/b5ff450ad9f928bb0b14a03502f5d60d33b4ed91/server/_core/notification.ts#L70) | Cannot verify @trpc/server#TRPCError code |
-| 30 | `TRPC-011` | [server/\_core/notification.ts:77](https://github.com/0xaje/NimiqArena/blob/b5ff450ad9f928bb0b14a03502f5d60d33b4ed91/server/_core/notification.ts#L77) | Cannot verify @trpc/server#TRPCError code |
-| 31 | `TRPC-011` | [server/\_core/trpc.ts:58](https://github.com/0xaje/NimiqArena/blob/b5ff450ad9f928bb0b14a03502f5d60d33b4ed91/server/_core/trpc.ts#L58) | Cannot verify @trpc/server#TRPCError code |
-| 32 | `TRPC-011` | [server/routers.ts:379](https://github.com/0xaje/NimiqArena/blob/b5ff450ad9f928bb0b14a03502f5d60d33b4ed91/server/routers.ts#L379) | Cannot verify @trpc/server#TRPCError code |
-| 33 | `TRPC-011` | [server/routers.ts:501](https://github.com/0xaje/NimiqArena/blob/b5ff450ad9f928bb0b14a03502f5d60d33b4ed91/server/routers.ts#L501) | Cannot verify @trpc/server#TRPCError code |
-| 34 | `TRPC-011` | [server/routers.ts:1098](https://github.com/0xaje/NimiqArena/blob/b5ff450ad9f928bb0b14a03502f5d60d33b4ed91/server/routers.ts#L1098) | Cannot verify @trpc/server#TRPCError code |
-| 35 | `TRPC-011` | [server/routers.ts:1124](https://github.com/0xaje/NimiqArena/blob/b5ff450ad9f928bb0b14a03502f5d60d33b4ed91/server/routers.ts#L1124) | Cannot verify @trpc/server#TRPCError code |
-| 36 | `TRPC-011` | [server/routers.ts:1147](https://github.com/0xaje/NimiqArena/blob/b5ff450ad9f928bb0b14a03502f5d60d33b4ed91/server/routers.ts#L1147) | Cannot verify @trpc/server#TRPCError code |
-| 37 | `TRPC-011` | [server/routers.ts:1215](https://github.com/0xaje/NimiqArena/blob/b5ff450ad9f928bb0b14a03502f5d60d33b4ed91/server/routers.ts#L1215) | Cannot verify @trpc/server#TRPCError code |
-| 38 | `TRPC-012` | [server/\_core/heartbeat.ts:47](https://github.com/0xaje/NimiqArena/blob/b5ff450ad9f928bb0b14a03502f5d60d33b4ed91/server/_core/heartbeat.ts#L47) | Unresolved argument of @trpc/server#TRPCError |
-| 39 | `TRPC-012` | [server/\_core/heartbeat.ts:54](https://github.com/0xaje/NimiqArena/blob/b5ff450ad9f928bb0b14a03502f5d60d33b4ed91/server/_core/heartbeat.ts#L54) | Unresolved argument of @trpc/server#TRPCError |
-| 40 | `TRPC-012` | [server/\_core/notification.ts:42](https://github.com/0xaje/NimiqArena/blob/b5ff450ad9f928bb0b14a03502f5d60d33b4ed91/server/_core/notification.ts#L42) | Unresolved argument of @trpc/server#TRPCError |
-| 41 | `TRPC-012` | [server/\_core/notification.ts:49](https://github.com/0xaje/NimiqArena/blob/b5ff450ad9f928bb0b14a03502f5d60d33b4ed91/server/_core/notification.ts#L49) | Unresolved argument of @trpc/server#TRPCError |
-| 42 | `TRPC-012` | [server/\_core/notification.ts:70](https://github.com/0xaje/NimiqArena/blob/b5ff450ad9f928bb0b14a03502f5d60d33b4ed91/server/_core/notification.ts#L70) | Unresolved argument of @trpc/server#TRPCError |
-| 43 | `TRPC-012` | [server/\_core/notification.ts:77](https://github.com/0xaje/NimiqArena/blob/b5ff450ad9f928bb0b14a03502f5d60d33b4ed91/server/_core/notification.ts#L77) | Unresolved argument of @trpc/server#TRPCError |
-| 44 | `TRPC-012` | [server/\_core/trpc.ts:58](https://github.com/0xaje/NimiqArena/blob/b5ff450ad9f928bb0b14a03502f5d60d33b4ed91/server/_core/trpc.ts#L58) | Unresolved argument of @trpc/server#TRPCError |
-| 45 | `TRPC-012` | [server/routers.ts:379](https://github.com/0xaje/NimiqArena/blob/b5ff450ad9f928bb0b14a03502f5d60d33b4ed91/server/routers.ts#L379) | Unresolved argument of @trpc/server#TRPCError |
-| 46 | `TRPC-012` | [server/routers.ts:501](https://github.com/0xaje/NimiqArena/blob/b5ff450ad9f928bb0b14a03502f5d60d33b4ed91/server/routers.ts#L501) | Unresolved argument of @trpc/server#TRPCError |
-| 47 | `TRPC-012` | [server/routers.ts:1098](https://github.com/0xaje/NimiqArena/blob/b5ff450ad9f928bb0b14a03502f5d60d33b4ed91/server/routers.ts#L1098) | Unresolved argument of @trpc/server#TRPCError |
-| 48 | `TRPC-012` | [server/routers.ts:1124](https://github.com/0xaje/NimiqArena/blob/b5ff450ad9f928bb0b14a03502f5d60d33b4ed91/server/routers.ts#L1124) | Unresolved argument of @trpc/server#TRPCError |
-| 49 | `TRPC-012` | [server/routers.ts:1147](https://github.com/0xaje/NimiqArena/blob/b5ff450ad9f928bb0b14a03502f5d60d33b4ed91/server/routers.ts#L1147) | Unresolved argument of @trpc/server#TRPCError |
-| 50 | `TRPC-012` | [server/routers.ts:1215](https://github.com/0xaje/NimiqArena/blob/b5ff450ad9f928bb0b14a03502f5d60d33b4ed91/server/routers.ts#L1215) | Unresolved argument of @trpc/server#TRPCError |
+| 27 | `TRPC-011` | [server/\_core/notification.ts:42](https://github.com/0xaje/NimiqArena/blob/b5ff450ad9f928bb0b14a03502f5d60d33b4ed91/server/_core/notification.ts#L42) | A condition decides whether @trpc/server#TRPCError runs |
+| 28 | `TRPC-011` | [server/\_core/notification.ts:49](https://github.com/0xaje/NimiqArena/blob/b5ff450ad9f928bb0b14a03502f5d60d33b4ed91/server/_core/notification.ts#L49) | A condition decides whether @trpc/server#TRPCError runs |
+| 29 | `TRPC-011` | [server/\_core/notification.ts:70](https://github.com/0xaje/NimiqArena/blob/b5ff450ad9f928bb0b14a03502f5d60d33b4ed91/server/_core/notification.ts#L70) | A condition decides whether @trpc/server#TRPCError runs |
+| 30 | `TRPC-011` | [server/\_core/notification.ts:77](https://github.com/0xaje/NimiqArena/blob/b5ff450ad9f928bb0b14a03502f5d60d33b4ed91/server/_core/notification.ts#L77) | A condition decides whether @trpc/server#TRPCError runs |
+| 31 | `TRPC-011` | [server/\_core/trpc.ts:58](https://github.com/0xaje/NimiqArena/blob/b5ff450ad9f928bb0b14a03502f5d60d33b4ed91/server/_core/trpc.ts#L58) | A condition decides whether @trpc/server#TRPCError runs |
+| 32 | `TRPC-011` | [server/routers.ts:379](https://github.com/0xaje/NimiqArena/blob/b5ff450ad9f928bb0b14a03502f5d60d33b4ed91/server/routers.ts#L379) | A condition decides whether @trpc/server#TRPCError runs |
+| 33 | `TRPC-011` | [server/routers.ts:501](https://github.com/0xaje/NimiqArena/blob/b5ff450ad9f928bb0b14a03502f5d60d33b4ed91/server/routers.ts#L501) | A condition decides whether @trpc/server#TRPCError runs |
+| 34 | `TRPC-011` | [server/routers.ts:1098](https://github.com/0xaje/NimiqArena/blob/b5ff450ad9f928bb0b14a03502f5d60d33b4ed91/server/routers.ts#L1098) | A condition decides whether @trpc/server#TRPCError runs |
+| 35 | `TRPC-011` | [server/routers.ts:1124](https://github.com/0xaje/NimiqArena/blob/b5ff450ad9f928bb0b14a03502f5d60d33b4ed91/server/routers.ts#L1124) | A condition decides whether @trpc/server#TRPCError runs |
+| 36 | `TRPC-011` | [server/routers.ts:1147](https://github.com/0xaje/NimiqArena/blob/b5ff450ad9f928bb0b14a03502f5d60d33b4ed91/server/routers.ts#L1147) | A condition decides whether @trpc/server#TRPCError runs |
+| 37 | `TRPC-011` | [server/routers.ts:1215](https://github.com/0xaje/NimiqArena/blob/b5ff450ad9f928bb0b14a03502f5d60d33b4ed91/server/routers.ts#L1215) | A condition decides whether @trpc/server#TRPCError runs |
+| 38 | `TRPC-012` | [server/\_core/heartbeat.ts:47](https://github.com/0xaje/NimiqArena/blob/b5ff450ad9f928bb0b14a03502f5d60d33b4ed91/server/_core/heartbeat.ts#L47) | A condition decides whether @trpc/server#TRPCError runs |
+| 39 | `TRPC-012` | [server/\_core/heartbeat.ts:54](https://github.com/0xaje/NimiqArena/blob/b5ff450ad9f928bb0b14a03502f5d60d33b4ed91/server/_core/heartbeat.ts#L54) | A condition decides whether @trpc/server#TRPCError runs |
+| 40 | `TRPC-012` | [server/\_core/notification.ts:42](https://github.com/0xaje/NimiqArena/blob/b5ff450ad9f928bb0b14a03502f5d60d33b4ed91/server/_core/notification.ts#L42) | A condition decides whether @trpc/server#TRPCError runs |
+| 41 | `TRPC-012` | [server/\_core/notification.ts:49](https://github.com/0xaje/NimiqArena/blob/b5ff450ad9f928bb0b14a03502f5d60d33b4ed91/server/_core/notification.ts#L49) | A condition decides whether @trpc/server#TRPCError runs |
+| 42 | `TRPC-012` | [server/\_core/notification.ts:70](https://github.com/0xaje/NimiqArena/blob/b5ff450ad9f928bb0b14a03502f5d60d33b4ed91/server/_core/notification.ts#L70) | A condition decides whether @trpc/server#TRPCError runs |
+| 43 | `TRPC-012` | [server/\_core/notification.ts:77](https://github.com/0xaje/NimiqArena/blob/b5ff450ad9f928bb0b14a03502f5d60d33b4ed91/server/_core/notification.ts#L77) | A condition decides whether @trpc/server#TRPCError runs |
+| 44 | `TRPC-012` | [server/\_core/trpc.ts:58](https://github.com/0xaje/NimiqArena/blob/b5ff450ad9f928bb0b14a03502f5d60d33b4ed91/server/_core/trpc.ts#L58) | A condition decides whether @trpc/server#TRPCError runs |
+| 45 | `TRPC-012` | [server/routers.ts:379](https://github.com/0xaje/NimiqArena/blob/b5ff450ad9f928bb0b14a03502f5d60d33b4ed91/server/routers.ts#L379) | A condition decides whether @trpc/server#TRPCError runs |
+| 46 | `TRPC-012` | [server/routers.ts:501](https://github.com/0xaje/NimiqArena/blob/b5ff450ad9f928bb0b14a03502f5d60d33b4ed91/server/routers.ts#L501) | A condition decides whether @trpc/server#TRPCError runs |
+| 47 | `TRPC-012` | [server/routers.ts:1098](https://github.com/0xaje/NimiqArena/blob/b5ff450ad9f928bb0b14a03502f5d60d33b4ed91/server/routers.ts#L1098) | A condition decides whether @trpc/server#TRPCError runs |
+| 48 | `TRPC-012` | [server/routers.ts:1124](https://github.com/0xaje/NimiqArena/blob/b5ff450ad9f928bb0b14a03502f5d60d33b4ed91/server/routers.ts#L1124) | A condition decides whether @trpc/server#TRPCError runs |
+| 49 | `TRPC-012` | [server/routers.ts:1147](https://github.com/0xaje/NimiqArena/blob/b5ff450ad9f928bb0b14a03502f5d60d33b4ed91/server/routers.ts#L1147) | A condition decides whether @trpc/server#TRPCError runs |
+| 50 | `TRPC-012` | [server/routers.ts:1215](https://github.com/0xaje/NimiqArena/blob/b5ff450ad9f928bb0b14a03502f5d60d33b4ed91/server/routers.ts#L1215) | A condition decides whether @trpc/server#TRPCError runs |
 
 </details>
 
@@ -194,7 +195,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/0xaje/NimiqArena.git

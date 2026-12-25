@@ -1,57 +1,30 @@
 # HugoRCD/shelve
 
-The scan reported 6 warnings. Nobody has reviewed the warnings yet.
+The scan reported no problems. 6 of the 188 checks stayed open.
 
 | | |
 |---|---|
 | Project | [HugoRCD/shelve](https://github.com/HugoRCD/shelve) |
 | Commit | [`022369b`](https://github.com/HugoRCD/shelve/tree/022369b54eaa8cbf178b62e47ac5f6a6ce42d767) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 304 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 195 checks. A check is one rule applied to one place in the code.
+Code Assist made 188 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 6 | Code Assist found that the code breaks the rule |
-| Passed | 95 | The code follows the rule |
+| Failed | 0 | Code Assist found that the code breaks the rule |
+| Passed | 94 | The code follows the rule |
 | Open | 6 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 88 | The rule does not concern this place or the installed version |
-| **Total** | **195** | |
+| **Total** | **188** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
 Every check is listed in [HugoRCD__shelve.csv](HugoRCD__shelve.csv). Some rows look the same, because a rule can make several checks on one line, for example one per argument.
-
-## Findings
-
-### 1. Warning: `DRIZZLE-019`, 6 places
-
-| | |
-|---|---|
-| Rule | `DRIZZLE-019` ([source](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/dialect.ts#L140-L149)) |
-| Severity | Warning |
-| Library | `drizzle-orm` 0.45.4 |
-| Review | Not reviewed |
-
-**Problem.** update() and delete() without a .where() clause mutate every row in the table.
-
-**Fix.** Chain .where(...) to scope the mutation, for example db.delete(users).where(eq(users.id, id)).
-
-<details>
-<summary>All 6 places</summary>
-
-- [apps/shelve/test/unit/audit-retention.test.ts:47](https://github.com/HugoRCD/shelve/blob/022369b54eaa8cbf178b62e47ac5f6a6ce42d767/apps/shelve/test/unit/audit-retention.test.ts#L47)
-- [apps/shelve/test/unit/members.test.ts:41](https://github.com/HugoRCD/shelve/blob/022369b54eaa8cbf178b62e47ac5f6a6ce42d767/apps/shelve/test/unit/members.test.ts#L41)
-- [apps/shelve/test/unit/members.test.ts:42](https://github.com/HugoRCD/shelve/blob/022369b54eaa8cbf178b62e47ac5f6a6ce42d767/apps/shelve/test/unit/members.test.ts#L42)
-- [apps/shelve/test/unit/otp-rate-limit.test.ts:27](https://github.com/HugoRCD/shelve/blob/022369b54eaa8cbf178b62e47ac5f6a6ce42d767/apps/shelve/test/unit/otp-rate-limit.test.ts#L27)
-- [apps/shelve/test/unit/rate-limit.test.ts:29](https://github.com/HugoRCD/shelve/blob/022369b54eaa8cbf178b62e47ac5f6a6ce42d767/apps/shelve/test/unit/rate-limit.test.ts#L29)
-- [apps/shelve/test/unit/user.test.ts:27](https://github.com/HugoRCD/shelve/blob/022369b54eaa8cbf178b62e47ac5f6a6ce42d767/apps/shelve/test/unit/user.test.ts#L27)
-
-</details>
 
 ## Open checks
 
@@ -59,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 6 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 5 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 1 | It is added in a way that the source does not show completely. |
 | **Total** | **6** | |
 
 <details>
@@ -71,7 +45,7 @@ The following table groups the open checks by the reason that Code Assist record
 | 2 | `DRIZZLE-008` | [apps/shelve/test/e2e/server/test-migrations.ts:29](https://github.com/HugoRCD/shelve/blob/022369b54eaa8cbf178b62e47ac5f6a6ce42d767/apps/shelve/test/e2e/server/test-migrations.ts#L29) | Unresolved argument of drizzle-orm#sql.raw |
 | 3 | `DRIZZLE-018` | [apps/shelve/test/unit/members.test.ts:49](https://github.com/HugoRCD/shelve/blob/022369b54eaa8cbf178b62e47ac5f6a6ce42d767/apps/shelve/test/unit/members.test.ts#L49) | Unresolved argument of drizzle-orm/pglite#drizzle |
 | 4 | `JWT-002` | [apps/shelve/server/services/github.ts:123](https://github.com/HugoRCD/shelve/blob/022369b54eaa8cbf178b62e47ac5f6a6ce42d767/apps/shelve/server/services/github.ts#L123) | Unresolved argument of jsonwebtoken#default.sign |
-| 5 | `RESEND-004` | [apps/shelve/server/services/resend.ts:15](https://github.com/HugoRCD/shelve/blob/022369b54eaa8cbf178b62e47ac5f6a6ce42d767/apps/shelve/server/services/resend.ts#L15) | Unresolved argument of resend#Resend |
+| 5 | `RESEND-004` | [apps/shelve/server/services/resend.ts:15](https://github.com/HugoRCD/shelve/blob/022369b54eaa8cbf178b62e47ac5f6a6ce42d767/apps/shelve/server/services/resend.ts#L15) | A condition decides whether resend#Resend runs |
 | 6 | `RESEND-006` | [apps/shelve/server/utils/resend-webhook.ts:17](https://github.com/HugoRCD/shelve/blob/022369b54eaa8cbf178b62e47ac5f6a6ce42d767/apps/shelve/server/utils/resend-webhook.ts#L17) | Cannot verify resend#Resend payload, webhookSecret, headers, headers.id, headers.timestamp, headers.signature |
 
 </details>
@@ -82,7 +56,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 | Library | Installed | Failed | Passed | Open | Not applicable |
 |---|---|---:|---:|---:|---:|
-| `drizzle-orm` | 0.45.4 | 6 | 86 | 2 | 0 |
+| `drizzle-orm` | 0.45.4 | 0 | 85 | 2 | 0 |
 | `vitest` | 4.1.12 | 0 | 0 | 0 | 87 |
 | `jsonwebtoken` | 9.0.3 | 0 | 7 | 1 | 0 |
 | `better-auth` | 1.7.29 | 0 | 1 | 1 | 1 |
@@ -91,10 +65,10 @@ The following table lists the libraries in this project that have a rule pack.
 | `tailwindcss` | 4.3.5 | 0 | 0 | 0 | 0 |
 | `vue` | 3.5.47 | 0 | 0 | 0 | 0 |
 | `zod` | 4.6.7 | 0 | 0 | 0 | 0 |
-| **Total** | | **6** | **95** | **6** | **88** |
+| **Total** | | **0** | **94** | **6** | **88** |
 
 <details>
-<summary>Results by rule (25 rules)</summary>
+<summary>Results by rule (24 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
@@ -106,7 +80,6 @@ The following table lists the libraries in this project that have a rule pack.
 | [`DRIZZLE-008`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L508-L513) | 0 | 0 | 1 | 0 |
 | [`DRIZZLE-012`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/query-promise.ts#L27-L34) | 0 | 36 | 0 | 0 |
 | [`DRIZZLE-018`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/insert.ts#L84-L90) | 0 | 16 | 1 | 0 |
-| [`DRIZZLE-019`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/dialect.ts#L140-L149) | 6 | 1 | 0 | 0 |
 | [`DRIZZLE-025`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/query.ts#L65-L67) | 0 | 1 | 0 | 0 |
 | [`JWT-001`](https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/sign.js#L140-L141) | 0 | 1 | 0 | 0 |
 | [`JWT-002`](https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/sign.js#L110-L112) | 0 | 0 | 1 | 0 |
@@ -141,7 +114,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/HugoRCD/shelve.git

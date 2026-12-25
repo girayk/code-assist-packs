@@ -1,13 +1,13 @@
 # nissumoncode/ecocycle-server
 
-The scan reported 6 warnings. Nobody has reviewed the warnings yet.
+The scan reported 6 warnings. The review confirmed all of them.
 
 | | |
 |---|---|
 | Project | [nissumoncode/ecocycle-server](https://github.com/nissumoncode/ecocycle-server), "Smart Waste Collection & Recycling Platform Backend" |
 | Commit | [`9ae4ed3`](https://github.com/nissumoncode/ecocycle-server/tree/9ae4ed37aaeb550f7c7697cc3afdf64f9c663b2f) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 97 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -35,7 +35,7 @@ Every check is listed in [nissumoncode__ecocycle-server.csv](nissumoncode__ecocy
 | Rule | `MONGOOSE-009` ([source](https://github.com/Automattic/mongoose/blob/afe43c422f9fd707ebeb02faf25b989c9d7ef02f/docs/migrating_to_9.md#L95-L114)) |
 | Severity | Warning |
 | Library | `mongoose` 9.13.6 |
-| Review | Not reviewed |
+| Review | Confirmed by reading the code |
 
 **Problem.** The `new` and `returnOriginal` options of findOneAndUpdate(), findByIdAndUpdate() and findOneAndReplace() are deprecated since Mongoose 9.2.0 and print a runtime deprecation warning.
 
@@ -59,7 +59,7 @@ Every check is listed in [nissumoncode__ecocycle-server.csv](nissumoncode__ecocy
 | Rule | `MONGOOSE-011` ([source](https://github.com/Automattic/mongoose/blob/afe43c422f9fd707ebeb02faf25b989c9d7ef02f/lib/query.js#L3605-L3612)) |
 | Severity | Warning |
 | Library | `mongoose` 9.13.6 |
-| Review | Not reviewed |
+| Review | Confirmed by reading the code |
 
 **Problem.** Update pipelines (an array as the update argument) throw MongooseError 'Cannot pass an array to query updates unless the `updatePipeline` option is set.' unless updatePipeline is enabled per query or globally.
 
@@ -78,7 +78,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 41 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 22 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 19 | It is added in a way that the source does not show completely. |
 | **Total** | **41** | |
 
 <details>
@@ -88,8 +89,8 @@ The following table groups the open checks by the reason that Code Assist record
 |---:|---|---|---|
 | 1 | `BETTER-AUTH-004` | [src/lib/auth.ts:22](https://github.com/nissumoncode/ecocycle-server/blob/9ae4ed37aaeb550f7c7697cc3afdf64f9c663b2f/src/lib/auth.ts#L22) | Cannot verify better-auth#betterAuth secret |
 | 2 | `CORS-002` | [src/config/cors.ts:11](https://github.com/nissumoncode/ecocycle-server/blob/9ae4ed37aaeb550f7c7697cc3afdf64f9c663b2f/src/config/cors.ts#L11) | Cannot verify cors#default origin |
-| 3 | `EXPRESS-005` | [src/app.ts:21](https://github.com/nissumoncode/ecocycle-server/blob/9ae4ed37aaeb550f7c7697cc3afdf64f9c663b2f/src/app.ts#L21) | Unresolved argument of express#default |
-| 4 | `EXPRESS-005` | [src/app.ts:43](https://github.com/nissumoncode/ecocycle-server/blob/9ae4ed37aaeb550f7c7697cc3afdf64f9c663b2f/src/app.ts#L43) | Unresolved argument of express#default |
+| 3 | `EXPRESS-005` | [src/app.ts:21](https://github.com/nissumoncode/ecocycle-server/blob/9ae4ed37aaeb550f7c7697cc3afdf64f9c663b2f/src/app.ts#L21) | A condition decides whether express#default runs |
+| 4 | `EXPRESS-005` | [src/app.ts:43](https://github.com/nissumoncode/ecocycle-server/blob/9ae4ed37aaeb550f7c7697cc3afdf64f9c663b2f/src/app.ts#L43) | A condition decides whether express#default runs |
 | 5 | `EXPRESS-005` | [src/app.ts:51](https://github.com/nissumoncode/ecocycle-server/blob/9ae4ed37aaeb550f7c7697cc3afdf64f9c663b2f/src/app.ts#L51) | Unresolved condition argument of express#default |
 | 6 | `EXPRESS-022` | [src/app.ts:28](https://github.com/nissumoncode/ecocycle-server/blob/9ae4ed37aaeb550f7c7697cc3afdf64f9c663b2f/src/app.ts#L28) | Unresolved argument of express#default |
 | 7 | `EXPRESS-022` | [src/app.ts:29](https://github.com/nissumoncode/ecocycle-server/blob/9ae4ed37aaeb550f7c7697cc3afdf64f9c663b2f/src/app.ts#L29) | Unresolved argument of express#default |
@@ -104,23 +105,23 @@ The following table groups the open checks by the reason that Code Assist record
 | 16 | `EXPRESS-022` | [src/modules/recycling/recycling.route.ts:30](https://github.com/nissumoncode/ecocycle-server/blob/9ae4ed37aaeb550f7c7697cc3afdf64f9c663b2f/src/modules/recycling/recycling.route.ts#L30) | Unresolved argument of express#Router |
 | 17 | `EXPRESS-022` | [src/modules/recycling/recycling.route.ts:37](https://github.com/nissumoncode/ecocycle-server/blob/9ae4ed37aaeb550f7c7697cc3afdf64f9c663b2f/src/modules/recycling/recycling.route.ts#L37) | Unresolved argument of express#Router |
 | 18 | `EXPRESS-022` | [src/modules/requests/request.route.ts:18](https://github.com/nissumoncode/ecocycle-server/blob/9ae4ed37aaeb550f7c7697cc3afdf64f9c663b2f/src/modules/requests/request.route.ts#L18) | Unresolved argument of express#Router |
-| 19 | `MONGOOSE-006` | [src/modules/notifications/notification.service.ts:23](https://github.com/nissumoncode/ecocycle-server/blob/9ae4ed37aaeb550f7c7697cc3afdf64f9c663b2f/src/modules/notifications/notification.service.ts#L23) | Unresolved argument of mongoose#model |
-| 20 | `MONGOOSE-006` | [src/modules/payments/payment.service.ts:240](https://github.com/nissumoncode/ecocycle-server/blob/9ae4ed37aaeb550f7c7697cc3afdf64f9c663b2f/src/modules/payments/payment.service.ts#L240) | Unresolved argument of mongoose#model |
-| 21 | `MONGOOSE-006` | [src/modules/recycling/recycling.service.ts:28](https://github.com/nissumoncode/ecocycle-server/blob/9ae4ed37aaeb550f7c7697cc3afdf64f9c663b2f/src/modules/recycling/recycling.service.ts#L28) | Unresolved argument of mongoose#model |
-| 22 | `MONGOOSE-006` | [src/modules/recycling/recycling.service.ts:124](https://github.com/nissumoncode/ecocycle-server/blob/9ae4ed37aaeb550f7c7697cc3afdf64f9c663b2f/src/modules/recycling/recycling.service.ts#L124) | Unresolved argument of mongoose#model |
-| 23 | `MONGOOSE-007` | [src/modules/areas/area.service.ts:114](https://github.com/nissumoncode/ecocycle-server/blob/9ae4ed37aaeb550f7c7697cc3afdf64f9c663b2f/src/modules/areas/area.service.ts#L114) | Unresolved argument of mongoose#model |
-| 24 | `MONGOOSE-007` | [src/modules/categories/category.service.ts:140](https://github.com/nissumoncode/ecocycle-server/blob/9ae4ed37aaeb550f7c7697cc3afdf64f9c663b2f/src/modules/categories/category.service.ts#L140) | Unresolved argument of mongoose#model |
-| 25 | `MONGOOSE-007` | [src/modules/payments/payment.service.ts:109](https://github.com/nissumoncode/ecocycle-server/blob/9ae4ed37aaeb550f7c7697cc3afdf64f9c663b2f/src/modules/payments/payment.service.ts#L109) | Unresolved argument of mongoose#model |
-| 26 | `MONGOOSE-007` | [src/modules/payments/payment.service.ts:127](https://github.com/nissumoncode/ecocycle-server/blob/9ae4ed37aaeb550f7c7697cc3afdf64f9c663b2f/src/modules/payments/payment.service.ts#L127) | Unresolved argument of mongoose#model |
-| 27 | `MONGOOSE-007` | [src/modules/payments/stripe-webhook.controller.ts:88](https://github.com/nissumoncode/ecocycle-server/blob/9ae4ed37aaeb550f7c7697cc3afdf64f9c663b2f/src/modules/payments/stripe-webhook.controller.ts#L88) | Unresolved argument of mongoose#model |
-| 28 | `MONGOOSE-007` | [src/modules/payments/stripe-webhook.controller.ts:122](https://github.com/nissumoncode/ecocycle-server/blob/9ae4ed37aaeb550f7c7697cc3afdf64f9c663b2f/src/modules/payments/stripe-webhook.controller.ts#L122) | Unresolved argument of mongoose#model |
-| 29 | `MONGOOSE-007` | [src/modules/payments/stripe-webhook.controller.ts:221](https://github.com/nissumoncode/ecocycle-server/blob/9ae4ed37aaeb550f7c7697cc3afdf64f9c663b2f/src/modules/payments/stripe-webhook.controller.ts#L221) | Unresolved argument of mongoose#model |
-| 30 | `MONGOOSE-007` | [src/modules/payments/stripe-webhook.controller.ts:244](https://github.com/nissumoncode/ecocycle-server/blob/9ae4ed37aaeb550f7c7697cc3afdf64f9c663b2f/src/modules/payments/stripe-webhook.controller.ts#L244) | Unresolved argument of mongoose#model |
-| 31 | `MONGOOSE-007` | [src/modules/recycling-centers/recycling-center.service.ts:126](https://github.com/nissumoncode/ecocycle-server/blob/9ae4ed37aaeb550f7c7697cc3afdf64f9c663b2f/src/modules/recycling-centers/recycling-center.service.ts#L126) | Unresolved argument of mongoose#model |
-| 32 | `MONGOOSE-009` | [src/modules/notifications/notification.service.ts:23](https://github.com/nissumoncode/ecocycle-server/blob/9ae4ed37aaeb550f7c7697cc3afdf64f9c663b2f/src/modules/notifications/notification.service.ts#L23) | Cannot verify mongoose#model new, returnOriginal |
-| 33 | `MONGOOSE-009` | [src/modules/payments/payment.service.ts:240](https://github.com/nissumoncode/ecocycle-server/blob/9ae4ed37aaeb550f7c7697cc3afdf64f9c663b2f/src/modules/payments/payment.service.ts#L240) | Cannot verify mongoose#model new, returnOriginal |
-| 34 | `MONGOOSE-011` | [src/modules/notifications/notification.service.ts:23](https://github.com/nissumoncode/ecocycle-server/blob/9ae4ed37aaeb550f7c7697cc3afdf64f9c663b2f/src/modules/notifications/notification.service.ts#L23) | Unresolved argument of mongoose#model |
-| 35 | `MONGOOSE-011` | [src/modules/payments/payment.service.ts:240](https://github.com/nissumoncode/ecocycle-server/blob/9ae4ed37aaeb550f7c7697cc3afdf64f9c663b2f/src/modules/payments/payment.service.ts#L240) | Unresolved argument of mongoose#model |
+| 19 | `MONGOOSE-006` | [src/modules/notifications/notification.service.ts:23](https://github.com/nissumoncode/ecocycle-server/blob/9ae4ed37aaeb550f7c7697cc3afdf64f9c663b2f/src/modules/notifications/notification.service.ts#L23) | A condition decides whether mongoose#model runs |
+| 20 | `MONGOOSE-006` | [src/modules/payments/payment.service.ts:240](https://github.com/nissumoncode/ecocycle-server/blob/9ae4ed37aaeb550f7c7697cc3afdf64f9c663b2f/src/modules/payments/payment.service.ts#L240) | A condition decides whether mongoose#model runs |
+| 21 | `MONGOOSE-006` | [src/modules/recycling/recycling.service.ts:28](https://github.com/nissumoncode/ecocycle-server/blob/9ae4ed37aaeb550f7c7697cc3afdf64f9c663b2f/src/modules/recycling/recycling.service.ts#L28) | A condition decides whether mongoose#model runs |
+| 22 | `MONGOOSE-006` | [src/modules/recycling/recycling.service.ts:124](https://github.com/nissumoncode/ecocycle-server/blob/9ae4ed37aaeb550f7c7697cc3afdf64f9c663b2f/src/modules/recycling/recycling.service.ts#L124) | A condition decides whether mongoose#model runs |
+| 23 | `MONGOOSE-007` | [src/modules/areas/area.service.ts:114](https://github.com/nissumoncode/ecocycle-server/blob/9ae4ed37aaeb550f7c7697cc3afdf64f9c663b2f/src/modules/areas/area.service.ts#L114) | A condition decides whether mongoose#model runs |
+| 24 | `MONGOOSE-007` | [src/modules/categories/category.service.ts:140](https://github.com/nissumoncode/ecocycle-server/blob/9ae4ed37aaeb550f7c7697cc3afdf64f9c663b2f/src/modules/categories/category.service.ts#L140) | A condition decides whether mongoose#model runs |
+| 25 | `MONGOOSE-007` | [src/modules/payments/payment.service.ts:109](https://github.com/nissumoncode/ecocycle-server/blob/9ae4ed37aaeb550f7c7697cc3afdf64f9c663b2f/src/modules/payments/payment.service.ts#L109) | A condition decides whether mongoose#model runs |
+| 26 | `MONGOOSE-007` | [src/modules/payments/payment.service.ts:127](https://github.com/nissumoncode/ecocycle-server/blob/9ae4ed37aaeb550f7c7697cc3afdf64f9c663b2f/src/modules/payments/payment.service.ts#L127) | A condition decides whether mongoose#model runs |
+| 27 | `MONGOOSE-007` | [src/modules/payments/stripe-webhook.controller.ts:88](https://github.com/nissumoncode/ecocycle-server/blob/9ae4ed37aaeb550f7c7697cc3afdf64f9c663b2f/src/modules/payments/stripe-webhook.controller.ts#L88) | A condition decides whether mongoose#model runs |
+| 28 | `MONGOOSE-007` | [src/modules/payments/stripe-webhook.controller.ts:122](https://github.com/nissumoncode/ecocycle-server/blob/9ae4ed37aaeb550f7c7697cc3afdf64f9c663b2f/src/modules/payments/stripe-webhook.controller.ts#L122) | A condition decides whether mongoose#model runs |
+| 29 | `MONGOOSE-007` | [src/modules/payments/stripe-webhook.controller.ts:221](https://github.com/nissumoncode/ecocycle-server/blob/9ae4ed37aaeb550f7c7697cc3afdf64f9c663b2f/src/modules/payments/stripe-webhook.controller.ts#L221) | A condition decides whether mongoose#model runs |
+| 30 | `MONGOOSE-007` | [src/modules/payments/stripe-webhook.controller.ts:244](https://github.com/nissumoncode/ecocycle-server/blob/9ae4ed37aaeb550f7c7697cc3afdf64f9c663b2f/src/modules/payments/stripe-webhook.controller.ts#L244) | A condition decides whether mongoose#model runs |
+| 31 | `MONGOOSE-007` | [src/modules/recycling-centers/recycling-center.service.ts:126](https://github.com/nissumoncode/ecocycle-server/blob/9ae4ed37aaeb550f7c7697cc3afdf64f9c663b2f/src/modules/recycling-centers/recycling-center.service.ts#L126) | A condition decides whether mongoose#model runs |
+| 32 | `MONGOOSE-009` | [src/modules/notifications/notification.service.ts:23](https://github.com/nissumoncode/ecocycle-server/blob/9ae4ed37aaeb550f7c7697cc3afdf64f9c663b2f/src/modules/notifications/notification.service.ts#L23) | A condition decides whether mongoose#model runs |
+| 33 | `MONGOOSE-009` | [src/modules/payments/payment.service.ts:240](https://github.com/nissumoncode/ecocycle-server/blob/9ae4ed37aaeb550f7c7697cc3afdf64f9c663b2f/src/modules/payments/payment.service.ts#L240) | A condition decides whether mongoose#model runs |
+| 34 | `MONGOOSE-011` | [src/modules/notifications/notification.service.ts:23](https://github.com/nissumoncode/ecocycle-server/blob/9ae4ed37aaeb550f7c7697cc3afdf64f9c663b2f/src/modules/notifications/notification.service.ts#L23) | A condition decides whether mongoose#model runs |
+| 35 | `MONGOOSE-011` | [src/modules/payments/payment.service.ts:240](https://github.com/nissumoncode/ecocycle-server/blob/9ae4ed37aaeb550f7c7697cc3afdf64f9c663b2f/src/modules/payments/payment.service.ts#L240) | A condition decides whether mongoose#model runs |
 | 36 | `MULTER-004` | [src/middlewares/upload.middleware.ts:18](https://github.com/nissumoncode/ecocycle-server/blob/9ae4ed37aaeb550f7c7697cc3afdf64f9c663b2f/src/middlewares/upload.middleware.ts#L18) | Cannot verify multer#default limits.fileSize |
 | 37 | `MULTER-009` | [src/middlewares/upload.middleware.ts:18](https://github.com/nissumoncode/ecocycle-server/blob/9ae4ed37aaeb550f7c7697cc3afdf64f9c663b2f/src/middlewares/upload.middleware.ts#L18) | Cannot verify multer#default fileFilter |
 | 38 | `STRIPE-002` | [src/config/stripe.ts:4](https://github.com/nissumoncode/ecocycle-server/blob/9ae4ed37aaeb550f7c7697cc3afdf64f9c663b2f/src/config/stripe.ts#L4) | Unresolved argument of stripe#default |
@@ -230,7 +231,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/nissumoncode/ecocycle-server.git

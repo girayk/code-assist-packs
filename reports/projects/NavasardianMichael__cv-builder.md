@@ -6,8 +6,8 @@ The scan reported no problems. 314 of the 1,831 checks stayed open.
 |---|---|
 | Project | [NavasardianMichael/cv-builder](https://github.com/NavasardianMichael/cv-builder) |
 | Commit | [`f6ba83a`](https://github.com/NavasardianMichael/cv-builder/tree/f6ba83ab7f8f5bfde92e7f74c78c2c21d31ddd17) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 370 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -33,11 +33,11 @@ The following table groups the open checks by the reason that Code Assist record
 | Cause | Checks | Explanation |
 |---|---:|---|
 | No separate reason recorded | 177 | Usually a project-wide gap, listed below, keeps these checks open. |
-| A value cannot be read with certainty | 59 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 56 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | The rendered output cannot be read | 38 | It comes from other components or from a condition. |
-| An export or result cannot be read | 31 | Another function builds it. |
-| A configuration value cannot be read | 7 | For example, a function builds the configuration. |
-| A module or registration cannot be read | 1 | It is added in a way that the source does not show completely. |
+| A configuration value cannot be read | 36 | For example, a function builds the configuration. |
+| A module or registration cannot be read | 3 | It is added in a way that the source does not show completely. |
+| An export or result cannot be read | 3 | Another function builds it. |
 | The call cannot be followed | 1 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
 | **Total** | **314** | |
 
@@ -179,7 +179,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/NavasardianMichael/cv-builder.git

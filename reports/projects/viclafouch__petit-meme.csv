@@ -55,6 +55,7 @@ pino,PINO-011,Passed,src/lib/logger.ts,29,
 @prisma/client,PRISMA-005,Passed,e2e/clear-database.ts,22,
 @prisma/client,PRISMA-005,Passed,perf/seed.ts,184,
 @prisma/client,PRISMA-006,Passed,package.json,1,
+@prisma/client,PRISMA-010,Open,e2e/clear-database.ts,22,Unresolved argument of @prisma/client#PrismaClient
 @prisma/client,PRISMA-010,Passed,perf/seed.ts,184,
 @prisma/client,PRISMA-011,Passed,prisma/seed/production-source.ts,88,
 @prisma/client,PRISMA-011,Passed,src/db/client.server.ts,23,
@@ -560,9 +561,6 @@ stripe,STRIPE-010,Open,src/server/platforms/stripe.server.ts,18,Cannot verify st
 @tanstack/react-query,TQ-QUERY-006,Open,src/routes/admin/users/-components/user-subscription-history.tsx,157,Cannot verify @tanstack/react-query#useQuery queryKey
 @tanstack/react-query,TQ-QUERY-006,Open,src/routes/admin/users/-components/users-page.tsx,179,Cannot verify @tanstack/react-query#useSuspenseQuery queryKey
 @tanstack/react-query,TQ-QUERY-006,Open,src/routes/reels/-components/reels-feed.tsx,88,Cannot verify @tanstack/react-query#useSuspenseInfiniteQuery queryKey
-@tanstack/react-query,TQ-QUERY-008,Passed,src/queries/bookmark.ts,37,
-@tanstack/react-query,TQ-QUERY-008,Passed,src/queries/meme.ts,41,
-@tanstack/react-query,TQ-QUERY-008,Passed,src/queries/meme.ts,125,
 @tanstack/react-query,TQ-QUERY-008,Open,src/routes/_public__root/memes/_library/-components/bookmarks-page.tsx,214,Cannot verify @tanstack/react-query#useSuspenseInfiniteQuery getNextPageParam
 @tanstack/react-query,TQ-QUERY-008,Open,src/routes/_public__root/memes/_library/-components/memes-library-page.tsx,21,Cannot verify @tanstack/react-query#useSuspenseInfiniteQuery getNextPageParam
 @tanstack/react-query,TQ-QUERY-008,Open,src/routes/reels/-components/reels-feed.tsx,88,Cannot verify @tanstack/react-query#useSuspenseInfiniteQuery getNextPageParam
@@ -1073,27 +1071,27 @@ stripe,STRIPE-010,Open,src/server/platforms/stripe.server.ts,18,Cannot verify st
 @tanstack/react-router,TQ-ROUTER-006,Passed,src/routes/embed/-components/embed-page.tsx,7,
 @tanstack/react-router,TQ-ROUTER-007,Passed,src/routes/admin/-components/filter-tab.ts,4,
 @tanstack/react-router,TQ-ROUTER-008,Passed,src/lib/__tests__/expected-error.test.ts,35,
-@tanstack/react-router,TQ-ROUTER-008,Open,src/routes/_public__root/_default/random/index.tsx,11,Unresolved argument of @tanstack/react-router#redirect
+@tanstack/react-router,TQ-ROUTER-008,Open,src/routes/_public__root/_default/random/index.tsx,11,A condition decides whether @tanstack/react-router#redirect runs
 @tanstack/react-router,TQ-ROUTER-008,Passed,src/routes/_public__root/_default/random/index.tsx,20,
 @tanstack/react-router,TQ-ROUTER-008,Passed,src/routes/_public__root/_default/settings/route.tsx,7,
 @tanstack/react-router,TQ-ROUTER-008,Passed,src/routes/_public__root/bookmarks.tsx,8,
-@tanstack/react-router,TQ-ROUTER-008,Open,src/routes/_public__root/memes/_library/category/$slug.tsx,45,Unresolved argument of @tanstack/react-router#redirect
+@tanstack/react-router,TQ-ROUTER-008,Open,src/routes/_public__root/memes/_library/category/$slug.tsx,45,A condition decides whether @tanstack/react-router#redirect runs
 @tanstack/react-router,TQ-ROUTER-008,Passed,src/routes/_public__root/memes/index.tsx,10,
 @tanstack/react-router,TQ-ROUTER-008,Passed,src/routes/admin/route.tsx,12,
 @tanstack/react-router,TQ-ROUTER-009,Passed,src/lib/__tests__/expected-error.test.ts,30,
 @tanstack/react-router,TQ-ROUTER-009,Passed,src/routes/_public__root/memes/_library/category/$slug.tsx,68,
-@tanstack/react-router,TQ-ROUTER-009,Open,src/routes/_public__root/memes/_library/category/$slug.tsx,87,Unresolved argument of @tanstack/react-router#notFound
-@tanstack/react-router,TQ-ROUTER-009,Open,src/routes/embed/$memeId.tsx,15,Unresolved argument of @tanstack/react-router#notFound
-@tanstack/react-router,TQ-ROUTER-009,Open,src/server/admin/ai-assist/ai-assist.functions.ts,86,Unresolved argument of @tanstack/react-router#notFound
-@tanstack/react-router,TQ-ROUTER-009,Open,src/server/admin/meme/meme.functions.ts,66,Unresolved argument of @tanstack/react-router#notFound
-@tanstack/react-router,TQ-ROUTER-009,Open,src/server/admin/meme/meme.functions.ts,84,Unresolved argument of @tanstack/react-router#notFound
-@tanstack/react-router,TQ-ROUTER-009,Open,src/server/admin/user/user.functions.ts,276,Unresolved argument of @tanstack/react-router#notFound
-@tanstack/react-router,TQ-ROUTER-009,Open,src/server/admin/user/user.functions.ts,347,Unresolved argument of @tanstack/react-router#notFound
-@tanstack/react-router,TQ-ROUTER-009,Open,src/server/bookmark/bookmark.functions.ts,161,Unresolved argument of @tanstack/react-router#notFound
-@tanstack/react-router,TQ-ROUTER-009,Open,src/server/meme/meme.functions.ts,105,Unresolved argument of @tanstack/react-router#notFound
-@tanstack/react-router,TQ-ROUTER-009,Open,src/server/meme/meme.functions.ts,154,Unresolved argument of @tanstack/react-router#notFound
-@tanstack/react-router,TQ-ROUTER-009,Open,src/server/meme/meme.functions.ts,211,Unresolved argument of @tanstack/react-router#notFound
-@tanstack/react-router,TQ-ROUTER-009,Open,src/server/studio/studio.functions.ts,40,Unresolved argument of @tanstack/react-router#notFound
+@tanstack/react-router,TQ-ROUTER-009,Open,src/routes/_public__root/memes/_library/category/$slug.tsx,87,A condition decides whether @tanstack/react-router#notFound runs
+@tanstack/react-router,TQ-ROUTER-009,Open,src/routes/embed/$memeId.tsx,15,A condition decides whether @tanstack/react-router#notFound runs
+@tanstack/react-router,TQ-ROUTER-009,Open,src/server/admin/ai-assist/ai-assist.functions.ts,86,A condition decides whether @tanstack/react-router#notFound runs
+@tanstack/react-router,TQ-ROUTER-009,Open,src/server/admin/meme/meme.functions.ts,66,A condition decides whether @tanstack/react-router#notFound runs
+@tanstack/react-router,TQ-ROUTER-009,Open,src/server/admin/meme/meme.functions.ts,84,A condition decides whether @tanstack/react-router#notFound runs
+@tanstack/react-router,TQ-ROUTER-009,Open,src/server/admin/user/user.functions.ts,276,A condition decides whether @tanstack/react-router#notFound runs
+@tanstack/react-router,TQ-ROUTER-009,Open,src/server/admin/user/user.functions.ts,347,A condition decides whether @tanstack/react-router#notFound runs
+@tanstack/react-router,TQ-ROUTER-009,Open,src/server/bookmark/bookmark.functions.ts,161,A condition decides whether @tanstack/react-router#notFound runs
+@tanstack/react-router,TQ-ROUTER-009,Open,src/server/meme/meme.functions.ts,105,A condition decides whether @tanstack/react-router#notFound runs
+@tanstack/react-router,TQ-ROUTER-009,Open,src/server/meme/meme.functions.ts,154,A condition decides whether @tanstack/react-router#notFound runs
+@tanstack/react-router,TQ-ROUTER-009,Open,src/server/meme/meme.functions.ts,211,A condition decides whether @tanstack/react-router#notFound runs
+@tanstack/react-router,TQ-ROUTER-009,Open,src/server/studio/studio.functions.ts,40,A condition decides whether @tanstack/react-router#notFound runs
 @tanstack/react-router,TQ-ROUTER-010,Passed,src/router.tsx,36,
 @tanstack/react-router,TQ-ROUTER-016,Passed,src/router.tsx,36,
 @tanstack/react-router,TQ-ROUTER-017,Passed,src/components/app/error-component.tsx,47,
@@ -1883,4 +1881,3 @@ zod,ZOD-056,Passed,src/server/seo/googlebot.server.ts,20,
 zod,ZOD-056,Passed,src/server/seo/oembed.server.ts,33,
 zod,ZOD-056,Passed,src/server/seo/oembed.server.ts,34,
 zod,ZOD-056,Passed,src/server/studio/studio.functions.ts,23,
-@prisma/client,PRISMA-010,Failed,,,location withheld

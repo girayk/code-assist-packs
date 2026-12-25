@@ -1,26 +1,26 @@
 # johanguse/cloudflare-fullstack-boilerplate
 
-The scan reported no problems. 27 of the 401 checks stayed open.
+The scan reported no problems. 27 of the 390 checks stayed open.
 
 | | |
 |---|---|
 | Project | [johanguse/cloudflare-fullstack-boilerplate](https://github.com/johanguse/cloudflare-fullstack-boilerplate) |
 | Commit | [`1bc3ff1`](https://github.com/johanguse/cloudflare-fullstack-boilerplate/tree/1bc3ff1e70179480cddf6bae02d8cc356b50cdeb) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 162 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 401 checks. A check is one rule applied to one place in the code.
+Code Assist made 390 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
-| Passed | 360 | The code follows the rule |
+| Passed | 348 | The code follows the rule |
 | Open | 27 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 14 | The rule does not concern this place or the installed version |
-| **Total** | **401** | |
+| Not applicable | 15 | The rule does not concern this place or the installed version |
+| **Total** | **390** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 27 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 16 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 11 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | **Total** | **27** | |
 
 <details>
@@ -43,10 +44,10 @@ The following table groups the open checks by the reason that Code Assist record
 | 1 | `BETTER-AUTH-004` | [src/server/lib/auth.ts:54](https://github.com/johanguse/cloudflare-fullstack-boilerplate/blob/1bc3ff1e70179480cddf6bae02d8cc356b50cdeb/src/server/lib/auth.ts#L54) | Cannot verify better-auth#betterAuth secret |
 | 2 | `BETTER-AUTH-004` | [test/integration/auth-security.spec.ts:355](https://github.com/johanguse/cloudflare-fullstack-boilerplate/blob/1bc3ff1e70179480cddf6bae02d8cc356b50cdeb/test/integration/auth-security.spec.ts#L355) | Cannot verify better-auth#betterAuth secret |
 | 3 | `BETTER-AUTH-005` | [test/integration/auth-security.spec.ts:355](https://github.com/johanguse/cloudflare-fullstack-boilerplate/blob/1bc3ff1e70179480cddf6bae02d8cc356b50cdeb/test/integration/auth-security.spec.ts#L355) | Cannot verify better-auth#betterAuth secrets |
-| 4 | `DRIZZLE-006` | [src/server/workflows/nfse-generation.ts:175](https://github.com/johanguse/cloudflare-fullstack-boilerplate/blob/1bc3ff1e70179480cddf6bae02d8cc356b50cdeb/src/server/workflows/nfse-generation.ts#L175) | Unresolved argument of drizzle-orm/d1#drizzle |
-| 5 | `DRIZZLE-006` | [src/server/workflows/nfse-generation.ts:204](https://github.com/johanguse/cloudflare-fullstack-boilerplate/blob/1bc3ff1e70179480cddf6bae02d8cc356b50cdeb/src/server/workflows/nfse-generation.ts#L204) | Unresolved argument of drizzle-orm/d1#drizzle |
-| 6 | `DRIZZLE-006` | [src/server/workflows/nfse-generation.ts:254](https://github.com/johanguse/cloudflare-fullstack-boilerplate/blob/1bc3ff1e70179480cddf6bae02d8cc356b50cdeb/src/server/workflows/nfse-generation.ts#L254) | Unresolved argument of drizzle-orm/d1#drizzle |
-| 7 | `DRIZZLE-006` | [src/server/workflows/nfse-generation.ts:273](https://github.com/johanguse/cloudflare-fullstack-boilerplate/blob/1bc3ff1e70179480cddf6bae02d8cc356b50cdeb/src/server/workflows/nfse-generation.ts#L273) | Unresolved argument of drizzle-orm/d1#drizzle |
+| 4 | `DRIZZLE-006` | [src/server/workflows/nfse-generation.ts:175](https://github.com/johanguse/cloudflare-fullstack-boilerplate/blob/1bc3ff1e70179480cddf6bae02d8cc356b50cdeb/src/server/workflows/nfse-generation.ts#L175) | A condition decides whether drizzle-orm/d1#drizzle runs |
+| 5 | `DRIZZLE-006` | [src/server/workflows/nfse-generation.ts:204](https://github.com/johanguse/cloudflare-fullstack-boilerplate/blob/1bc3ff1e70179480cddf6bae02d8cc356b50cdeb/src/server/workflows/nfse-generation.ts#L204) | A condition decides whether drizzle-orm/d1#drizzle runs |
+| 6 | `DRIZZLE-006` | [src/server/workflows/nfse-generation.ts:254](https://github.com/johanguse/cloudflare-fullstack-boilerplate/blob/1bc3ff1e70179480cddf6bae02d8cc356b50cdeb/src/server/workflows/nfse-generation.ts#L254) | A condition decides whether drizzle-orm/d1#drizzle runs |
+| 7 | `DRIZZLE-006` | [src/server/workflows/nfse-generation.ts:273](https://github.com/johanguse/cloudflare-fullstack-boilerplate/blob/1bc3ff1e70179480cddf6bae02d8cc356b50cdeb/src/server/workflows/nfse-generation.ts#L273) | A condition decides whether drizzle-orm/d1#drizzle runs |
 | 8 | `RHF-001` | [src/client/components/ui/form.tsx:37](https://github.com/johanguse/cloudflare-fullstack-boilerplate/blob/1bc3ff1e70179480cddf6bae02d8cc356b50cdeb/src/client/components/ui/form.tsx#L37) | Cannot verify react-hook-form#Controller render |
 | 9 | `RHF-010` | [src/client/components/ui/form.tsx:37](https://github.com/johanguse/cloudflare-fullstack-boilerplate/blob/1bc3ff1e70179480cddf6bae02d8cc356b50cdeb/src/client/components/ui/form.tsx#L37) | Cannot verify react-hook-form#Controller name |
 | 10 | `STRIPE-002` | [src/server/services/billing.ts:79](https://github.com/johanguse/cloudflare-fullstack-boilerplate/blob/1bc3ff1e70179480cddf6bae02d8cc356b50cdeb/src/server/services/billing.ts#L79) | Unresolved argument of stripe#default |
@@ -55,18 +56,18 @@ The following table groups the open checks by the reason that Code Assist record
 | 13 | `STRIPE-013` | [src/server/services/billing.ts:183](https://github.com/johanguse/cloudflare-fullstack-boilerplate/blob/1bc3ff1e70179480cddf6bae02d8cc356b50cdeb/src/server/services/billing.ts#L183) | Unresolved argument of stripe#default |
 | 14 | `TQ-ROUTER-004` | [src/client/main.tsx:31](https://github.com/johanguse/cloudflare-fullstack-boilerplate/blob/1bc3ff1e70179480cddf6bae02d8cc356b50cdeb/src/client/main.tsx#L31) | Cannot verify @tanstack/react-router#createRouter routeTree |
 | 15 | `TQ-ROUTER-005` | [src/client/main.tsx:44](https://github.com/johanguse/cloudflare-fullstack-boilerplate/blob/1bc3ff1e70179480cddf6bae02d8cc356b50cdeb/src/client/main.tsx#L44) | Cannot verify @tanstack/react-router#RouterProvider router |
-| 16 | `TRPC-010` | [src/server/routers/trpc/nfse.ts:88](https://github.com/johanguse/cloudflare-fullstack-boilerplate/blob/1bc3ff1e70179480cddf6bae02d8cc356b50cdeb/src/server/routers/trpc/nfse.ts#L88) | Cannot verify @trpc/server#TRPCError code |
-| 17 | `TRPC-010` | [src/server/routers/trpc/referral.ts:34](https://github.com/johanguse/cloudflare-fullstack-boilerplate/blob/1bc3ff1e70179480cddf6bae02d8cc356b50cdeb/src/server/routers/trpc/referral.ts#L34) | Cannot verify @trpc/server#TRPCError code |
-| 18 | `TRPC-010` | [src/server/routers/trpc/referral.ts:40](https://github.com/johanguse/cloudflare-fullstack-boilerplate/blob/1bc3ff1e70179480cddf6bae02d8cc356b50cdeb/src/server/routers/trpc/referral.ts#L40) | Cannot verify @trpc/server#TRPCError code |
-| 19 | `TRPC-010` | [src/server/routers/trpc/user.ts:83](https://github.com/johanguse/cloudflare-fullstack-boilerplate/blob/1bc3ff1e70179480cddf6bae02d8cc356b50cdeb/src/server/routers/trpc/user.ts#L83) | Cannot verify @trpc/server#TRPCError code |
-| 20 | `TRPC-011` | [src/server/routers/trpc/nfse.ts:88](https://github.com/johanguse/cloudflare-fullstack-boilerplate/blob/1bc3ff1e70179480cddf6bae02d8cc356b50cdeb/src/server/routers/trpc/nfse.ts#L88) | Cannot verify @trpc/server#TRPCError code |
-| 21 | `TRPC-011` | [src/server/routers/trpc/referral.ts:34](https://github.com/johanguse/cloudflare-fullstack-boilerplate/blob/1bc3ff1e70179480cddf6bae02d8cc356b50cdeb/src/server/routers/trpc/referral.ts#L34) | Cannot verify @trpc/server#TRPCError code |
-| 22 | `TRPC-011` | [src/server/routers/trpc/referral.ts:40](https://github.com/johanguse/cloudflare-fullstack-boilerplate/blob/1bc3ff1e70179480cddf6bae02d8cc356b50cdeb/src/server/routers/trpc/referral.ts#L40) | Cannot verify @trpc/server#TRPCError code |
-| 23 | `TRPC-011` | [src/server/routers/trpc/user.ts:83](https://github.com/johanguse/cloudflare-fullstack-boilerplate/blob/1bc3ff1e70179480cddf6bae02d8cc356b50cdeb/src/server/routers/trpc/user.ts#L83) | Cannot verify @trpc/server#TRPCError code |
-| 24 | `TRPC-012` | [src/server/routers/trpc/nfse.ts:88](https://github.com/johanguse/cloudflare-fullstack-boilerplate/blob/1bc3ff1e70179480cddf6bae02d8cc356b50cdeb/src/server/routers/trpc/nfse.ts#L88) | Unresolved argument of @trpc/server#TRPCError |
-| 25 | `TRPC-012` | [src/server/routers/trpc/referral.ts:34](https://github.com/johanguse/cloudflare-fullstack-boilerplate/blob/1bc3ff1e70179480cddf6bae02d8cc356b50cdeb/src/server/routers/trpc/referral.ts#L34) | Unresolved argument of @trpc/server#TRPCError |
-| 26 | `TRPC-012` | [src/server/routers/trpc/referral.ts:40](https://github.com/johanguse/cloudflare-fullstack-boilerplate/blob/1bc3ff1e70179480cddf6bae02d8cc356b50cdeb/src/server/routers/trpc/referral.ts#L40) | Unresolved argument of @trpc/server#TRPCError |
-| 27 | `TRPC-012` | [src/server/routers/trpc/user.ts:83](https://github.com/johanguse/cloudflare-fullstack-boilerplate/blob/1bc3ff1e70179480cddf6bae02d8cc356b50cdeb/src/server/routers/trpc/user.ts#L83) | Unresolved argument of @trpc/server#TRPCError |
+| 16 | `TRPC-010` | [src/server/routers/trpc/nfse.ts:88](https://github.com/johanguse/cloudflare-fullstack-boilerplate/blob/1bc3ff1e70179480cddf6bae02d8cc356b50cdeb/src/server/routers/trpc/nfse.ts#L88) | A condition decides whether @trpc/server#TRPCError runs |
+| 17 | `TRPC-010` | [src/server/routers/trpc/referral.ts:34](https://github.com/johanguse/cloudflare-fullstack-boilerplate/blob/1bc3ff1e70179480cddf6bae02d8cc356b50cdeb/src/server/routers/trpc/referral.ts#L34) | A condition decides whether @trpc/server#TRPCError runs |
+| 18 | `TRPC-010` | [src/server/routers/trpc/referral.ts:40](https://github.com/johanguse/cloudflare-fullstack-boilerplate/blob/1bc3ff1e70179480cddf6bae02d8cc356b50cdeb/src/server/routers/trpc/referral.ts#L40) | A condition decides whether @trpc/server#TRPCError runs |
+| 19 | `TRPC-010` | [src/server/routers/trpc/user.ts:83](https://github.com/johanguse/cloudflare-fullstack-boilerplate/blob/1bc3ff1e70179480cddf6bae02d8cc356b50cdeb/src/server/routers/trpc/user.ts#L83) | A condition decides whether @trpc/server#TRPCError runs |
+| 20 | `TRPC-011` | [src/server/routers/trpc/nfse.ts:88](https://github.com/johanguse/cloudflare-fullstack-boilerplate/blob/1bc3ff1e70179480cddf6bae02d8cc356b50cdeb/src/server/routers/trpc/nfse.ts#L88) | A condition decides whether @trpc/server#TRPCError runs |
+| 21 | `TRPC-011` | [src/server/routers/trpc/referral.ts:34](https://github.com/johanguse/cloudflare-fullstack-boilerplate/blob/1bc3ff1e70179480cddf6bae02d8cc356b50cdeb/src/server/routers/trpc/referral.ts#L34) | A condition decides whether @trpc/server#TRPCError runs |
+| 22 | `TRPC-011` | [src/server/routers/trpc/referral.ts:40](https://github.com/johanguse/cloudflare-fullstack-boilerplate/blob/1bc3ff1e70179480cddf6bae02d8cc356b50cdeb/src/server/routers/trpc/referral.ts#L40) | A condition decides whether @trpc/server#TRPCError runs |
+| 23 | `TRPC-011` | [src/server/routers/trpc/user.ts:83](https://github.com/johanguse/cloudflare-fullstack-boilerplate/blob/1bc3ff1e70179480cddf6bae02d8cc356b50cdeb/src/server/routers/trpc/user.ts#L83) | A condition decides whether @trpc/server#TRPCError runs |
+| 24 | `TRPC-012` | [src/server/routers/trpc/nfse.ts:88](https://github.com/johanguse/cloudflare-fullstack-boilerplate/blob/1bc3ff1e70179480cddf6bae02d8cc356b50cdeb/src/server/routers/trpc/nfse.ts#L88) | A condition decides whether @trpc/server#TRPCError runs |
+| 25 | `TRPC-012` | [src/server/routers/trpc/referral.ts:34](https://github.com/johanguse/cloudflare-fullstack-boilerplate/blob/1bc3ff1e70179480cddf6bae02d8cc356b50cdeb/src/server/routers/trpc/referral.ts#L34) | A condition decides whether @trpc/server#TRPCError runs |
+| 26 | `TRPC-012` | [src/server/routers/trpc/referral.ts:40](https://github.com/johanguse/cloudflare-fullstack-boilerplate/blob/1bc3ff1e70179480cddf6bae02d8cc356b50cdeb/src/server/routers/trpc/referral.ts#L40) | A condition decides whether @trpc/server#TRPCError runs |
+| 27 | `TRPC-012` | [src/server/routers/trpc/user.ts:83](https://github.com/johanguse/cloudflare-fullstack-boilerplate/blob/1bc3ff1e70179480cddf6bae02d8cc356b50cdeb/src/server/routers/trpc/user.ts#L83) | A condition decides whether @trpc/server#TRPCError runs |
 
 </details>
 
@@ -78,27 +79,27 @@ The following table lists the libraries in this project that have a rule pack.
 |---|---|---:|---:|---:|---:|
 | `zod` | 4.6.7 | 0 | 88 | 0 | 0 |
 | `@trpc/server` | 11.31.3 | 0 | 68 | 12 | 1 |
-| `drizzle-orm` | 0.45.4 | 0 | 48 | 4 | 0 |
+| `drizzle-orm` | 0.45.4 | 0 | 41 | 4 | 0 |
 | `react` | 19.1.0 | 0 | 45 | 0 | 0 |
 | `react-i18next` | 18.0.3 | 0 | 41 | 0 | 0 |
 | `@tanstack/react-router` | 1.170.46 | 0 | 37 | 2 | 0 |
 | `react-hook-form` | 7.92.0 | 0 | 10 | 2 | 0 |
 | `stripe` | 23.2.0 | 0 | 7 | 4 | 1 |
 | `vitest` | 4.1.12 | 0 | 0 | 0 | 9 |
-| `@vitejs/plugin-react` | 6.0.3 | 0 | 5 | 0 | 1 |
+| `@vitejs/plugin-react` | 6.0.3 | 0 | 4 | 0 | 2 |
 | `better-auth` | 1.7.28 | 0 | 2 | 3 | 1 |
-| `i18next` | 27.2.9 | 0 | 5 | 0 | 0 |
 | `@tanstack/react-query` | 5.108.4 | 0 | 3 | 0 | 0 |
 | `hono` | 4.13.22 | 0 | 0 | 0 | 1 |
+| `i18next` | 27.2.9 | 0 | 1 | 0 | 0 |
 | `react-dom` | 19.1.0 | 0 | 1 | 0 | 0 |
 | `@tanstack/react-form` | 1.33.5 | 0 | 0 | 0 | 0 |
 | `date-fns` | 4.4.0 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 4.3.5 | 0 | 0 | 0 | 0 |
 | `vite` | 8.1.0 | 0 | 0 | 0 | 0 |
-| **Total** | | **0** | **360** | **27** | **14** |
+| **Total** | | **0** | **348** | **27** | **15** |
 
 <details>
-<summary>Results by rule (64 rules)</summary>
+<summary>Results by rule (62 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
@@ -108,10 +109,8 @@ The following table lists the libraries in this project that have a rule pack.
 | [`DRIZZLE-003`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sqlite-core/table.ts#L189-L199) | 0 | 18 | 0 | 0 |
 | [`DRIZZLE-006`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/utils.ts#L115-L132) | 0 | 3 | 4 | 0 |
 | [`DRIZZLE-012`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/query-promise.ts#L27-L34) | 0 | 20 | 0 | 0 |
-| [`DRIZZLE-019`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/dialect.ts#L140-L149) | 0 | 7 | 0 | 0 |
 | [`HONO-016`](https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/src/utils/cookie.ts#L261-L267) | 0 | 0 | 0 | 1 |
 | [`I18NEXT-001`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L369-L371) | 0 | 1 | 0 | 0 |
-| [`I18NEXT-008`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L520-L534) | 0 | 4 | 0 | 0 |
 | [`REACT-001`](https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react/src/jsx/ReactJSXElement.js#L610-L624) | 0 | 3 | 0 | 0 |
 | [`REACT-005`](https://github.com/reactjs/react.dev/blob/3d9862bce9612a3aefb110d6e1f623e907e8bce2/src/content/reference/react/useContext.md#L35-L41) | 0 | 3 | 0 | 0 |
 | [`REACT-006`](https://github.com/reactjs/react.dev/blob/3d9862bce9612a3aefb110d6e1f623e907e8bce2/src/content/reference/react/use.md#L7-L14) | 0 | 1 | 0 | 0 |
@@ -157,7 +156,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`VITE-REACT-002`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L117-L119) | 0 | 1 | 0 | 0 |
 | [`VITE-REACT-003`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L500-L501) | 0 | 1 | 0 | 0 |
 | [`VITE-REACT-004`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L233-L234) | 0 | 1 | 0 | 0 |
-| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 1 | 0 | 0 |
+| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 0 | 0 | 1 |
 | [`VITE-REACT-006`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L353-L361) | 0 | 1 | 0 | 0 |
 | [`VITE-REACT-007`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L118-L146) | 0 | 0 | 0 | 1 |
 | [`VITEST-002`](https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/packages/vitest/src/runtime/runner/hooks.ts#L74-L203) | 0 | 0 | 0 | 6 |
@@ -184,7 +183,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/johanguse/cloudflare-fullstack-boilerplate.git

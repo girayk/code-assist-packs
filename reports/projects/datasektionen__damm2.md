@@ -6,8 +6,8 @@ The scan reported no problems. 74 of the 267 checks stayed open.
 |---|---|
 | Project | [datasektionen/damm2](https://github.com/datasektionen/damm2) |
 | Commit | [`cf3e689`](https://github.com/datasektionen/damm2/tree/cf3e6893bd7c61814b4a7bee9d146245a394ff86) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 138 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 74 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 70 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 4 | It is added in a way that the source does not show completely. |
 | **Total** | **74** | |
 
 <details>
@@ -42,17 +43,17 @@ The following table groups the open checks by the reason that Code Assist record
 |---:|---|---|---|
 | 1 | `AWS-S3-004` | [functions/api/files.ts:218](https://github.com/datasektionen/damm2/blob/cf3e6893bd7c61814b4a7bee9d146245a394ff86/functions/api/files.ts#L218) | Cannot verify @aws-sdk/client-s3#GetObjectCommand Bucket |
 | 2 | `AWS-S3-004` | [functions/api/files.ts:235](https://github.com/datasektionen/damm2/blob/cf3e6893bd7c61814b4a7bee9d146245a394ff86/functions/api/files.ts#L235) | Cannot verify @aws-sdk/client-s3#DeleteObjectCommand Bucket |
-| 3 | `EXPRESS-005` | [app.ts:28](https://github.com/datasektionen/damm2/blob/cf3e6893bd7c61814b4a7bee9d146245a394ff86/app.ts#L28) | Unresolved argument of express#default |
-| 4 | `EXPRESS-005` | [app.ts:30](https://github.com/datasektionen/damm2/blob/cf3e6893bd7c61814b4a7bee9d146245a394ff86/app.ts#L30) | Unresolved argument of express#default |
+| 3 | `EXPRESS-005` | [app.ts:28](https://github.com/datasektionen/damm2/blob/cf3e6893bd7c61814b4a7bee9d146245a394ff86/app.ts#L28) | A condition decides whether express#default runs |
+| 4 | `EXPRESS-005` | [app.ts:30](https://github.com/datasektionen/damm2/blob/cf3e6893bd7c61814b4a7bee9d146245a394ff86/app.ts#L30) | A condition decides whether express#default runs |
 | 5 | `EXPRESS-005` | [app.ts:115](https://github.com/datasektionen/damm2/blob/cf3e6893bd7c61814b4a7bee9d146245a394ff86/app.ts#L115) | Unresolved condition argument of express#default |
 | 6 | `EXPRESS-007` | [routes/api.ts:31](https://github.com/datasektionen/damm2/blob/cf3e6893bd7c61814b4a7bee9d146245a394ff86/routes/api.ts#L31) | Unresolved argument of express#default.Router |
 | 7 | `EXPRESS-007` | [routes/api.ts:34](https://github.com/datasektionen/damm2/blob/cf3e6893bd7c61814b4a7bee9d146245a394ff86/routes/api.ts#L34) | Unresolved argument of express#default.Router |
 | 8 | `EXPRESS-007` | [routes/api.ts:39](https://github.com/datasektionen/damm2/blob/cf3e6893bd7c61814b4a7bee9d146245a394ff86/routes/api.ts#L39) | Unresolved argument of express#default.Router |
-| 9 | `EXPRESS-007` | [routes/events.ts:64](https://github.com/datasektionen/damm2/blob/cf3e6893bd7c61814b4a7bee9d146245a394ff86/routes/events.ts#L64) | Unresolved argument of express#default.Router |
+| 9 | `EXPRESS-007` | [routes/events.ts:64](https://github.com/datasektionen/damm2/blob/cf3e6893bd7c61814b4a7bee9d146245a394ff86/routes/events.ts#L64) | A condition decides whether express#default.Router runs |
 | 10 | `EXPRESS-007` | [routes/events.ts:121](https://github.com/datasektionen/damm2/blob/cf3e6893bd7c61814b4a7bee9d146245a394ff86/routes/events.ts#L121) | Unresolved argument of express#default.Router |
 | 11 | `EXPRESS-007` | [routes/events.ts:161](https://github.com/datasektionen/damm2/blob/cf3e6893bd7c61814b4a7bee9d146245a394ff86/routes/events.ts#L161) | Unresolved argument of express#default.Router |
 | 12 | `EXPRESS-007` | [routes/events.ts:174](https://github.com/datasektionen/damm2/blob/cf3e6893bd7c61814b4a7bee9d146245a394ff86/routes/events.ts#L174) | Unresolved argument of express#default.Router |
-| 13 | `EXPRESS-007` | [routes/events.ts:213](https://github.com/datasektionen/damm2/blob/cf3e6893bd7c61814b4a7bee9d146245a394ff86/routes/events.ts#L213) | Unresolved argument of express#default.Router |
+| 13 | `EXPRESS-007` | [routes/events.ts:213](https://github.com/datasektionen/damm2/blob/cf3e6893bd7c61814b4a7bee9d146245a394ff86/routes/events.ts#L213) | A condition decides whether express#default.Router runs |
 | 14 | `EXPRESS-007` | [routes/events.ts:223](https://github.com/datasektionen/damm2/blob/cf3e6893bd7c61814b4a7bee9d146245a394ff86/routes/events.ts#L223) | Unresolved argument of express#default.Router |
 | 15 | `EXPRESS-007` | [routes/events.ts:236](https://github.com/datasektionen/damm2/blob/cf3e6893bd7c61814b4a7bee9d146245a394ff86/routes/events.ts#L236) | Unresolved argument of express#default.Router |
 | 16 | `EXPRESS-007` | [routes/events.ts:250](https://github.com/datasektionen/damm2/blob/cf3e6893bd7c61814b4a7bee9d146245a394ff86/routes/events.ts#L250) | Unresolved argument of express#default.Router |
@@ -207,7 +208,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/datasektionen/damm2.git

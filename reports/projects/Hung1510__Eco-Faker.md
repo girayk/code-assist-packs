@@ -1,13 +1,13 @@
 # Hung1510/Eco-Faker
 
-The scan reported 1 warning. Nobody has reviewed the warning yet.
+The scan reported 1 warning. The review confirmed it.
 
 | | |
 |---|---|
 | Project | [Hung1510/Eco-Faker](https://github.com/Hung1510/Eco-Faker), "Stateful, relationally-consistent fake data generator for e-commerce apps: carts, abandoned checkouts, orders, shipments, returns, anomaly injection, and schema-aware SQL/CSV output." |
 | Commit | [`fd213f3`](https://github.com/Hung1510/Eco-Faker/tree/fd213f3f242685528af9c483f5a705d1be0bb592) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 195 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -17,9 +17,9 @@ Code Assist made 352 checks. A check is one rule applied to one place in the cod
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 1 | Code Assist found that the code breaks the rule |
-| Passed | 144 | The code follows the rule |
+| Passed | 141 | The code follows the rule |
 | Open | 44 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 163 | The rule does not concern this place or the installed version |
+| Not applicable | 166 | The rule does not concern this place or the installed version |
 | **Total** | **352** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
@@ -35,7 +35,7 @@ Every check is listed in [Hung1510__Eco-Faker.csv](Hung1510__Eco-Faker.csv). Som
 | Rule | `GRAPHQL-027` ([source](https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/src/type/definition.ts#L2315-L2332)) |
 | Severity | Warning |
 | Library | `graphql` 17.0.2 |
-| Review | Not reviewed |
+| Review | Confirmed by reading the code |
 
 **Problem.** The GraphQLScalarType config hooks `serialize`, `parseValue` and `parseLiteral` are deprecated in graphql 17 (removed in v18) in favour of the coercion-model names.
 
@@ -54,7 +54,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 36 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 23 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 13 | It is added in a way that the source does not show completely. |
 | The rendered output cannot be read | 4 | It comes from other components or from a condition. |
 | An export or result cannot be read | 2 | Another function builds it. |
 | The call cannot be followed | 2 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
@@ -65,17 +66,17 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `EXPRESS-005` | [src/openapi-mock.ts:206](https://github.com/Hung1510/Eco-Faker/blob/fd213f3f242685528af9c483f5a705d1be0bb592/src/openapi-mock.ts#L206) | Unresolved argument of express#default |
-| 2 | `EXPRESS-005` | [src/openapi-mock.ts:209](https://github.com/Hung1510/Eco-Faker/blob/fd213f3f242685528af9c483f5a705d1be0bb592/src/openapi-mock.ts#L209) | Unresolved argument of express#default |
+| 1 | `EXPRESS-005` | [src/openapi-mock.ts:206](https://github.com/Hung1510/Eco-Faker/blob/fd213f3f242685528af9c483f5a705d1be0bb592/src/openapi-mock.ts#L206) | A condition decides whether express#default runs |
+| 2 | `EXPRESS-005` | [src/openapi-mock.ts:209](https://github.com/Hung1510/Eco-Faker/blob/fd213f3f242685528af9c483f5a705d1be0bb592/src/openapi-mock.ts#L209) | A condition decides whether express#default runs |
 | 3 | `EXPRESS-005` | [src/serve.ts:394](https://github.com/Hung1510/Eco-Faker/blob/fd213f3f242685528af9c483f5a705d1be0bb592/src/serve.ts#L394) | Unresolved condition argument of express#default |
-| 4 | `EXPRESS-007` | [examples/express-shopify-backend/src/server.mjs:45](https://github.com/Hung1510/Eco-Faker/blob/fd213f3f242685528af9c483f5a705d1be0bb592/examples/express-shopify-backend/src/server.mjs#L45) | Unresolved argument of express#default |
-| 5 | `EXPRESS-007` | [examples/express-shopify-backend/src/server.mjs:60](https://github.com/Hung1510/Eco-Faker/blob/fd213f3f242685528af9c483f5a705d1be0bb592/examples/express-shopify-backend/src/server.mjs#L60) | Unresolved argument of express#default |
-| 6 | `EXPRESS-007` | [examples/express-shopify-backend/src/server.mjs:77](https://github.com/Hung1510/Eco-Faker/blob/fd213f3f242685528af9c483f5a705d1be0bb592/examples/express-shopify-backend/src/server.mjs#L77) | Unresolved argument of express#default |
-| 7 | `EXPRESS-007` | [examples/express-shopify-backend/src/server.mjs:103](https://github.com/Hung1510/Eco-Faker/blob/fd213f3f242685528af9c483f5a705d1be0bb592/examples/express-shopify-backend/src/server.mjs#L103) | Unresolved argument of express#default |
-| 8 | `EXPRESS-007` | [examples/express-shopify-backend/src/server.mjs:118](https://github.com/Hung1510/Eco-Faker/blob/fd213f3f242685528af9c483f5a705d1be0bb592/examples/express-shopify-backend/src/server.mjs#L118) | Unresolved argument of express#default |
-| 9 | `EXPRESS-007` | [src/serve.ts:387](https://github.com/Hung1510/Eco-Faker/blob/fd213f3f242685528af9c483f5a705d1be0bb592/src/serve.ts#L387) | Unresolved argument of express#default.Router |
-| 10 | `EXPRESS-022` | [src/serve.ts:299](https://github.com/Hung1510/Eco-Faker/blob/fd213f3f242685528af9c483f5a705d1be0bb592/src/serve.ts#L299) | Unresolved argument of express#default |
-| 11 | `EXPRESS-022` | [src/serve.ts:305](https://github.com/Hung1510/Eco-Faker/blob/fd213f3f242685528af9c483f5a705d1be0bb592/src/serve.ts#L305) | Unresolved argument of express#default |
+| 4 | `EXPRESS-007` | [examples/express-shopify-backend/src/server.mjs:45](https://github.com/Hung1510/Eco-Faker/blob/fd213f3f242685528af9c483f5a705d1be0bb592/examples/express-shopify-backend/src/server.mjs#L45) | A condition decides whether express#default runs |
+| 5 | `EXPRESS-007` | [examples/express-shopify-backend/src/server.mjs:60](https://github.com/Hung1510/Eco-Faker/blob/fd213f3f242685528af9c483f5a705d1be0bb592/examples/express-shopify-backend/src/server.mjs#L60) | A condition decides whether express#default runs |
+| 6 | `EXPRESS-007` | [examples/express-shopify-backend/src/server.mjs:77](https://github.com/Hung1510/Eco-Faker/blob/fd213f3f242685528af9c483f5a705d1be0bb592/examples/express-shopify-backend/src/server.mjs#L77) | A condition decides whether express#default runs |
+| 7 | `EXPRESS-007` | [examples/express-shopify-backend/src/server.mjs:103](https://github.com/Hung1510/Eco-Faker/blob/fd213f3f242685528af9c483f5a705d1be0bb592/examples/express-shopify-backend/src/server.mjs#L103) | A condition decides whether express#default runs |
+| 8 | `EXPRESS-007` | [examples/express-shopify-backend/src/server.mjs:118](https://github.com/Hung1510/Eco-Faker/blob/fd213f3f242685528af9c483f5a705d1be0bb592/examples/express-shopify-backend/src/server.mjs#L118) | A condition decides whether express#default runs |
+| 9 | `EXPRESS-007` | [src/serve.ts:387](https://github.com/Hung1510/Eco-Faker/blob/fd213f3f242685528af9c483f5a705d1be0bb592/src/serve.ts#L387) | A condition decides whether express#default.Router runs |
+| 10 | `EXPRESS-022` | [src/serve.ts:299](https://github.com/Hung1510/Eco-Faker/blob/fd213f3f242685528af9c483f5a705d1be0bb592/src/serve.ts#L299) | A condition decides whether express#default runs |
+| 11 | `EXPRESS-022` | [src/serve.ts:305](https://github.com/Hung1510/Eco-Faker/blob/fd213f3f242685528af9c483f5a705d1be0bb592/src/serve.ts#L305) | A condition decides whether express#default runs |
 | 12 | `EXPRESS-022` | [src/serve.ts:328](https://github.com/Hung1510/Eco-Faker/blob/fd213f3f242685528af9c483f5a705d1be0bb592/src/serve.ts#L328) | Unresolved argument of express#default |
 | 13 | `GRAPHQL-023` | [tests/graphql.test.ts:22](https://github.com/Hung1510/Eco-Faker/blob/fd213f3f242685528af9c483f5a705d1be0bb592/tests/graphql.test.ts#L22) | Cannot verify graphql#graphql schema, source |
 | 14 | `GRAPHQL-023` | [tests/graphql.test.ts:30](https://github.com/Hung1510/Eco-Faker/blob/fd213f3f242685528af9c483f5a705d1be0bb592/tests/graphql.test.ts#L30) | Cannot verify graphql#graphql schema, source |
@@ -106,9 +107,9 @@ The following table groups the open checks by the reason that Code Assist record
 | 39 | `TQ-QUERY-019` | [src/react-query.ts:59](https://github.com/Hung1510/Eco-Faker/blob/fd213f3f242685528af9c483f5a705d1be0bb592/src/react-query.ts#L59) | Cannot verify @tanstack/react-query#useQuery isDataEqual |
 | 40 | `TQ-QUERY-019` | [src/react-query.ts:66](https://github.com/Hung1510/Eco-Faker/blob/fd213f3f242685528af9c483f5a705d1be0bb592/src/react-query.ts#L66) | Cannot verify @tanstack/react-query#useQuery isDataEqual |
 | 41 | `TRPC-003` | [src/trpc.ts:83](https://github.com/Hung1510/Eco-Faker/blob/fd213f3f242685528af9c483f5a705d1be0bb592/src/trpc.ts#L83) | Unresolved argument of @trpc/server#initTRPC.create |
-| 42 | `TRPC-010` | [src/trpc.ts:52](https://github.com/Hung1510/Eco-Faker/blob/fd213f3f242685528af9c483f5a705d1be0bb592/src/trpc.ts#L52) | Cannot verify @trpc/server#TRPCError code |
-| 43 | `TRPC-011` | [src/trpc.ts:52](https://github.com/Hung1510/Eco-Faker/blob/fd213f3f242685528af9c483f5a705d1be0bb592/src/trpc.ts#L52) | Cannot verify @trpc/server#TRPCError code |
-| 44 | `TRPC-012` | [src/trpc.ts:52](https://github.com/Hung1510/Eco-Faker/blob/fd213f3f242685528af9c483f5a705d1be0bb592/src/trpc.ts#L52) | Unresolved argument of @trpc/server#TRPCError |
+| 42 | `TRPC-010` | [src/trpc.ts:52](https://github.com/Hung1510/Eco-Faker/blob/fd213f3f242685528af9c483f5a705d1be0bb592/src/trpc.ts#L52) | A condition decides whether @trpc/server#TRPCError runs |
+| 43 | `TRPC-011` | [src/trpc.ts:52](https://github.com/Hung1510/Eco-Faker/blob/fd213f3f242685528af9c483f5a705d1be0bb592/src/trpc.ts#L52) | A condition decides whether @trpc/server#TRPCError runs |
+| 44 | `TRPC-012` | [src/trpc.ts:52](https://github.com/Hung1510/Eco-Faker/blob/fd213f3f242685528af9c483f5a705d1be0bb592/src/trpc.ts#L52) | A condition decides whether @trpc/server#TRPCError runs |
 
 </details>
 
@@ -124,7 +125,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `@testing-library/react` | 16.3.2 | 0 | 29 | 0 | 5 |
 | `@tanstack/react-query` | 5.101.4 | 0 | 14 | 14 | 0 |
 | `vitest` | 2.1.9, 4.1.10 | 0 | 0 | 0 | 27 |
-| `@vitejs/plugin-react` | 6.0.5 | 0 | 15 | 0 | 3 |
+| `@vitejs/plugin-react` | 6.0.5 | 0 | 12 | 0 | 6 |
 | `graphql` | 17.0.2 | 1 | 7 | 6 | 0 |
 | `@trpc/server` | 11.18.0 | 0 | 7 | 4 | 2 |
 | `nodemailer` | 9.0.3 | 0 | 0 | 0 | 10 |
@@ -133,7 +134,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `pg` | 8.22.0 | 0 | 0 | 0 | 0 |
 | `rxjs` | 7.8.2 | 0 | 0 | 0 | 0 |
 | `vite` | 8.2.0 | 0 | 0 | 0 | 0 |
-| **Total** | | **1** | **144** | **44** | **163** |
+| **Total** | | **1** | **141** | **44** | **166** |
 
 <details>
 <summary>Results by rule (88 rules)</summary>
@@ -217,7 +218,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`VITE-REACT-002`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L117-L119) | 0 | 3 | 0 | 0 |
 | [`VITE-REACT-003`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L500-L501) | 0 | 3 | 0 | 0 |
 | [`VITE-REACT-004`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L233-L234) | 0 | 3 | 0 | 0 |
-| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 3 | 0 | 0 |
+| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 0 | 0 | 3 |
 | [`VITE-REACT-006`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L353-L361) | 0 | 3 | 0 | 0 |
 | [`VITE-REACT-007`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L118-L146) | 0 | 0 | 0 | 3 |
 | [`VITEST-001`](https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/packages/spy/src/index.ts#L382-L394) | 0 | 0 | 0 | 2 |
@@ -247,7 +248,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Hung1510/Eco-Faker.git

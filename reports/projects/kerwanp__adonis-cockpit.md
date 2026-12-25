@@ -6,8 +6,8 @@ The scan reported no problems. 33 of the 121 checks stayed open.
 |---|---|
 | Project | [kerwanp/adonis-cockpit](https://github.com/kerwanp/adonis-cockpit) |
 | Commit | [`0b6a21d`](https://github.com/kerwanp/adonis-cockpit/tree/0b6a21d7fa3065fef1b419734eff4885ba29537d) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 227 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 33 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 26 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 7 | It is added in a way that the source does not show completely. |
 | **Total** | **33** | |
 
 <details>
@@ -40,15 +41,15 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `DATEFNS-008` | [packages/react/src/components/fields/date.tsx:49](https://github.com/kerwanp/adonis-cockpit/blob/0b6a21d7fa3065fef1b419734eff4885ba29537d/packages/react/src/components/fields/date.tsx#L49) | Unresolved argument of date-fns#format |
-| 2 | `DATEFNS-008` | [packages/react/src/components/ui/data-table-filter.tsx:1014](https://github.com/kerwanp/adonis-cockpit/blob/0b6a21d7fa3065fef1b419734eff4885ba29537d/packages/react/src/components/ui/data-table-filter.tsx#L1014) | Unresolved argument of date-fns#format |
-| 3 | `DATEFNS-008` | [packages/react/src/components/ui/data-table-filter.tsx:1014](https://github.com/kerwanp/adonis-cockpit/blob/0b6a21d7fa3065fef1b419734eff4885ba29537d/packages/react/src/components/ui/data-table-filter.tsx#L1014) | Unresolved argument of date-fns#format |
-| 4 | `DATEFNS-008` | [packages/react/src/components/ui/data-table-filter.tsx:1018](https://github.com/kerwanp/adonis-cockpit/blob/0b6a21d7fa3065fef1b419734eff4885ba29537d/packages/react/src/components/ui/data-table-filter.tsx#L1018) | Unresolved argument of date-fns#format |
-| 5 | `DATEFNS-008` | [packages/react/src/components/ui/data-table-filter.tsx:1018](https://github.com/kerwanp/adonis-cockpit/blob/0b6a21d7fa3065fef1b419734eff4885ba29537d/packages/react/src/components/ui/data-table-filter.tsx#L1018) | Unresolved argument of date-fns#format |
+| 1 | `DATEFNS-008` | [packages/react/src/components/fields/date.tsx:49](https://github.com/kerwanp/adonis-cockpit/blob/0b6a21d7fa3065fef1b419734eff4885ba29537d/packages/react/src/components/fields/date.tsx#L49) | A condition decides whether date-fns#format runs |
+| 2 | `DATEFNS-008` | [packages/react/src/components/ui/data-table-filter.tsx:1014](https://github.com/kerwanp/adonis-cockpit/blob/0b6a21d7fa3065fef1b419734eff4885ba29537d/packages/react/src/components/ui/data-table-filter.tsx#L1014) | A condition decides whether date-fns#format runs |
+| 3 | `DATEFNS-008` | [packages/react/src/components/ui/data-table-filter.tsx:1014](https://github.com/kerwanp/adonis-cockpit/blob/0b6a21d7fa3065fef1b419734eff4885ba29537d/packages/react/src/components/ui/data-table-filter.tsx#L1014) | A condition decides whether date-fns#format runs |
+| 4 | `DATEFNS-008` | [packages/react/src/components/ui/data-table-filter.tsx:1018](https://github.com/kerwanp/adonis-cockpit/blob/0b6a21d7fa3065fef1b419734eff4885ba29537d/packages/react/src/components/ui/data-table-filter.tsx#L1018) | A condition decides whether date-fns#format runs |
+| 5 | `DATEFNS-008` | [packages/react/src/components/ui/data-table-filter.tsx:1018](https://github.com/kerwanp/adonis-cockpit/blob/0b6a21d7fa3065fef1b419734eff4885ba29537d/packages/react/src/components/ui/data-table-filter.tsx#L1018) | A condition decides whether date-fns#format runs |
 | 6 | `DATEFNS-008` | [packages/react/src/components/ui/data-table-filter.tsx:1021](https://github.com/kerwanp/adonis-cockpit/blob/0b6a21d7fa3065fef1b419734eff4885ba29537d/packages/react/src/components/ui/data-table-filter.tsx#L1021) | Unresolved argument of date-fns#format |
 | 7 | `DATEFNS-008` | [packages/react/src/components/ui/data-table-filter.tsx:1021](https://github.com/kerwanp/adonis-cockpit/blob/0b6a21d7fa3065fef1b419734eff4885ba29537d/packages/react/src/components/ui/data-table-filter.tsx#L1021) | Unresolved argument of date-fns#format |
-| 8 | `DATEFNS-008` | [packages/react/src/components/ui/data-table-filter.tsx:1036](https://github.com/kerwanp/adonis-cockpit/blob/0b6a21d7fa3065fef1b419734eff4885ba29537d/packages/react/src/components/ui/data-table-filter.tsx#L1036) | Unresolved argument of date-fns#format |
-| 9 | `REACT-002` | [packages/react/src/components/ui/data-table-filter.tsx:995](https://github.com/kerwanp/adonis-cockpit/blob/0b6a21d7fa3065fef1b419734eff4885ba29537d/packages/react/src/components/ui/data-table-filter.tsx#L995) | Unresolved argument of react#cloneElement |
+| 8 | `DATEFNS-008` | [packages/react/src/components/ui/data-table-filter.tsx:1036](https://github.com/kerwanp/adonis-cockpit/blob/0b6a21d7fa3065fef1b419734eff4885ba29537d/packages/react/src/components/ui/data-table-filter.tsx#L1036) | A condition decides whether date-fns#format runs |
+| 9 | `REACT-002` | [packages/react/src/components/ui/data-table-filter.tsx:995](https://github.com/kerwanp/adonis-cockpit/blob/0b6a21d7fa3065fef1b419734eff4885ba29537d/packages/react/src/components/ui/data-table-filter.tsx#L995) | A condition decides whether react#cloneElement runs |
 | 10 | `TQ-FORM-006` | [packages/react/src/hooks/use\_resource\_form.ts:9](https://github.com/kerwanp/adonis-cockpit/blob/0b6a21d7fa3065fef1b419734eff4885ba29537d/packages/react/src/hooks/use_resource_form.ts#L9) | Cannot verify @tanstack/react-form#createFormHook fieldContext, formContext, fieldComponents, formComponents |
 | 11 | `TQ-QUERY-001` | [packages/react/src/hooks/resources.ts:32](https://github.com/kerwanp/adonis-cockpit/blob/0b6a21d7fa3065fef1b419734eff4885ba29537d/packages/react/src/hooks/resources.ts#L32) | Unresolved argument of @tanstack/react-query#useQuery |
 | 12 | `TQ-QUERY-001` | [packages/react/src/hooks/resources.ts:36](https://github.com/kerwanp/adonis-cockpit/blob/0b6a21d7fa3065fef1b419734eff4885ba29537d/packages/react/src/hooks/resources.ts#L36) | Unresolved argument of @tanstack/react-query#useQuery |
@@ -151,7 +152,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/kerwanp/adonis-cockpit.git

@@ -3,8 +3,8 @@ better-auth,BETTER-AUTH-003,Passed,web/lib/auth.ts,5,
 better-auth,BETTER-AUTH-004,Open,web/lib/auth.ts,5,Cannot verify better-auth#betterAuth secret
 better-auth,BETTER-AUTH-005,Not applicable,web/lib/auth.ts,5,
 express,EXPRESS-005,Passed,mcp/src/index.ts,9,
-express,EXPRESS-007,Open,mcp/src/index.ts,20,Unresolved argument of express#default
-express,EXPRESS-007,Open,mcp/src/index.ts,25,Unresolved argument of express#default
+express,EXPRESS-007,Open,mcp/src/index.ts,20,A condition decides whether express#default runs
+express,EXPRESS-007,Open,mcp/src/index.ts,25,A condition decides whether express#default runs
 express,EXPRESS-007,Passed,mcp/src/index.ts,43,
 express,EXPRESS-007,Passed,mcp/src/index.ts,44,
 express,EXPRESS-017,Not applicable,mcp/src/index.ts,9,
@@ -1759,17 +1759,17 @@ next,NEXT-SCRIPT-001,Not applicable,web/app/signup/page.tsx,1,
 next,NEXT-TARGET-001,Not applicable,web/next.config.ts,1,
 next,NEXT-WORKSPACE-001,Not applicable,web/next.config.ts,1,
 pg,PG-001,Passed,web/scripts/cleanup-orphaned-webhooks.mjs,24,
-pg,PG-001,Open,web/scripts/cleanup-orphaned-webhooks.mjs,44,Unresolved argument of pg#Client
+pg,PG-001,Open,web/scripts/cleanup-orphaned-webhooks.mjs,44,A condition decides whether pg#Client runs
 pg,PG-004,Passed,web/scripts/cleanup-orphaned-webhooks.mjs,24,
-pg,PG-004,Open,web/scripts/cleanup-orphaned-webhooks.mjs,44,Unresolved argument of pg#Client
+pg,PG-004,Open,web/scripts/cleanup-orphaned-webhooks.mjs,44,A condition decides whether pg#Client runs
 pg,PG-006,Passed,web/scripts/cleanup-orphaned-webhooks.mjs,24,
-pg,PG-006,Open,web/scripts/cleanup-orphaned-webhooks.mjs,44,Unresolved argument of pg#Client
+pg,PG-006,Open,web/scripts/cleanup-orphaned-webhooks.mjs,44,A condition decides whether pg#Client runs
 pg,PG-008,Not applicable,web/scripts/cleanup-orphaned-webhooks.mjs,24,
-pg,PG-008,Open,web/scripts/cleanup-orphaned-webhooks.mjs,44,Cannot verify pg#Client text
+pg,PG-008,Open,web/scripts/cleanup-orphaned-webhooks.mjs,44,A condition decides whether pg#Client runs
 pg,PG-009,Passed,web/scripts/cleanup-orphaned-webhooks.mjs,24,
 pg,PG-009,Passed,web/scripts/cleanup-orphaned-webhooks.mjs,44,
 pg,PG-010,Passed,web/scripts/cleanup-orphaned-webhooks.mjs,24,
-pg,PG-010,Open,web/scripts/cleanup-orphaned-webhooks.mjs,44,Unresolved argument of pg#Client
+pg,PG-010,Open,web/scripts/cleanup-orphaned-webhooks.mjs,44,A condition decides whether pg#Client runs
 pg,PG-011,Open,web/scripts/cleanup-orphaned-webhooks.mjs,21,Cannot verify pg#Client sslnegotiation
 pg,PG-014,Not applicable,web/scripts/cleanup-orphaned-webhooks.mjs,21,
 pg,PG-015,Passed,web/scripts/cleanup-orphaned-webhooks.mjs,22,
@@ -1779,20 +1779,20 @@ pg,PG-020,Passed,web/scripts/cleanup-orphaned-webhooks.mjs,24,
 pg,PG-020,Passed,web/scripts/cleanup-orphaned-webhooks.mjs,44,
 @prisma/client,PRISMA-001,Passed,web/app/api/mailboxes/[id]/route.ts,24,
 @prisma/client,PRISMA-001,Passed,web/app/api/task-lists/[id]/route.ts,43,
-@prisma/client,PRISMA-001,Open,web/app/api/tasks/[id]/route.ts,95,Unresolved argument of @prisma/client#PrismaClient
-@prisma/client,PRISMA-011,Open,web/lib/db.ts,12,Unresolved argument of @prisma/client#PrismaClient
+@prisma/client,PRISMA-001,Open,web/app/api/tasks/[id]/route.ts,95,A condition decides whether @prisma/client#PrismaClient runs
+@prisma/client,PRISMA-011,Open,web/lib/db.ts,12,A condition decides whether @prisma/client#PrismaClient runs
 @prisma/client,PRISMA-011,Failed,web/scripts/seed-demo.ts,12,
-@prisma/client,PRISMA-012,Open,web/lib/db.ts,12,"Cannot verify @prisma/client#PrismaClient datasourceUrl, datasources"
+@prisma/client,PRISMA-012,Open,web/lib/db.ts,12,A condition decides whether @prisma/client#PrismaClient runs
 @prisma/client,PRISMA-012,Passed,web/scripts/seed-demo.ts,12,
-@prisma/client,PRISMA-015,Open,web/lib/db.ts,12,"Cannot verify @prisma/client#PrismaClient errorFormat, adapter, accelerateUrl, log, transactionOptions, omit, comments, queryPlanCacheMaxSize, __internal"
+@prisma/client,PRISMA-015,Open,web/lib/db.ts,12,A condition decides whether @prisma/client#PrismaClient runs
 @prisma/client,PRISMA-015,Passed,web/scripts/seed-demo.ts,12,
-@prisma/client,PRISMA-016,Open,web/lib/db.ts,12,Cannot verify @prisma/client#PrismaClient comments
+@prisma/client,PRISMA-016,Open,web/lib/db.ts,12,A condition decides whether @prisma/client#PrismaClient runs
 @prisma/client,PRISMA-016,Passed,web/scripts/seed-demo.ts,12,
-@prisma/client,PRISMA-017,Open,web/lib/db.ts,12,Cannot verify @prisma/client#PrismaClient queryPlanCacheMaxSize
+@prisma/client,PRISMA-017,Open,web/lib/db.ts,12,A condition decides whether @prisma/client#PrismaClient runs
 @prisma/client,PRISMA-017,Passed,web/scripts/seed-demo.ts,12,
-@prisma/client,PRISMA-018,Open,web/lib/db.ts,12,Cannot verify @prisma/client#PrismaClient accelerateUrl
+@prisma/client,PRISMA-018,Open,web/lib/db.ts,12,A condition decides whether @prisma/client#PrismaClient runs
 @prisma/client,PRISMA-018,Passed,web/scripts/seed-demo.ts,12,
-@prisma/client,PRISMA-019,Open,web/lib/db.ts,12,Cannot verify @prisma/client#PrismaClient omit
+@prisma/client,PRISMA-019,Open,web/lib/db.ts,12,A condition decides whether @prisma/client#PrismaClient runs
 @prisma/client,PRISMA-019,Passed,web/scripts/seed-demo.ts,12,
 react,REACT-006,Passed,web/app/(app)/onboarding/resend/page.tsx,25,
 react,REACT-006,Passed,web/app/login/page.tsx,23,
@@ -1873,7 +1873,7 @@ react,REACT-018,Passed,web/lib/use-smart-back.ts,22,
 react,REACT-018,Passed,web/lib/use-smart-back.ts,34,
 react,REACT-018,Passed,web/lib/use-smart-back.ts,38,
 resend,RESEND-004,Open,web/app/api/oauth/resend/callback/route.ts,60,Unresolved argument of resend#Resend
-resend,RESEND-004,Open,web/app/api/oauth/resend/callback/route.ts,79,Unresolved argument of resend#Resend
+resend,RESEND-004,Open,web/app/api/oauth/resend/callback/route.ts,79,A condition decides whether resend#Resend runs
 resend,RESEND-004,Open,web/lib/resend-client.ts,38,Unresolved argument of resend#Resend
 resend,RESEND-004,Open,web/lib/resend-client.ts,46,Unresolved argument of resend#Resend
 resend,RESEND-004,Passed,web/lib/webhook.test.ts,7,

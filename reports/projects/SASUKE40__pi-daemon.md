@@ -6,8 +6,8 @@ The scan reported no problems. 13 of the 367 checks stayed open.
 |---|---|
 | Project | [SASUKE40/pi-daemon](https://github.com/SASUKE40/pi-daemon), "Long-running Pi coding agent with a mobile web UI secured by Tailscale Serve or Cloudflare Access" |
 | Commit | [`f03370e`](https://github.com/SASUKE40/pi-daemon/tree/f03370e230fa75b8bcdf681cdeab99d1542fdc20) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 52 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 13 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 10 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 3 | It is added in a way that the source does not show completely. |
 | **Total** | **13** | |
 
 <details>
@@ -50,9 +51,9 @@ The following table groups the open checks by the reason that Code Assist record
 | 8 | `FASTIFY-016` | [src/web.ts:95](https://github.com/SASUKE40/pi-daemon/blob/f03370e230fa75b8bcdf681cdeab99d1542fdc20/src/web.ts#L95) | Cannot verify fastify#default bodyLimit |
 | 9 | `FASTIFY-021` | [src/web.ts:64](https://github.com/SASUKE40/pi-daemon/blob/f03370e230fa75b8bcdf681cdeab99d1542fdc20/src/web.ts#L64) | Cannot verify fastify#default schema.body |
 | 10 | `FASTIFY-021` | [src/web.ts:65](https://github.com/SASUKE40/pi-daemon/blob/f03370e230fa75b8bcdf681cdeab99d1542fdc20/src/web.ts#L65) | Cannot verify fastify#default schema.body |
-| 11 | `JOSE-007` | [src/auth.ts:53](https://github.com/SASUKE40/pi-daemon/blob/f03370e230fa75b8bcdf681cdeab99d1542fdc20/src/auth.ts#L53) | Cannot verify jose#createRemoteJWKSet timeoutDuration |
-| 12 | `JOSE-009` | [src/auth.ts:53](https://github.com/SASUKE40/pi-daemon/blob/f03370e230fa75b8bcdf681cdeab99d1542fdc20/src/auth.ts#L53) | Unresolved argument of jose#createRemoteJWKSet |
-| 13 | `REACT-DOM-001` | [web/app.tsx:1818](https://github.com/SASUKE40/pi-daemon/blob/f03370e230fa75b8bcdf681cdeab99d1542fdc20/web/app.tsx#L1818) | Unresolved argument of react-dom/client#createRoot |
+| 11 | `JOSE-007` | [src/auth.ts:53](https://github.com/SASUKE40/pi-daemon/blob/f03370e230fa75b8bcdf681cdeab99d1542fdc20/src/auth.ts#L53) | A condition decides whether jose#createRemoteJWKSet runs |
+| 12 | `JOSE-009` | [src/auth.ts:53](https://github.com/SASUKE40/pi-daemon/blob/f03370e230fa75b8bcdf681cdeab99d1542fdc20/src/auth.ts#L53) | A condition decides whether jose#createRemoteJWKSet runs |
+| 13 | `REACT-DOM-001` | [web/app.tsx:1818](https://github.com/SASUKE40/pi-daemon/blob/f03370e230fa75b8bcdf681cdeab99d1542fdc20/web/app.tsx#L1818) | A condition decides whether react-dom/client#createRoot runs |
 
 </details>
 
@@ -137,7 +138,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/SASUKE40/pi-daemon.git

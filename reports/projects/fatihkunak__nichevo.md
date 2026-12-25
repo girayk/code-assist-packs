@@ -1,13 +1,13 @@
 # fatihkunak/nichevo
 
-The scan reported 1 warning. Nobody has reviewed the warning yet.
+The scan reported no problems. 65 of the 495 checks stayed open.
 
 | | |
 |---|---|
 | Project | [fatihkunak/nichevo](https://github.com/fatihkunak/nichevo) |
 | Commit | [`406ca1c`](https://github.com/fatihkunak/nichevo/tree/406ca1cc391860d00ef4bfd990d2c192128fae4f) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 163 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -16,9 +16,9 @@ Code Assist made 495 checks. A check is one rule applied to one place in the cod
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 1 | Code Assist found that the code breaks the rule |
+| Failed | 0 | Code Assist found that the code breaks the rule |
 | Passed | 362 | The code follows the rule |
-| Open | 64 | The source does not show enough to decide, so nothing is reported |
+| Open | 65 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 68 | The rule does not concern this place or the installed version |
 | **Total** | **495** | |
 
@@ -26,38 +26,22 @@ An open check is not a pass. There may or may not be a problem at that place.
 
 Every check is listed in [fatihkunak__nichevo.csv](fatihkunak__nichevo.csv). Some rows look the same, because a rule can make several checks on one line, for example one per argument.
 
-## Findings
-
-### 1. Warning: `PG-006`, 1 place
-
-| | |
-|---|---|
-| Rule | `PG-006` ([source](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698)) |
-| Severity | Warning |
-| Library | `pg` 8.23.1 |
-| Review | Not reviewed |
-
-**Problem.** Query text is sent verbatim, so interpolating runtime values into it bypasses parameter binding.
-
-**Fix.** Use parameters instead: client.query('SELECT * FROM t WHERE id = $1', [id]) or a { text, values } config object.
-
-**Locations.** Withheld, because this kind of warning can point to a security weakness. It does not prove one.
-
 ## Open checks
 
 The following table groups the open checks by the reason that Code Assist recorded. We did not test these reasons by hand.
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 64 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| **Total** | **64** | |
+| A value cannot be read with certainty | 47 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 18 | It is added in a way that the source does not show completely. |
+| **Total** | **65** | |
 
 <details>
-<summary>All 64 open checks</summary>
+<summary>All 65 open checks</summary>
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `DRIZZLE-011` | [server/db.ts:12](https://github.com/fatihkunak/nichevo/blob/406ca1cc391860d00ef4bfd990d2c192128fae4f/server/db.ts#L12) | Cannot verify drizzle-orm/mysql2#drizzle mode |
+| 1 | `DRIZZLE-011` | [server/db.ts:12](https://github.com/fatihkunak/nichevo/blob/406ca1cc391860d00ef4bfd990d2c192128fae4f/server/db.ts#L12) | A condition decides whether drizzle-orm/mysql2#drizzle runs |
 | 2 | `FASTIFY-014` | [nichevo-backend/src/app.ts:249](https://github.com/fatihkunak/nichevo/blob/406ca1cc391860d00ef4bfd990d2c192128fae4f/nichevo-backend/src/app.ts#L249) | Cannot verify fastify#default handlerTimeout |
 | 3 | `FASTIFY-014` | [nichevo-backend/src/app.ts:254](https://github.com/fatihkunak/nichevo/blob/406ca1cc391860d00ef4bfd990d2c192128fae4f/nichevo-backend/src/app.ts#L254) | Cannot verify fastify#default handlerTimeout |
 | 4 | `FASTIFY-014` | [nichevo-backend/src/app.ts:259](https://github.com/fatihkunak/nichevo/blob/406ca1cc391860d00ef4bfd990d2c192128fae4f/nichevo-backend/src/app.ts#L259) | Cannot verify fastify#default handlerTimeout |
@@ -87,40 +71,41 @@ The following table groups the open checks by the reason that Code Assist record
 | 28 | `FASTIFY-021` | [nichevo-backend/src/app.ts:343](https://github.com/fatihkunak/nichevo/blob/406ca1cc391860d00ef4bfd990d2c192128fae4f/nichevo-backend/src/app.ts#L343) | Cannot verify fastify#default schema.body |
 | 29 | `FASTIFY-021` | [nichevo-backend/src/app.ts:345](https://github.com/fatihkunak/nichevo/blob/406ca1cc391860d00ef4bfd990d2c192128fae4f/nichevo-backend/src/app.ts#L345) | Cannot verify fastify#default schema.body |
 | 30 | `FASTIFY-021` | [nichevo-backend/src/app.ts:355](https://github.com/fatihkunak/nichevo/blob/406ca1cc391860d00ef4bfd990d2c192128fae4f/nichevo-backend/src/app.ts#L355) | Cannot verify fastify#default schema.body |
-| 31 | `PG-001` | [nichevo-backend/test/setup.ts:19](https://github.com/fatihkunak/nichevo/blob/406ca1cc391860d00ef4bfd990d2c192128fae4f/nichevo-backend/test/setup.ts#L19) | Unresolved argument of pg#default.Client |
+| 31 | `PG-001` | [nichevo-backend/test/setup.ts:19](https://github.com/fatihkunak/nichevo/blob/406ca1cc391860d00ef4bfd990d2c192128fae4f/nichevo-backend/test/setup.ts#L19) | A condition decides whether pg#default.Client runs |
 | 32 | `PG-002` | [nichevo-backend/src/server.ts:55](https://github.com/fatihkunak/nichevo/blob/406ca1cc391860d00ef4bfd990d2c192128fae4f/nichevo-backend/src/server.ts#L55) | Unresolved argument of pg#default.Pool |
 | 33 | `PG-004` | [nichevo-backend/src/migrate.ts:22](https://github.com/fatihkunak/nichevo/blob/406ca1cc391860d00ef4bfd990d2c192128fae4f/nichevo-backend/src/migrate.ts#L22) | Unresolved condition argument of pg#default.Client |
 | 34 | `PG-004` | [nichevo-backend/src/migrate.ts:29](https://github.com/fatihkunak/nichevo/blob/406ca1cc391860d00ef4bfd990d2c192128fae4f/nichevo-backend/src/migrate.ts#L29) | Unresolved condition argument of pg#default.Client |
-| 35 | `PG-004` | [nichevo-backend/test/setup.ts:19](https://github.com/fatihkunak/nichevo/blob/406ca1cc391860d00ef4bfd990d2c192128fae4f/nichevo-backend/test/setup.ts#L19) | Unresolved argument of pg#default.Client |
+| 35 | `PG-004` | [nichevo-backend/test/setup.ts:19](https://github.com/fatihkunak/nichevo/blob/406ca1cc391860d00ef4bfd990d2c192128fae4f/nichevo-backend/test/setup.ts#L19) | A condition decides whether pg#default.Client runs |
 | 36 | `PG-005` | [nichevo-backend/src/server.ts:55](https://github.com/fatihkunak/nichevo/blob/406ca1cc391860d00ef4bfd990d2c192128fae4f/nichevo-backend/src/server.ts#L55) | Unresolved argument of pg#default.Pool |
-| 37 | `PG-006` | [nichevo-backend/src/migrate.ts:29](https://github.com/fatihkunak/nichevo/blob/406ca1cc391860d00ef4bfd990d2c192128fae4f/nichevo-backend/src/migrate.ts#L29) | Unresolved argument of pg#default.Client |
-| 38 | `PG-006` | [nichevo-backend/src/server.ts:55](https://github.com/fatihkunak/nichevo/blob/406ca1cc391860d00ef4bfd990d2c192128fae4f/nichevo-backend/src/server.ts#L55) | Unresolved argument of pg#default.Pool |
-| 39 | `PG-006` | [nichevo-backend/test/setup.ts:19](https://github.com/fatihkunak/nichevo/blob/406ca1cc391860d00ef4bfd990d2c192128fae4f/nichevo-backend/test/setup.ts#L19) | Unresolved argument of pg#default.Client |
-| 40 | `PG-008` | [nichevo-backend/src/migrate.ts:22](https://github.com/fatihkunak/nichevo/blob/406ca1cc391860d00ef4bfd990d2c192128fae4f/nichevo-backend/src/migrate.ts#L22) | Cannot verify pg#default.Client text |
-| 41 | `PG-008` | [nichevo-backend/src/migrate.ts:29](https://github.com/fatihkunak/nichevo/blob/406ca1cc391860d00ef4bfd990d2c192128fae4f/nichevo-backend/src/migrate.ts#L29) | Cannot verify pg#default.Client text |
-| 42 | `PG-008` | [nichevo-backend/src/server.ts:55](https://github.com/fatihkunak/nichevo/blob/406ca1cc391860d00ef4bfd990d2c192128fae4f/nichevo-backend/src/server.ts#L55) | Cannot verify pg#default.Pool text |
-| 43 | `PG-008` | [nichevo-backend/test/setup.ts:19](https://github.com/fatihkunak/nichevo/blob/406ca1cc391860d00ef4bfd990d2c192128fae4f/nichevo-backend/test/setup.ts#L19) | Cannot verify pg#default.Client text |
-| 44 | `PG-010` | [nichevo-backend/src/migrate.ts:22](https://github.com/fatihkunak/nichevo/blob/406ca1cc391860d00ef4bfd990d2c192128fae4f/nichevo-backend/src/migrate.ts#L22) | Unresolved condition argument of pg#default.Client |
-| 45 | `PG-010` | [nichevo-backend/src/migrate.ts:29](https://github.com/fatihkunak/nichevo/blob/406ca1cc391860d00ef4bfd990d2c192128fae4f/nichevo-backend/src/migrate.ts#L29) | Unresolved condition argument of pg#default.Client |
-| 46 | `PG-010` | [nichevo-backend/src/server.ts:55](https://github.com/fatihkunak/nichevo/blob/406ca1cc391860d00ef4bfd990d2c192128fae4f/nichevo-backend/src/server.ts#L55) | Unresolved argument of pg#default.Pool |
-| 47 | `PG-010` | [nichevo-backend/test/setup.ts:19](https://github.com/fatihkunak/nichevo/blob/406ca1cc391860d00ef4bfd990d2c192128fae4f/nichevo-backend/test/setup.ts#L19) | Unresolved argument of pg#default.Client |
-| 48 | `PG-011` | [nichevo-backend/src/migrate.ts:10](https://github.com/fatihkunak/nichevo/blob/406ca1cc391860d00ef4bfd990d2c192128fae4f/nichevo-backend/src/migrate.ts#L10) | Cannot verify pg#default.Client sslnegotiation |
-| 49 | `PG-011` | [nichevo-backend/test/setup.ts:15](https://github.com/fatihkunak/nichevo/blob/406ca1cc391860d00ef4bfd990d2c192128fae4f/nichevo-backend/test/setup.ts#L15) | Cannot verify pg#default.Client sslnegotiation |
-| 50 | `PG-019` | [nichevo-backend/src/server.ts:55](https://github.com/fatihkunak/nichevo/blob/406ca1cc391860d00ef4bfd990d2c192128fae4f/nichevo-backend/src/server.ts#L55) | Unresolved argument of pg#default.Pool |
-| 51 | `TQ-QUERY-002` | [app/\_layout.tsx:111](https://github.com/fatihkunak/nichevo/blob/406ca1cc391860d00ef4bfd990d2c192128fae4f/app/_layout.tsx#L111) | Cannot verify @tanstack/react-query#QueryClientProvider client |
-| 52 | `TRPC-009` | [server/\_core/trpc.ts:6](https://github.com/fatihkunak/nichevo/blob/406ca1cc391860d00ef4bfd990d2c192128fae4f/server/_core/trpc.ts#L6) | Cannot verify @trpc/server#initTRPC.context transformer |
-| 53 | `TRPC-010` | [server/\_core/notification.ts:39](https://github.com/fatihkunak/nichevo/blob/406ca1cc391860d00ef4bfd990d2c192128fae4f/server/_core/notification.ts#L39) | Cannot verify @trpc/server#TRPCError code |
-| 54 | `TRPC-010` | [server/\_core/notification.ts:46](https://github.com/fatihkunak/nichevo/blob/406ca1cc391860d00ef4bfd990d2c192128fae4f/server/_core/notification.ts#L46) | Cannot verify @trpc/server#TRPCError code |
-| 55 | `TRPC-010` | [server/\_core/notification.ts:65](https://github.com/fatihkunak/nichevo/blob/406ca1cc391860d00ef4bfd990d2c192128fae4f/server/_core/notification.ts#L65) | Cannot verify @trpc/server#TRPCError code |
-| 56 | `TRPC-010` | [server/\_core/notification.ts:72](https://github.com/fatihkunak/nichevo/blob/406ca1cc391860d00ef4bfd990d2c192128fae4f/server/_core/notification.ts#L72) | Cannot verify @trpc/server#TRPCError code |
-| 57 | `TRPC-011` | [server/\_core/notification.ts:39](https://github.com/fatihkunak/nichevo/blob/406ca1cc391860d00ef4bfd990d2c192128fae4f/server/_core/notification.ts#L39) | Cannot verify @trpc/server#TRPCError code |
-| 58 | `TRPC-011` | [server/\_core/notification.ts:46](https://github.com/fatihkunak/nichevo/blob/406ca1cc391860d00ef4bfd990d2c192128fae4f/server/_core/notification.ts#L46) | Cannot verify @trpc/server#TRPCError code |
-| 59 | `TRPC-011` | [server/\_core/notification.ts:65](https://github.com/fatihkunak/nichevo/blob/406ca1cc391860d00ef4bfd990d2c192128fae4f/server/_core/notification.ts#L65) | Cannot verify @trpc/server#TRPCError code |
-| 60 | `TRPC-011` | [server/\_core/notification.ts:72](https://github.com/fatihkunak/nichevo/blob/406ca1cc391860d00ef4bfd990d2c192128fae4f/server/_core/notification.ts#L72) | Cannot verify @trpc/server#TRPCError code |
-| 61 | `TRPC-012` | [server/\_core/notification.ts:39](https://github.com/fatihkunak/nichevo/blob/406ca1cc391860d00ef4bfd990d2c192128fae4f/server/_core/notification.ts#L39) | Unresolved argument of @trpc/server#TRPCError |
-| 62 | `TRPC-012` | [server/\_core/notification.ts:46](https://github.com/fatihkunak/nichevo/blob/406ca1cc391860d00ef4bfd990d2c192128fae4f/server/_core/notification.ts#L46) | Unresolved argument of @trpc/server#TRPCError |
-| 63 | `TRPC-012` | [server/\_core/notification.ts:65](https://github.com/fatihkunak/nichevo/blob/406ca1cc391860d00ef4bfd990d2c192128fae4f/server/_core/notification.ts#L65) | Unresolved argument of @trpc/server#TRPCError |
-| 64 | `TRPC-012` | [server/\_core/notification.ts:72](https://github.com/fatihkunak/nichevo/blob/406ca1cc391860d00ef4bfd990d2c192128fae4f/server/_core/notification.ts#L72) | Unresolved argument of @trpc/server#TRPCError |
+| 37 | `PG-006` | [nichevo-backend/src/migrate.ts:22](https://github.com/fatihkunak/nichevo/blob/406ca1cc391860d00ef4bfd990d2c192128fae4f/nichevo-backend/src/migrate.ts#L22) | Unresolved argument of pg#default.Client |
+| 38 | `PG-006` | [nichevo-backend/src/migrate.ts:29](https://github.com/fatihkunak/nichevo/blob/406ca1cc391860d00ef4bfd990d2c192128fae4f/nichevo-backend/src/migrate.ts#L29) | Unresolved argument of pg#default.Client |
+| 39 | `PG-006` | [nichevo-backend/src/server.ts:55](https://github.com/fatihkunak/nichevo/blob/406ca1cc391860d00ef4bfd990d2c192128fae4f/nichevo-backend/src/server.ts#L55) | Unresolved argument of pg#default.Pool |
+| 40 | `PG-006` | [nichevo-backend/test/setup.ts:19](https://github.com/fatihkunak/nichevo/blob/406ca1cc391860d00ef4bfd990d2c192128fae4f/nichevo-backend/test/setup.ts#L19) | A condition decides whether pg#default.Client runs |
+| 41 | `PG-008` | [nichevo-backend/src/migrate.ts:22](https://github.com/fatihkunak/nichevo/blob/406ca1cc391860d00ef4bfd990d2c192128fae4f/nichevo-backend/src/migrate.ts#L22) | Cannot verify pg#default.Client text |
+| 42 | `PG-008` | [nichevo-backend/src/migrate.ts:29](https://github.com/fatihkunak/nichevo/blob/406ca1cc391860d00ef4bfd990d2c192128fae4f/nichevo-backend/src/migrate.ts#L29) | Cannot verify pg#default.Client text |
+| 43 | `PG-008` | [nichevo-backend/src/server.ts:55](https://github.com/fatihkunak/nichevo/blob/406ca1cc391860d00ef4bfd990d2c192128fae4f/nichevo-backend/src/server.ts#L55) | Cannot verify pg#default.Pool text |
+| 44 | `PG-008` | [nichevo-backend/test/setup.ts:19](https://github.com/fatihkunak/nichevo/blob/406ca1cc391860d00ef4bfd990d2c192128fae4f/nichevo-backend/test/setup.ts#L19) | A condition decides whether pg#default.Client runs |
+| 45 | `PG-010` | [nichevo-backend/src/migrate.ts:22](https://github.com/fatihkunak/nichevo/blob/406ca1cc391860d00ef4bfd990d2c192128fae4f/nichevo-backend/src/migrate.ts#L22) | Unresolved condition argument of pg#default.Client |
+| 46 | `PG-010` | [nichevo-backend/src/migrate.ts:29](https://github.com/fatihkunak/nichevo/blob/406ca1cc391860d00ef4bfd990d2c192128fae4f/nichevo-backend/src/migrate.ts#L29) | Unresolved condition argument of pg#default.Client |
+| 47 | `PG-010` | [nichevo-backend/src/server.ts:55](https://github.com/fatihkunak/nichevo/blob/406ca1cc391860d00ef4bfd990d2c192128fae4f/nichevo-backend/src/server.ts#L55) | Unresolved argument of pg#default.Pool |
+| 48 | `PG-010` | [nichevo-backend/test/setup.ts:19](https://github.com/fatihkunak/nichevo/blob/406ca1cc391860d00ef4bfd990d2c192128fae4f/nichevo-backend/test/setup.ts#L19) | A condition decides whether pg#default.Client runs |
+| 49 | `PG-011` | [nichevo-backend/src/migrate.ts:10](https://github.com/fatihkunak/nichevo/blob/406ca1cc391860d00ef4bfd990d2c192128fae4f/nichevo-backend/src/migrate.ts#L10) | Cannot verify pg#default.Client sslnegotiation |
+| 50 | `PG-011` | [nichevo-backend/test/setup.ts:15](https://github.com/fatihkunak/nichevo/blob/406ca1cc391860d00ef4bfd990d2c192128fae4f/nichevo-backend/test/setup.ts#L15) | Cannot verify pg#default.Client sslnegotiation |
+| 51 | `PG-019` | [nichevo-backend/src/server.ts:55](https://github.com/fatihkunak/nichevo/blob/406ca1cc391860d00ef4bfd990d2c192128fae4f/nichevo-backend/src/server.ts#L55) | Unresolved argument of pg#default.Pool |
+| 52 | `TQ-QUERY-002` | [app/\_layout.tsx:111](https://github.com/fatihkunak/nichevo/blob/406ca1cc391860d00ef4bfd990d2c192128fae4f/app/_layout.tsx#L111) | Cannot verify @tanstack/react-query#QueryClientProvider client |
+| 53 | `TRPC-009` | [server/\_core/trpc.ts:6](https://github.com/fatihkunak/nichevo/blob/406ca1cc391860d00ef4bfd990d2c192128fae4f/server/_core/trpc.ts#L6) | Cannot verify @trpc/server#initTRPC.context transformer |
+| 54 | `TRPC-010` | [server/\_core/notification.ts:39](https://github.com/fatihkunak/nichevo/blob/406ca1cc391860d00ef4bfd990d2c192128fae4f/server/_core/notification.ts#L39) | A condition decides whether @trpc/server#TRPCError runs |
+| 55 | `TRPC-010` | [server/\_core/notification.ts:46](https://github.com/fatihkunak/nichevo/blob/406ca1cc391860d00ef4bfd990d2c192128fae4f/server/_core/notification.ts#L46) | A condition decides whether @trpc/server#TRPCError runs |
+| 56 | `TRPC-010` | [server/\_core/notification.ts:65](https://github.com/fatihkunak/nichevo/blob/406ca1cc391860d00ef4bfd990d2c192128fae4f/server/_core/notification.ts#L65) | A condition decides whether @trpc/server#TRPCError runs |
+| 57 | `TRPC-010` | [server/\_core/notification.ts:72](https://github.com/fatihkunak/nichevo/blob/406ca1cc391860d00ef4bfd990d2c192128fae4f/server/_core/notification.ts#L72) | A condition decides whether @trpc/server#TRPCError runs |
+| 58 | `TRPC-011` | [server/\_core/notification.ts:39](https://github.com/fatihkunak/nichevo/blob/406ca1cc391860d00ef4bfd990d2c192128fae4f/server/_core/notification.ts#L39) | A condition decides whether @trpc/server#TRPCError runs |
+| 59 | `TRPC-011` | [server/\_core/notification.ts:46](https://github.com/fatihkunak/nichevo/blob/406ca1cc391860d00ef4bfd990d2c192128fae4f/server/_core/notification.ts#L46) | A condition decides whether @trpc/server#TRPCError runs |
+| 60 | `TRPC-011` | [server/\_core/notification.ts:65](https://github.com/fatihkunak/nichevo/blob/406ca1cc391860d00ef4bfd990d2c192128fae4f/server/_core/notification.ts#L65) | A condition decides whether @trpc/server#TRPCError runs |
+| 61 | `TRPC-011` | [server/\_core/notification.ts:72](https://github.com/fatihkunak/nichevo/blob/406ca1cc391860d00ef4bfd990d2c192128fae4f/server/_core/notification.ts#L72) | A condition decides whether @trpc/server#TRPCError runs |
+| 62 | `TRPC-012` | [server/\_core/notification.ts:39](https://github.com/fatihkunak/nichevo/blob/406ca1cc391860d00ef4bfd990d2c192128fae4f/server/_core/notification.ts#L39) | A condition decides whether @trpc/server#TRPCError runs |
+| 63 | `TRPC-012` | [server/\_core/notification.ts:46](https://github.com/fatihkunak/nichevo/blob/406ca1cc391860d00ef4bfd990d2c192128fae4f/server/_core/notification.ts#L46) | A condition decides whether @trpc/server#TRPCError runs |
+| 64 | `TRPC-012` | [server/\_core/notification.ts:65](https://github.com/fatihkunak/nichevo/blob/406ca1cc391860d00ef4bfd990d2c192128fae4f/server/_core/notification.ts#L65) | A condition decides whether @trpc/server#TRPCError runs |
+| 65 | `TRPC-012` | [server/\_core/notification.ts:72](https://github.com/fatihkunak/nichevo/blob/406ca1cc391860d00ef4bfd990d2c192128fae4f/server/_core/notification.ts#L72) | A condition decides whether @trpc/server#TRPCError runs |
 
 </details>
 
@@ -131,7 +116,7 @@ The following table lists the libraries in this project that have a rule pack.
 | Library | Installed | Failed | Passed | Open | Not applicable |
 |---|---|---:|---:|---:|---:|
 | `react` | 19.3.0 | 0 | 118 | 0 | 0 |
-| `pg` | 8.23.1 | 1 | 78 | 20 | 14 |
+| `pg` | 8.23.1 | 0 | 78 | 21 | 14 |
 | `zod` | 4.6.7 | 0 | 87 | 0 | 0 |
 | `fastify` | 5.12.7 | 0 | 17 | 29 | 36 |
 | `@trpc/server` | 11.17.0 | 0 | 14 | 13 | 0 |
@@ -146,7 +131,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `react-dom` | 19.3.0 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 3.4.19 | 0 | 0 | 0 | 0 |
 | `vite` | 7.3.8 | 0 | 0 | 0 | 0 |
-| **Total** | | **1** | **362** | **64** | **68** |
+| **Total** | | **0** | **362** | **65** | **68** |
 
 <details>
 <summary>Results by rule (71 rules)</summary>
@@ -192,7 +177,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`PG-002`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg-pool/index.js#L467-L483) | 0 | 2 | 1 | 0 |
 | [`PG-004`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 8 | 3 | 0 |
 | [`PG-005`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg-pool/index.js#L431-L446) | 0 | 2 | 1 | 0 |
-| [`PG-006`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 1 | 10 | 3 | 0 |
+| [`PG-006`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 10 | 4 | 0 |
 | [`PG-008`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/query.js#L152-L155) | 0 | 0 | 4 | 10 |
 | [`PG-009`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 14 | 0 | 0 |
 | [`PG-010`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/query.js#L160-L162) | 0 | 10 | 4 | 0 |
@@ -242,7 +227,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/fatihkunak/nichevo.git

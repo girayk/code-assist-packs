@@ -19,20 +19,20 @@ jose,JOSE-013,Passed,tests/functional/webhooks/enqueue.spec.ts,105,
 jose,JOSE-013,Passed,tests/functional/webhooks/webhooks.spec.ts,53,
 jsonwebtoken,JWT-001,Passed,app/Models/User.ts,129,
 jsonwebtoken,JWT-002,Open,app/Models/User.ts,129,Unresolved argument of jsonwebtoken#default.sign
-jsonwebtoken,JWT-003,Open,app/Controllers/Http/AuthController.ts,36,Unresolved argument of jsonwebtoken#default.verify
-jsonwebtoken,JWT-004,Open,app/Controllers/Http/AuthController.ts,36,Unresolved argument of jsonwebtoken#default.verify
+jsonwebtoken,JWT-003,Open,app/Controllers/Http/AuthController.ts,36,A condition decides whether jsonwebtoken#default.verify runs
+jsonwebtoken,JWT-004,Open,app/Controllers/Http/AuthController.ts,36,A condition decides whether jsonwebtoken#default.verify runs
 jsonwebtoken,JWT-006,Passed,app/Models/User.ts,129,
 jsonwebtoken,JWT-007,Passed,app/Models/User.ts,129,
 jsonwebtoken,JWT-008,Passed,app/Models/User.ts,129,
-jsonwebtoken,JWT-009,Open,app/Controllers/Http/AuthController.ts,36,Cannot verify jsonwebtoken#default.verify algorithms
-jsonwebtoken,JWT-010,Open,app/Controllers/Http/AuthController.ts,36,Cannot verify jsonwebtoken#default.verify nonce
+jsonwebtoken,JWT-009,Open,app/Controllers/Http/AuthController.ts,36,A condition decides whether jsonwebtoken#default.verify runs
+jsonwebtoken,JWT-010,Open,app/Controllers/Http/AuthController.ts,36,A condition decides whether jsonwebtoken#default.verify runs
 jsonwebtoken,JWT-011,Passed,app/Models/User.ts,129,
 jsonwebtoken,JWT-012,Passed,app/Models/User.ts,129,
-jsonwebtoken,JWT-013,Open,app/Controllers/Http/AuthController.ts,36,Cannot verify jsonwebtoken#default.verify clockTimestamp
-jsonwebtoken,JWT-014,Open,app/Controllers/Http/AuthController.ts,36,Cannot verify jsonwebtoken#default.verify allowInvalidAsymmetricKeyTypes
+jsonwebtoken,JWT-013,Open,app/Controllers/Http/AuthController.ts,36,A condition decides whether jsonwebtoken#default.verify runs
+jsonwebtoken,JWT-014,Open,app/Controllers/Http/AuthController.ts,36,A condition decides whether jsonwebtoken#default.verify runs
 jsonwebtoken,JWT-015,Passed,app/Models/User.ts,129,
-jsonwebtoken,JWT-016,Open,app/Controllers/Http/AuthController.ts,36,Cannot verify jsonwebtoken#default.verify algorithms
-jsonwebtoken,JWT-017,Open,app/Controllers/Http/AuthController.ts,36,"Cannot verify jsonwebtoken#default.verify ignoreExpiration, ignoreNotBefore"
+jsonwebtoken,JWT-016,Open,app/Controllers/Http/AuthController.ts,36,A condition decides whether jsonwebtoken#default.verify runs
+jsonwebtoken,JWT-017,Open,app/Controllers/Http/AuthController.ts,36,A condition decides whether jsonwebtoken#default.verify runs
 react,REACT-001,Passed,tests/unit/client/fundingPreview.spec.js,110,
 react,REACT-001,Passed,tests/unit/client/fundingPreview.spec.js,334,
 react,REACT-001,Passed,tests/unit/client/fundingPreview.spec.js,336,
@@ -144,10 +144,10 @@ react,REACT-018,Passed,client-src/Transactions/TrxDialog.tsx,25,
 react,REACT-018,Passed,client-src/Transactions/TrxDialog.tsx,80,
 react,REACT-018,Passed,client-src/UserAccount.tsx,71,
 react,REACT-018,Passed,client-src/Users/UsersView.tsx,12,
-react-dom,REACT-DOM-001,Open,client-src/App.tsx,141,Unresolved argument of react-dom/client#createRoot
+react-dom,REACT-DOM-001,Open,client-src/App.tsx,141,A condition decides whether react-dom/client#createRoot runs
 react-dom,REACT-DOM-003,Open,client-src/App.tsx,122,Unresolved argument of react-dom#createPortal
-react-dom,REACT-DOM-003,Open,client-src/CategoryInput/CategoryInput.tsx,412,Unresolved argument of react-dom#default.createPortal
-react-dom,REACT-DOM-003,Open,client-src/TabView/TabViewMenu.tsx,78,Unresolved argument of react-dom#createPortal
+react-dom,REACT-DOM-003,Open,client-src/CategoryInput/CategoryInput.tsx,412,A condition decides whether react-dom#default.createPortal runs
+react-dom,REACT-DOM-003,Open,client-src/TabView/TabViewMenu.tsx,78,A condition decides whether react-dom#createPortal runs
 vite,VITE-004,Passed,vite.config.ts,8,
 vite,VITE-007,Open,vite.config.ts,8,Unresolved argument of vite#loadEnv
 @vitejs/plugin-react,VITE-REACT-002,Passed,vite.config.ts,24,

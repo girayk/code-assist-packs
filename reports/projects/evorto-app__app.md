@@ -1,26 +1,26 @@
 # evorto-app/app
 
-The scan reported 21 warnings. Nobody has reviewed the warnings yet.
+The scan reported 2 warnings. The review confirmed all of them.
 
 | | |
 |---|---|
 | Project | [evorto-app/app](https://github.com/evorto-app/app) |
 | Commit | [`dd4b8a4`](https://github.com/evorto-app/app/tree/dd4b8a411d4400ce3d528b4f50246261d73edb2c) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 5,849 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 6,678 checks. A check is one rule applied to one place in the code.
+Code Assist made 6,615 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 21 | Code Assist found that the code breaks the rule |
-| Passed | 1,352 | The code follows the rule |
-| Open | 1,248 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 4,057 | The rule does not concern this place or the installed version |
-| **Total** | **6,678** | |
+| Failed | 2 | Code Assist found that the code breaks the rule |
+| Passed | 1,354 | The code follows the rule |
+| Open | 1,265 | The source does not show enough to decide, so nothing is reported |
+| Not applicable | 3,994 | The rule does not concern this place or the installed version |
+| **Total** | **6,615** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
@@ -28,44 +28,14 @@ Every check is listed in [evorto-app__app.csv.gz](evorto-app__app.csv.gz). Some 
 
 ## Findings
 
-### 1. Warning: `PG-006`, 12 places
-
-| | |
-|---|---|
-| Rule | `PG-006` ([source](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698)) |
-| Severity | Warning |
-| Library | `pg` 8.16.3, 8.23.1 |
-| Review | Not reviewed |
-
-**Problem.** Query text is sent verbatim, so interpolating runtime values into it bypasses parameter binding.
-
-**Fix.** Use parameters instead: client.query('SELECT * FROM t WHERE id = $1', [id]) or a { text, values } config object.
-
-**Locations.** Withheld, because this kind of warning can point to a security weakness. It does not prove one.
-
-### 2. Warning: `MYSQL2-004`, 7 places
-
-| | |
-|---|---|
-| Rule | `MYSQL2-004` ([source](https://github.com/sidorares/node-mysql2/blob/be78792dd66536256d6eaf40c95cea1a6845d4ff/lib/promise/connection.js#L31)) |
-| Severity | Warning |
-| Library | `mysql2` 3.14.1 |
-| Review | Not reviewed |
-
-**Problem.** mysql2/promise query() and execute() send the SQL text verbatim, so interpolating runtime values bypasses placeholder binding.
-
-**Fix.** Bind values with placeholders: await conn.execute('SELECT * FROM t WHERE id = ?', [id]), or escape identifiers with escapeId().
-
-**Locations.** Withheld, because this kind of warning can point to a security weakness. It does not prove one.
-
-### 3. Warning: `PG-015`, 2 places
+### 1. Warning: `PG-015`, 2 places
 
 | | |
 |---|---|
 | Rule | `PG-015` ([source](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L232-L247)) |
 | Severity | Warning |
 | Library | `pg` 8.16.3 |
-| Review | Not reviewed |
+| Review | Confirmed by reading the code |
 
 **Problem.** client.connect() returns a promise when no callback is passed; a bare statement leaves connection failures as unhandled rejections.
 
@@ -85,11 +55,11 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 1,242 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| A module or registration cannot be read | 6 | It is added in a way that the source does not show completely. |
-| **Total** | **1,248** | |
+| A value cannot be read with certainty | 1,226 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 39 | It is added in a way that the source does not show completely. |
+| **Total** | **1,265** | |
 
-To see all 1,248 open checks, filter [evorto-app__app.csv.gz](evorto-app__app.csv.gz) by the outcome `Open`.
+To see all 1,265 open checks, filter [evorto-app__app.csv.gz](evorto-app__app.csv.gz) by the outcome `Open`.
 
 ## Results by library
 
@@ -98,12 +68,12 @@ The following table lists the libraries in this project that have a rule pack.
 | Library | Installed | Failed | Passed | Open | Not applicable |
 |---|---|---:|---:|---:|---:|
 | `zod` | 3.25.1, 3.25.76, 4.3.4, 4.6.7 | 0 | 43 | 0 | 2,761 |
-| `pg` | 8.16.3, 8.22.0, 8.23.1 | 14 | 480 | 467 | 351 |
+| `pg` | 8.16.3, 8.22.0, 8.23.1 | 2 | 480 | 479 | 351 |
 | `valibot` | 1.0.0-beta.7, 1.5.0 | 0 | 228 | 673 | 0 |
-| `drizzle-orm` | 1.0.0-rc.6 | 0 | 0 | 0 | 615 |
+| `drizzle-orm` | 1.0.0-rc.6 | 0 | 0 | 0 | 552 |
 | `vitest` | 2.1.9, 5.0.0, 5.1.0, 5.1.2 | 0 | 289 | 3 | 1 |
 | `stripe` | 22.6.2 | 0 | 0 | 0 | 225 |
-| `mysql2` | 3.14.1, 3.24.6 | 7 | 105 | 78 | 9 |
+| `mysql2` | 3.14.1, 3.24.6 | 0 | 107 | 83 | 9 |
 | `@testing-library/react` | 16.3.3 | 0 | 77 | 0 | 24 |
 | `kysely` | 0.29.8 | 0 | 12 | 5 | 54 |
 | `react` | 18.3.1, 19.3.1 | 0 | 55 | 5 | 11 |
@@ -117,10 +87,10 @@ The following table lists the libraries in this project that have a rule pack.
 | `playwright` | 1.65.1 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 4.3.5 | 0 | 0 | 0 | 0 |
 | `vite` | 8.3.8 | 0 | 0 | 0 | 0 |
-| **Total** | | **21** | **1,352** | **1,248** | **4,057** |
+| **Total** | | **2** | **1,354** | **1,265** | **3,994** |
 
 <details>
-<summary>Results by rule (122 rules)</summary>
+<summary>Results by rule (121 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
@@ -132,7 +102,6 @@ The following table lists the libraries in this project that have a rule pack.
 | [`DRIZZLE-010`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/node-postgres/driver.ts#L91-L140) | 0 | 0 | 0 | 52 |
 | [`DRIZZLE-012`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/query-promise.ts#L27-L34) | 0 | 0 | 0 | 333 |
 | [`DRIZZLE-018`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/insert.ts#L84-L90) | 0 | 0 | 0 | 57 |
-| [`DRIZZLE-019`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/dialect.ts#L140-L149) | 0 | 0 | 0 | 63 |
 | [`DRIZZLE-020`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/insert.ts#L369-L389) | 0 | 0 | 0 | 1 |
 | [`DRIZZLE-025`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/query.ts#L65-L67) | 0 | 0 | 0 | 12 |
 | [`HONO-001`](https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/package.json#L373-L375) | 0 | 0 | 0 | 2 |
@@ -152,7 +121,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`MYSQL2-001`](https://github.com/sidorares/node-mysql2/blob/be78792dd66536256d6eaf40c95cea1a6845d4ff/package.json#L56-L58) | 0 | 2 | 0 | 0 |
 | [`MYSQL2-002`](https://github.com/sidorares/node-mysql2/blob/be78792dd66536256d6eaf40c95cea1a6845d4ff/lib/connection_config.js#L204-L212) | 0 | 45 | 11 | 0 |
 | [`MYSQL2-003`](https://github.com/sidorares/node-mysql2/blob/be78792dd66536256d6eaf40c95cea1a6845d4ff/lib/connection_config.js#L239-L242) | 0 | 3 | 53 | 0 |
-| [`MYSQL2-004`](https://github.com/sidorares/node-mysql2/blob/be78792dd66536256d6eaf40c95cea1a6845d4ff/lib/promise/connection.js#L31) | 7 | 8 | 14 | 0 |
+| [`MYSQL2-004`](https://github.com/sidorares/node-mysql2/blob/be78792dd66536256d6eaf40c95cea1a6845d4ff/lib/promise/connection.js#L31) | 0 | 10 | 19 | 0 |
 | [`MYSQL2-005`](https://github.com/sidorares/node-mysql2/blob/be78792dd66536256d6eaf40c95cea1a6845d4ff/lib/base/connection.js#L940) | 0 | 1 | 0 | 0 |
 | [`MYSQL2-006`](https://github.com/sidorares/node-mysql2/blob/be78792dd66536256d6eaf40c95cea1a6845d4ff/lib/promise/connection.js#L31) | 0 | 46 | 0 | 9 |
 | [`NODEMAILER-002`](https://github.com/nodemailer/nodemailer/blob/3b58ca545ef6fbeb01d049aaa6f6ccac52c56179/src/nodemailer.ts#L104-L111) | 0 | 1 | 0 | 0 |
@@ -167,7 +136,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`PG-003`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/package.json#L72-L74) | 0 | 4 | 0 | 0 |
 | [`PG-004`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 26 | 34 | 0 |
 | [`PG-005`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg-pool/index.js#L431-L446) | 0 | 24 | 40 | 0 |
-| [`PG-006`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 12 | 40 | 72 | 0 |
+| [`PG-006`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 40 | 84 | 0 |
 | [`PG-008`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/query.js#L152-L155) | 0 | 0 | 83 | 41 |
 | [`PG-009`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 81 | 0 | 43 |
 | [`PG-010`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/query.js#L160-L162) | 0 | 40 | 84 | 0 |
@@ -265,7 +234,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/evorto-app/app.git

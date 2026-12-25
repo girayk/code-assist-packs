@@ -6,8 +6,8 @@ The scan reported no problems. 26 of the 107 checks stayed open.
 |---|---|
 | Project | [broodlab/pizzaboy](https://github.com/broodlab/pizzaboy), "An order processing tool for pizza parties." |
 | Commit | [`10735ad`](https://github.com/broodlab/pizzaboy/tree/10735ad503220731ddc95588866e13fa3bd16f5d) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 236 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 26 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 23 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 3 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | **Total** | **26** | |
 
 <details>
@@ -40,32 +41,32 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `REACT-ROUTER-008` | [application/features/dough-recipes/create/index.tsx:50](https://github.com/broodlab/pizzaboy/blob/10735ad503220731ddc95588866e13fa3bd16f5d/application/features/dough-recipes/create/index.tsx#L50) | Unresolved argument of react-router#redirect |
-| 2 | `REACT-ROUTER-008` | [application/features/dough-recipes/delete/index.tsx:22](https://github.com/broodlab/pizzaboy/blob/10735ad503220731ddc95588866e13fa3bd16f5d/application/features/dough-recipes/delete/index.tsx#L22) | Unresolved argument of react-router#redirect |
-| 3 | `REACT-ROUTER-008` | [application/features/dough-recipes/edit/index.tsx:24](https://github.com/broodlab/pizzaboy/blob/10735ad503220731ddc95588866e13fa3bd16f5d/application/features/dough-recipes/edit/index.tsx#L24) | Unresolved argument of react-router#redirect |
-| 4 | `REACT-ROUTER-008` | [application/features/dough-recipes/edit/index.tsx:64](https://github.com/broodlab/pizzaboy/blob/10735ad503220731ddc95588866e13fa3bd16f5d/application/features/dough-recipes/edit/index.tsx#L64) | Unresolved argument of react-router#redirect |
+| 1 | `REACT-ROUTER-008` | [application/features/dough-recipes/create/index.tsx:50](https://github.com/broodlab/pizzaboy/blob/10735ad503220731ddc95588866e13fa3bd16f5d/application/features/dough-recipes/create/index.tsx#L50) | A condition decides whether react-router#redirect runs |
+| 2 | `REACT-ROUTER-008` | [application/features/dough-recipes/delete/index.tsx:22](https://github.com/broodlab/pizzaboy/blob/10735ad503220731ddc95588866e13fa3bd16f5d/application/features/dough-recipes/delete/index.tsx#L22) | A condition decides whether react-router#redirect runs |
+| 3 | `REACT-ROUTER-008` | [application/features/dough-recipes/edit/index.tsx:24](https://github.com/broodlab/pizzaboy/blob/10735ad503220731ddc95588866e13fa3bd16f5d/application/features/dough-recipes/edit/index.tsx#L24) | A condition decides whether react-router#redirect runs |
+| 4 | `REACT-ROUTER-008` | [application/features/dough-recipes/edit/index.tsx:64](https://github.com/broodlab/pizzaboy/blob/10735ad503220731ddc95588866e13fa3bd16f5d/application/features/dough-recipes/edit/index.tsx#L64) | A condition decides whether react-router#redirect runs |
 | 5 | `REACT-ROUTER-008` | [application/features/dough-recipes/view-all/filter/index.tsx:40](https://github.com/broodlab/pizzaboy/blob/10735ad503220731ddc95588866e13fa3bd16f5d/application/features/dough-recipes/view-all/filter/index.tsx#L40) | Unresolved argument of react-router#redirect |
-| 6 | `REACT-ROUTER-008` | [application/features/dough-recipes/view-all/index.tsx:65](https://github.com/broodlab/pizzaboy/blob/10735ad503220731ddc95588866e13fa3bd16f5d/application/features/dough-recipes/view-all/index.tsx#L65) | Unresolved argument of react-router#redirect |
-| 7 | `REACT-ROUTER-008` | [application/features/ingredients/create/index.tsx:55](https://github.com/broodlab/pizzaboy/blob/10735ad503220731ddc95588866e13fa3bd16f5d/application/features/ingredients/create/index.tsx#L55) | Unresolved argument of react-router#redirect |
-| 8 | `REACT-ROUTER-008` | [application/features/ingredients/delete/index.tsx:22](https://github.com/broodlab/pizzaboy/blob/10735ad503220731ddc95588866e13fa3bd16f5d/application/features/ingredients/delete/index.tsx#L22) | Unresolved argument of react-router#redirect |
-| 9 | `REACT-ROUTER-008` | [application/features/ingredients/edit/index.tsx:27](https://github.com/broodlab/pizzaboy/blob/10735ad503220731ddc95588866e13fa3bd16f5d/application/features/ingredients/edit/index.tsx#L27) | Unresolved argument of react-router#redirect |
-| 10 | `REACT-ROUTER-008` | [application/features/ingredients/edit/index.tsx:77](https://github.com/broodlab/pizzaboy/blob/10735ad503220731ddc95588866e13fa3bd16f5d/application/features/ingredients/edit/index.tsx#L77) | Unresolved argument of react-router#redirect |
+| 6 | `REACT-ROUTER-008` | [application/features/dough-recipes/view-all/index.tsx:65](https://github.com/broodlab/pizzaboy/blob/10735ad503220731ddc95588866e13fa3bd16f5d/application/features/dough-recipes/view-all/index.tsx#L65) | A condition decides whether react-router#redirect runs |
+| 7 | `REACT-ROUTER-008` | [application/features/ingredients/create/index.tsx:55](https://github.com/broodlab/pizzaboy/blob/10735ad503220731ddc95588866e13fa3bd16f5d/application/features/ingredients/create/index.tsx#L55) | A condition decides whether react-router#redirect runs |
+| 8 | `REACT-ROUTER-008` | [application/features/ingredients/delete/index.tsx:22](https://github.com/broodlab/pizzaboy/blob/10735ad503220731ddc95588866e13fa3bd16f5d/application/features/ingredients/delete/index.tsx#L22) | A condition decides whether react-router#redirect runs |
+| 9 | `REACT-ROUTER-008` | [application/features/ingredients/edit/index.tsx:27](https://github.com/broodlab/pizzaboy/blob/10735ad503220731ddc95588866e13fa3bd16f5d/application/features/ingredients/edit/index.tsx#L27) | A condition decides whether react-router#redirect runs |
+| 10 | `REACT-ROUTER-008` | [application/features/ingredients/edit/index.tsx:77](https://github.com/broodlab/pizzaboy/blob/10735ad503220731ddc95588866e13fa3bd16f5d/application/features/ingredients/edit/index.tsx#L77) | A condition decides whether react-router#redirect runs |
 | 11 | `REACT-ROUTER-008` | [application/features/ingredients/view-all/filter/index.tsx:51](https://github.com/broodlab/pizzaboy/blob/10735ad503220731ddc95588866e13fa3bd16f5d/application/features/ingredients/view-all/filter/index.tsx#L51) | Unresolved argument of react-router#redirect |
-| 12 | `REACT-ROUTER-008` | [application/features/ingredients/view-all/index.tsx:67](https://github.com/broodlab/pizzaboy/blob/10735ad503220731ddc95588866e13fa3bd16f5d/application/features/ingredients/view-all/index.tsx#L67) | Unresolved argument of react-router#redirect |
-| 13 | `REACT-ROUTER-008` | [application/features/pizza-recipes/create/index.tsx:50](https://github.com/broodlab/pizzaboy/blob/10735ad503220731ddc95588866e13fa3bd16f5d/application/features/pizza-recipes/create/index.tsx#L50) | Unresolved argument of react-router#redirect |
-| 14 | `REACT-ROUTER-008` | [application/features/pizza-recipes/delete/index.tsx:22](https://github.com/broodlab/pizzaboy/blob/10735ad503220731ddc95588866e13fa3bd16f5d/application/features/pizza-recipes/delete/index.tsx#L22) | Unresolved argument of react-router#redirect |
-| 15 | `REACT-ROUTER-008` | [application/features/pizza-recipes/edit/index.tsx:24](https://github.com/broodlab/pizzaboy/blob/10735ad503220731ddc95588866e13fa3bd16f5d/application/features/pizza-recipes/edit/index.tsx#L24) | Unresolved argument of react-router#redirect |
-| 16 | `REACT-ROUTER-008` | [application/features/pizza-recipes/edit/index.tsx:64](https://github.com/broodlab/pizzaboy/blob/10735ad503220731ddc95588866e13fa3bd16f5d/application/features/pizza-recipes/edit/index.tsx#L64) | Unresolved argument of react-router#redirect |
+| 12 | `REACT-ROUTER-008` | [application/features/ingredients/view-all/index.tsx:67](https://github.com/broodlab/pizzaboy/blob/10735ad503220731ddc95588866e13fa3bd16f5d/application/features/ingredients/view-all/index.tsx#L67) | A condition decides whether react-router#redirect runs |
+| 13 | `REACT-ROUTER-008` | [application/features/pizza-recipes/create/index.tsx:50](https://github.com/broodlab/pizzaboy/blob/10735ad503220731ddc95588866e13fa3bd16f5d/application/features/pizza-recipes/create/index.tsx#L50) | A condition decides whether react-router#redirect runs |
+| 14 | `REACT-ROUTER-008` | [application/features/pizza-recipes/delete/index.tsx:22](https://github.com/broodlab/pizzaboy/blob/10735ad503220731ddc95588866e13fa3bd16f5d/application/features/pizza-recipes/delete/index.tsx#L22) | A condition decides whether react-router#redirect runs |
+| 15 | `REACT-ROUTER-008` | [application/features/pizza-recipes/edit/index.tsx:24](https://github.com/broodlab/pizzaboy/blob/10735ad503220731ddc95588866e13fa3bd16f5d/application/features/pizza-recipes/edit/index.tsx#L24) | A condition decides whether react-router#redirect runs |
+| 16 | `REACT-ROUTER-008` | [application/features/pizza-recipes/edit/index.tsx:64](https://github.com/broodlab/pizzaboy/blob/10735ad503220731ddc95588866e13fa3bd16f5d/application/features/pizza-recipes/edit/index.tsx#L64) | A condition decides whether react-router#redirect runs |
 | 17 | `REACT-ROUTER-008` | [application/features/pizza-recipes/view-all/filter/index.tsx:40](https://github.com/broodlab/pizzaboy/blob/10735ad503220731ddc95588866e13fa3bd16f5d/application/features/pizza-recipes/view-all/filter/index.tsx#L40) | Unresolved argument of react-router#redirect |
-| 18 | `REACT-ROUTER-008` | [application/features/pizza-recipes/view-all/index.tsx:65](https://github.com/broodlab/pizzaboy/blob/10735ad503220731ddc95588866e13fa3bd16f5d/application/features/pizza-recipes/view-all/index.tsx#L65) | Unresolved argument of react-router#redirect |
-| 19 | `REACT-ROUTER-008` | [application/features/sizes/view-all/index.tsx:35](https://github.com/broodlab/pizzaboy/blob/10735ad503220731ddc95588866e13fa3bd16f5d/application/features/sizes/view-all/index.tsx#L35) | Unresolved argument of react-router#redirect |
-| 20 | `REACT-ROUTER-009` | [application/features/dough-recipes/delete/index.tsx:48](https://github.com/broodlab/pizzaboy/blob/10735ad503220731ddc95588866e13fa3bd16f5d/application/features/dough-recipes/delete/index.tsx#L48) | Unresolved argument of react-router#data |
-| 21 | `REACT-ROUTER-009` | [application/features/dough-recipes/edit/index.tsx:97](https://github.com/broodlab/pizzaboy/blob/10735ad503220731ddc95588866e13fa3bd16f5d/application/features/dough-recipes/edit/index.tsx#L97) | Unresolved argument of react-router#data |
-| 22 | `REACT-ROUTER-009` | [application/features/ingredients/delete/index.tsx:48](https://github.com/broodlab/pizzaboy/blob/10735ad503220731ddc95588866e13fa3bd16f5d/application/features/ingredients/delete/index.tsx#L48) | Unresolved argument of react-router#data |
-| 23 | `REACT-ROUTER-009` | [application/features/ingredients/edit/index.tsx:90](https://github.com/broodlab/pizzaboy/blob/10735ad503220731ddc95588866e13fa3bd16f5d/application/features/ingredients/edit/index.tsx#L90) | Unresolved argument of react-router#data |
-| 24 | `REACT-ROUTER-009` | [application/features/ingredients/view-all/index.tsx:97](https://github.com/broodlab/pizzaboy/blob/10735ad503220731ddc95588866e13fa3bd16f5d/application/features/ingredients/view-all/index.tsx#L97) | Unresolved argument of react-router#data |
-| 25 | `REACT-ROUTER-009` | [application/features/pizza-recipes/delete/index.tsx:48](https://github.com/broodlab/pizzaboy/blob/10735ad503220731ddc95588866e13fa3bd16f5d/application/features/pizza-recipes/delete/index.tsx#L48) | Unresolved argument of react-router#data |
-| 26 | `REACT-ROUTER-009` | [application/features/pizza-recipes/edit/index.tsx:97](https://github.com/broodlab/pizzaboy/blob/10735ad503220731ddc95588866e13fa3bd16f5d/application/features/pizza-recipes/edit/index.tsx#L97) | Unresolved argument of react-router#data |
+| 18 | `REACT-ROUTER-008` | [application/features/pizza-recipes/view-all/index.tsx:65](https://github.com/broodlab/pizzaboy/blob/10735ad503220731ddc95588866e13fa3bd16f5d/application/features/pizza-recipes/view-all/index.tsx#L65) | A condition decides whether react-router#redirect runs |
+| 19 | `REACT-ROUTER-008` | [application/features/sizes/view-all/index.tsx:35](https://github.com/broodlab/pizzaboy/blob/10735ad503220731ddc95588866e13fa3bd16f5d/application/features/sizes/view-all/index.tsx#L35) | A condition decides whether react-router#redirect runs |
+| 20 | `REACT-ROUTER-009` | [application/features/dough-recipes/delete/index.tsx:48](https://github.com/broodlab/pizzaboy/blob/10735ad503220731ddc95588866e13fa3bd16f5d/application/features/dough-recipes/delete/index.tsx#L48) | A condition decides whether react-router#data runs |
+| 21 | `REACT-ROUTER-009` | [application/features/dough-recipes/edit/index.tsx:97](https://github.com/broodlab/pizzaboy/blob/10735ad503220731ddc95588866e13fa3bd16f5d/application/features/dough-recipes/edit/index.tsx#L97) | A condition decides whether react-router#data runs |
+| 22 | `REACT-ROUTER-009` | [application/features/ingredients/delete/index.tsx:48](https://github.com/broodlab/pizzaboy/blob/10735ad503220731ddc95588866e13fa3bd16f5d/application/features/ingredients/delete/index.tsx#L48) | A condition decides whether react-router#data runs |
+| 23 | `REACT-ROUTER-009` | [application/features/ingredients/edit/index.tsx:90](https://github.com/broodlab/pizzaboy/blob/10735ad503220731ddc95588866e13fa3bd16f5d/application/features/ingredients/edit/index.tsx#L90) | A condition decides whether react-router#data runs |
+| 24 | `REACT-ROUTER-009` | [application/features/ingredients/view-all/index.tsx:97](https://github.com/broodlab/pizzaboy/blob/10735ad503220731ddc95588866e13fa3bd16f5d/application/features/ingredients/view-all/index.tsx#L97) | A condition decides whether react-router#data runs |
+| 25 | `REACT-ROUTER-009` | [application/features/pizza-recipes/delete/index.tsx:48](https://github.com/broodlab/pizzaboy/blob/10735ad503220731ddc95588866e13fa3bd16f5d/application/features/pizza-recipes/delete/index.tsx#L48) | A condition decides whether react-router#data runs |
+| 26 | `REACT-ROUTER-009` | [application/features/pizza-recipes/edit/index.tsx:97](https://github.com/broodlab/pizzaboy/blob/10735ad503220731ddc95588866e13fa3bd16f5d/application/features/pizza-recipes/edit/index.tsx#L97) | A condition decides whether react-router#data runs |
 
 </details>
 
@@ -126,7 +127,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/broodlab/pizzaboy.git

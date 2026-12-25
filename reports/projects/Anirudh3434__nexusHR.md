@@ -1,13 +1,13 @@
 # Anirudh3434/nexusHR
 
-The scan reported 8 warnings. Nobody has reviewed the warnings yet.
+The scan reported 8 warnings. The review confirmed all of them.
 
 | | |
 |---|---|
 | Project | [Anirudh3434/nexusHR](https://github.com/Anirudh3434/nexusHR) |
 | Commit | [`dc29242`](https://github.com/Anirudh3434/nexusHR/tree/dc2924217534436917ec0d9da699c7e5f4fdd7de) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 518 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -35,7 +35,7 @@ Every check is listed in [Anirudh3434__nexusHR.csv.gz](Anirudh3434__nexusHR.csv.
 | Rule | `MONGOOSE-009` ([source](https://github.com/Automattic/mongoose/blob/afe43c422f9fd707ebeb02faf25b989c9d7ef02f/docs/migrating_to_9.md#L95-L114)) |
 | Severity | Warning |
 | Library | `mongoose` 9.4.1 |
-| Review | Not reviewed |
+| Review | Confirmed by reading the code |
 
 **Problem.** The `new` and `returnOriginal` options of findOneAndUpdate(), findByIdAndUpdate() and findOneAndReplace() are deprecated since Mongoose 9.2.0 and print a runtime deprecation warning.
 
@@ -63,7 +63,8 @@ The following table groups the open checks by the reason that Code Assist record
 |---|---:|---|
 | An export or result cannot be read | 287 | Another function builds it. |
 | The call cannot be followed | 287 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
-| A value cannot be read with certainty | 96 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 64 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 32 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | The code may not run | 10 | It depends on a condition that the source does not settle. |
 | The rendered output cannot be read | 5 | It comes from other components or from a condition. |
 | **Total** | **685** | |
@@ -192,7 +193,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Anirudh3434/nexusHR.git

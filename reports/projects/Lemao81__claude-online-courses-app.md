@@ -1,26 +1,26 @@
 # Lemao81/claude-online-courses-app
 
-The scan reported no problems. 43 of the 257 checks stayed open.
+The scan reported no problems. 43 of the 253 checks stayed open.
 
 | | |
 |---|---|
 | Project | [Lemao81/claude-online-courses-app](https://github.com/Lemao81/claude-online-courses-app) |
 | Commit | [`ab0dd04`](https://github.com/Lemao81/claude-online-courses-app/tree/ab0dd04b1536278e988133c1a9e7fa3a5c984574) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 178 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 257 checks. A check is one rule applied to one place in the code.
+Code Assist made 253 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
-| Passed | 212 | The code follows the rule |
+| Passed | 207 | The code follows the rule |
 | Open | 43 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 2 | The rule does not concern this place or the installed version |
-| **Total** | **257** | |
+| Not applicable | 3 | The rule does not concern this place or the installed version |
+| **Total** | **253** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 43 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 23 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 20 | It is added in a way that the source does not show completely. |
 | **Total** | **43** | |
 
 <details>
@@ -58,31 +59,31 @@ The following table groups the open checks by the reason that Code Assist record
 | 16 | `AWS-S3-005` | [src/server/storage/operations.ts:114](https://github.com/Lemao81/claude-online-courses-app/blob/ab0dd04b1536278e988133c1a9e7fa3a5c984574/src/server/storage/operations.ts#L114) | Cannot verify @aws-sdk/client-s3#PutObjectCommand Key |
 | 17 | `DRIZZLE-005` | [tests/e2e/fixtures.ts:31](https://github.com/Lemao81/claude-online-courses-app/blob/ab0dd04b1536278e988133c1a9e7fa3a5c984574/tests/e2e/fixtures.ts#L31) | Unresolved argument of drizzle-orm#sql.join |
 | 18 | `DRIZZLE-009` | [src/server/db/seed/seed.ts:90](https://github.com/Lemao81/claude-online-courses-app/blob/ab0dd04b1536278e988133c1a9e7fa3a5c984574/src/server/db/seed/seed.ts#L90) | Cannot verify drizzle-orm/node-postgres#drizzle target, set |
-| 19 | `DRIZZLE-018` | [src/server/db/seed/seed.ts:83](https://github.com/Lemao81/claude-online-courses-app/blob/ab0dd04b1536278e988133c1a9e7fa3a5c984574/src/server/db/seed/seed.ts#L83) | Unresolved argument of drizzle-orm/node-postgres#drizzle |
+| 19 | `DRIZZLE-018` | [src/server/db/seed/seed.ts:83](https://github.com/Lemao81/claude-online-courses-app/blob/ab0dd04b1536278e988133c1a9e7fa3a5c984574/src/server/db/seed/seed.ts#L83) | A condition decides whether drizzle-orm/node-postgres#drizzle runs |
 | 20 | `DRIZZLE-018` | [src/server/db/seed/seed.ts:90](https://github.com/Lemao81/claude-online-courses-app/blob/ab0dd04b1536278e988133c1a9e7fa3a5c984574/src/server/db/seed/seed.ts#L90) | Unresolved argument of drizzle-orm/node-postgres#drizzle |
 | 21 | `DRIZZLE-018` | [src/server/functions/courses-functions.ts:35](https://github.com/Lemao81/claude-online-courses-app/blob/ab0dd04b1536278e988133c1a9e7fa3a5c984574/src/server/functions/courses-functions.ts#L35) | Unresolved argument of drizzle-orm/node-postgres#drizzle |
 | 22 | `DRIZZLE-020` | [src/server/db/seed/seed.ts:90](https://github.com/Lemao81/claude-online-courses-app/blob/ab0dd04b1536278e988133c1a9e7fa3a5c984574/src/server/db/seed/seed.ts#L90) | Cannot verify drizzle-orm/node-postgres#drizzle set |
 | 23 | `REACT-022` | [src/hooks/use-escape-key.ts:6](https://github.com/Lemao81/claude-online-courses-app/blob/ab0dd04b1536278e988133c1a9e7fa3a5c984574/src/hooks/use-escape-key.ts#L6) | Unresolved argument of react#useEffectEvent |
 | 24 | `TQ-ROUTER-004` | [src/router.tsx:12](https://github.com/Lemao81/claude-online-courses-app/blob/ab0dd04b1536278e988133c1a9e7fa3a5c984574/src/router.tsx#L12) | Cannot verify @tanstack/react-router#createRouter routeTree |
-| 25 | `TQ-ROUTER-008` | [src/server/functions/courses-functions.ts:95](https://github.com/Lemao81/claude-online-courses-app/blob/ab0dd04b1536278e988133c1a9e7fa3a5c984574/src/server/functions/courses-functions.ts#L95) | Unresolved argument of @tanstack/react-router#redirect |
-| 26 | `TQ-ROUTER-008` | [src/server/functions/courses-functions.ts:209](https://github.com/Lemao81/claude-online-courses-app/blob/ab0dd04b1536278e988133c1a9e7fa3a5c984574/src/server/functions/courses-functions.ts#L209) | Unresolved argument of @tanstack/react-router#redirect |
-| 27 | `TQ-ROUTER-008` | [src/server/functions/courses-functions.ts:243](https://github.com/Lemao81/claude-online-courses-app/blob/ab0dd04b1536278e988133c1a9e7fa3a5c984574/src/server/functions/courses-functions.ts#L243) | Unresolved argument of @tanstack/react-router#redirect |
-| 28 | `TQ-ROUTER-009` | [src/server/functions/chapters-functions.ts:38](https://github.com/Lemao81/claude-online-courses-app/blob/ab0dd04b1536278e988133c1a9e7fa3a5c984574/src/server/functions/chapters-functions.ts#L38) | Unresolved argument of @tanstack/react-router#notFound |
-| 29 | `TQ-ROUTER-009` | [src/server/functions/chapters-functions.ts:86](https://github.com/Lemao81/claude-online-courses-app/blob/ab0dd04b1536278e988133c1a9e7fa3a5c984574/src/server/functions/chapters-functions.ts#L86) | Unresolved argument of @tanstack/react-router#notFound |
-| 30 | `TQ-ROUTER-009` | [src/server/functions/chapters-functions.ts:122](https://github.com/Lemao81/claude-online-courses-app/blob/ab0dd04b1536278e988133c1a9e7fa3a5c984574/src/server/functions/chapters-functions.ts#L122) | Unresolved argument of @tanstack/react-router#notFound |
-| 31 | `TQ-ROUTER-009` | [src/server/functions/chapters-functions.ts:150](https://github.com/Lemao81/claude-online-courses-app/blob/ab0dd04b1536278e988133c1a9e7fa3a5c984574/src/server/functions/chapters-functions.ts#L150) | Unresolved argument of @tanstack/react-router#notFound |
-| 32 | `TQ-ROUTER-009` | [src/server/functions/courses-functions.ts:91](https://github.com/Lemao81/claude-online-courses-app/blob/ab0dd04b1536278e988133c1a9e7fa3a5c984574/src/server/functions/courses-functions.ts#L91) | Unresolved argument of @tanstack/react-router#notFound |
-| 33 | `TQ-ROUTER-009` | [src/server/functions/courses-functions.ts:167](https://github.com/Lemao81/claude-online-courses-app/blob/ab0dd04b1536278e988133c1a9e7fa3a5c984574/src/server/functions/courses-functions.ts#L167) | Unresolved argument of @tanstack/react-router#notFound |
-| 34 | `TQ-ROUTER-009` | [src/server/functions/courses-functions.ts:205](https://github.com/Lemao81/claude-online-courses-app/blob/ab0dd04b1536278e988133c1a9e7fa3a5c984574/src/server/functions/courses-functions.ts#L205) | Unresolved argument of @tanstack/react-router#notFound |
-| 35 | `TQ-ROUTER-009` | [src/server/functions/courses-functions.ts:239](https://github.com/Lemao81/claude-online-courses-app/blob/ab0dd04b1536278e988133c1a9e7fa3a5c984574/src/server/functions/courses-functions.ts#L239) | Unresolved argument of @tanstack/react-router#notFound |
-| 36 | `TQ-ROUTER-009` | [src/server/functions/lessons-functions.ts:41](https://github.com/Lemao81/claude-online-courses-app/blob/ab0dd04b1536278e988133c1a9e7fa3a5c984574/src/server/functions/lessons-functions.ts#L41) | Unresolved argument of @tanstack/react-router#notFound |
-| 37 | `TQ-ROUTER-009` | [src/server/functions/lessons-functions.ts:55](https://github.com/Lemao81/claude-online-courses-app/blob/ab0dd04b1536278e988133c1a9e7fa3a5c984574/src/server/functions/lessons-functions.ts#L55) | Unresolved argument of @tanstack/react-router#notFound |
-| 38 | `TQ-ROUTER-009` | [src/server/functions/lessons-functions.ts:105](https://github.com/Lemao81/claude-online-courses-app/blob/ab0dd04b1536278e988133c1a9e7fa3a5c984574/src/server/functions/lessons-functions.ts#L105) | Unresolved argument of @tanstack/react-router#notFound |
-| 39 | `TQ-ROUTER-009` | [src/server/functions/lessons-functions.ts:141](https://github.com/Lemao81/claude-online-courses-app/blob/ab0dd04b1536278e988133c1a9e7fa3a5c984574/src/server/functions/lessons-functions.ts#L141) | Unresolved argument of @tanstack/react-router#notFound |
-| 40 | `TQ-ROUTER-009` | [src/server/functions/lessons-functions.ts:191](https://github.com/Lemao81/claude-online-courses-app/blob/ab0dd04b1536278e988133c1a9e7fa3a5c984574/src/server/functions/lessons-functions.ts#L191) | Unresolved argument of @tanstack/react-router#notFound |
-| 41 | `TQ-ROUTER-009` | [src/server/functions/thumbnails-functions.ts:26](https://github.com/Lemao81/claude-online-courses-app/blob/ab0dd04b1536278e988133c1a9e7fa3a5c984574/src/server/functions/thumbnails-functions.ts#L26) | Unresolved argument of @tanstack/react-router#notFound |
-| 42 | `TQ-ROUTER-009` | [src/server/functions/videos-functions.ts:46](https://github.com/Lemao81/claude-online-courses-app/blob/ab0dd04b1536278e988133c1a9e7fa3a5c984574/src/server/functions/videos-functions.ts#L46) | Unresolved argument of @tanstack/react-router#notFound |
-| 43 | `TQ-ROUTER-009` | [src/server/functions/videos-functions.ts:108](https://github.com/Lemao81/claude-online-courses-app/blob/ab0dd04b1536278e988133c1a9e7fa3a5c984574/src/server/functions/videos-functions.ts#L108) | Unresolved argument of @tanstack/react-router#notFound |
+| 25 | `TQ-ROUTER-008` | [src/server/functions/courses-functions.ts:95](https://github.com/Lemao81/claude-online-courses-app/blob/ab0dd04b1536278e988133c1a9e7fa3a5c984574/src/server/functions/courses-functions.ts#L95) | A condition decides whether @tanstack/react-router#redirect runs |
+| 26 | `TQ-ROUTER-008` | [src/server/functions/courses-functions.ts:209](https://github.com/Lemao81/claude-online-courses-app/blob/ab0dd04b1536278e988133c1a9e7fa3a5c984574/src/server/functions/courses-functions.ts#L209) | A condition decides whether @tanstack/react-router#redirect runs |
+| 27 | `TQ-ROUTER-008` | [src/server/functions/courses-functions.ts:243](https://github.com/Lemao81/claude-online-courses-app/blob/ab0dd04b1536278e988133c1a9e7fa3a5c984574/src/server/functions/courses-functions.ts#L243) | A condition decides whether @tanstack/react-router#redirect runs |
+| 28 | `TQ-ROUTER-009` | [src/server/functions/chapters-functions.ts:38](https://github.com/Lemao81/claude-online-courses-app/blob/ab0dd04b1536278e988133c1a9e7fa3a5c984574/src/server/functions/chapters-functions.ts#L38) | A condition decides whether @tanstack/react-router#notFound runs |
+| 29 | `TQ-ROUTER-009` | [src/server/functions/chapters-functions.ts:86](https://github.com/Lemao81/claude-online-courses-app/blob/ab0dd04b1536278e988133c1a9e7fa3a5c984574/src/server/functions/chapters-functions.ts#L86) | A condition decides whether @tanstack/react-router#notFound runs |
+| 30 | `TQ-ROUTER-009` | [src/server/functions/chapters-functions.ts:122](https://github.com/Lemao81/claude-online-courses-app/blob/ab0dd04b1536278e988133c1a9e7fa3a5c984574/src/server/functions/chapters-functions.ts#L122) | A condition decides whether @tanstack/react-router#notFound runs |
+| 31 | `TQ-ROUTER-009` | [src/server/functions/chapters-functions.ts:150](https://github.com/Lemao81/claude-online-courses-app/blob/ab0dd04b1536278e988133c1a9e7fa3a5c984574/src/server/functions/chapters-functions.ts#L150) | A condition decides whether @tanstack/react-router#notFound runs |
+| 32 | `TQ-ROUTER-009` | [src/server/functions/courses-functions.ts:91](https://github.com/Lemao81/claude-online-courses-app/blob/ab0dd04b1536278e988133c1a9e7fa3a5c984574/src/server/functions/courses-functions.ts#L91) | A condition decides whether @tanstack/react-router#notFound runs |
+| 33 | `TQ-ROUTER-009` | [src/server/functions/courses-functions.ts:167](https://github.com/Lemao81/claude-online-courses-app/blob/ab0dd04b1536278e988133c1a9e7fa3a5c984574/src/server/functions/courses-functions.ts#L167) | A condition decides whether @tanstack/react-router#notFound runs |
+| 34 | `TQ-ROUTER-009` | [src/server/functions/courses-functions.ts:205](https://github.com/Lemao81/claude-online-courses-app/blob/ab0dd04b1536278e988133c1a9e7fa3a5c984574/src/server/functions/courses-functions.ts#L205) | A condition decides whether @tanstack/react-router#notFound runs |
+| 35 | `TQ-ROUTER-009` | [src/server/functions/courses-functions.ts:239](https://github.com/Lemao81/claude-online-courses-app/blob/ab0dd04b1536278e988133c1a9e7fa3a5c984574/src/server/functions/courses-functions.ts#L239) | A condition decides whether @tanstack/react-router#notFound runs |
+| 36 | `TQ-ROUTER-009` | [src/server/functions/lessons-functions.ts:41](https://github.com/Lemao81/claude-online-courses-app/blob/ab0dd04b1536278e988133c1a9e7fa3a5c984574/src/server/functions/lessons-functions.ts#L41) | A condition decides whether @tanstack/react-router#notFound runs |
+| 37 | `TQ-ROUTER-009` | [src/server/functions/lessons-functions.ts:55](https://github.com/Lemao81/claude-online-courses-app/blob/ab0dd04b1536278e988133c1a9e7fa3a5c984574/src/server/functions/lessons-functions.ts#L55) | A condition decides whether @tanstack/react-router#notFound runs |
+| 38 | `TQ-ROUTER-009` | [src/server/functions/lessons-functions.ts:105](https://github.com/Lemao81/claude-online-courses-app/blob/ab0dd04b1536278e988133c1a9e7fa3a5c984574/src/server/functions/lessons-functions.ts#L105) | A condition decides whether @tanstack/react-router#notFound runs |
+| 39 | `TQ-ROUTER-009` | [src/server/functions/lessons-functions.ts:141](https://github.com/Lemao81/claude-online-courses-app/blob/ab0dd04b1536278e988133c1a9e7fa3a5c984574/src/server/functions/lessons-functions.ts#L141) | A condition decides whether @tanstack/react-router#notFound runs |
+| 40 | `TQ-ROUTER-009` | [src/server/functions/lessons-functions.ts:191](https://github.com/Lemao81/claude-online-courses-app/blob/ab0dd04b1536278e988133c1a9e7fa3a5c984574/src/server/functions/lessons-functions.ts#L191) | A condition decides whether @tanstack/react-router#notFound runs |
+| 41 | `TQ-ROUTER-009` | [src/server/functions/thumbnails-functions.ts:26](https://github.com/Lemao81/claude-online-courses-app/blob/ab0dd04b1536278e988133c1a9e7fa3a5c984574/src/server/functions/thumbnails-functions.ts#L26) | A condition decides whether @tanstack/react-router#notFound runs |
+| 42 | `TQ-ROUTER-009` | [src/server/functions/videos-functions.ts:46](https://github.com/Lemao81/claude-online-courses-app/blob/ab0dd04b1536278e988133c1a9e7fa3a5c984574/src/server/functions/videos-functions.ts#L46) | A condition decides whether @tanstack/react-router#notFound runs |
+| 43 | `TQ-ROUTER-009` | [src/server/functions/videos-functions.ts:108](https://github.com/Lemao81/claude-online-courses-app/blob/ab0dd04b1536278e988133c1a9e7fa3a5c984574/src/server/functions/videos-functions.ts#L108) | A condition decides whether @tanstack/react-router#notFound runs |
 
 </details>
 
@@ -92,12 +93,12 @@ The following table lists the libraries in this project that have a rule pack.
 
 | Library | Installed | Failed | Passed | Open | Not applicable |
 |---|---|---:|---:|---:|---:|
-| `drizzle-orm` | 0.45.2 | 0 | 85 | 6 | 0 |
+| `drizzle-orm` | 0.45.2 | 0 | 81 | 6 | 0 |
 | `zod` | 4.4.3 | 0 | 58 | 0 | 0 |
 | `@tanstack/react-router` | 1.170.16 | 0 | 17 | 20 | 0 |
 | `@aws-sdk/client-s3` | 3.1151.0 | 0 | 14 | 16 | 1 |
 | `react` | 19.2.7 | 0 | 14 | 1 | 0 |
-| `@vitejs/plugin-react` | 6.0.3 | 0 | 6 | 0 | 1 |
+| `@vitejs/plugin-react` | 6.0.3 | 0 | 5 | 0 | 2 |
 | `pg-boss` | 12.26.4 | 0 | 7 | 0 | 0 |
 | `@tanstack/react-form` | 1.33.0 | 0 | 6 | 0 | 0 |
 | `@tanstack/react-query` | 5.107.1 | 0 | 1 | 0 | 0 |
@@ -106,10 +107,10 @@ The following table lists the libraries in this project that have a rule pack.
 | `vite` | 8.1.0 | 0 | 1 | 0 | 0 |
 | `vitest` | 5.0.3 | 0 | 1 | 0 | 0 |
 | `react-dom` | 19.2.7 | 0 | 0 | 0 | 0 |
-| **Total** | | **0** | **212** | **43** | **2** |
+| **Total** | | **0** | **207** | **43** | **3** |
 
 <details>
-<summary>Results by rule (50 rules)</summary>
+<summary>Results by rule (49 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
@@ -127,7 +128,6 @@ The following table lists the libraries in this project that have a rule pack.
 | [`DRIZZLE-010`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/node-postgres/driver.ts#L91-L140) | 0 | 2 | 0 | 0 |
 | [`DRIZZLE-012`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/query-promise.ts#L27-L34) | 0 | 36 | 0 | 0 |
 | [`DRIZZLE-018`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/insert.ts#L84-L90) | 0 | 3 | 3 | 0 |
-| [`DRIZZLE-019`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/dialect.ts#L140-L149) | 0 | 4 | 0 | 0 |
 | [`DRIZZLE-020`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/insert.ts#L369-L389) | 0 | 0 | 1 | 0 |
 | [`DRIZZLE-025`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/query.ts#L65-L67) | 0 | 18 | 0 | 0 |
 | [`PG-003`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/package.json#L72-L74) | 0 | 1 | 0 | 0 |
@@ -156,7 +156,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`VITE-REACT-002`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L117-L119) | 0 | 1 | 0 | 0 |
 | [`VITE-REACT-003`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L500-L501) | 0 | 1 | 0 | 0 |
 | [`VITE-REACT-004`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L233-L234) | 0 | 1 | 0 | 0 |
-| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 1 | 0 | 0 |
+| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 0 | 0 | 1 |
 | [`VITE-REACT-006`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L353-L361) | 0 | 1 | 0 | 0 |
 | [`VITE-REACT-007`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L118-L146) | 0 | 0 | 0 | 1 |
 | [`VITEST-007`](https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/packages/vitest/package.json#L114-L116) | 0 | 1 | 0 | 0 |
@@ -180,7 +180,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Lemao81/claude-online-courses-app.git

@@ -1,12 +1,12 @@
 # AutanaSoft/nestjs-api-boilerplate
 
-The scan reported 2 warnings. Nobody has reviewed the warnings yet.
+The scan reported no problems. 23 of the 1,313 checks stayed open.
 
 | | |
 |---|---|
 | Project | [AutanaSoft/nestjs-api-boilerplate](https://github.com/AutanaSoft/nestjs-api-boilerplate), "A secure NestJS 12 API boilerplate for TypeScript applications." |
 | Commit | [`3d5fe43`](https://github.com/AutanaSoft/nestjs-api-boilerplate/tree/3d5fe431777d91c805e92a9038b0fd19853cedf6) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
 | Test date | 2026-12-24 |
 | Source files | 161 JavaScript and TypeScript files, not counting type declarations |
 
@@ -16,32 +16,15 @@ Code Assist made 1,313 checks. A check is one rule applied to one place in the c
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 2 | Code Assist found that the code breaks the rule |
+| Failed | 0 | Code Assist found that the code breaks the rule |
 | Passed | 1,271 | The code follows the rule |
-| Open | 21 | The source does not show enough to decide, so nothing is reported |
+| Open | 23 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 19 | The rule does not concern this place or the installed version |
 | **Total** | **1,313** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
 Every check is listed in [AutanaSoft__nestjs-api-boilerplate.csv](AutanaSoft__nestjs-api-boilerplate.csv). Some rows look the same, because a rule can make several checks on one line, for example one per argument.
-
-## Findings
-
-### 1. Warning: `PG-006`, 2 places
-
-| | |
-|---|---|
-| Rule | `PG-006` ([source](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698)) |
-| Severity | Warning |
-| Library | `pg` 8.23.0 |
-| Review | Not reviewed |
-
-**Problem.** Query text is sent verbatim, so interpolating runtime values into it bypasses parameter binding.
-
-**Fix.** Use parameters instead: client.query('SELECT * FROM t WHERE id = $1', [id]) or a { text, values } config object.
-
-**Locations.** Withheld, because this kind of warning can point to a security weakness. It does not prove one.
 
 ## Open checks
 
@@ -50,10 +33,11 @@ The following table groups the open checks by the reason that Code Assist record
 | Cause | Checks | Explanation |
 |---|---:|---|
 | A value cannot be read with certainty | 21 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| **Total** | **21** | |
+| A module or registration cannot be read | 2 | It is added in a way that the source does not show completely. |
+| **Total** | **23** | |
 
 <details>
-<summary>All 21 open checks</summary>
+<summary>All 23 open checks</summary>
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
@@ -70,14 +54,16 @@ The following table groups the open checks by the reason that Code Assist record
 | 11 | `NEST-JWT-001` | [test/modules/auth/sign-out.e2e-suite.ts:63](https://github.com/AutanaSoft/nestjs-api-boilerplate/blob/3d5fe431777d91c805e92a9038b0fd19853cedf6/test/modules/auth/sign-out.e2e-suite.ts#L63) | Unresolved payload or options |
 | 12 | `NEST-REFLECTOR-001` | [src/modules/auth/guards/access-token.guard.ts:27](https://github.com/AutanaSoft/nestjs-api-boilerplate/blob/3d5fe431777d91c805e92a9038b0fd19853cedf6/src/modules/auth/guards/access-token.guard.ts#L27) | Unresolved argument of @nestjs/core#Reflector |
 | 13 | `NEST-VALIDATE-001` | [src/common/validation/validation.module.ts:9](https://github.com/AutanaSoft/nestjs-api-boilerplate/blob/3d5fe431777d91c805e92a9038b0fd19853cedf6/src/common/validation/validation.module.ts#L9) | Unresolved argument of @nestjs/common#StandardSchemaValidationPipe |
-| 14 | `PG-008` | [test/support/e2e-database.ts:44](https://github.com/AutanaSoft/nestjs-api-boilerplate/blob/3d5fe431777d91c805e92a9038b0fd19853cedf6/test/support/e2e-database.ts#L44) | Cannot verify pg#Pool text |
-| 15 | `PG-008` | [test/support/e2e-database.ts:58](https://github.com/AutanaSoft/nestjs-api-boilerplate/blob/3d5fe431777d91c805e92a9038b0fd19853cedf6/test/support/e2e-database.ts#L58) | Cannot verify pg#Pool text |
-| 16 | `PG-010` | [test/support/e2e-database.ts:44](https://github.com/AutanaSoft/nestjs-api-boilerplate/blob/3d5fe431777d91c805e92a9038b0fd19853cedf6/test/support/e2e-database.ts#L44) | Unresolved condition argument of pg#Pool |
-| 17 | `PG-010` | [test/support/e2e-database.ts:58](https://github.com/AutanaSoft/nestjs-api-boilerplate/blob/3d5fe431777d91c805e92a9038b0fd19853cedf6/test/support/e2e-database.ts#L58) | Unresolved condition argument of pg#Pool |
-| 18 | `SUPERTEST-009` | [test/modules/auth/change-password.e2e-suite.ts:227](https://github.com/AutanaSoft/nestjs-api-boilerplate/blob/3d5fe431777d91c805e92a9038b0fd19853cedf6/test/modules/auth/change-password.e2e-suite.ts#L227) | Unresolved argument of supertest#default |
-| 19 | `SUPERTEST-009` | [test/modules/auth/change-password.e2e-suite.ts:231](https://github.com/AutanaSoft/nestjs-api-boilerplate/blob/3d5fe431777d91c805e92a9038b0fd19853cedf6/test/modules/auth/change-password.e2e-suite.ts#L231) | Unresolved argument of supertest#default |
-| 20 | `ZOD-027` | [src/common/serialization/serialization.module.spec.ts:16](https://github.com/AutanaSoft/nestjs-api-boilerplate/blob/3d5fe431777d91c805e92a9038b0fd19853cedf6/src/common/serialization/serialization.module.spec.ts#L16) | Unresolved argument of zod#z.object |
-| 21 | `ZOD-056` | [src/common/serialization/serialization.module.spec.ts:16](https://github.com/AutanaSoft/nestjs-api-boilerplate/blob/3d5fe431777d91c805e92a9038b0fd19853cedf6/src/common/serialization/serialization.module.spec.ts#L16) | Cannot verify zod#z.string errorMap, invalid_type_error, required_error |
+| 14 | `PG-006` | [test/support/e2e-database.ts:44](https://github.com/AutanaSoft/nestjs-api-boilerplate/blob/3d5fe431777d91c805e92a9038b0fd19853cedf6/test/support/e2e-database.ts#L44) | Unresolved argument of pg#Pool |
+| 15 | `PG-006` | [test/support/e2e-database.ts:58](https://github.com/AutanaSoft/nestjs-api-boilerplate/blob/3d5fe431777d91c805e92a9038b0fd19853cedf6/test/support/e2e-database.ts#L58) | Unresolved argument of pg#Pool |
+| 16 | `PG-008` | [test/support/e2e-database.ts:44](https://github.com/AutanaSoft/nestjs-api-boilerplate/blob/3d5fe431777d91c805e92a9038b0fd19853cedf6/test/support/e2e-database.ts#L44) | Cannot verify pg#Pool text |
+| 17 | `PG-008` | [test/support/e2e-database.ts:58](https://github.com/AutanaSoft/nestjs-api-boilerplate/blob/3d5fe431777d91c805e92a9038b0fd19853cedf6/test/support/e2e-database.ts#L58) | Cannot verify pg#Pool text |
+| 18 | `PG-010` | [test/support/e2e-database.ts:44](https://github.com/AutanaSoft/nestjs-api-boilerplate/blob/3d5fe431777d91c805e92a9038b0fd19853cedf6/test/support/e2e-database.ts#L44) | Unresolved condition argument of pg#Pool |
+| 19 | `PG-010` | [test/support/e2e-database.ts:58](https://github.com/AutanaSoft/nestjs-api-boilerplate/blob/3d5fe431777d91c805e92a9038b0fd19853cedf6/test/support/e2e-database.ts#L58) | Unresolved condition argument of pg#Pool |
+| 20 | `SUPERTEST-009` | [test/modules/auth/change-password.e2e-suite.ts:227](https://github.com/AutanaSoft/nestjs-api-boilerplate/blob/3d5fe431777d91c805e92a9038b0fd19853cedf6/test/modules/auth/change-password.e2e-suite.ts#L227) | A condition decides whether supertest#default runs |
+| 21 | `SUPERTEST-009` | [test/modules/auth/change-password.e2e-suite.ts:231](https://github.com/AutanaSoft/nestjs-api-boilerplate/blob/3d5fe431777d91c805e92a9038b0fd19853cedf6/test/modules/auth/change-password.e2e-suite.ts#L231) | A condition decides whether supertest#default runs |
+| 22 | `ZOD-027` | [src/common/serialization/serialization.module.spec.ts:16](https://github.com/AutanaSoft/nestjs-api-boilerplate/blob/3d5fe431777d91c805e92a9038b0fd19853cedf6/src/common/serialization/serialization.module.spec.ts#L16) | Unresolved argument of zod#z.object |
+| 23 | `ZOD-056` | [src/common/serialization/serialization.module.spec.ts:16](https://github.com/AutanaSoft/nestjs-api-boilerplate/blob/3d5fe431777d91c805e92a9038b0fd19853cedf6/src/common/serialization/serialization.module.spec.ts#L16) | Cannot verify zod#z.string errorMap, invalid_type_error, required_error |
 
 </details>
 
@@ -91,7 +77,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `zod` | 4.5.4 | 0 | 133 | 2 | 0 |
 | `vitest` | 5.0.1 | 0 | 36 | 0 | 0 |
 | `@nestjs/jwt` | 12.0.1 | 0 | 10 | 9 | 3 |
-| `pg` | 8.23.0 | 2 | 15 | 4 | 0 |
+| `pg` | 8.23.0 | 0 | 15 | 6 | 0 |
 | `helmet` | 8.3.0 | 0 | 0 | 0 | 15 |
 | `rxjs` | 7.8.2 | 0 | 13 | 0 | 0 |
 | `@nestjs/config` | 12.0.0 | 0 | 12 | 0 | 0 |
@@ -102,7 +88,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `@nestjs/swagger` | 12.0.1 | 0 | 1 | 0 | 1 |
 | `@nestjs/cli` | 12.0.3 | 0 | 1 | 0 | 0 |
 | `@nestjs/terminus` | 12.0.0 | 0 | 0 | 0 | 0 |
-| **Total** | | **2** | **1,271** | **21** | **19** |
+| **Total** | | **0** | **1,271** | **23** | **19** |
 
 <details>
 <summary>Results by rule (73 rules)</summary>
@@ -146,7 +132,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`PG-002`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg-pool/index.js#L467-L483) | 0 | 2 | 0 | 0 |
 | [`PG-003`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/package.json#L72-L74) | 0 | 1 | 0 | 0 |
 | [`PG-005`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg-pool/index.js#L431-L446) | 0 | 2 | 0 | 0 |
-| [`PG-006`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 2 | 0 | 0 | 0 |
+| [`PG-006`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 0 | 2 | 0 |
 | [`PG-008`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/query.js#L152-L155) | 0 | 0 | 2 | 0 |
 | [`PG-009`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 2 | 0 | 0 |
 | [`PG-010`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/query.js#L160-L162) | 0 | 0 | 2 | 0 |
@@ -200,7 +186,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/AutanaSoft/nestjs-api-boilerplate.git

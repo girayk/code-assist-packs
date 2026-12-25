@@ -88,13 +88,6 @@ drizzle-orm,DRIZZLE-018,Passed,apps/shelve/test/unit/rate-limit.test.ts,59,
 drizzle-orm,DRIZZLE-018,Passed,apps/shelve/test/unit/user.test.ts,28,
 drizzle-orm,DRIZZLE-018,Passed,apps/shelve/test/unit/user.test.ts,40,
 drizzle-orm,DRIZZLE-018,Passed,apps/shelve/test/unit/user.test.ts,52,
-drizzle-orm,DRIZZLE-019,Failed,apps/shelve/test/unit/audit-retention.test.ts,47,
-drizzle-orm,DRIZZLE-019,Passed,apps/shelve/test/unit/audit-retention.test.ts,90,
-drizzle-orm,DRIZZLE-019,Failed,apps/shelve/test/unit/members.test.ts,41,
-drizzle-orm,DRIZZLE-019,Failed,apps/shelve/test/unit/members.test.ts,42,
-drizzle-orm,DRIZZLE-019,Failed,apps/shelve/test/unit/otp-rate-limit.test.ts,27,
-drizzle-orm,DRIZZLE-019,Failed,apps/shelve/test/unit/rate-limit.test.ts,29,
-drizzle-orm,DRIZZLE-019,Failed,apps/shelve/test/unit/user.test.ts,27,
 drizzle-orm,DRIZZLE-025,Passed,apps/shelve/test/unit/members.test.ts,34,
 jsonwebtoken,JWT-001,Passed,apps/shelve/server/services/github.ts,123,
 jsonwebtoken,JWT-002,Open,apps/shelve/server/services/github.ts,123,Unresolved argument of jsonwebtoken#default.sign
@@ -104,7 +97,7 @@ jsonwebtoken,JWT-008,Passed,apps/shelve/server/services/github.ts,123,
 jsonwebtoken,JWT-011,Passed,apps/shelve/server/services/github.ts,123,
 jsonwebtoken,JWT-012,Passed,apps/shelve/server/services/github.ts,123,
 jsonwebtoken,JWT-015,Passed,apps/shelve/server/services/github.ts,123,
-resend,RESEND-004,Open,apps/shelve/server/services/resend.ts,15,Unresolved argument of resend#Resend
+resend,RESEND-004,Open,apps/shelve/server/services/resend.ts,15,A condition decides whether resend#Resend runs
 resend,RESEND-004,Passed,apps/shelve/server/utils/resend-webhook.ts,17,
 resend,RESEND-006,Open,apps/shelve/server/utils/resend-webhook.ts,17,"Cannot verify resend#Resend payload, webhookSecret, headers, headers.id, headers.timestamp, headers.signature"
 vitest,VITEST-001,Not applicable,apps/shelve/test/unit/app-origin.test.ts,29,

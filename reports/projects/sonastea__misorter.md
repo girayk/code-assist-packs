@@ -6,8 +6,8 @@ The scan reported no problems. 230 of the 480 checks stayed open.
 |---|---|
 | Project | [sonastea/misorter](https://github.com/sonastea/misorter) |
 | Commit | [`4068143`](https://github.com/sonastea/misorter/tree/406814315d0299b081cd7e0114ff2772db1ad0b7) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 181 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 230 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 195 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 35 | It is added in a way that the source does not show completely. |
 | **Total** | **230** | |
 
 <details>
@@ -41,7 +42,7 @@ The following table groups the open checks by the reason that Code Assist record
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
 | 1 | `JOSE-006` | [src/backend/auth.ts:167](https://github.com/sonastea/misorter/blob/406814315d0299b081cd7e0114ff2772db1ad0b7/src/backend/auth.ts#L167) | Cannot verify jose#createLocalJWKSet keys |
-| 2 | `REACT-DOM-001` | [src/client/main.tsx:37](https://github.com/sonastea/misorter/blob/406814315d0299b081cd7e0114ff2772db1ad0b7/src/client/main.tsx#L37) | Unresolved argument of react-dom/client#createRoot |
+| 2 | `REACT-DOM-001` | [src/client/main.tsx:37](https://github.com/sonastea/misorter/blob/406814315d0299b081cd7e0114ff2772db1ad0b7/src/client/main.tsx#L37) | A condition decides whether react-dom/client#createRoot runs |
 | 3 | `TQ-QUERY-001` | [src/components/Sort.tsx:201](https://github.com/sonastea/misorter/blob/406814315d0299b081cd7e0114ff2772db1ad0b7/src/components/Sort.tsx#L201) | Unresolved argument of @tanstack/react-query#useMutation |
 | 4 | `TQ-QUERY-001` | [src/components/admin/ActivityPanel.tsx:42](https://github.com/sonastea/misorter/blob/406814315d0299b081cd7e0114ff2772db1ad0b7/src/components/admin/ActivityPanel.tsx#L42) | Unresolved argument of @tanstack/react-query#useQuery |
 | 5 | `TQ-QUERY-001` | [src/components/admin/NoticeManager.tsx:121](https://github.com/sonastea/misorter/blob/406814315d0299b081cd7e0114ff2772db1ad0b7/src/components/admin/NoticeManager.tsx#L121) | Unresolved argument of @tanstack/react-query#useMutation |
@@ -114,46 +115,46 @@ The following table groups the open checks by the reason that Code Assist record
 | 72 | `TQ-ROUTER-005` | [src/client/main.tsx:41](https://github.com/sonastea/misorter/blob/406814315d0299b081cd7e0114ff2772db1ad0b7/src/client/main.tsx#L41) | Cannot verify @tanstack/react-router#RouterProvider router |
 | 73 | `TQ-ROUTER-018` | [src/client/main.tsx:14](https://github.com/sonastea/misorter/blob/406814315d0299b081cd7e0114ff2772db1ad0b7/src/client/main.tsx#L14) | Cannot verify @tanstack/react-router#createRouter parseSearch, stringifySearch |
 | 74 | `TRPC-009` | [src/backend/trpc.ts:10](https://github.com/sonastea/misorter/blob/406814315d0299b081cd7e0114ff2772db1ad0b7/src/backend/trpc.ts#L10) | Cannot verify @trpc/server#initTRPC.context transformer |
-| 75 | `TRPC-010` | [src/backend/router/listing.ts:717](https://github.com/sonastea/misorter/blob/406814315d0299b081cd7e0114ff2772db1ad0b7/src/backend/router/listing.ts#L717) | Cannot verify @trpc/server#TRPCError code |
-| 76 | `TRPC-010` | [src/backend/router/listing.ts:763](https://github.com/sonastea/misorter/blob/406814315d0299b081cd7e0114ff2772db1ad0b7/src/backend/router/listing.ts#L763) | Cannot verify @trpc/server#TRPCError code |
-| 77 | `TRPC-010` | [src/backend/router/listing.ts:770](https://github.com/sonastea/misorter/blob/406814315d0299b081cd7e0114ff2772db1ad0b7/src/backend/router/listing.ts#L770) | Cannot verify @trpc/server#TRPCError code |
-| 78 | `TRPC-010` | [src/backend/router/notice.ts:207](https://github.com/sonastea/misorter/blob/406814315d0299b081cd7e0114ff2772db1ad0b7/src/backend/router/notice.ts#L207) | Cannot verify @trpc/server#TRPCError code |
-| 79 | `TRPC-010` | [src/backend/router/notice.ts:238](https://github.com/sonastea/misorter/blob/406814315d0299b081cd7e0114ff2772db1ad0b7/src/backend/router/notice.ts#L238) | Cannot verify @trpc/server#TRPCError code |
-| 80 | `TRPC-010` | [src/backend/router/notice.ts:269](https://github.com/sonastea/misorter/blob/406814315d0299b081cd7e0114ff2772db1ad0b7/src/backend/router/notice.ts#L269) | Cannot verify @trpc/server#TRPCError code |
-| 81 | `TRPC-010` | [src/backend/router/support.ts:146](https://github.com/sonastea/misorter/blob/406814315d0299b081cd7e0114ff2772db1ad0b7/src/backend/router/support.ts#L146) | Cannot verify @trpc/server#TRPCError code |
-| 82 | `TRPC-010` | [src/backend/router/support.ts:154](https://github.com/sonastea/misorter/blob/406814315d0299b081cd7e0114ff2772db1ad0b7/src/backend/router/support.ts#L154) | Cannot verify @trpc/server#TRPCError code |
-| 83 | `TRPC-010` | [src/backend/router/twitch.ts:18](https://github.com/sonastea/misorter/blob/406814315d0299b081cd7e0114ff2772db1ad0b7/src/backend/router/twitch.ts#L18) | Cannot verify @trpc/server#TRPCError code |
-| 84 | `TRPC-010` | [src/backend/router/twitch.ts:77](https://github.com/sonastea/misorter/blob/406814315d0299b081cd7e0114ff2772db1ad0b7/src/backend/router/twitch.ts#L77) | Cannot verify @trpc/server#TRPCError code |
-| 85 | `TRPC-010` | [src/backend/router/twitch.ts:86](https://github.com/sonastea/misorter/blob/406814315d0299b081cd7e0114ff2772db1ad0b7/src/backend/router/twitch.ts#L86) | Cannot verify @trpc/server#TRPCError code |
-| 86 | `TRPC-011` | [src/backend/router/listing.ts:717](https://github.com/sonastea/misorter/blob/406814315d0299b081cd7e0114ff2772db1ad0b7/src/backend/router/listing.ts#L717) | Cannot verify @trpc/server#TRPCError code |
-| 87 | `TRPC-011` | [src/backend/router/listing.ts:763](https://github.com/sonastea/misorter/blob/406814315d0299b081cd7e0114ff2772db1ad0b7/src/backend/router/listing.ts#L763) | Cannot verify @trpc/server#TRPCError code |
-| 88 | `TRPC-011` | [src/backend/router/listing.ts:770](https://github.com/sonastea/misorter/blob/406814315d0299b081cd7e0114ff2772db1ad0b7/src/backend/router/listing.ts#L770) | Cannot verify @trpc/server#TRPCError code |
-| 89 | `TRPC-011` | [src/backend/router/notice.ts:207](https://github.com/sonastea/misorter/blob/406814315d0299b081cd7e0114ff2772db1ad0b7/src/backend/router/notice.ts#L207) | Cannot verify @trpc/server#TRPCError code |
-| 90 | `TRPC-011` | [src/backend/router/notice.ts:238](https://github.com/sonastea/misorter/blob/406814315d0299b081cd7e0114ff2772db1ad0b7/src/backend/router/notice.ts#L238) | Cannot verify @trpc/server#TRPCError code |
-| 91 | `TRPC-011` | [src/backend/router/notice.ts:269](https://github.com/sonastea/misorter/blob/406814315d0299b081cd7e0114ff2772db1ad0b7/src/backend/router/notice.ts#L269) | Cannot verify @trpc/server#TRPCError code |
-| 92 | `TRPC-011` | [src/backend/router/support.ts:146](https://github.com/sonastea/misorter/blob/406814315d0299b081cd7e0114ff2772db1ad0b7/src/backend/router/support.ts#L146) | Cannot verify @trpc/server#TRPCError code |
-| 93 | `TRPC-011` | [src/backend/router/support.ts:154](https://github.com/sonastea/misorter/blob/406814315d0299b081cd7e0114ff2772db1ad0b7/src/backend/router/support.ts#L154) | Cannot verify @trpc/server#TRPCError code |
-| 94 | `TRPC-011` | [src/backend/router/twitch.ts:18](https://github.com/sonastea/misorter/blob/406814315d0299b081cd7e0114ff2772db1ad0b7/src/backend/router/twitch.ts#L18) | Cannot verify @trpc/server#TRPCError code |
-| 95 | `TRPC-011` | [src/backend/router/twitch.ts:77](https://github.com/sonastea/misorter/blob/406814315d0299b081cd7e0114ff2772db1ad0b7/src/backend/router/twitch.ts#L77) | Cannot verify @trpc/server#TRPCError code |
-| 96 | `TRPC-011` | [src/backend/router/twitch.ts:86](https://github.com/sonastea/misorter/blob/406814315d0299b081cd7e0114ff2772db1ad0b7/src/backend/router/twitch.ts#L86) | Cannot verify @trpc/server#TRPCError code |
-| 97 | `TRPC-012` | [src/backend/router/listing.ts:717](https://github.com/sonastea/misorter/blob/406814315d0299b081cd7e0114ff2772db1ad0b7/src/backend/router/listing.ts#L717) | Unresolved argument of @trpc/server#TRPCError |
-| 98 | `TRPC-012` | [src/backend/router/listing.ts:763](https://github.com/sonastea/misorter/blob/406814315d0299b081cd7e0114ff2772db1ad0b7/src/backend/router/listing.ts#L763) | Unresolved argument of @trpc/server#TRPCError |
-| 99 | `TRPC-012` | [src/backend/router/listing.ts:770](https://github.com/sonastea/misorter/blob/406814315d0299b081cd7e0114ff2772db1ad0b7/src/backend/router/listing.ts#L770) | Unresolved argument of @trpc/server#TRPCError |
-| 100 | `TRPC-012` | [src/backend/router/notice.ts:207](https://github.com/sonastea/misorter/blob/406814315d0299b081cd7e0114ff2772db1ad0b7/src/backend/router/notice.ts#L207) | Unresolved argument of @trpc/server#TRPCError |
-| 101 | `TRPC-012` | [src/backend/router/notice.ts:238](https://github.com/sonastea/misorter/blob/406814315d0299b081cd7e0114ff2772db1ad0b7/src/backend/router/notice.ts#L238) | Unresolved argument of @trpc/server#TRPCError |
-| 102 | `TRPC-012` | [src/backend/router/notice.ts:269](https://github.com/sonastea/misorter/blob/406814315d0299b081cd7e0114ff2772db1ad0b7/src/backend/router/notice.ts#L269) | Unresolved argument of @trpc/server#TRPCError |
-| 103 | `TRPC-012` | [src/backend/router/support.ts:146](https://github.com/sonastea/misorter/blob/406814315d0299b081cd7e0114ff2772db1ad0b7/src/backend/router/support.ts#L146) | Unresolved argument of @trpc/server#TRPCError |
-| 104 | `TRPC-012` | [src/backend/router/support.ts:154](https://github.com/sonastea/misorter/blob/406814315d0299b081cd7e0114ff2772db1ad0b7/src/backend/router/support.ts#L154) | Unresolved argument of @trpc/server#TRPCError |
-| 105 | `TRPC-012` | [src/backend/router/twitch.ts:18](https://github.com/sonastea/misorter/blob/406814315d0299b081cd7e0114ff2772db1ad0b7/src/backend/router/twitch.ts#L18) | Unresolved argument of @trpc/server#TRPCError |
-| 106 | `TRPC-012` | [src/backend/router/twitch.ts:77](https://github.com/sonastea/misorter/blob/406814315d0299b081cd7e0114ff2772db1ad0b7/src/backend/router/twitch.ts#L77) | Unresolved argument of @trpc/server#TRPCError |
-| 107 | `TRPC-012` | [src/backend/router/twitch.ts:86](https://github.com/sonastea/misorter/blob/406814315d0299b081cd7e0114ff2772db1ad0b7/src/backend/router/twitch.ts#L86) | Unresolved argument of @trpc/server#TRPCError |
+| 75 | `TRPC-010` | [src/backend/router/listing.ts:717](https://github.com/sonastea/misorter/blob/406814315d0299b081cd7e0114ff2772db1ad0b7/src/backend/router/listing.ts#L717) | A condition decides whether @trpc/server#TRPCError runs |
+| 76 | `TRPC-010` | [src/backend/router/listing.ts:763](https://github.com/sonastea/misorter/blob/406814315d0299b081cd7e0114ff2772db1ad0b7/src/backend/router/listing.ts#L763) | A condition decides whether @trpc/server#TRPCError runs |
+| 77 | `TRPC-010` | [src/backend/router/listing.ts:770](https://github.com/sonastea/misorter/blob/406814315d0299b081cd7e0114ff2772db1ad0b7/src/backend/router/listing.ts#L770) | A condition decides whether @trpc/server#TRPCError runs |
+| 78 | `TRPC-010` | [src/backend/router/notice.ts:207](https://github.com/sonastea/misorter/blob/406814315d0299b081cd7e0114ff2772db1ad0b7/src/backend/router/notice.ts#L207) | A condition decides whether @trpc/server#TRPCError runs |
+| 79 | `TRPC-010` | [src/backend/router/notice.ts:238](https://github.com/sonastea/misorter/blob/406814315d0299b081cd7e0114ff2772db1ad0b7/src/backend/router/notice.ts#L238) | A condition decides whether @trpc/server#TRPCError runs |
+| 80 | `TRPC-010` | [src/backend/router/notice.ts:269](https://github.com/sonastea/misorter/blob/406814315d0299b081cd7e0114ff2772db1ad0b7/src/backend/router/notice.ts#L269) | A condition decides whether @trpc/server#TRPCError runs |
+| 81 | `TRPC-010` | [src/backend/router/support.ts:146](https://github.com/sonastea/misorter/blob/406814315d0299b081cd7e0114ff2772db1ad0b7/src/backend/router/support.ts#L146) | A condition decides whether @trpc/server#TRPCError runs |
+| 82 | `TRPC-010` | [src/backend/router/support.ts:154](https://github.com/sonastea/misorter/blob/406814315d0299b081cd7e0114ff2772db1ad0b7/src/backend/router/support.ts#L154) | A condition decides whether @trpc/server#TRPCError runs |
+| 83 | `TRPC-010` | [src/backend/router/twitch.ts:18](https://github.com/sonastea/misorter/blob/406814315d0299b081cd7e0114ff2772db1ad0b7/src/backend/router/twitch.ts#L18) | A condition decides whether @trpc/server#TRPCError runs |
+| 84 | `TRPC-010` | [src/backend/router/twitch.ts:77](https://github.com/sonastea/misorter/blob/406814315d0299b081cd7e0114ff2772db1ad0b7/src/backend/router/twitch.ts#L77) | A condition decides whether @trpc/server#TRPCError runs |
+| 85 | `TRPC-010` | [src/backend/router/twitch.ts:86](https://github.com/sonastea/misorter/blob/406814315d0299b081cd7e0114ff2772db1ad0b7/src/backend/router/twitch.ts#L86) | A condition decides whether @trpc/server#TRPCError runs |
+| 86 | `TRPC-011` | [src/backend/router/listing.ts:717](https://github.com/sonastea/misorter/blob/406814315d0299b081cd7e0114ff2772db1ad0b7/src/backend/router/listing.ts#L717) | A condition decides whether @trpc/server#TRPCError runs |
+| 87 | `TRPC-011` | [src/backend/router/listing.ts:763](https://github.com/sonastea/misorter/blob/406814315d0299b081cd7e0114ff2772db1ad0b7/src/backend/router/listing.ts#L763) | A condition decides whether @trpc/server#TRPCError runs |
+| 88 | `TRPC-011` | [src/backend/router/listing.ts:770](https://github.com/sonastea/misorter/blob/406814315d0299b081cd7e0114ff2772db1ad0b7/src/backend/router/listing.ts#L770) | A condition decides whether @trpc/server#TRPCError runs |
+| 89 | `TRPC-011` | [src/backend/router/notice.ts:207](https://github.com/sonastea/misorter/blob/406814315d0299b081cd7e0114ff2772db1ad0b7/src/backend/router/notice.ts#L207) | A condition decides whether @trpc/server#TRPCError runs |
+| 90 | `TRPC-011` | [src/backend/router/notice.ts:238](https://github.com/sonastea/misorter/blob/406814315d0299b081cd7e0114ff2772db1ad0b7/src/backend/router/notice.ts#L238) | A condition decides whether @trpc/server#TRPCError runs |
+| 91 | `TRPC-011` | [src/backend/router/notice.ts:269](https://github.com/sonastea/misorter/blob/406814315d0299b081cd7e0114ff2772db1ad0b7/src/backend/router/notice.ts#L269) | A condition decides whether @trpc/server#TRPCError runs |
+| 92 | `TRPC-011` | [src/backend/router/support.ts:146](https://github.com/sonastea/misorter/blob/406814315d0299b081cd7e0114ff2772db1ad0b7/src/backend/router/support.ts#L146) | A condition decides whether @trpc/server#TRPCError runs |
+| 93 | `TRPC-011` | [src/backend/router/support.ts:154](https://github.com/sonastea/misorter/blob/406814315d0299b081cd7e0114ff2772db1ad0b7/src/backend/router/support.ts#L154) | A condition decides whether @trpc/server#TRPCError runs |
+| 94 | `TRPC-011` | [src/backend/router/twitch.ts:18](https://github.com/sonastea/misorter/blob/406814315d0299b081cd7e0114ff2772db1ad0b7/src/backend/router/twitch.ts#L18) | A condition decides whether @trpc/server#TRPCError runs |
+| 95 | `TRPC-011` | [src/backend/router/twitch.ts:77](https://github.com/sonastea/misorter/blob/406814315d0299b081cd7e0114ff2772db1ad0b7/src/backend/router/twitch.ts#L77) | A condition decides whether @trpc/server#TRPCError runs |
+| 96 | `TRPC-011` | [src/backend/router/twitch.ts:86](https://github.com/sonastea/misorter/blob/406814315d0299b081cd7e0114ff2772db1ad0b7/src/backend/router/twitch.ts#L86) | A condition decides whether @trpc/server#TRPCError runs |
+| 97 | `TRPC-012` | [src/backend/router/listing.ts:717](https://github.com/sonastea/misorter/blob/406814315d0299b081cd7e0114ff2772db1ad0b7/src/backend/router/listing.ts#L717) | A condition decides whether @trpc/server#TRPCError runs |
+| 98 | `TRPC-012` | [src/backend/router/listing.ts:763](https://github.com/sonastea/misorter/blob/406814315d0299b081cd7e0114ff2772db1ad0b7/src/backend/router/listing.ts#L763) | A condition decides whether @trpc/server#TRPCError runs |
+| 99 | `TRPC-012` | [src/backend/router/listing.ts:770](https://github.com/sonastea/misorter/blob/406814315d0299b081cd7e0114ff2772db1ad0b7/src/backend/router/listing.ts#L770) | A condition decides whether @trpc/server#TRPCError runs |
+| 100 | `TRPC-012` | [src/backend/router/notice.ts:207](https://github.com/sonastea/misorter/blob/406814315d0299b081cd7e0114ff2772db1ad0b7/src/backend/router/notice.ts#L207) | A condition decides whether @trpc/server#TRPCError runs |
+| 101 | `TRPC-012` | [src/backend/router/notice.ts:238](https://github.com/sonastea/misorter/blob/406814315d0299b081cd7e0114ff2772db1ad0b7/src/backend/router/notice.ts#L238) | A condition decides whether @trpc/server#TRPCError runs |
+| 102 | `TRPC-012` | [src/backend/router/notice.ts:269](https://github.com/sonastea/misorter/blob/406814315d0299b081cd7e0114ff2772db1ad0b7/src/backend/router/notice.ts#L269) | A condition decides whether @trpc/server#TRPCError runs |
+| 103 | `TRPC-012` | [src/backend/router/support.ts:146](https://github.com/sonastea/misorter/blob/406814315d0299b081cd7e0114ff2772db1ad0b7/src/backend/router/support.ts#L146) | A condition decides whether @trpc/server#TRPCError runs |
+| 104 | `TRPC-012` | [src/backend/router/support.ts:154](https://github.com/sonastea/misorter/blob/406814315d0299b081cd7e0114ff2772db1ad0b7/src/backend/router/support.ts#L154) | A condition decides whether @trpc/server#TRPCError runs |
+| 105 | `TRPC-012` | [src/backend/router/twitch.ts:18](https://github.com/sonastea/misorter/blob/406814315d0299b081cd7e0114ff2772db1ad0b7/src/backend/router/twitch.ts#L18) | A condition decides whether @trpc/server#TRPCError runs |
+| 106 | `TRPC-012` | [src/backend/router/twitch.ts:77](https://github.com/sonastea/misorter/blob/406814315d0299b081cd7e0114ff2772db1ad0b7/src/backend/router/twitch.ts#L77) | A condition decides whether @trpc/server#TRPCError runs |
+| 107 | `TRPC-012` | [src/backend/router/twitch.ts:86](https://github.com/sonastea/misorter/blob/406814315d0299b081cd7e0114ff2772db1ad0b7/src/backend/router/twitch.ts#L86) | A condition decides whether @trpc/server#TRPCError runs |
 | 108 | `VALIBOT-006` | [src/backend/admin-audit.ts:39](https://github.com/sonastea/misorter/blob/406814315d0299b081cd7e0114ff2772db1ad0b7/src/backend/admin-audit.ts#L39) | Cannot verify valibot#safeParse ~run |
 | 109 | `VALIBOT-006` | [src/backend/admin-audit.ts:82](https://github.com/sonastea/misorter/blob/406814315d0299b081cd7e0114ff2772db1ad0b7/src/backend/admin-audit.ts#L82) | Cannot verify valibot#parse ~run |
 | 110 | `VALIBOT-006` | [src/backend/router/listing.ts:189](https://github.com/sonastea/misorter/blob/406814315d0299b081cd7e0114ff2772db1ad0b7/src/backend/router/listing.ts#L189) | Cannot verify valibot#safeParse ~run |
 | 111 | `VALIBOT-006` | [src/backend/router/listing.ts:196](https://github.com/sonastea/misorter/blob/406814315d0299b081cd7e0114ff2772db1ad0b7/src/backend/router/listing.ts#L196) | Cannot verify valibot#safeParse ~run |
 | 112 | `VALIBOT-006` | [src/backend/router/listing.ts:560](https://github.com/sonastea/misorter/blob/406814315d0299b081cd7e0114ff2772db1ad0b7/src/backend/router/listing.ts#L560) | Cannot verify valibot#is ~run |
 | 113 | `VALIBOT-006` | [src/backend/router/listing.ts:663](https://github.com/sonastea/misorter/blob/406814315d0299b081cd7e0114ff2772db1ad0b7/src/backend/router/listing.ts#L663) | Cannot verify valibot#safeParse ~run |
-| 114 | `VALIBOT-006` | [src/backend/router/notice.ts:187](https://github.com/sonastea/misorter/blob/406814315d0299b081cd7e0114ff2772db1ad0b7/src/backend/router/notice.ts#L187) | Cannot verify valibot#safeParse ~run |
+| 114 | `VALIBOT-006` | [src/backend/router/notice.ts:187](https://github.com/sonastea/misorter/blob/406814315d0299b081cd7e0114ff2772db1ad0b7/src/backend/router/notice.ts#L187) | A condition decides whether valibot#safeParse runs |
 | 115 | `VALIBOT-006` | [src/backend/signoz.ts:35](https://github.com/sonastea/misorter/blob/406814315d0299b081cd7e0114ff2772db1ad0b7/src/backend/signoz.ts#L35) | Cannot verify valibot#parse ~run |
 | 116 | `VALIBOT-006` | [src/components/ListTitleEdit.tsx:29](https://github.com/sonastea/misorter/blob/406814315d0299b081cd7e0114ff2772db1ad0b7/src/components/ListTitleEdit.tsx#L29) | Cannot verify valibot#safeParse ~run |
 | 117 | `VALIBOT-006` | [src/components/Setup.tsx:302](https://github.com/sonastea/misorter/blob/406814315d0299b081cd7e0114ff2772db1ad0b7/src/components/Setup.tsx#L302) | Cannot verify valibot#safeParse ~run |
@@ -367,7 +368,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/sonastea/misorter.git

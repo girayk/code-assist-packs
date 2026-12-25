@@ -1,26 +1,26 @@
 # autobrr/autobrr
 
-The scan reported no problems. 532 of the 2,370 checks stayed open.
+The scan reported no problems. 532 of the 2,365 checks stayed open.
 
 | | |
 |---|---|
 | Project | [autobrr/autobrr](https://github.com/autobrr/autobrr) |
 | Commit | [`95d8727`](https://github.com/autobrr/autobrr/tree/95d87276de7232208b8741396c04bc9a8dc64eb4) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 194 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 2,370 checks. A check is one rule applied to one place in the code.
+Code Assist made 2,365 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
-| Passed | 1,785 | The code follows the rule |
+| Passed | 1,780 | The code follows the rule |
 | Open | 532 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 53 | The rule does not concern this place or the installed version |
-| **Total** | **2,370** | |
+| **Total** | **2,365** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 532 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 521 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 11 | It is added in a way that the source does not show completely. |
 | **Total** | **532** | |
 
 To see all 532 open checks, filter [autobrr__autobrr.csv](autobrr__autobrr.csv) by the outcome `Open`.
@@ -53,22 +54,21 @@ The following table lists the libraries in this project that have a rule pack.
 | `@tanstack/react-table` | 9.3.1 | 0 | 10 | 2 | 0 |
 | `@vitejs/plugin-react` | 6.3.1 | 0 | 6 | 0 | 1 |
 | `date-fns` | 4.4.0 | 0 | 2 | 5 | 0 |
-| `i18next` | 27.2.15 | 0 | 7 | 0 | 0 |
 | `@tanstack/react-form` | 1.33.6 | 0 | 4 | 1 | 0 |
 | `vite` | 8.4.4 | 0 | 2 | 1 | 0 |
+| `i18next` | 27.2.15 | 0 | 2 | 0 | 0 |
 | `react-dom` | 19.3.1 | 0 | 2 | 0 | 0 |
 | `tailwindcss` | 4.3.5 | 0 | 0 | 0 | 0 |
-| **Total** | | **0** | **1,785** | **532** | **53** |
+| **Total** | | **0** | **1,780** | **532** | **53** |
 
 <details>
-<summary>Results by rule (86 rules)</summary>
+<summary>Results by rule (85 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
 | [`DATEFNS-008`](https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/src/format/index.ts#L346-L376) | 0 | 2 | 5 | 0 |
 | [`I18NEXT-001`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L369-L371) | 0 | 1 | 0 | 0 |
 | [`I18NEXT-006`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/package.json#L59-L61) | 0 | 1 | 0 | 0 |
-| [`I18NEXT-008`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L520-L534) | 0 | 5 | 0 | 0 |
 | [`REACT-003`](https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react/src/ReactMemo.js#L12-L29) | 0 | 1 | 0 | 0 |
 | [`REACT-007`](https://github.com/reactjs/react.dev/blob/3d9862bce9612a3aefb110d6e1f623e907e8bce2/src/content/reference/react/lazy.md#L33-L39) | 0 | 5 | 0 | 0 |
 | [`REACT-013`](https://github.com/reactjs/react.dev/blob/3d9862bce9612a3aefb110d6e1f623e907e8bce2/src/content/reference/react/useSyncExternalStore.md#L35-L48) | 0 | 0 | 1 | 0 |
@@ -168,7 +168,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/autobrr/autobrr.git

@@ -6,8 +6,8 @@ The scan reported no problems. 117 of the 2,018 checks stayed open.
 |---|---|
 | Project | [rhyek/nestjs-endpoints](https://github.com/rhyek/nestjs-endpoints) |
 | Commit | [`aacfb0b`](https://github.com/rhyek/nestjs-endpoints/tree/aacfb0b7adc866078f72cc29abfc9e8d870e1b81) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 794 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -17,9 +17,9 @@ Code Assist made 2,018 checks. A check is one rule applied to one place in the c
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
-| Passed | 1,876 | The code follows the rule |
+| Passed | 1,875 | The code follows the rule |
 | Open | 117 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 25 | The rule does not concern this place or the installed version |
+| Not applicable | 26 | The rule does not concern this place or the installed version |
 | **Total** | **2,018** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
@@ -32,8 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 61 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| A module or registration cannot be read | 32 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 58 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 35 | It is added in a way that the source does not show completely. |
 | An export or result cannot be read | 21 | Another function builds it. |
 | The call cannot be followed | 3 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
 | **Total** | **117** | |
@@ -44,7 +44,7 @@ The following table groups the open checks by the reason that Code Assist record
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
 | 1 | `DRIZZLE-010` | [docs/snippets/src/db/db.module.ts:11](https://github.com/rhyek/nestjs-endpoints/blob/aacfb0b7adc866078f72cc29abfc9e8d870e1b81/docs/snippets/src/db/db.module.ts#L11) | Unresolved argument of drizzle-orm/node-postgres#drizzle |
-| 2 | `NEST-ASYNC-CONTEXT-001` | [packages/test/test-app-express/src/ledger/router.ts:85](https://github.com/rhyek/nestjs-endpoints/blob/aacfb0b7adc866078f72cc29abfc9e8d870e1b81/packages/test/test-app-express/src/ledger/router.ts#L85) | Unresolved argument of node:async_hooks#AsyncLocalStorage |
+| 2 | `NEST-ASYNC-CONTEXT-001` | [packages/test/test-app-express/src/ledger/router.ts:85](https://github.com/rhyek/nestjs-endpoints/blob/aacfb0b7adc866078f72cc29abfc9e8d870e1b81/packages/test/test-app-express/src/ledger/router.ts#L85) | A condition decides whether node:async_hooks#AsyncLocalStorage runs |
 | 3 | `NEST-INT-001` | [benchmarks/nestjs-app/src/app.controller.ts:38](https://github.com/rhyek/nestjs-endpoints/blob/aacfb0b7adc866078f72cc29abfc9e8d870e1b81/benchmarks/nestjs-app/src/app.controller.ts#L38) | Unresolved callable member intercept |
 | 4 | `NEST-INT-001` | [benchmarks/nestjs-app/src/breakdown/controllers.ts:58](https://github.com/rhyek/nestjs-endpoints/blob/aacfb0b7adc866078f72cc29abfc9e8d870e1b81/benchmarks/nestjs-app/src/breakdown/controllers.ts#L58) | Unresolved callable member intercept |
 | 5 | `NEST-MOD-001` | [benchmarks/nestjs-endpoints-app/src/app.module.ts:6](https://github.com/rhyek/nestjs-endpoints/blob/aacfb0b7adc866078f72cc29abfc9e8d870e1b81/benchmarks/nestjs-endpoints-app/src/app.module.ts#L6) | Unresolved import marker |
@@ -103,8 +103,8 @@ The following table groups the open checks by the reason that Code Assist record
 | 58 | `NEST-TEST-001` | [packages/test/test-app-express/test/router-context.e2e-spec.ts:172](https://github.com/rhyek/nestjs-endpoints/blob/aacfb0b7adc866078f72cc29abfc9e8d870e1b81/packages/test/test-app-express/test/router-context.e2e-spec.ts#L172) | Unresolved lookup lifetime |
 | 59 | `NEST-TEST-001` | [packages/test/test-app-express/test/router-context.e2e-spec.ts:172](https://github.com/rhyek/nestjs-endpoints/blob/aacfb0b7adc866078f72cc29abfc9e8d870e1b81/packages/test/test-app-express/test/router-context.e2e-spec.ts#L172) | Unresolved lookup lifetime |
 | 60 | `NEST-TEST-002` | [packages/test/test-app-express/test/invoke-routers.e2e-spec.ts:17](https://github.com/rhyek/nestjs-endpoints/blob/aacfb0b7adc866078f72cc29abfc9e8d870e1b81/packages/test/test-app-express/test/invoke-routers.e2e-spec.ts#L17) | Unresolved argument of @nestjs/testing#Test.createTestingModule |
-| 61 | `REACT-DOM-001` | [packages/test/test-journey/assets/project/apps/web/src/main.tsx:10](https://github.com/rhyek/nestjs-endpoints/blob/aacfb0b7adc866078f72cc29abfc9e8d870e1b81/packages/test/test-journey/assets/project/apps/web/src/main.tsx#L10) | Unresolved argument of react-dom/client#default.createRoot |
-| 62 | `RXJS-008` | [packages/test/test-app-express/src/app.module.ts:21](https://github.com/rhyek/nestjs-endpoints/blob/aacfb0b7adc866078f72cc29abfc9e8d870e1b81/packages/test/test-app-express/src/app.module.ts#L21) | Unresolved argument of rxjs#throwError |
+| 61 | `REACT-DOM-001` | [packages/test/test-journey/assets/project/apps/web/src/main.tsx:10](https://github.com/rhyek/nestjs-endpoints/blob/aacfb0b7adc866078f72cc29abfc9e8d870e1b81/packages/test/test-journey/assets/project/apps/web/src/main.tsx#L10) | A condition decides whether react-dom/client#default.createRoot runs |
+| 62 | `RXJS-008` | [packages/test/test-app-express/src/app.module.ts:21](https://github.com/rhyek/nestjs-endpoints/blob/aacfb0b7adc866078f72cc29abfc9e8d870e1b81/packages/test/test-app-express/src/app.module.ts#L21) | A condition decides whether rxjs#throwError runs |
 | 63 | `SUPERTEST-001` | [packages/test/test-app-express/test/listed-routers.e2e-spec.ts:24](https://github.com/rhyek/nestjs-endpoints/blob/aacfb0b7adc866078f72cc29abfc9e8d870e1b81/packages/test/test-app-express/test/listed-routers.e2e-spec.ts#L24) | Unresolved argument of supertest#default |
 | 64 | `SUPERTEST-001` | [packages/test/test-app-express/test/router-middleware.e2e-spec.ts:105](https://github.com/rhyek/nestjs-endpoints/blob/aacfb0b7adc866078f72cc29abfc9e8d870e1b81/packages/test/test-app-express/test/router-middleware.e2e-spec.ts#L105) | Unresolved argument of supertest#default |
 | 65 | `TQ-FORM-001` | [examples/file-based-routing/packages/client/test/catering.spec.tsx:21](https://github.com/rhyek/nestjs-endpoints/blob/aacfb0b7adc866078f72cc29abfc9e8d870e1b81/examples/file-based-routing/packages/client/test/catering.spec.tsx#L21) | Unresolved argument of @tanstack/react-form#useForm |
@@ -177,7 +177,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `@nestjs/testing` | 12.4.0 | 0 | 33 | 3 | 0 |
 | `react` | 19.2.8, 19.3.1 | 0 | 18 | 0 | 0 |
 | `@testing-library/user-event` | 14.6.13, 14.6.7 | 0 | 13 | 0 | 0 |
-| `@vitejs/plugin-react` | 6.1.1, 6.3.0 | 0 | 10 | 0 | 2 |
+| `@vitejs/plugin-react` | 6.1.1, 6.3.0 | 0 | 9 | 0 | 3 |
 | `axios` | 1.20.0 | 0 | 4 | 0 | 5 |
 | `vitest` | 5.0.0, 5.1.0 | 0 | 6 | 1 | 0 |
 | `@tanstack/react-form` | 1.33.6 | 0 | 2 | 3 | 0 |
@@ -192,7 +192,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `fastify` | 5.12.8 | 0 | 0 | 0 | 0 |
 | `vite` | 8.2.2, 8.4.0 | 0 | 0 | 0 | 0 |
 | `vue` | 3.5.45 | 0 | 0 | 0 | 0 |
-| **Total** | | **0** | **1,876** | **117** | **25** |
+| **Total** | | **0** | **1,875** | **117** | **26** |
 
 <details>
 <summary>Results by rule (89 rules)</summary>
@@ -270,7 +270,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`VITE-REACT-002`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L117-L119) | 0 | 2 | 0 | 0 |
 | [`VITE-REACT-003`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L500-L501) | 0 | 2 | 0 | 0 |
 | [`VITE-REACT-004`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L233-L234) | 0 | 2 | 0 | 0 |
-| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 2 | 0 | 0 |
+| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 1 | 0 | 1 |
 | [`VITE-REACT-006`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L353-L361) | 0 | 2 | 0 | 0 |
 | [`VITE-REACT-007`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L118-L146) | 0 | 0 | 0 | 2 |
 | [`VITEST-002`](https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/packages/vitest/src/runtime/runner/hooks.ts#L74-L203) | 0 | 4 | 1 | 0 |
@@ -305,7 +305,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/rhyek/nestjs-endpoints.git

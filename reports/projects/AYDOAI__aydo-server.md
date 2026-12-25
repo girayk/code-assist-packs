@@ -6,8 +6,8 @@ The scan reported no problems. 15 of the 29 checks stayed open.
 |---|---|
 | Project | [AYDOAI/aydo-server](https://github.com/AYDOAI/aydo-server) |
 | Commit | [`105af6b`](https://github.com/AYDOAI/aydo-server/tree/105af6bcb4473289e85a2d7d8c002f1c22e6cf00) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 67 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 15 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 14 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 1 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | **Total** | **15** | |
 
 <details>
@@ -41,20 +42,20 @@ The following table groups the open checks by the reason that Code Assist record
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
 | 1 | `JWT-002` | [src/mixins/config.ts:79](https://github.com/AYDOAI/aydo-server/blob/105af6bcb4473289e85a2d7d8c002f1c22e6cf00/src/mixins/config.ts#L79) | Unresolved argument of jsonwebtoken#sign |
-| 2 | `JWT-003` | [src/routes/routes.ts:62](https://github.com/AYDOAI/aydo-server/blob/105af6bcb4473289e85a2d7d8c002f1c22e6cf00/src/routes/routes.ts#L62) | Unresolved argument of jsonwebtoken#verify |
-| 3 | `JWT-004` | [src/routes/routes.ts:62](https://github.com/AYDOAI/aydo-server/blob/105af6bcb4473289e85a2d7d8c002f1c22e6cf00/src/routes/routes.ts#L62) | Unresolved argument of jsonwebtoken#verify |
-| 4 | `JWT-009` | [src/routes/routes.ts:62](https://github.com/AYDOAI/aydo-server/blob/105af6bcb4473289e85a2d7d8c002f1c22e6cf00/src/routes/routes.ts#L62) | Cannot verify jsonwebtoken#verify algorithms |
-| 5 | `JWT-010` | [src/routes/routes.ts:62](https://github.com/AYDOAI/aydo-server/blob/105af6bcb4473289e85a2d7d8c002f1c22e6cf00/src/routes/routes.ts#L62) | Cannot verify jsonwebtoken#verify nonce |
-| 6 | `JWT-013` | [src/routes/routes.ts:62](https://github.com/AYDOAI/aydo-server/blob/105af6bcb4473289e85a2d7d8c002f1c22e6cf00/src/routes/routes.ts#L62) | Cannot verify jsonwebtoken#verify clockTimestamp |
-| 7 | `JWT-014` | [src/routes/routes.ts:62](https://github.com/AYDOAI/aydo-server/blob/105af6bcb4473289e85a2d7d8c002f1c22e6cf00/src/routes/routes.ts#L62) | Cannot verify jsonwebtoken#verify allowInvalidAsymmetricKeyTypes |
-| 8 | `JWT-016` | [src/routes/routes.ts:62](https://github.com/AYDOAI/aydo-server/blob/105af6bcb4473289e85a2d7d8c002f1c22e6cf00/src/routes/routes.ts#L62) | Cannot verify jsonwebtoken#verify algorithms |
-| 9 | `JWT-017` | [src/routes/routes.ts:62](https://github.com/AYDOAI/aydo-server/blob/105af6bcb4473289e85a2d7d8c002f1c22e6cf00/src/routes/routes.ts#L62) | Cannot verify jsonwebtoken#verify ignoreExpiration, ignoreNotBefore |
-| 10 | `SEQUELIZE-005` | [lib/sequelize.ts:5](https://github.com/AYDOAI/aydo-server/blob/105af6bcb4473289e85a2d7d8c002f1c22e6cf00/lib/sequelize.ts#L5) | Cannot verify sequelize#Sequelize operatorsAliases |
-| 11 | `SEQUELIZE-005` | [lib/sequelize.ts:38](https://github.com/AYDOAI/aydo-server/blob/105af6bcb4473289e85a2d7d8c002f1c22e6cf00/lib/sequelize.ts#L38) | Cannot verify sequelize#Sequelize operatorsAliases |
-| 12 | `SEQUELIZE-009` | [lib/sequelize.ts:5](https://github.com/AYDOAI/aydo-server/blob/105af6bcb4473289e85a2d7d8c002f1c22e6cf00/lib/sequelize.ts#L5) | Cannot verify sequelize#Sequelize dialect |
-| 13 | `SEQUELIZE-009` | [lib/sequelize.ts:38](https://github.com/AYDOAI/aydo-server/blob/105af6bcb4473289e85a2d7d8c002f1c22e6cf00/lib/sequelize.ts#L38) | Cannot verify sequelize#Sequelize dialect |
-| 14 | `SEQUELIZE-010` | [lib/sequelize.ts:5](https://github.com/AYDOAI/aydo-server/blob/105af6bcb4473289e85a2d7d8c002f1c22e6cf00/lib/sequelize.ts#L5) | Cannot verify sequelize#Sequelize timezone |
-| 15 | `SEQUELIZE-010` | [lib/sequelize.ts:38](https://github.com/AYDOAI/aydo-server/blob/105af6bcb4473289e85a2d7d8c002f1c22e6cf00/lib/sequelize.ts#L38) | Cannot verify sequelize#Sequelize timezone |
+| 2 | `JWT-003` | [src/routes/routes.ts:62](https://github.com/AYDOAI/aydo-server/blob/105af6bcb4473289e85a2d7d8c002f1c22e6cf00/src/routes/routes.ts#L62) | A condition decides whether jsonwebtoken#verify runs |
+| 3 | `JWT-004` | [src/routes/routes.ts:62](https://github.com/AYDOAI/aydo-server/blob/105af6bcb4473289e85a2d7d8c002f1c22e6cf00/src/routes/routes.ts#L62) | A condition decides whether jsonwebtoken#verify runs |
+| 4 | `JWT-009` | [src/routes/routes.ts:62](https://github.com/AYDOAI/aydo-server/blob/105af6bcb4473289e85a2d7d8c002f1c22e6cf00/src/routes/routes.ts#L62) | A condition decides whether jsonwebtoken#verify runs |
+| 5 | `JWT-010` | [src/routes/routes.ts:62](https://github.com/AYDOAI/aydo-server/blob/105af6bcb4473289e85a2d7d8c002f1c22e6cf00/src/routes/routes.ts#L62) | A condition decides whether jsonwebtoken#verify runs |
+| 6 | `JWT-013` | [src/routes/routes.ts:62](https://github.com/AYDOAI/aydo-server/blob/105af6bcb4473289e85a2d7d8c002f1c22e6cf00/src/routes/routes.ts#L62) | A condition decides whether jsonwebtoken#verify runs |
+| 7 | `JWT-014` | [src/routes/routes.ts:62](https://github.com/AYDOAI/aydo-server/blob/105af6bcb4473289e85a2d7d8c002f1c22e6cf00/src/routes/routes.ts#L62) | A condition decides whether jsonwebtoken#verify runs |
+| 8 | `JWT-016` | [src/routes/routes.ts:62](https://github.com/AYDOAI/aydo-server/blob/105af6bcb4473289e85a2d7d8c002f1c22e6cf00/src/routes/routes.ts#L62) | A condition decides whether jsonwebtoken#verify runs |
+| 9 | `JWT-017` | [src/routes/routes.ts:62](https://github.com/AYDOAI/aydo-server/blob/105af6bcb4473289e85a2d7d8c002f1c22e6cf00/src/routes/routes.ts#L62) | A condition decides whether jsonwebtoken#verify runs |
+| 10 | `SEQUELIZE-005` | [lib/sequelize.ts:5](https://github.com/AYDOAI/aydo-server/blob/105af6bcb4473289e85a2d7d8c002f1c22e6cf00/lib/sequelize.ts#L5) | A condition decides whether sequelize#Sequelize runs |
+| 11 | `SEQUELIZE-005` | [lib/sequelize.ts:38](https://github.com/AYDOAI/aydo-server/blob/105af6bcb4473289e85a2d7d8c002f1c22e6cf00/lib/sequelize.ts#L38) | A condition decides whether sequelize#Sequelize runs |
+| 12 | `SEQUELIZE-009` | [lib/sequelize.ts:5](https://github.com/AYDOAI/aydo-server/blob/105af6bcb4473289e85a2d7d8c002f1c22e6cf00/lib/sequelize.ts#L5) | A condition decides whether sequelize#Sequelize runs |
+| 13 | `SEQUELIZE-009` | [lib/sequelize.ts:38](https://github.com/AYDOAI/aydo-server/blob/105af6bcb4473289e85a2d7d8c002f1c22e6cf00/lib/sequelize.ts#L38) | A condition decides whether sequelize#Sequelize runs |
+| 14 | `SEQUELIZE-010` | [lib/sequelize.ts:5](https://github.com/AYDOAI/aydo-server/blob/105af6bcb4473289e85a2d7d8c002f1c22e6cf00/lib/sequelize.ts#L5) | A condition decides whether sequelize#Sequelize runs |
+| 15 | `SEQUELIZE-010` | [lib/sequelize.ts:38](https://github.com/AYDOAI/aydo-server/blob/105af6bcb4473289e85a2d7d8c002f1c22e6cf00/lib/sequelize.ts#L38) | A condition decides whether sequelize#Sequelize runs |
 
 </details>
 
@@ -116,7 +117,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/AYDOAI/aydo-server.git

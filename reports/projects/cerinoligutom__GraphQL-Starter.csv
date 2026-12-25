@@ -44,8 +44,8 @@ express,EXPRESS-018,Passed,src/create-app.ts,37,
 express,EXPRESS-022,Passed,src/modules/auth/routes/index.ts,10,
 express,EXPRESS-022,Passed,src/modules/auth/routes/index.ts,11,
 express,EXPRESS-022,Passed,src/modules/auth/routes/index.ts,12,
-express,EXPRESS-022,Open,src/modules/auth/routes/index.ts,15,Unresolved argument of express#default.Router
-express,EXPRESS-022,Open,src/modules/auth/routes/index.ts,17,Unresolved argument of express#default.Router
+express,EXPRESS-022,Open,src/modules/auth/routes/index.ts,15,A condition decides whether express#default.Router runs
+express,EXPRESS-022,Open,src/modules/auth/routes/index.ts,17,A condition decides whether express#default.Router runs
 express,EXPRESS-022,Passed,src/modules/maintenance/routes/index.ts,6,
 express,EXPRESS-022,Passed,src/modules/user/routes/index.ts,7,
 express,EXPRESS-022,Passed,src/modules/user/routes/index.ts,9,
@@ -133,6 +133,9 @@ pg,PG-003,Passed,package.json,1,
 pg,PG-004,Open,tests/integration/global-setup.ts,60,Unresolved condition argument of pg#default.Client
 pg,PG-004,Open,tests/integration/setup.ts,16,Unresolved condition argument of pg#default.Client
 pg,PG-004,Open,tests/integration/setup.ts,17,Unresolved condition argument of pg#default.Client
+pg,PG-006,Open,tests/integration/global-setup.ts,60,Unresolved argument of pg#default.Client
+pg,PG-006,Open,tests/integration/setup.ts,16,Unresolved argument of pg#default.Client
+pg,PG-006,Open,tests/integration/setup.ts,17,Unresolved argument of pg#default.Client
 pg,PG-008,Open,tests/integration/global-setup.ts,60,Cannot verify pg#default.Client text
 pg,PG-008,Open,tests/integration/setup.ts,16,Cannot verify pg#default.Client text
 pg,PG-008,Open,tests/integration/setup.ts,17,Cannot verify pg#default.Client text
@@ -193,6 +196,3 @@ zod,ZOD-056,Passed,src/db/schema/index.ts,27,
 zod,ZOD-056,Passed,src/db/schema/index.ts,28,
 zod,ZOD-056,Passed,src/modules/pet/use-cases/get-pets.use-case.ts,10,
 zod,ZOD-056,Passed,src/modules/pet/use-cases/get-pets.use-case.ts,11,
-pg,PG-006,Failed,,,location withheld
-pg,PG-006,Failed,,,location withheld
-pg,PG-006,Failed,,,location withheld

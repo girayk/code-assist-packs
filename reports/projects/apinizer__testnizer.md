@@ -6,8 +6,8 @@ The scan reported no problems. 55 of the 9,994 checks stayed open.
 |---|---|
 | Project | [apinizer/testnizer](https://github.com/apinizer/testnizer), "Testnizer — Cross-platform desktop API testing application" |
 | Commit | [`e272c74`](https://github.com/apinizer/testnizer/tree/e272c748970af1e17a36db9336e8855bc398643d) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 2,392 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 55 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 39 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 16 | It is added in a way that the source does not show completely. |
 | **Total** | **55** | |
 
 <details>
@@ -50,8 +51,8 @@ The following table groups the open checks by the reason that Code Assist record
 | 8 | `AXIOS-011` | [src/main/protocols/http.engine.ts:968](https://github.com/apinizer/testnizer/blob/e272c748970af1e17a36db9336e8855bc398643d/src/main/protocols/http.engine.ts#L968) | Cannot verify axios#default.request validateStatus |
 | 9 | `JOSE-002` | [src/main/lib/jose-runtime.ts:144](https://github.com/apinizer/testnizer/blob/e272c748970af1e17a36db9336e8855bc398643d/src/main/lib/jose-runtime.ts#L144) | Unresolved argument of jose#importJWK |
 | 10 | `JOSE-002` | [src/renderer/lib/tools/jwk.ts:337](https://github.com/apinizer/testnizer/blob/e272c748970af1e17a36db9336e8855bc398643d/src/renderer/lib/tools/jwk.ts#L337) | Unresolved argument of jose#importJWK |
-| 11 | `JOSE-002` | [src/renderer/lib/tools/jwt.ts:146](https://github.com/apinizer/testnizer/blob/e272c748970af1e17a36db9336e8855bc398643d/src/renderer/lib/tools/jwt.ts#L146) | Unresolved argument of jose#importJWK |
-| 12 | `JOSE-002` | [src/shared/script/jose.ts:192](https://github.com/apinizer/testnizer/blob/e272c748970af1e17a36db9336e8855bc398643d/src/shared/script/jose.ts#L192) | Unresolved argument of jose#importJWK |
+| 11 | `JOSE-002` | [src/renderer/lib/tools/jwt.ts:146](https://github.com/apinizer/testnizer/blob/e272c748970af1e17a36db9336e8855bc398643d/src/renderer/lib/tools/jwt.ts#L146) | A condition decides whether jose#importJWK runs |
+| 12 | `JOSE-002` | [src/shared/script/jose.ts:192](https://github.com/apinizer/testnizer/blob/e272c748970af1e17a36db9336e8855bc398643d/src/shared/script/jose.ts#L192) | A condition decides whether jose#importJWK runs |
 | 13 | `JOSE-003` | [src/main/lib/jose-runtime.ts:184](https://github.com/apinizer/testnizer/blob/e272c748970af1e17a36db9336e8855bc398643d/src/main/lib/jose-runtime.ts#L184) | Unresolved argument of jose#CompactSign |
 | 14 | `JOSE-003` | [src/shared/script/jose.ts:291](https://github.com/apinizer/testnizer/blob/e272c748970af1e17a36db9336e8855bc398643d/src/shared/script/jose.ts#L291) | Unresolved argument of jose#CompactSign |
 | 15 | `JOSE-004` | [src/main/lib/jose-runtime.ts:210](https://github.com/apinizer/testnizer/blob/e272c748970af1e17a36db9336e8855bc398643d/src/main/lib/jose-runtime.ts#L210) | Unresolved argument of jose#CompactEncrypt |
@@ -64,23 +65,23 @@ The following table groups the open checks by the reason that Code Assist record
 | 22 | `JOSE-008` | [src/renderer/lib/tools/jwk.ts:418](https://github.com/apinizer/testnizer/blob/e272c748970af1e17a36db9336e8855bc398643d/src/renderer/lib/tools/jwk.ts#L418) | Unresolved argument of jose#calculateJwkThumbprintUri |
 | 23 | `JOSE-010` | [src/main/lib/jose-runtime.ts:144](https://github.com/apinizer/testnizer/blob/e272c748970af1e17a36db9336e8855bc398643d/src/main/lib/jose-runtime.ts#L144) | Cannot verify jose#importJWK alg |
 | 24 | `JOSE-010` | [src/renderer/lib/tools/jwk.ts:337](https://github.com/apinizer/testnizer/blob/e272c748970af1e17a36db9336e8855bc398643d/src/renderer/lib/tools/jwk.ts#L337) | Cannot verify jose#importJWK alg |
-| 25 | `JOSE-010` | [src/renderer/lib/tools/jwt.ts:146](https://github.com/apinizer/testnizer/blob/e272c748970af1e17a36db9336e8855bc398643d/src/renderer/lib/tools/jwt.ts#L146) | Cannot verify jose#importJWK alg |
-| 26 | `JOSE-010` | [src/shared/script/jose.ts:192](https://github.com/apinizer/testnizer/blob/e272c748970af1e17a36db9336e8855bc398643d/src/shared/script/jose.ts#L192) | Cannot verify jose#importJWK alg |
+| 25 | `JOSE-010` | [src/renderer/lib/tools/jwt.ts:146](https://github.com/apinizer/testnizer/blob/e272c748970af1e17a36db9336e8855bc398643d/src/renderer/lib/tools/jwt.ts#L146) | A condition decides whether jose#importJWK runs |
+| 26 | `JOSE-010` | [src/shared/script/jose.ts:192](https://github.com/apinizer/testnizer/blob/e272c748970af1e17a36db9336e8855bc398643d/src/shared/script/jose.ts#L192) | A condition decides whether jose#importJWK runs |
 | 27 | `JOSE-011` | [src/main/lib/jose-runtime.ts:160](https://github.com/apinizer/testnizer/blob/e272c748970af1e17a36db9336e8855bc398643d/src/main/lib/jose-runtime.ts#L160) | Unresolved argument of jose#SignJWT |
 | 28 | `JOSE-011` | [src/shared/script/jose.ts:250](https://github.com/apinizer/testnizer/blob/e272c748970af1e17a36db9336e8855bc398643d/src/shared/script/jose.ts#L250) | Unresolved argument of jose#SignJWT |
-| 29 | `REACT-001` | [src/renderer/components/shared/EmptyState.tsx:58](https://github.com/apinizer/testnizer/blob/e272c748970af1e17a36db9336e8855bc398643d/src/renderer/components/shared/EmptyState.tsx#L58) | Unresolved argument of react#createElement |
-| 30 | `REACT-001` | [tests/renderer/reveal-suite-item.test.tsx:109](https://github.com/apinizer/testnizer/blob/e272c748970af1e17a36db9336e8855bc398643d/tests/renderer/reveal-suite-item.test.tsx#L109) | Unresolved argument of react#default.createElement |
+| 29 | `REACT-001` | [src/renderer/components/shared/EmptyState.tsx:58](https://github.com/apinizer/testnizer/blob/e272c748970af1e17a36db9336e8855bc398643d/src/renderer/components/shared/EmptyState.tsx#L58) | A condition decides whether react#createElement runs |
+| 30 | `REACT-001` | [tests/renderer/reveal-suite-item.test.tsx:109](https://github.com/apinizer/testnizer/blob/e272c748970af1e17a36db9336e8855bc398643d/tests/renderer/reveal-suite-item.test.tsx#L109) | A condition decides whether react#default.createElement runs |
 | 31 | `REACT-018` | [src/renderer/lib/use-stale-guard.ts:57](https://github.com/apinizer/testnizer/blob/e272c748970af1e17a36db9336e8855bc398643d/src/renderer/lib/use-stale-guard.ts#L57) | Unresolved argument of react#useEffect |
-| 32 | `REACT-DOM-003` | [src/renderer/components/layout/ToolsDropdown.tsx:158](https://github.com/apinizer/testnizer/blob/e272c748970af1e17a36db9336e8855bc398643d/src/renderer/components/layout/ToolsDropdown.tsx#L158) | Unresolved argument of react-dom#createPortal |
-| 33 | `REACT-DOM-003` | [src/renderer/components/layout/Workbench.tsx:834](https://github.com/apinizer/testnizer/blob/e272c748970af1e17a36db9336e8855bc398643d/src/renderer/components/layout/Workbench.tsx#L834) | Unresolved argument of react-dom#createPortal |
-| 34 | `REACT-DOM-003` | [src/renderer/components/mock/MockNewMenu.tsx:168](https://github.com/apinizer/testnizer/blob/e272c748970af1e17a36db9336e8855bc398643d/src/renderer/components/mock/MockNewMenu.tsx#L168) | Unresolved argument of react-dom#createPortal |
-| 35 | `REACT-DOM-003` | [src/renderer/components/protocols/ai-chat/AiProviderSelect.tsx:83](https://github.com/apinizer/testnizer/blob/e272c748970af1e17a36db9336e8855bc398643d/src/renderer/components/protocols/ai-chat/AiProviderSelect.tsx#L83) | Unresolved argument of react-dom#createPortal |
-| 36 | `REACT-DOM-003` | [src/renderer/components/protocols/mcp/McpCopyAsMenu.tsx:141](https://github.com/apinizer/testnizer/blob/e272c748970af1e17a36db9336e8855bc398643d/src/renderer/components/protocols/mcp/McpCopyAsMenu.tsx#L141) | Unresolved argument of react-dom#createPortal |
-| 37 | `REACT-DOM-003` | [src/renderer/components/shared/EnvironmentSelector.tsx:114](https://github.com/apinizer/testnizer/blob/e272c748970af1e17a36db9336e8855bc398643d/src/renderer/components/shared/EnvironmentSelector.tsx#L114) | Unresolved argument of react-dom#createPortal |
-| 38 | `REACT-DOM-003` | [src/renderer/components/shared/VariableAutocompleteInput.tsx:523](https://github.com/apinizer/testnizer/blob/e272c748970af1e17a36db9336e8855bc398643d/src/renderer/components/shared/VariableAutocompleteInput.tsx#L523) | Unresolved argument of react-dom#createPortal |
-| 39 | `REACT-DOM-003` | [src/renderer/components/shared/VariableAutocompleteInput.tsx:625](https://github.com/apinizer/testnizer/blob/e272c748970af1e17a36db9336e8855bc398643d/src/renderer/components/shared/VariableAutocompleteInput.tsx#L625) | Unresolved argument of react-dom#createPortal |
-| 40 | `REACT-DOM-003` | [src/renderer/components/sidebar/ImportDropdown.tsx:103](https://github.com/apinizer/testnizer/blob/e272c748970af1e17a36db9336e8855bc398643d/src/renderer/components/sidebar/ImportDropdown.tsx#L103) | Unresolved argument of react-dom#createPortal |
-| 41 | `REACT-DOM-003` | [src/renderer/components/sidebar/NewDropdown.tsx:166](https://github.com/apinizer/testnizer/blob/e272c748970af1e17a36db9336e8855bc398643d/src/renderer/components/sidebar/NewDropdown.tsx#L166) | Unresolved argument of react-dom#createPortal |
+| 32 | `REACT-DOM-003` | [src/renderer/components/layout/ToolsDropdown.tsx:158](https://github.com/apinizer/testnizer/blob/e272c748970af1e17a36db9336e8855bc398643d/src/renderer/components/layout/ToolsDropdown.tsx#L158) | A condition decides whether react-dom#createPortal runs |
+| 33 | `REACT-DOM-003` | [src/renderer/components/layout/Workbench.tsx:834](https://github.com/apinizer/testnizer/blob/e272c748970af1e17a36db9336e8855bc398643d/src/renderer/components/layout/Workbench.tsx#L834) | A condition decides whether react-dom#createPortal runs |
+| 34 | `REACT-DOM-003` | [src/renderer/components/mock/MockNewMenu.tsx:168](https://github.com/apinizer/testnizer/blob/e272c748970af1e17a36db9336e8855bc398643d/src/renderer/components/mock/MockNewMenu.tsx#L168) | A condition decides whether react-dom#createPortal runs |
+| 35 | `REACT-DOM-003` | [src/renderer/components/protocols/ai-chat/AiProviderSelect.tsx:83](https://github.com/apinizer/testnizer/blob/e272c748970af1e17a36db9336e8855bc398643d/src/renderer/components/protocols/ai-chat/AiProviderSelect.tsx#L83) | A condition decides whether react-dom#createPortal runs |
+| 36 | `REACT-DOM-003` | [src/renderer/components/protocols/mcp/McpCopyAsMenu.tsx:141](https://github.com/apinizer/testnizer/blob/e272c748970af1e17a36db9336e8855bc398643d/src/renderer/components/protocols/mcp/McpCopyAsMenu.tsx#L141) | A condition decides whether react-dom#createPortal runs |
+| 37 | `REACT-DOM-003` | [src/renderer/components/shared/EnvironmentSelector.tsx:114](https://github.com/apinizer/testnizer/blob/e272c748970af1e17a36db9336e8855bc398643d/src/renderer/components/shared/EnvironmentSelector.tsx#L114) | A condition decides whether react-dom#createPortal runs |
+| 38 | `REACT-DOM-003` | [src/renderer/components/shared/VariableAutocompleteInput.tsx:523](https://github.com/apinizer/testnizer/blob/e272c748970af1e17a36db9336e8855bc398643d/src/renderer/components/shared/VariableAutocompleteInput.tsx#L523) | A condition decides whether react-dom#createPortal runs |
+| 39 | `REACT-DOM-003` | [src/renderer/components/shared/VariableAutocompleteInput.tsx:625](https://github.com/apinizer/testnizer/blob/e272c748970af1e17a36db9336e8855bc398643d/src/renderer/components/shared/VariableAutocompleteInput.tsx#L625) | A condition decides whether react-dom#createPortal runs |
+| 40 | `REACT-DOM-003` | [src/renderer/components/sidebar/ImportDropdown.tsx:103](https://github.com/apinizer/testnizer/blob/e272c748970af1e17a36db9336e8855bc398643d/src/renderer/components/sidebar/ImportDropdown.tsx#L103) | A condition decides whether react-dom#createPortal runs |
+| 41 | `REACT-DOM-003` | [src/renderer/components/sidebar/NewDropdown.tsx:166](https://github.com/apinizer/testnizer/blob/e272c748970af1e17a36db9336e8855bc398643d/src/renderer/components/sidebar/NewDropdown.tsx#L166) | A condition decides whether react-dom#createPortal runs |
 | 42 | `SOCKETIO-004` | [scripts/socketio-echo-server.cjs:52](https://github.com/apinizer/testnizer/blob/e272c748970af1e17a36db9336e8855bc398643d/scripts/socketio-echo-server.cjs#L52) | Unresolved argument of socket.io#Server |
 | 43 | `SOCKETIO-004` | [tests/e2e/servers/socketio-server.ts:23](https://github.com/apinizer/testnizer/blob/e272c748970af1e17a36db9336e8855bc398643d/tests/e2e/servers/socketio-server.ts#L23) | Unresolved argument of socket.io#Server |
 | 44 | `SOCKETIO-004` | [tests/main/handlers/realtime-grpc-certificates.test.ts:101](https://github.com/apinizer/testnizer/blob/e272c748970af1e17a36db9336e8855bc398643d/tests/main/handlers/realtime-grpc-certificates.test.ts#L101) | Unresolved argument of socket.io#Server |
@@ -210,7 +211,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/apinizer/testnizer.git

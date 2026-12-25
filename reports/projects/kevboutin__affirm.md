@@ -6,8 +6,8 @@ The scan reported no problems. 9 of the 186 checks stayed open.
 |---|---|
 | Project | [kevboutin/affirm](https://github.com/kevboutin/affirm), "Centralized authentication/authorization services" |
 | Commit | [`50d3cb3`](https://github.com/kevboutin/affirm/tree/50d3cb337a1ef84ec377a7f4282836fb38f428ab) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 61 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 9 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 5 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 4 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | **Total** | **9** | |
 
 <details>
@@ -40,12 +41,12 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `HONO-018` | [src/createApp.ts:59](https://github.com/kevboutin/affirm/blob/50d3cb337a1ef84ec377a7f4282836fb38f428ab/src/createApp.ts#L59) | Cannot verify hono/jwk#jwk keys, jwks_uri |
-| 2 | `HONO-018` | [src/createApp.ts:65](https://github.com/kevboutin/affirm/blob/50d3cb337a1ef84ec377a7f4282836fb38f428ab/src/createApp.ts#L65) | Cannot verify hono/jwk#jwk keys, jwks_uri |
-| 3 | `HONO-018` | [src/createApp.ts:71](https://github.com/kevboutin/affirm/blob/50d3cb337a1ef84ec377a7f4282836fb38f428ab/src/createApp.ts#L71) | Cannot verify hono/jwk#jwk keys, jwks_uri |
+| 1 | `HONO-018` | [src/createApp.ts:59](https://github.com/kevboutin/affirm/blob/50d3cb337a1ef84ec377a7f4282836fb38f428ab/src/createApp.ts#L59) | A condition decides whether hono/jwk#jwk runs |
+| 2 | `HONO-018` | [src/createApp.ts:65](https://github.com/kevboutin/affirm/blob/50d3cb337a1ef84ec377a7f4282836fb38f428ab/src/createApp.ts#L65) | A condition decides whether hono/jwk#jwk runs |
+| 3 | `HONO-018` | [src/createApp.ts:71](https://github.com/kevboutin/affirm/blob/50d3cb337a1ef84ec377a7f4282836fb38f428ab/src/createApp.ts#L71) | A condition decides whether hono/jwk#jwk runs |
 | 4 | `JOSE-011` | [src/jwt.ts:24](https://github.com/kevboutin/affirm/blob/50d3cb337a1ef84ec377a7f4282836fb38f428ab/src/jwt.ts#L24) | Unresolved argument of jose#SignJWT |
-| 5 | `MONGOOSE-005` | [src/db/index.ts:122](https://github.com/kevboutin/affirm/blob/50d3cb337a1ef84ec377a7f4282836fb38f428ab/src/db/index.ts#L122) | Unresolved argument of mongoose#default.connect |
-| 6 | `MONGOOSE-012` | [src/db/index.ts:122](https://github.com/kevboutin/affirm/blob/50d3cb337a1ef84ec377a7f4282836fb38f428ab/src/db/index.ts#L122) | Unresolved argument of mongoose#default.connect |
+| 5 | `MONGOOSE-005` | [src/db/index.ts:122](https://github.com/kevboutin/affirm/blob/50d3cb337a1ef84ec377a7f4282836fb38f428ab/src/db/index.ts#L122) | A condition decides whether mongoose#default.connect runs |
+| 6 | `MONGOOSE-012` | [src/db/index.ts:122](https://github.com/kevboutin/affirm/blob/50d3cb337a1ef84ec377a7f4282836fb38f428ab/src/db/index.ts#L122) | A condition decides whether mongoose#default.connect runs |
 | 7 | `MONGOOSE-012` | [src/db/index.ts:138](https://github.com/kevboutin/affirm/blob/50d3cb337a1ef84ec377a7f4282836fb38f428ab/src/db/index.ts#L138) | Unresolved argument of mongoose#default.connect |
 | 8 | `MONGOOSE-012` | [src/db/index.ts:154](https://github.com/kevboutin/affirm/blob/50d3cb337a1ef84ec377a7f4282836fb38f428ab/src/db/index.ts#L154) | Unresolved argument of mongoose#default.connect |
 | 9 | `PINO-003` | [src/middleware/pinoLogger.ts:8](https://github.com/kevboutin/affirm/blob/50d3cb337a1ef84ec377a7f4282836fb38f428ab/src/middleware/pinoLogger.ts#L8) | Cannot verify pino#default transport |
@@ -108,7 +109,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/kevboutin/affirm.git

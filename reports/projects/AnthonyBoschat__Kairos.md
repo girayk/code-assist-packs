@@ -6,8 +6,8 @@ The scan reported no problems. 19 of the 1,091 checks stayed open.
 |---|---|
 | Project | [AnthonyBoschat/Kairos](https://github.com/AnthonyBoschat/Kairos) |
 | Commit | [`4e1d261`](https://github.com/AnthonyBoschat/Kairos/tree/4e1d2616d1a11fb87299bee3f14681f665d86aa1) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 173 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,8 +32,9 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 11 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 8 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | An export or result cannot be read | 5 | Another function builds it. |
+| A module or registration cannot be read | 3 | It is added in a way that the source does not show completely. |
 | The rendered output cannot be read | 2 | It comes from other components or from a condition. |
 | The call cannot be followed | 1 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
 | **Total** | **19** | |
@@ -53,9 +54,9 @@ The following table groups the open checks by the reason that Code Assist record
 | 8 | `NEXT-RSC-001` | [app/layout.tsx:1](https://github.com/AnthonyBoschat/Kairos/blob/4e1d2616d1a11fb87299bee3f14681f665d86aa1/app/layout.tsx#L1) | Unresolved nested view calls |
 | 9 | `NEXTAUTH-002` | [app/api/auth/\[...nextauth\]/route.ts:61](https://github.com/AnthonyBoschat/Kairos/blob/4e1d2616d1a11fb87299bee3f14681f665d86aa1/app/api/auth/%5B...nextauth%5D/route.ts#L61) | Cannot verify next-auth#default providers |
 | 10 | `NEXTAUTH-003` | [middleware.ts:7](https://github.com/AnthonyBoschat/Kairos/blob/4e1d2616d1a11fb87299bee3f14681f665d86aa1/middleware.ts#L7) | Cannot verify next-auth/jwt#getToken req |
-| 11 | `REACT-002` | [components/tiptap-ui-primitive/tooltip/tooltip.tsx:180](https://github.com/AnthonyBoschat/Kairos/blob/4e1d2616d1a11fb87299bee3f14681f665d86aa1/components/tiptap-ui-primitive/tooltip/tooltip.tsx#L180) | Unresolved argument of react#cloneElement |
-| 12 | `REACT-DOM-003` | [components/confirm/index.tsx:108](https://github.com/AnthonyBoschat/Kairos/blob/4e1d2616d1a11fb87299bee3f14681f665d86aa1/components/confirm/index.tsx#L108) | Unresolved argument of react-dom#createPortal |
-| 13 | `REACT-DOM-003` | [components/overlay/index.tsx:29](https://github.com/AnthonyBoschat/Kairos/blob/4e1d2616d1a11fb87299bee3f14681f665d86aa1/components/overlay/index.tsx#L29) | Unresolved argument of react-dom#createPortal |
+| 11 | `REACT-002` | [components/tiptap-ui-primitive/tooltip/tooltip.tsx:180](https://github.com/AnthonyBoschat/Kairos/blob/4e1d2616d1a11fb87299bee3f14681f665d86aa1/components/tiptap-ui-primitive/tooltip/tooltip.tsx#L180) | A condition decides whether react#cloneElement runs |
+| 12 | `REACT-DOM-003` | [components/confirm/index.tsx:108](https://github.com/AnthonyBoschat/Kairos/blob/4e1d2616d1a11fb87299bee3f14681f665d86aa1/components/confirm/index.tsx#L108) | A condition decides whether react-dom#createPortal runs |
+| 13 | `REACT-DOM-003` | [components/overlay/index.tsx:29](https://github.com/AnthonyBoschat/Kairos/blob/4e1d2616d1a11fb87299bee3f14681f665d86aa1/components/overlay/index.tsx#L29) | A condition decides whether react-dom#createPortal runs |
 | 14 | `RESEND-004` | [lib/mail.ts:21](https://github.com/AnthonyBoschat/Kairos/blob/4e1d2616d1a11fb87299bee3f14681f665d86aa1/lib/mail.ts#L21) | Unresolved argument of resend#Resend |
 | 15 | `RTK-009` | [store/slices/userSlice.ts:13](https://github.com/AnthonyBoschat/Kairos/blob/4e1d2616d1a11fb87299bee3f14681f665d86aa1/store/slices/userSlice.ts#L13) | Cannot verify @reduxjs/toolkit#createSlice initialState |
 | 16 | `RTK-015` | [store/rootReducer.ts:4](https://github.com/AnthonyBoschat/Kairos/blob/4e1d2616d1a11fb87299bee3f14681f665d86aa1/store/rootReducer.ts#L4) | Cannot verify @reduxjs/toolkit#configureStore devTools |
@@ -186,7 +187,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/AnthonyBoschat/Kairos.git

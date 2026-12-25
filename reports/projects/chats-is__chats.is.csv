@@ -10,18 +10,18 @@ ai,AI-SDK-006,Passed,src/routes/api/chat.ts,717,
 ai,AI-SDK-006,Passed,src/routes/api/speech.ts,98,
 ai,AI-SDK-006,Passed,src/server/services/web-search.ts,175,
 ai,AI-SDK-008,Passed,src/lib/message-content.test.ts,164,
-ai,AI-SDK-008,Open,src/server/services/chat-tools.ts,536,"Cannot verify ai#tool inputSchema, outputSchema, contextSchema, execute, description, title, type, strict, inputExamples, needsApproval, toModelOutput, onInputStart, onInputDelta, onInputAvailable, providerOptions, metadata, deferLoading, replay, id, args, isProviderExecuted, supportsDeferredResults"
-ai,AI-SDK-008,Open,src/server/services/chat-tools.ts,568,"Cannot verify ai#tool inputSchema, outputSchema, contextSchema, execute, description, title, type, strict, inputExamples, needsApproval, toModelOutput, onInputStart, onInputDelta, onInputAvailable, providerOptions, metadata, deferLoading, replay, id, args, isProviderExecuted, supportsDeferredResults"
-ai,AI-SDK-008,Open,src/server/services/chat-tools.ts,599,"Cannot verify ai#tool inputSchema, outputSchema, contextSchema, execute, description, title, type, strict, inputExamples, needsApproval, toModelOutput, onInputStart, onInputDelta, onInputAvailable, providerOptions, metadata, deferLoading, replay, id, args, isProviderExecuted, supportsDeferredResults"
-ai,AI-SDK-008,Open,src/server/services/chat-tools.ts,627,"Cannot verify ai#tool inputSchema, outputSchema, contextSchema, execute, description, title, type, strict, inputExamples, needsApproval, toModelOutput, onInputStart, onInputDelta, onInputAvailable, providerOptions, metadata, deferLoading, replay, id, args, isProviderExecuted, supportsDeferredResults"
-ai,AI-SDK-008,Open,src/server/services/chat-tools.ts,779,"Cannot verify ai#tool inputSchema, outputSchema, contextSchema, execute, description, title, type, strict, inputExamples, needsApproval, toModelOutput, onInputStart, onInputDelta, onInputAvailable, providerOptions, metadata, deferLoading, replay, id, args, isProviderExecuted, supportsDeferredResults"
-ai,AI-SDK-008,Open,src/server/services/chat-tools.ts,871,"Cannot verify ai#tool inputSchema, outputSchema, contextSchema, execute, description, title, type, strict, inputExamples, needsApproval, toModelOutput, onInputStart, onInputDelta, onInputAvailable, providerOptions, metadata, deferLoading, replay, id, args, isProviderExecuted, supportsDeferredResults"
-ai,AI-SDK-008,Open,src/server/services/chat-tools.ts,929,"Cannot verify ai#tool inputSchema, outputSchema, contextSchema, execute, description, title, type, strict, inputExamples, needsApproval, toModelOutput, onInputStart, onInputDelta, onInputAvailable, providerOptions, metadata, deferLoading, replay, id, args, isProviderExecuted, supportsDeferredResults"
+ai,AI-SDK-008,Open,src/server/services/chat-tools.ts,536,A condition decides whether ai#tool runs
+ai,AI-SDK-008,Open,src/server/services/chat-tools.ts,568,A condition decides whether ai#tool runs
+ai,AI-SDK-008,Open,src/server/services/chat-tools.ts,599,A condition decides whether ai#tool runs
+ai,AI-SDK-008,Open,src/server/services/chat-tools.ts,627,A condition decides whether ai#tool runs
+ai,AI-SDK-008,Open,src/server/services/chat-tools.ts,779,A condition decides whether ai#tool runs
+ai,AI-SDK-008,Open,src/server/services/chat-tools.ts,871,A condition decides whether ai#tool runs
+ai,AI-SDK-008,Open,src/server/services/chat-tools.ts,929,A condition decides whether ai#tool runs
 ai,AI-SDK-008,Passed,src/server/services/chat-tools.ts,996,
 ai,AI-SDK-008,Passed,src/server/services/chat-tools.ts,1227,
 ai,AI-SDK-008,Passed,src/server/services/chat-tools.ts,1292,
 ai,AI-SDK-008,Passed,src/server/services/web-search.ts,132,
-ai,AI-SDK-009,Open,src/lib/image-generation.ts,172,"Cannot verify ai#generateText prompt, messages"
+ai,AI-SDK-009,Open,src/lib/image-generation.ts,172,A condition decides whether ai#generateText runs
 ai,AI-SDK-009,Passed,src/lib/stream-failover.test.ts,50,
 ai,AI-SDK-009,Passed,src/lib/stream-failover.test.ts,63,
 ai,AI-SDK-009,Passed,src/routes/api/chat.ts,315,
@@ -36,8 +36,8 @@ better-auth,BETTER-AUTH-005,Not applicable,src/server/auth.ts,28,
 date-fns,DATEFNS-008,Passed,src/components/console/overview.tsx,150,
 date-fns,DATEFNS-008,Passed,src/components/console/revenue-cost-chart.tsx,18,
 date-fns,DATEFNS-008,Passed,src/components/console/revenue.tsx,289,
-date-fns,DATEFNS-008,Open,src/components/date-range-filter.tsx,134,Unresolved argument of date-fns#format
-date-fns,DATEFNS-008,Open,src/components/date-range-filter.tsx,135,Unresolved argument of date-fns#format
+date-fns,DATEFNS-008,Open,src/components/date-range-filter.tsx,134,A condition decides whether date-fns#format runs
+date-fns,DATEFNS-008,Open,src/components/date-range-filter.tsx,135,A condition decides whether date-fns#format runs
 date-fns,DATEFNS-008,Passed,src/lib/format-date.ts,31,
 date-fns,DATEFNS-008,Passed,src/lib/format-date.ts,35,
 date-fns,DATEFNS-008,Passed,src/lib/format-date.ts,40,
@@ -64,7 +64,7 @@ drizzle-orm,DRIZZLE-004,Passed,src/db/schema.ts,1061,
 drizzle-orm,DRIZZLE-004,Passed,src/db/schema.ts,1157,
 drizzle-orm,DRIZZLE-004,Passed,src/db/schema.ts,1315,
 drizzle-orm,DRIZZLE-005,Open,src/server/services/revenue.ts,77,Unresolved argument of drizzle-orm#sql.join
-drizzle-orm,DRIZZLE-005,Open,src/server/services/usage.ts,568,Unresolved argument of drizzle-orm#sql.join
+drizzle-orm,DRIZZLE-005,Open,src/server/services/usage.ts,568,A condition decides whether drizzle-orm#sql.join runs
 drizzle-orm,DRIZZLE-006,Passed,src/server/services/chat.ts,58,
 drizzle-orm,DRIZZLE-006,Passed,src/server/services/chat.ts,279,
 drizzle-orm,DRIZZLE-006,Passed,src/server/services/chat.ts,293,
@@ -74,22 +74,22 @@ drizzle-orm,DRIZZLE-006,Passed,src/server/services/payment.ts,478,
 drizzle-orm,DRIZZLE-006,Passed,src/server/services/payment.ts,508,
 drizzle-orm,DRIZZLE-006,Open,src/server/services/plan.ts,214,Unresolved argument of drizzle-orm/neon-serverless#drizzle
 drizzle-orm,DRIZZLE-006,Passed,src/server/services/plan.ts,225,
-drizzle-orm,DRIZZLE-006,Open,src/server/services/pricing-sync.ts,447,Unresolved argument of drizzle-orm/neon-serverless#drizzle
-drizzle-orm,DRIZZLE-006,Open,src/server/services/pricing.ts,902,Unresolved argument of drizzle-orm/neon-serverless#drizzle
+drizzle-orm,DRIZZLE-006,Open,src/server/services/pricing-sync.ts,447,A condition decides whether drizzle-orm/neon-serverless#drizzle runs
+drizzle-orm,DRIZZLE-006,Open,src/server/services/pricing.ts,902,A condition decides whether drizzle-orm/neon-serverless#drizzle runs
 drizzle-orm,DRIZZLE-006,Passed,src/server/services/prompt.ts,255,
 drizzle-orm,DRIZZLE-006,Passed,src/server/services/provider.ts,150,
 drizzle-orm,DRIZZLE-006,Passed,src/server/services/provider.ts,170,
 drizzle-orm,DRIZZLE-006,Open,src/server/services/quota.ts,380,Unresolved argument of drizzle-orm/neon-serverless#drizzle
 drizzle-orm,DRIZZLE-006,Passed,src/server/services/quota.ts,401,
 drizzle-orm,DRIZZLE-006,Passed,src/server/services/quota.ts,409,
-drizzle-orm,DRIZZLE-006,Open,src/server/services/settings.ts,466,Unresolved argument of drizzle-orm/neon-serverless#drizzle
+drizzle-orm,DRIZZLE-006,Open,src/server/services/settings.ts,466,A condition decides whether drizzle-orm/neon-serverless#drizzle runs
 drizzle-orm,DRIZZLE-006,Passed,src/server/services/subscription.ts,810,
 drizzle-orm,DRIZZLE-006,Passed,src/server/services/subscription.ts,1408,
 drizzle-orm,DRIZZLE-006,Passed,src/server/services/subscription.ts,1743,
 drizzle-orm,DRIZZLE-006,Passed,src/server/services/subscription.ts,1789,
 drizzle-orm,DRIZZLE-006,Passed,src/server/services/subscription.ts,1807,
 drizzle-orm,DRIZZLE-006,Passed,src/server/services/tier.ts,247,
-drizzle-orm,DRIZZLE-006,Open,src/server/services/user.ts,81,Unresolved argument of drizzle-orm/neon-serverless#drizzle
+drizzle-orm,DRIZZLE-006,Open,src/server/services/user.ts,81,A condition decides whether drizzle-orm/neon-serverless#drizzle runs
 drizzle-orm,DRIZZLE-006,Passed,src/server/services/user.ts,195,
 drizzle-orm,DRIZZLE-007,Passed,src/server/services/artifact.ts,146,
 drizzle-orm,DRIZZLE-007,Passed,src/server/services/chat.ts,26,
@@ -100,7 +100,7 @@ drizzle-orm,DRIZZLE-007,Passed,src/server/services/message.ts,251,
 drizzle-orm,DRIZZLE-007,Passed,src/server/services/message.ts,355,
 drizzle-orm,DRIZZLE-007,Passed,src/server/services/model.ts,316,
 drizzle-orm,DRIZZLE-007,Passed,src/server/services/model.ts,381,
-drizzle-orm,DRIZZLE-007,Open,src/server/services/provider.ts,239,Unresolved argument of drizzle-orm/neon-serverless#drizzle
+drizzle-orm,DRIZZLE-007,Open,src/server/services/provider.ts,239,A condition decides whether drizzle-orm/neon-serverless#drizzle runs
 drizzle-orm,DRIZZLE-007,Passed,src/server/services/tier.ts,174,
 drizzle-orm,DRIZZLE-007,Passed,src/server/services/tier.ts,198,
 drizzle-orm,DRIZZLE-008,Open,src/db/schema.ts,117,Unresolved argument of drizzle-orm#sql.raw
@@ -349,16 +349,16 @@ drizzle-orm,DRIZZLE-012,Passed,src/server/services/user.ts,263,
 drizzle-orm,DRIZZLE-012,Passed,src/server/services/user.ts,263,
 drizzle-orm,DRIZZLE-012,Passed,src/server/services/user.ts,274,
 drizzle-orm,DRIZZLE-012,Passed,src/server/services/user.ts,274,
-drizzle-orm,DRIZZLE-018,Open,src/server/services/document.ts,198,Unresolved argument of drizzle-orm/neon-serverless#drizzle
+drizzle-orm,DRIZZLE-018,Open,src/server/services/document.ts,198,A condition decides whether drizzle-orm/neon-serverless#drizzle runs
 drizzle-orm,DRIZZLE-018,Open,src/server/services/message.ts,130,Unresolved argument of drizzle-orm/neon-serverless#drizzle
 drizzle-orm,DRIZZLE-018,Passed,src/server/services/message.ts,318,
 drizzle-orm,DRIZZLE-018,Passed,src/server/services/plan.ts,137,
-drizzle-orm,DRIZZLE-018,Open,src/server/services/pricing-sync.ts,453,Unresolved argument of drizzle-orm/neon-serverless#drizzle
-drizzle-orm,DRIZZLE-018,Open,src/server/services/pricing.ts,907,Unresolved argument of drizzle-orm/neon-serverless#drizzle
+drizzle-orm,DRIZZLE-018,Open,src/server/services/pricing-sync.ts,453,A condition decides whether drizzle-orm/neon-serverless#drizzle runs
+drizzle-orm,DRIZZLE-018,Open,src/server/services/pricing.ts,907,A condition decides whether drizzle-orm/neon-serverless#drizzle runs
 drizzle-orm,DRIZZLE-018,Passed,src/server/services/prompt.ts,217,
 drizzle-orm,DRIZZLE-018,Passed,src/server/services/provider.ts,90,
 drizzle-orm,DRIZZLE-018,Passed,src/server/services/quota.ts,309,
-drizzle-orm,DRIZZLE-018,Open,src/server/services/settings.ts,471,Unresolved argument of drizzle-orm/neon-serverless#drizzle
+drizzle-orm,DRIZZLE-018,Open,src/server/services/settings.ts,471,A condition decides whether drizzle-orm/neon-serverless#drizzle runs
 drizzle-orm,DRIZZLE-018,Open,src/server/services/settings.ts,494,Unresolved argument of drizzle-orm/neon-serverless#drizzle
 drizzle-orm,DRIZZLE-018,Passed,src/server/services/share.ts,42,
 drizzle-orm,DRIZZLE-018,Passed,src/server/services/share.ts,81,
@@ -367,47 +367,6 @@ drizzle-orm,DRIZZLE-018,Passed,src/server/services/usage.ts,167,
 drizzle-orm,DRIZZLE-018,Passed,src/server/services/usage.ts,218,
 drizzle-orm,DRIZZLE-018,Passed,src/server/services/usage.ts,258,
 drizzle-orm,DRIZZLE-018,Passed,src/server/services/usage.ts,301,
-drizzle-orm,DRIZZLE-019,Passed,src/server/services/blob.ts,186,
-drizzle-orm,DRIZZLE-019,Passed,src/server/services/chat.ts,58,
-drizzle-orm,DRIZZLE-019,Passed,src/server/services/chat.ts,167,
-drizzle-orm,DRIZZLE-019,Passed,src/server/services/chat.ts,173,
-drizzle-orm,DRIZZLE-019,Passed,src/server/services/chat.ts,279,
-drizzle-orm,DRIZZLE-019,Passed,src/server/services/chat.ts,293,
-drizzle-orm,DRIZZLE-019,Passed,src/server/services/message.ts,160,
-drizzle-orm,DRIZZLE-019,Passed,src/server/services/model.ts,408,
-drizzle-orm,DRIZZLE-019,Passed,src/server/services/model.ts,412,
-drizzle-orm,DRIZZLE-019,Passed,src/server/services/payment.ts,478,
-drizzle-orm,DRIZZLE-019,Passed,src/server/services/payment.ts,508,
-drizzle-orm,DRIZZLE-019,Passed,src/server/services/plan.ts,214,
-drizzle-orm,DRIZZLE-019,Passed,src/server/services/plan.ts,225,
-drizzle-orm,DRIZZLE-019,Passed,src/server/services/plan.ts,238,
-drizzle-orm,DRIZZLE-019,Passed,src/server/services/pricing-sync.ts,447,
-drizzle-orm,DRIZZLE-019,Passed,src/server/services/pricing.ts,902,
-drizzle-orm,DRIZZLE-019,Passed,src/server/services/pricing.ts,916,
-drizzle-orm,DRIZZLE-019,Passed,src/server/services/prompt.ts,255,
-drizzle-orm,DRIZZLE-019,Passed,src/server/services/prompt.ts,301,
-drizzle-orm,DRIZZLE-019,Passed,src/server/services/prompt.ts,306,
-drizzle-orm,DRIZZLE-019,Passed,src/server/services/provider.ts,150,
-drizzle-orm,DRIZZLE-019,Passed,src/server/services/provider.ts,166,
-drizzle-orm,DRIZZLE-019,Passed,src/server/services/provider.ts,170,
-drizzle-orm,DRIZZLE-019,Passed,src/server/services/quota.ts,380,
-drizzle-orm,DRIZZLE-019,Passed,src/server/services/quota.ts,392,
-drizzle-orm,DRIZZLE-019,Passed,src/server/services/quota.ts,401,
-drizzle-orm,DRIZZLE-019,Passed,src/server/services/quota.ts,409,
-drizzle-orm,DRIZZLE-019,Passed,src/server/services/settings.ts,466,
-drizzle-orm,DRIZZLE-019,Passed,src/server/services/settings.ts,506,
-drizzle-orm,DRIZZLE-019,Passed,src/server/services/share.ts,259,
-drizzle-orm,DRIZZLE-019,Passed,src/server/services/share.ts,265,
-drizzle-orm,DRIZZLE-019,Passed,src/server/services/subscription.ts,810,
-drizzle-orm,DRIZZLE-019,Passed,src/server/services/subscription.ts,1408,
-drizzle-orm,DRIZZLE-019,Passed,src/server/services/subscription.ts,1743,
-drizzle-orm,DRIZZLE-019,Passed,src/server/services/subscription.ts,1789,
-drizzle-orm,DRIZZLE-019,Passed,src/server/services/subscription.ts,1807,
-drizzle-orm,DRIZZLE-019,Passed,src/server/services/tier.ts,236,
-drizzle-orm,DRIZZLE-019,Passed,src/server/services/tier.ts,247,
-drizzle-orm,DRIZZLE-019,Passed,src/server/services/user.ts,81,
-drizzle-orm,DRIZZLE-019,Passed,src/server/services/user.ts,195,
-drizzle-orm,DRIZZLE-019,Passed,src/server/services/user.ts,235,
 drizzle-orm,DRIZZLE-020,Passed,src/server/services/settings.ts,494,
 drizzle-orm,DRIZZLE-025,Passed,src/server/services/artifact.ts,45,
 drizzle-orm,DRIZZLE-025,Passed,src/server/services/artifact.ts,60,
@@ -854,7 +813,7 @@ redis,REDIS-007,Not applicable,src/lib/resumable-stream.ts,32,
 redis,REDIS-008,Not applicable,src/lib/resumable-stream.ts,32,
 redis,REDIS-010,Passed,src/lib/resumable-stream.ts,60,
 resend,RESEND-001,Passed,package.json,1,
-resend,RESEND-004,Open,src/lib/email.ts,7,Unresolved argument of resend#Resend
+resend,RESEND-004,Open,src/lib/email.ts,7,A condition decides whether resend#Resend runs
 stripe,STRIPE-001,Not applicable,package.json,1,
 stripe,STRIPE-002,Not applicable,src/server/services/payment-stripe.ts,47,
 stripe,STRIPE-003,Not applicable,src/server/services/payment-stripe.ts,47,
@@ -1200,10 +1159,6 @@ stripe,STRIPE-015,Not applicable,src/server/services/payment-stripe.ts,569,
 @tanstack/react-query,TQ-QUERY-008,Open,src/components/my-prompts.tsx,133,Cannot verify @tanstack/react-query#useInfiniteQuery getNextPageParam
 @tanstack/react-query,TQ-QUERY-008,Open,src/components/trending-prompts.tsx,45,Cannot verify @tanstack/react-query#useInfiniteQuery getNextPageParam
 @tanstack/react-query,TQ-QUERY-008,Open,src/hooks/use-chats.ts,33,Cannot verify @tanstack/react-query#useInfiniteQuery getNextPageParam
-@tanstack/react-query,TQ-QUERY-008,Passed,src/server/functions/chat.ts,58,
-@tanstack/react-query,TQ-QUERY-008,Passed,src/server/functions/library.ts,25,
-@tanstack/react-query,TQ-QUERY-008,Passed,src/server/functions/prompt.ts,133,
-@tanstack/react-query,TQ-QUERY-008,Passed,src/server/functions/prompt.ts,154,
 @tanstack/react-query,TQ-QUERY-012,Open,src/components/artifacts/artifact-actions-menu.tsx,70,Cannot verify @tanstack/react-query#useQuery enabled
 @tanstack/react-query,TQ-QUERY-012,Open,src/components/artifacts/artifact-actions-menu.tsx,71,Cannot verify @tanstack/react-query#useQuery enabled
 @tanstack/react-query,TQ-QUERY-012,Open,src/components/chat-ui.tsx,263,Cannot verify @tanstack/react-query#useQuery enabled
@@ -1921,11 +1876,11 @@ stripe,STRIPE-015,Not applicable,src/server/services/payment-stripe.ts,569,
 @tanstack/react-query,TQ-QUERY-019,Passed,src/server/functions/user.ts,84,
 @tanstack/react-query,TQ-QUERY-019,Passed,src/server/functions/user.ts,89,
 @tanstack/react-router,TQ-ROUTER-004,Open,src/router.tsx,94,Cannot verify @tanstack/react-router#createRouter routeTree
-@tanstack/react-router,TQ-ROUTER-008,Open,src/routes/_chat.tsx,38,Unresolved argument of @tanstack/react-router#redirect
-@tanstack/react-router,TQ-ROUTER-008,Open,src/routes/_site/login.tsx,25,Unresolved argument of @tanstack/react-router#redirect
-@tanstack/react-router,TQ-ROUTER-008,Open,src/routes/console.tsx,26,Unresolved argument of @tanstack/react-router#redirect
+@tanstack/react-router,TQ-ROUTER-008,Open,src/routes/_chat.tsx,38,A condition decides whether @tanstack/react-router#redirect runs
+@tanstack/react-router,TQ-ROUTER-008,Open,src/routes/_site/login.tsx,25,A condition decides whether @tanstack/react-router#redirect runs
+@tanstack/react-router,TQ-ROUTER-008,Open,src/routes/console.tsx,26,A condition decides whether @tanstack/react-router#redirect runs
 @tanstack/react-router,TQ-ROUTER-009,Passed,src/routes/artifact/$id.tsx,18,
-@tanstack/react-router,TQ-ROUTER-009,Open,src/routes/dev.markdown.tsx,19,Unresolved argument of @tanstack/react-router#notFound
+@tanstack/react-router,TQ-ROUTER-009,Open,src/routes/dev.markdown.tsx,19,A condition decides whether @tanstack/react-router#notFound runs
 @tanstack/react-router,TQ-ROUTER-009,Passed,src/routes/embed.$id.tsx,18,
 @tanstack/react-router,TQ-ROUTER-009,Passed,src/routes/share/$id.tsx,20,
 @tanstack/react-router,TQ-ROUTER-010,Passed,src/router.tsx,94,
@@ -1973,7 +1928,7 @@ vite,VITE-005,Passed,package.json,1,
 @vitejs/plugin-react,VITE-REACT-002,Passed,vite.config.ts,45,
 @vitejs/plugin-react,VITE-REACT-003,Passed,vite.config.ts,45,
 @vitejs/plugin-react,VITE-REACT-004,Passed,vite.config.ts,45,
-@vitejs/plugin-react,VITE-REACT-005,Passed,vite.config.ts,45,
+@vitejs/plugin-react,VITE-REACT-005,Not applicable,vite.config.ts,45,
 @vitejs/plugin-react,VITE-REACT-006,Passed,vite.config.ts,45,
 @vitejs/plugin-react,VITE-REACT-007,Not applicable,vite.config.ts,45,
 vitest,VITEST-001,Not applicable,src/server/services/chat-tools.test.ts,254,

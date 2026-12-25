@@ -6,8 +6,8 @@ The scan reported no problems. 238 of the 8,318 checks stayed open.
 |---|---|
 | Project | [bymaxone/nest-auth](https://github.com/bymaxone/nest-auth), "Full-stack authentication and authorization package for NestJS, React and Next.js — JWT, MFA, OAuth, sessions, multi-tenant SaaS ready" |
 | Commit | [`ba36dc6`](https://github.com/bymaxone/nest-auth/tree/ba36dc625dcf98428a70302d7814495d313c487c) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 1,437 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 238 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 228 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 10 | It is added in a way that the source does not show completely. |
 | **Total** | **238** | |
 
 <details>
@@ -68,7 +69,7 @@ The following table groups the open checks by the reason that Code Assist record
 | 26 | `IOREDIS-009` | [test/e2e/real-redis/revocation-limits.e2e-spec.ts:76](https://github.com/bymaxone/nest-auth/blob/ba36dc625dcf98428a70302d7814495d313c487c/test/e2e/real-redis/revocation-limits.e2e-spec.ts#L76) | Cannot verify ioredis#default protocol |
 | 27 | `IOREDIS-009` | [test/e2e/real-redis/revoke-except-current.e2e-spec.ts:41](https://github.com/bymaxone/nest-auth/blob/ba36dc625dcf98428a70302d7814495d313c487c/test/e2e/real-redis/revoke-except-current.e2e-spec.ts#L41) | Cannot verify ioredis#default protocol |
 | 28 | `IOREDIS-009` | [test/e2e/real-redis/string-replies.e2e-spec.ts:33](https://github.com/bymaxone/nest-auth/blob/ba36dc625dcf98428a70302d7814495d313c487c/test/e2e/real-redis/string-replies.e2e-spec.ts#L33) | Cannot verify ioredis#default protocol |
-| 29 | `IOREDIS-009` | [test/e2e/setup.ts:507](https://github.com/bymaxone/nest-auth/blob/ba36dc625dcf98428a70302d7814495d313c487c/test/e2e/setup.ts#L507) | Cannot verify ioredis#default protocol |
+| 29 | `IOREDIS-009` | [test/e2e/setup.ts:507](https://github.com/bymaxone/nest-auth/blob/ba36dc625dcf98428a70302d7814495d313c487c/test/e2e/setup.ts#L507) | A condition decides whether ioredis#default runs |
 | 30 | `IOREDIS-010` | [test/e2e/real-redis/counters-at-limit.e2e-spec.ts:40](https://github.com/bymaxone/nest-auth/blob/ba36dc625dcf98428a70302d7814495d313c487c/test/e2e/real-redis/counters-at-limit.e2e-spec.ts#L40) | Cannot verify ioredis#default sentinels |
 | 31 | `IOREDIS-010` | [test/e2e/real-redis/counters-at-limit.e2e-spec.ts:50](https://github.com/bymaxone/nest-auth/blob/ba36dc625dcf98428a70302d7814495d313c487c/test/e2e/real-redis/counters-at-limit.e2e-spec.ts#L50) | Cannot verify ioredis#default sentinels |
 | 32 | `IOREDIS-010` | [test/e2e/real-redis/deadline-cut.e2e-spec.ts:77](https://github.com/bymaxone/nest-auth/blob/ba36dc625dcf98428a70302d7814495d313c487c/test/e2e/real-redis/deadline-cut.e2e-spec.ts#L77) | Cannot verify ioredis#default sentinels |
@@ -87,7 +88,7 @@ The following table groups the open checks by the reason that Code Assist record
 | 45 | `IOREDIS-010` | [test/e2e/real-redis/revocation-limits.e2e-spec.ts:76](https://github.com/bymaxone/nest-auth/blob/ba36dc625dcf98428a70302d7814495d313c487c/test/e2e/real-redis/revocation-limits.e2e-spec.ts#L76) | Cannot verify ioredis#default sentinels |
 | 46 | `IOREDIS-010` | [test/e2e/real-redis/revoke-except-current.e2e-spec.ts:41](https://github.com/bymaxone/nest-auth/blob/ba36dc625dcf98428a70302d7814495d313c487c/test/e2e/real-redis/revoke-except-current.e2e-spec.ts#L41) | Cannot verify ioredis#default sentinels |
 | 47 | `IOREDIS-010` | [test/e2e/real-redis/string-replies.e2e-spec.ts:33](https://github.com/bymaxone/nest-auth/blob/ba36dc625dcf98428a70302d7814495d313c487c/test/e2e/real-redis/string-replies.e2e-spec.ts#L33) | Cannot verify ioredis#default sentinels |
-| 48 | `IOREDIS-010` | [test/e2e/setup.ts:507](https://github.com/bymaxone/nest-auth/blob/ba36dc625dcf98428a70302d7814495d313c487c/test/e2e/setup.ts#L507) | Cannot verify ioredis#default sentinels |
+| 48 | `IOREDIS-010` | [test/e2e/setup.ts:507](https://github.com/bymaxone/nest-auth/blob/ba36dc625dcf98428a70302d7814495d313c487c/test/e2e/setup.ts#L507) | A condition decides whether ioredis#default runs |
 | 49 | `IOREDIS-011` | [test/e2e/real-redis/counters-at-limit.e2e-spec.ts:40](https://github.com/bymaxone/nest-auth/blob/ba36dc625dcf98428a70302d7814495d313c487c/test/e2e/real-redis/counters-at-limit.e2e-spec.ts#L40) | Cannot verify ioredis#default name |
 | 50 | `IOREDIS-011` | [test/e2e/real-redis/counters-at-limit.e2e-spec.ts:50](https://github.com/bymaxone/nest-auth/blob/ba36dc625dcf98428a70302d7814495d313c487c/test/e2e/real-redis/counters-at-limit.e2e-spec.ts#L50) | Cannot verify ioredis#default name |
 | 51 | `IOREDIS-011` | [test/e2e/real-redis/deadline-cut.e2e-spec.ts:77](https://github.com/bymaxone/nest-auth/blob/ba36dc625dcf98428a70302d7814495d313c487c/test/e2e/real-redis/deadline-cut.e2e-spec.ts#L77) | Cannot verify ioredis#default name |
@@ -100,7 +101,7 @@ The following table groups the open checks by the reason that Code Assist record
 | 58 | `IOREDIS-011` | [test/e2e/real-redis/reply-error.e2e-spec.ts:181](https://github.com/bymaxone/nest-auth/blob/ba36dc625dcf98428a70302d7814495d313c487c/test/e2e/real-redis/reply-error.e2e-spec.ts#L181) | Cannot verify ioredis#default name |
 | 59 | `IOREDIS-011` | [test/e2e/real-redis/revocation-limits.e2e-spec.ts:56](https://github.com/bymaxone/nest-auth/blob/ba36dc625dcf98428a70302d7814495d313c487c/test/e2e/real-redis/revocation-limits.e2e-spec.ts#L56) | Cannot verify ioredis#default name |
 | 60 | `IOREDIS-011` | [test/e2e/real-redis/revoke-except-current.e2e-spec.ts:41](https://github.com/bymaxone/nest-auth/blob/ba36dc625dcf98428a70302d7814495d313c487c/test/e2e/real-redis/revoke-except-current.e2e-spec.ts#L41) | Cannot verify ioredis#default name |
-| 61 | `IOREDIS-011` | [test/e2e/setup.ts:507](https://github.com/bymaxone/nest-auth/blob/ba36dc625dcf98428a70302d7814495d313c487c/test/e2e/setup.ts#L507) | Cannot verify ioredis#default name |
+| 61 | `IOREDIS-011` | [test/e2e/setup.ts:507](https://github.com/bymaxone/nest-auth/blob/ba36dc625dcf98428a70302d7814495d313c487c/test/e2e/setup.ts#L507) | A condition decides whether ioredis#default runs |
 | 62 | `IOREDIS-016` | [test/e2e/real-redis/counters-at-limit.e2e-spec.ts:40](https://github.com/bymaxone/nest-auth/blob/ba36dc625dcf98428a70302d7814495d313c487c/test/e2e/real-redis/counters-at-limit.e2e-spec.ts#L40) | Cannot verify ioredis#default retryStrategy |
 | 63 | `IOREDIS-016` | [test/e2e/real-redis/counters-at-limit.e2e-spec.ts:50](https://github.com/bymaxone/nest-auth/blob/ba36dc625dcf98428a70302d7814495d313c487c/test/e2e/real-redis/counters-at-limit.e2e-spec.ts#L50) | Cannot verify ioredis#default retryStrategy |
 | 64 | `IOREDIS-016` | [test/e2e/real-redis/deadline-cut.e2e-spec.ts:77](https://github.com/bymaxone/nest-auth/blob/ba36dc625dcf98428a70302d7814495d313c487c/test/e2e/real-redis/deadline-cut.e2e-spec.ts#L77) | Cannot verify ioredis#default retryStrategy |
@@ -119,7 +120,7 @@ The following table groups the open checks by the reason that Code Assist record
 | 77 | `IOREDIS-016` | [test/e2e/real-redis/revocation-limits.e2e-spec.ts:76](https://github.com/bymaxone/nest-auth/blob/ba36dc625dcf98428a70302d7814495d313c487c/test/e2e/real-redis/revocation-limits.e2e-spec.ts#L76) | Cannot verify ioredis#default retryStrategy |
 | 78 | `IOREDIS-016` | [test/e2e/real-redis/revoke-except-current.e2e-spec.ts:41](https://github.com/bymaxone/nest-auth/blob/ba36dc625dcf98428a70302d7814495d313c487c/test/e2e/real-redis/revoke-except-current.e2e-spec.ts#L41) | Cannot verify ioredis#default retryStrategy |
 | 79 | `IOREDIS-016` | [test/e2e/real-redis/string-replies.e2e-spec.ts:33](https://github.com/bymaxone/nest-auth/blob/ba36dc625dcf98428a70302d7814495d313c487c/test/e2e/real-redis/string-replies.e2e-spec.ts#L33) | Cannot verify ioredis#default retryStrategy |
-| 80 | `IOREDIS-016` | [test/e2e/setup.ts:507](https://github.com/bymaxone/nest-auth/blob/ba36dc625dcf98428a70302d7814495d313c487c/test/e2e/setup.ts#L507) | Cannot verify ioredis#default retryStrategy |
+| 80 | `IOREDIS-016` | [test/e2e/setup.ts:507](https://github.com/bymaxone/nest-auth/blob/ba36dc625dcf98428a70302d7814495d313c487c/test/e2e/setup.ts#L507) | A condition decides whether ioredis#default runs |
 | 81 | `IOREDIS-017` | [test/e2e/real-redis/counters-at-limit.e2e-spec.ts:40](https://github.com/bymaxone/nest-auth/blob/ba36dc625dcf98428a70302d7814495d313c487c/test/e2e/real-redis/counters-at-limit.e2e-spec.ts#L40) | Cannot verify ioredis#default maxRetriesPerRequest |
 | 82 | `IOREDIS-017` | [test/e2e/real-redis/counters-at-limit.e2e-spec.ts:50](https://github.com/bymaxone/nest-auth/blob/ba36dc625dcf98428a70302d7814495d313c487c/test/e2e/real-redis/counters-at-limit.e2e-spec.ts#L50) | Cannot verify ioredis#default maxRetriesPerRequest |
 | 83 | `IOREDIS-017` | [test/e2e/real-redis/deadline-cut.e2e-spec.ts:77](https://github.com/bymaxone/nest-auth/blob/ba36dc625dcf98428a70302d7814495d313c487c/test/e2e/real-redis/deadline-cut.e2e-spec.ts#L77) | Cannot verify ioredis#default maxRetriesPerRequest |
@@ -138,7 +139,7 @@ The following table groups the open checks by the reason that Code Assist record
 | 96 | `IOREDIS-017` | [test/e2e/real-redis/revocation-limits.e2e-spec.ts:76](https://github.com/bymaxone/nest-auth/blob/ba36dc625dcf98428a70302d7814495d313c487c/test/e2e/real-redis/revocation-limits.e2e-spec.ts#L76) | Cannot verify ioredis#default maxRetriesPerRequest |
 | 97 | `IOREDIS-017` | [test/e2e/real-redis/revoke-except-current.e2e-spec.ts:41](https://github.com/bymaxone/nest-auth/blob/ba36dc625dcf98428a70302d7814495d313c487c/test/e2e/real-redis/revoke-except-current.e2e-spec.ts#L41) | Cannot verify ioredis#default maxRetriesPerRequest |
 | 98 | `IOREDIS-017` | [test/e2e/real-redis/string-replies.e2e-spec.ts:33](https://github.com/bymaxone/nest-auth/blob/ba36dc625dcf98428a70302d7814495d313c487c/test/e2e/real-redis/string-replies.e2e-spec.ts#L33) | Cannot verify ioredis#default maxRetriesPerRequest |
-| 99 | `IOREDIS-017` | [test/e2e/setup.ts:507](https://github.com/bymaxone/nest-auth/blob/ba36dc625dcf98428a70302d7814495d313c487c/test/e2e/setup.ts#L507) | Cannot verify ioredis#default maxRetriesPerRequest |
+| 99 | `IOREDIS-017` | [test/e2e/setup.ts:507](https://github.com/bymaxone/nest-auth/blob/ba36dc625dcf98428a70302d7814495d313c487c/test/e2e/setup.ts#L507) | A condition decides whether ioredis#default runs |
 | 100 | `IOREDIS-019` | [test/e2e/real-redis/counters-at-limit.e2e-spec.ts:40](https://github.com/bymaxone/nest-auth/blob/ba36dc625dcf98428a70302d7814495d313c487c/test/e2e/real-redis/counters-at-limit.e2e-spec.ts#L40) | Cannot verify ioredis#default himportFieldsets |
 | 101 | `IOREDIS-019` | [test/e2e/real-redis/counters-at-limit.e2e-spec.ts:50](https://github.com/bymaxone/nest-auth/blob/ba36dc625dcf98428a70302d7814495d313c487c/test/e2e/real-redis/counters-at-limit.e2e-spec.ts#L50) | Cannot verify ioredis#default himportFieldsets |
 | 102 | `IOREDIS-019` | [test/e2e/real-redis/deadline-cut.e2e-spec.ts:77](https://github.com/bymaxone/nest-auth/blob/ba36dc625dcf98428a70302d7814495d313c487c/test/e2e/real-redis/deadline-cut.e2e-spec.ts#L77) | Cannot verify ioredis#default himportFieldsets |
@@ -157,7 +158,7 @@ The following table groups the open checks by the reason that Code Assist record
 | 115 | `IOREDIS-019` | [test/e2e/real-redis/revocation-limits.e2e-spec.ts:76](https://github.com/bymaxone/nest-auth/blob/ba36dc625dcf98428a70302d7814495d313c487c/test/e2e/real-redis/revocation-limits.e2e-spec.ts#L76) | Cannot verify ioredis#default himportFieldsets |
 | 116 | `IOREDIS-019` | [test/e2e/real-redis/revoke-except-current.e2e-spec.ts:41](https://github.com/bymaxone/nest-auth/blob/ba36dc625dcf98428a70302d7814495d313c487c/test/e2e/real-redis/revoke-except-current.e2e-spec.ts#L41) | Cannot verify ioredis#default himportFieldsets |
 | 117 | `IOREDIS-019` | [test/e2e/real-redis/string-replies.e2e-spec.ts:33](https://github.com/bymaxone/nest-auth/blob/ba36dc625dcf98428a70302d7814495d313c487c/test/e2e/real-redis/string-replies.e2e-spec.ts#L33) | Cannot verify ioredis#default himportFieldsets |
-| 118 | `IOREDIS-019` | [test/e2e/setup.ts:507](https://github.com/bymaxone/nest-auth/blob/ba36dc625dcf98428a70302d7814495d313c487c/test/e2e/setup.ts#L507) | Cannot verify ioredis#default himportFieldsets |
+| 118 | `IOREDIS-019` | [test/e2e/setup.ts:507](https://github.com/bymaxone/nest-auth/blob/ba36dc625dcf98428a70302d7814495d313c487c/test/e2e/setup.ts#L507) | A condition decides whether ioredis#default runs |
 | 119 | `NEST-ASYNC-CONTEXT-001` | [src/server/utils/request-deadline.ts:47](https://github.com/bymaxone/nest-auth/blob/ba36dc625dcf98428a70302d7814495d313c487c/src/server/utils/request-deadline.ts#L47) | Unresolved argument of node:async_hooks#AsyncLocalStorage |
 | 120 | `NEST-FILTER-001` | [test/e2e/execution-context-identity.e2e-spec.ts:59](https://github.com/bymaxone/nest-auth/blob/ba36dc625dcf98428a70302d7814495d313c487c/test/e2e/execution-context-identity.e2e-spec.ts#L59) | Unproven argument context |
 | 121 | `NEST-FILTER-001` | [test/e2e/ws-guard.e2e-spec.ts:98](https://github.com/bymaxone/nest-auth/blob/ba36dc625dcf98428a70302d7814495d313c487c/test/e2e/ws-guard.e2e-spec.ts#L98) | Unproven argument context |
@@ -274,10 +275,10 @@ The following table groups the open checks by the reason that Code Assist record
 | 232 | `SUPERTEST-001` | [test/e2e/workspace-http-identity.e2e-spec.ts:107](https://github.com/bymaxone/nest-auth/blob/ba36dc625dcf98428a70302d7814495d313c487c/test/e2e/workspace-http-identity.e2e-spec.ts#L107) | Unresolved argument of supertest#default |
 | 233 | `SUPERTEST-001` | [test/e2e/workspace-http-members.e2e-spec.ts:110](https://github.com/bymaxone/nest-auth/blob/ba36dc625dcf98428a70302d7814495d313c487c/test/e2e/workspace-http-members.e2e-spec.ts#L110) | Unresolved argument of supertest#default |
 | 234 | `SUPERTEST-001` | [test/e2e/workspace-http-races.e2e-spec.ts:106](https://github.com/bymaxone/nest-auth/blob/ba36dc625dcf98428a70302d7814495d313c487c/test/e2e/workspace-http-races.e2e-spec.ts#L106) | Unresolved argument of supertest#default |
-| 235 | `SUPERTEST-007` | [test/e2e/openapi-error-responses.e2e-spec.ts:123](https://github.com/bymaxone/nest-auth/blob/ba36dc625dcf98428a70302d7814495d313c487c/test/e2e/openapi-error-responses.e2e-spec.ts#L123) | Unresolved argument of supertest#default |
-| 236 | `SUPERTEST-007` | [test/e2e/openapi-error-responses.e2e-spec.ts:125](https://github.com/bymaxone/nest-auth/blob/ba36dc625dcf98428a70302d7814495d313c487c/test/e2e/openapi-error-responses.e2e-spec.ts#L125) | Unresolved argument of supertest#default |
-| 237 | `SUPERTEST-007` | [test/e2e/openapi-error-responses.e2e-spec.ts:127](https://github.com/bymaxone/nest-auth/blob/ba36dc625dcf98428a70302d7814495d313c487c/test/e2e/openapi-error-responses.e2e-spec.ts#L127) | Unresolved argument of supertest#default |
-| 238 | `SUPERTEST-007` | [test/e2e/openapi-error-responses.e2e-spec.ts:128](https://github.com/bymaxone/nest-auth/blob/ba36dc625dcf98428a70302d7814495d313c487c/test/e2e/openapi-error-responses.e2e-spec.ts#L128) | Unresolved argument of supertest#default |
+| 235 | `SUPERTEST-007` | [test/e2e/openapi-error-responses.e2e-spec.ts:123](https://github.com/bymaxone/nest-auth/blob/ba36dc625dcf98428a70302d7814495d313c487c/test/e2e/openapi-error-responses.e2e-spec.ts#L123) | A condition decides whether supertest#default runs |
+| 236 | `SUPERTEST-007` | [test/e2e/openapi-error-responses.e2e-spec.ts:125](https://github.com/bymaxone/nest-auth/blob/ba36dc625dcf98428a70302d7814495d313c487c/test/e2e/openapi-error-responses.e2e-spec.ts#L125) | A condition decides whether supertest#default runs |
+| 237 | `SUPERTEST-007` | [test/e2e/openapi-error-responses.e2e-spec.ts:127](https://github.com/bymaxone/nest-auth/blob/ba36dc625dcf98428a70302d7814495d313c487c/test/e2e/openapi-error-responses.e2e-spec.ts#L127) | A condition decides whether supertest#default runs |
+| 238 | `SUPERTEST-007` | [test/e2e/openapi-error-responses.e2e-spec.ts:128](https://github.com/bymaxone/nest-auth/blob/ba36dc625dcf98428a70302d7814495d313c487c/test/e2e/openapi-error-responses.e2e-spec.ts#L128) | A condition decides whether supertest#default runs |
 
 </details>
 
@@ -401,7 +402,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/bymaxone/nest-auth.git

@@ -1,47 +1,30 @@
 # CivicTechWR/accessible-housing-portal
 
-The scan reported 1 warning. Nobody has reviewed the warning yet.
+The scan reported no problems. 120 of the 3,026 checks stayed open.
 
 | | |
 |---|---|
 | Project | [CivicTechWR/accessible-housing-portal](https://github.com/CivicTechWR/accessible-housing-portal) |
 | Commit | [`aedb8b3`](https://github.com/CivicTechWR/accessible-housing-portal/tree/aedb8b335b97cc58896af310d5fd70dbf61a39ca) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
 | Test date | 2026-12-24 |
 | Source files | 392 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 3,028 checks. A check is one rule applied to one place in the code.
+Code Assist made 3,026 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 1 | Code Assist found that the code breaks the rule |
-| Passed | 1,189 | The code follows the rule |
-| Open | 119 | The source does not show enough to decide, so nothing is reported |
+| Failed | 0 | Code Assist found that the code breaks the rule |
+| Passed | 1,187 | The code follows the rule |
+| Open | 120 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 1,719 | The rule does not concern this place or the installed version |
-| **Total** | **3,028** | |
+| **Total** | **3,026** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
 Every check is listed in [CivicTechWR__accessible-housing-portal.csv](CivicTechWR__accessible-housing-portal.csv). Some rows look the same, because a rule can make several checks on one line, for example one per argument.
-
-## Findings
-
-### 1. Warning: `DRIZZLE-008`, 1 place
-
-| | |
-|---|---|
-| Rule | `DRIZZLE-008` ([source](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L508-L513)) |
-| Severity | Warning |
-| Library | `drizzle-orm` 0.45.2 |
-| Review | Not reviewed |
-
-**Problem.** sql.raw() embeds the string verbatim, so interpolated values bypass parameter binding.
-
-**Fix.** Use sql`...` with bound parameters or sql.placeholder() instead of interpolating values into sql.raw().
-
-**Locations.** Withheld, because this kind of warning can point to a security weakness. It does not prove one.
 
 ## Open checks
 
@@ -54,133 +37,135 @@ The following table groups the open checks by the reason that Code Assist record
 | The code may not run | 20 | It depends on a condition that the source does not settle. |
 | The rendered output cannot be read | 16 | It comes from other components or from a condition. |
 | The call cannot be followed | 4 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
+| A module or registration cannot be read | 1 | It is added in a way that the source does not show completely. |
 | A configuration value cannot be read | 1 | For example, a function builds the configuration. |
-| **Total** | **119** | |
+| **Total** | **120** | |
 
 <details>
-<summary>All 119 open checks</summary>
+<summary>All 120 open checks</summary>
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
 | 1 | `BETTER-AUTH-004` | [lib/auth.ts:46](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/lib/auth.ts#L46) | Cannot verify better-auth#betterAuth secret |
-| 2 | `DATEFNS-008` | [components/listing-details/ListingDetails.tsx:74](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/components/listing-details/ListingDetails.tsx#L74) | Unresolved argument of date-fns#format |
+| 2 | `DATEFNS-008` | [components/listing-details/ListingDetails.tsx:74](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/components/listing-details/ListingDetails.tsx#L74) | A condition decides whether date-fns#format runs |
 | 3 | `DATEFNS-009` | [components/listing-details/ListingDetails.tsx:73](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/components/listing-details/ListingDetails.tsx#L73) | Unresolved argument of date-fns#parseISO |
-| 4 | `DRIZZLE-009` | [db/seed.ts:28](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/db/seed.ts#L28) | Cannot verify drizzle-orm/postgres-js#drizzle target, set |
-| 5 | `DRIZZLE-009` | [db/seed.ts:64](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/db/seed.ts#L64) | Cannot verify drizzle-orm/postgres-js#drizzle target, set |
-| 6 | `DRIZZLE-009` | [db/seed.ts:74](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/db/seed.ts#L74) | Cannot verify drizzle-orm/postgres-js#drizzle target, set |
-| 7 | `DRIZZLE-009` | [db/seed.ts:117](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/db/seed.ts#L117) | Cannot verify drizzle-orm/postgres-js#drizzle target, set |
-| 8 | `DRIZZLE-018` | [db/seed.ts:28](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/db/seed.ts#L28) | Unresolved argument of drizzle-orm/postgres-js#drizzle |
-| 9 | `NEXT-ACTION-001` | [components/date-picker/DatePicker.tsx:15](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/components/date-picker/DatePicker.tsx#L15) | Conditional module reachability |
-| 10 | `NEXT-ACTION-001` | [components/feature-accordian/FeatureAccordian.tsx:28](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/components/feature-accordian/FeatureAccordian.tsx#L28) | Conditional module reachability |
-| 11 | `NEXT-ACTION-001` | [components/listing-filter/ListingFilter.tsx:30](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/components/listing-filter/ListingFilter.tsx#L30) | Conditional module reachability |
-| 12 | `NEXT-ACTION-001` | [components/map-view/MapView.tsx:93](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/components/map-view/MapView.tsx#L93) | Conditional module reachability |
-| 13 | `NEXT-ACTION-001` | [components/ui/accordion.tsx:83](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/components/ui/accordion.tsx#L83) | Conditional module reachability |
+| 4 | `DRIZZLE-008` | [test/integration/resend-webhook.test.ts:376](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/test/integration/resend-webhook.test.ts#L376) | Unresolved argument of drizzle-orm#sql.raw |
+| 5 | `DRIZZLE-009` | [db/seed.ts:28](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/db/seed.ts#L28) | Cannot verify drizzle-orm/postgres-js#drizzle target, set |
+| 6 | `DRIZZLE-009` | [db/seed.ts:64](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/db/seed.ts#L64) | Cannot verify drizzle-orm/postgres-js#drizzle target, set |
+| 7 | `DRIZZLE-009` | [db/seed.ts:74](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/db/seed.ts#L74) | Cannot verify drizzle-orm/postgres-js#drizzle target, set |
+| 8 | `DRIZZLE-009` | [db/seed.ts:117](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/db/seed.ts#L117) | Cannot verify drizzle-orm/postgres-js#drizzle target, set |
+| 9 | `DRIZZLE-018` | [db/seed.ts:28](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/db/seed.ts#L28) | Unresolved argument of drizzle-orm/postgres-js#drizzle |
+| 10 | `NEXT-ACTION-001` | [components/date-picker/DatePicker.tsx:15](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/components/date-picker/DatePicker.tsx#L15) | Conditional module reachability |
+| 11 | `NEXT-ACTION-001` | [components/feature-accordian/FeatureAccordian.tsx:28](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/components/feature-accordian/FeatureAccordian.tsx#L28) | Conditional module reachability |
+| 12 | `NEXT-ACTION-001` | [components/listing-filter/ListingFilter.tsx:30](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/components/listing-filter/ListingFilter.tsx#L30) | Conditional module reachability |
+| 13 | `NEXT-ACTION-001` | [components/map-view/MapView.tsx:93](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/components/map-view/MapView.tsx#L93) | Conditional module reachability |
 | 14 | `NEXT-ACTION-001` | [components/ui/accordion.tsx:83](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/components/ui/accordion.tsx#L83) | Conditional module reachability |
 | 15 | `NEXT-ACTION-001` | [components/ui/accordion.tsx:83](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/components/ui/accordion.tsx#L83) | Conditional module reachability |
 | 16 | `NEXT-ACTION-001` | [components/ui/accordion.tsx:83](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/components/ui/accordion.tsx#L83) | Conditional module reachability |
-| 17 | `NEXT-ACTION-001` | [components/ui/calendar.tsx:208](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/components/ui/calendar.tsx#L208) | Conditional module reachability |
+| 17 | `NEXT-ACTION-001` | [components/ui/accordion.tsx:83](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/components/ui/accordion.tsx#L83) | Conditional module reachability |
 | 18 | `NEXT-ACTION-001` | [components/ui/calendar.tsx:208](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/components/ui/calendar.tsx#L208) | Conditional module reachability |
-| 19 | `NEXT-CACHE-001` | [components/date-picker/DatePicker.tsx:15](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/components/date-picker/DatePicker.tsx#L15) | Conditional module reachability |
-| 20 | `NEXT-CACHE-001` | [components/feature-accordian/FeatureAccordian.tsx:28](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/components/feature-accordian/FeatureAccordian.tsx#L28) | Conditional module reachability |
-| 21 | `NEXT-CACHE-001` | [components/listing-filter/ListingFilter.tsx:30](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/components/listing-filter/ListingFilter.tsx#L30) | Conditional module reachability |
-| 22 | `NEXT-CACHE-001` | [components/map-view/MapView.tsx:93](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/components/map-view/MapView.tsx#L93) | Conditional module reachability |
-| 23 | `NEXT-CACHE-001` | [components/ui/accordion.tsx:83](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/components/ui/accordion.tsx#L83) | Conditional module reachability |
+| 19 | `NEXT-ACTION-001` | [components/ui/calendar.tsx:208](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/components/ui/calendar.tsx#L208) | Conditional module reachability |
+| 20 | `NEXT-CACHE-001` | [components/date-picker/DatePicker.tsx:15](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/components/date-picker/DatePicker.tsx#L15) | Conditional module reachability |
+| 21 | `NEXT-CACHE-001` | [components/feature-accordian/FeatureAccordian.tsx:28](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/components/feature-accordian/FeatureAccordian.tsx#L28) | Conditional module reachability |
+| 22 | `NEXT-CACHE-001` | [components/listing-filter/ListingFilter.tsx:30](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/components/listing-filter/ListingFilter.tsx#L30) | Conditional module reachability |
+| 23 | `NEXT-CACHE-001` | [components/map-view/MapView.tsx:93](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/components/map-view/MapView.tsx#L93) | Conditional module reachability |
 | 24 | `NEXT-CACHE-001` | [components/ui/accordion.tsx:83](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/components/ui/accordion.tsx#L83) | Conditional module reachability |
 | 25 | `NEXT-CACHE-001` | [components/ui/accordion.tsx:83](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/components/ui/accordion.tsx#L83) | Conditional module reachability |
 | 26 | `NEXT-CACHE-001` | [components/ui/accordion.tsx:83](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/components/ui/accordion.tsx#L83) | Conditional module reachability |
-| 27 | `NEXT-CACHE-001` | [components/ui/calendar.tsx:208](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/components/ui/calendar.tsx#L208) | Conditional module reachability |
+| 27 | `NEXT-CACHE-001` | [components/ui/accordion.tsx:83](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/components/ui/accordion.tsx#L83) | Conditional module reachability |
 | 28 | `NEXT-CACHE-001` | [components/ui/calendar.tsx:208](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/components/ui/calendar.tsx#L208) | Conditional module reachability |
-| 29 | `NEXT-CONFIG-002` | [next.config.ts:9](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/next.config.ts#L9) | Unresolved configuration field distDir |
-| 30 | `NEXT-FETCH-001` | [app/(admin)/admin/invite/page.tsx:1](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/%28admin%29/admin/invite/page.tsx#L1) | Unresolved nested view calls |
-| 31 | `NEXT-FETCH-001` | [app/(admin)/admin/users/page.tsx:1](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/%28admin%29/admin/users/page.tsx#L1) | Unresolved nested view calls |
-| 32 | `NEXT-FETCH-001` | [app/invite/page.tsx:1](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/invite/page.tsx#L1) | Unresolved nested view calls |
-| 33 | `NEXT-FETCH-001` | [app/layout.tsx:1](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/layout.tsx#L1) | Unresolved nested view calls |
-| 34 | `NEXT-FETCH-001` | [app/listings/\[id\]/page.tsx:1](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/listings/%5Bid%5D/page.tsx#L1) | Unresolved nested view calls |
-| 35 | `NEXT-FETCH-001` | [app/listings/page.tsx:1](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/listings/page.tsx#L1) | Unresolved nested view calls |
-| 36 | `NEXT-FETCH-001` | [app/manage-account/page.tsx:1](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/manage-account/page.tsx#L1) | Unresolved nested view calls |
-| 37 | `NEXT-FETCH-001` | [app/sign-in/page.tsx:1](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/sign-in/page.tsx#L1) | Unresolved nested view calls |
-| 38 | `NEXT-HANDLER-001` | [app/api/admin/account-invites/route.ts:10](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/api/admin/account-invites/route.ts#L10) | Unresolved entry GET |
-| 39 | `NEXT-HANDLER-001` | [app/api/admin/accounts/\[id\]/route.ts:17](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/api/admin/accounts/%5Bid%5D/route.ts#L17) | Unresolved entry DELETE |
-| 40 | `NEXT-HANDLER-001` | [app/api/admin/accounts/\[id\]/route.ts:17](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/api/admin/accounts/%5Bid%5D/route.ts#L17) | Unresolved entry GET |
-| 41 | `NEXT-HANDLER-001` | [app/api/admin/accounts/\[id\]/route.ts:17](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/api/admin/accounts/%5Bid%5D/route.ts#L17) | Unresolved entry PUT |
-| 42 | `NEXT-HANDLER-001` | [app/api/admin/accounts/route.ts:12](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/api/admin/accounts/route.ts#L12) | Unresolved entry GET |
-| 43 | `NEXT-HANDLER-001` | [app/api/admin/accounts/route.ts:12](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/api/admin/accounts/route.ts#L12) | Unresolved entry POST |
-| 44 | `NEXT-HANDLER-001` | [app/api/admin/custom-listing-fields/\[id\]/route.ts:17](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/api/admin/custom-listing-fields/%5Bid%5D/route.ts#L17) | Unresolved entry DELETE |
-| 45 | `NEXT-HANDLER-001` | [app/api/admin/custom-listing-fields/\[id\]/route.ts:17](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/api/admin/custom-listing-fields/%5Bid%5D/route.ts#L17) | Unresolved entry GET |
-| 46 | `NEXT-HANDLER-001` | [app/api/admin/custom-listing-fields/\[id\]/route.ts:17](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/api/admin/custom-listing-fields/%5Bid%5D/route.ts#L17) | Unresolved entry PUT |
-| 47 | `NEXT-HANDLER-001` | [app/api/admin/custom-listing-fields/reorder/route.ts:10](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/api/admin/custom-listing-fields/reorder/route.ts#L10) | Unresolved entry PUT |
-| 48 | `NEXT-HANDLER-001` | [app/api/admin/custom-listing-fields/route.ts:15](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/api/admin/custom-listing-fields/route.ts#L15) | Unresolved entry GET |
-| 49 | `NEXT-HANDLER-001` | [app/api/admin/custom-listing-fields/route.ts:15](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/api/admin/custom-listing-fields/route.ts#L15) | Unresolved entry POST |
-| 50 | `NEXT-HANDLER-001` | [app/api/auth/\[...all\]/route.ts:9](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/api/auth/%5B...all%5D/route.ts#L9) | Unresolved entry GET |
-| 51 | `NEXT-HANDLER-001` | [app/api/auth/\[...all\]/route.ts:11](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/api/auth/%5B...all%5D/route.ts#L11) | Unresolved result flow for POST |
-| 52 | `NEXT-HANDLER-001` | [app/api/custom-listing-fields/route.ts:9](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/api/custom-listing-fields/route.ts#L9) | Unresolved entry GET |
-| 53 | `NEXT-HANDLER-001` | [app/api/image-uploads/\[id\]/handlers.ts:15](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/api/image-uploads/%5Bid%5D/handlers.ts#L15) | Unresolved result flow for GET |
-| 54 | `NEXT-HANDLER-001` | [app/api/image-uploads/handlers.ts:12](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/api/image-uploads/handlers.ts#L12) | Unresolved result flow for POST |
-| 55 | `NEXT-HANDLER-001` | [app/api/listing-drafts/route.ts:7](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/api/listing-drafts/route.ts#L7) | Unresolved entry POST |
-| 56 | `NEXT-HANDLER-001` | [app/api/listings/\[id\]/archive/route.ts:7](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/api/listings/%5Bid%5D/archive/route.ts#L7) | Unresolved entry POST |
-| 57 | `NEXT-HANDLER-001` | [app/api/listings/\[id\]/duplicate/route.ts:11](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/api/listings/%5Bid%5D/duplicate/route.ts#L11) | Unresolved entry POST |
-| 58 | `NEXT-HANDLER-001` | [app/api/listings/\[id\]/editor/route.ts:7](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/api/listings/%5Bid%5D/editor/route.ts#L7) | Unresolved entry GET |
-| 59 | `NEXT-HANDLER-001` | [app/api/listings/\[id\]/route.ts:18](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/api/listings/%5Bid%5D/route.ts#L18) | Unresolved entry GET |
-| 60 | `NEXT-HANDLER-001` | [app/api/listings/\[id\]/route.ts:18](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/api/listings/%5Bid%5D/route.ts#L18) | Unresolved entry PATCH |
-| 61 | `NEXT-HANDLER-001` | [app/api/listings/\[id\]/route.ts:18](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/api/listings/%5Bid%5D/route.ts#L18) | Unresolved entry PUT |
-| 62 | `NEXT-HANDLER-001` | [app/api/listings/route.ts:7](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/api/listings/route.ts#L7) | Unresolved entry GET |
-| 63 | `NEXT-HANDLER-001` | [app/api/webhooks/resend/route.ts:8](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/api/webhooks/resend/route.ts#L8) | Unresolved result flow for POST |
-| 64 | `NEXT-ISR-001` | [app/api/admin/account-invites/route.ts:10](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/api/admin/account-invites/route.ts#L10) | Unresolved entry GET |
-| 65 | `NEXT-ISR-001` | [app/api/admin/accounts/\[id\]/route.ts:17](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/api/admin/accounts/%5Bid%5D/route.ts#L17) | Unresolved entry DELETE |
-| 66 | `NEXT-ISR-001` | [app/api/admin/accounts/\[id\]/route.ts:17](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/api/admin/accounts/%5Bid%5D/route.ts#L17) | Unresolved entry GET |
-| 67 | `NEXT-ISR-001` | [app/api/admin/accounts/\[id\]/route.ts:17](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/api/admin/accounts/%5Bid%5D/route.ts#L17) | Unresolved entry PUT |
-| 68 | `NEXT-ISR-001` | [app/api/admin/accounts/route.ts:12](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/api/admin/accounts/route.ts#L12) | Unresolved entry GET |
-| 69 | `NEXT-ISR-001` | [app/api/admin/accounts/route.ts:12](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/api/admin/accounts/route.ts#L12) | Unresolved entry POST |
-| 70 | `NEXT-ISR-001` | [app/api/admin/custom-listing-fields/\[id\]/route.ts:17](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/api/admin/custom-listing-fields/%5Bid%5D/route.ts#L17) | Unresolved entry DELETE |
-| 71 | `NEXT-ISR-001` | [app/api/admin/custom-listing-fields/\[id\]/route.ts:17](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/api/admin/custom-listing-fields/%5Bid%5D/route.ts#L17) | Unresolved entry GET |
-| 72 | `NEXT-ISR-001` | [app/api/admin/custom-listing-fields/\[id\]/route.ts:17](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/api/admin/custom-listing-fields/%5Bid%5D/route.ts#L17) | Unresolved entry PUT |
-| 73 | `NEXT-ISR-001` | [app/api/admin/custom-listing-fields/reorder/route.ts:10](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/api/admin/custom-listing-fields/reorder/route.ts#L10) | Unresolved entry PUT |
-| 74 | `NEXT-ISR-001` | [app/api/admin/custom-listing-fields/route.ts:15](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/api/admin/custom-listing-fields/route.ts#L15) | Unresolved entry GET |
-| 75 | `NEXT-ISR-001` | [app/api/admin/custom-listing-fields/route.ts:15](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/api/admin/custom-listing-fields/route.ts#L15) | Unresolved entry POST |
-| 76 | `NEXT-ISR-001` | [app/api/auth/\[...all\]/route.ts:9](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/api/auth/%5B...all%5D/route.ts#L9) | Unresolved entry GET |
-| 77 | `NEXT-ISR-001` | [app/api/auth/\[...all\]/route.ts:11](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/api/auth/%5B...all%5D/route.ts#L11) | Unresolved invocation target |
-| 78 | `NEXT-ISR-001` | [app/api/custom-listing-fields/route.ts:9](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/api/custom-listing-fields/route.ts#L9) | Unresolved entry GET |
-| 79 | `NEXT-ISR-001` | [app/api/image-uploads/\[id\]/route.ts:3](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/api/image-uploads/%5Bid%5D/route.ts#L3) | Unresolved invocation target |
-| 80 | `NEXT-ISR-001` | [app/api/image-uploads/route.ts:3](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/api/image-uploads/route.ts#L3) | Unsupported invocation path |
-| 81 | `NEXT-ISR-001` | [app/api/listing-drafts/route.ts:7](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/api/listing-drafts/route.ts#L7) | Unresolved entry POST |
-| 82 | `NEXT-ISR-001` | [app/api/listings/\[id\]/archive/route.ts:7](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/api/listings/%5Bid%5D/archive/route.ts#L7) | Unresolved entry POST |
-| 83 | `NEXT-ISR-001` | [app/api/listings/\[id\]/duplicate/route.ts:11](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/api/listings/%5Bid%5D/duplicate/route.ts#L11) | Unresolved entry POST |
-| 84 | `NEXT-ISR-001` | [app/api/listings/\[id\]/editor/route.ts:7](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/api/listings/%5Bid%5D/editor/route.ts#L7) | Unresolved entry GET |
-| 85 | `NEXT-ISR-001` | [app/api/listings/\[id\]/route.ts:18](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/api/listings/%5Bid%5D/route.ts#L18) | Unresolved entry GET |
-| 86 | `NEXT-ISR-001` | [app/api/listings/\[id\]/route.ts:18](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/api/listings/%5Bid%5D/route.ts#L18) | Unresolved entry PATCH |
-| 87 | `NEXT-ISR-001` | [app/api/listings/\[id\]/route.ts:18](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/api/listings/%5Bid%5D/route.ts#L18) | Unresolved entry PUT |
-| 88 | `NEXT-ISR-001` | [app/api/listings/route.ts:7](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/api/listings/route.ts#L7) | Unresolved entry GET |
-| 89 | `NEXT-ISR-001` | [app/api/webhooks/resend/route.ts:8](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/api/webhooks/resend/route.ts#L8) | Unresolved invocation target |
-| 90 | `NEXT-LINK-001` | [app/my-listings/MyListingsClient.tsx:260](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/my-listings/MyListingsClient.tsx#L260) | Cannot verify next/link#default href, as |
-| 91 | `NEXT-LINK-001` | [app/my-listings/MyListingsClient.tsx:264](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/my-listings/MyListingsClient.tsx#L264) | Cannot verify next/link#default href, as |
-| 92 | `NEXT-LINK-001` | [components/community-agreement/CommunityAgreementTerms.tsx:27](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/components/community-agreement/CommunityAgreementTerms.tsx#L27) | Cannot verify next/link#default href, as |
-| 93 | `NEXT-LINK-001` | [components/listing-details/ListingDetails.tsx:221](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/components/listing-details/ListingDetails.tsx#L221) | Cannot verify next/link#default href, as |
-| 94 | `NEXT-LINK-001` | [components/listing-details/WalkScore.tsx:32](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/components/listing-details/WalkScore.tsx#L32) | Cannot verify next/link#default href, as |
-| 95 | `NEXT-LINK-001` | [components/privacy-notice/PrivacyNoticeContent.tsx:11](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/components/privacy-notice/PrivacyNoticeContent.tsx#L11) | Cannot verify next/link#default href, as |
-| 96 | `NEXT-LINK-001` | [components/site-footer/SiteFooter.tsx:38](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/components/site-footer/SiteFooter.tsx#L38) | Cannot verify next/link#default href, as |
-| 97 | `NEXT-RSC-001` | [app/(admin)/admin/invite/page.tsx:1](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/%28admin%29/admin/invite/page.tsx#L1) | Unresolved nested view calls |
-| 98 | `NEXT-RSC-001` | [app/(admin)/admin/users/page.tsx:1](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/%28admin%29/admin/users/page.tsx#L1) | Unresolved nested view calls |
-| 99 | `NEXT-RSC-001` | [app/invite/page.tsx:1](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/invite/page.tsx#L1) | Unresolved nested view calls |
-| 100 | `NEXT-RSC-001` | [app/layout.tsx:1](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/layout.tsx#L1) | Unresolved nested view calls |
-| 101 | `NEXT-RSC-001` | [app/listings/\[id\]/page.tsx:1](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/listings/%5Bid%5D/page.tsx#L1) | Unresolved nested view calls |
-| 102 | `NEXT-RSC-001` | [app/listings/page.tsx:1](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/listings/page.tsx#L1) | Unresolved nested view calls |
-| 103 | `NEXT-RSC-001` | [app/manage-account/page.tsx:1](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/manage-account/page.tsx#L1) | Unresolved nested view calls |
-| 104 | `NEXT-RSC-001` | [app/sign-in/page.tsx:1](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/sign-in/page.tsx#L1) | Unresolved nested view calls |
-| 105 | `REACT-013` | [lib/useMediaQuery.ts:58](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/lib/useMediaQuery.ts#L58) | Unresolved argument of react#useSyncExternalStore |
-| 106 | `REACT-014` | [lib/useMediaQuery.ts:58](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/lib/useMediaQuery.ts#L58) | Unresolved argument of react#useSyncExternalStore |
-| 107 | `RESEND-004` | [lib/email.ts:176](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/lib/email.ts#L176) | Unresolved argument of resend#Resend |
-| 108 | `RESEND-006` | [lib/email-delivery/resend-webhook.ts:106](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/lib/email-delivery/resend-webhook.ts#L106) | Cannot verify resend#Resend payload, webhookSecret, headers, headers.id, headers.timestamp, headers.signature |
-| 109 | `RHF-001` | [components/ui/form.tsx:37](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/components/ui/form.tsx#L37) | Cannot verify react-hook-form#Controller render |
-| 110 | `RHF-010` | [components/ui/form.tsx:37](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/components/ui/form.tsx#L37) | Cannot verify react-hook-form#Controller name |
-| 111 | `TQ-QUERY-002` | [app/query-provider.tsx:26](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/query-provider.tsx#L26) | Cannot verify @tanstack/react-query#QueryClientProvider client |
-| 112 | `TQ-QUERY-006` | [app/listing-form/useGetListingQuery.ts:20](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/listing-form/useGetListingQuery.ts#L20) | Cannot verify @tanstack/react-query#useQuery queryKey |
-| 113 | `TQ-QUERY-006` | [app/listings/useListingsQuery.ts:41](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/listings/useListingsQuery.ts#L41) | Cannot verify @tanstack/react-query#useInfiniteQuery queryKey |
-| 114 | `TQ-QUERY-012` | [app/listing-form/useGetListingQuery.ts:20](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/listing-form/useGetListingQuery.ts#L20) | Cannot verify @tanstack/react-query#useQuery enabled |
-| 115 | `TQ-QUERY-012` | [components/admin-invite/useAdminInvite.ts:35](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/components/admin-invite/useAdminInvite.ts#L35) | Cannot verify @tanstack/react-query#useQuery enabled |
-| 116 | `TQ-QUERY-013` | [app/my-listings/MyListingsClient.unit.test.tsx:31](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/my-listings/MyListingsClient.unit.test.tsx#L31) | Cannot verify @tanstack/react-query#QueryClient queryCache, mutationCache, defaultOptions |
-| 117 | `ZOD-027` | [lib/email-delivery/resend-webhook.ts:115](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/lib/email-delivery/resend-webhook.ts#L115) | Unresolved argument of zod#z.object |
-| 118 | `ZOD-027` | [shared/schemas/account-management.ts:42](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/shared/schemas/account-management.ts#L42) | Unresolved argument of zod#z.object |
-| 119 | `ZOD-056` | [lib/email-delivery/resend-webhook.ts:115](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/lib/email-delivery/resend-webhook.ts#L115) | Cannot verify zod#z.string errorMap, invalid_type_error, required_error |
+| 29 | `NEXT-CACHE-001` | [components/ui/calendar.tsx:208](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/components/ui/calendar.tsx#L208) | Conditional module reachability |
+| 30 | `NEXT-CONFIG-002` | [next.config.ts:9](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/next.config.ts#L9) | Unresolved configuration field distDir |
+| 31 | `NEXT-FETCH-001` | [app/(admin)/admin/invite/page.tsx:1](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/%28admin%29/admin/invite/page.tsx#L1) | Unresolved nested view calls |
+| 32 | `NEXT-FETCH-001` | [app/(admin)/admin/users/page.tsx:1](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/%28admin%29/admin/users/page.tsx#L1) | Unresolved nested view calls |
+| 33 | `NEXT-FETCH-001` | [app/invite/page.tsx:1](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/invite/page.tsx#L1) | Unresolved nested view calls |
+| 34 | `NEXT-FETCH-001` | [app/layout.tsx:1](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/layout.tsx#L1) | Unresolved nested view calls |
+| 35 | `NEXT-FETCH-001` | [app/listings/\[id\]/page.tsx:1](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/listings/%5Bid%5D/page.tsx#L1) | Unresolved nested view calls |
+| 36 | `NEXT-FETCH-001` | [app/listings/page.tsx:1](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/listings/page.tsx#L1) | Unresolved nested view calls |
+| 37 | `NEXT-FETCH-001` | [app/manage-account/page.tsx:1](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/manage-account/page.tsx#L1) | Unresolved nested view calls |
+| 38 | `NEXT-FETCH-001` | [app/sign-in/page.tsx:1](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/sign-in/page.tsx#L1) | Unresolved nested view calls |
+| 39 | `NEXT-HANDLER-001` | [app/api/admin/account-invites/route.ts:10](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/api/admin/account-invites/route.ts#L10) | Unresolved entry GET |
+| 40 | `NEXT-HANDLER-001` | [app/api/admin/accounts/\[id\]/route.ts:17](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/api/admin/accounts/%5Bid%5D/route.ts#L17) | Unresolved entry DELETE |
+| 41 | `NEXT-HANDLER-001` | [app/api/admin/accounts/\[id\]/route.ts:17](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/api/admin/accounts/%5Bid%5D/route.ts#L17) | Unresolved entry GET |
+| 42 | `NEXT-HANDLER-001` | [app/api/admin/accounts/\[id\]/route.ts:17](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/api/admin/accounts/%5Bid%5D/route.ts#L17) | Unresolved entry PUT |
+| 43 | `NEXT-HANDLER-001` | [app/api/admin/accounts/route.ts:12](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/api/admin/accounts/route.ts#L12) | Unresolved entry GET |
+| 44 | `NEXT-HANDLER-001` | [app/api/admin/accounts/route.ts:12](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/api/admin/accounts/route.ts#L12) | Unresolved entry POST |
+| 45 | `NEXT-HANDLER-001` | [app/api/admin/custom-listing-fields/\[id\]/route.ts:17](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/api/admin/custom-listing-fields/%5Bid%5D/route.ts#L17) | Unresolved entry DELETE |
+| 46 | `NEXT-HANDLER-001` | [app/api/admin/custom-listing-fields/\[id\]/route.ts:17](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/api/admin/custom-listing-fields/%5Bid%5D/route.ts#L17) | Unresolved entry GET |
+| 47 | `NEXT-HANDLER-001` | [app/api/admin/custom-listing-fields/\[id\]/route.ts:17](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/api/admin/custom-listing-fields/%5Bid%5D/route.ts#L17) | Unresolved entry PUT |
+| 48 | `NEXT-HANDLER-001` | [app/api/admin/custom-listing-fields/reorder/route.ts:10](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/api/admin/custom-listing-fields/reorder/route.ts#L10) | Unresolved entry PUT |
+| 49 | `NEXT-HANDLER-001` | [app/api/admin/custom-listing-fields/route.ts:15](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/api/admin/custom-listing-fields/route.ts#L15) | Unresolved entry GET |
+| 50 | `NEXT-HANDLER-001` | [app/api/admin/custom-listing-fields/route.ts:15](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/api/admin/custom-listing-fields/route.ts#L15) | Unresolved entry POST |
+| 51 | `NEXT-HANDLER-001` | [app/api/auth/\[...all\]/route.ts:9](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/api/auth/%5B...all%5D/route.ts#L9) | Unresolved entry GET |
+| 52 | `NEXT-HANDLER-001` | [app/api/auth/\[...all\]/route.ts:11](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/api/auth/%5B...all%5D/route.ts#L11) | Unresolved result flow for POST |
+| 53 | `NEXT-HANDLER-001` | [app/api/custom-listing-fields/route.ts:9](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/api/custom-listing-fields/route.ts#L9) | Unresolved entry GET |
+| 54 | `NEXT-HANDLER-001` | [app/api/image-uploads/\[id\]/handlers.ts:15](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/api/image-uploads/%5Bid%5D/handlers.ts#L15) | Unresolved result flow for GET |
+| 55 | `NEXT-HANDLER-001` | [app/api/image-uploads/handlers.ts:12](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/api/image-uploads/handlers.ts#L12) | Unresolved result flow for POST |
+| 56 | `NEXT-HANDLER-001` | [app/api/listing-drafts/route.ts:7](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/api/listing-drafts/route.ts#L7) | Unresolved entry POST |
+| 57 | `NEXT-HANDLER-001` | [app/api/listings/\[id\]/archive/route.ts:7](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/api/listings/%5Bid%5D/archive/route.ts#L7) | Unresolved entry POST |
+| 58 | `NEXT-HANDLER-001` | [app/api/listings/\[id\]/duplicate/route.ts:11](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/api/listings/%5Bid%5D/duplicate/route.ts#L11) | Unresolved entry POST |
+| 59 | `NEXT-HANDLER-001` | [app/api/listings/\[id\]/editor/route.ts:7](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/api/listings/%5Bid%5D/editor/route.ts#L7) | Unresolved entry GET |
+| 60 | `NEXT-HANDLER-001` | [app/api/listings/\[id\]/route.ts:18](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/api/listings/%5Bid%5D/route.ts#L18) | Unresolved entry GET |
+| 61 | `NEXT-HANDLER-001` | [app/api/listings/\[id\]/route.ts:18](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/api/listings/%5Bid%5D/route.ts#L18) | Unresolved entry PATCH |
+| 62 | `NEXT-HANDLER-001` | [app/api/listings/\[id\]/route.ts:18](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/api/listings/%5Bid%5D/route.ts#L18) | Unresolved entry PUT |
+| 63 | `NEXT-HANDLER-001` | [app/api/listings/route.ts:7](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/api/listings/route.ts#L7) | Unresolved entry GET |
+| 64 | `NEXT-HANDLER-001` | [app/api/webhooks/resend/route.ts:8](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/api/webhooks/resend/route.ts#L8) | Unresolved result flow for POST |
+| 65 | `NEXT-ISR-001` | [app/api/admin/account-invites/route.ts:10](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/api/admin/account-invites/route.ts#L10) | Unresolved entry GET |
+| 66 | `NEXT-ISR-001` | [app/api/admin/accounts/\[id\]/route.ts:17](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/api/admin/accounts/%5Bid%5D/route.ts#L17) | Unresolved entry DELETE |
+| 67 | `NEXT-ISR-001` | [app/api/admin/accounts/\[id\]/route.ts:17](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/api/admin/accounts/%5Bid%5D/route.ts#L17) | Unresolved entry GET |
+| 68 | `NEXT-ISR-001` | [app/api/admin/accounts/\[id\]/route.ts:17](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/api/admin/accounts/%5Bid%5D/route.ts#L17) | Unresolved entry PUT |
+| 69 | `NEXT-ISR-001` | [app/api/admin/accounts/route.ts:12](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/api/admin/accounts/route.ts#L12) | Unresolved entry GET |
+| 70 | `NEXT-ISR-001` | [app/api/admin/accounts/route.ts:12](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/api/admin/accounts/route.ts#L12) | Unresolved entry POST |
+| 71 | `NEXT-ISR-001` | [app/api/admin/custom-listing-fields/\[id\]/route.ts:17](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/api/admin/custom-listing-fields/%5Bid%5D/route.ts#L17) | Unresolved entry DELETE |
+| 72 | `NEXT-ISR-001` | [app/api/admin/custom-listing-fields/\[id\]/route.ts:17](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/api/admin/custom-listing-fields/%5Bid%5D/route.ts#L17) | Unresolved entry GET |
+| 73 | `NEXT-ISR-001` | [app/api/admin/custom-listing-fields/\[id\]/route.ts:17](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/api/admin/custom-listing-fields/%5Bid%5D/route.ts#L17) | Unresolved entry PUT |
+| 74 | `NEXT-ISR-001` | [app/api/admin/custom-listing-fields/reorder/route.ts:10](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/api/admin/custom-listing-fields/reorder/route.ts#L10) | Unresolved entry PUT |
+| 75 | `NEXT-ISR-001` | [app/api/admin/custom-listing-fields/route.ts:15](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/api/admin/custom-listing-fields/route.ts#L15) | Unresolved entry GET |
+| 76 | `NEXT-ISR-001` | [app/api/admin/custom-listing-fields/route.ts:15](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/api/admin/custom-listing-fields/route.ts#L15) | Unresolved entry POST |
+| 77 | `NEXT-ISR-001` | [app/api/auth/\[...all\]/route.ts:9](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/api/auth/%5B...all%5D/route.ts#L9) | Unresolved entry GET |
+| 78 | `NEXT-ISR-001` | [app/api/auth/\[...all\]/route.ts:11](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/api/auth/%5B...all%5D/route.ts#L11) | Unresolved invocation target |
+| 79 | `NEXT-ISR-001` | [app/api/custom-listing-fields/route.ts:9](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/api/custom-listing-fields/route.ts#L9) | Unresolved entry GET |
+| 80 | `NEXT-ISR-001` | [app/api/image-uploads/\[id\]/route.ts:3](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/api/image-uploads/%5Bid%5D/route.ts#L3) | Unresolved invocation target |
+| 81 | `NEXT-ISR-001` | [app/api/image-uploads/route.ts:3](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/api/image-uploads/route.ts#L3) | Unsupported invocation path |
+| 82 | `NEXT-ISR-001` | [app/api/listing-drafts/route.ts:7](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/api/listing-drafts/route.ts#L7) | Unresolved entry POST |
+| 83 | `NEXT-ISR-001` | [app/api/listings/\[id\]/archive/route.ts:7](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/api/listings/%5Bid%5D/archive/route.ts#L7) | Unresolved entry POST |
+| 84 | `NEXT-ISR-001` | [app/api/listings/\[id\]/duplicate/route.ts:11](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/api/listings/%5Bid%5D/duplicate/route.ts#L11) | Unresolved entry POST |
+| 85 | `NEXT-ISR-001` | [app/api/listings/\[id\]/editor/route.ts:7](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/api/listings/%5Bid%5D/editor/route.ts#L7) | Unresolved entry GET |
+| 86 | `NEXT-ISR-001` | [app/api/listings/\[id\]/route.ts:18](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/api/listings/%5Bid%5D/route.ts#L18) | Unresolved entry GET |
+| 87 | `NEXT-ISR-001` | [app/api/listings/\[id\]/route.ts:18](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/api/listings/%5Bid%5D/route.ts#L18) | Unresolved entry PATCH |
+| 88 | `NEXT-ISR-001` | [app/api/listings/\[id\]/route.ts:18](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/api/listings/%5Bid%5D/route.ts#L18) | Unresolved entry PUT |
+| 89 | `NEXT-ISR-001` | [app/api/listings/route.ts:7](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/api/listings/route.ts#L7) | Unresolved entry GET |
+| 90 | `NEXT-ISR-001` | [app/api/webhooks/resend/route.ts:8](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/api/webhooks/resend/route.ts#L8) | Unresolved invocation target |
+| 91 | `NEXT-LINK-001` | [app/my-listings/MyListingsClient.tsx:260](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/my-listings/MyListingsClient.tsx#L260) | Cannot verify next/link#default href, as |
+| 92 | `NEXT-LINK-001` | [app/my-listings/MyListingsClient.tsx:264](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/my-listings/MyListingsClient.tsx#L264) | Cannot verify next/link#default href, as |
+| 93 | `NEXT-LINK-001` | [components/community-agreement/CommunityAgreementTerms.tsx:27](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/components/community-agreement/CommunityAgreementTerms.tsx#L27) | Cannot verify next/link#default href, as |
+| 94 | `NEXT-LINK-001` | [components/listing-details/ListingDetails.tsx:221](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/components/listing-details/ListingDetails.tsx#L221) | Cannot verify next/link#default href, as |
+| 95 | `NEXT-LINK-001` | [components/listing-details/WalkScore.tsx:32](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/components/listing-details/WalkScore.tsx#L32) | Cannot verify next/link#default href, as |
+| 96 | `NEXT-LINK-001` | [components/privacy-notice/PrivacyNoticeContent.tsx:11](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/components/privacy-notice/PrivacyNoticeContent.tsx#L11) | Cannot verify next/link#default href, as |
+| 97 | `NEXT-LINK-001` | [components/site-footer/SiteFooter.tsx:38](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/components/site-footer/SiteFooter.tsx#L38) | Cannot verify next/link#default href, as |
+| 98 | `NEXT-RSC-001` | [app/(admin)/admin/invite/page.tsx:1](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/%28admin%29/admin/invite/page.tsx#L1) | Unresolved nested view calls |
+| 99 | `NEXT-RSC-001` | [app/(admin)/admin/users/page.tsx:1](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/%28admin%29/admin/users/page.tsx#L1) | Unresolved nested view calls |
+| 100 | `NEXT-RSC-001` | [app/invite/page.tsx:1](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/invite/page.tsx#L1) | Unresolved nested view calls |
+| 101 | `NEXT-RSC-001` | [app/layout.tsx:1](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/layout.tsx#L1) | Unresolved nested view calls |
+| 102 | `NEXT-RSC-001` | [app/listings/\[id\]/page.tsx:1](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/listings/%5Bid%5D/page.tsx#L1) | Unresolved nested view calls |
+| 103 | `NEXT-RSC-001` | [app/listings/page.tsx:1](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/listings/page.tsx#L1) | Unresolved nested view calls |
+| 104 | `NEXT-RSC-001` | [app/manage-account/page.tsx:1](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/manage-account/page.tsx#L1) | Unresolved nested view calls |
+| 105 | `NEXT-RSC-001` | [app/sign-in/page.tsx:1](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/sign-in/page.tsx#L1) | Unresolved nested view calls |
+| 106 | `REACT-013` | [lib/useMediaQuery.ts:58](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/lib/useMediaQuery.ts#L58) | Unresolved argument of react#useSyncExternalStore |
+| 107 | `REACT-014` | [lib/useMediaQuery.ts:58](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/lib/useMediaQuery.ts#L58) | Unresolved argument of react#useSyncExternalStore |
+| 108 | `RESEND-004` | [lib/email.ts:176](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/lib/email.ts#L176) | Unresolved argument of resend#Resend |
+| 109 | `RESEND-006` | [lib/email-delivery/resend-webhook.ts:106](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/lib/email-delivery/resend-webhook.ts#L106) | Cannot verify resend#Resend payload, webhookSecret, headers, headers.id, headers.timestamp, headers.signature |
+| 110 | `RHF-001` | [components/ui/form.tsx:37](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/components/ui/form.tsx#L37) | Cannot verify react-hook-form#Controller render |
+| 111 | `RHF-010` | [components/ui/form.tsx:37](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/components/ui/form.tsx#L37) | Cannot verify react-hook-form#Controller name |
+| 112 | `TQ-QUERY-002` | [app/query-provider.tsx:26](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/query-provider.tsx#L26) | Cannot verify @tanstack/react-query#QueryClientProvider client |
+| 113 | `TQ-QUERY-006` | [app/listing-form/useGetListingQuery.ts:20](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/listing-form/useGetListingQuery.ts#L20) | Cannot verify @tanstack/react-query#useQuery queryKey |
+| 114 | `TQ-QUERY-006` | [app/listings/useListingsQuery.ts:41](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/listings/useListingsQuery.ts#L41) | Cannot verify @tanstack/react-query#useInfiniteQuery queryKey |
+| 115 | `TQ-QUERY-012` | [app/listing-form/useGetListingQuery.ts:20](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/listing-form/useGetListingQuery.ts#L20) | Cannot verify @tanstack/react-query#useQuery enabled |
+| 116 | `TQ-QUERY-012` | [components/admin-invite/useAdminInvite.ts:35](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/components/admin-invite/useAdminInvite.ts#L35) | Cannot verify @tanstack/react-query#useQuery enabled |
+| 117 | `TQ-QUERY-013` | [app/my-listings/MyListingsClient.unit.test.tsx:31](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/app/my-listings/MyListingsClient.unit.test.tsx#L31) | Cannot verify @tanstack/react-query#QueryClient queryCache, mutationCache, defaultOptions |
+| 118 | `ZOD-027` | [lib/email-delivery/resend-webhook.ts:115](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/lib/email-delivery/resend-webhook.ts#L115) | Unresolved argument of zod#z.object |
+| 119 | `ZOD-027` | [shared/schemas/account-management.ts:42](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/shared/schemas/account-management.ts#L42) | Unresolved argument of zod#z.object |
+| 120 | `ZOD-056` | [lib/email-delivery/resend-webhook.ts:115](https://github.com/CivicTechWR/accessible-housing-portal/blob/aedb8b335b97cc58896af310d5fd70dbf61a39ca/lib/email-delivery/resend-webhook.ts#L115) | Cannot verify zod#z.string errorMap, invalid_type_error, required_error |
 
 </details>
 
@@ -195,7 +180,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `zod` | 4.6.6 | 0 | 332 | 3 | 0 |
 | `react` | 19.2.4 | 0 | 138 | 2 | 0 |
 | `@tanstack/react-query` | 5.100.6 | 0 | 72 | 6 | 0 |
-| `drizzle-orm` | 0.45.2 | 1 | 47 | 5 | 0 |
+| `drizzle-orm` | 0.45.2 | 0 | 45 | 6 | 0 |
 | `react-hook-form` | 7.72.1 | 0 | 21 | 2 | 0 |
 | `resend` | 6.12.4 | 0 | 4 | 2 | 0 |
 | `better-auth` | 1.7.18 | 0 | 1 | 1 | 1 |
@@ -203,10 +188,10 @@ The following table lists the libraries in this project that have a rule pack.
 | `pg-boss` | 12.18.3 | 0 | 2 | 0 | 0 |
 | `react-dom` | 19.2.4 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 4.2.2 | 0 | 0 | 0 | 0 |
-| **Total** | | **1** | **1,189** | **119** | **1,719** |
+| **Total** | | **0** | **1,187** | **120** | **1,719** |
 
 <details>
-<summary>Results by rule (102 rules)</summary>
+<summary>Results by rule (101 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
@@ -217,13 +202,12 @@ The following table lists the libraries in this project that have a rule pack.
 | [`DATEFNS-009`](https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/src/parseISO/index.ts#L52-L59) | 0 | 0 | 1 | 0 |
 | [`DATEFNS-015`](https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/src/formatDistance/index.ts#L100-L112) | 0 | 1 | 0 | 0 |
 | [`DRIZZLE-001`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/table.ts#L96-L106) | 0 | 18 | 0 | 0 |
-| [`DRIZZLE-008`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L508-L513) | 1 | 1 | 0 | 0 |
+| [`DRIZZLE-008`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L508-L513) | 0 | 1 | 1 | 0 |
 | [`DRIZZLE-009`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/insert.ts#L369-L389) | 0 | 0 | 4 | 0 |
 | [`DRIZZLE-012`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/query-promise.ts#L27-L34) | 0 | 13 | 0 | 0 |
 | [`DRIZZLE-014`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/utils.ts#L115-L132) | 0 | 1 | 0 | 0 |
 | [`DRIZZLE-015`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/db.ts#L636-L641) | 0 | 4 | 0 | 0 |
 | [`DRIZZLE-018`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/insert.ts#L84-L90) | 0 | 4 | 1 | 0 |
-| [`DRIZZLE-019`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/dialect.ts#L140-L149) | 0 | 2 | 0 | 0 |
 | [`DRIZZLE-020`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/insert.ts#L369-L389) | 0 | 4 | 0 | 0 |
 | [`NEXT-ACTION-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/01-directives/use-server.mdx#L48) | 0 | 5 | 10 | 754 |
 | [`NEXT-APP-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/01-getting-started/15-route-handlers.mdx#L140-L171) | 0 | 33 | 0 | 0 |
@@ -329,7 +313,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/CivicTechWR/accessible-housing-portal.git

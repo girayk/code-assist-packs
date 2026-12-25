@@ -1,26 +1,26 @@
 # Ajay01103/encore-betterauth-nextjs-starter
 
-The scan reported no problems. 7 of the 213 checks stayed open.
+The scan reported no problems. 7 of the 212 checks stayed open.
 
 | | |
 |---|---|
 | Project | [Ajay01103/encore-betterauth-nextjs-starter](https://github.com/Ajay01103/encore-betterauth-nextjs-starter) |
 | Commit | [`37eafa1`](https://github.com/Ajay01103/encore-betterauth-nextjs-starter/tree/37eafa1d7a2ea704235ba47429cda1b6014839f6) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 42 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 213 checks. A check is one rule applied to one place in the code.
+Code Assist made 212 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
-| Passed | 69 | The code follows the rule |
+| Passed | 68 | The code follows the rule |
 | Open | 7 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 137 | The rule does not concern this place or the installed version |
-| **Total** | **213** | |
+| **Total** | **212** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
@@ -58,7 +58,7 @@ The following table lists the libraries in this project that have a rule pack.
 |---|---|---:|---:|---:|---:|
 | `next` | 16.1.3 | 0 | 25 | 0 | 136 |
 | `@tanstack/react-query` | 5.90.19 | 0 | 13 | 4 | 0 |
-| `drizzle-orm` | 0.45.1 | 0 | 15 | 0 | 0 |
+| `drizzle-orm` | 0.45.1 | 0 | 14 | 0 | 0 |
 | `@reduxjs/toolkit` | 2.11.2 | 0 | 7 | 2 | 0 |
 | `@tanstack/react-form` | 1.27.7 | 0 | 4 | 0 | 0 |
 | `react` | 19.2.3 | 0 | 4 | 0 | 0 |
@@ -68,10 +68,10 @@ The following table lists the libraries in this project that have a rule pack.
 | `react-dom` | 19.2.3 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 4.1.18 | 0 | 0 | 0 | 0 |
 | `vitest` | 1.6.1 | 0 | 0 | 0 | 0 |
-| **Total** | | **0** | **69** | **7** | **137** |
+| **Total** | | **0** | **68** | **7** | **137** |
 
 <details>
-<summary>Results by rule (56 rules)</summary>
+<summary>Results by rule (55 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
@@ -82,7 +82,6 @@ The following table lists the libraries in this project that have a rule pack.
 | [`DRIZZLE-006`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/utils.ts#L115-L132) | 0 | 1 | 0 | 0 |
 | [`DRIZZLE-010`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/node-postgres/driver.ts#L91-L140) | 0 | 1 | 0 | 0 |
 | [`DRIZZLE-012`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/query-promise.ts#L27-L34) | 0 | 4 | 0 | 0 |
-| [`DRIZZLE-019`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/dialect.ts#L140-L149) | 0 | 1 | 0 | 0 |
 | [`DRIZZLE-025`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/query.ts#L65-L67) | 0 | 3 | 0 | 0 |
 | [`NEXT-ACTION-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/01-directives/use-server.mdx#L48) | 0 | 0 | 0 | 54 |
 | [`NEXT-APP-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/01-getting-started/15-route-handlers.mdx#L140-L171) | 0 | 3 | 0 | 0 |
@@ -149,7 +148,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Ajay01103/encore-betterauth-nextjs-starter.git

@@ -6,8 +6,8 @@ The scan reported no problems. 43 of the 471 checks stayed open.
 |---|---|
 | Project | [EventoOrganization/evento-backend](https://github.com/EventoOrganization/evento-backend) |
 | Commit | [`d25ac19`](https://github.com/EventoOrganization/evento-backend/tree/d25ac199e49f35210af9cb1b6b400cdbc4fdaeeb) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 151 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 43 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 24 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 19 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | **Total** | **43** | |
 
 <details>
@@ -49,38 +50,38 @@ The following table groups the open checks by the reason that Code Assist record
 | 7 | `AWS-S3-005` | [services/uploadFileToS3.ts:46](https://github.com/EventoOrganization/evento-backend/blob/d25ac199e49f35210af9cb1b6b400cdbc4fdaeeb/services/uploadFileToS3.ts#L46) | Cannot verify @aws-sdk/client-s3#PutObjectCommand Key |
 | 8 | `CORS-002` | [evento.ts:72](https://github.com/EventoOrganization/evento-backend/blob/d25ac199e49f35210af9cb1b6b400cdbc4fdaeeb/evento.ts#L72) | Cannot verify cors#default origin |
 | 9 | `CORS-003` | [evento.ts:72](https://github.com/EventoOrganization/evento-backend/blob/d25ac199e49f35210af9cb1b6b400cdbc4fdaeeb/evento.ts#L72) | Cannot verify cors#default origin, methods, allowedHeaders, exposedHeaders, credentials, maxAge, preflightContinue, optionsSuccessStatus, headers |
-| 10 | `JWT-001` | [controller/dashboardController.js:69](https://github.com/EventoOrganization/evento-backend/blob/d25ac199e49f35210af9cb1b6b400cdbc4fdaeeb/controller/dashboardController.js#L69) | Unresolved argument of jsonwebtoken#default.sign |
-| 11 | `JWT-001` | [controller/userController.js:451](https://github.com/EventoOrganization/evento-backend/blob/d25ac199e49f35210af9cb1b6b400cdbc4fdaeeb/controller/userController.js#L451) | Unresolved argument of jsonwebtoken#default.sign |
-| 12 | `JWT-001` | [controller/userController.js:476](https://github.com/EventoOrganization/evento-backend/blob/d25ac199e49f35210af9cb1b6b400cdbc4fdaeeb/controller/userController.js#L476) | Unresolved argument of jsonwebtoken#default.sign |
+| 10 | `JWT-001` | [controller/dashboardController.js:69](https://github.com/EventoOrganization/evento-backend/blob/d25ac199e49f35210af9cb1b6b400cdbc4fdaeeb/controller/dashboardController.js#L69) | A condition decides whether jsonwebtoken#default.sign runs |
+| 11 | `JWT-001` | [controller/userController.js:451](https://github.com/EventoOrganization/evento-backend/blob/d25ac199e49f35210af9cb1b6b400cdbc4fdaeeb/controller/userController.js#L451) | A condition decides whether jsonwebtoken#default.sign runs |
+| 12 | `JWT-001` | [controller/userController.js:476](https://github.com/EventoOrganization/evento-backend/blob/d25ac199e49f35210af9cb1b6b400cdbc4fdaeeb/controller/userController.js#L476) | A condition decides whether jsonwebtoken#default.sign runs |
 | 13 | `JWT-002` | [controller/auth/login.ts:25](https://github.com/EventoOrganization/evento-backend/blob/d25ac199e49f35210af9cb1b6b400cdbc4fdaeeb/controller/auth/login.ts#L25) | Unresolved argument of jsonwebtoken#default.sign |
-| 14 | `JWT-002` | [controller/dashboardController.js:69](https://github.com/EventoOrganization/evento-backend/blob/d25ac199e49f35210af9cb1b6b400cdbc4fdaeeb/controller/dashboardController.js#L69) | Unresolved argument of jsonwebtoken#default.sign |
+| 14 | `JWT-002` | [controller/dashboardController.js:69](https://github.com/EventoOrganization/evento-backend/blob/d25ac199e49f35210af9cb1b6b400cdbc4fdaeeb/controller/dashboardController.js#L69) | A condition decides whether jsonwebtoken#default.sign runs |
 | 15 | `JWT-002` | [controller/userController.js:125](https://github.com/EventoOrganization/evento-backend/blob/d25ac199e49f35210af9cb1b6b400cdbc4fdaeeb/controller/userController.js#L125) | Unresolved argument of jsonwebtoken#default.sign |
-| 16 | `JWT-002` | [controller/userController.js:451](https://github.com/EventoOrganization/evento-backend/blob/d25ac199e49f35210af9cb1b6b400cdbc4fdaeeb/controller/userController.js#L451) | Unresolved argument of jsonwebtoken#default.sign |
-| 17 | `JWT-002` | [controller/userController.js:476](https://github.com/EventoOrganization/evento-backend/blob/d25ac199e49f35210af9cb1b6b400cdbc4fdaeeb/controller/userController.js#L476) | Unresolved argument of jsonwebtoken#default.sign |
+| 16 | `JWT-002` | [controller/userController.js:451](https://github.com/EventoOrganization/evento-backend/blob/d25ac199e49f35210af9cb1b6b400cdbc4fdaeeb/controller/userController.js#L451) | A condition decides whether jsonwebtoken#default.sign runs |
+| 17 | `JWT-002` | [controller/userController.js:476](https://github.com/EventoOrganization/evento-backend/blob/d25ac199e49f35210af9cb1b6b400cdbc4fdaeeb/controller/userController.js#L476) | A condition decides whether jsonwebtoken#default.sign runs |
 | 18 | `JWT-003` | [controller/authController.js:586](https://github.com/EventoOrganization/evento-backend/blob/d25ac199e49f35210af9cb1b6b400cdbc4fdaeeb/controller/authController.js#L586) | Unresolved argument of jsonwebtoken#default.verify |
 | 19 | `JWT-003` | [middleware/authentication.js:27](https://github.com/EventoOrganization/evento-backend/blob/d25ac199e49f35210af9cb1b6b400cdbc4fdaeeb/middleware/authentication.js#L27) | Unresolved argument of jsonwebtoken#default.verify |
 | 20 | `JWT-003` | [socket/socketHandlers.js:16](https://github.com/EventoOrganization/evento-backend/blob/d25ac199e49f35210af9cb1b6b400cdbc4fdaeeb/socket/socketHandlers.js#L16) | Unresolved argument of jsonwebtoken#default.verify |
 | 21 | `JWT-004` | [controller/authController.js:586](https://github.com/EventoOrganization/evento-backend/blob/d25ac199e49f35210af9cb1b6b400cdbc4fdaeeb/controller/authController.js#L586) | Unresolved argument of jsonwebtoken#default.verify |
 | 22 | `JWT-004` | [middleware/authentication.js:27](https://github.com/EventoOrganization/evento-backend/blob/d25ac199e49f35210af9cb1b6b400cdbc4fdaeeb/middleware/authentication.js#L27) | Unresolved argument of jsonwebtoken#default.verify |
 | 23 | `JWT-004` | [socket/socketHandlers.js:16](https://github.com/EventoOrganization/evento-backend/blob/d25ac199e49f35210af9cb1b6b400cdbc4fdaeeb/socket/socketHandlers.js#L16) | Unresolved argument of jsonwebtoken#default.verify |
-| 24 | `JWT-006` | [controller/dashboardController.js:69](https://github.com/EventoOrganization/evento-backend/blob/d25ac199e49f35210af9cb1b6b400cdbc4fdaeeb/controller/dashboardController.js#L69) | Cannot verify jsonwebtoken#default.sign expiresInSeconds |
-| 25 | `JWT-006` | [controller/userController.js:451](https://github.com/EventoOrganization/evento-backend/blob/d25ac199e49f35210af9cb1b6b400cdbc4fdaeeb/controller/userController.js#L451) | Cannot verify jsonwebtoken#default.sign expiresInSeconds |
-| 26 | `JWT-006` | [controller/userController.js:476](https://github.com/EventoOrganization/evento-backend/blob/d25ac199e49f35210af9cb1b6b400cdbc4fdaeeb/controller/userController.js#L476) | Cannot verify jsonwebtoken#default.sign expiresInSeconds |
-| 27 | `JWT-007` | [controller/dashboardController.js:69](https://github.com/EventoOrganization/evento-backend/blob/d25ac199e49f35210af9cb1b6b400cdbc4fdaeeb/controller/dashboardController.js#L69) | Cannot verify jsonwebtoken#default.sign expiresInMinutes, notBeforeInMinutes, notBeforeInSeconds, headers |
-| 28 | `JWT-007` | [controller/userController.js:451](https://github.com/EventoOrganization/evento-backend/blob/d25ac199e49f35210af9cb1b6b400cdbc4fdaeeb/controller/userController.js#L451) | Cannot verify jsonwebtoken#default.sign expiresInMinutes, notBeforeInMinutes, notBeforeInSeconds, headers |
-| 29 | `JWT-007` | [controller/userController.js:476](https://github.com/EventoOrganization/evento-backend/blob/d25ac199e49f35210af9cb1b6b400cdbc4fdaeeb/controller/userController.js#L476) | Cannot verify jsonwebtoken#default.sign expiresInMinutes, notBeforeInMinutes, notBeforeInSeconds, headers |
-| 30 | `JWT-008` | [controller/dashboardController.js:69](https://github.com/EventoOrganization/evento-backend/blob/d25ac199e49f35210af9cb1b6b400cdbc4fdaeeb/controller/dashboardController.js#L69) | Cannot verify jsonwebtoken#default.sign algorithm |
-| 31 | `JWT-008` | [controller/userController.js:451](https://github.com/EventoOrganization/evento-backend/blob/d25ac199e49f35210af9cb1b6b400cdbc4fdaeeb/controller/userController.js#L451) | Cannot verify jsonwebtoken#default.sign algorithm |
-| 32 | `JWT-008` | [controller/userController.js:476](https://github.com/EventoOrganization/evento-backend/blob/d25ac199e49f35210af9cb1b6b400cdbc4fdaeeb/controller/userController.js#L476) | Cannot verify jsonwebtoken#default.sign algorithm |
-| 33 | `JWT-011` | [controller/dashboardController.js:69](https://github.com/EventoOrganization/evento-backend/blob/d25ac199e49f35210af9cb1b6b400cdbc4fdaeeb/controller/dashboardController.js#L69) | Cannot verify jsonwebtoken#default.sign noTimestamp |
-| 34 | `JWT-011` | [controller/userController.js:451](https://github.com/EventoOrganization/evento-backend/blob/d25ac199e49f35210af9cb1b6b400cdbc4fdaeeb/controller/userController.js#L451) | Cannot verify jsonwebtoken#default.sign noTimestamp |
-| 35 | `JWT-011` | [controller/userController.js:476](https://github.com/EventoOrganization/evento-backend/blob/d25ac199e49f35210af9cb1b6b400cdbc4fdaeeb/controller/userController.js#L476) | Cannot verify jsonwebtoken#default.sign noTimestamp |
-| 36 | `JWT-012` | [controller/dashboardController.js:69](https://github.com/EventoOrganization/evento-backend/blob/d25ac199e49f35210af9cb1b6b400cdbc4fdaeeb/controller/dashboardController.js#L69) | Cannot verify jsonwebtoken#default.sign mutatePayload, allowInsecureKeySizes, allowInvalidAsymmetricKeyTypes |
-| 37 | `JWT-012` | [controller/userController.js:451](https://github.com/EventoOrganization/evento-backend/blob/d25ac199e49f35210af9cb1b6b400cdbc4fdaeeb/controller/userController.js#L451) | Cannot verify jsonwebtoken#default.sign mutatePayload, allowInsecureKeySizes, allowInvalidAsymmetricKeyTypes |
-| 38 | `JWT-012` | [controller/userController.js:476](https://github.com/EventoOrganization/evento-backend/blob/d25ac199e49f35210af9cb1b6b400cdbc4fdaeeb/controller/userController.js#L476) | Cannot verify jsonwebtoken#default.sign mutatePayload, allowInsecureKeySizes, allowInvalidAsymmetricKeyTypes |
-| 39 | `JWT-015` | [controller/dashboardController.js:69](https://github.com/EventoOrganization/evento-backend/blob/d25ac199e49f35210af9cb1b6b400cdbc4fdaeeb/controller/dashboardController.js#L69) | Cannot verify jsonwebtoken#default.sign header |
-| 40 | `JWT-015` | [controller/userController.js:451](https://github.com/EventoOrganization/evento-backend/blob/d25ac199e49f35210af9cb1b6b400cdbc4fdaeeb/controller/userController.js#L451) | Cannot verify jsonwebtoken#default.sign header |
-| 41 | `JWT-015` | [controller/userController.js:476](https://github.com/EventoOrganization/evento-backend/blob/d25ac199e49f35210af9cb1b6b400cdbc4fdaeeb/controller/userController.js#L476) | Cannot verify jsonwebtoken#default.sign header |
+| 24 | `JWT-006` | [controller/dashboardController.js:69](https://github.com/EventoOrganization/evento-backend/blob/d25ac199e49f35210af9cb1b6b400cdbc4fdaeeb/controller/dashboardController.js#L69) | A condition decides whether jsonwebtoken#default.sign runs |
+| 25 | `JWT-006` | [controller/userController.js:451](https://github.com/EventoOrganization/evento-backend/blob/d25ac199e49f35210af9cb1b6b400cdbc4fdaeeb/controller/userController.js#L451) | A condition decides whether jsonwebtoken#default.sign runs |
+| 26 | `JWT-006` | [controller/userController.js:476](https://github.com/EventoOrganization/evento-backend/blob/d25ac199e49f35210af9cb1b6b400cdbc4fdaeeb/controller/userController.js#L476) | A condition decides whether jsonwebtoken#default.sign runs |
+| 27 | `JWT-007` | [controller/dashboardController.js:69](https://github.com/EventoOrganization/evento-backend/blob/d25ac199e49f35210af9cb1b6b400cdbc4fdaeeb/controller/dashboardController.js#L69) | A condition decides whether jsonwebtoken#default.sign runs |
+| 28 | `JWT-007` | [controller/userController.js:451](https://github.com/EventoOrganization/evento-backend/blob/d25ac199e49f35210af9cb1b6b400cdbc4fdaeeb/controller/userController.js#L451) | A condition decides whether jsonwebtoken#default.sign runs |
+| 29 | `JWT-007` | [controller/userController.js:476](https://github.com/EventoOrganization/evento-backend/blob/d25ac199e49f35210af9cb1b6b400cdbc4fdaeeb/controller/userController.js#L476) | A condition decides whether jsonwebtoken#default.sign runs |
+| 30 | `JWT-008` | [controller/dashboardController.js:69](https://github.com/EventoOrganization/evento-backend/blob/d25ac199e49f35210af9cb1b6b400cdbc4fdaeeb/controller/dashboardController.js#L69) | A condition decides whether jsonwebtoken#default.sign runs |
+| 31 | `JWT-008` | [controller/userController.js:451](https://github.com/EventoOrganization/evento-backend/blob/d25ac199e49f35210af9cb1b6b400cdbc4fdaeeb/controller/userController.js#L451) | A condition decides whether jsonwebtoken#default.sign runs |
+| 32 | `JWT-008` | [controller/userController.js:476](https://github.com/EventoOrganization/evento-backend/blob/d25ac199e49f35210af9cb1b6b400cdbc4fdaeeb/controller/userController.js#L476) | A condition decides whether jsonwebtoken#default.sign runs |
+| 33 | `JWT-011` | [controller/dashboardController.js:69](https://github.com/EventoOrganization/evento-backend/blob/d25ac199e49f35210af9cb1b6b400cdbc4fdaeeb/controller/dashboardController.js#L69) | A condition decides whether jsonwebtoken#default.sign runs |
+| 34 | `JWT-011` | [controller/userController.js:451](https://github.com/EventoOrganization/evento-backend/blob/d25ac199e49f35210af9cb1b6b400cdbc4fdaeeb/controller/userController.js#L451) | A condition decides whether jsonwebtoken#default.sign runs |
+| 35 | `JWT-011` | [controller/userController.js:476](https://github.com/EventoOrganization/evento-backend/blob/d25ac199e49f35210af9cb1b6b400cdbc4fdaeeb/controller/userController.js#L476) | A condition decides whether jsonwebtoken#default.sign runs |
+| 36 | `JWT-012` | [controller/dashboardController.js:69](https://github.com/EventoOrganization/evento-backend/blob/d25ac199e49f35210af9cb1b6b400cdbc4fdaeeb/controller/dashboardController.js#L69) | A condition decides whether jsonwebtoken#default.sign runs |
+| 37 | `JWT-012` | [controller/userController.js:451](https://github.com/EventoOrganization/evento-backend/blob/d25ac199e49f35210af9cb1b6b400cdbc4fdaeeb/controller/userController.js#L451) | A condition decides whether jsonwebtoken#default.sign runs |
+| 38 | `JWT-012` | [controller/userController.js:476](https://github.com/EventoOrganization/evento-backend/blob/d25ac199e49f35210af9cb1b6b400cdbc4fdaeeb/controller/userController.js#L476) | A condition decides whether jsonwebtoken#default.sign runs |
+| 39 | `JWT-015` | [controller/dashboardController.js:69](https://github.com/EventoOrganization/evento-backend/blob/d25ac199e49f35210af9cb1b6b400cdbc4fdaeeb/controller/dashboardController.js#L69) | A condition decides whether jsonwebtoken#default.sign runs |
+| 40 | `JWT-015` | [controller/userController.js:451](https://github.com/EventoOrganization/evento-backend/blob/d25ac199e49f35210af9cb1b6b400cdbc4fdaeeb/controller/userController.js#L451) | A condition decides whether jsonwebtoken#default.sign runs |
+| 41 | `JWT-015` | [controller/userController.js:476](https://github.com/EventoOrganization/evento-backend/blob/d25ac199e49f35210af9cb1b6b400cdbc4fdaeeb/controller/userController.js#L476) | A condition decides whether jsonwebtoken#default.sign runs |
 | 42 | `MULTER-004` | [middleware/uploadMediaFiles.js:3](https://github.com/EventoOrganization/evento-backend/blob/d25ac199e49f35210af9cb1b6b400cdbc4fdaeeb/middleware/uploadMediaFiles.js#L3) | Cannot verify multer#default limits.fileSize |
 | 43 | `SOCKETIO-004` | [evento.ts:32](https://github.com/EventoOrganization/evento-backend/blob/d25ac199e49f35210af9cb1b6b400cdbc4fdaeeb/evento.ts#L32) | Unresolved argument of socket.io#Server |
 
@@ -194,7 +195,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/EventoOrganization/evento-backend.git

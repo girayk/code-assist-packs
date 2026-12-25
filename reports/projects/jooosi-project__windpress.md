@@ -6,8 +6,8 @@ The scan reported no problems. 20 of the 92 checks stayed open.
 |---|---|
 | Project | [jooosi-project/windpress](https://github.com/jooosi-project/windpress) |
 | Commit | [`9209cc2`](https://github.com/jooosi-project/windpress/tree/9209cc2c3ab4643d8ebc42bece181c8a765037d6) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 161 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 20 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 16 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 4 | It is added in a way that the source does not show completely. |
 | **Total** | **20** | |
 
 <details>
@@ -41,15 +42,15 @@ The following table groups the open checks by the reason that Code Assist record
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
 | 1 | `TAILWIND-004` | [resources/packages/core/tailwindcss/design-system.ts:96](https://github.com/jooosi-project/windpress/blob/9209cc2c3ab4643d8ebc42bece181c8a765037d6/resources/packages/core/tailwindcss/design-system.ts#L96) | Cannot verify tailwindcss#__unstable__loadDesignSystem base, from, polyfills, loadModule, loadStylesheet |
-| 2 | `VUE-004` | [resources/integration/bricks/modules/settings/main.js:71](https://github.com/jooosi-project/windpress/blob/9209cc2c3ab4643d8ebc42bece181c8a765037d6/resources/integration/bricks/modules/settings/main.js#L71) | Unresolved argument of vue#createApp |
+| 2 | `VUE-004` | [resources/integration/bricks/modules/settings/main.js:71](https://github.com/jooosi-project/windpress/blob/9209cc2c3ab4643d8ebc42bece181c8a765037d6/resources/integration/bricks/modules/settings/main.js#L71) | A condition decides whether vue#createApp runs |
 | 3 | `VUE-005` | [resources/dashboard/main.ts:17](https://github.com/jooosi-project/windpress/blob/9209cc2c3ab4643d8ebc42bece181c8a765037d6/resources/dashboard/main.ts#L17) | Unresolved argument of vue#createApp |
 | 4 | `VUE-005` | [resources/integration/breakdance/modules/variable-picker/main.js:20](https://github.com/jooosi-project/windpress/blob/9209cc2c3ab4643d8ebc42bece181c8a765037d6/resources/integration/breakdance/modules/variable-picker/main.js#L20) | Unresolved argument of vue#createApp |
-| 5 | `VUE-005` | [resources/integration/bricks/modules/settings/main.js:71](https://github.com/jooosi-project/windpress/blob/9209cc2c3ab4643d8ebc42bece181c8a765037d6/resources/integration/bricks/modules/settings/main.js#L71) | Unresolved argument of vue#createApp |
+| 5 | `VUE-005` | [resources/integration/bricks/modules/settings/main.js:71](https://github.com/jooosi-project/windpress/blob/9209cc2c3ab4643d8ebc42bece181c8a765037d6/resources/integration/bricks/modules/settings/main.js#L71) | A condition decides whether vue#createApp runs |
 | 6 | `VUE-005` | [resources/integration/bricks/modules/variable-picker/main.js:20](https://github.com/jooosi-project/windpress/blob/9209cc2c3ab4643d8ebc42bece181c8a765037d6/resources/integration/bricks/modules/variable-picker/main.js#L20) | Unresolved argument of vue#createApp |
 | 7 | `VUE-005` | [resources/integration/builderius/modules/variable-picker/main.js:35](https://github.com/jooosi-project/windpress/blob/9209cc2c3ab4643d8ebc42bece181c8a765037d6/resources/integration/builderius/modules/variable-picker/main.js#L35) | Unresolved argument of vue#createApp |
 | 8 | `VUE-005` | [resources/integration/oxygen-classic/editor/modules/variable-picker/main.js:19](https://github.com/jooosi-project/windpress/blob/9209cc2c3ab4643d8ebc42bece181c8a765037d6/resources/integration/oxygen-classic/editor/modules/variable-picker/main.js#L19) | Unresolved argument of vue#createApp |
 | 9 | `VUE-005` | [resources/integration/oxygen/modules/variable-picker/main.js:20](https://github.com/jooosi-project/windpress/blob/9209cc2c3ab4643d8ebc42bece181c8a765037d6/resources/integration/oxygen/modules/variable-picker/main.js#L20) | Unresolved argument of vue#createApp |
-| 10 | `VUE-006` | [resources/integration/bricks/modules/settings/main.js:75](https://github.com/jooosi-project/windpress/blob/9209cc2c3ab4643d8ebc42bece181c8a765037d6/resources/integration/bricks/modules/settings/main.js#L75) | Unresolved argument of vue#createApp |
+| 10 | `VUE-006` | [resources/integration/bricks/modules/settings/main.js:75](https://github.com/jooosi-project/windpress/blob/9209cc2c3ab4643d8ebc42bece181c8a765037d6/resources/integration/bricks/modules/settings/main.js#L75) | A condition decides whether vue#createApp runs |
 | 11 | `VUE-007` | [resources/dashboard/main.ts:29](https://github.com/jooosi-project/windpress/blob/9209cc2c3ab4643d8ebc42bece181c8a765037d6/resources/dashboard/main.ts#L29) | Unresolved argument of vue#createApp |
 | 12 | `VUE-007` | [resources/dashboard/main.ts:29](https://github.com/jooosi-project/windpress/blob/9209cc2c3ab4643d8ebc42bece181c8a765037d6/resources/dashboard/main.ts#L29) | Unresolved argument of vue#createApp |
 | 13 | `VUE-007` | [resources/dashboard/main.ts:29](https://github.com/jooosi-project/windpress/blob/9209cc2c3ab4643d8ebc42bece181c8a765037d6/resources/dashboard/main.ts#L29) | Unresolved argument of vue#createApp |
@@ -59,7 +60,7 @@ The following table groups the open checks by the reason that Code Assist record
 | 17 | `VUE-007` | [resources/integration/builderius/modules/variable-picker/main.js:45](https://github.com/jooosi-project/windpress/blob/9209cc2c3ab4643d8ebc42bece181c8a765037d6/resources/integration/builderius/modules/variable-picker/main.js#L45) | Unresolved argument of vue#createApp |
 | 18 | `VUE-007` | [resources/integration/oxygen-classic/editor/modules/variable-picker/main.js:29](https://github.com/jooosi-project/windpress/blob/9209cc2c3ab4643d8ebc42bece181c8a765037d6/resources/integration/oxygen-classic/editor/modules/variable-picker/main.js#L29) | Unresolved argument of vue#createApp |
 | 19 | `VUE-007` | [resources/integration/oxygen/modules/variable-picker/main.js:30](https://github.com/jooosi-project/windpress/blob/9209cc2c3ab4643d8ebc42bece181c8a765037d6/resources/integration/oxygen/modules/variable-picker/main.js#L30) | Unresolved argument of vue#createApp |
-| 20 | `VUE-008` | [resources/integration/bricks/modules/settings/main.js:63](https://github.com/jooosi-project/windpress/blob/9209cc2c3ab4643d8ebc42bece181c8a765037d6/resources/integration/bricks/modules/settings/main.js#L63) | Unresolved argument of vue#watch |
+| 20 | `VUE-008` | [resources/integration/bricks/modules/settings/main.js:63](https://github.com/jooosi-project/windpress/blob/9209cc2c3ab4643d8ebc42bece181c8a765037d6/resources/integration/bricks/modules/settings/main.js#L63) | A condition decides whether vue#watch runs |
 
 </details>
 
@@ -124,7 +125,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/jooosi-project/windpress.git

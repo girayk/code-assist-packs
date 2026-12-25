@@ -6,8 +6,8 @@ The scan reported no problems. 89 of the 239 checks stayed open.
 |---|---|
 | Project | [Vazone/Marklite](https://github.com/Vazone/Marklite), "A lightweight cross-platform Markdown editor built with Tauri, Rust, Svelte and CodeMirror." |
 | Commit | [`3bb7743`](https://github.com/Vazone/Marklite/tree/3bb77435b04c6063a28b49be0ba4ca663daf3ba1) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 272 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 89 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 69 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 20 | It is added in a way that the source does not show completely. |
 | **Total** | **89** | |
 
 <details>
@@ -109,26 +110,26 @@ The following table groups the open checks by the reason that Code Assist record
 | 67 | `SVELTE-006` | [src/features/workspace/WorkspaceTree.test.ts:18](https://github.com/Vazone/Marklite/blob/3bb77435b04c6063a28b49be0ba4ca663daf3ba1/src/features/workspace/WorkspaceTree.test.ts#L18) | Cannot verify svelte#mount target, anchor, renderer |
 | 68 | `SVELTE-006` | [src/features/workspace/WorkspaceTree.test.ts:52](https://github.com/Vazone/Marklite/blob/3bb77435b04c6063a28b49be0ba4ca663daf3ba1/src/features/workspace/WorkspaceTree.test.ts#L52) | Cannot verify svelte#mount target, anchor, renderer |
 | 69 | `SVELTE-006` | [src/main.ts:60](https://github.com/Vazone/Marklite/blob/3bb77435b04c6063a28b49be0ba4ca663daf3ba1/src/main.ts#L60) | Cannot verify svelte#mount target, anchor, renderer |
-| 70 | `SVELTE-008` | [src/app/App.lazy.test.ts:73](https://github.com/Vazone/Marklite/blob/3bb77435b04c6063a28b49be0ba4ca663daf3ba1/src/app/App.lazy.test.ts#L73) | Unresolved argument of svelte#unmount |
-| 71 | `SVELTE-008` | [src/app/appShellLayout.test.ts:26](https://github.com/Vazone/Marklite/blob/3bb77435b04c6063a28b49be0ba4ca663daf3ba1/src/app/appShellLayout.test.ts#L26) | Unresolved argument of svelte#unmount |
-| 72 | `SVELTE-008` | [src/components/dialogs/AboutDialog.test.ts:23](https://github.com/Vazone/Marklite/blob/3bb77435b04c6063a28b49be0ba4ca663daf3ba1/src/components/dialogs/AboutDialog.test.ts#L23) | Unresolved argument of svelte#unmount |
-| 73 | `SVELTE-008` | [src/components/dialogs/DiagramRuntimeControl.test.ts:20](https://github.com/Vazone/Marklite/blob/3bb77435b04c6063a28b49be0ba4ca663daf3ba1/src/components/dialogs/DiagramRuntimeControl.test.ts#L20) | Unresolved argument of svelte#unmount |
-| 74 | `SVELTE-008` | [src/components/dialogs/ExitConfirmationDialog.test.ts:54](https://github.com/Vazone/Marklite/blob/3bb77435b04c6063a28b49be0ba4ca663daf3ba1/src/components/dialogs/ExitConfirmationDialog.test.ts#L54) | Unresolved argument of svelte#unmount |
-| 75 | `SVELTE-008` | [src/components/dialogs/ExportDialog.test.ts:33](https://github.com/Vazone/Marklite/blob/3bb77435b04c6063a28b49be0ba4ca663daf3ba1/src/components/dialogs/ExportDialog.test.ts#L33) | Unresolved argument of svelte#unmount |
-| 76 | `SVELTE-008` | [src/components/dialogs/ExportWarningsDialog.test.ts:15](https://github.com/Vazone/Marklite/blob/3bb77435b04c6063a28b49be0ba4ca663daf3ba1/src/components/dialogs/ExportWarningsDialog.test.ts#L15) | Unresolved argument of svelte#unmount |
-| 77 | `SVELTE-008` | [src/components/dialogs/ExternalChangeDialog.test.ts:9](https://github.com/Vazone/Marklite/blob/3bb77435b04c6063a28b49be0ba4ca663daf3ba1/src/components/dialogs/ExternalChangeDialog.test.ts#L9) | Unresolved argument of svelte#unmount |
-| 78 | `SVELTE-008` | [src/components/dialogs/MarkdownGuideDialog.test.ts:19](https://github.com/Vazone/Marklite/blob/3bb77435b04c6063a28b49be0ba4ca663daf3ba1/src/components/dialogs/MarkdownGuideDialog.test.ts#L19) | Unresolved argument of svelte#unmount |
-| 79 | `SVELTE-008` | [src/components/dialogs/ModalShell.test.ts:21](https://github.com/Vazone/Marklite/blob/3bb77435b04c6063a28b49be0ba4ca663daf3ba1/src/components/dialogs/ModalShell.test.ts#L21) | Unresolved argument of svelte#unmount |
-| 80 | `SVELTE-008` | [src/components/dialogs/SettingsDialog.test.ts:12](https://github.com/Vazone/Marklite/blob/3bb77435b04c6063a28b49be0ba4ca663daf3ba1/src/components/dialogs/SettingsDialog.test.ts#L12) | Unresolved argument of svelte#unmount |
-| 81 | `SVELTE-008` | [src/components/editor/MindMapPane.test.ts:58](https://github.com/Vazone/Marklite/blob/3bb77435b04c6063a28b49be0ba4ca663daf3ba1/src/components/editor/MindMapPane.test.ts#L58) | Unresolved argument of svelte#unmount |
-| 82 | `SVELTE-008` | [src/components/editor/PreviewPane.test.ts:538](https://github.com/Vazone/Marklite/blob/3bb77435b04c6063a28b49be0ba4ca663daf3ba1/src/components/editor/PreviewPane.test.ts#L538) | Unresolved argument of svelte#unmount |
-| 83 | `SVELTE-008` | [src/components/layout/CommandPalette.test.ts:22](https://github.com/Vazone/Marklite/blob/3bb77435b04c6063a28b49be0ba4ca663daf3ba1/src/components/layout/CommandPalette.test.ts#L22) | Unresolved argument of svelte#unmount |
-| 84 | `SVELTE-008` | [src/components/layout/DocumentTabBar.test.ts:85](https://github.com/Vazone/Marklite/blob/3bb77435b04c6063a28b49be0ba4ca663daf3ba1/src/components/layout/DocumentTabBar.test.ts#L85) | Unresolved argument of svelte#unmount |
-| 85 | `SVELTE-008` | [src/components/layout/Sidebar.test.ts:144](https://github.com/Vazone/Marklite/blob/3bb77435b04c6063a28b49be0ba4ca663daf3ba1/src/components/layout/Sidebar.test.ts#L144) | Unresolved argument of svelte#unmount |
-| 86 | `SVELTE-008` | [src/components/layout/SidebarResizeSeparator.test.ts:69](https://github.com/Vazone/Marklite/blob/3bb77435b04c6063a28b49be0ba4ca663daf3ba1/src/components/layout/SidebarResizeSeparator.test.ts#L69) | Unresolved argument of svelte#unmount |
-| 87 | `SVELTE-008` | [src/components/layout/SplitPaneSeparator.test.ts:71](https://github.com/Vazone/Marklite/blob/3bb77435b04c6063a28b49be0ba4ca663daf3ba1/src/components/layout/SplitPaneSeparator.test.ts#L71) | Unresolved argument of svelte#unmount |
-| 88 | `SVELTE-008` | [src/components/layout/TitleBar.test.ts:38](https://github.com/Vazone/Marklite/blob/3bb77435b04c6063a28b49be0ba4ca663daf3ba1/src/components/layout/TitleBar.test.ts#L38) | Unresolved argument of svelte#unmount |
-| 89 | `SVELTE-008` | [src/main.ts:108](https://github.com/Vazone/Marklite/blob/3bb77435b04c6063a28b49be0ba4ca663daf3ba1/src/main.ts#L108) | Unresolved argument of svelte#unmount |
+| 70 | `SVELTE-008` | [src/app/App.lazy.test.ts:73](https://github.com/Vazone/Marklite/blob/3bb77435b04c6063a28b49be0ba4ca663daf3ba1/src/app/App.lazy.test.ts#L73) | A condition decides whether svelte#unmount runs |
+| 71 | `SVELTE-008` | [src/app/appShellLayout.test.ts:26](https://github.com/Vazone/Marklite/blob/3bb77435b04c6063a28b49be0ba4ca663daf3ba1/src/app/appShellLayout.test.ts#L26) | A condition decides whether svelte#unmount runs |
+| 72 | `SVELTE-008` | [src/components/dialogs/AboutDialog.test.ts:23](https://github.com/Vazone/Marklite/blob/3bb77435b04c6063a28b49be0ba4ca663daf3ba1/src/components/dialogs/AboutDialog.test.ts#L23) | A condition decides whether svelte#unmount runs |
+| 73 | `SVELTE-008` | [src/components/dialogs/DiagramRuntimeControl.test.ts:20](https://github.com/Vazone/Marklite/blob/3bb77435b04c6063a28b49be0ba4ca663daf3ba1/src/components/dialogs/DiagramRuntimeControl.test.ts#L20) | A condition decides whether svelte#unmount runs |
+| 74 | `SVELTE-008` | [src/components/dialogs/ExitConfirmationDialog.test.ts:54](https://github.com/Vazone/Marklite/blob/3bb77435b04c6063a28b49be0ba4ca663daf3ba1/src/components/dialogs/ExitConfirmationDialog.test.ts#L54) | A condition decides whether svelte#unmount runs |
+| 75 | `SVELTE-008` | [src/components/dialogs/ExportDialog.test.ts:33](https://github.com/Vazone/Marklite/blob/3bb77435b04c6063a28b49be0ba4ca663daf3ba1/src/components/dialogs/ExportDialog.test.ts#L33) | A condition decides whether svelte#unmount runs |
+| 76 | `SVELTE-008` | [src/components/dialogs/ExportWarningsDialog.test.ts:15](https://github.com/Vazone/Marklite/blob/3bb77435b04c6063a28b49be0ba4ca663daf3ba1/src/components/dialogs/ExportWarningsDialog.test.ts#L15) | A condition decides whether svelte#unmount runs |
+| 77 | `SVELTE-008` | [src/components/dialogs/ExternalChangeDialog.test.ts:9](https://github.com/Vazone/Marklite/blob/3bb77435b04c6063a28b49be0ba4ca663daf3ba1/src/components/dialogs/ExternalChangeDialog.test.ts#L9) | A condition decides whether svelte#unmount runs |
+| 78 | `SVELTE-008` | [src/components/dialogs/MarkdownGuideDialog.test.ts:19](https://github.com/Vazone/Marklite/blob/3bb77435b04c6063a28b49be0ba4ca663daf3ba1/src/components/dialogs/MarkdownGuideDialog.test.ts#L19) | A condition decides whether svelte#unmount runs |
+| 79 | `SVELTE-008` | [src/components/dialogs/ModalShell.test.ts:21](https://github.com/Vazone/Marklite/blob/3bb77435b04c6063a28b49be0ba4ca663daf3ba1/src/components/dialogs/ModalShell.test.ts#L21) | A condition decides whether svelte#unmount runs |
+| 80 | `SVELTE-008` | [src/components/dialogs/SettingsDialog.test.ts:12](https://github.com/Vazone/Marklite/blob/3bb77435b04c6063a28b49be0ba4ca663daf3ba1/src/components/dialogs/SettingsDialog.test.ts#L12) | A condition decides whether svelte#unmount runs |
+| 81 | `SVELTE-008` | [src/components/editor/MindMapPane.test.ts:58](https://github.com/Vazone/Marklite/blob/3bb77435b04c6063a28b49be0ba4ca663daf3ba1/src/components/editor/MindMapPane.test.ts#L58) | A condition decides whether svelte#unmount runs |
+| 82 | `SVELTE-008` | [src/components/editor/PreviewPane.test.ts:538](https://github.com/Vazone/Marklite/blob/3bb77435b04c6063a28b49be0ba4ca663daf3ba1/src/components/editor/PreviewPane.test.ts#L538) | A condition decides whether svelte#unmount runs |
+| 83 | `SVELTE-008` | [src/components/layout/CommandPalette.test.ts:22](https://github.com/Vazone/Marklite/blob/3bb77435b04c6063a28b49be0ba4ca663daf3ba1/src/components/layout/CommandPalette.test.ts#L22) | A condition decides whether svelte#unmount runs |
+| 84 | `SVELTE-008` | [src/components/layout/DocumentTabBar.test.ts:85](https://github.com/Vazone/Marklite/blob/3bb77435b04c6063a28b49be0ba4ca663daf3ba1/src/components/layout/DocumentTabBar.test.ts#L85) | A condition decides whether svelte#unmount runs |
+| 85 | `SVELTE-008` | [src/components/layout/Sidebar.test.ts:144](https://github.com/Vazone/Marklite/blob/3bb77435b04c6063a28b49be0ba4ca663daf3ba1/src/components/layout/Sidebar.test.ts#L144) | A condition decides whether svelte#unmount runs |
+| 86 | `SVELTE-008` | [src/components/layout/SidebarResizeSeparator.test.ts:69](https://github.com/Vazone/Marklite/blob/3bb77435b04c6063a28b49be0ba4ca663daf3ba1/src/components/layout/SidebarResizeSeparator.test.ts#L69) | A condition decides whether svelte#unmount runs |
+| 87 | `SVELTE-008` | [src/components/layout/SplitPaneSeparator.test.ts:71](https://github.com/Vazone/Marklite/blob/3bb77435b04c6063a28b49be0ba4ca663daf3ba1/src/components/layout/SplitPaneSeparator.test.ts#L71) | A condition decides whether svelte#unmount runs |
+| 88 | `SVELTE-008` | [src/components/layout/TitleBar.test.ts:38](https://github.com/Vazone/Marklite/blob/3bb77435b04c6063a28b49be0ba4ca663daf3ba1/src/components/layout/TitleBar.test.ts#L38) | A condition decides whether svelte#unmount runs |
+| 89 | `SVELTE-008` | [src/main.ts:108](https://github.com/Vazone/Marklite/blob/3bb77435b04c6063a28b49be0ba4ca663daf3ba1/src/main.ts#L108) | A condition decides whether svelte#unmount runs |
 
 </details>
 
@@ -175,7 +176,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Vazone/Marklite.git

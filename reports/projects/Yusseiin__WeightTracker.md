@@ -6,8 +6,8 @@ The scan reported no problems. 163 of the 1,909 checks stayed open.
 |---|---|
 | Project | [Yusseiin/WeightTracker](https://github.com/Yusseiin/WeightTracker) |
 | Commit | [`065da11`](https://github.com/Yusseiin/WeightTracker/tree/065da11325f0f9bb54084b25ad2b63cf90b0d999) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 178 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,9 +32,10 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 56 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | An export or result cannot be read | 52 | Another function builds it. |
 | The call cannot be followed | 52 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
+| A value cannot be read with certainty | 32 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 24 | It is added in a way that the source does not show completely. |
 | The rendered output cannot be read | 3 | It comes from other components or from a condition. |
 | **Total** | **163** | |
 
@@ -43,44 +44,44 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `DATEFNS-008` | [components/add-medication-dialog.tsx:112](https://github.com/Yusseiin/WeightTracker/blob/065da11325f0f9bb54084b25ad2b63cf90b0d999/components/add-medication-dialog.tsx#L112) | Unresolved argument of date-fns#format |
-| 2 | `DATEFNS-008` | [components/add-pressure-dialog.tsx:86](https://github.com/Yusseiin/WeightTracker/blob/065da11325f0f9bb54084b25ad2b63cf90b0d999/components/add-pressure-dialog.tsx#L86) | Unresolved argument of date-fns#format |
-| 3 | `DATEFNS-008` | [components/add-pressure-dialog.tsx:87](https://github.com/Yusseiin/WeightTracker/blob/065da11325f0f9bb54084b25ad2b63cf90b0d999/components/add-pressure-dialog.tsx#L87) | Unresolved argument of date-fns#format |
+| 1 | `DATEFNS-008` | [components/add-medication-dialog.tsx:112](https://github.com/Yusseiin/WeightTracker/blob/065da11325f0f9bb54084b25ad2b63cf90b0d999/components/add-medication-dialog.tsx#L112) | A condition decides whether date-fns#format runs |
+| 2 | `DATEFNS-008` | [components/add-pressure-dialog.tsx:86](https://github.com/Yusseiin/WeightTracker/blob/065da11325f0f9bb54084b25ad2b63cf90b0d999/components/add-pressure-dialog.tsx#L86) | A condition decides whether date-fns#format runs |
+| 3 | `DATEFNS-008` | [components/add-pressure-dialog.tsx:87](https://github.com/Yusseiin/WeightTracker/blob/065da11325f0f9bb54084b25ad2b63cf90b0d999/components/add-pressure-dialog.tsx#L87) | A condition decides whether date-fns#format runs |
 | 4 | `DATEFNS-008` | [components/body-measurements-table.tsx:109](https://github.com/Yusseiin/WeightTracker/blob/065da11325f0f9bb54084b25ad2b63cf90b0d999/components/body-measurements-table.tsx#L109) | Unresolved argument of date-fns#format |
 | 5 | `DATEFNS-008` | [components/body-measurements-table.tsx:111](https://github.com/Yusseiin/WeightTracker/blob/065da11325f0f9bb54084b25ad2b63cf90b0d999/components/body-measurements-table.tsx#L111) | Unresolved argument of date-fns#format |
-| 6 | `DATEFNS-008` | [components/edit-body-measurement-dialog.tsx:95](https://github.com/Yusseiin/WeightTracker/blob/065da11325f0f9bb54084b25ad2b63cf90b0d999/components/edit-body-measurement-dialog.tsx#L95) | Unresolved argument of date-fns#format |
-| 7 | `DATEFNS-008` | [components/edit-body-measurement-dialog.tsx:96](https://github.com/Yusseiin/WeightTracker/blob/065da11325f0f9bb54084b25ad2b63cf90b0d999/components/edit-body-measurement-dialog.tsx#L96) | Unresolved argument of date-fns#format |
-| 8 | `DATEFNS-008` | [components/edit-entry-dialog.tsx:107](https://github.com/Yusseiin/WeightTracker/blob/065da11325f0f9bb54084b25ad2b63cf90b0d999/components/edit-entry-dialog.tsx#L107) | Unresolved argument of date-fns#format |
-| 9 | `DATEFNS-008` | [components/edit-entry-dialog.tsx:109](https://github.com/Yusseiin/WeightTracker/blob/065da11325f0f9bb54084b25ad2b63cf90b0d999/components/edit-entry-dialog.tsx#L109) | Unresolved argument of date-fns#format |
-| 10 | `DATEFNS-008` | [components/edit-injection-dialog.tsx:98](https://github.com/Yusseiin/WeightTracker/blob/065da11325f0f9bb54084b25ad2b63cf90b0d999/components/edit-injection-dialog.tsx#L98) | Unresolved argument of date-fns#format |
-| 11 | `DATEFNS-008` | [components/edit-pressure-dialog.tsx:102](https://github.com/Yusseiin/WeightTracker/blob/065da11325f0f9bb54084b25ad2b63cf90b0d999/components/edit-pressure-dialog.tsx#L102) | Unresolved argument of date-fns#format |
+| 6 | `DATEFNS-008` | [components/edit-body-measurement-dialog.tsx:95](https://github.com/Yusseiin/WeightTracker/blob/065da11325f0f9bb54084b25ad2b63cf90b0d999/components/edit-body-measurement-dialog.tsx#L95) | A condition decides whether date-fns#format runs |
+| 7 | `DATEFNS-008` | [components/edit-body-measurement-dialog.tsx:96](https://github.com/Yusseiin/WeightTracker/blob/065da11325f0f9bb54084b25ad2b63cf90b0d999/components/edit-body-measurement-dialog.tsx#L96) | A condition decides whether date-fns#format runs |
+| 8 | `DATEFNS-008` | [components/edit-entry-dialog.tsx:107](https://github.com/Yusseiin/WeightTracker/blob/065da11325f0f9bb54084b25ad2b63cf90b0d999/components/edit-entry-dialog.tsx#L107) | A condition decides whether date-fns#format runs |
+| 9 | `DATEFNS-008` | [components/edit-entry-dialog.tsx:109](https://github.com/Yusseiin/WeightTracker/blob/065da11325f0f9bb54084b25ad2b63cf90b0d999/components/edit-entry-dialog.tsx#L109) | A condition decides whether date-fns#format runs |
+| 10 | `DATEFNS-008` | [components/edit-injection-dialog.tsx:98](https://github.com/Yusseiin/WeightTracker/blob/065da11325f0f9bb54084b25ad2b63cf90b0d999/components/edit-injection-dialog.tsx#L98) | A condition decides whether date-fns#format runs |
+| 11 | `DATEFNS-008` | [components/edit-pressure-dialog.tsx:102](https://github.com/Yusseiin/WeightTracker/blob/065da11325f0f9bb54084b25ad2b63cf90b0d999/components/edit-pressure-dialog.tsx#L102) | A condition decides whether date-fns#format runs |
 | 12 | `DATEFNS-008` | [components/entries-table.tsx:519](https://github.com/Yusseiin/WeightTracker/blob/065da11325f0f9bb54084b25ad2b63cf90b0d999/components/entries-table.tsx#L519) | Unresolved argument of date-fns#format |
 | 13 | `DATEFNS-008` | [components/medication-manager.tsx:362](https://github.com/Yusseiin/WeightTracker/blob/065da11325f0f9bb54084b25ad2b63cf90b0d999/components/medication-manager.tsx#L362) | Unresolved argument of date-fns#format |
-| 14 | `DATEFNS-008` | [components/medication-manager.tsx:521](https://github.com/Yusseiin/WeightTracker/blob/065da11325f0f9bb54084b25ad2b63cf90b0d999/components/medication-manager.tsx#L521) | Unresolved argument of date-fns#format |
-| 15 | `DATEFNS-008` | [components/medication-manager.tsx:586](https://github.com/Yusseiin/WeightTracker/blob/065da11325f0f9bb54084b25ad2b63cf90b0d999/components/medication-manager.tsx#L586) | Unresolved argument of date-fns#format |
+| 14 | `DATEFNS-008` | [components/medication-manager.tsx:521](https://github.com/Yusseiin/WeightTracker/blob/065da11325f0f9bb54084b25ad2b63cf90b0d999/components/medication-manager.tsx#L521) | A condition decides whether date-fns#format runs |
+| 15 | `DATEFNS-008` | [components/medication-manager.tsx:586](https://github.com/Yusseiin/WeightTracker/blob/065da11325f0f9bb54084b25ad2b63cf90b0d999/components/medication-manager.tsx#L586) | A condition decides whether date-fns#format runs |
 | 16 | `DATEFNS-008` | [components/recent-entries.tsx:87](https://github.com/Yusseiin/WeightTracker/blob/065da11325f0f9bb54084b25ad2b63cf90b0d999/components/recent-entries.tsx#L87) | Unresolved argument of date-fns#format |
 | 17 | `DATEFNS-008` | [lib/date-utils.ts:92](https://github.com/Yusseiin/WeightTracker/blob/065da11325f0f9bb54084b25ad2b63cf90b0d999/lib/date-utils.ts#L92) | Unresolved argument of date-fns#format |
 | 18 | `DATEFNS-008` | [lib/date-utils.ts:103](https://github.com/Yusseiin/WeightTracker/blob/065da11325f0f9bb54084b25ad2b63cf90b0d999/lib/date-utils.ts#L103) | Unresolved argument of date-fns#format |
 | 19 | `DATEFNS-009` | [components/add-body-measurement-dialog.tsx:138](https://github.com/Yusseiin/WeightTracker/blob/065da11325f0f9bb54084b25ad2b63cf90b0d999/components/add-body-measurement-dialog.tsx#L138) | Unresolved argument of date-fns#parseISO |
-| 20 | `DATEFNS-009` | [components/add-injection-dialog.tsx:159](https://github.com/Yusseiin/WeightTracker/blob/065da11325f0f9bb54084b25ad2b63cf90b0d999/components/add-injection-dialog.tsx#L159) | Unresolved argument of date-fns#parseISO |
-| 21 | `DATEFNS-009` | [components/add-medication-dialog.tsx:112](https://github.com/Yusseiin/WeightTracker/blob/065da11325f0f9bb54084b25ad2b63cf90b0d999/components/add-medication-dialog.tsx#L112) | Unresolved argument of date-fns#parseISO |
-| 22 | `DATEFNS-009` | [components/add-medication-dialog.tsx:236](https://github.com/Yusseiin/WeightTracker/blob/065da11325f0f9bb54084b25ad2b63cf90b0d999/components/add-medication-dialog.tsx#L236) | Unresolved argument of date-fns#parseISO |
-| 23 | `DATEFNS-009` | [components/add-pressure-dialog.tsx:108](https://github.com/Yusseiin/WeightTracker/blob/065da11325f0f9bb54084b25ad2b63cf90b0d999/components/add-pressure-dialog.tsx#L108) | Unresolved argument of date-fns#parseISO |
-| 24 | `DATEFNS-009` | [components/add-steps-dialog.tsx:88](https://github.com/Yusseiin/WeightTracker/blob/065da11325f0f9bb54084b25ad2b63cf90b0d999/components/add-steps-dialog.tsx#L88) | Unresolved argument of date-fns#parseISO |
-| 25 | `DATEFNS-009` | [components/add-water-dialog.tsx:120](https://github.com/Yusseiin/WeightTracker/blob/065da11325f0f9bb54084b25ad2b63cf90b0d999/components/add-water-dialog.tsx#L120) | Unresolved argument of date-fns#parseISO |
+| 20 | `DATEFNS-009` | [components/add-injection-dialog.tsx:159](https://github.com/Yusseiin/WeightTracker/blob/065da11325f0f9bb54084b25ad2b63cf90b0d999/components/add-injection-dialog.tsx#L159) | A condition decides whether date-fns#parseISO runs |
+| 21 | `DATEFNS-009` | [components/add-medication-dialog.tsx:112](https://github.com/Yusseiin/WeightTracker/blob/065da11325f0f9bb54084b25ad2b63cf90b0d999/components/add-medication-dialog.tsx#L112) | A condition decides whether date-fns#parseISO runs |
+| 22 | `DATEFNS-009` | [components/add-medication-dialog.tsx:236](https://github.com/Yusseiin/WeightTracker/blob/065da11325f0f9bb54084b25ad2b63cf90b0d999/components/add-medication-dialog.tsx#L236) | A condition decides whether date-fns#parseISO runs |
+| 23 | `DATEFNS-009` | [components/add-pressure-dialog.tsx:108](https://github.com/Yusseiin/WeightTracker/blob/065da11325f0f9bb54084b25ad2b63cf90b0d999/components/add-pressure-dialog.tsx#L108) | A condition decides whether date-fns#parseISO runs |
+| 24 | `DATEFNS-009` | [components/add-steps-dialog.tsx:88](https://github.com/Yusseiin/WeightTracker/blob/065da11325f0f9bb54084b25ad2b63cf90b0d999/components/add-steps-dialog.tsx#L88) | A condition decides whether date-fns#parseISO runs |
+| 25 | `DATEFNS-009` | [components/add-water-dialog.tsx:120](https://github.com/Yusseiin/WeightTracker/blob/065da11325f0f9bb54084b25ad2b63cf90b0d999/components/add-water-dialog.tsx#L120) | A condition decides whether date-fns#parseISO runs |
 | 26 | `DATEFNS-009` | [components/body-measurements-table.tsx:92](https://github.com/Yusseiin/WeightTracker/blob/065da11325f0f9bb54084b25ad2b63cf90b0d999/components/body-measurements-table.tsx#L92) | Unresolved argument of date-fns#parseISO |
-| 27 | `DATEFNS-009` | [components/edit-body-measurement-dialog.tsx:94](https://github.com/Yusseiin/WeightTracker/blob/065da11325f0f9bb54084b25ad2b63cf90b0d999/components/edit-body-measurement-dialog.tsx#L94) | Unresolved argument of date-fns#parseISO |
+| 27 | `DATEFNS-009` | [components/edit-body-measurement-dialog.tsx:94](https://github.com/Yusseiin/WeightTracker/blob/065da11325f0f9bb54084b25ad2b63cf90b0d999/components/edit-body-measurement-dialog.tsx#L94) | A condition decides whether date-fns#parseISO runs |
 | 28 | `DATEFNS-009` | [components/edit-body-measurement-dialog.tsx:157](https://github.com/Yusseiin/WeightTracker/blob/065da11325f0f9bb54084b25ad2b63cf90b0d999/components/edit-body-measurement-dialog.tsx#L157) | Unresolved argument of date-fns#parseISO |
-| 29 | `DATEFNS-009` | [components/edit-injection-dialog.tsx:98](https://github.com/Yusseiin/WeightTracker/blob/065da11325f0f9bb54084b25ad2b63cf90b0d999/components/edit-injection-dialog.tsx#L98) | Unresolved argument of date-fns#parseISO |
-| 30 | `DATEFNS-009` | [components/edit-injection-dialog.tsx:114](https://github.com/Yusseiin/WeightTracker/blob/065da11325f0f9bb54084b25ad2b63cf90b0d999/components/edit-injection-dialog.tsx#L114) | Unresolved argument of date-fns#parseISO |
+| 29 | `DATEFNS-009` | [components/edit-injection-dialog.tsx:98](https://github.com/Yusseiin/WeightTracker/blob/065da11325f0f9bb54084b25ad2b63cf90b0d999/components/edit-injection-dialog.tsx#L98) | A condition decides whether date-fns#parseISO runs |
+| 30 | `DATEFNS-009` | [components/edit-injection-dialog.tsx:114](https://github.com/Yusseiin/WeightTracker/blob/065da11325f0f9bb54084b25ad2b63cf90b0d999/components/edit-injection-dialog.tsx#L114) | A condition decides whether date-fns#parseISO runs |
 | 31 | `DATEFNS-009` | [components/edit-medication-dialog.tsx:85](https://github.com/Yusseiin/WeightTracker/blob/065da11325f0f9bb54084b25ad2b63cf90b0d999/components/edit-medication-dialog.tsx#L85) | Unresolved argument of date-fns#parseISO |
-| 32 | `DATEFNS-009` | [components/edit-medication-dialog.tsx:107](https://github.com/Yusseiin/WeightTracker/blob/065da11325f0f9bb54084b25ad2b63cf90b0d999/components/edit-medication-dialog.tsx#L107) | Unresolved argument of date-fns#parseISO |
+| 32 | `DATEFNS-009` | [components/edit-medication-dialog.tsx:107](https://github.com/Yusseiin/WeightTracker/blob/065da11325f0f9bb54084b25ad2b63cf90b0d999/components/edit-medication-dialog.tsx#L107) | A condition decides whether date-fns#parseISO runs |
 | 33 | `DATEFNS-009` | [components/edit-pressure-dialog.tsx:92](https://github.com/Yusseiin/WeightTracker/blob/065da11325f0f9bb54084b25ad2b63cf90b0d999/components/edit-pressure-dialog.tsx#L92) | Unresolved argument of date-fns#parseISO |
-| 34 | `DATEFNS-009` | [components/edit-pressure-dialog.tsx:119](https://github.com/Yusseiin/WeightTracker/blob/065da11325f0f9bb54084b25ad2b63cf90b0d999/components/edit-pressure-dialog.tsx#L119) | Unresolved argument of date-fns#parseISO |
+| 34 | `DATEFNS-009` | [components/edit-pressure-dialog.tsx:119](https://github.com/Yusseiin/WeightTracker/blob/065da11325f0f9bb54084b25ad2b63cf90b0d999/components/edit-pressure-dialog.tsx#L119) | A condition decides whether date-fns#parseISO runs |
 | 35 | `DATEFNS-009` | [components/edit-steps-dialog.tsx:76](https://github.com/Yusseiin/WeightTracker/blob/065da11325f0f9bb54084b25ad2b63cf90b0d999/components/edit-steps-dialog.tsx#L76) | Unresolved argument of date-fns#parseISO |
-| 36 | `DATEFNS-009` | [components/edit-steps-dialog.tsx:99](https://github.com/Yusseiin/WeightTracker/blob/065da11325f0f9bb54084b25ad2b63cf90b0d999/components/edit-steps-dialog.tsx#L99) | Unresolved argument of date-fns#parseISO |
+| 36 | `DATEFNS-009` | [components/edit-steps-dialog.tsx:99](https://github.com/Yusseiin/WeightTracker/blob/065da11325f0f9bb54084b25ad2b63cf90b0d999/components/edit-steps-dialog.tsx#L99) | A condition decides whether date-fns#parseISO runs |
 | 37 | `DATEFNS-009` | [components/edit-water-dialog.tsx:79](https://github.com/Yusseiin/WeightTracker/blob/065da11325f0f9bb54084b25ad2b63cf90b0d999/components/edit-water-dialog.tsx#L79) | Unresolved argument of date-fns#parseISO |
-| 38 | `DATEFNS-009` | [components/edit-water-dialog.tsx:110](https://github.com/Yusseiin/WeightTracker/blob/065da11325f0f9bb54084b25ad2b63cf90b0d999/components/edit-water-dialog.tsx#L110) | Unresolved argument of date-fns#parseISO |
+| 38 | `DATEFNS-009` | [components/edit-water-dialog.tsx:110](https://github.com/Yusseiin/WeightTracker/blob/065da11325f0f9bb54084b25ad2b63cf90b0d999/components/edit-water-dialog.tsx#L110) | A condition decides whether date-fns#parseISO runs |
 | 39 | `DATEFNS-009` | [components/entries-table.tsx:519](https://github.com/Yusseiin/WeightTracker/blob/065da11325f0f9bb54084b25ad2b63cf90b0d999/components/entries-table.tsx#L519) | Unresolved argument of date-fns#parseISO |
 | 40 | `DATEFNS-009` | [components/medication-reminder-banner.tsx:32](https://github.com/Yusseiin/WeightTracker/blob/065da11325f0f9bb54084b25ad2b63cf90b0d999/components/medication-reminder-banner.tsx#L32) | Unresolved argument of date-fns#parseISO |
 | 41 | `DATEFNS-009` | [components/today-recap.tsx:31](https://github.com/Yusseiin/WeightTracker/blob/065da11325f0f9bb54084b25ad2b63cf90b0d999/components/today-recap.tsx#L31) | Unresolved argument of date-fns#parseISO |
@@ -294,7 +295,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Yusseiin/WeightTracker.git

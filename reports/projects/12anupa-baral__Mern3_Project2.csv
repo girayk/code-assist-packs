@@ -1,11 +1,11 @@
 library,rule,outcome,file,line,reason
 axios,AXIOS-003,Passed,src/controllers/orderController.ts,109,
 axios,AXIOS-003,Passed,src/controllers/orderController.ts,146,
-axios,AXIOS-007,Open,src/controllers/orderController.ts,109,"Cannot verify axios#default.post baseUrl, withXsrfToken"
+axios,AXIOS-007,Open,src/controllers/orderController.ts,109,A condition decides whether axios#default.post runs
 axios,AXIOS-007,Passed,src/controllers/orderController.ts,146,
-axios,AXIOS-010,Open,src/controllers/orderController.ts,109,"Cannot verify axios#default.post transitional.silentJSONParsing, transitional.forcedJSONParsing, transitional.clarifyTimeoutError, transitional.legacyInterceptorReqResOrdering, transitional.advertiseZstdAcceptEncoding, transitional.validateStatusUndefinedResolves, transitional.encodeBasicAuthUsername"
+axios,AXIOS-010,Open,src/controllers/orderController.ts,109,A condition decides whether axios#default.post runs
 axios,AXIOS-010,Passed,src/controllers/orderController.ts,146,
-axios,AXIOS-013,Open,src/controllers/orderController.ts,109,Cannot verify axios#default.post validateStatus
+axios,AXIOS-013,Open,src/controllers/orderController.ts,109,A condition decides whether axios#default.post runs
 axios,AXIOS-013,Not applicable,src/controllers/orderController.ts,146,
 cors,CORS-002,Not applicable,src/app.ts,15,
 cors,CORS-003,Passed,src/app.ts,15,
@@ -26,27 +26,27 @@ express,EXPRESS-019,Not applicable,src/app.ts,26,
 express,EXPRESS-022,Not applicable,src/routes/orderRoute.ts,40,
 jsonwebtoken,JWT-001,Passed,src/services/generateToken.ts,7,
 jsonwebtoken,JWT-002,Open,src/services/generateToken.ts,7,Unresolved argument of jsonwebtoken#default.sign
-jsonwebtoken,JWT-003,Open,server.ts,171,Unresolved argument of jsonwebtoken#default.verify
+jsonwebtoken,JWT-003,Open,server.ts,171,A condition decides whether jsonwebtoken#default.verify runs
 jsonwebtoken,JWT-003,Open,src/middleware/userMiddleware.ts,33,Unresolved argument of jsonwebtoken#default.verify
-jsonwebtoken,JWT-004,Open,server.ts,171,Unresolved argument of jsonwebtoken#default.verify
+jsonwebtoken,JWT-004,Open,server.ts,171,A condition decides whether jsonwebtoken#default.verify runs
 jsonwebtoken,JWT-004,Open,src/middleware/userMiddleware.ts,33,Unresolved argument of jsonwebtoken#default.verify
 jsonwebtoken,JWT-006,Passed,src/services/generateToken.ts,7,
 jsonwebtoken,JWT-007,Passed,src/services/generateToken.ts,7,
 jsonwebtoken,JWT-008,Passed,src/services/generateToken.ts,7,
-jsonwebtoken,JWT-009,Open,server.ts,171,Cannot verify jsonwebtoken#default.verify algorithms
+jsonwebtoken,JWT-009,Open,server.ts,171,A condition decides whether jsonwebtoken#default.verify runs
 jsonwebtoken,JWT-009,Open,src/middleware/userMiddleware.ts,33,Cannot verify jsonwebtoken#default.verify algorithms
-jsonwebtoken,JWT-010,Open,server.ts,171,Cannot verify jsonwebtoken#default.verify nonce
+jsonwebtoken,JWT-010,Open,server.ts,171,A condition decides whether jsonwebtoken#default.verify runs
 jsonwebtoken,JWT-010,Open,src/middleware/userMiddleware.ts,33,Cannot verify jsonwebtoken#default.verify nonce
 jsonwebtoken,JWT-011,Passed,src/services/generateToken.ts,7,
 jsonwebtoken,JWT-012,Passed,src/services/generateToken.ts,7,
-jsonwebtoken,JWT-013,Open,server.ts,171,Cannot verify jsonwebtoken#default.verify clockTimestamp
+jsonwebtoken,JWT-013,Open,server.ts,171,A condition decides whether jsonwebtoken#default.verify runs
 jsonwebtoken,JWT-013,Open,src/middleware/userMiddleware.ts,33,Cannot verify jsonwebtoken#default.verify clockTimestamp
-jsonwebtoken,JWT-014,Open,server.ts,171,Cannot verify jsonwebtoken#default.verify allowInvalidAsymmetricKeyTypes
+jsonwebtoken,JWT-014,Open,server.ts,171,A condition decides whether jsonwebtoken#default.verify runs
 jsonwebtoken,JWT-014,Open,src/middleware/userMiddleware.ts,33,Cannot verify jsonwebtoken#default.verify allowInvalidAsymmetricKeyTypes
 jsonwebtoken,JWT-015,Passed,src/services/generateToken.ts,7,
-jsonwebtoken,JWT-016,Open,server.ts,171,Cannot verify jsonwebtoken#default.verify algorithms
+jsonwebtoken,JWT-016,Open,server.ts,171,A condition decides whether jsonwebtoken#default.verify runs
 jsonwebtoken,JWT-016,Open,src/middleware/userMiddleware.ts,33,Cannot verify jsonwebtoken#default.verify algorithms
-jsonwebtoken,JWT-017,Open,server.ts,171,"Cannot verify jsonwebtoken#default.verify ignoreExpiration, ignoreNotBefore"
+jsonwebtoken,JWT-017,Open,server.ts,171,A condition decides whether jsonwebtoken#default.verify runs
 jsonwebtoken,JWT-017,Open,src/middleware/userMiddleware.ts,33,"Cannot verify jsonwebtoken#default.verify ignoreExpiration, ignoreNotBefore"
 multer,MULTER-002,Not applicable,src/routes/productRoute.ts,6,
 multer,MULTER-003,Not applicable,src/routes/productRoute.ts,6,
@@ -63,9 +63,9 @@ nodemailer,NODEMAILER-007,Not applicable,src/services/sendMail.ts,10,
 nodemailer,NODEMAILER-008,Not applicable,src/services/sendMail.ts,10,
 nodemailer,NODEMAILER-009,Not applicable,src/services/sendMail.ts,10,
 nodemailer,NODEMAILER-010,Not applicable,src/services/sendMail.ts,10,
-socket.io,SOCKETIO-001,Open,server.ts,195,Unresolved argument of socket.io#Server
-socket.io,SOCKETIO-002,Open,server.ts,176,Unresolved argument of socket.io#Server
-socket.io,SOCKETIO-002,Open,server.ts,180,Unresolved argument of socket.io#Server
-socket.io,SOCKETIO-002,Open,server.ts,189,Unresolved argument of socket.io#Server
+socket.io,SOCKETIO-001,Open,server.ts,195,A condition decides whether socket.io#Server runs
+socket.io,SOCKETIO-002,Open,server.ts,176,A condition decides whether socket.io#Server runs
+socket.io,SOCKETIO-002,Open,server.ts,180,A condition decides whether socket.io#Server runs
+socket.io,SOCKETIO-002,Open,server.ts,189,A condition decides whether socket.io#Server runs
 socket.io,SOCKETIO-002,Passed,server.ts,197,
 socket.io,SOCKETIO-004,Open,server.ts,156,Unresolved argument of socket.io#Server

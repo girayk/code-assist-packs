@@ -1,26 +1,26 @@
 # salamaashoush/tanstack-template
 
-The scan reported no problems. 91 of the 271 checks stayed open.
+The scan reported no problems. 91 of the 270 checks stayed open.
 
 | | |
 |---|---|
 | Project | [salamaashoush/tanstack-template](https://github.com/salamaashoush/tanstack-template), "TanStack Template" |
 | Commit | [`761ef22`](https://github.com/salamaashoush/tanstack-template/tree/761ef228bc04d6eb1c508e3437d1bb57b50831ac) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 96 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 271 checks. A check is one rule applied to one place in the code.
+Code Assist made 270 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
-| Passed | 168 | The code follows the rule |
+| Passed | 165 | The code follows the rule |
 | Open | 91 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 12 | The rule does not concern this place or the installed version |
-| **Total** | **271** | |
+| Not applicable | 14 | The rule does not concern this place or the installed version |
+| **Total** | **270** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 91 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 89 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 2 | It is added in a way that the source does not show completely. |
 | **Total** | **91** | |
 
 <details>
@@ -40,7 +41,7 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `REACT-007` | [src/routes/\_\_root.tsx:31](https://github.com/salamaashoush/tanstack-template/blob/761ef228bc04d6eb1c508e3437d1bb57b50831ac/src/routes/__root.tsx#L31) | Unresolved argument of react#lazy |
+| 1 | `REACT-007` | [src/routes/\_\_root.tsx:31](https://github.com/salamaashoush/tanstack-template/blob/761ef228bc04d6eb1c508e3437d1bb57b50831ac/src/routes/__root.tsx#L31) | A condition decides whether react#lazy runs |
 | 2 | `TLR-005` | [src/testUtils.tsx:30](https://github.com/salamaashoush/tanstack-template/blob/761ef228bc04d6eb1c508e3437d1bb57b50831ac/src/testUtils.tsx#L30) | Cannot verify @testing-library/react#render onUncaughtError |
 | 3 | `TLR-007` | [src/testUtils.tsx:30](https://github.com/salamaashoush/tanstack-template/blob/761ef228bc04d6eb1c508e3437d1bb57b50831ac/src/testUtils.tsx#L30) | Cannot verify @testing-library/react#render legacyRoot |
 | 4 | `TLR-014` | [src/testUtils.tsx:30](https://github.com/salamaashoush/tanstack-template/blob/761ef228bc04d6eb1c508e3437d1bb57b50831ac/src/testUtils.tsx#L30) | Cannot verify @testing-library/react#render container, baseElement, legacyRoot, onCaughtError, onUncaughtError, onRecoverableError, queries, hydrate, wrapper, r |
@@ -91,7 +92,7 @@ The following table groups the open checks by the reason that Code Assist record
 | 49 | `TQ-QUERY-019` | [src/routes/\_authed/dashboard/index.tsx:37](https://github.com/salamaashoush/tanstack-template/blob/761ef228bc04d6eb1c508e3437d1bb57b50831ac/src/routes/_authed/dashboard/index.tsx#L37) | Cannot verify @tanstack/react-query#useInfiniteQuery isDataEqual |
 | 50 | `TQ-QUERY-019` | [src/routes/\_authed/dashboard/members/index.tsx:44](https://github.com/salamaashoush/tanstack-template/blob/761ef228bc04d6eb1c508e3437d1bb57b50831ac/src/routes/_authed/dashboard/members/index.tsx#L44) | Cannot verify @tanstack/react-query#useQuery isDataEqual |
 | 51 | `TQ-ROUTER-004` | [src/router.tsx:19](https://github.com/salamaashoush/tanstack-template/blob/761ef228bc04d6eb1c508e3437d1bb57b50831ac/src/router.tsx#L19) | Cannot verify @tanstack/react-router#createRouter routeTree |
-| 52 | `TQ-ROUTER-008` | [src/routes/\_authed.tsx:9](https://github.com/salamaashoush/tanstack-template/blob/761ef228bc04d6eb1c508e3437d1bb57b50831ac/src/routes/_authed.tsx#L9) | Unresolved argument of @tanstack/react-router#redirect |
+| 52 | `TQ-ROUTER-008` | [src/routes/\_authed.tsx:9](https://github.com/salamaashoush/tanstack-template/blob/761ef228bc04d6eb1c508e3437d1bb57b50831ac/src/routes/_authed.tsx#L9) | A condition decides whether @tanstack/react-router#redirect runs |
 | 53 | `VALIBOT-006` | [src/routes/\_authed/dashboard/members/index.tsx:34](https://github.com/salamaashoush/tanstack-template/blob/761ef228bc04d6eb1c508e3437d1bb57b50831ac/src/routes/_authed/dashboard/members/index.tsx#L34) | Cannot verify valibot#parse ~run |
 | 54 | `VALIBOT-006` | [src/schema/members.ts:36](https://github.com/salamaashoush/tanstack-template/blob/761ef228bc04d6eb1c508e3437d1bb57b50831ac/src/schema/members.ts#L36) | Cannot verify valibot#parse ~run |
 | 55 | `VALIBOT-006` | [src/server/activity.ts:12](https://github.com/salamaashoush/tanstack-template/blob/761ef228bc04d6eb1c508e3437d1bb57b50831ac/src/server/activity.ts#L12) | Cannot verify valibot#parse ~run |
@@ -140,13 +141,13 @@ The following table lists the libraries in this project that have a rule pack.
 
 | Library | Installed | Failed | Passed | Open | Not applicable |
 |---|---|---:|---:|---:|---:|
-| `@tanstack/react-query` | 5.101.2 | 0 | 39 | 46 | 0 |
+| `@tanstack/react-query` | 5.101.2 | 0 | 38 | 46 | 0 |
 | `valibot` | 1.4.2 | 0 | 17 | 39 | 0 |
 | `@testing-library/user-event` | 14.6.1 | 0 | 54 | 0 | 0 |
 | `react` | 19.2.7 | 0 | 20 | 1 | 0 |
 | `@tanstack/react-router` | 1.170.17 | 0 | 14 | 2 | 0 |
 | `@testing-library/react` | 16.3.2 | 0 | 10 | 3 | 1 |
-| `@vitejs/plugin-react` | 6.0.3 | 0 | 10 | 0 | 2 |
+| `@vitejs/plugin-react` | 6.0.3 | 0 | 8 | 0 | 4 |
 | `vitest` | 4.1.10 | 0 | 0 | 0 | 7 |
 | `@tanstack/react-form` | 1.33.1 | 0 | 4 | 0 | 0 |
 | `@tanstack/react-table` | 8.21.3 | 0 | 0 | 0 | 2 |
@@ -154,7 +155,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `react-dom` | 19.2.7 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 4.3.2 | 0 | 0 | 0 | 0 |
 | `vite` | 8.1.4 | 0 | 0 | 0 | 0 |
-| **Total** | | **0** | **168** | **91** | **12** |
+| **Total** | | **0** | **165** | **91** | **14** |
 
 <details>
 <summary>Results by rule (54 rules)</summary>
@@ -182,7 +183,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`TQ-QUERY-003`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/packages/react-query/src/useSuspenseQuery.ts#L73-L95) | 0 | 0 | 2 | 0 |
 | [`TQ-QUERY-005`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/packages/react-query/src/queryOptions.ts#L241-L252) | 0 | 5 | 0 | 0 |
 | [`TQ-QUERY-006`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/query-keys.md#L6-L13) | 0 | 5 | 6 | 0 |
-| [`TQ-QUERY-008`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/migrating-to-v5.md#L371-L377) | 0 | 1 | 2 | 0 |
+| [`TQ-QUERY-008`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/migrating-to-v5.md#L371-L377) | 0 | 0 | 2 | 0 |
 | [`TQ-QUERY-012`](https://github.com/TanStack/query/blob/40991b1632e48d50b43c0016fdf4253bd78bc62e/packages/query-core/src/queryObserver.ts#L203-L213) | 0 | 0 | 4 | 0 |
 | [`TQ-QUERY-013`](https://github.com/TanStack/query/blob/40991b1632e48d50b43c0016fdf4253bd78bc62e/packages/query-core/src/queryClient.ts#L91-L98) | 0 | 2 | 0 | 0 |
 | [`TQ-QUERY-014`](https://tanstack.com/query/latest/docs/framework/react/guides/migrating-to-v5) | 0 | 5 | 6 | 0 |
@@ -210,7 +211,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`VITE-REACT-002`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L117-L119) | 0 | 2 | 0 | 0 |
 | [`VITE-REACT-003`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L500-L501) | 0 | 2 | 0 | 0 |
 | [`VITE-REACT-004`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L233-L234) | 0 | 2 | 0 | 0 |
-| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 2 | 0 | 0 |
+| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 0 | 0 | 2 |
 | [`VITE-REACT-006`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L353-L361) | 0 | 2 | 0 | 0 |
 | [`VITE-REACT-007`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L118-L146) | 0 | 0 | 0 | 2 |
 | [`VITEST-002`](https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/packages/vitest/src/runtime/runner/hooks.ts#L74-L203) | 0 | 0 | 0 | 3 |
@@ -233,7 +234,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/salamaashoush/tanstack-template.git

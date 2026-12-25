@@ -6,8 +6,8 @@ The scan reported no problems. 70 of the 187 checks stayed open.
 |---|---|
 | Project | [MonadIAM/notification-service](https://github.com/MonadIAM/notification-service), "Platform \| Notifications: email via AWS SES, SMS via AWS SNS, in-app notifications, recipient preferences, dispatch retries and message status tracking." |
 | Commit | [`2efab16`](https://github.com/MonadIAM/notification-service/tree/2efab1675086e37e8d879370d6f4648be2f0ec7d) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 437 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 70 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 69 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 1 | It is added in a way that the source does not show completely. |
 | **Total** | **70** | |
 
 <details>
@@ -109,7 +110,7 @@ The following table groups the open checks by the reason that Code Assist record
 | 67 | `JOSE-011` | [src/common/services/jwt.service.unit.spec.ts:53](https://github.com/MonadIAM/notification-service/blob/2efab1675086e37e8d879370d6f4648be2f0ec7d/src/common/services/jwt.service.unit.spec.ts#L53) | Unresolved argument of jose#SignJWT |
 | 68 | `JOSE-011` | [src/common/services/jwt.service.unit.spec.ts:128](https://github.com/MonadIAM/notification-service/blob/2efab1675086e37e8d879370d6f4648be2f0ec7d/src/common/services/jwt.service.unit.spec.ts#L128) | Unresolved argument of jose#SignJWT |
 | 69 | `JOSE-011` | [src/common/services/jwt.service.unit.spec.ts:146](https://github.com/MonadIAM/notification-service/blob/2efab1675086e37e8d879370d6f4648be2f0ec7d/src/common/services/jwt.service.unit.spec.ts#L146) | Unresolved argument of jose#SignJWT |
-| 70 | `RXJS-007` | [src/infrastructure/kafka/server.ts:84](https://github.com/MonadIAM/notification-service/blob/2efab1675086e37e8d879370d6f4648be2f0ec7d/src/infrastructure/kafka/server.ts#L84) | Unresolved argument of rxjs#lastValueFrom |
+| 70 | `RXJS-007` | [src/infrastructure/kafka/server.ts:84](https://github.com/MonadIAM/notification-service/blob/2efab1675086e37e8d879370d6f4648be2f0ec7d/src/infrastructure/kafka/server.ts#L84) | A condition decides whether rxjs#lastValueFrom runs |
 
 </details>
 
@@ -216,7 +217,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/MonadIAM/notification-service.git

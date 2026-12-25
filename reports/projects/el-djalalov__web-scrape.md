@@ -1,13 +1,13 @@
 # el-djalalov/web-scrape
 
-The scan reported 6 warnings. Nobody has reviewed the warnings yet.
+The scan reported no problems. 17 of the 1,505 checks stayed open.
 
 | | |
 |---|---|
 | Project | [el-djalalov/web-scrape](https://github.com/el-djalalov/web-scrape) |
 | Commit | [`2779a38`](https://github.com/el-djalalov/web-scrape/tree/2779a383a7ae9bb2ac10b339e1da7e4b6f1c6293) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 217 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -16,42 +16,15 @@ Code Assist made 1,505 checks. A check is one rule applied to one place in the c
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 6 | Code Assist found that the code breaks the rule |
+| Failed | 0 | Code Assist found that the code breaks the rule |
 | Passed | 485 | The code follows the rule |
 | Open | 17 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 997 | The rule does not concern this place or the installed version |
+| Not applicable | 1,003 | The rule does not concern this place or the installed version |
 | **Total** | **1,505** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
 Every check is listed in [el-djalalov__web-scrape.csv](el-djalalov__web-scrape.csv). Some rows look the same, because a rule can make several checks on one line, for example one per argument.
-
-## Findings
-
-### 1. Warning: `NEXT-REVALIDATE-001`, 6 places
-
-| | |
-|---|---|
-| Rule | `NEXT-REVALIDATE-001` ([source](https://github.com/vercel/next.js/blob/v16.5.2/packages/next/src/server/web/spec-extension/revalidate.ts#L41-L45)) |
-| Severity | Warning |
-| Library | `next` 15.3.8 |
-| Review | Not reviewed |
-
-**Problem.** revalidateTag requires a cacheLife profile as its second argument in Next.js 16; the single-argument form is deprecated and produces a TypeScript error.
-
-**Fix.** Pass a profile, for example revalidateTag('posts', 'max'), or call updateTag(tag) inside a Server Action when the write must be visible immediately.
-
-<details>
-<summary>All 6 places</summary>
-
-- [lib/cache/revalidate.ts:12](https://github.com/el-djalalov/web-scrape/blob/2779a383a7ae9bb2ac10b339e1da7e4b6f1c6293/lib/cache/revalidate.ts#L12)
-- [lib/cache/revalidate.ts:13](https://github.com/el-djalalov/web-scrape/blob/2779a383a7ae9bb2ac10b339e1da7e4b6f1c6293/lib/cache/revalidate.ts#L13)
-- [lib/cache/revalidate.ts:18](https://github.com/el-djalalov/web-scrape/blob/2779a383a7ae9bb2ac10b339e1da7e4b6f1c6293/lib/cache/revalidate.ts#L18)
-- [lib/cache/revalidate.ts:19](https://github.com/el-djalalov/web-scrape/blob/2779a383a7ae9bb2ac10b339e1da7e4b6f1c6293/lib/cache/revalidate.ts#L19)
-- [lib/cache/revalidate.ts:20](https://github.com/el-djalalov/web-scrape/blob/2779a383a7ae9bb2ac10b339e1da7e4b6f1c6293/lib/cache/revalidate.ts#L20)
-- [lib/cache/revalidate.ts:21](https://github.com/el-djalalov/web-scrape/blob/2779a383a7ae9bb2ac10b339e1da7e4b6f1c6293/lib/cache/revalidate.ts#L21)
-
-</details>
 
 ## Open checks
 
@@ -95,7 +68,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 | Library | Installed | Failed | Passed | Open | Not applicable |
 |---|---|---:|---:|---:|---:|
-| `next` | 15.3.8 | 6 | 162 | 13 | 971 |
+| `next` | 15.3.8 | 0 | 162 | 13 | 977 |
 | `react` | 19.1.0 | 0 | 224 | 0 | 0 |
 | `@tanstack/react-query` | 5.81.5 | 0 | 67 | 2 | 0 |
 | `react-hook-form` | 7.59.0 | 0 | 15 | 2 | 0 |
@@ -108,7 +81,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `openai` | 4.104.0 | 0 | 0 | 0 | 0 |
 | `pg` | 8.16.3 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 3.4.17 | 0 | 0 | 0 | 0 |
-| **Total** | | **6** | **485** | **17** | **997** |
+| **Total** | | **0** | **485** | **17** | **1,003** |
 
 <details>
 <summary>Results by rule (72 rules)</summary>
@@ -137,7 +110,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`NEXT-LOCALE-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/02-guides/static-exports.mdx#L284-L334) | 0 | 0 | 0 | 1 |
 | [`NEXT-META-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/04-functions/generate-metadata.mdx#L111) | 0 | 14 | 0 | 0 |
 | [`NEXT-MIG-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/02-guides/upgrading/version-16.mdx#L93-L105) | 0 | 0 | 0 | 1 |
-| [`NEXT-REVALIDATE-001`](https://github.com/vercel/next.js/blob/v16.5.2/packages/next/src/server/web/spec-extension/revalidate.ts#L41-L45) | 6 | 0 | 0 | 0 |
+| [`NEXT-REVALIDATE-001`](https://github.com/vercel/next.js/blob/v16.5.2/packages/next/src/server/web/spec-extension/revalidate.ts#L41-L45) | 0 | 0 | 0 | 6 |
 | [`NEXT-RSC-001`](https://github.com/vercel/next.js/blob/v16.5.2/errors/react-client-hook-in-server-component.mdx#L5-L23) | 0 | 71 | 2 | 1 |
 | [`NEXT-RUNTIME-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/07-edge.mdx#L146-L165) | 0 | 0 | 0 | 6 |
 | [`NEXT-RUNTIME-002`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/03-file-conventions/02-route-segment-config/runtime.mdx#L6-L25) | 0 | 0 | 0 | 19 |
@@ -205,7 +178,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/el-djalalov/web-scrape.git

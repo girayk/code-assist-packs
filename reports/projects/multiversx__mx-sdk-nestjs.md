@@ -1,13 +1,13 @@
 # multiversx/mx-sdk-nestjs
 
-The scan reported 9 warnings. Nobody has reviewed the warnings yet.
+The scan reported 9 warnings. The review confirmed all of them.
 
 | | |
 |---|---|
 | Project | [multiversx/mx-sdk-nestjs](https://github.com/multiversx/mx-sdk-nestjs) |
 | Commit | [`36614c1`](https://github.com/multiversx/mx-sdk-nestjs/tree/36614c1fa8eec34762cffde8fc4c461436957852) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 254 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -35,7 +35,7 @@ Every check is listed in [multiversx__mx-sdk-nestjs.csv](multiversx__mx-sdk-nest
 | Rule | `RXJS-011` ([source](https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/docs_app/content/guide/importing.md#L11-L30)) |
 | Severity | Warning |
 | Library | `rxjs` 7.8.2 |
-| Review | Not reviewed |
+| Review | Confirmed by a script |
 
 **Problem.** Since RxJS 7.2 the documented import site for pipeable operators is 'rxjs'; importing from 'rxjs/operators' is deprecated for almost all operators (only a few old operators such as merge/concat/zip/race/combineLatest/onErrorResumeNext/partition remain there) and the path is announced for removal in a future major. The module is still exported in 7.8.2, so the rule is advisory.
 
@@ -62,7 +62,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 24 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 23 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 1 | It is added in a way that the source does not show completely. |
 | **Total** | **24** | |
 
 <details>
@@ -93,7 +94,7 @@ The following table groups the open checks by the reason that Code Assist record
 | 21 | `JWT-016` | [packages/auth/src/jwt.authenticate.guard.ts:37](https://github.com/multiversx/mx-sdk-nestjs/blob/36614c1fa8eec34762cffde8fc4c461436957852/packages/auth/src/jwt.authenticate.guard.ts#L37) | Cannot verify jsonwebtoken#verify algorithms |
 | 22 | `JWT-017` | [packages/auth/src/jwt.authenticate.guard.ts:37](https://github.com/multiversx/mx-sdk-nestjs/blob/36614c1fa8eec34762cffde8fc4c461436957852/packages/auth/src/jwt.authenticate.guard.ts#L37) | Cannot verify jsonwebtoken#verify ignoreExpiration, ignoreNotBefore |
 | 23 | `NEST-LOG-001` | [packages/common/src/utils/logger.initializer.ts:5](https://github.com/multiversx/mx-sdk-nestjs/blob/36614c1fa8eec34762cffde8fc4c461436957852/packages/common/src/utils/logger.initializer.ts#L5) | Unresolved argument of @nestjs/common#Logger.overrideLogger |
-| 24 | `RXJS-008` | [packages/cache/src/interceptors/caching.interceptor.ts:56](https://github.com/multiversx/mx-sdk-nestjs/blob/36614c1fa8eec34762cffde8fc4c461436957852/packages/cache/src/interceptors/caching.interceptor.ts#L56) | Unresolved argument of rxjs#throwError |
+| 24 | `RXJS-008` | [packages/cache/src/interceptors/caching.interceptor.ts:56](https://github.com/multiversx/mx-sdk-nestjs/blob/36614c1fa8eec34762cffde8fc4c461436957852/packages/cache/src/interceptors/caching.interceptor.ts#L56) | A condition decides whether rxjs#throwError runs |
 
 </details>
 
@@ -169,7 +170,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/multiversx/mx-sdk-nestjs.git

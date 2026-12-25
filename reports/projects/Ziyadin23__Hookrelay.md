@@ -6,8 +6,8 @@ The scan reported no problems. 91 of the 620 checks stayed open.
 |---|---|
 | Project | [Ziyadin23/Hookrelay](https://github.com/Ziyadin23/Hookrelay), "Open-source webhook delivery service: signed, retried, at-least-once." |
 | Commit | [`ab64f22`](https://github.com/Ziyadin23/Hookrelay/tree/ab64f22eb241a431ccd81b8731f5ecf859f0092e) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 205 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,8 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A module or registration cannot be read | 30 | It is added in a way that the source does not show completely. |
-| A value cannot be read with certainty | 29 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 35 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 24 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | An export or result cannot be read | 20 | Another function builds it. |
 | The rendered output cannot be read | 12 | It comes from other components or from a condition. |
 | **Total** | **91** | |
@@ -127,11 +127,11 @@ The following table groups the open checks by the reason that Code Assist record
 | 82 | `NEXT-SCRIPT-001` | [dashboard/app/endpoints/page.tsx:1](https://github.com/Ziyadin23/Hookrelay/blob/ab64f22eb241a431ccd81b8731f5ecf859f0092e/dashboard/app/endpoints/page.tsx#L1) | Unresolved view entry |
 | 83 | `NEXT-SCRIPT-001` | [dashboard/app/events/\[id\]/page.tsx:1](https://github.com/Ziyadin23/Hookrelay/blob/ab64f22eb241a431ccd81b8731f5ecf859f0092e/dashboard/app/events/%5Bid%5D/page.tsx#L1) | Unresolved view entry |
 | 84 | `NEXT-SCRIPT-001` | [dashboard/app/events/page.tsx:1](https://github.com/Ziyadin23/Hookrelay/blob/ab64f22eb241a431ccd81b8731f5ecf859f0092e/dashboard/app/events/page.tsx#L1) | Unresolved view entry |
-| 85 | `PG-001` | [scripts/setup-worktree.ts:148](https://github.com/Ziyadin23/Hookrelay/blob/ab64f22eb241a431ccd81b8731f5ecf859f0092e/scripts/setup-worktree.ts#L148) | Unresolved argument of pg#Client |
-| 86 | `PG-004` | [scripts/setup-worktree.ts:148](https://github.com/Ziyadin23/Hookrelay/blob/ab64f22eb241a431ccd81b8731f5ecf859f0092e/scripts/setup-worktree.ts#L148) | Unresolved argument of pg#Client |
-| 87 | `PG-006` | [scripts/setup-worktree.ts:148](https://github.com/Ziyadin23/Hookrelay/blob/ab64f22eb241a431ccd81b8731f5ecf859f0092e/scripts/setup-worktree.ts#L148) | Unresolved argument of pg#Client |
-| 88 | `PG-008` | [scripts/setup-worktree.ts:148](https://github.com/Ziyadin23/Hookrelay/blob/ab64f22eb241a431ccd81b8731f5ecf859f0092e/scripts/setup-worktree.ts#L148) | Cannot verify pg#Client text |
-| 89 | `PG-010` | [scripts/setup-worktree.ts:148](https://github.com/Ziyadin23/Hookrelay/blob/ab64f22eb241a431ccd81b8731f5ecf859f0092e/scripts/setup-worktree.ts#L148) | Unresolved argument of pg#Client |
+| 85 | `PG-001` | [scripts/setup-worktree.ts:148](https://github.com/Ziyadin23/Hookrelay/blob/ab64f22eb241a431ccd81b8731f5ecf859f0092e/scripts/setup-worktree.ts#L148) | A condition decides whether pg#Client runs |
+| 86 | `PG-004` | [scripts/setup-worktree.ts:148](https://github.com/Ziyadin23/Hookrelay/blob/ab64f22eb241a431ccd81b8731f5ecf859f0092e/scripts/setup-worktree.ts#L148) | A condition decides whether pg#Client runs |
+| 87 | `PG-006` | [scripts/setup-worktree.ts:148](https://github.com/Ziyadin23/Hookrelay/blob/ab64f22eb241a431ccd81b8731f5ecf859f0092e/scripts/setup-worktree.ts#L148) | A condition decides whether pg#Client runs |
+| 88 | `PG-008` | [scripts/setup-worktree.ts:148](https://github.com/Ziyadin23/Hookrelay/blob/ab64f22eb241a431ccd81b8731f5ecf859f0092e/scripts/setup-worktree.ts#L148) | A condition decides whether pg#Client runs |
+| 89 | `PG-010` | [scripts/setup-worktree.ts:148](https://github.com/Ziyadin23/Hookrelay/blob/ab64f22eb241a431ccd81b8731f5ecf859f0092e/scripts/setup-worktree.ts#L148) | A condition decides whether pg#Client runs |
 | 90 | `PG-011` | [scripts/setup-worktree.ts:95](https://github.com/Ziyadin23/Hookrelay/blob/ab64f22eb241a431ccd81b8731f5ecf859f0092e/scripts/setup-worktree.ts#L95) | Cannot verify pg#Client sslnegotiation |
 | 91 | `REACT-012` | [dashboard/components/ActionForm.tsx:26](https://github.com/Ziyadin23/Hookrelay/blob/ab64f22eb241a431ccd81b8731f5ecf859f0092e/dashboard/components/ActionForm.tsx#L26) | Unresolved argument of react#useActionState |
 
@@ -268,7 +268,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Ziyadin23/Hookrelay.git

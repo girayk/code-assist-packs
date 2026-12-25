@@ -8,7 +8,7 @@ express,EXPRESS-010,Not applicable,example/express.js,30,
 express,EXPRESS-010,Not applicable,example/express.js,31,
 express,EXPRESS-011,Not applicable,example/express.js,30,
 express,EXPRESS-011,Not applicable,example/express.js,31,
-express,EXPRESS-015,Open,example/express.js,49,Unresolved argument of express#default
+express,EXPRESS-015,Open,example/express.js,49,A condition decides whether express#default runs
 express,EXPRESS-017,Passed,example/routes/express.js,12,
 express,EXPRESS-018,Passed,example/routes/express.js,12,
 helmet,HELMET-002,Passed,certification/fapi/index.js,500,
@@ -85,7 +85,7 @@ jose,JOSE-002,Open,lib/helpers/credential_encryption.js,100,Unresolved argument 
 jose,JOSE-002,Open,lib/shared/attest_client_auth.js,108,Unresolved argument of jose#importJWK
 jose,JOSE-002,Open,test/client_auth/client_auth.test.js,702,Unresolved argument of jose#importJWK
 jose,JOSE-002,Open,test/client_auth/client_auth.test.js,1165,Unresolved argument of jose#importJWK
-jose,JOSE-002,Open,test/client_auth/client_auth.test.js,1498,Unresolved argument of jose#importJWK
+jose,JOSE-002,Open,test/client_auth/client_auth.test.js,1498,A condition decides whether jose#importJWK runs
 jose,JOSE-002,Open,test/openid4vci/encryption.test.js,311,Unresolved argument of jose#importJWK
 jose,JOSE-002,Open,test/pushed_authorization_requests/pushed_authorization_requests.test.js,500,Unresolved argument of jose#importJWK
 jose,JOSE-002,Open,test/request/jwt_request.test.js,367,Unresolved argument of jose#importJWK
@@ -137,14 +137,14 @@ jose,JOSE-008,Passed,lib/models/token_helpers.js,42,
 jose,JOSE-008,Passed,lib/shared/attest_client_auth.js,97,
 jose,JOSE-008,Passed,test/client_auth/client_auth.test.js,2245,
 jose,JOSE-008,Passed,test/dpop/dpop.test.js,44,
-jose,JOSE-008,Open,test/openid4vci/encryption.test.js,203,Unresolved argument of jose#calculateJwkThumbprint
+jose,JOSE-008,Open,test/openid4vci/encryption.test.js,203,A condition decides whether jose#calculateJwkThumbprint runs
 jose,JOSE-008,Passed,test/openid4vci/openid4vci.test.js,502,
 jose,JOSE-009,Passed,test/external_signing/external_signing.test.js,65,
 jose,JOSE-010,Open,lib/helpers/credential_encryption.js,100,Cannot verify jose#importJWK alg
 jose,JOSE-010,Open,lib/shared/attest_client_auth.js,108,Cannot verify jose#importJWK alg
 jose,JOSE-010,Open,test/client_auth/client_auth.test.js,702,Cannot verify jose#importJWK alg
 jose,JOSE-010,Open,test/client_auth/client_auth.test.js,1165,Cannot verify jose#importJWK alg
-jose,JOSE-010,Open,test/client_auth/client_auth.test.js,1498,Cannot verify jose#importJWK alg
+jose,JOSE-010,Open,test/client_auth/client_auth.test.js,1498,A condition decides whether jose#importJWK runs
 jose,JOSE-010,Open,test/openid4vci/encryption.test.js,311,Cannot verify jose#importJWK alg
 jose,JOSE-010,Open,test/pushed_authorization_requests/pushed_authorization_requests.test.js,500,Cannot verify jose#importJWK alg
 jose,JOSE-010,Open,test/request/jwt_request.test.js,367,Cannot verify jose#importJWK alg

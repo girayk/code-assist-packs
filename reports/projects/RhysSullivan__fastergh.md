@@ -1,13 +1,13 @@
 # RhysSullivan/fastergh
 
-The scan reported 1 warning. Nobody has reviewed the warning yet.
+The scan reported no problems. 149 of the 1,861 checks stayed open.
 
 | | |
 |---|---|
 | Project | [RhysSullivan/fastergh](https://github.com/RhysSullivan/fastergh) |
 | Commit | [`0f1bb5d`](https://github.com/RhysSullivan/fastergh/tree/0f1bb5d2390c184eed7b12d844939bda9a56debf) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 313 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -16,37 +16,15 @@ Code Assist made 1,861 checks. A check is one rule applied to one place in the c
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 1 | Code Assist found that the code breaks the rule |
+| Failed | 0 | Code Assist found that the code breaks the rule |
 | Passed | 279 | The code follows the rule |
 | Open | 149 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 1,432 | The rule does not concern this place or the installed version |
+| Not applicable | 1,433 | The rule does not concern this place or the installed version |
 | **Total** | **1,861** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
 Every check is listed in [RhysSullivan__fastergh.csv](RhysSullivan__fastergh.csv). Some rows look the same, because a rule can make several checks on one line, for example one per argument.
-
-## Findings
-
-### 1. Warning: `BETTER-AUTH-006`, 1 place
-
-| | |
-|---|---|
-| Rule | `BETTER-AUTH-006` ([source](https://github.com/better-auth/better-auth/blob/4428f08025f4183537a6c29fc924d994a9f974a1/docs/content/docs/guides/1-7-upgrade-guide.mdx#L211-L219)) |
-| Severity | Warning, because this version of the library was not reviewed for the rule |
-| Library | `better-auth` 1.4.9 |
-| Review | Not reviewed |
-
-**Problem.** genericOAuthClient() was removed from better-auth/client/plugins in 1.7 (absent from src/client/plugins/index.ts); use the standard social client APIs instead.
-
-**Fix.** Remove genericOAuthClient() from your client plugins and call signIn.social({ provider }) / linkSocial().
-
-<details>
-<summary>The place</summary>
-
-- [packages/ui/src/lib/auth-client.ts:11](https://github.com/RhysSullivan/fastergh/blob/0f1bb5d2390c184eed7b12d844939bda9a56debf/packages/ui/src/lib/auth-client.ts#L11)
-
-</details>
 
 ## Open checks
 
@@ -55,10 +33,10 @@ The following table groups the open checks by the reason that Code Assist record
 | Cause | Checks | Explanation |
 |---|---:|---|
 | No separate reason recorded | 90 | Usually a project-wide gap, listed below, keeps these checks open. |
-| An export or result cannot be read | 29 | Another function builds it. |
+| A configuration value cannot be read | 30 | For example, a function builds the configuration. |
 | A value cannot be read with certainty | 9 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| A module or registration cannot be read | 8 | It is added in a way that the source does not show completely. |
-| A configuration value cannot be read | 7 | For example, a function builds the configuration. |
+| A module or registration cannot be read | 7 | It is added in a way that the source does not show completely. |
+| An export or result cannot be read | 7 | Another function builds it. |
 | The rendered output cannot be read | 3 | It comes from other components or from a condition. |
 | The call cannot be followed | 3 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
 | **Total** | **149** | |
@@ -131,7 +109,7 @@ The scan also recorded these project-wide gaps:
 | 57 | `NEXT-HANDLER-001` | [apps/main-site/src/app/(main-site)/api/notifications/sync/route.ts:14](https://github.com/RhysSullivan/fastergh/blob/0f1bb5d2390c184eed7b12d844939bda9a56debf/apps/main-site/src/app/%28main-site%29/api/notifications/sync/route.ts#L14) | Unresolved result flow for POST |
 | 58 | `NEXT-HANDLER-001` | [apps/main-site/src/app/(main-site)/api/otel/traces/route.ts:14](https://github.com/RhysSullivan/fastergh/blob/0f1bb5d2390c184eed7b12d844939bda9a56debf/apps/main-site/src/app/%28main-site%29/api/otel/traces/route.ts#L14) | Unresolved result flow for POST |
 | 59 | `NEXT-HANDLER-001` | [apps/main-site/src/app/github/setup/route.ts:11](https://github.com/RhysSullivan/fastergh/blob/0f1bb5d2390c184eed7b12d844939bda9a56debf/apps/main-site/src/app/github/setup/route.ts#L11) | Unresolved result flow for GET |
-| 60 | `NEXT-INSTRUMENT-001` | [apps/main-site/src/instrumentation.ts:3](https://github.com/RhysSullivan/fastergh/blob/0f1bb5d2390c184eed7b12d844939bda9a56debf/apps/main-site/src/instrumentation.ts#L3) | Unresolved optional hook register |
+| 60 | `NEXT-INSTRUMENT-001` | [apps/main-site/src/instrumentation.ts:3](https://github.com/RhysSullivan/fastergh/blob/0f1bb5d2390c184eed7b12d844939bda9a56debf/apps/main-site/src/instrumentation.ts#L3) | Unresolved configuration field output |
 | 61 | `NEXT-ISR-001` | [apps/main-site/src/app/(main-site)/api/auth/\[...all\]/route.ts:3](https://github.com/RhysSullivan/fastergh/blob/0f1bb5d2390c184eed7b12d844939bda9a56debf/apps/main-site/src/app/%28main-site%29/api/auth/%5B...all%5D/route.ts#L3) | Unresolved entry GET |
 | 62 | `NEXT-ISR-001` | [apps/main-site/src/app/(main-site)/api/auth/\[...all\]/route.ts:3](https://github.com/RhysSullivan/fastergh/blob/0f1bb5d2390c184eed7b12d844939bda9a56debf/apps/main-site/src/app/%28main-site%29/api/auth/%5B...all%5D/route.ts#L3) | Unresolved entry POST |
 | 63 | `NEXT-ISR-001` | [apps/main-site/src/app/(main-site)/api/notifications/sync/route.ts:14](https://github.com/RhysSullivan/fastergh/blob/0f1bb5d2390c184eed7b12d844939bda9a56debf/apps/main-site/src/app/%28main-site%29/api/notifications/sync/route.ts#L14) | Unsupported invocation path |
@@ -194,28 +172,28 @@ The scan also recorded these project-wide gaps:
 | 120 | `NEXT-RSC-001` | [apps/main-site/src/lib/server-notifications.ts:1](https://github.com/RhysSullivan/fastergh/blob/0f1bb5d2390c184eed7b12d844939bda9a56debf/apps/main-site/src/lib/server-notifications.ts#L1) | - |
 | 121 | `NEXT-RSC-001` | [apps/main-site/src/lib/server-queries.ts:1](https://github.com/RhysSullivan/fastergh/blob/0f1bb5d2390c184eed7b12d844939bda9a56debf/apps/main-site/src/lib/server-queries.ts#L1) | - |
 | 122 | `NEXT-RSC-001` | [apps/main-site/src/proxy.ts:1](https://github.com/RhysSullivan/fastergh/blob/0f1bb5d2390c184eed7b12d844939bda9a56debf/apps/main-site/src/proxy.ts#L1) | - |
-| 123 | `NEXT-RUNTIME-002` | [apps/main-site/src/app/(main-site)/\[owner\]/\[name\]/actions/page.tsx:1](https://github.com/RhysSullivan/fastergh/blob/0f1bb5d2390c184eed7b12d844939bda9a56debf/apps/main-site/src/app/%28main-site%29/%5Bowner%5D/%5Bname%5D/actions/page.tsx#L1) | Unresolved file contract |
-| 124 | `NEXT-RUNTIME-002` | [apps/main-site/src/app/(main-site)/\[owner\]/\[name\]/actions/runs/\[runId\]/page.tsx:1](https://github.com/RhysSullivan/fastergh/blob/0f1bb5d2390c184eed7b12d844939bda9a56debf/apps/main-site/src/app/%28main-site%29/%5Bowner%5D/%5Bname%5D/actions/runs/%5BrunId%5D/page.tsx#L1) | Unresolved file contract |
-| 125 | `NEXT-RUNTIME-002` | [apps/main-site/src/app/(main-site)/\[owner\]/\[name\]/activity/page.tsx:1](https://github.com/RhysSullivan/fastergh/blob/0f1bb5d2390c184eed7b12d844939bda9a56debf/apps/main-site/src/app/%28main-site%29/%5Bowner%5D/%5Bname%5D/activity/page.tsx#L1) | Unresolved file contract |
-| 126 | `NEXT-RUNTIME-002` | [apps/main-site/src/app/(main-site)/\[owner\]/\[name\]/blob/\[ref\]/\[\[...path\]\]/page.tsx:1](https://github.com/RhysSullivan/fastergh/blob/0f1bb5d2390c184eed7b12d844939bda9a56debf/apps/main-site/src/app/%28main-site%29/%5Bowner%5D/%5Bname%5D/blob/%5Bref%5D/%5B%5B...path%5D%5D/page.tsx#L1) | Unresolved file contract |
-| 127 | `NEXT-RUNTIME-002` | [apps/main-site/src/app/(main-site)/\[owner\]/\[name\]/issues/\[number\]/page.tsx:1](https://github.com/RhysSullivan/fastergh/blob/0f1bb5d2390c184eed7b12d844939bda9a56debf/apps/main-site/src/app/%28main-site%29/%5Bowner%5D/%5Bname%5D/issues/%5Bnumber%5D/page.tsx#L1) | Unresolved file contract |
-| 128 | `NEXT-RUNTIME-002` | [apps/main-site/src/app/(main-site)/\[owner\]/\[name\]/issues/new/page.tsx:1](https://github.com/RhysSullivan/fastergh/blob/0f1bb5d2390c184eed7b12d844939bda9a56debf/apps/main-site/src/app/%28main-site%29/%5Bowner%5D/%5Bname%5D/issues/new/page.tsx#L1) | Unresolved file contract |
-| 129 | `NEXT-RUNTIME-002` | [apps/main-site/src/app/(main-site)/\[owner\]/\[name\]/issues/page.tsx:1](https://github.com/RhysSullivan/fastergh/blob/0f1bb5d2390c184eed7b12d844939bda9a56debf/apps/main-site/src/app/%28main-site%29/%5Bowner%5D/%5Bname%5D/issues/page.tsx#L1) | Unresolved file contract |
-| 130 | `NEXT-RUNTIME-002` | [apps/main-site/src/app/(main-site)/\[owner\]/\[name\]/layout.tsx:1](https://github.com/RhysSullivan/fastergh/blob/0f1bb5d2390c184eed7b12d844939bda9a56debf/apps/main-site/src/app/%28main-site%29/%5Bowner%5D/%5Bname%5D/layout.tsx#L1) | Unresolved file contract |
-| 131 | `NEXT-RUNTIME-002` | [apps/main-site/src/app/(main-site)/\[owner\]/\[name\]/page.tsx:1](https://github.com/RhysSullivan/fastergh/blob/0f1bb5d2390c184eed7b12d844939bda9a56debf/apps/main-site/src/app/%28main-site%29/%5Bowner%5D/%5Bname%5D/page.tsx#L1) | Unresolved file contract |
-| 132 | `NEXT-RUNTIME-002` | [apps/main-site/src/app/(main-site)/\[owner\]/\[name\]/pull/\[number\]/page.tsx:1](https://github.com/RhysSullivan/fastergh/blob/0f1bb5d2390c184eed7b12d844939bda9a56debf/apps/main-site/src/app/%28main-site%29/%5Bowner%5D/%5Bname%5D/pull/%5Bnumber%5D/page.tsx#L1) | Unresolved file contract |
-| 133 | `NEXT-RUNTIME-002` | [apps/main-site/src/app/(main-site)/\[owner\]/\[name\]/pulls/page.tsx:1](https://github.com/RhysSullivan/fastergh/blob/0f1bb5d2390c184eed7b12d844939bda9a56debf/apps/main-site/src/app/%28main-site%29/%5Bowner%5D/%5Bname%5D/pulls/page.tsx#L1) | Unresolved file contract |
-| 134 | `NEXT-RUNTIME-002` | [apps/main-site/src/app/(main-site)/\[owner\]/\[name\]/tree/\[ref\]/\[\[...path\]\]/page.tsx:1](https://github.com/RhysSullivan/fastergh/blob/0f1bb5d2390c184eed7b12d844939bda9a56debf/apps/main-site/src/app/%28main-site%29/%5Bowner%5D/%5Bname%5D/tree/%5Bref%5D/%5B%5B...path%5D%5D/page.tsx#L1) | Unresolved file contract |
-| 135 | `NEXT-RUNTIME-002` | [apps/main-site/src/app/(main-site)/\[owner\]/page.tsx:1](https://github.com/RhysSullivan/fastergh/blob/0f1bb5d2390c184eed7b12d844939bda9a56debf/apps/main-site/src/app/%28main-site%29/%5Bowner%5D/page.tsx#L1) | Unresolved file contract |
-| 136 | `NEXT-RUNTIME-002` | [apps/main-site/src/app/(main-site)/api/auth/\[...all\]/route.ts:1](https://github.com/RhysSullivan/fastergh/blob/0f1bb5d2390c184eed7b12d844939bda9a56debf/apps/main-site/src/app/%28main-site%29/api/auth/%5B...all%5D/route.ts#L1) | Unresolved file contract |
-| 137 | `NEXT-RUNTIME-002` | [apps/main-site/src/app/(main-site)/api/notifications/sync/route.ts:1](https://github.com/RhysSullivan/fastergh/blob/0f1bb5d2390c184eed7b12d844939bda9a56debf/apps/main-site/src/app/%28main-site%29/api/notifications/sync/route.ts#L1) | Unresolved file contract |
-| 138 | `NEXT-RUNTIME-002` | [apps/main-site/src/app/(main-site)/api/otel/traces/route.ts:1](https://github.com/RhysSullivan/fastergh/blob/0f1bb5d2390c184eed7b12d844939bda9a56debf/apps/main-site/src/app/%28main-site%29/api/otel/traces/route.ts#L1) | Unresolved file contract |
-| 139 | `NEXT-RUNTIME-002` | [apps/main-site/src/app/(main-site)/layout.tsx:1](https://github.com/RhysSullivan/fastergh/blob/0f1bb5d2390c184eed7b12d844939bda9a56debf/apps/main-site/src/app/%28main-site%29/layout.tsx#L1) | Unresolved file contract |
-| 140 | `NEXT-RUNTIME-002` | [apps/main-site/src/app/(main-site)/notifications/page.tsx:1](https://github.com/RhysSullivan/fastergh/blob/0f1bb5d2390c184eed7b12d844939bda9a56debf/apps/main-site/src/app/%28main-site%29/notifications/page.tsx#L1) | Unresolved file contract |
-| 141 | `NEXT-RUNTIME-002` | [apps/main-site/src/app/(main-site)/page.tsx:1](https://github.com/RhysSullivan/fastergh/blob/0f1bb5d2390c184eed7b12d844939bda9a56debf/apps/main-site/src/app/%28main-site%29/page.tsx#L1) | Unresolved file contract |
-| 142 | `NEXT-RUNTIME-002` | [apps/main-site/src/app/github/setup/route.ts:1](https://github.com/RhysSullivan/fastergh/blob/0f1bb5d2390c184eed7b12d844939bda9a56debf/apps/main-site/src/app/github/setup/route.ts#L1) | Unresolved file contract |
-| 143 | `NEXT-RUNTIME-002` | [apps/main-site/src/app/internal/admin/page.tsx:1](https://github.com/RhysSullivan/fastergh/blob/0f1bb5d2390c184eed7b12d844939bda9a56debf/apps/main-site/src/app/internal/admin/page.tsx#L1) | Unresolved file contract |
-| 144 | `NEXT-RUNTIME-002` | [apps/main-site/src/app/layout.tsx:1](https://github.com/RhysSullivan/fastergh/blob/0f1bb5d2390c184eed7b12d844939bda9a56debf/apps/main-site/src/app/layout.tsx#L1) | Unresolved file contract |
+| 123 | `NEXT-RUNTIME-002` | [apps/main-site/src/app/(main-site)/\[owner\]/\[name\]/actions/page.tsx:1](https://github.com/RhysSullivan/fastergh/blob/0f1bb5d2390c184eed7b12d844939bda9a56debf/apps/main-site/src/app/%28main-site%29/%5Bowner%5D/%5Bname%5D/actions/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 124 | `NEXT-RUNTIME-002` | [apps/main-site/src/app/(main-site)/\[owner\]/\[name\]/actions/runs/\[runId\]/page.tsx:1](https://github.com/RhysSullivan/fastergh/blob/0f1bb5d2390c184eed7b12d844939bda9a56debf/apps/main-site/src/app/%28main-site%29/%5Bowner%5D/%5Bname%5D/actions/runs/%5BrunId%5D/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 125 | `NEXT-RUNTIME-002` | [apps/main-site/src/app/(main-site)/\[owner\]/\[name\]/activity/page.tsx:1](https://github.com/RhysSullivan/fastergh/blob/0f1bb5d2390c184eed7b12d844939bda9a56debf/apps/main-site/src/app/%28main-site%29/%5Bowner%5D/%5Bname%5D/activity/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 126 | `NEXT-RUNTIME-002` | [apps/main-site/src/app/(main-site)/\[owner\]/\[name\]/blob/\[ref\]/\[\[...path\]\]/page.tsx:1](https://github.com/RhysSullivan/fastergh/blob/0f1bb5d2390c184eed7b12d844939bda9a56debf/apps/main-site/src/app/%28main-site%29/%5Bowner%5D/%5Bname%5D/blob/%5Bref%5D/%5B%5B...path%5D%5D/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 127 | `NEXT-RUNTIME-002` | [apps/main-site/src/app/(main-site)/\[owner\]/\[name\]/issues/\[number\]/page.tsx:1](https://github.com/RhysSullivan/fastergh/blob/0f1bb5d2390c184eed7b12d844939bda9a56debf/apps/main-site/src/app/%28main-site%29/%5Bowner%5D/%5Bname%5D/issues/%5Bnumber%5D/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 128 | `NEXT-RUNTIME-002` | [apps/main-site/src/app/(main-site)/\[owner\]/\[name\]/issues/new/page.tsx:1](https://github.com/RhysSullivan/fastergh/blob/0f1bb5d2390c184eed7b12d844939bda9a56debf/apps/main-site/src/app/%28main-site%29/%5Bowner%5D/%5Bname%5D/issues/new/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 129 | `NEXT-RUNTIME-002` | [apps/main-site/src/app/(main-site)/\[owner\]/\[name\]/issues/page.tsx:1](https://github.com/RhysSullivan/fastergh/blob/0f1bb5d2390c184eed7b12d844939bda9a56debf/apps/main-site/src/app/%28main-site%29/%5Bowner%5D/%5Bname%5D/issues/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 130 | `NEXT-RUNTIME-002` | [apps/main-site/src/app/(main-site)/\[owner\]/\[name\]/layout.tsx:1](https://github.com/RhysSullivan/fastergh/blob/0f1bb5d2390c184eed7b12d844939bda9a56debf/apps/main-site/src/app/%28main-site%29/%5Bowner%5D/%5Bname%5D/layout.tsx#L1) | Unresolved configuration field cacheComponents |
+| 131 | `NEXT-RUNTIME-002` | [apps/main-site/src/app/(main-site)/\[owner\]/\[name\]/page.tsx:1](https://github.com/RhysSullivan/fastergh/blob/0f1bb5d2390c184eed7b12d844939bda9a56debf/apps/main-site/src/app/%28main-site%29/%5Bowner%5D/%5Bname%5D/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 132 | `NEXT-RUNTIME-002` | [apps/main-site/src/app/(main-site)/\[owner\]/\[name\]/pull/\[number\]/page.tsx:1](https://github.com/RhysSullivan/fastergh/blob/0f1bb5d2390c184eed7b12d844939bda9a56debf/apps/main-site/src/app/%28main-site%29/%5Bowner%5D/%5Bname%5D/pull/%5Bnumber%5D/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 133 | `NEXT-RUNTIME-002` | [apps/main-site/src/app/(main-site)/\[owner\]/\[name\]/pulls/page.tsx:1](https://github.com/RhysSullivan/fastergh/blob/0f1bb5d2390c184eed7b12d844939bda9a56debf/apps/main-site/src/app/%28main-site%29/%5Bowner%5D/%5Bname%5D/pulls/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 134 | `NEXT-RUNTIME-002` | [apps/main-site/src/app/(main-site)/\[owner\]/\[name\]/tree/\[ref\]/\[\[...path\]\]/page.tsx:1](https://github.com/RhysSullivan/fastergh/blob/0f1bb5d2390c184eed7b12d844939bda9a56debf/apps/main-site/src/app/%28main-site%29/%5Bowner%5D/%5Bname%5D/tree/%5Bref%5D/%5B%5B...path%5D%5D/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 135 | `NEXT-RUNTIME-002` | [apps/main-site/src/app/(main-site)/\[owner\]/page.tsx:1](https://github.com/RhysSullivan/fastergh/blob/0f1bb5d2390c184eed7b12d844939bda9a56debf/apps/main-site/src/app/%28main-site%29/%5Bowner%5D/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 136 | `NEXT-RUNTIME-002` | [apps/main-site/src/app/(main-site)/api/auth/\[...all\]/route.ts:1](https://github.com/RhysSullivan/fastergh/blob/0f1bb5d2390c184eed7b12d844939bda9a56debf/apps/main-site/src/app/%28main-site%29/api/auth/%5B...all%5D/route.ts#L1) | Unresolved configuration field cacheComponents |
+| 137 | `NEXT-RUNTIME-002` | [apps/main-site/src/app/(main-site)/api/notifications/sync/route.ts:1](https://github.com/RhysSullivan/fastergh/blob/0f1bb5d2390c184eed7b12d844939bda9a56debf/apps/main-site/src/app/%28main-site%29/api/notifications/sync/route.ts#L1) | Unresolved configuration field cacheComponents |
+| 138 | `NEXT-RUNTIME-002` | [apps/main-site/src/app/(main-site)/api/otel/traces/route.ts:1](https://github.com/RhysSullivan/fastergh/blob/0f1bb5d2390c184eed7b12d844939bda9a56debf/apps/main-site/src/app/%28main-site%29/api/otel/traces/route.ts#L1) | Unresolved configuration field cacheComponents |
+| 139 | `NEXT-RUNTIME-002` | [apps/main-site/src/app/(main-site)/layout.tsx:1](https://github.com/RhysSullivan/fastergh/blob/0f1bb5d2390c184eed7b12d844939bda9a56debf/apps/main-site/src/app/%28main-site%29/layout.tsx#L1) | Unresolved configuration field cacheComponents |
+| 140 | `NEXT-RUNTIME-002` | [apps/main-site/src/app/(main-site)/notifications/page.tsx:1](https://github.com/RhysSullivan/fastergh/blob/0f1bb5d2390c184eed7b12d844939bda9a56debf/apps/main-site/src/app/%28main-site%29/notifications/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 141 | `NEXT-RUNTIME-002` | [apps/main-site/src/app/(main-site)/page.tsx:1](https://github.com/RhysSullivan/fastergh/blob/0f1bb5d2390c184eed7b12d844939bda9a56debf/apps/main-site/src/app/%28main-site%29/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 142 | `NEXT-RUNTIME-002` | [apps/main-site/src/app/github/setup/route.ts:1](https://github.com/RhysSullivan/fastergh/blob/0f1bb5d2390c184eed7b12d844939bda9a56debf/apps/main-site/src/app/github/setup/route.ts#L1) | Unresolved configuration field cacheComponents |
+| 143 | `NEXT-RUNTIME-002` | [apps/main-site/src/app/internal/admin/page.tsx:1](https://github.com/RhysSullivan/fastergh/blob/0f1bb5d2390c184eed7b12d844939bda9a56debf/apps/main-site/src/app/internal/admin/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 144 | `NEXT-RUNTIME-002` | [apps/main-site/src/app/layout.tsx:1](https://github.com/RhysSullivan/fastergh/blob/0f1bb5d2390c184eed7b12d844939bda9a56debf/apps/main-site/src/app/layout.tsx#L1) | Unresolved configuration field cacheComponents |
 | 145 | `NEXT-SCRIPT-001` | [apps/main-site/src/app/(main-site)/\[owner\]/\[name\]/activity/page.tsx:1](https://github.com/RhysSullivan/fastergh/blob/0f1bb5d2390c184eed7b12d844939bda9a56debf/apps/main-site/src/app/%28main-site%29/%5Bowner%5D/%5Bname%5D/activity/page.tsx#L1) | Unresolved view entry |
 | 146 | `NEXT-TARGET-001` | [apps/main-site/next.config.ts:1](https://github.com/RhysSullivan/fastergh/blob/0f1bb5d2390c184eed7b12d844939bda9a56debf/apps/main-site/next.config.ts#L1) | Unresolved configuration field target |
 | 147 | `NEXT-WORKSPACE-001` | [apps/main-site/next.config.ts:1](https://github.com/RhysSullivan/fastergh/blob/0f1bb5d2390c184eed7b12d844939bda9a56debf/apps/main-site/next.config.ts#L1) | Unresolved configuration field transpilePackages |
@@ -235,12 +213,12 @@ The following table lists the libraries in this project that have a rule pack.
 | `@testing-library/react` | 16.3.2 | 0 | 15 | 0 | 5 |
 | `vitest` | 3.2.4 | 0 | 0 | 0 | 16 |
 | `@sentry/node` | 10.32.1 | 0 | 0 | 0 | 4 |
-| `better-auth` | 1.4.9 | 1 | 0 | 3 | 0 |
+| `better-auth` | 1.4.9 | 0 | 0 | 3 | 1 |
 | `react-hook-form` | 7.69.0 | 0 | 0 | 2 | 0 |
 | `react-dom` | 19.2.3 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 4.1.18 | 0 | 0 | 0 | 0 |
 | `zod` | 3.25.76 | 0 | 0 | 0 | 0 |
-| **Total** | | **1** | **279** | **149** | **1,432** |
+| **Total** | | **0** | **279** | **149** | **1,433** |
 
 <details>
 <summary>Results by rule (51 rules)</summary>
@@ -250,7 +228,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`BETTER-AUTH-003`](https://github.com/better-auth/better-auth/blob/4428f08025f4183537a6c29fc924d994a9f974a1/packages/better-auth/src/auth/base.ts#L14-L38) | 0 | 0 | 1 | 0 |
 | [`BETTER-AUTH-004`](https://github.com/better-auth/better-auth/blob/4428f08025f4183537a6c29fc924d994a9f974a1/packages/better-auth/src/context/create-context.ts#L62-L76) | 0 | 0 | 1 | 0 |
 | [`BETTER-AUTH-005`](https://github.com/better-auth/better-auth/blob/4428f08025f4183537a6c29fc924d994a9f974a1/packages/better-auth/src/context/secret-utils.ts#L49-L53) | 0 | 0 | 1 | 0 |
-| [`BETTER-AUTH-006`](https://github.com/better-auth/better-auth/blob/4428f08025f4183537a6c29fc924d994a9f974a1/docs/content/docs/guides/1-7-upgrade-guide.mdx#L211-L219) | 1 | 0 | 0 | 0 |
+| [`BETTER-AUTH-006`](https://github.com/better-auth/better-auth/blob/4428f08025f4183537a6c29fc924d994a9f974a1/docs/content/docs/guides/1-7-upgrade-guide.mdx#L211-L219) | 0 | 0 | 0 | 1 |
 | [`NEXT-ACTION-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/01-directives/use-server.mdx#L48) | 0 | 0 | 0 | 673 |
 | [`NEXT-APP-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/01-getting-started/15-route-handlers.mdx#L140-L171) | 0 | 0 | 19 | 0 |
 | [`NEXT-CACHE-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/01-directives/use-cache.mdx#L42-L62) | 0 | 0 | 6 | 674 |
@@ -316,7 +294,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/RhysSullivan/fastergh.git

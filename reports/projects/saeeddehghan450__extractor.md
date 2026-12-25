@@ -6,8 +6,8 @@ The scan reported no problems. 21 of the 817 checks stayed open.
 |---|---|
 | Project | [saeeddehghan450/extractor](https://github.com/saeeddehghan450/extractor), "Ultimate DevTools Extractor - TypeScript + Playwright + CDP, with a Next.js dashboard on a NestJS server, an MCP server and an LLM agent" |
 | Commit | [`5263c1a`](https://github.com/saeeddehghan450/extractor/tree/5263c1a05dbaddf65f5b63b4c4aefbd7d39a651c) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 109 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 21 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 15 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 6 | It is added in a way that the source does not show completely. |
 | **Total** | **21** | |
 
 <details>
@@ -40,8 +41,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `ANTHROPIC-001` | [src/ai/agent.ts:131](https://github.com/saeeddehghan450/extractor/blob/5263c1a05dbaddf65f5b63b4c4aefbd7d39a651c/src/ai/agent.ts#L131) | Cannot verify @anthropic-ai/sdk#default apiKey, authToken, credentials, config, profile |
-| 2 | `ANTHROPIC-002` | [src/ai/agent.ts:131](https://github.com/saeeddehghan450/extractor/blob/5263c1a05dbaddf65f5b63b4c4aefbd7d39a651c/src/ai/agent.ts#L131) | Cannot verify @anthropic-ai/sdk#default maxRetries |
+| 1 | `ANTHROPIC-001` | [src/ai/agent.ts:131](https://github.com/saeeddehghan450/extractor/blob/5263c1a05dbaddf65f5b63b4c4aefbd7d39a651c/src/ai/agent.ts#L131) | A condition decides whether @anthropic-ai/sdk#default runs |
+| 2 | `ANTHROPIC-002` | [src/ai/agent.ts:131](https://github.com/saeeddehghan450/extractor/blob/5263c1a05dbaddf65f5b63b4c4aefbd7d39a651c/src/ai/agent.ts#L131) | A condition decides whether @anthropic-ai/sdk#default runs |
 | 3 | `AWS-S3-004` | [src/storage/objectStore.ts:63](https://github.com/saeeddehghan450/extractor/blob/5263c1a05dbaddf65f5b63b4c4aefbd7d39a651c/src/storage/objectStore.ts#L63) | Cannot verify @aws-sdk/client-s3#HeadBucketCommand Bucket |
 | 4 | `AWS-S3-004` | [src/storage/objectStore.ts:67](https://github.com/saeeddehghan450/extractor/blob/5263c1a05dbaddf65f5b63b4c4aefbd7d39a651c/src/storage/objectStore.ts#L67) | Cannot verify @aws-sdk/client-s3#CreateBucketCommand Bucket |
 | 5 | `AWS-S3-004` | [src/storage/objectStore.ts:77](https://github.com/saeeddehghan450/extractor/blob/5263c1a05dbaddf65f5b63b4c4aefbd7d39a651c/src/storage/objectStore.ts#L77) | Cannot verify @aws-sdk/client-s3#PutObjectCommand Bucket |
@@ -50,11 +51,11 @@ The following table groups the open checks by the reason that Code Assist record
 | 8 | `AWS-S3-004` | [src/storage/objectStore.ts:125](https://github.com/saeeddehghan450/extractor/blob/5263c1a05dbaddf65f5b63b4c4aefbd7d39a651c/src/storage/objectStore.ts#L125) | Cannot verify @aws-sdk/client-s3#DeleteObjectsCommand Bucket |
 | 9 | `AWS-S3-005` | [src/storage/objectStore.ts:77](https://github.com/saeeddehghan450/extractor/blob/5263c1a05dbaddf65f5b63b4c4aefbd7d39a651c/src/storage/objectStore.ts#L77) | Cannot verify @aws-sdk/client-s3#PutObjectCommand Key |
 | 10 | `AWS-S3-005` | [src/storage/objectStore.ts:83](https://github.com/saeeddehghan450/extractor/blob/5263c1a05dbaddf65f5b63b4c4aefbd7d39a651c/src/storage/objectStore.ts#L83) | Cannot verify @aws-sdk/client-s3#GetObjectCommand Key |
-| 11 | `AWS-S3-007` | [src/storage/objectStore.ts:26](https://github.com/saeeddehghan450/extractor/blob/5263c1a05dbaddf65f5b63b4c4aefbd7d39a651c/src/storage/objectStore.ts#L26) | Cannot verify @aws-sdk/client-s3#S3Client s3ForcePathStyle, s3BucketEndpoint, s3UseArnRegion, maxRetries, signatureVersion, httpOptions, computeChecksums, sslEn |
-| 12 | `AWS-S3-008` | [src/storage/objectStore.ts:26](https://github.com/saeeddehghan450/extractor/blob/5263c1a05dbaddf65f5b63b4c4aefbd7d39a651c/src/storage/objectStore.ts#L26) | Cannot verify @aws-sdk/client-s3#S3Client maxAttempts, retryMode |
+| 11 | `AWS-S3-007` | [src/storage/objectStore.ts:26](https://github.com/saeeddehghan450/extractor/blob/5263c1a05dbaddf65f5b63b4c4aefbd7d39a651c/src/storage/objectStore.ts#L26) | A condition decides whether @aws-sdk/client-s3#S3Client runs |
+| 12 | `AWS-S3-008` | [src/storage/objectStore.ts:26](https://github.com/saeeddehghan450/extractor/blob/5263c1a05dbaddf65f5b63b4c4aefbd7d39a651c/src/storage/objectStore.ts#L26) | A condition decides whether @aws-sdk/client-s3#S3Client runs |
 | 13 | `NEXT-LINK-001` | [web/components/AppShell.tsx:144](https://github.com/saeeddehghan450/extractor/blob/5263c1a05dbaddf65f5b63b4c4aefbd7d39a651c/web/components/AppShell.tsx#L144) | Cannot verify next/link#default href, as |
-| 14 | `OPENAI-002` | [src/ai/agent.ts:124](https://github.com/saeeddehghan450/extractor/blob/5263c1a05dbaddf65f5b63b4c4aefbd7d39a651c/src/ai/agent.ts#L124) | Unresolved argument of openai#default |
-| 15 | `OPENAI-003` | [src/ai/agent.ts:124](https://github.com/saeeddehghan450/extractor/blob/5263c1a05dbaddf65f5b63b4c4aefbd7d39a651c/src/ai/agent.ts#L124) | Cannot verify openai#default httpAgent |
+| 14 | `OPENAI-002` | [src/ai/agent.ts:124](https://github.com/saeeddehghan450/extractor/blob/5263c1a05dbaddf65f5b63b4c4aefbd7d39a651c/src/ai/agent.ts#L124) | A condition decides whether openai#default runs |
+| 15 | `OPENAI-003` | [src/ai/agent.ts:124](https://github.com/saeeddehghan450/extractor/blob/5263c1a05dbaddf65f5b63b4c4aefbd7d39a651c/src/ai/agent.ts#L124) | A condition decides whether openai#default runs |
 | 16 | `OPENAI-006` | [src/ai/agent.ts:160](https://github.com/saeeddehghan450/extractor/blob/5263c1a05dbaddf65f5b63b4c4aefbd7d39a651c/src/ai/agent.ts#L160) | Cannot verify openai#default timeout |
 | 17 | `REACT-013` | [web/components/AppShell.tsx:28](https://github.com/saeeddehghan450/extractor/blob/5263c1a05dbaddf65f5b63b4c4aefbd7d39a651c/web/components/AppShell.tsx#L28) | Unresolved argument of react#useSyncExternalStore |
 | 18 | `REACT-013` | [web/lib/store.ts:193](https://github.com/saeeddehghan450/extractor/blob/5263c1a05dbaddf65f5b63b4c4aefbd7d39a651c/web/lib/store.ts#L193) | Unresolved argument of react#useSyncExternalStore |
@@ -147,7 +148,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/saeeddehghan450/extractor.git

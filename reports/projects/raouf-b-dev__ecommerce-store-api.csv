@@ -1,6 +1,6 @@
 library,rule,outcome,file,line,reason
 bullmq,BULLMQ-001,Passed,package.json,1,
-bullmq,BULLMQ-004,Open,src/infrastructure/queue/queue-events.service.ts,51,Unresolved argument of bullmq#QueueEvents
+bullmq,BULLMQ-004,Open,src/infrastructure/queue/queue-events.service.ts,51,A condition decides whether bullmq#QueueEvents runs
 bullmq,BULLMQ-005,Open,src/modules/payments/secondary-adapters/gateways/fake-stripe-payment.provider.ts,48,Cannot verify bullmq#Queue debounce
 bullmq,BULLMQ-005,Open,src/modules/payments/secondary-adapters/schedulers/bullmq-payment-events.scheduler.ts,31,Cannot verify bullmq#Queue debounce
 bullmq,BULLMQ-005,Open,src/modules/payments/secondary-adapters/schedulers/bullmq-payment-events.scheduler.ts,60,Cannot verify bullmq#Queue debounce
@@ -1996,7 +1996,7 @@ jose,JOSE-013,Passed,src/modules/authentication/secondary-adapters/services/jwt-
 @nestjs/core,NEST-MW-001,Passed,src/infrastructure/infrastructure.module.ts,68,
 @nestjs/core,NEST-NODE-001,Passed,package.json,1,
 @nestjs/swagger,NEST-OAS-003,Passed,package.json,1,
-@nestjs/swagger,NEST-OAS-006,Open,src/main.ts,87,Cannot verify @nestjs/swagger#SwaggerModule.setup patchDocumentOnRequest
+@nestjs/swagger,NEST-OAS-006,Open,src/main.ts,87,A condition decides whether @nestjs/swagger#SwaggerModule.setup runs
 @nestjs/core,NEST-PIPE-002,Open,src/main.ts,57,Unresolved callable member transform
 @nestjs/core,NEST-PRV-001,Passed,src/app.module.ts,59,
 @nestjs/core,NEST-PRV-001,Passed,src/app.module.ts,63,
@@ -2086,7 +2086,7 @@ jose,JOSE-013,Passed,src/modules/authentication/secondary-adapters/services/jwt-
 @nestjs/bullmq,NEST-QUEUE-004,Passed,src/modules/notifications/secondary-adapters/schedulers/bullmq.notification-scheduler.ts,26,
 @nestjs/bullmq,NEST-QUEUE-004,Passed,src/modules/orders/primary-adapters/listeners/checkout-failure.listener.ts,17,
 @nestjs/bullmq,NEST-QUEUE-004,Passed,src/modules/orders/secondary-adapters/schedulers/bullmq-checkout.scheduler.ts,28,
-@nestjs/bullmq,NEST-QUEUE-004,Open,src/modules/payments/secondary-adapters/gateways/fake-stripe-payment.provider.ts,32,"Unproven registration of ""payments"" in FakeStripePaymentProvider"
+@nestjs/bullmq,NEST-QUEUE-004,Passed,src/modules/payments/secondary-adapters/gateways/fake-stripe-payment.provider.ts,32,
 @nestjs/bullmq,NEST-QUEUE-004,Passed,src/modules/payments/secondary-adapters/schedulers/bullmq-payment-events.scheduler.ts,21,
 @nestjs/bullmq,NEST-QUEUE-005,Passed,src/infrastructure/metrics/metrics.module.ts,11,
 @nestjs/bullmq,NEST-QUEUE-005,Passed,src/infrastructure/queue/queue.module.ts,29,
@@ -2420,7 +2420,7 @@ typeorm,TYPEORM-012,Open,src/modules/analytics/secondary-adapters/query/postgres
 typeorm,TYPEORM-012,Open,src/modules/analytics/secondary-adapters/query/postgres-analytics-query.adapter.ts,298,Unresolved argument of typeorm#DataSource.createQueryRunner
 typeorm,TYPEORM-013,Passed,data-source.ts,40,
 typeorm,TYPEORM-013,Passed,scripts/docker-migrate.js,17,
-typeorm,TYPEORM-013,Open,test/integration/harness/testcontainers.setup.ts,40,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-013,Open,test/integration/harness/testcontainers.setup.ts,40,A condition decides whether typeorm#DataSource runs
 vitest,VITEST-001,Passed,src/infrastructure/shutdown/shutdown.service.spec.ts,12,
 vitest,VITEST-001,Passed,src/infrastructure/shutdown/shutdown.service.spec.ts,37,
 vitest,VITEST-001,Passed,src/infrastructure/shutdown/shutdown.service.spec.ts,51,

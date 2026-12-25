@@ -6,8 +6,8 @@ The scan reported no problems. 18 of the 637 checks stayed open.
 |---|---|
 | Project | [RideControlOrg/RideControl](https://github.com/RideControlOrg/RideControl) |
 | Commit | [`a7c1ac3`](https://github.com/RideControlOrg/RideControl/tree/a7c1ac3cd6c637d233ac7d127b96d435f95f2f64) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 238 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 18 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 16 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 2 | It is added in a way that the source does not show completely. |
 | **Total** | **18** | |
 
 <details>
@@ -41,8 +42,8 @@ The following table groups the open checks by the reason that Code Assist record
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
 | 1 | `TQ-FORM-015` | [src/components/profile-panel.tsx:599](https://github.com/RideControlOrg/RideControl/blob/a7c1ac3cd6c637d233ac7d127b96d435f95f2f64/src/components/profile-panel.tsx#L599) | Unresolved argument of @tanstack/react-form#useForm |
-| 2 | `TQ-FORM-016` | [src/components/profile-panel.tsx:493](https://github.com/RideControlOrg/RideControl/blob/a7c1ac3cd6c637d233ac7d127b96d435f95f2f64/src/components/profile-panel.tsx#L493) | Cannot verify @tanstack/react-form#useForm dontUpdateMeta, dontValidate, dontRunListeners |
-| 3 | `TQ-FORM-016` | [src/components/profile-panel.tsx:616](https://github.com/RideControlOrg/RideControl/blob/a7c1ac3cd6c637d233ac7d127b96d435f95f2f64/src/components/profile-panel.tsx#L616) | Cannot verify @tanstack/react-form#useForm dontUpdateMeta, dontValidate, dontRunListeners |
+| 2 | `TQ-FORM-016` | [src/components/profile-panel.tsx:493](https://github.com/RideControlOrg/RideControl/blob/a7c1ac3cd6c637d233ac7d127b96d435f95f2f64/src/components/profile-panel.tsx#L493) | A condition decides whether @tanstack/react-form#useForm runs |
+| 3 | `TQ-FORM-016` | [src/components/profile-panel.tsx:616](https://github.com/RideControlOrg/RideControl/blob/a7c1ac3cd6c637d233ac7d127b96d435f95f2f64/src/components/profile-panel.tsx#L616) | A condition decides whether @tanstack/react-form#useForm runs |
 | 4 | `TQ-ROUTER-001` | [src/router.ts:51](https://github.com/RideControlOrg/RideControl/blob/a7c1ac3cd6c637d233ac7d127b96d435f95f2f64/src/router.ts#L51) | Unresolved argument of @tanstack/react-router#createRoute |
 | 5 | `TQ-ROUTER-001` | [src/router.ts:52](https://github.com/RideControlOrg/RideControl/blob/a7c1ac3cd6c637d233ac7d127b96d435f95f2f64/src/router.ts#L52) | Unresolved argument of @tanstack/react-router#createRoute |
 | 6 | `TQ-ROUTER-001` | [src/router.ts:53](https://github.com/RideControlOrg/RideControl/blob/a7c1ac3cd6c637d233ac7d127b96d435f95f2f64/src/router.ts#L53) | Unresolved argument of @tanstack/react-router#createRoute |
@@ -133,7 +134,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/RideControlOrg/RideControl.git

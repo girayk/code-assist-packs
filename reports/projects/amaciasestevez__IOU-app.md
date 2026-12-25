@@ -6,8 +6,8 @@ The scan reported no problems. 24 of the 122 checks stayed open.
 |---|---|
 | Project | [amaciasestevez/IOU-app](https://github.com/amaciasestevez/IOU-app) |
 | Commit | [`8d1889b`](https://github.com/amaciasestevez/IOU-app/tree/8d1889b6bc7bc45565792ef13f7e7d3666acb6df) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 7 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 24 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 14 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 10 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | **Total** | **24** | |
 
 <details>
@@ -46,20 +47,20 @@ The following table groups the open checks by the reason that Code Assist record
 | 4 | `EXPRESS-005` | [server.ts:110](https://github.com/amaciasestevez/IOU-app/blob/8d1889b6bc7bc45565792ef13f7e7d3666acb6df/server.ts#L110) | Unresolved condition argument of express#default |
 | 5 | `EXPRESS-005` | [server.ts:111](https://github.com/amaciasestevez/IOU-app/blob/8d1889b6bc7bc45565792ef13f7e7d3666acb6df/server.ts#L111) | Unresolved condition argument of express#default |
 | 6 | `EXPRESS-005` | [server.ts:112](https://github.com/amaciasestevez/IOU-app/blob/8d1889b6bc7bc45565792ef13f7e7d3666acb6df/server.ts#L112) | Unresolved condition argument of express#default |
-| 7 | `EXPRESS-007` | [routes/groups.ts:115](https://github.com/amaciasestevez/IOU-app/blob/8d1889b6bc7bc45565792ef13f7e7d3666acb6df/routes/groups.ts#L115) | Unresolved argument of express#Router |
-| 8 | `EXPRESS-007` | [routes/groups.ts:149](https://github.com/amaciasestevez/IOU-app/blob/8d1889b6bc7bc45565792ef13f7e7d3666acb6df/routes/groups.ts#L149) | Unresolved argument of express#Router |
-| 9 | `EXPRESS-007` | [routes/groups.ts:176](https://github.com/amaciasestevez/IOU-app/blob/8d1889b6bc7bc45565792ef13f7e7d3666acb6df/routes/groups.ts#L176) | Unresolved argument of express#Router |
-| 10 | `EXPRESS-007` | [routes/groups.ts:256](https://github.com/amaciasestevez/IOU-app/blob/8d1889b6bc7bc45565792ef13f7e7d3666acb6df/routes/groups.ts#L256) | Unresolved argument of express#Router |
-| 11 | `EXPRESS-007` | [routes/groups.ts:284](https://github.com/amaciasestevez/IOU-app/blob/8d1889b6bc7bc45565792ef13f7e7d3666acb6df/routes/groups.ts#L284) | Unresolved argument of express#Router |
-| 12 | `EXPRESS-007` | [routes/groups.ts:294](https://github.com/amaciasestevez/IOU-app/blob/8d1889b6bc7bc45565792ef13f7e7d3666acb6df/routes/groups.ts#L294) | Unresolved argument of express#Router |
-| 13 | `EXPRESS-007` | [routes/groups.ts:368](https://github.com/amaciasestevez/IOU-app/blob/8d1889b6bc7bc45565792ef13f7e7d3666acb6df/routes/groups.ts#L368) | Unresolved argument of express#Router |
-| 14 | `EXPRESS-007` | [routes/groups.ts:396](https://github.com/amaciasestevez/IOU-app/blob/8d1889b6bc7bc45565792ef13f7e7d3666acb6df/routes/groups.ts#L396) | Unresolved argument of express#Router |
-| 15 | `EXPRESS-007` | [routes/groups.ts:402](https://github.com/amaciasestevez/IOU-app/blob/8d1889b6bc7bc45565792ef13f7e7d3666acb6df/routes/groups.ts#L402) | Unresolved argument of express#Router |
-| 16 | `EXPRESS-007` | [routes/groups.ts:464](https://github.com/amaciasestevez/IOU-app/blob/8d1889b6bc7bc45565792ef13f7e7d3666acb6df/routes/groups.ts#L464) | Unresolved argument of express#Router |
-| 17 | `EXPRESS-007` | [routes/groups.ts:470](https://github.com/amaciasestevez/IOU-app/blob/8d1889b6bc7bc45565792ef13f7e7d3666acb6df/routes/groups.ts#L470) | Unresolved argument of express#Router |
-| 18 | `EXPRESS-007` | [routes/groups.ts:589](https://github.com/amaciasestevez/IOU-app/blob/8d1889b6bc7bc45565792ef13f7e7d3666acb6df/routes/groups.ts#L589) | Unresolved argument of express#Router |
-| 19 | `EXPRESS-007` | [routes/groups.ts:598](https://github.com/amaciasestevez/IOU-app/blob/8d1889b6bc7bc45565792ef13f7e7d3666acb6df/routes/groups.ts#L598) | Unresolved argument of express#Router |
-| 20 | `EXPRESS-007` | [routes/transactions.ts:162](https://github.com/amaciasestevez/IOU-app/blob/8d1889b6bc7bc45565792ef13f7e7d3666acb6df/routes/transactions.ts#L162) | Unresolved argument of express#Router |
+| 7 | `EXPRESS-007` | [routes/groups.ts:115](https://github.com/amaciasestevez/IOU-app/blob/8d1889b6bc7bc45565792ef13f7e7d3666acb6df/routes/groups.ts#L115) | A condition decides whether express#Router runs |
+| 8 | `EXPRESS-007` | [routes/groups.ts:149](https://github.com/amaciasestevez/IOU-app/blob/8d1889b6bc7bc45565792ef13f7e7d3666acb6df/routes/groups.ts#L149) | A condition decides whether express#Router runs |
+| 9 | `EXPRESS-007` | [routes/groups.ts:176](https://github.com/amaciasestevez/IOU-app/blob/8d1889b6bc7bc45565792ef13f7e7d3666acb6df/routes/groups.ts#L176) | A condition decides whether express#Router runs |
+| 10 | `EXPRESS-007` | [routes/groups.ts:256](https://github.com/amaciasestevez/IOU-app/blob/8d1889b6bc7bc45565792ef13f7e7d3666acb6df/routes/groups.ts#L256) | A condition decides whether express#Router runs |
+| 11 | `EXPRESS-007` | [routes/groups.ts:284](https://github.com/amaciasestevez/IOU-app/blob/8d1889b6bc7bc45565792ef13f7e7d3666acb6df/routes/groups.ts#L284) | A condition decides whether express#Router runs |
+| 12 | `EXPRESS-007` | [routes/groups.ts:294](https://github.com/amaciasestevez/IOU-app/blob/8d1889b6bc7bc45565792ef13f7e7d3666acb6df/routes/groups.ts#L294) | A condition decides whether express#Router runs |
+| 13 | `EXPRESS-007` | [routes/groups.ts:368](https://github.com/amaciasestevez/IOU-app/blob/8d1889b6bc7bc45565792ef13f7e7d3666acb6df/routes/groups.ts#L368) | A condition decides whether express#Router runs |
+| 14 | `EXPRESS-007` | [routes/groups.ts:396](https://github.com/amaciasestevez/IOU-app/blob/8d1889b6bc7bc45565792ef13f7e7d3666acb6df/routes/groups.ts#L396) | A condition decides whether express#Router runs |
+| 15 | `EXPRESS-007` | [routes/groups.ts:402](https://github.com/amaciasestevez/IOU-app/blob/8d1889b6bc7bc45565792ef13f7e7d3666acb6df/routes/groups.ts#L402) | A condition decides whether express#Router runs |
+| 16 | `EXPRESS-007` | [routes/groups.ts:464](https://github.com/amaciasestevez/IOU-app/blob/8d1889b6bc7bc45565792ef13f7e7d3666acb6df/routes/groups.ts#L464) | A condition decides whether express#Router runs |
+| 17 | `EXPRESS-007` | [routes/groups.ts:470](https://github.com/amaciasestevez/IOU-app/blob/8d1889b6bc7bc45565792ef13f7e7d3666acb6df/routes/groups.ts#L470) | A condition decides whether express#Router runs |
+| 18 | `EXPRESS-007` | [routes/groups.ts:589](https://github.com/amaciasestevez/IOU-app/blob/8d1889b6bc7bc45565792ef13f7e7d3666acb6df/routes/groups.ts#L589) | A condition decides whether express#Router runs |
+| 19 | `EXPRESS-007` | [routes/groups.ts:598](https://github.com/amaciasestevez/IOU-app/blob/8d1889b6bc7bc45565792ef13f7e7d3666acb6df/routes/groups.ts#L598) | A condition decides whether express#Router runs |
+| 20 | `EXPRESS-007` | [routes/transactions.ts:162](https://github.com/amaciasestevez/IOU-app/blob/8d1889b6bc7bc45565792ef13f7e7d3666acb6df/routes/transactions.ts#L162) | A condition decides whether express#Router runs |
 | 21 | `JWT-002` | [routes/auth.ts:87](https://github.com/amaciasestevez/IOU-app/blob/8d1889b6bc7bc45565792ef13f7e7d3666acb6df/routes/auth.ts#L87) | Unresolved argument of jsonwebtoken#default.sign |
 | 22 | `JWT-003` | [middleware/auth.ts:20](https://github.com/amaciasestevez/IOU-app/blob/8d1889b6bc7bc45565792ef13f7e7d3666acb6df/middleware/auth.ts#L20) | Unresolved argument of jsonwebtoken#default.verify |
 | 23 | `JWT-004` | [middleware/auth.ts:20](https://github.com/amaciasestevez/IOU-app/blob/8d1889b6bc7bc45565792ef13f7e7d3666acb6df/middleware/auth.ts#L20) | Unresolved argument of jsonwebtoken#default.verify |
@@ -152,7 +153,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/amaciasestevez/IOU-app.git

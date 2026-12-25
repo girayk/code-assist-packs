@@ -1,26 +1,26 @@
 # dusansimic/kako-pomoci
 
-The scan reported no problems. 15 of the 1,088 checks stayed open.
+The scan reported no problems. 15 of the 1,087 checks stayed open.
 
 | | |
 |---|---|
 | Project | [dusansimic/kako-pomoci](https://github.com/dusansimic/kako-pomoci) |
 | Commit | [`3b9c7e8`](https://github.com/dusansimic/kako-pomoci/tree/3b9c7e81adcad98dab1518f95e432aa169261119) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 186 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 1,088 checks. A check is one rule applied to one place in the code.
+Code Assist made 1,087 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
-| Passed | 1,060 | The code follows the rule |
+| Passed | 1,059 | The code follows the rule |
 | Open | 15 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 13 | The rule does not concern this place or the installed version |
-| **Total** | **1,088** | |
+| **Total** | **1,087** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 15 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 10 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 5 | It is added in a way that the source does not show completely. |
 | **Total** | **15** | |
 
 <details>
@@ -43,17 +44,17 @@ The following table groups the open checks by the reason that Code Assist record
 | 1 | `DATEFNS-009` | [web/src/features/panel/components/donations-chart.tsx:24](https://github.com/dusansimic/kako-pomoci/blob/3b9c7e81adcad98dab1518f95e432aa169261119/web/src/features/panel/components/donations-chart.tsx#L24) | Unresolved argument of date-fns#parseISO |
 | 2 | `REACT-I18NEXT-001` | [web/src/app/providers.tsx:32](https://github.com/dusansimic/kako-pomoci/blob/3b9c7e81adcad98dab1518f95e432aa169261119/web/src/app/providers.tsx#L32) | Cannot verify react-i18next#I18nextProvider i18n |
 | 3 | `REACT-I18NEXT-001` | [web/src/pages/status-pages.test.tsx:22](https://github.com/dusansimic/kako-pomoci/blob/3b9c7e81adcad98dab1518f95e432aa169261119/web/src/pages/status-pages.test.tsx#L22) | Cannot verify react-i18next#I18nextProvider i18n |
-| 4 | `REACT-ROUTER-005` | [web/src/app/create-app.ts:48](https://github.com/dusansimic/kako-pomoci/blob/3b9c7e81adcad98dab1518f95e432aa169261119/web/src/app/create-app.ts#L48) | Unresolved argument of react-router#createMemoryRouter |
-| 5 | `REACT-ROUTER-005` | [web/src/app/create-app.ts:49](https://github.com/dusansimic/kako-pomoci/blob/3b9c7e81adcad98dab1518f95e432aa169261119/web/src/app/create-app.ts#L49) | Unresolved argument of react-router#createBrowserRouter |
+| 4 | `REACT-ROUTER-005` | [web/src/app/create-app.ts:48](https://github.com/dusansimic/kako-pomoci/blob/3b9c7e81adcad98dab1518f95e432aa169261119/web/src/app/create-app.ts#L48) | A condition decides whether react-router#createMemoryRouter runs |
+| 5 | `REACT-ROUTER-005` | [web/src/app/create-app.ts:49](https://github.com/dusansimic/kako-pomoci/blob/3b9c7e81adcad98dab1518f95e432aa169261119/web/src/app/create-app.ts#L49) | A condition decides whether react-router#createBrowserRouter runs |
 | 6 | `REACT-ROUTER-008` | [web/src/features/auth/api.ts:41](https://github.com/dusansimic/kako-pomoci/blob/3b9c7e81adcad98dab1518f95e432aa169261119/web/src/features/auth/api.ts#L41) | Unresolved argument of react-router#redirect |
 | 7 | `REACT-ROUTER-010` | [web/src/App.tsx:13](https://github.com/dusansimic/kako-pomoci/blob/3b9c7e81adcad98dab1518f95e432aa169261119/web/src/App.tsx#L13) | Cannot verify react-router#RouterProvider router |
 | 8 | `REACT-ROUTER-010` | [web/src/pages/status-pages.test.tsx:23](https://github.com/dusansimic/kako-pomoci/blob/3b9c7e81adcad98dab1518f95e432aa169261119/web/src/pages/status-pages.test.tsx#L23) | Cannot verify react-router#RouterProvider router |
 | 9 | `REACT-ROUTER-010` | [web/src/test/render-route.tsx:27](https://github.com/dusansimic/kako-pomoci/blob/3b9c7e81adcad98dab1518f95e432aa169261119/web/src/test/render-route.tsx#L27) | Cannot verify react-router#RouterProvider router |
 | 10 | `REACT-ROUTER-010` | [web/src/test/render.tsx:25](https://github.com/dusansimic/kako-pomoci/blob/3b9c7e81adcad98dab1518f95e432aa169261119/web/src/test/render.tsx#L25) | Cannot verify react-router#RouterProvider router |
 | 11 | `REACT-ROUTER-010` | [web/src/test/render.tsx:45](https://github.com/dusansimic/kako-pomoci/blob/3b9c7e81adcad98dab1518f95e432aa169261119/web/src/test/render.tsx#L45) | Cannot verify react-router#RouterProvider router |
-| 12 | `REACT-ROUTER-012` | [web/src/app/create-app.ts:49](https://github.com/dusansimic/kako-pomoci/blob/3b9c7e81adcad98dab1518f95e432aa169261119/web/src/app/create-app.ts#L49) | Cannot verify react-router#createBrowserRouter basename, getContext, future, hydrationData, instrumentations, dataStrategy, patchRoutesOnNavigation, window |
-| 13 | `REACT-ROUTER-013` | [web/src/app/create-app.ts:48](https://github.com/dusansimic/kako-pomoci/blob/3b9c7e81adcad98dab1518f95e432aa169261119/web/src/app/create-app.ts#L48) | Cannot verify react-router#createMemoryRouter basename, getContext, future, hydrationData, initialEntries, initialIndex, instrumentations, dataStrategy, patchRo |
-| 14 | `TQ-FORM-016` | [web/src/features/panel/components/emergency-form.tsx:215](https://github.com/dusansimic/kako-pomoci/blob/3b9c7e81adcad98dab1518f95e432aa169261119/web/src/features/panel/components/emergency-form.tsx#L215) | Cannot verify @tanstack/react-form#useForm dontUpdateMeta, dontValidate, dontRunListeners |
+| 12 | `REACT-ROUTER-012` | [web/src/app/create-app.ts:49](https://github.com/dusansimic/kako-pomoci/blob/3b9c7e81adcad98dab1518f95e432aa169261119/web/src/app/create-app.ts#L49) | A condition decides whether react-router#createBrowserRouter runs |
+| 13 | `REACT-ROUTER-013` | [web/src/app/create-app.ts:48](https://github.com/dusansimic/kako-pomoci/blob/3b9c7e81adcad98dab1518f95e432aa169261119/web/src/app/create-app.ts#L48) | A condition decides whether react-router#createMemoryRouter runs |
+| 14 | `TQ-FORM-016` | [web/src/features/panel/components/emergency-form.tsx:215](https://github.com/dusansimic/kako-pomoci/blob/3b9c7e81adcad98dab1518f95e432aa169261119/web/src/features/panel/components/emergency-form.tsx#L215) | A condition decides whether @tanstack/react-form#useForm runs |
 | 15 | `TQ-QUERY-002` | [web/src/app/providers.tsx:34](https://github.com/dusansimic/kako-pomoci/blob/3b9c7e81adcad98dab1518f95e432aa169261119/web/src/app/providers.tsx#L34) | Cannot verify @tanstack/react-query#QueryClientProvider client |
 
 </details>
@@ -77,10 +78,10 @@ The following table lists the libraries in this project that have a rule pack.
 | `react-dom` | 19.3.1 | 0 | 5 | 0 | 0 |
 | `date-fns` | 4.4.0 | 0 | 3 | 1 | 0 |
 | `@tanstack/react-query` | 5.108.7 | 0 | 2 | 1 | 0 |
-| `i18next` | 27.2.12 | 0 | 2 | 0 | 0 |
+| `i18next` | 27.2.12 | 0 | 1 | 0 | 0 |
 | `tailwindcss` | 4.3.5 | 0 | 0 | 0 | 0 |
 | `vite` | 8.4.2 | 0 | 0 | 0 | 0 |
-| **Total** | | **0** | **1,060** | **15** | **13** |
+| **Total** | | **0** | **1,059** | **15** | **13** |
 
 <details>
 <summary>Results by rule (61 rules)</summary>
@@ -90,7 +91,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`DATEFNS-008`](https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/src/format/index.ts#L346-L376) | 0 | 2 | 0 | 0 |
 | [`DATEFNS-009`](https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/src/parseISO/index.ts#L52-L59) | 0 | 0 | 1 | 0 |
 | [`DATEFNS-015`](https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/src/formatDistance/index.ts#L100-L112) | 0 | 1 | 0 | 0 |
-| [`I18NEXT-015`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L810-L814) | 0 | 2 | 0 | 0 |
+| [`I18NEXT-015`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L810-L814) | 0 | 1 | 0 | 0 |
 | [`REACT-005`](https://github.com/reactjs/react.dev/blob/3d9862bce9612a3aefb110d6e1f623e907e8bce2/src/content/reference/react/useContext.md#L35-L41) | 0 | 6 | 0 | 0 |
 | [`REACT-007`](https://github.com/reactjs/react.dev/blob/3d9862bce9612a3aefb110d6e1f623e907e8bce2/src/content/reference/react/lazy.md#L33-L39) | 0 | 5 | 0 | 0 |
 | [`REACT-008`](https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react/src/ReactForwardRef.js#L12-L29) | 0 | 1 | 0 | 0 |
@@ -165,7 +166,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/dusansimic/kako-pomoci.git

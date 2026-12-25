@@ -6,8 +6,8 @@ The scan reported no problems. 31 of the 1,187 checks stayed open.
 |---|---|
 | Project | [hiro-league/hirotaskmanager](https://github.com/hiro-league/hirotaskmanager), "Task Manager for Solo Builders and AI Agents, working as a team" |
 | Commit | [`0ee3c36`](https://github.com/hiro-league/hirotaskmanager/tree/0ee3c36fbc284d8649795d69aaf3eb9c7776cab3) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 501 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -17,9 +17,9 @@ Code Assist made 1,187 checks. A check is one rule applied to one place in the c
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
-| Passed | 1,064 | The code follows the rule |
+| Passed | 1,063 | The code follows the rule |
 | Open | 31 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 92 | The rule does not concern this place or the installed version |
+| Not applicable | 93 | The rule does not concern this place or the installed version |
 | **Total** | **1,187** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
@@ -86,12 +86,12 @@ The following table lists the libraries in this project that have a rule pack.
 | `vitest` | 3.2.4 | 0 | 0 | 0 | 72 |
 | `@testing-library/user-event` | 14.6.1 | 0 | 25 | 0 | 0 |
 | `zustand` | 5.0.12 | 0 | 11 | 0 | 0 |
-| `@vitejs/plugin-react` | 6.0.1 | 0 | 5 | 0 | 1 |
+| `@vitejs/plugin-react` | 6.0.1 | 0 | 4 | 0 | 2 |
 | `vite` | 8.0.2 | 0 | 0 | 2 | 0 |
 | `hono` | 4.12.9 | 0 | 0 | 0 | 1 |
 | `react-dom` | 19.2.4 | 0 | 1 | 0 | 0 |
 | `tailwindcss` | 4.2.2 | 0 | 0 | 0 | 0 |
-| **Total** | | **0** | **1,064** | **31** | **92** |
+| **Total** | | **0** | **1,063** | **31** | **93** |
 
 <details>
 <summary>Results by rule (57 rules)</summary>
@@ -145,7 +145,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`VITE-REACT-002`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L117-L119) | 0 | 1 | 0 | 0 |
 | [`VITE-REACT-003`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L500-L501) | 0 | 1 | 0 | 0 |
 | [`VITE-REACT-004`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L233-L234) | 0 | 1 | 0 | 0 |
-| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 1 | 0 | 0 |
+| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 0 | 0 | 1 |
 | [`VITE-REACT-006`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L353-L361) | 0 | 1 | 0 | 0 |
 | [`VITE-REACT-007`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L118-L146) | 0 | 0 | 0 | 1 |
 | [`VITEST-001`](https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/packages/spy/src/index.ts#L382-L394) | 0 | 0 | 0 | 22 |
@@ -173,7 +173,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/hiro-league/hirotaskmanager.git

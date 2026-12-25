@@ -1,13 +1,13 @@
 # OmMaBaMiHong/open-skoob
 
-The scan reported 12 warnings. Nobody has reviewed the warnings yet.
+The scan reported no problems. 569 of the 8,723 checks stayed open.
 
 | | |
 |---|---|
 | Project | [OmMaBaMiHong/open-skoob](https://github.com/OmMaBaMiHong/open-skoob), "焚决 (Burn Art) — AI story creation agent for long-form and short fiction, interactive games, and IP content" |
 | Commit | [`c6c345c`](https://github.com/OmMaBaMiHong/open-skoob/tree/c6c345c74f907dc6da38e693a7a525b241d7ac20) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 2,886 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -16,9 +16,9 @@ Code Assist made 8,723 checks. A check is one rule applied to one place in the c
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 12 | Code Assist found that the code breaks the rule |
+| Failed | 0 | Code Assist found that the code breaks the rule |
 | Passed | 1,904 | The code follows the rule |
-| Open | 557 | The source does not show enough to decide, so nothing is reported |
+| Open | 569 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 6,250 | The rule does not concern this place or the installed version |
 | **Total** | **8,723** | |
 
@@ -26,33 +26,17 @@ An open check is not a pass. There may or may not be a problem at that place.
 
 Every check is listed in [OmMaBaMiHong__open-skoob.csv.gz](OmMaBaMiHong__open-skoob.csv.gz). Some rows look the same, because a rule can make several checks on one line, for example one per argument.
 
-## Findings
-
-### 1. Warning: `PG-006`, 12 places
-
-| | |
-|---|---|
-| Rule | `PG-006` ([source](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698)) |
-| Severity | Warning |
-| Library | `pg` 8.23.0 |
-| Review | Not reviewed |
-
-**Problem.** Query text is sent verbatim, so interpolating runtime values into it bypasses parameter binding.
-
-**Fix.** Use parameters instead: client.query('SELECT * FROM t WHERE id = $1', [id]) or a { text, values } config object.
-
-**Locations.** Withheld, because this kind of warning can point to a security weakness. It does not prove one.
-
 ## Open checks
 
 The following table groups the open checks by the reason that Code Assist recorded. We did not test these reasons by hand.
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 557 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| **Total** | **557** | |
+| A value cannot be read with certainty | 545 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 24 | It is added in a way that the source does not show completely. |
+| **Total** | **569** | |
 
-To see all 557 open checks, filter [OmMaBaMiHong__open-skoob.csv.gz](OmMaBaMiHong__open-skoob.csv.gz) by the outcome `Open`.
+To see all 569 open checks, filter [OmMaBaMiHong__open-skoob.csv.gz](OmMaBaMiHong__open-skoob.csv.gz) by the outcome `Open`.
 
 ## Results by library
 
@@ -63,7 +47,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `zod` | 3.25.76 | 0 | 0 | 0 | 4,087 |
 | `vitest` | 3.2.4, 3.2.7 | 0 | 0 | 0 | 1,938 |
 | `react` | 19.2.4, 19.3.1 | 0 | 1,329 | 6 | 0 |
-| `pg` | 8.23.0 | 12 | 308 | 458 | 185 |
+| `pg` | 8.23.0 | 0 | 308 | 470 | 185 |
 | `react-dom` | 19.2.4, 19.3.1 | 0 | 198 | 12 | 0 |
 | `@aws-sdk/client-s3` | 3.1120.0 | 0 | 63 | 79 | 25 |
 | `redis` | 6.3.0 | 0 | 6 | 2 | 6 |
@@ -72,7 +56,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `tailwindcss` | 4.2.1 | 0 | 0 | 0 | 0 |
 | `vite` | 5.4.21, 6.4.1 | 0 | 0 | 0 | 0 |
 | `zustand` | 5.0.12 | 0 | 0 | 0 | 0 |
-| **Total** | | **12** | **1,904** | **557** | **6,250** |
+| **Total** | | **0** | **1,904** | **569** | **6,250** |
 
 <details>
 <summary>Results by rule (71 rules)</summary>
@@ -89,7 +73,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`PG-002`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg-pool/index.js#L467-L483) | 0 | 30 | 68 | 0 |
 | [`PG-004`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 5 | 2 | 0 |
 | [`PG-005`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg-pool/index.js#L431-L446) | 0 | 30 | 68 | 0 |
-| [`PG-006`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 12 | 21 | 72 | 0 |
+| [`PG-006`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 21 | 84 | 0 |
 | [`PG-008`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/query.js#L152-L155) | 0 | 0 | 84 | 21 |
 | [`PG-009`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 41 | 0 | 64 |
 | [`PG-010`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/query.js#L160-L162) | 0 | 21 | 84 | 0 |
@@ -168,7 +152,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/OmMaBaMiHong/open-skoob.git

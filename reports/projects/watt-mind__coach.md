@@ -1,13 +1,13 @@
 # watt-mind/coach
 
-The scan reported 19 warnings. Nobody has reviewed the warnings yet.
+The scan reported 14 warnings. The review gave each of them a verdict: 13 right, 1 unclear.
 
 | | |
 |---|---|
 | Project | [watt-mind/coach](https://github.com/watt-mind/coach) |
 | Commit | [`4d8d65c`](https://github.com/watt-mind/coach/tree/4d8d65c297cb326897b74553ee4766ead971b6a7) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 1,924 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -16,9 +16,9 @@ Code Assist made 3,000 checks. A check is one rule applied to one place in the c
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 19 | Code Assist found that the code breaks the rule |
+| Failed | 14 | Code Assist found that the code breaks the rule |
 | Passed | 1,740 | The code follows the rule |
-| Open | 42 | The source does not show enough to decide, so nothing is reported |
+| Open | 47 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 1,199 | The rule does not concern this place or the installed version |
 | **Total** | **3,000** | |
 
@@ -28,14 +28,14 @@ Every check is listed in [watt-mind__coach.csv](watt-mind__coach.csv). Some rows
 
 ## Findings
 
-### 1. Warning: `PRISMA-009`, 12 places
+### 1. Warning: `PRISMA-009`, 7 places
 
 | | |
 |---|---|
 | Rule | `PRISMA-009` ([source](https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/src/runtime/getPrismaClient.ts#L762-L766)) |
 | Severity | Warning |
 | Library | `@prisma/client` 7.8.0 |
-| Review | Not reviewed |
+| Review | Confirmed by reading the code |
 
 **Problem.** $queryRawUnsafe() receives the SQL text verbatim, so interpolated runtime values bypass parameter binding.
 
@@ -50,7 +50,7 @@ Every check is listed in [watt-mind__coach.csv](watt-mind__coach.csv). Some rows
 | Rule | `PRISMA-011` ([source](https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/src/runtime/utils/validatePrismaClientOptions.ts#L239-L266)) |
 | Severity | Warning, because this version of the library was not reviewed for the rule |
 | Library | `@prisma/client` 7.8.0 |
-| Review | Not reviewed |
+| Review | Confirmed by reading the code |
 
 **Problem.** new PrismaClient() requires exactly one of adapter or accelerateUrl; providing neither or both throws.
 
@@ -75,7 +75,7 @@ Every check is listed in [watt-mind__coach.csv](watt-mind__coach.csv). Some rows
 | Rule | `PRISMA-010` ([source](https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/src/runtime/getPrismaClient.ts#L654-L658)) |
 | Severity | Warning |
 | Library | `@prisma/client` 7.8.0 |
-| Review | Not reviewed |
+| Review | Unclear |
 
 **Problem.** $executeRawUnsafe() receives the SQL text verbatim, so interpolated runtime values bypass parameter binding.
 
@@ -89,18 +89,20 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 42 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| **Total** | **42** | |
+| A value cannot be read with certainty | 28 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 16 | It is added in a way that the source does not show completely. |
+| An export or result cannot be read | 3 | Another function builds it. |
+| **Total** | **47** | |
 
 <details>
-<summary>All 42 open checks</summary>
+<summary>All 47 open checks</summary>
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `AI-SDK-009` | [server/api/integrations/telegram/webhook.post.ts:264](https://github.com/watt-mind/coach/blob/4d8d65c297cb326897b74553ee4766ead971b6a7/server/api/integrations/telegram/webhook.post.ts#L264) | Cannot verify ai#generateText prompt, messages |
-| 2 | `AI-SDK-009` | [trigger/summarize-chat.ts:117](https://github.com/watt-mind/coach/blob/4d8d65c297cb326897b74553ee4766ead971b6a7/trigger/summarize-chat.ts#L117) | Cannot verify ai#generateText prompt, messages |
-| 3 | `AI-SDK-009` | [trigger/summarize-chat.ts:158](https://github.com/watt-mind/coach/blob/4d8d65c297cb326897b74553ee4766ead971b6a7/trigger/summarize-chat.ts#L158) | Cannot verify ai#generateText prompt, messages |
-| 4 | `DATEFNS-008` | [cli/debug/form.ts:433](https://github.com/watt-mind/coach/blob/4d8d65c297cb326897b74553ee4766ead971b6a7/cli/debug/form.ts#L433) | Unresolved argument of date-fns#format |
+| 1 | `AI-SDK-009` | [server/api/integrations/telegram/webhook.post.ts:264](https://github.com/watt-mind/coach/blob/4d8d65c297cb326897b74553ee4766ead971b6a7/server/api/integrations/telegram/webhook.post.ts#L264) | A condition decides whether ai#generateText runs |
+| 2 | `AI-SDK-009` | [trigger/summarize-chat.ts:117](https://github.com/watt-mind/coach/blob/4d8d65c297cb326897b74553ee4766ead971b6a7/trigger/summarize-chat.ts#L117) | A condition decides whether ai#generateText runs |
+| 3 | `AI-SDK-009` | [trigger/summarize-chat.ts:158](https://github.com/watt-mind/coach/blob/4d8d65c297cb326897b74553ee4766ead971b6a7/trigger/summarize-chat.ts#L158) | A condition decides whether ai#generateText runs |
+| 4 | `DATEFNS-008` | [cli/debug/form.ts:433](https://github.com/watt-mind/coach/blob/4d8d65c297cb326897b74553ee4766ead971b6a7/cli/debug/form.ts#L433) | A condition decides whether date-fns#format runs |
 | 5 | `DATEFNS-008` | [cli/debug/ultrahuman-ingest.ts:68](https://github.com/watt-mind/coach/blob/4d8d65c297cb326897b74553ee4766ead971b6a7/cli/debug/ultrahuman-ingest.ts#L68) | Unresolved argument of date-fns#format |
 | 6 | `DATEFNS-008` | [cli/debug/ultrahuman-ingest.ts:68](https://github.com/watt-mind/coach/blob/4d8d65c297cb326897b74553ee4766ead971b6a7/cli/debug/ultrahuman-ingest.ts#L68) | Unresolved argument of date-fns#format |
 | 7 | `DATEFNS-008` | [cli/debug/wellness/compare-sources.ts:42](https://github.com/watt-mind/coach/blob/4d8d65c297cb326897b74553ee4766ead971b6a7/cli/debug/wellness/compare-sources.ts#L42) | Unresolved argument of date-fns#format |
@@ -109,7 +111,7 @@ The following table groups the open checks by the reason that Code Assist record
 | 10 | `DATEFNS-008` | [cli/debug/wellness/sync.ts:73](https://github.com/watt-mind/coach/blob/4d8d65c297cb326897b74553ee4766ead971b6a7/cli/debug/wellness/sync.ts#L73) | Unresolved argument of date-fns#format |
 | 11 | `DATEFNS-008` | [cli/users/growth.ts:124](https://github.com/watt-mind/coach/blob/4d8d65c297cb326897b74553ee4766ead971b6a7/cli/users/growth.ts#L124) | Unresolved argument of date-fns#format |
 | 12 | `DATEFNS-008` | [cli/users/growth.ts:126](https://github.com/watt-mind/coach/blob/4d8d65c297cb326897b74553ee4766ead971b6a7/cli/users/growth.ts#L126) | Unresolved argument of date-fns#format |
-| 13 | `DATEFNS-008` | [server/utils/services/nutritionPlanService.ts:29](https://github.com/watt-mind/coach/blob/4d8d65c297cb326897b74553ee4766ead971b6a7/server/utils/services/nutritionPlanService.ts#L29) | Unresolved argument of date-fns#format |
+| 13 | `DATEFNS-008` | [server/utils/services/nutritionPlanService.ts:29](https://github.com/watt-mind/coach/blob/4d8d65c297cb326897b74553ee4766ead971b6a7/server/utils/services/nutritionPlanService.ts#L29) | A condition decides whether date-fns#format runs |
 | 14 | `DATEFNS-008` | [server/utils/services/nutritionPlanService.ts:39](https://github.com/watt-mind/coach/blob/4d8d65c297cb326897b74553ee4766ead971b6a7/server/utils/services/nutritionPlanService.ts#L39) | Unresolved argument of date-fns#format |
 | 15 | `DATEFNS-010` | [server/utils/date.ts:337](https://github.com/watt-mind/coach/blob/4d8d65c297cb326897b74553ee4766ead971b6a7/server/utils/date.ts#L337) | Unresolved argument of date-fns#addDays |
 | 16 | `DATEFNS-012` | [server/api/coaching/overview.get.ts:54](https://github.com/watt-mind/coach/blob/4d8d65c297cb326897b74553ee4766ead971b6a7/server/api/coaching/overview.get.ts#L54) | Cannot verify date-fns#eachDayOfInterval start, end |
@@ -120,25 +122,30 @@ The following table groups the open checks by the reason that Code Assist record
 | 21 | `PG-011` | [scripts/migrate-workout-stream-v2-cross.ts:83](https://github.com/watt-mind/coach/blob/4d8d65c297cb326897b74553ee4766ead971b6a7/scripts/migrate-workout-stream-v2-cross.ts#L83) | Cannot verify pg#default.Client sslnegotiation |
 | 22 | `PG-011` | [scripts/migrate-workout-stream-v2-cross.ts:84](https://github.com/watt-mind/coach/blob/4d8d65c297cb326897b74553ee4766ead971b6a7/scripts/migrate-workout-stream-v2-cross.ts#L84) | Cannot verify pg#default.Client sslnegotiation |
 | 23 | `PG-019` | [scripts/apply-sync.ts:30](https://github.com/watt-mind/coach/blob/4d8d65c297cb326897b74553ee4766ead971b6a7/scripts/apply-sync.ts#L30) | Unresolved argument of pg#default.Pool |
-| 24 | `PLAYWRIGHT-005` | [scripts/capture-doc-screenshots.mjs:139](https://github.com/watt-mind/coach/blob/4d8d65c297cb326897b74553ee4766ead971b6a7/scripts/capture-doc-screenshots.mjs#L139) | Cannot verify playwright#chromium.launch.newContext.newPage waitUntil |
-| 25 | `PLAYWRIGHT-005` | [scripts/capture-doc-screenshots.mjs:168](https://github.com/watt-mind/coach/blob/4d8d65c297cb326897b74553ee4766ead971b6a7/scripts/capture-doc-screenshots.mjs#L168) | Cannot verify playwright#chromium.launch.newContext.newPage waitUntil |
-| 26 | `PRISMA-004` | [cli/backfill/max-watts.ts:57](https://github.com/watt-mind/coach/blob/4d8d65c297cb326897b74553ee4766ead971b6a7/cli/backfill/max-watts.ts#L57) | Unresolved argument of @prisma/client#PrismaClient |
-| 27 | `PRISMA-005` | [scripts/comprehensive-schema-fix.ts:624](https://github.com/watt-mind/coach/blob/4d8d65c297cb326897b74553ee4766ead971b6a7/scripts/comprehensive-schema-fix.ts#L624) | Unresolved argument of @prisma/client#PrismaClient |
-| 28 | `PRISMA-009` | [cli/backfill/max-watts.ts:57](https://github.com/watt-mind/coach/blob/4d8d65c297cb326897b74553ee4766ead971b6a7/cli/backfill/max-watts.ts#L57) | Unresolved argument of @prisma/client#PrismaClient |
-| 29 | `PRISMA-009` | [cli/db/sql.ts:27](https://github.com/watt-mind/coach/blob/4d8d65c297cb326897b74553ee4766ead971b6a7/cli/db/sql.ts#L27) | Unresolved argument of @prisma/client#PrismaClient |
-| 30 | `PRISMA-010` | [scripts/comprehensive-schema-fix.ts:624](https://github.com/watt-mind/coach/blob/4d8d65c297cb326897b74553ee4766ead971b6a7/scripts/comprehensive-schema-fix.ts#L624) | Unresolved argument of @prisma/client#PrismaClient |
-| 31 | `PRISMA-011` | [cli/nutrition/replay-model.ts:72](https://github.com/watt-mind/coach/blob/4d8d65c297cb326897b74553ee4766ead971b6a7/cli/nutrition/replay-model.ts#L72) | Unresolved argument of @prisma/client#PrismaClient |
-| 32 | `PRISMA-012` | [cli/nutrition/replay-model.ts:72](https://github.com/watt-mind/coach/blob/4d8d65c297cb326897b74553ee4766ead971b6a7/cli/nutrition/replay-model.ts#L72) | Cannot verify @prisma/client#PrismaClient datasourceUrl, datasources |
-| 33 | `PRISMA-015` | [cli/nutrition/replay-model.ts:72](https://github.com/watt-mind/coach/blob/4d8d65c297cb326897b74553ee4766ead971b6a7/cli/nutrition/replay-model.ts#L72) | Cannot verify @prisma/client#PrismaClient errorFormat, adapter, accelerateUrl, log, transactionOptions, omit, comments, queryPlanCacheMaxSize, __internal |
-| 34 | `PRISMA-016` | [cli/nutrition/replay-model.ts:72](https://github.com/watt-mind/coach/blob/4d8d65c297cb326897b74553ee4766ead971b6a7/cli/nutrition/replay-model.ts#L72) | Cannot verify @prisma/client#PrismaClient comments |
-| 35 | `PRISMA-017` | [cli/nutrition/replay-model.ts:72](https://github.com/watt-mind/coach/blob/4d8d65c297cb326897b74553ee4766ead971b6a7/cli/nutrition/replay-model.ts#L72) | Cannot verify @prisma/client#PrismaClient queryPlanCacheMaxSize |
-| 36 | `PRISMA-018` | [cli/nutrition/replay-model.ts:72](https://github.com/watt-mind/coach/blob/4d8d65c297cb326897b74553ee4766ead971b6a7/cli/nutrition/replay-model.ts#L72) | Cannot verify @prisma/client#PrismaClient accelerateUrl |
-| 37 | `PRISMA-019` | [cli/nutrition/replay-model.ts:72](https://github.com/watt-mind/coach/blob/4d8d65c297cb326897b74553ee4766ead971b6a7/cli/nutrition/replay-model.ts#L72) | Cannot verify @prisma/client#PrismaClient omit |
-| 38 | `RESEND-004` | [server/utils/email.ts:16](https://github.com/watt-mind/coach/blob/4d8d65c297cb326897b74553ee4766ead971b6a7/server/utils/email.ts#L16) | Unresolved argument of resend#Resend |
-| 39 | `VUE-008` | [app/composables/useUserRuns.ts:266](https://github.com/watt-mind/coach/blob/4d8d65c297cb326897b74553ee4766ead971b6a7/app/composables/useUserRuns.ts#L266) | Unresolved argument of vue#watch |
-| 40 | `VUE-010` | [app/composables/usePlannedWorkoutNeighbors.ts:43](https://github.com/watt-mind/coach/blob/4d8d65c297cb326897b74553ee4766ead971b6a7/app/composables/usePlannedWorkoutNeighbors.ts#L43) | Unresolved argument of vue#readonly |
-| 41 | `VUE-010` | [app/composables/usePlannedWorkoutNeighbors.ts:44](https://github.com/watt-mind/coach/blob/4d8d65c297cb326897b74553ee4766ead971b6a7/app/composables/usePlannedWorkoutNeighbors.ts#L44) | Unresolved argument of vue#readonly |
-| 42 | `VUE-010` | [app/composables/usePlannedWorkoutNeighbors.ts:45](https://github.com/watt-mind/coach/blob/4d8d65c297cb326897b74553ee4766ead971b6a7/app/composables/usePlannedWorkoutNeighbors.ts#L45) | Unresolved argument of vue#readonly |
+| 24 | `PLAYWRIGHT-005` | [scripts/capture-doc-screenshots.mjs:139](https://github.com/watt-mind/coach/blob/4d8d65c297cb326897b74553ee4766ead971b6a7/scripts/capture-doc-screenshots.mjs#L139) | A condition decides whether playwright#chromium.launch.newContext.newPage runs |
+| 25 | `PLAYWRIGHT-005` | [scripts/capture-doc-screenshots.mjs:168](https://github.com/watt-mind/coach/blob/4d8d65c297cb326897b74553ee4766ead971b6a7/scripts/capture-doc-screenshots.mjs#L168) | A condition decides whether playwright#chromium.launch.newContext.newPage runs |
+| 26 | `PRISMA-004` | [cli/backfill/max-watts.ts:57](https://github.com/watt-mind/coach/blob/4d8d65c297cb326897b74553ee4766ead971b6a7/cli/backfill/max-watts.ts#L57) | A condition decides whether @prisma/client#PrismaClient runs |
+| 27 | `PRISMA-005` | [scripts/comprehensive-schema-fix.ts:624](https://github.com/watt-mind/coach/blob/4d8d65c297cb326897b74553ee4766ead971b6a7/scripts/comprehensive-schema-fix.ts#L624) | A condition decides whether @prisma/client#PrismaClient runs |
+| 28 | `PRISMA-009` | [cli/backfill/max-watts.ts:57](https://github.com/watt-mind/coach/blob/4d8d65c297cb326897b74553ee4766ead971b6a7/cli/backfill/max-watts.ts#L57) | A condition decides whether @prisma/client#PrismaClient runs |
+| 29 | `PRISMA-009` | [cli/backfill/power-summary-from-streams.ts:152](https://github.com/watt-mind/coach/blob/4d8d65c297cb326897b74553ee4766ead971b6a7/cli/backfill/power-summary-from-streams.ts#L152) | Unresolved argument of @prisma/client#PrismaClient |
+| 30 | `PRISMA-009` | [cli/backfill/power-summary-from-streams.ts:163](https://github.com/watt-mind/coach/blob/4d8d65c297cb326897b74553ee4766ead971b6a7/cli/backfill/power-summary-from-streams.ts#L163) | Unresolved argument of @prisma/client#PrismaClient |
+| 31 | `PRISMA-009` | [cli/backfill/power-summary-from-streams.ts:219](https://github.com/watt-mind/coach/blob/4d8d65c297cb326897b74553ee4766ead971b6a7/cli/backfill/power-summary-from-streams.ts#L219) | Unresolved argument of @prisma/client#PrismaClient |
+| 32 | `PRISMA-009` | [cli/db/sql.ts:27](https://github.com/watt-mind/coach/blob/4d8d65c297cb326897b74553ee4766ead971b6a7/cli/db/sql.ts#L27) | Unresolved argument of @prisma/client#PrismaClient |
+| 33 | `PRISMA-009` | [scripts/diagnose-migration.ts:17](https://github.com/watt-mind/coach/blob/4d8d65c297cb326897b74553ee4766ead971b6a7/scripts/diagnose-migration.ts#L17) | Unresolved argument of @prisma/client#PrismaClient |
+| 34 | `PRISMA-009` | [scripts/diagnose-migration.ts:39](https://github.com/watt-mind/coach/blob/4d8d65c297cb326897b74553ee4766ead971b6a7/scripts/diagnose-migration.ts#L39) | Unresolved argument of @prisma/client#PrismaClient |
+| 35 | `PRISMA-010` | [scripts/comprehensive-schema-fix.ts:624](https://github.com/watt-mind/coach/blob/4d8d65c297cb326897b74553ee4766ead971b6a7/scripts/comprehensive-schema-fix.ts#L624) | A condition decides whether @prisma/client#PrismaClient runs |
+| 36 | `PRISMA-011` | [cli/nutrition/replay-model.ts:72](https://github.com/watt-mind/coach/blob/4d8d65c297cb326897b74553ee4766ead971b6a7/cli/nutrition/replay-model.ts#L72) | A condition decides whether @prisma/client#PrismaClient runs |
+| 37 | `PRISMA-012` | [cli/nutrition/replay-model.ts:72](https://github.com/watt-mind/coach/blob/4d8d65c297cb326897b74553ee4766ead971b6a7/cli/nutrition/replay-model.ts#L72) | A condition decides whether @prisma/client#PrismaClient runs |
+| 38 | `PRISMA-015` | [cli/nutrition/replay-model.ts:72](https://github.com/watt-mind/coach/blob/4d8d65c297cb326897b74553ee4766ead971b6a7/cli/nutrition/replay-model.ts#L72) | A condition decides whether @prisma/client#PrismaClient runs |
+| 39 | `PRISMA-016` | [cli/nutrition/replay-model.ts:72](https://github.com/watt-mind/coach/blob/4d8d65c297cb326897b74553ee4766ead971b6a7/cli/nutrition/replay-model.ts#L72) | A condition decides whether @prisma/client#PrismaClient runs |
+| 40 | `PRISMA-017` | [cli/nutrition/replay-model.ts:72](https://github.com/watt-mind/coach/blob/4d8d65c297cb326897b74553ee4766ead971b6a7/cli/nutrition/replay-model.ts#L72) | A condition decides whether @prisma/client#PrismaClient runs |
+| 41 | `PRISMA-018` | [cli/nutrition/replay-model.ts:72](https://github.com/watt-mind/coach/blob/4d8d65c297cb326897b74553ee4766ead971b6a7/cli/nutrition/replay-model.ts#L72) | A condition decides whether @prisma/client#PrismaClient runs |
+| 42 | `PRISMA-019` | [cli/nutrition/replay-model.ts:72](https://github.com/watt-mind/coach/blob/4d8d65c297cb326897b74553ee4766ead971b6a7/cli/nutrition/replay-model.ts#L72) | A condition decides whether @prisma/client#PrismaClient runs |
+| 43 | `RESEND-004` | [server/utils/email.ts:16](https://github.com/watt-mind/coach/blob/4d8d65c297cb326897b74553ee4766ead971b6a7/server/utils/email.ts#L16) | Unresolved argument of resend#Resend |
+| 44 | `VUE-008` | [app/composables/useUserRuns.ts:266](https://github.com/watt-mind/coach/blob/4d8d65c297cb326897b74553ee4766ead971b6a7/app/composables/useUserRuns.ts#L266) | A condition decides whether vue#watch runs |
+| 45 | `VUE-010` | [app/composables/usePlannedWorkoutNeighbors.ts:43](https://github.com/watt-mind/coach/blob/4d8d65c297cb326897b74553ee4766ead971b6a7/app/composables/usePlannedWorkoutNeighbors.ts#L43) | Unresolved argument of vue#readonly |
+| 46 | `VUE-010` | [app/composables/usePlannedWorkoutNeighbors.ts:44](https://github.com/watt-mind/coach/blob/4d8d65c297cb326897b74553ee4766ead971b6a7/app/composables/usePlannedWorkoutNeighbors.ts#L44) | Unresolved argument of vue#readonly |
+| 47 | `VUE-010` | [app/composables/usePlannedWorkoutNeighbors.ts:45](https://github.com/watt-mind/coach/blob/4d8d65c297cb326897b74553ee4766ead971b6a7/app/composables/usePlannedWorkoutNeighbors.ts#L45) | Unresolved argument of vue#readonly |
 
 </details>
 
@@ -148,7 +155,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 | Library | Installed | Failed | Passed | Open | Not applicable |
 |---|---|---:|---:|---:|---:|
-| `@prisma/client` | 7.8.0 | 19 | 1,190 | 12 | 0 |
+| `@prisma/client` | 7.8.0 | 14 | 1,190 | 17 | 0 |
 | `vitest` | 4.1.10 | 0 | 0 | 0 | 1,103 |
 | `pg` | 8.22.0 | 0 | 361 | 6 | 21 |
 | `ai` | 7.0.37 | 0 | 106 | 3 | 0 |
@@ -166,7 +173,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `react` | 18.3.1 | 0 | 0 | 0 | 0 |
 | `react-dom` | 19.2.8 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 4.3.2 | 0 | 0 | 0 | 0 |
-| **Total** | | **19** | **1,740** | **42** | **1,199** |
+| **Total** | | **14** | **1,740** | **47** | **1,199** |
 
 <details>
 <summary>Results by rule (79 rules)</summary>
@@ -218,7 +225,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`PRISMA-004`](https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/src/runtime/getPrismaClient.ts#L762-L766) | 0 | 15 | 1 | 0 |
 | [`PRISMA-005`](https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/src/runtime/getPrismaClient.ts#L654-L658) | 0 | 14 | 1 | 0 |
 | [`PRISMA-006`](https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/package.json#L118-L120) | 0 | 1 | 0 | 0 |
-| [`PRISMA-009`](https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/src/runtime/getPrismaClient.ts#L762-L766) | 12 | 2 | 2 | 0 |
+| [`PRISMA-009`](https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/src/runtime/getPrismaClient.ts#L762-L766) | 7 | 2 | 7 | 0 |
 | [`PRISMA-010`](https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/src/runtime/getPrismaClient.ts#L654-L658) | 1 | 13 | 1 | 0 |
 | [`PRISMA-011`](https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/src/runtime/utils/validatePrismaClientOptions.ts#L239-L266) | 6 | 154 | 1 | 0 |
 | [`PRISMA-012`](https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/src/runtime/utils/validatePrismaClientOptions.ts#L268-L280) | 0 | 160 | 1 | 0 |
@@ -270,7 +277,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/watt-mind/coach.git

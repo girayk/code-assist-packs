@@ -6,8 +6,8 @@ The scan reported no problems. 123 of the 1,493 checks stayed open.
 |---|---|
 | Project | [infinite-industries/infinite](https://github.com/infinite-industries/infinite) |
 | Commit | [`5eeada6`](https://github.com/infinite-industries/infinite/tree/5eeada68b00c573b386de472e6fad5db0da0d821) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 263 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,8 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 80 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| A module or registration cannot be read | 24 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 79 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 25 | It is added in a way that the source does not show completely. |
 | An export or result cannot be read | 16 | Another function builds it. |
 | The call cannot be followed | 3 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
 | **Total** | **123** | |
@@ -163,7 +163,7 @@ The following table groups the open checks by the reason that Code Assist record
 | 118 | `NEST-PIPE-002` | [api-server/src/main.ts:23](https://github.com/infinite-industries/infinite/blob/5eeada68b00c573b386de472e6fad5db0da0d821/api-server/src/main.ts#L23) | Unresolved callable member transform |
 | 119 | `NEST-STATIC-002` | [api-server/src/uploads/uploads.module.ts:10](https://github.com/infinite-industries/infinite/blob/5eeada68b00c573b386de472e6fad5db0da0d821/api-server/src/uploads/uploads.module.ts#L10) | Unresolved argument of @nestjs/serve-static#ServeStaticModule.forRoot |
 | 120 | `SEQUELIZE-005` | [api-server/test/test-helpers/test-connection.ts:18](https://github.com/infinite-industries/infinite/blob/5eeada68b00c573b386de472e6fad5db0da0d821/api-server/test/test-helpers/test-connection.ts#L18) | Cannot verify sequelize#Sequelize operatorsAliases |
-| 121 | `SEQUELIZE-006` | [api-server/src/events/events.service.ts:131](https://github.com/infinite-industries/infinite/blob/5eeada68b00c573b386de472e6fad5db0da0d821/api-server/src/events/events.service.ts#L131) | Unresolved argument of sequelize#literal |
+| 121 | `SEQUELIZE-006` | [api-server/src/events/events.service.ts:131](https://github.com/infinite-industries/infinite/blob/5eeada68b00c573b386de472e6fad5db0da0d821/api-server/src/events/events.service.ts#L131) | A condition decides whether sequelize#literal runs |
 | 122 | `SEQUELIZE-009` | [api-server/test/test-helpers/test-connection.ts:18](https://github.com/infinite-industries/infinite/blob/5eeada68b00c573b386de472e6fad5db0da0d821/api-server/test/test-helpers/test-connection.ts#L18) | Cannot verify sequelize#Sequelize dialect |
 | 123 | `SEQUELIZE-010` | [api-server/test/test-helpers/test-connection.ts:18](https://github.com/infinite-industries/infinite/blob/5eeada68b00c573b386de472e6fad5db0da0d821/api-server/test/test-helpers/test-connection.ts#L18) | Cannot verify sequelize#Sequelize timezone |
 
@@ -282,7 +282,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/infinite-industries/infinite.git

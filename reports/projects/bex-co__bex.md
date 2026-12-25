@@ -1,26 +1,26 @@
 # bex-co/bex
 
-The scan reported no problems. 632 of the 59,300 checks stayed open.
+The scan reported no problems. 632 of the 59,047 checks stayed open.
 
 | | |
 |---|---|
 | Project | [bex-co/bex](https://github.com/bex-co/bex), "bex for the Pi coding agent, for installs from https://github.com/bex-co/bex: it loads plugins/pi/bex. Install it from https://github.com/bex-co/bex-pi-plugin, which holds only the package." |
 | Commit | [`f577a47`](https://github.com/bex-co/bex/tree/f577a479d3120a5e3811df260f7970ae57d8b5e9) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 4,545 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 59,300 checks. A check is one rule applied to one place in the code.
+Code Assist made 59,047 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
-| Passed | 49,071 | The code follows the rule |
+| Passed | 49,068 | The code follows the rule |
 | Open | 632 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 9,597 | The rule does not concern this place or the installed version |
-| **Total** | **59,300** | |
+| Not applicable | 9,347 | The rule does not concern this place or the installed version |
+| **Total** | **59,047** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 632 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 592 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 40 | It is added in a way that the source does not show completely. |
 | **Total** | **632** | |
 
 To see all 632 open checks, filter [bex-co__bex.csv.gz](bex-co__bex.csv.gz) by the outcome `Open`.
@@ -48,9 +49,9 @@ The following table lists the libraries in this project that have a rule pack.
 | `vitest` | 4.1.10, 4.1.12 | 0 | 0 | 0 | 4,271 |
 | `@tanstack/react-router` | 1.170.42 | 0 | 2,740 | 576 | 0 |
 | `react` | 19.2.3, 19.3.1 | 0 | 2,342 | 20 | 0 |
-| `i18next` | 26.4.6 | 0 | 0 | 0 | 267 |
-| `graphql` | 16.14.2, 17.0.2 | 0 | 33 | 0 | 28 |
+| `graphql` | 16.14.2, 17.0.2 | 0 | 30 | 0 | 31 |
 | `react-i18next` | 17.0.17 | 0 | 0 | 0 | 25 |
+| `i18next` | 26.4.6 | 0 | 0 | 0 | 14 |
 | `react-dom` | 19.2.3, 19.3.1 | 0 | 12 | 2 | 0 |
 | `date-fns` | 4.4.0 | 0 | 5 | 2 | 0 |
 | `react-hook-form` | 7.90.0 | 0 | 5 | 2 | 0 |
@@ -59,10 +60,10 @@ The following table lists the libraries in this project that have a rule pack.
 | `vite` | 7.3.8 | 0 | 0 | 0 | 2 |
 | `ai` | 6.0.237, 6.0.241 | 0 | 0 | 0 | 1 |
 | `tailwindcss` | 4.3.3 | 0 | 0 | 0 | 0 |
-| **Total** | | **0** | **49,071** | **632** | **9,597** |
+| **Total** | | **0** | **49,068** | **632** | **9,347** |
 
 <details>
-<summary>Results by rule (109 rules)</summary>
+<summary>Results by rule (108 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
@@ -72,14 +73,13 @@ The following table lists the libraries in this project that have a rule pack.
 | [`GRAPHQL-001`](https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/package.json#L28-L30) | 0 | 0 | 0 | 1 |
 | [`GRAPHQL-014`](https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/src/error/GraphQLError.ts#L161-L175) | 0 | 11 | 0 | 0 |
 | [`GRAPHQL-015`](https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/src/error/GraphQLError.ts#L49-L56) | 0 | 11 | 0 | 0 |
-| [`GRAPHQL-016`](https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/src/language/parser.ts#L103-L107) | 0 | 3 | 0 | 9 |
+| [`GRAPHQL-016`](https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/src/language/parser.ts#L103-L107) | 0 | 0 | 0 | 12 |
 | [`GRAPHQL-017`](https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/src/language/parser.ts#L1861-L1867) | 0 | 3 | 0 | 9 |
 | [`GRAPHQL-018`](https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/src/language/parser.ts#L142-L156) | 0 | 3 | 0 | 9 |
 | [`GRAPHQL-019`](https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/src/validation/validate.ts#L36-L45) | 0 | 1 | 0 | 0 |
 | [`GRAPHQL-020`](https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/src/validation/validate.ts#L171-L173) | 0 | 1 | 0 | 0 |
 | [`I18NEXT-001`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L369-L371) | 0 | 0 | 0 | 1 |
 | [`I18NEXT-003`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/ResourceStore.js#L105-L113) | 0 | 0 | 0 | 11 |
-| [`I18NEXT-008`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L520-L534) | 0 | 0 | 0 | 253 |
 | [`I18NEXT-015`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L810-L814) | 0 | 0 | 0 | 1 |
 | [`I18NEXT-016`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/EventEmitter.js#L17-L24) | 0 | 0 | 0 | 1 |
 | [`REACT-001`](https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react/src/jsx/ReactJSXElement.js#L610-L624) | 0 | 13 | 1 | 0 |
@@ -194,7 +194,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/bex-co/bex.git

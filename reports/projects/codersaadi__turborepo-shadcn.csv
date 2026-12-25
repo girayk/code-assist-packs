@@ -5,16 +5,16 @@ library,rule,outcome,file,line,reason
 @aws-sdk/client-s3,AWS-S3-005,Open,packages/@plugins/aws-s3/index.ts,85,Cannot verify @aws-sdk/client-s3#GetObjectCommand Key
 @aws-sdk/client-s3,AWS-S3-007,Passed,packages/@plugins/aws-s3/index.ts,17,
 @aws-sdk/client-s3,AWS-S3-008,Not applicable,packages/@plugins/aws-s3/index.ts,17,
-date-fns,DATEFNS-008,Open,packages/ui/components/date-range-picker.tsx,103,Unresolved argument of date-fns#format
-date-fns,DATEFNS-008,Open,packages/ui/components/date-range-picker.tsx,109,Unresolved argument of date-fns#format
-date-fns,DATEFNS-008,Open,packages/ui/components/date-range-picker.tsx,135,Unresolved argument of date-fns#format
-date-fns,DATEFNS-008,Open,packages/ui/components/date-range-picker.tsx,136,Unresolved argument of date-fns#format
-date-fns,DATEFNS-008,Open,packages/ui/components/date-range-picker.tsx,139,Unresolved argument of date-fns#format
-date-fns,DATEFNS-010,Open,packages/ui/components/date-range-picker.tsx,89,Unresolved argument of date-fns#addDays
-date-fns,DATEFNS-010,Open,packages/ui/components/table/lib/filter-columns.ts,218,Unresolved argument of date-fns#addDays
-date-fns,DATEFNS-010,Open,packages/ui/components/table/lib/filter-columns.ts,223,Unresolved argument of date-fns#addDays
+date-fns,DATEFNS-008,Open,packages/ui/components/date-range-picker.tsx,103,A condition decides whether date-fns#format runs
+date-fns,DATEFNS-008,Open,packages/ui/components/date-range-picker.tsx,109,A condition decides whether date-fns#format runs
+date-fns,DATEFNS-008,Open,packages/ui/components/date-range-picker.tsx,135,A condition decides whether date-fns#format runs
+date-fns,DATEFNS-008,Open,packages/ui/components/date-range-picker.tsx,136,A condition decides whether date-fns#format runs
+date-fns,DATEFNS-008,Open,packages/ui/components/date-range-picker.tsx,139,A condition decides whether date-fns#format runs
+date-fns,DATEFNS-010,Open,packages/ui/components/date-range-picker.tsx,89,A condition decides whether date-fns#addDays runs
+date-fns,DATEFNS-010,Open,packages/ui/components/table/lib/filter-columns.ts,218,A condition decides whether date-fns#addDays runs
+date-fns,DATEFNS-010,Open,packages/ui/components/table/lib/filter-columns.ts,223,A condition decides whether date-fns#addDays runs
 date-fns,DATEFNS-010,Passed,packages/ui/components/table/lib/filter-columns.ts,225,
-date-fns,DATEFNS-010,Open,packages/ui/components/table/lib/filter-columns.ts,229,Unresolved argument of date-fns#addDays
+date-fns,DATEFNS-010,Open,packages/ui/components/table/lib/filter-columns.ts,229,A condition decides whether date-fns#addDays runs
 date-fns,DATEFNS-010,Passed,packages/ui/components/table/lib/filter-columns.ts,231,
 drizzle-orm,DRIZZLE-001,Not applicable,packages/db/schema.ts,31,
 drizzle-orm,DRIZZLE-001,Not applicable,packages/db/schema.ts,54,
@@ -1169,7 +1169,7 @@ next,NEXT-IMAGE-001,Not applicable,apps/web/src/components/ThemeSwitch.tsx,9,
 next,NEXT-IMAGE-001,Open,apps/web/src/components/WebFavicon/index.tsx,15,"Cannot verify next/image#default width, height"
 next,NEXT-IMAGE-001,Open,apps/web/src/components/auth-image.tsx,14,"Cannot verify next/image#default width, height"
 next,NEXT-IMAGE-001,Not applicable,packages/ui/components/Branding/ProductLogo/Custom.tsx,44,
-next,NEXT-INSTRUMENT-001,Open,apps/api/instrumentation.ts,3,Unresolved optional hook register
+next,NEXT-INSTRUMENT-001,Open,apps/api/instrumentation.ts,3,Unresolved configuration field output
 next,NEXT-INSTRUMENT-001,Not applicable,packages/next-config/instrumentation.ts,1,
 next,NEXT-ISR-001,Not applicable,apps/api/app/cron/keep-alive/route.ts,3,
 next,NEXT-ISR-001,Not applicable,apps/api/app/health/route.ts,3,

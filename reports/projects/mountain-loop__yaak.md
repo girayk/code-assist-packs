@@ -6,8 +6,8 @@ The scan reported no problems. 56 of the 1,219 checks stayed open.
 |---|---|
 | Project | [mountain-loop/yaak](https://github.com/mountain-loop/yaak) |
 | Commit | [`4be7e84`](https://github.com/mountain-loop/yaak/tree/4be7e84886d7b550ffaf8a1dd061acd5932ae2d2) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 1,074 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 56 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 50 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 6 | It is added in a way that the source does not show completely. |
 | **Total** | **56** | |
 
 <details>
@@ -41,12 +42,12 @@ The following table groups the open checks by the reason that Code Assist record
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
 | 1 | `DATEFNS-008` | [apps/yaak-client/components/LicenseBadge.tsx:59](https://github.com/mountain-loop/yaak/blob/4be7e84886d7b550ffaf8a1dd061acd5932ae2d2/apps/yaak-client/components/LicenseBadge.tsx#L59) | Unresolved argument of date-fns/format#format |
-| 2 | `DATEFNS-008` | [apps/yaak-client/components/RecentGrpcConnectionsDropdown.tsx:48](https://github.com/mountain-loop/yaak/blob/4be7e84886d7b550ffaf8a1dd061acd5932ae2d2/apps/yaak-client/components/RecentGrpcConnectionsDropdown.tsx#L48) | Unresolved argument of date-fns#format |
-| 3 | `DATEFNS-008` | [apps/yaak-client/components/RecentHttpResponsesDropdown.tsx:69](https://github.com/mountain-loop/yaak/blob/4be7e84886d7b550ffaf8a1dd061acd5932ae2d2/apps/yaak-client/components/RecentHttpResponsesDropdown.tsx#L69) | Unresolved argument of date-fns#format |
-| 4 | `DATEFNS-008` | [apps/yaak-client/components/RecentWebsocketConnectionsDropdown.tsx:47](https://github.com/mountain-loop/yaak/blob/4be7e84886d7b550ffaf8a1dd061acd5932ae2d2/apps/yaak-client/components/RecentWebsocketConnectionsDropdown.tsx#L47) | Unresolved argument of date-fns#format |
-| 5 | `DATEFNS-008` | [packages/ui/src/components/events/EventViewer.tsx:277](https://github.com/mountain-loop/yaak/blob/4be7e84886d7b550ffaf8a1dd061acd5932ae2d2/packages/ui/src/components/events/EventViewer.tsx#L277) | Unresolved argument of date-fns#format |
-| 6 | `DATEFNS-008` | [packages/ui/src/components/events/EventViewerRow.tsx:49](https://github.com/mountain-loop/yaak/blob/4be7e84886d7b550ffaf8a1dd061acd5932ae2d2/packages/ui/src/components/events/EventViewerRow.tsx#L49) | Unresolved argument of date-fns#format |
-| 7 | `DATEFNS-008` | [packages/ui/src/components/events/streamEvents.ts:83](https://github.com/mountain-loop/yaak/blob/4be7e84886d7b550ffaf8a1dd061acd5932ae2d2/packages/ui/src/components/events/streamEvents.ts#L83) | Unresolved argument of date-fns#format |
+| 2 | `DATEFNS-008` | [apps/yaak-client/components/RecentGrpcConnectionsDropdown.tsx:48](https://github.com/mountain-loop/yaak/blob/4be7e84886d7b550ffaf8a1dd061acd5932ae2d2/apps/yaak-client/components/RecentGrpcConnectionsDropdown.tsx#L48) | A condition decides whether date-fns#format runs |
+| 3 | `DATEFNS-008` | [apps/yaak-client/components/RecentHttpResponsesDropdown.tsx:69](https://github.com/mountain-loop/yaak/blob/4be7e84886d7b550ffaf8a1dd061acd5932ae2d2/apps/yaak-client/components/RecentHttpResponsesDropdown.tsx#L69) | A condition decides whether date-fns#format runs |
+| 4 | `DATEFNS-008` | [apps/yaak-client/components/RecentWebsocketConnectionsDropdown.tsx:47](https://github.com/mountain-loop/yaak/blob/4be7e84886d7b550ffaf8a1dd061acd5932ae2d2/apps/yaak-client/components/RecentWebsocketConnectionsDropdown.tsx#L47) | A condition decides whether date-fns#format runs |
+| 5 | `DATEFNS-008` | [packages/ui/src/components/events/EventViewer.tsx:277](https://github.com/mountain-loop/yaak/blob/4be7e84886d7b550ffaf8a1dd061acd5932ae2d2/packages/ui/src/components/events/EventViewer.tsx#L277) | A condition decides whether date-fns#format runs |
+| 6 | `DATEFNS-008` | [packages/ui/src/components/events/EventViewerRow.tsx:49](https://github.com/mountain-loop/yaak/blob/4be7e84886d7b550ffaf8a1dd061acd5932ae2d2/packages/ui/src/components/events/EventViewerRow.tsx#L49) | A condition decides whether date-fns#format runs |
+| 7 | `DATEFNS-008` | [packages/ui/src/components/events/streamEvents.ts:83](https://github.com/mountain-loop/yaak/blob/4be7e84886d7b550ffaf8a1dd061acd5932ae2d2/packages/ui/src/components/events/streamEvents.ts#L83) | A condition decides whether date-fns#format runs |
 | 8 | `DATEFNS-008` | [packages/ui/src/components/http/ResponseHeaders.tsx:54](https://github.com/mountain-loop/yaak/blob/4be7e84886d7b550ffaf8a1dd061acd5932ae2d2/packages/ui/src/components/http/ResponseHeaders.tsx#L54) | Unresolved argument of date-fns#format |
 | 9 | `DATEFNS-008` | [packages/ui/src/components/settings/SettingsLicense.tsx:177](https://github.com/mountain-loop/yaak/blob/4be7e84886d7b550ffaf8a1dd061acd5932ae2d2/packages/ui/src/components/settings/SettingsLicense.tsx#L177) | Unresolved argument of date-fns/format#format |
 | 10 | `DATEFNS-008` | [plugins/template-function-timestamp/src/index.ts:186](https://github.com/mountain-loop/yaak/blob/4be7e84886d7b550ffaf8a1dd061acd5932ae2d2/plugins/template-function-timestamp/src/index.ts#L186) | Unresolved argument of date-fns#format |
@@ -200,7 +201,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/mountain-loop/yaak.git

@@ -1,13 +1,13 @@
 # Hackdex-App/hackdex-website
 
-The scan reported 23 warnings. Nobody has reviewed the warnings yet.
+The scan reported no problems. 72 of the 1,728 checks stayed open.
 
 | | |
 |---|---|
 | Project | [Hackdex-App/hackdex-website](https://github.com/Hackdex-App/hackdex-website) |
 | Commit | [`22364b1`](https://github.com/Hackdex-App/hackdex-website/tree/22364b1ea0309338ea57568220730c5db862aabc) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 229 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -16,59 +16,15 @@ Code Assist made 1,728 checks. A check is one rule applied to one place in the c
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 23 | Code Assist found that the code breaks the rule |
+| Failed | 0 | Code Assist found that the code breaks the rule |
 | Passed | 666 | The code follows the rule |
-| Open | 74 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 965 | The rule does not concern this place or the installed version |
+| Open | 72 | The source does not show enough to decide, so nothing is reported |
+| Not applicable | 990 | The rule does not concern this place or the installed version |
 | **Total** | **1,728** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
 Every check is listed in [Hackdex-App__hackdex-website.csv](Hackdex-App__hackdex-website.csv). Some rows look the same, because a rule can make several checks on one line, for example one per argument.
-
-## Findings
-
-### 1. Warning: `NEXT-REVALIDATE-001`, 23 places
-
-| | |
-|---|---|
-| Rule | `NEXT-REVALIDATE-001` ([source](https://github.com/vercel/next.js/blob/v16.5.2/packages/next/src/server/web/spec-extension/revalidate.ts#L41-L45)) |
-| Severity | Warning |
-| Library | `next` 15.5.28 |
-| Review | Not reviewed |
-
-**Problem.** revalidateTag requires a cacheLife profile as its second argument in Next.js 16; the single-argument form is deprecated and produces a TypeScript error.
-
-**Fix.** Pass a profile, for example revalidateTag('posts', 'max'), or call updateTag(tag) inside a Server Action when the write must be visible immediately.
-
-<details>
-<summary>All 23 places</summary>
-
-- [src/app/api/refresh/\[slug\]/route.ts:18](https://github.com/Hackdex-App/hackdex-website/blob/22364b1ea0309338ea57568220730c5db862aabc/src/app/api/refresh/%5Bslug%5D/route.ts#L18)
-- [src/app/api/refresh/\[slug\]/route.ts:19](https://github.com/Hackdex-App/hackdex-website/blob/22364b1ea0309338ea57568220730c5db862aabc/src/app/api/refresh/%5Bslug%5D/route.ts#L19)
-- [src/app/api/refresh/route.ts:24](https://github.com/Hackdex-App/hackdex-website/blob/22364b1ea0309338ea57568220730c5db862aabc/src/app/api/refresh/route.ts#L24)
-- [src/app/api/tags/refresh/route.ts:18](https://github.com/Hackdex-App/hackdex-website/blob/22364b1ea0309338ea57568220730c5db862aabc/src/app/api/tags/refresh/route.ts#L18)
-- [src/app/discover/revalidate.ts:4](https://github.com/Hackdex-App/hackdex-website/blob/22364b1ea0309338ea57568220730c5db862aabc/src/app/discover/revalidate.ts#L4)
-- [src/app/hack/\[slug\]/actions.ts:430](https://github.com/Hackdex-App/hackdex-website/blob/22364b1ea0309338ea57568220730c5db862aabc/src/app/hack/%5Bslug%5D/actions.ts#L430)
-- [src/app/hack/\[slug\]/actions.ts:530](https://github.com/Hackdex-App/hackdex-website/blob/22364b1ea0309338ea57568220730c5db862aabc/src/app/hack/%5Bslug%5D/actions.ts#L530)
-- [src/app/hack/\[slug\]/actions.ts:577](https://github.com/Hackdex-App/hackdex-website/blob/22364b1ea0309338ea57568220730c5db862aabc/src/app/hack/%5Bslug%5D/actions.ts#L577)
-- [src/app/hack/\[slug\]/actions.ts:646](https://github.com/Hackdex-App/hackdex-website/blob/22364b1ea0309338ea57568220730c5db862aabc/src/app/hack/%5Bslug%5D/actions.ts#L646)
-- [src/app/hack/\[slug\]/actions.ts:725](https://github.com/Hackdex-App/hackdex-website/blob/22364b1ea0309338ea57568220730c5db862aabc/src/app/hack/%5Bslug%5D/actions.ts#L725)
-- [src/app/hack/\[slug\]/actions.ts:827](https://github.com/Hackdex-App/hackdex-website/blob/22364b1ea0309338ea57568220730c5db862aabc/src/app/hack/%5Bslug%5D/actions.ts#L827)
-- [src/app/hack/\[slug\]/actions.ts:902](https://github.com/Hackdex-App/hackdex-website/blob/22364b1ea0309338ea57568220730c5db862aabc/src/app/hack/%5Bslug%5D/actions.ts#L902)
-- [src/app/hack/actions.ts:183](https://github.com/Hackdex-App/hackdex-website/blob/22364b1ea0309338ea57568220730c5db862aabc/src/app/hack/actions.ts#L183)
-- [src/app/hack/actions.ts:275](https://github.com/Hackdex-App/hackdex-website/blob/22364b1ea0309338ea57568220730c5db862aabc/src/app/hack/actions.ts#L275)
-- [src/app/hack/actions.ts:417](https://github.com/Hackdex-App/hackdex-website/blob/22364b1ea0309338ea57568220730c5db862aabc/src/app/hack/actions.ts#L417)
-- [src/app/hack/actions.ts:418](https://github.com/Hackdex-App/hackdex-website/blob/22364b1ea0309338ea57568220730c5db862aabc/src/app/hack/actions.ts#L418)
-- [src/app/hack/actions.ts:517](https://github.com/Hackdex-App/hackdex-website/blob/22364b1ea0309338ea57568220730c5db862aabc/src/app/hack/actions.ts#L517)
-- [src/app/hack/actions.ts:527](https://github.com/Hackdex-App/hackdex-website/blob/22364b1ea0309338ea57568220730c5db862aabc/src/app/hack/actions.ts#L527)
-- [src/app/hack/actions.ts:637](https://github.com/Hackdex-App/hackdex-website/blob/22364b1ea0309338ea57568220730c5db862aabc/src/app/hack/actions.ts#L637)
-- [src/app/hack/actions.ts:638](https://github.com/Hackdex-App/hackdex-website/blob/22364b1ea0309338ea57568220730c5db862aabc/src/app/hack/actions.ts#L638)
-- [src/app/submit/actions.ts:187](https://github.com/Hackdex-App/hackdex-website/blob/22364b1ea0309338ea57568220730c5db862aabc/src/app/submit/actions.ts#L187)
-- [src/app/submit/actions.ts:321](https://github.com/Hackdex-App/hackdex-website/blob/22364b1ea0309338ea57568220730c5db862aabc/src/app/submit/actions.ts#L321)
-- [src/app/submit/actions.ts:394](https://github.com/Hackdex-App/hackdex-website/blob/22364b1ea0309338ea57568220730c5db862aabc/src/app/submit/actions.ts#L394)
-
-</details>
 
 ## Open checks
 
@@ -77,12 +33,13 @@ The following table groups the open checks by the reason that Code Assist record
 | Cause | Checks | Explanation |
 |---|---:|---|
 | The rendered output cannot be read | 33 | It comes from other components or from a condition. |
-| A value cannot be read with certainty | 27 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 21 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | An export or result cannot be read | 14 | Another function builds it. |
-| **Total** | **74** | |
+| A module or registration cannot be read | 4 | It is added in a way that the source does not show completely. |
+| **Total** | **72** | |
 
 <details>
-<summary>All 74 open checks</summary>
+<summary>All 72 open checks</summary>
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
@@ -128,38 +85,36 @@ The following table groups the open checks by the reason that Code Assist record
 | 40 | `NEXT-LINK-001` | [src/components/Submit/SubmitAuthOverlay.tsx:62](https://github.com/Hackdex-App/hackdex-website/blob/22364b1ea0309338ea57568220730c5db862aabc/src/components/Submit/SubmitAuthOverlay.tsx#L62) | Cannot verify next/link#default href, as |
 | 41 | `NEXT-LINK-001` | [src/components/Submit/SubmitAuthOverlay.tsx:70](https://github.com/Hackdex-App/hackdex-website/blob/22364b1ea0309338ea57568220730c5db862aabc/src/components/Submit/SubmitAuthOverlay.tsx#L70) | Cannot verify next/link#default href, as |
 | 42 | `NEXT-RENDER-001` | [src/app/hack/\[slug\]/page.tsx:13](https://github.com/Hackdex-App/hackdex-website/blob/22364b1ea0309338ea57568220730c5db862aabc/src/app/hack/%5Bslug%5D/page.tsx#L13) | Unresolved return for generateStaticParams |
-| 43 | `NEXT-REVALIDATE-001` | [src/app/hack/actions.ts:396](https://github.com/Hackdex-App/hackdex-website/blob/22364b1ea0309338ea57568220730c5db862aabc/src/app/hack/actions.ts#L396) | Unresolved argument of next/cache#revalidateTag |
-| 44 | `NEXT-REVALIDATE-001` | [src/app/hack/actions.ts:644](https://github.com/Hackdex-App/hackdex-website/blob/22364b1ea0309338ea57568220730c5db862aabc/src/app/hack/actions.ts#L644) | Unresolved argument of next/cache#revalidateTag |
-| 45 | `NEXT-RSC-001` | [src/app/account/page.tsx:1](https://github.com/Hackdex-App/hackdex-website/blob/22364b1ea0309338ea57568220730c5db862aabc/src/app/account/page.tsx#L1) | Unresolved nested view calls |
-| 46 | `NEXT-RSC-001` | [src/app/dashboard/page.tsx:1](https://github.com/Hackdex-App/hackdex-website/blob/22364b1ea0309338ea57568220730c5db862aabc/src/app/dashboard/page.tsx#L1) | Unresolved nested view calls |
-| 47 | `NEXT-RSC-001` | [src/app/hack/\[slug\]/approve/page.tsx:1](https://github.com/Hackdex-App/hackdex-website/blob/22364b1ea0309338ea57568220730c5db862aabc/src/app/hack/%5Bslug%5D/approve/page.tsx#L1) | Unresolved nested view calls |
-| 48 | `NEXT-RSC-001` | [src/app/hack/\[slug\]/changelog/page.tsx:1](https://github.com/Hackdex-App/hackdex-website/blob/22364b1ea0309338ea57568220730c5db862aabc/src/app/hack/%5Bslug%5D/changelog/page.tsx#L1) | Unresolved nested view calls |
-| 49 | `NEXT-RSC-001` | [src/app/hack/\[slug\]/edit/layout.tsx:1](https://github.com/Hackdex-App/hackdex-website/blob/22364b1ea0309338ea57568220730c5db862aabc/src/app/hack/%5Bslug%5D/edit/layout.tsx#L1) | Unresolved nested view calls |
-| 50 | `NEXT-RSC-001` | [src/app/hack/\[slug\]/edit/page.tsx:1](https://github.com/Hackdex-App/hackdex-website/blob/22364b1ea0309338ea57568220730c5db862aabc/src/app/hack/%5Bslug%5D/edit/page.tsx#L1) | Unresolved nested view calls |
-| 51 | `NEXT-RSC-001` | [src/app/hack/\[slug\]/edit/patch/page.tsx:1](https://github.com/Hackdex-App/hackdex-website/blob/22364b1ea0309338ea57568220730c5db862aabc/src/app/hack/%5Bslug%5D/edit/patch/page.tsx#L1) | Unresolved nested view calls |
-| 52 | `NEXT-RSC-001` | [src/app/hack/\[slug\]/page.tsx:1](https://github.com/Hackdex-App/hackdex-website/blob/22364b1ea0309338ea57568220730c5db862aabc/src/app/hack/%5Bslug%5D/page.tsx#L1) | Unresolved nested view calls |
-| 53 | `NEXT-RSC-001` | [src/app/hack/\[slug\]/session/page.tsx:1](https://github.com/Hackdex-App/hackdex-website/blob/22364b1ea0309338ea57568220730c5db862aabc/src/app/hack/%5Bslug%5D/session/page.tsx#L1) | Unresolved nested view calls |
-| 54 | `NEXT-RSC-001` | [src/app/hack/\[slug\]/stats/page.tsx:1](https://github.com/Hackdex-App/hackdex-website/blob/22364b1ea0309338ea57568220730c5db862aabc/src/app/hack/%5Bslug%5D/stats/page.tsx#L1) | Unresolved nested view calls |
-| 55 | `NEXT-RSC-001` | [src/app/hack/\[slug\]/versions/layout.tsx:1](https://github.com/Hackdex-App/hackdex-website/blob/22364b1ea0309338ea57568220730c5db862aabc/src/app/hack/%5Bslug%5D/versions/layout.tsx#L1) | Unresolved nested view calls |
-| 56 | `NEXT-RSC-001` | [src/app/hack/\[slug\]/versions/page.tsx:1](https://github.com/Hackdex-App/hackdex-website/blob/22364b1ea0309338ea57568220730c5db862aabc/src/app/hack/%5Bslug%5D/versions/page.tsx#L1) | Unresolved nested view calls |
-| 57 | `NEXT-RSC-001` | [src/app/login/forgot/page.tsx:1](https://github.com/Hackdex-App/hackdex-website/blob/22364b1ea0309338ea57568220730c5db862aabc/src/app/login/forgot/page.tsx#L1) | Unresolved nested view calls |
-| 58 | `NEXT-RSC-001` | [src/app/login/page.tsx:1](https://github.com/Hackdex-App/hackdex-website/blob/22364b1ea0309338ea57568220730c5db862aabc/src/app/login/page.tsx#L1) | Unresolved nested view calls |
-| 59 | `NEXT-RSC-001` | [src/app/page.tsx:1](https://github.com/Hackdex-App/hackdex-website/blob/22364b1ea0309338ea57568220730c5db862aabc/src/app/page.tsx#L1) | Unresolved nested view calls |
-| 60 | `NEXT-RSC-001` | [src/app/submit/page.tsx:1](https://github.com/Hackdex-App/hackdex-website/blob/22364b1ea0309338ea57568220730c5db862aabc/src/app/submit/page.tsx#L1) | Unresolved nested view calls |
-| 61 | `NEXT-SCRIPT-001` | [src/app/dashboard/page.tsx:1](https://github.com/Hackdex-App/hackdex-website/blob/22364b1ea0309338ea57568220730c5db862aabc/src/app/dashboard/page.tsx#L1) | Unsupported view flow |
-| 62 | `REACT-DOM-003` | [src/components/Hack/PatchModule.tsx:408](https://github.com/Hackdex-App/hackdex-website/blob/22364b1ea0309338ea57568220730c5db862aabc/src/components/Hack/PatchModule.tsx#L408) | Unresolved argument of react-dom#createPortal |
-| 63 | `REACT-DOM-003` | [src/components/Hack/PatchModule.tsx:438](https://github.com/Hackdex-App/hackdex-website/blob/22364b1ea0309338ea57568220730c5db862aabc/src/components/Hack/PatchModule.tsx#L438) | Unresolved argument of react-dom#createPortal |
-| 64 | `REACT-DOM-003` | [src/components/MobileMenu.tsx:109](https://github.com/Hackdex-App/hackdex-website/blob/22364b1ea0309338ea57568220730c5db862aabc/src/components/MobileMenu.tsx#L109) | Unresolved argument of react-dom#createPortal |
-| 65 | `RESEND-004` | [scripts/send-announcement.mts:247](https://github.com/Hackdex-App/hackdex-website/blob/22364b1ea0309338ea57568220730c5db862aabc/scripts/send-announcement.mts#L247) | Unresolved argument of resend#Resend |
-| 66 | `RESEND-004` | [src/app/api/resend/inbound/route.ts:81](https://github.com/Hackdex-App/hackdex-website/blob/22364b1ea0309338ea57568220730c5db862aabc/src/app/api/resend/inbound/route.ts#L81) | Unresolved argument of resend#Resend |
-| 67 | `RESEND-004` | [src/utils/email.ts:15](https://github.com/Hackdex-App/hackdex-website/blob/22364b1ea0309338ea57568220730c5db862aabc/src/utils/email.ts#L15) | Unresolved argument of resend#Resend |
-| 68 | `RESEND-004` | [src/utils/hack-review.ts:144](https://github.com/Hackdex-App/hackdex-website/blob/22364b1ea0309338ea57568220730c5db862aabc/src/utils/hack-review.ts#L144) | Unresolved argument of resend#Resend |
-| 69 | `RESEND-005` | [scripts/send-announcement.mts:250](https://github.com/Hackdex-App/hackdex-website/blob/22364b1ea0309338ea57568220730c5db862aabc/scripts/send-announcement.mts#L250) | Cannot verify resend#Resend idempotencyKey |
-| 70 | `RESEND-006` | [src/app/api/resend/inbound/route.ts:84](https://github.com/Hackdex-App/hackdex-website/blob/22364b1ea0309338ea57568220730c5db862aabc/src/app/api/resend/inbound/route.ts#L84) | Cannot verify resend#Resend payload, webhookSecret, headers, headers.id, headers.timestamp, headers.signature |
-| 71 | `SUPABASE-002` | [scripts/send-announcement.mts:229](https://github.com/Hackdex-App/hackdex-website/blob/22364b1ea0309338ea57568220730c5db862aabc/scripts/send-announcement.mts#L229) | Unresolved argument of @supabase/supabase-js#createClient |
-| 72 | `SUPABASE-002` | [src/utils/supabase/server.ts:36](https://github.com/Hackdex-App/hackdex-website/blob/22364b1ea0309338ea57568220730c5db862aabc/src/utils/supabase/server.ts#L36) | Unresolved argument of @supabase/supabase-js#createClient |
-| 73 | `SUPABASE-003` | [scripts/send-announcement.mts:229](https://github.com/Hackdex-App/hackdex-website/blob/22364b1ea0309338ea57568220730c5db862aabc/scripts/send-announcement.mts#L229) | Unresolved argument of @supabase/supabase-js#createClient |
-| 74 | `SUPABASE-003` | [src/utils/supabase/server.ts:36](https://github.com/Hackdex-App/hackdex-website/blob/22364b1ea0309338ea57568220730c5db862aabc/src/utils/supabase/server.ts#L36) | Unresolved argument of @supabase/supabase-js#createClient |
+| 43 | `NEXT-RSC-001` | [src/app/account/page.tsx:1](https://github.com/Hackdex-App/hackdex-website/blob/22364b1ea0309338ea57568220730c5db862aabc/src/app/account/page.tsx#L1) | Unresolved nested view calls |
+| 44 | `NEXT-RSC-001` | [src/app/dashboard/page.tsx:1](https://github.com/Hackdex-App/hackdex-website/blob/22364b1ea0309338ea57568220730c5db862aabc/src/app/dashboard/page.tsx#L1) | Unresolved nested view calls |
+| 45 | `NEXT-RSC-001` | [src/app/hack/\[slug\]/approve/page.tsx:1](https://github.com/Hackdex-App/hackdex-website/blob/22364b1ea0309338ea57568220730c5db862aabc/src/app/hack/%5Bslug%5D/approve/page.tsx#L1) | Unresolved nested view calls |
+| 46 | `NEXT-RSC-001` | [src/app/hack/\[slug\]/changelog/page.tsx:1](https://github.com/Hackdex-App/hackdex-website/blob/22364b1ea0309338ea57568220730c5db862aabc/src/app/hack/%5Bslug%5D/changelog/page.tsx#L1) | Unresolved nested view calls |
+| 47 | `NEXT-RSC-001` | [src/app/hack/\[slug\]/edit/layout.tsx:1](https://github.com/Hackdex-App/hackdex-website/blob/22364b1ea0309338ea57568220730c5db862aabc/src/app/hack/%5Bslug%5D/edit/layout.tsx#L1) | Unresolved nested view calls |
+| 48 | `NEXT-RSC-001` | [src/app/hack/\[slug\]/edit/page.tsx:1](https://github.com/Hackdex-App/hackdex-website/blob/22364b1ea0309338ea57568220730c5db862aabc/src/app/hack/%5Bslug%5D/edit/page.tsx#L1) | Unresolved nested view calls |
+| 49 | `NEXT-RSC-001` | [src/app/hack/\[slug\]/edit/patch/page.tsx:1](https://github.com/Hackdex-App/hackdex-website/blob/22364b1ea0309338ea57568220730c5db862aabc/src/app/hack/%5Bslug%5D/edit/patch/page.tsx#L1) | Unresolved nested view calls |
+| 50 | `NEXT-RSC-001` | [src/app/hack/\[slug\]/page.tsx:1](https://github.com/Hackdex-App/hackdex-website/blob/22364b1ea0309338ea57568220730c5db862aabc/src/app/hack/%5Bslug%5D/page.tsx#L1) | Unresolved nested view calls |
+| 51 | `NEXT-RSC-001` | [src/app/hack/\[slug\]/session/page.tsx:1](https://github.com/Hackdex-App/hackdex-website/blob/22364b1ea0309338ea57568220730c5db862aabc/src/app/hack/%5Bslug%5D/session/page.tsx#L1) | Unresolved nested view calls |
+| 52 | `NEXT-RSC-001` | [src/app/hack/\[slug\]/stats/page.tsx:1](https://github.com/Hackdex-App/hackdex-website/blob/22364b1ea0309338ea57568220730c5db862aabc/src/app/hack/%5Bslug%5D/stats/page.tsx#L1) | Unresolved nested view calls |
+| 53 | `NEXT-RSC-001` | [src/app/hack/\[slug\]/versions/layout.tsx:1](https://github.com/Hackdex-App/hackdex-website/blob/22364b1ea0309338ea57568220730c5db862aabc/src/app/hack/%5Bslug%5D/versions/layout.tsx#L1) | Unresolved nested view calls |
+| 54 | `NEXT-RSC-001` | [src/app/hack/\[slug\]/versions/page.tsx:1](https://github.com/Hackdex-App/hackdex-website/blob/22364b1ea0309338ea57568220730c5db862aabc/src/app/hack/%5Bslug%5D/versions/page.tsx#L1) | Unresolved nested view calls |
+| 55 | `NEXT-RSC-001` | [src/app/login/forgot/page.tsx:1](https://github.com/Hackdex-App/hackdex-website/blob/22364b1ea0309338ea57568220730c5db862aabc/src/app/login/forgot/page.tsx#L1) | Unresolved nested view calls |
+| 56 | `NEXT-RSC-001` | [src/app/login/page.tsx:1](https://github.com/Hackdex-App/hackdex-website/blob/22364b1ea0309338ea57568220730c5db862aabc/src/app/login/page.tsx#L1) | Unresolved nested view calls |
+| 57 | `NEXT-RSC-001` | [src/app/page.tsx:1](https://github.com/Hackdex-App/hackdex-website/blob/22364b1ea0309338ea57568220730c5db862aabc/src/app/page.tsx#L1) | Unresolved nested view calls |
+| 58 | `NEXT-RSC-001` | [src/app/submit/page.tsx:1](https://github.com/Hackdex-App/hackdex-website/blob/22364b1ea0309338ea57568220730c5db862aabc/src/app/submit/page.tsx#L1) | Unresolved nested view calls |
+| 59 | `NEXT-SCRIPT-001` | [src/app/dashboard/page.tsx:1](https://github.com/Hackdex-App/hackdex-website/blob/22364b1ea0309338ea57568220730c5db862aabc/src/app/dashboard/page.tsx#L1) | Unsupported view flow |
+| 60 | `REACT-DOM-003` | [src/components/Hack/PatchModule.tsx:408](https://github.com/Hackdex-App/hackdex-website/blob/22364b1ea0309338ea57568220730c5db862aabc/src/components/Hack/PatchModule.tsx#L408) | A condition decides whether react-dom#createPortal runs |
+| 61 | `REACT-DOM-003` | [src/components/Hack/PatchModule.tsx:438](https://github.com/Hackdex-App/hackdex-website/blob/22364b1ea0309338ea57568220730c5db862aabc/src/components/Hack/PatchModule.tsx#L438) | A condition decides whether react-dom#createPortal runs |
+| 62 | `REACT-DOM-003` | [src/components/MobileMenu.tsx:109](https://github.com/Hackdex-App/hackdex-website/blob/22364b1ea0309338ea57568220730c5db862aabc/src/components/MobileMenu.tsx#L109) | A condition decides whether react-dom#createPortal runs |
+| 63 | `RESEND-004` | [scripts/send-announcement.mts:247](https://github.com/Hackdex-App/hackdex-website/blob/22364b1ea0309338ea57568220730c5db862aabc/scripts/send-announcement.mts#L247) | Unresolved argument of resend#Resend |
+| 64 | `RESEND-004` | [src/app/api/resend/inbound/route.ts:81](https://github.com/Hackdex-App/hackdex-website/blob/22364b1ea0309338ea57568220730c5db862aabc/src/app/api/resend/inbound/route.ts#L81) | Unresolved argument of resend#Resend |
+| 65 | `RESEND-004` | [src/utils/email.ts:15](https://github.com/Hackdex-App/hackdex-website/blob/22364b1ea0309338ea57568220730c5db862aabc/src/utils/email.ts#L15) | Unresolved argument of resend#Resend |
+| 66 | `RESEND-004` | [src/utils/hack-review.ts:144](https://github.com/Hackdex-App/hackdex-website/blob/22364b1ea0309338ea57568220730c5db862aabc/src/utils/hack-review.ts#L144) | Unresolved argument of resend#Resend |
+| 67 | `RESEND-005` | [scripts/send-announcement.mts:250](https://github.com/Hackdex-App/hackdex-website/blob/22364b1ea0309338ea57568220730c5db862aabc/scripts/send-announcement.mts#L250) | A condition decides whether resend#Resend runs |
+| 68 | `RESEND-006` | [src/app/api/resend/inbound/route.ts:84](https://github.com/Hackdex-App/hackdex-website/blob/22364b1ea0309338ea57568220730c5db862aabc/src/app/api/resend/inbound/route.ts#L84) | Cannot verify resend#Resend payload, webhookSecret, headers, headers.id, headers.timestamp, headers.signature |
+| 69 | `SUPABASE-002` | [scripts/send-announcement.mts:229](https://github.com/Hackdex-App/hackdex-website/blob/22364b1ea0309338ea57568220730c5db862aabc/scripts/send-announcement.mts#L229) | Unresolved argument of @supabase/supabase-js#createClient |
+| 70 | `SUPABASE-002` | [src/utils/supabase/server.ts:36](https://github.com/Hackdex-App/hackdex-website/blob/22364b1ea0309338ea57568220730c5db862aabc/src/utils/supabase/server.ts#L36) | Unresolved argument of @supabase/supabase-js#createClient |
+| 71 | `SUPABASE-003` | [scripts/send-announcement.mts:229](https://github.com/Hackdex-App/hackdex-website/blob/22364b1ea0309338ea57568220730c5db862aabc/scripts/send-announcement.mts#L229) | Unresolved argument of @supabase/supabase-js#createClient |
+| 72 | `SUPABASE-003` | [src/utils/supabase/server.ts:36](https://github.com/Hackdex-App/hackdex-website/blob/22364b1ea0309338ea57568220730c5db862aabc/src/utils/supabase/server.ts#L36) | Unresolved argument of @supabase/supabase-js#createClient |
 
 </details>
 
@@ -169,13 +124,13 @@ The following table lists the libraries in this project that have a rule pack.
 
 | Library | Installed | Failed | Passed | Open | Not applicable |
 |---|---|---:|---:|---:|---:|
-| `next` | 15.5.28 | 23 | 283 | 61 | 965 |
+| `next` | 15.5.28 | 0 | 283 | 59 | 990 |
 | `react` | 19.1.2 | 0 | 359 | 0 | 0 |
 | `resend` | 6.22.0 | 0 | 10 | 6 | 0 |
 | `@supabase/supabase-js` | 2.74.0 | 0 | 11 | 4 | 0 |
 | `react-dom` | 19.1.2 | 0 | 3 | 3 | 0 |
 | `tailwindcss` | 4.1.17 | 0 | 0 | 0 | 0 |
-| **Total** | | **23** | **666** | **74** | **965** |
+| **Total** | | **0** | **666** | **72** | **990** |
 
 <details>
 <summary>Results by rule (46 rules)</summary>
@@ -205,7 +160,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`NEXT-MIG-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/02-guides/upgrading/version-16.mdx#L93-L105) | 0 | 0 | 0 | 1 |
 | [`NEXT-REDIRECT-001`](https://github.com/vercel/next.js/blob/v16.5.2/packages/next/src/lib/load-custom-routes.ts#L91-L108) | 0 | 1 | 0 | 0 |
 | [`NEXT-RENDER-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/04-functions/generate-static-params.mdx#L303-L311) | 0 | 0 | 1 | 0 |
-| [`NEXT-REVALIDATE-001`](https://github.com/vercel/next.js/blob/v16.5.2/packages/next/src/server/web/spec-extension/revalidate.ts#L41-L45) | 23 | 0 | 2 | 0 |
+| [`NEXT-REVALIDATE-001`](https://github.com/vercel/next.js/blob/v16.5.2/packages/next/src/server/web/spec-extension/revalidate.ts#L41-L45) | 0 | 0 | 0 | 25 |
 | [`NEXT-RSC-001`](https://github.com/vercel/next.js/blob/v16.5.2/errors/react-client-hook-in-server-component.mdx#L5-L23) | 0 | 73 | 16 | 0 |
 | [`NEXT-RUNTIME-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/07-edge.mdx#L146-L165) | 0 | 0 | 0 | 13 |
 | [`NEXT-RUNTIME-002`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/03-file-conventions/02-route-segment-config/runtime.mdx#L6-L25) | 0 | 0 | 0 | 41 |
@@ -245,7 +200,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Hackdex-App/hackdex-website.git

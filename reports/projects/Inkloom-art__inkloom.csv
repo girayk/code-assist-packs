@@ -48,6 +48,11 @@ drizzle-orm,DRIZZLE-004,Passed,packages/db/src/schema/observability.ts,194,
 drizzle-orm,DRIZZLE-004,Passed,packages/db/src/schema/rbac.ts,74,
 drizzle-orm,DRIZZLE-004,Passed,packages/db/src/schema/rbac.ts,76,
 drizzle-orm,DRIZZLE-004,Passed,packages/db/src/schema/support.ts,77,
+drizzle-orm,DRIZZLE-008,Open,scripts/gate-summary.ts,135,Unresolved argument of drizzle-orm#sql.raw
+drizzle-orm,DRIZZLE-008,Open,scripts/restore-drill.ts,384,Unresolved argument of drizzle-orm#sql.raw
+drizzle-orm,DRIZZLE-008,Open,scripts/restore-verify.ts,250,Unresolved argument of drizzle-orm#sql.raw
+drizzle-orm,DRIZZLE-008,Open,scripts/security-acceptance.ts,773,Unresolved argument of drizzle-orm#sql.raw
+drizzle-orm,DRIZZLE-008,Passed,tests/helpers/db.ts,70,
 drizzle-orm,DRIZZLE-010,Passed,packages/db/src/client.ts,60,
 pg,PG-001,Passed,e2e/browser-sessions.spec.ts,29,
 pg,PG-001,Passed,e2e/global-setup.ts,106,
@@ -57,8 +62,8 @@ pg,PG-001,Passed,e2e/global-setup.ts,131,
 pg,PG-001,Passed,e2e/global-setup.ts,136,
 pg,PG-001,Passed,e2e/global-setup.ts,142,
 pg,PG-001,Passed,e2e/global-setup.ts,152,
-pg,PG-001,Open,e2e/global-teardown.ts,58,Unresolved argument of pg#default.Client
-pg,PG-001,Open,e2e/global-teardown.ts,67,Unresolved argument of pg#default.Client
+pg,PG-001,Open,e2e/global-teardown.ts,58,A condition decides whether pg#default.Client runs
+pg,PG-001,Open,e2e/global-teardown.ts,67,A condition decides whether pg#default.Client runs
 pg,PG-001,Passed,scripts/loadtest.mjs,191,
 pg,PG-001,Passed,scripts/loadtest.mjs,237,
 pg,PG-002,Passed,scripts/migration-status.ts,207,
@@ -72,8 +77,8 @@ pg,PG-004,Passed,e2e/global-setup.ts,131,
 pg,PG-004,Passed,e2e/global-setup.ts,136,
 pg,PG-004,Passed,e2e/global-setup.ts,142,
 pg,PG-004,Passed,e2e/global-setup.ts,152,
-pg,PG-004,Open,e2e/global-teardown.ts,58,Unresolved argument of pg#default.Client
-pg,PG-004,Open,e2e/global-teardown.ts,67,Unresolved argument of pg#default.Client
+pg,PG-004,Open,e2e/global-teardown.ts,58,A condition decides whether pg#default.Client runs
+pg,PG-004,Open,e2e/global-teardown.ts,67,A condition decides whether pg#default.Client runs
 pg,PG-004,Passed,scripts/loadtest.mjs,191,
 pg,PG-004,Passed,scripts/loadtest.mjs,237,
 pg,PG-005,Passed,scripts/migration-status.ts,207,
@@ -86,8 +91,8 @@ pg,PG-006,Passed,e2e/global-setup.ts,131,
 pg,PG-006,Passed,e2e/global-setup.ts,136,
 pg,PG-006,Passed,e2e/global-setup.ts,142,
 pg,PG-006,Passed,e2e/global-setup.ts,152,
-pg,PG-006,Open,e2e/global-teardown.ts,58,Unresolved argument of pg#default.Client
-pg,PG-006,Open,e2e/global-teardown.ts,67,Unresolved argument of pg#default.Client
+pg,PG-006,Open,e2e/global-teardown.ts,58,A condition decides whether pg#default.Client runs
+pg,PG-006,Open,e2e/global-teardown.ts,67,A condition decides whether pg#default.Client runs
 pg,PG-006,Passed,scripts/loadtest.mjs,191,
 pg,PG-006,Passed,scripts/loadtest.mjs,237,
 pg,PG-006,Passed,scripts/migration-status.ts,207,
@@ -100,8 +105,8 @@ pg,PG-008,Not applicable,e2e/global-setup.ts,131,
 pg,PG-008,Not applicable,e2e/global-setup.ts,136,
 pg,PG-008,Not applicable,e2e/global-setup.ts,142,
 pg,PG-008,Not applicable,e2e/global-setup.ts,152,
-pg,PG-008,Open,e2e/global-teardown.ts,58,Cannot verify pg#default.Client text
-pg,PG-008,Open,e2e/global-teardown.ts,67,Cannot verify pg#default.Client text
+pg,PG-008,Open,e2e/global-teardown.ts,58,A condition decides whether pg#default.Client runs
+pg,PG-008,Open,e2e/global-teardown.ts,67,A condition decides whether pg#default.Client runs
 pg,PG-008,Not applicable,scripts/loadtest.mjs,191,
 pg,PG-008,Not applicable,scripts/loadtest.mjs,237,
 pg,PG-008,Not applicable,scripts/migration-status.ts,207,
@@ -128,8 +133,8 @@ pg,PG-010,Passed,e2e/global-setup.ts,131,
 pg,PG-010,Passed,e2e/global-setup.ts,136,
 pg,PG-010,Passed,e2e/global-setup.ts,142,
 pg,PG-010,Passed,e2e/global-setup.ts,152,
-pg,PG-010,Open,e2e/global-teardown.ts,58,Unresolved argument of pg#default.Client
-pg,PG-010,Open,e2e/global-teardown.ts,67,Unresolved argument of pg#default.Client
+pg,PG-010,Open,e2e/global-teardown.ts,58,A condition decides whether pg#default.Client runs
+pg,PG-010,Open,e2e/global-teardown.ts,67,A condition decides whether pg#default.Client runs
 pg,PG-010,Passed,scripts/loadtest.mjs,191,
 pg,PG-010,Passed,scripts/loadtest.mjs,237,
 pg,PG-010,Passed,scripts/migration-status.ts,207,
@@ -201,12 +206,12 @@ react,REACT-018,Passed,apps/web/app/routes/auth/check-email.tsx,83,
 react,REACT-018,Passed,apps/web/app/routes/marketing/layout.tsx,42,
 react,REACT-018,Passed,apps/web/app/routes/marketing/layout.tsx,46,
 react-dom,REACT-DOM-002,Passed,apps/web/app/entry.client.tsx,20,
-react-router,REACT-ROUTER-008,Open,apps/web/app/routes/app/layout.tsx,35,Unresolved argument of react-router#redirect
+react-router,REACT-ROUTER-008,Open,apps/web/app/routes/app/layout.tsx,35,A condition decides whether react-router#redirect runs
 react-router,REACT-ROUTER-008,Passed,apps/web/app/routes/app/layout.tsx,39,
 react-router,REACT-ROUTER-008,Passed,apps/web/app/routes/auth/check-email.tsx,47,
-react-router,REACT-ROUTER-008,Open,apps/web/app/routes/auth/google.tsx,75,Unresolved argument of react-router#redirect
+react-router,REACT-ROUTER-008,Open,apps/web/app/routes/auth/google.tsx,75,A condition decides whether react-router#redirect runs
 react-router,REACT-ROUTER-008,Passed,apps/web/app/routes/auth/google.tsx,87,
-react-router,REACT-ROUTER-008,Open,apps/web/app/routes/auth/login.tsx,68,Unresolved argument of react-router#redirect
+react-router,REACT-ROUTER-008,Open,apps/web/app/routes/auth/login.tsx,68,A condition decides whether react-router#redirect runs
 react-router,REACT-ROUTER-008,Open,apps/web/app/routes/auth/login.tsx,76,Unresolved argument of react-router#redirect
 react-router,REACT-ROUTER-008,Passed,apps/web/app/routes/auth/reset-password.tsx,44,
 react-router,REACT-ROUTER-008,Passed,apps/web/app/routes/auth/sign-out.tsx,41,
@@ -393,8 +398,3 @@ zod,ZOD-056,Passed,packages/core/src/settings/registry.ts,162,
 zod,ZOD-056,Passed,packages/core/src/settings/registry.ts,170,
 zod,ZOD-056,Passed,packages/core/src/settings/registry.ts,171,
 zod,ZOD-056,Passed,packages/core/src/settings/registry.ts,172,
-drizzle-orm,DRIZZLE-008,Failed,,,location withheld
-drizzle-orm,DRIZZLE-008,Failed,,,location withheld
-drizzle-orm,DRIZZLE-008,Failed,,,location withheld
-drizzle-orm,DRIZZLE-008,Failed,,,location withheld
-drizzle-orm,DRIZZLE-008,Failed,,,location withheld

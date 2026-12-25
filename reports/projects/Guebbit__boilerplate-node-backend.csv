@@ -4,7 +4,7 @@ library,rule,outcome,file,line,reason
 @aws-sdk/client-s3,AWS-S3-004,Open,src/infrastructure/adapters/image-store.ts,378,Cannot verify @aws-sdk/client-s3#HeadObjectCommand Bucket
 @aws-sdk/client-s3,AWS-S3-004,Open,src/infrastructure/adapters/image-store.ts,380,Cannot verify @aws-sdk/client-s3#DeleteObjectCommand Bucket
 @aws-sdk/client-s3,AWS-S3-004,Open,src/infrastructure/adapters/image-store.ts,404,Cannot verify @aws-sdk/client-s3#ListObjectsV2Command Bucket
-@aws-sdk/client-s3,AWS-S3-004,Open,src/infrastructure/adapters/image-store.ts,430,Cannot verify @aws-sdk/client-s3#DeleteObjectsCommand Bucket
+@aws-sdk/client-s3,AWS-S3-004,Open,src/infrastructure/adapters/image-store.ts,430,A condition decides whether @aws-sdk/client-s3#DeleteObjectsCommand runs
 @aws-sdk/client-s3,AWS-S3-004,Open,src/infrastructure/adapters/media-bucket.ts,96,Cannot verify @aws-sdk/client-s3#HeadObjectCommand Bucket
 @aws-sdk/client-s3,AWS-S3-004,Open,src/infrastructure/adapters/media-bucket.ts,108,Cannot verify @aws-sdk/client-s3#PutObjectCommand Bucket
 @aws-sdk/client-s3,AWS-S3-004,Open,tests/storage/image-store.contract.test.ts,83,Cannot verify @aws-sdk/client-s3#HeadObjectCommand Bucket
@@ -186,7 +186,7 @@ mongoose,MONGOOSE-007,Passed,src/infrastructure/http/middlewares/idempotency.ts,
 mongoose,MONGOOSE-007,Passed,src/infrastructure/http/middlewares/idempotency.ts,601,
 mongoose,MONGOOSE-007,Passed,src/infrastructure/persistence/job-store.ts,112,
 mongoose,MONGOOSE-007,Passed,src/infrastructure/persistence/job-store.ts,170,
-mongoose,MONGOOSE-007,Open,src/infrastructure/persistence/job-store.ts,288,Unresolved argument of mongoose#model
+mongoose,MONGOOSE-007,Open,src/infrastructure/persistence/job-store.ts,288,A condition decides whether mongoose#model runs
 mongoose,MONGOOSE-007,Passed,src/infrastructure/persistence/job-store.ts,301,
 mongoose,MONGOOSE-007,Passed,src/kernel/outbox.ts,171,
 mongoose,MONGOOSE-007,Passed,src/kernel/outbox.ts,200,

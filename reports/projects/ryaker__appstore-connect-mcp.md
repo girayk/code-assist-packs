@@ -6,8 +6,8 @@ The scan reported no problems. 15 of the 99 checks stayed open.
 |---|---|
 | Project | [ryaker/appstore-connect-mcp](https://github.com/ryaker/appstore-connect-mcp), "Apple Store Connect MCP Server with OAuth authentication support for Claude Desktop/iOS" |
 | Commit | [`85789fb`](https://github.com/ryaker/appstore-connect-mcp/tree/85789fbd8b8e7755120f8f61b94a02fd8e6dca68) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 42 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 15 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 9 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 6 | It is added in a way that the source does not show completely. |
 | **Total** | **15** | |
 
 <details>
@@ -49,12 +50,12 @@ The following table groups the open checks by the reason that Code Assist record
 | 7 | `JWT-002` | [test-jwt.js:22](https://github.com/ryaker/appstore-connect-mcp/blob/85789fbd8b8e7755120f8f61b94a02fd8e6dca68/test-jwt.js#L22) | Unresolved argument of jsonwebtoken#default.sign |
 | 8 | `JWT-002` | [test-new-tools.js:35](https://github.com/ryaker/appstore-connect-mcp/blob/85789fbd8b8e7755120f8f61b94a02fd8e6dca68/test-new-tools.js#L35) | Unresolved argument of jsonwebtoken#default.sign |
 | 9 | `JWT-003` | [src/auth/OAuth2Authenticator.ts:127](https://github.com/ryaker/appstore-connect-mcp/blob/85789fbd8b8e7755120f8f61b94a02fd8e6dca68/src/auth/OAuth2Authenticator.ts#L127) | Unresolved argument of jsonwebtoken#default.verify |
-| 10 | `SUPABASE-002` | [src/MCPServer.ts:35](https://github.com/ryaker/appstore-connect-mcp/blob/85789fbd8b8e7755120f8f61b94a02fd8e6dca68/src/MCPServer.ts#L35) | Unresolved argument of @supabase/supabase-js#createClient |
-| 11 | `SUPABASE-002` | [src/transport/HttpSSETransport.ts:34](https://github.com/ryaker/appstore-connect-mcp/blob/85789fbd8b8e7755120f8f61b94a02fd8e6dca68/src/transport/HttpSSETransport.ts#L34) | Unresolved argument of @supabase/supabase-js#createClient |
-| 12 | `SUPABASE-003` | [src/MCPServer.ts:35](https://github.com/ryaker/appstore-connect-mcp/blob/85789fbd8b8e7755120f8f61b94a02fd8e6dca68/src/MCPServer.ts#L35) | Unresolved argument of @supabase/supabase-js#createClient |
-| 13 | `SUPABASE-003` | [src/transport/HttpSSETransport.ts:34](https://github.com/ryaker/appstore-connect-mcp/blob/85789fbd8b8e7755120f8f61b94a02fd8e6dca68/src/transport/HttpSSETransport.ts#L34) | Unresolved argument of @supabase/supabase-js#createClient |
-| 14 | `SUPABASE-006` | [src/MCPServer.ts:35](https://github.com/ryaker/appstore-connect-mcp/blob/85789fbd8b8e7755120f8f61b94a02fd8e6dca68/src/MCPServer.ts#L35) | Cannot verify @supabase/supabase-js#createClient schema |
-| 15 | `SUPABASE-006` | [src/transport/HttpSSETransport.ts:34](https://github.com/ryaker/appstore-connect-mcp/blob/85789fbd8b8e7755120f8f61b94a02fd8e6dca68/src/transport/HttpSSETransport.ts#L34) | Cannot verify @supabase/supabase-js#createClient schema |
+| 10 | `SUPABASE-002` | [src/MCPServer.ts:35](https://github.com/ryaker/appstore-connect-mcp/blob/85789fbd8b8e7755120f8f61b94a02fd8e6dca68/src/MCPServer.ts#L35) | A condition decides whether @supabase/supabase-js#createClient runs |
+| 11 | `SUPABASE-002` | [src/transport/HttpSSETransport.ts:34](https://github.com/ryaker/appstore-connect-mcp/blob/85789fbd8b8e7755120f8f61b94a02fd8e6dca68/src/transport/HttpSSETransport.ts#L34) | A condition decides whether @supabase/supabase-js#createClient runs |
+| 12 | `SUPABASE-003` | [src/MCPServer.ts:35](https://github.com/ryaker/appstore-connect-mcp/blob/85789fbd8b8e7755120f8f61b94a02fd8e6dca68/src/MCPServer.ts#L35) | A condition decides whether @supabase/supabase-js#createClient runs |
+| 13 | `SUPABASE-003` | [src/transport/HttpSSETransport.ts:34](https://github.com/ryaker/appstore-connect-mcp/blob/85789fbd8b8e7755120f8f61b94a02fd8e6dca68/src/transport/HttpSSETransport.ts#L34) | A condition decides whether @supabase/supabase-js#createClient runs |
+| 14 | `SUPABASE-006` | [src/MCPServer.ts:35](https://github.com/ryaker/appstore-connect-mcp/blob/85789fbd8b8e7755120f8f61b94a02fd8e6dca68/src/MCPServer.ts#L35) | A condition decides whether @supabase/supabase-js#createClient runs |
+| 15 | `SUPABASE-006` | [src/transport/HttpSSETransport.ts:34](https://github.com/ryaker/appstore-connect-mcp/blob/85789fbd8b8e7755120f8f61b94a02fd8e6dca68/src/transport/HttpSSETransport.ts#L34) | A condition decides whether @supabase/supabase-js#createClient runs |
 
 </details>
 
@@ -143,7 +144,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/ryaker/appstore-connect-mcp.git

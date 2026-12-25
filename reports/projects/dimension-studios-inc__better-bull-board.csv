@@ -11,7 +11,7 @@ bullmq,BULLMQ-002,Passed,packages/bull-demo/src/demo/queue.ts,5,
 bullmq,BULLMQ-002,Open,packages/client/src/lib/cancellation.ts,64,Unresolved argument of bullmq#Queue
 bullmq,BULLMQ-002,Open,packages/client/src/worker.ts,56,Unresolved argument of bullmq#Queue
 bullmq,BULLMQ-002,Open,packages/mcp/src/actions.ts,16,Unresolved argument of bullmq#Queue
-bullmq,BULLMQ-004,Open,packages/client/src/worker.ts,76,Unresolved argument of bullmq#QueueEvents
+bullmq,BULLMQ-004,Open,packages/client/src/worker.ts,76,A condition decides whether bullmq#QueueEvents runs
 bullmq,BULLMQ-005,Passed,apps/app/src/app/api/jobs/create/handler.ts,20,
 bullmq,BULLMQ-005,Open,apps/app/src/lib/queue-mutations.ts,36,Cannot verify bullmq#Queue debounce
 bullmq,BULLMQ-005,Passed,packages/bull-demo/debug/index.ts,18,
@@ -39,9 +39,9 @@ bullmq,BULLMQ-017,Not applicable,apps/app/src/app/api/jobs/create/handler.ts,20,
 bullmq,BULLMQ-017,Open,apps/app/src/lib/queue-mutations.ts,36,Cannot verify bullmq#Queue ignoreDependencyOnFailure
 bullmq,BULLMQ-017,Passed,packages/bull-demo/debug/index.ts,18,
 bullmq,BULLMQ-017,Open,packages/mcp/src/actions.ts,34,Cannot verify bullmq#Queue ignoreDependencyOnFailure
-date-fns,DATEFNS-008,Open,apps/app/src/components/date-time-picker.tsx,74,Unresolved argument of date-fns#format
+date-fns,DATEFNS-008,Open,apps/app/src/components/date-time-picker.tsx,74,A condition decides whether date-fns#format runs
 date-fns,DATEFNS-008,Open,apps/app/src/lib/utils/date.ts,13,Unresolved argument of date-fns#format
-date-fns,DATEFNS-011,Open,apps/app/src/components/date-time-picker.tsx,27,Unresolved argument of date-fns#parse
+date-fns,DATEFNS-011,Open,apps/app/src/components/date-time-picker.tsx,27,A condition decides whether date-fns#parse runs
 drizzle-orm,DRIZZLE-001,Passed,packages/db/src/schemas/dashboard/schema.ts,4,
 drizzle-orm,DRIZZLE-001,Passed,packages/db/src/schemas/job/schema.ts,20,
 drizzle-orm,DRIZZLE-001,Passed,packages/db/src/schemas/job/schema.ts,102,
@@ -53,13 +53,18 @@ drizzle-orm,DRIZZLE-001,Passed,packages/db/src/schemas/mcp/schema.ts,94,
 drizzle-orm,DRIZZLE-001,Passed,packages/db/src/schemas/queues/schema.ts,14,
 drizzle-orm,DRIZZLE-001,Passed,packages/db/src/schemas/queues/schema.ts,33,
 drizzle-orm,DRIZZLE-001,Passed,packages/db/src/schemas/tags/schema.ts,5,
-drizzle-orm,DRIZZLE-005,Open,apps/app/src/app/api/dashboard/summary/handler.ts,178,Unresolved argument of drizzle-orm#sql.join
+drizzle-orm,DRIZZLE-005,Open,apps/app/src/app/api/dashboard/summary/handler.ts,178,A condition decides whether drizzle-orm#sql.join runs
 drizzle-orm,DRIZZLE-005,Open,apps/app/src/app/api/dashboard/summary/handler.ts,213,Unresolved argument of drizzle-orm#sql.join
 drizzle-orm,DRIZZLE-005,Open,packages/core/src/jobs.ts,160,Unresolved argument of drizzle-orm#sql.join
 drizzle-orm,DRIZZLE-005,Open,packages/core/src/jobs.ts,161,Unresolved argument of drizzle-orm#sql.join
+drizzle-orm,DRIZZLE-008,Open,apps/ingest/src/sync/job-upsert.ts,92,Unresolved argument of drizzle-orm#sql.raw
+drizzle-orm,DRIZZLE-008,Open,apps/ingest/src/sync/job-upsert.ts,145,Unresolved argument of drizzle-orm#sql.raw
+drizzle-orm,DRIZZLE-008,Open,apps/ingest/src/sync/job-upsert.ts,146,Unresolved argument of drizzle-orm#sql.raw
 drizzle-orm,DRIZZLE-008,Open,packages/core/src/top-errors.ts,86,Unresolved argument of drizzle-orm#sql.raw
 drizzle-orm,DRIZZLE-008,Open,packages/core/src/top-errors.ts,92,Unresolved argument of drizzle-orm#sql.raw
 drizzle-orm,DRIZZLE-008,Open,packages/core/src/top-errors.ts,109,Unresolved argument of drizzle-orm#sql.raw
+drizzle-orm,DRIZZLE-008,Open,packages/db/src/lib/utils.ts,42,Unresolved argument of drizzle-orm#sql.raw
+drizzle-orm,DRIZZLE-008,Open,packages/db/src/utils/conflict-update.ts,9,Unresolved argument of drizzle-orm#sql.raw
 drizzle-orm,DRIZZLE-010,Passed,apps/app/src/lib/health-db.ts,23,
 drizzle-orm,DRIZZLE-010,Passed,apps/ingest/src/migration.ts,48,
 drizzle-orm,DRIZZLE-010,Passed,packages/db/src/lib/database.ts,82,
@@ -1851,8 +1856,3 @@ zod,ZOD-056,Passed,packages/mcp/src/server.ts,115,
 zod,ZOD-056,Passed,packages/mcp/src/server.ts,116,
 zod,ZOD-056,Passed,packages/mcp/src/server.ts,117,
 zod,ZOD-056,Passed,packages/mcp/src/server.ts,118,
-drizzle-orm,DRIZZLE-008,Failed,,,location withheld
-drizzle-orm,DRIZZLE-008,Failed,,,location withheld
-drizzle-orm,DRIZZLE-008,Failed,,,location withheld
-drizzle-orm,DRIZZLE-008,Failed,,,location withheld
-drizzle-orm,DRIZZLE-008,Failed,,,location withheld

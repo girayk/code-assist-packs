@@ -6,8 +6,8 @@ The scan reported no problems. 65 of the 553 checks stayed open.
 |---|---|
 | Project | [ElAmir-Mansour/Marco-Polo](https://github.com/ElAmir-Mansour/Marco-Polo) |
 | Commit | [`ece4937`](https://github.com/ElAmir-Mansour/Marco-Polo/tree/ece4937663cce34c9f5b898603543f1d582031e5) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 66 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -34,7 +34,8 @@ The following table groups the open checks by the reason that Code Assist record
 |---|---:|---|
 | An export or result cannot be read | 24 | Another function builds it. |
 | The call cannot be followed | 24 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
-| A value cannot be read with certainty | 17 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 15 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 2 | It is added in a way that the source does not show completely. |
 | **Total** | **65** | |
 
 <details>
@@ -42,8 +43,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `DRIZZLE-018` | [src/lib/db/index.ts:238](https://github.com/ElAmir-Mansour/Marco-Polo/blob/ece4937663cce34c9f5b898603543f1d582031e5/src/lib/db/index.ts#L238) | Unresolved argument of drizzle-orm/node-postgres#drizzle |
-| 2 | `DRIZZLE-018` | [src/lib/db/index.ts:277](https://github.com/ElAmir-Mansour/Marco-Polo/blob/ece4937663cce34c9f5b898603543f1d582031e5/src/lib/db/index.ts#L277) | Unresolved argument of drizzle-orm/node-postgres#drizzle |
+| 1 | `DRIZZLE-018` | [src/lib/db/index.ts:238](https://github.com/ElAmir-Mansour/Marco-Polo/blob/ece4937663cce34c9f5b898603543f1d582031e5/src/lib/db/index.ts#L238) | A condition decides whether drizzle-orm/node-postgres#drizzle runs |
+| 2 | `DRIZZLE-018` | [src/lib/db/index.ts:277](https://github.com/ElAmir-Mansour/Marco-Polo/blob/ece4937663cce34c9f5b898603543f1d582031e5/src/lib/db/index.ts#L277) | A condition decides whether drizzle-orm/node-postgres#drizzle runs |
 | 3 | `NEXT-HANDLER-001` | [src/app/api/assessment/route.ts:8](https://github.com/ElAmir-Mansour/Marco-Polo/blob/ece4937663cce34c9f5b898603543f1d582031e5/src/app/api/assessment/route.ts#L8) | Unresolved result flow for GET |
 | 4 | `NEXT-HANDLER-001` | [src/app/api/assessment/route.ts:44](https://github.com/ElAmir-Mansour/Marco-Polo/blob/ece4937663cce34c9f5b898603543f1d582031e5/src/app/api/assessment/route.ts#L44) | Unresolved result flow for POST |
 | 5 | `NEXT-HANDLER-001` | [src/app/api/auth/otp/send/route.ts:7](https://github.com/ElAmir-Mansour/Marco-Polo/blob/ece4937663cce34c9f5b898603543f1d582031e5/src/app/api/auth/otp/send/route.ts#L7) | Unresolved result flow for POST |
@@ -206,7 +207,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/ElAmir-Mansour/Marco-Polo.git

@@ -6,8 +6,8 @@ The scan reported no problems. 78 of the 537 checks stayed open.
 |---|---|
 | Project | [Dushant-A-Banpurkar/ai-based-interview](https://github.com/Dushant-A-Banpurkar/ai-based-interview) |
 | Commit | [`f70caa9`](https://github.com/Dushant-A-Banpurkar/ai-based-interview/tree/f70caa95eb10eefd54d82c7c9552d0eb2baaeed3) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 92 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 76 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 68 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 8 | It is added in a way that the source does not show completely. |
 | The rendered output cannot be read | 2 | It comes from other components or from a condition. |
 | **Total** | **78** | |
 
@@ -85,14 +86,14 @@ The following table groups the open checks by the reason that Code Assist record
 | 42 | `MULTER-004` | [backend/src/middlewares/uploadMemory.ts:4](https://github.com/Dushant-A-Banpurkar/ai-based-interview/blob/f70caa95eb10eefd54d82c7c9552d0eb2baaeed3/backend/src/middlewares/uploadMemory.ts#L4) | Cannot verify multer#default limits.fileSize |
 | 43 | `NEXT-FETCH-001` | [frontend/src/app/layout.tsx:1](https://github.com/Dushant-A-Banpurkar/ai-based-interview/blob/f70caa95eb10eefd54d82c7c9552d0eb2baaeed3/frontend/src/app/layout.tsx#L1) | Unresolved nested view calls |
 | 44 | `NEXT-RSC-001` | [frontend/src/app/layout.tsx:1](https://github.com/Dushant-A-Banpurkar/ai-based-interview/blob/f70caa95eb10eefd54d82c7c9552d0eb2baaeed3/frontend/src/app/layout.tsx#L1) | Unresolved nested view calls |
-| 45 | `OPENAI-002` | [backend/src/workers/interview.worker.ts:18](https://github.com/Dushant-A-Banpurkar/ai-based-interview/blob/f70caa95eb10eefd54d82c7c9552d0eb2baaeed3/backend/src/workers/interview.worker.ts#L18) | Unresolved argument of openai#default |
-| 46 | `OPENAI-002` | [backend/src/workers/interview.worker.ts:22](https://github.com/Dushant-A-Banpurkar/ai-based-interview/blob/f70caa95eb10eefd54d82c7c9552d0eb2baaeed3/backend/src/workers/interview.worker.ts#L22) | Unresolved argument of openai#default |
-| 47 | `OPENAI-002` | [backend/src/workers/openai.interview.woker.ts:24](https://github.com/Dushant-A-Banpurkar/ai-based-interview/blob/f70caa95eb10eefd54d82c7c9552d0eb2baaeed3/backend/src/workers/openai.interview.woker.ts#L24) | Unresolved argument of openai#default |
-| 48 | `OPENAI-002` | [backend/src/workers/openai.interview.woker.ts:28](https://github.com/Dushant-A-Banpurkar/ai-based-interview/blob/f70caa95eb10eefd54d82c7c9552d0eb2baaeed3/backend/src/workers/openai.interview.woker.ts#L28) | Unresolved argument of openai#default |
-| 49 | `OPENAI-003` | [backend/src/workers/interview.worker.ts:18](https://github.com/Dushant-A-Banpurkar/ai-based-interview/blob/f70caa95eb10eefd54d82c7c9552d0eb2baaeed3/backend/src/workers/interview.worker.ts#L18) | Cannot verify openai#default httpAgent |
-| 50 | `OPENAI-003` | [backend/src/workers/interview.worker.ts:22](https://github.com/Dushant-A-Banpurkar/ai-based-interview/blob/f70caa95eb10eefd54d82c7c9552d0eb2baaeed3/backend/src/workers/interview.worker.ts#L22) | Cannot verify openai#default httpAgent |
-| 51 | `OPENAI-003` | [backend/src/workers/openai.interview.woker.ts:24](https://github.com/Dushant-A-Banpurkar/ai-based-interview/blob/f70caa95eb10eefd54d82c7c9552d0eb2baaeed3/backend/src/workers/openai.interview.woker.ts#L24) | Cannot verify openai#default httpAgent |
-| 52 | `OPENAI-003` | [backend/src/workers/openai.interview.woker.ts:28](https://github.com/Dushant-A-Banpurkar/ai-based-interview/blob/f70caa95eb10eefd54d82c7c9552d0eb2baaeed3/backend/src/workers/openai.interview.woker.ts#L28) | Cannot verify openai#default httpAgent |
+| 45 | `OPENAI-002` | [backend/src/workers/interview.worker.ts:18](https://github.com/Dushant-A-Banpurkar/ai-based-interview/blob/f70caa95eb10eefd54d82c7c9552d0eb2baaeed3/backend/src/workers/interview.worker.ts#L18) | A condition decides whether openai#default runs |
+| 46 | `OPENAI-002` | [backend/src/workers/interview.worker.ts:22](https://github.com/Dushant-A-Banpurkar/ai-based-interview/blob/f70caa95eb10eefd54d82c7c9552d0eb2baaeed3/backend/src/workers/interview.worker.ts#L22) | A condition decides whether openai#default runs |
+| 47 | `OPENAI-002` | [backend/src/workers/openai.interview.woker.ts:24](https://github.com/Dushant-A-Banpurkar/ai-based-interview/blob/f70caa95eb10eefd54d82c7c9552d0eb2baaeed3/backend/src/workers/openai.interview.woker.ts#L24) | A condition decides whether openai#default runs |
+| 48 | `OPENAI-002` | [backend/src/workers/openai.interview.woker.ts:28](https://github.com/Dushant-A-Banpurkar/ai-based-interview/blob/f70caa95eb10eefd54d82c7c9552d0eb2baaeed3/backend/src/workers/openai.interview.woker.ts#L28) | A condition decides whether openai#default runs |
+| 49 | `OPENAI-003` | [backend/src/workers/interview.worker.ts:18](https://github.com/Dushant-A-Banpurkar/ai-based-interview/blob/f70caa95eb10eefd54d82c7c9552d0eb2baaeed3/backend/src/workers/interview.worker.ts#L18) | A condition decides whether openai#default runs |
+| 50 | `OPENAI-003` | [backend/src/workers/interview.worker.ts:22](https://github.com/Dushant-A-Banpurkar/ai-based-interview/blob/f70caa95eb10eefd54d82c7c9552d0eb2baaeed3/backend/src/workers/interview.worker.ts#L22) | A condition decides whether openai#default runs |
+| 51 | `OPENAI-003` | [backend/src/workers/openai.interview.woker.ts:24](https://github.com/Dushant-A-Banpurkar/ai-based-interview/blob/f70caa95eb10eefd54d82c7c9552d0eb2baaeed3/backend/src/workers/openai.interview.woker.ts#L24) | A condition decides whether openai#default runs |
+| 52 | `OPENAI-003` | [backend/src/workers/openai.interview.woker.ts:28](https://github.com/Dushant-A-Banpurkar/ai-based-interview/blob/f70caa95eb10eefd54d82c7c9552d0eb2baaeed3/backend/src/workers/openai.interview.woker.ts#L28) | A condition decides whether openai#default runs |
 | 53 | `RTK-009` | [frontend/src/store/slices/interviewSlice.ts:85](https://github.com/Dushant-A-Banpurkar/ai-based-interview/blob/f70caa95eb10eefd54d82c7c9552d0eb2baaeed3/frontend/src/store/slices/interviewSlice.ts#L85) | Cannot verify @reduxjs/toolkit#createSlice initialState |
 | 54 | `SOCKETIO-001` | [backend/src/socket/interview.handler.ts:145](https://github.com/Dushant-A-Banpurkar/ai-based-interview/blob/f70caa95eb10eefd54d82c7c9552d0eb2baaeed3/backend/src/socket/interview.handler.ts#L145) | Unresolved argument of socket.io#Server |
 | 55 | `SOCKETIO-001` | [backend/src/socket/interview.handler.ts:202](https://github.com/Dushant-A-Banpurkar/ai-based-interview/blob/f70caa95eb10eefd54d82c7c9552d0eb2baaeed3/backend/src/socket/interview.handler.ts#L202) | Unresolved argument of socket.io#Server |
@@ -271,7 +272,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Dushant-A-Banpurkar/ai-based-interview.git

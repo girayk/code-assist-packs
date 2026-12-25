@@ -1,26 +1,26 @@
 # aabhushanCD/spims
 
-The scan reported 1 warning. Nobody has reviewed the warning yet.
+The scan reported 1 warning. The review confirmed it.
 
 | | |
 |---|---|
 | Project | [aabhushanCD/spims](https://github.com/aabhushanCD/spims), "Smart Pharmacy Inventory Management System — root quality-gate scripts" |
 | Commit | [`68b0f09`](https://github.com/aabhushanCD/spims/tree/68b0f09fd7cfb256956656327a9e7e1653d9d646) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 763 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 2,308 checks. A check is one rule applied to one place in the code.
+Code Assist made 2,305 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 1 | Code Assist found that the code breaks the rule |
-| Passed | 1,997 | The code follows the rule |
+| Passed | 1,994 | The code follows the rule |
 | Open | 262 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 48 | The rule does not concern this place or the installed version |
-| **Total** | **2,308** | |
+| **Total** | **2,305** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
@@ -35,7 +35,7 @@ Every check is listed in [aabhushanCD__spims.csv](aabhushanCD__spims.csv). Some 
 | Rule | `MONGOOSE-009` ([source](https://github.com/Automattic/mongoose/blob/afe43c422f9fd707ebeb02faf25b989c9d7ef02f/docs/migrating_to_9.md#L95-L114)) |
 | Severity | Warning |
 | Library | `mongoose` 9.12.2 |
-| Review | Not reviewed |
+| Review | Confirmed by reading the code |
 
 **Problem.** The `new` and `returnOriginal` options of findOneAndUpdate(), findByIdAndUpdate() and findOneAndReplace() are deprecated since Mongoose 9.2.0 and print a runtime deprecation warning.
 
@@ -54,7 +54,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 262 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 242 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 20 | It is added in a way that the source does not show completely. |
 | **Total** | **262** | |
 
 <details>
@@ -65,15 +66,15 @@ The following table groups the open checks by the reason that Code Assist record
 | 1 | `AXIOS-005` | [client/src/api/apiClient.ts:54](https://github.com/aabhushanCD/spims/blob/68b0f09fd7cfb256956656327a9e7e1653d9d646/client/src/api/apiClient.ts#L54) | Cannot verify axios#default.create baseUrl, withXsrfToken |
 | 2 | `AXIOS-008` | [client/src/api/apiClient.ts:54](https://github.com/aabhushanCD/spims/blob/68b0f09fd7cfb256956656327a9e7e1653d9d646/client/src/api/apiClient.ts#L54) | Cannot verify axios#default.create transitional.silentJSONParsing, transitional.forcedJSONParsing, transitional.clarifyTimeoutError, transitional.legacyIntercep |
 | 3 | `AXIOS-011` | [client/src/api/apiClient.ts:54](https://github.com/aabhushanCD/spims/blob/68b0f09fd7cfb256956656327a9e7e1653d9d646/client/src/api/apiClient.ts#L54) | Cannot verify axios#default.create validateStatus |
-| 4 | `EXPRESS-005` | [server/src/app/createApp.ts:165](https://github.com/aabhushanCD/spims/blob/68b0f09fd7cfb256956656327a9e7e1653d9d646/server/src/app/createApp.ts#L165) | Unresolved argument of express#default |
+| 4 | `EXPRESS-005` | [server/src/app/createApp.ts:165](https://github.com/aabhushanCD/spims/blob/68b0f09fd7cfb256956656327a9e7e1653d9d646/server/src/app/createApp.ts#L165) | A condition decides whether express#default runs |
 | 5 | `EXPRESS-005` | [server/src/app/createApp.ts:168](https://github.com/aabhushanCD/spims/blob/68b0f09fd7cfb256956656327a9e7e1653d9d646/server/src/app/createApp.ts#L168) | Unresolved condition argument of express#default |
 | 6 | `EXPRESS-005` | [server/src/modules/config/routes/config.route.test.ts:9](https://github.com/aabhushanCD/spims/blob/68b0f09fd7cfb256956656327a9e7e1653d9d646/server/src/modules/config/routes/config.route.test.ts#L9) | Unresolved condition argument of express#default |
 | 7 | `EXPRESS-007` | [server/src/app/createApp.ts:131](https://github.com/aabhushanCD/spims/blob/68b0f09fd7cfb256956656327a9e7e1653d9d646/server/src/app/createApp.ts#L131) | Unresolved argument of express#default |
-| 8 | `EXPRESS-010` | [server/src/app/createApp.ts:64](https://github.com/aabhushanCD/spims/blob/68b0f09fd7cfb256956656327a9e7e1653d9d646/server/src/app/createApp.ts#L64) | Unresolved argument of express#default |
-| 9 | `EXPRESS-010` | [server/src/app/createApp.ts:66](https://github.com/aabhushanCD/spims/blob/68b0f09fd7cfb256956656327a9e7e1653d9d646/server/src/app/createApp.ts#L66) | Unresolved argument of express#default |
-| 10 | `EXPRESS-011` | [server/src/app/createApp.ts:64](https://github.com/aabhushanCD/spims/blob/68b0f09fd7cfb256956656327a9e7e1653d9d646/server/src/app/createApp.ts#L64) | Unresolved argument of express#default |
-| 11 | `EXPRESS-011` | [server/src/app/createApp.ts:66](https://github.com/aabhushanCD/spims/blob/68b0f09fd7cfb256956656327a9e7e1653d9d646/server/src/app/createApp.ts#L66) | Unresolved argument of express#default |
-| 12 | `EXPRESS-022` | [server/src/app/createApp.ts:151](https://github.com/aabhushanCD/spims/blob/68b0f09fd7cfb256956656327a9e7e1653d9d646/server/src/app/createApp.ts#L151) | Unresolved argument of express#default.Router |
+| 8 | `EXPRESS-010` | [server/src/app/createApp.ts:64](https://github.com/aabhushanCD/spims/blob/68b0f09fd7cfb256956656327a9e7e1653d9d646/server/src/app/createApp.ts#L64) | A condition decides whether express#default runs |
+| 9 | `EXPRESS-010` | [server/src/app/createApp.ts:66](https://github.com/aabhushanCD/spims/blob/68b0f09fd7cfb256956656327a9e7e1653d9d646/server/src/app/createApp.ts#L66) | A condition decides whether express#default runs |
+| 10 | `EXPRESS-011` | [server/src/app/createApp.ts:64](https://github.com/aabhushanCD/spims/blob/68b0f09fd7cfb256956656327a9e7e1653d9d646/server/src/app/createApp.ts#L64) | A condition decides whether express#default runs |
+| 11 | `EXPRESS-011` | [server/src/app/createApp.ts:66](https://github.com/aabhushanCD/spims/blob/68b0f09fd7cfb256956656327a9e7e1653d9d646/server/src/app/createApp.ts#L66) | A condition decides whether express#default runs |
+| 12 | `EXPRESS-022` | [server/src/app/createApp.ts:151](https://github.com/aabhushanCD/spims/blob/68b0f09fd7cfb256956656327a9e7e1653d9d646/server/src/app/createApp.ts#L151) | A condition decides whether express#default.Router runs |
 | 13 | `EXPRESS-022` | [server/src/modules/audit/routes/audit.routes.ts:9](https://github.com/aabhushanCD/spims/blob/68b0f09fd7cfb256956656327a9e7e1653d9d646/server/src/modules/audit/routes/audit.routes.ts#L9) | Unresolved argument of express#Router |
 | 14 | `EXPRESS-022` | [server/src/modules/auth/routes/auth.route.ts:89](https://github.com/aabhushanCD/spims/blob/68b0f09fd7cfb256956656327a9e7e1653d9d646/server/src/modules/auth/routes/auth.route.ts#L89) | Unresolved argument of express#default.Router |
 | 15 | `EXPRESS-022` | [server/src/modules/auth/routes/auth.route.ts:98](https://github.com/aabhushanCD/spims/blob/68b0f09fd7cfb256956656327a9e7e1653d9d646/server/src/modules/auth/routes/auth.route.ts#L98) | Unresolved argument of express#default.Router |
@@ -232,18 +233,18 @@ The following table groups the open checks by the reason that Code Assist record
 | 168 | `EXPRESS-022` | [server/src/modules/user/routes/user.route.ts:72](https://github.com/aabhushanCD/spims/blob/68b0f09fd7cfb256956656327a9e7e1653d9d646/server/src/modules/user/routes/user.route.ts#L72) | Unresolved argument of express#default.Router |
 | 169 | `EXPRESS-022` | [server/src/modules/user/routes/user.route.ts:78](https://github.com/aabhushanCD/spims/blob/68b0f09fd7cfb256956656327a9e7e1653d9d646/server/src/modules/user/routes/user.route.ts#L78) | Unresolved argument of express#default.Router |
 | 170 | `EXPRESS-022` | [server/src/modules/user/routes/user.route.ts:85](https://github.com/aabhushanCD/spims/blob/68b0f09fd7cfb256956656327a9e7e1653d9d646/server/src/modules/user/routes/user.route.ts#L85) | Unresolved argument of express#default.Router |
-| 171 | `IOREDIS-009` | [server/src/config/redis.config.ts:12](https://github.com/aabhushanCD/spims/blob/68b0f09fd7cfb256956656327a9e7e1653d9d646/server/src/config/redis.config.ts#L12) | Cannot verify ioredis#Redis protocol |
-| 172 | `IOREDIS-009` | [server/src/config/redis.config.ts:13](https://github.com/aabhushanCD/spims/blob/68b0f09fd7cfb256956656327a9e7e1653d9d646/server/src/config/redis.config.ts#L13) | Cannot verify ioredis#Redis protocol |
-| 173 | `IOREDIS-010` | [server/src/config/redis.config.ts:12](https://github.com/aabhushanCD/spims/blob/68b0f09fd7cfb256956656327a9e7e1653d9d646/server/src/config/redis.config.ts#L12) | Cannot verify ioredis#Redis sentinels |
-| 174 | `IOREDIS-010` | [server/src/config/redis.config.ts:13](https://github.com/aabhushanCD/spims/blob/68b0f09fd7cfb256956656327a9e7e1653d9d646/server/src/config/redis.config.ts#L13) | Cannot verify ioredis#Redis sentinels |
-| 175 | `IOREDIS-011` | [server/src/config/redis.config.ts:12](https://github.com/aabhushanCD/spims/blob/68b0f09fd7cfb256956656327a9e7e1653d9d646/server/src/config/redis.config.ts#L12) | Cannot verify ioredis#Redis name |
-| 176 | `IOREDIS-011` | [server/src/config/redis.config.ts:13](https://github.com/aabhushanCD/spims/blob/68b0f09fd7cfb256956656327a9e7e1653d9d646/server/src/config/redis.config.ts#L13) | Cannot verify ioredis#Redis name |
-| 177 | `IOREDIS-016` | [server/src/config/redis.config.ts:12](https://github.com/aabhushanCD/spims/blob/68b0f09fd7cfb256956656327a9e7e1653d9d646/server/src/config/redis.config.ts#L12) | Cannot verify ioredis#Redis retryStrategy |
-| 178 | `IOREDIS-016` | [server/src/config/redis.config.ts:13](https://github.com/aabhushanCD/spims/blob/68b0f09fd7cfb256956656327a9e7e1653d9d646/server/src/config/redis.config.ts#L13) | Cannot verify ioredis#Redis retryStrategy |
-| 179 | `IOREDIS-017` | [server/src/config/redis.config.ts:12](https://github.com/aabhushanCD/spims/blob/68b0f09fd7cfb256956656327a9e7e1653d9d646/server/src/config/redis.config.ts#L12) | Cannot verify ioredis#Redis maxRetriesPerRequest |
-| 180 | `IOREDIS-017` | [server/src/config/redis.config.ts:13](https://github.com/aabhushanCD/spims/blob/68b0f09fd7cfb256956656327a9e7e1653d9d646/server/src/config/redis.config.ts#L13) | Cannot verify ioredis#Redis maxRetriesPerRequest |
-| 181 | `IOREDIS-019` | [server/src/config/redis.config.ts:12](https://github.com/aabhushanCD/spims/blob/68b0f09fd7cfb256956656327a9e7e1653d9d646/server/src/config/redis.config.ts#L12) | Cannot verify ioredis#Redis himportFieldsets |
-| 182 | `IOREDIS-019` | [server/src/config/redis.config.ts:13](https://github.com/aabhushanCD/spims/blob/68b0f09fd7cfb256956656327a9e7e1653d9d646/server/src/config/redis.config.ts#L13) | Cannot verify ioredis#Redis himportFieldsets |
+| 171 | `IOREDIS-009` | [server/src/config/redis.config.ts:12](https://github.com/aabhushanCD/spims/blob/68b0f09fd7cfb256956656327a9e7e1653d9d646/server/src/config/redis.config.ts#L12) | A condition decides whether ioredis#Redis runs |
+| 172 | `IOREDIS-009` | [server/src/config/redis.config.ts:13](https://github.com/aabhushanCD/spims/blob/68b0f09fd7cfb256956656327a9e7e1653d9d646/server/src/config/redis.config.ts#L13) | A condition decides whether ioredis#Redis runs |
+| 173 | `IOREDIS-010` | [server/src/config/redis.config.ts:12](https://github.com/aabhushanCD/spims/blob/68b0f09fd7cfb256956656327a9e7e1653d9d646/server/src/config/redis.config.ts#L12) | A condition decides whether ioredis#Redis runs |
+| 174 | `IOREDIS-010` | [server/src/config/redis.config.ts:13](https://github.com/aabhushanCD/spims/blob/68b0f09fd7cfb256956656327a9e7e1653d9d646/server/src/config/redis.config.ts#L13) | A condition decides whether ioredis#Redis runs |
+| 175 | `IOREDIS-011` | [server/src/config/redis.config.ts:12](https://github.com/aabhushanCD/spims/blob/68b0f09fd7cfb256956656327a9e7e1653d9d646/server/src/config/redis.config.ts#L12) | A condition decides whether ioredis#Redis runs |
+| 176 | `IOREDIS-011` | [server/src/config/redis.config.ts:13](https://github.com/aabhushanCD/spims/blob/68b0f09fd7cfb256956656327a9e7e1653d9d646/server/src/config/redis.config.ts#L13) | A condition decides whether ioredis#Redis runs |
+| 177 | `IOREDIS-016` | [server/src/config/redis.config.ts:12](https://github.com/aabhushanCD/spims/blob/68b0f09fd7cfb256956656327a9e7e1653d9d646/server/src/config/redis.config.ts#L12) | A condition decides whether ioredis#Redis runs |
+| 178 | `IOREDIS-016` | [server/src/config/redis.config.ts:13](https://github.com/aabhushanCD/spims/blob/68b0f09fd7cfb256956656327a9e7e1653d9d646/server/src/config/redis.config.ts#L13) | A condition decides whether ioredis#Redis runs |
+| 179 | `IOREDIS-017` | [server/src/config/redis.config.ts:12](https://github.com/aabhushanCD/spims/blob/68b0f09fd7cfb256956656327a9e7e1653d9d646/server/src/config/redis.config.ts#L12) | A condition decides whether ioredis#Redis runs |
+| 180 | `IOREDIS-017` | [server/src/config/redis.config.ts:13](https://github.com/aabhushanCD/spims/blob/68b0f09fd7cfb256956656327a9e7e1653d9d646/server/src/config/redis.config.ts#L13) | A condition decides whether ioredis#Redis runs |
+| 181 | `IOREDIS-019` | [server/src/config/redis.config.ts:12](https://github.com/aabhushanCD/spims/blob/68b0f09fd7cfb256956656327a9e7e1653d9d646/server/src/config/redis.config.ts#L12) | A condition decides whether ioredis#Redis runs |
+| 182 | `IOREDIS-019` | [server/src/config/redis.config.ts:13](https://github.com/aabhushanCD/spims/blob/68b0f09fd7cfb256956656327a9e7e1653d9d646/server/src/config/redis.config.ts#L13) | A condition decides whether ioredis#Redis runs |
 | 183 | `JWT-002` | [server/src/modules/auth/utils/authTokens.ts:55](https://github.com/aabhushanCD/spims/blob/68b0f09fd7cfb256956656327a9e7e1653d9d646/server/src/modules/auth/utils/authTokens.ts#L55) | Unresolved argument of jsonwebtoken#default.sign |
 | 184 | `JWT-002` | [server/src/modules/auth/utils/authTokens.ts:70](https://github.com/aabhushanCD/spims/blob/68b0f09fd7cfb256956656327a9e7e1653d9d646/server/src/modules/auth/utils/authTokens.ts#L70) | Unresolved argument of jsonwebtoken#default.sign |
 | 185 | `JWT-002` | [server/src/shared/utils/generateJwtToken.ts:14](https://github.com/aabhushanCD/spims/blob/68b0f09fd7cfb256956656327a9e7e1653d9d646/server/src/shared/utils/generateJwtToken.ts#L14) | Unresolved argument of jsonwebtoken#default.sign |
@@ -251,8 +252,8 @@ The following table groups the open checks by the reason that Code Assist record
 | 187 | `JWT-003` | [server/src/modules/auth/utils/authTokens.ts:112](https://github.com/aabhushanCD/spims/blob/68b0f09fd7cfb256956656327a9e7e1653d9d646/server/src/modules/auth/utils/authTokens.ts#L112) | Unresolved argument of jsonwebtoken#default.verify |
 | 188 | `JWT-004` | [server/src/modules/auth/utils/authTokens.ts:85](https://github.com/aabhushanCD/spims/blob/68b0f09fd7cfb256956656327a9e7e1653d9d646/server/src/modules/auth/utils/authTokens.ts#L85) | Unresolved argument of jsonwebtoken#default.verify |
 | 189 | `JWT-004` | [server/src/modules/auth/utils/authTokens.ts:112](https://github.com/aabhushanCD/spims/blob/68b0f09fd7cfb256956656327a9e7e1653d9d646/server/src/modules/auth/utils/authTokens.ts#L112) | Unresolved argument of jsonwebtoken#default.verify |
-| 190 | `MONGOOSE-006` | [server/src/scripts/backfillNotificationRecipientTimestamps.ts:36](https://github.com/aabhushanCD/spims/blob/68b0f09fd7cfb256956656327a9e7e1653d9d646/server/src/scripts/backfillNotificationRecipientTimestamps.ts#L36) | Unresolved argument of mongoose#model |
-| 191 | `MONGOOSE-007` | [server/test/integration/coreFlows.integration.test.ts:195](https://github.com/aabhushanCD/spims/blob/68b0f09fd7cfb256956656327a9e7e1653d9d646/server/test/integration/coreFlows.integration.test.ts#L195) | Unresolved argument of mongoose#model |
+| 190 | `MONGOOSE-006` | [server/src/scripts/backfillNotificationRecipientTimestamps.ts:36](https://github.com/aabhushanCD/spims/blob/68b0f09fd7cfb256956656327a9e7e1653d9d646/server/src/scripts/backfillNotificationRecipientTimestamps.ts#L36) | A condition decides whether mongoose#model runs |
+| 191 | `MONGOOSE-007` | [server/test/integration/coreFlows.integration.test.ts:195](https://github.com/aabhushanCD/spims/blob/68b0f09fd7cfb256956656327a9e7e1653d9d646/server/test/integration/coreFlows.integration.test.ts#L195) | A condition decides whether mongoose#model runs |
 | 192 | `MULTER-004` | [server/src/modules/purchase/middleware/invoiceUpload.middleware.ts:35](https://github.com/aabhushanCD/spims/blob/68b0f09fd7cfb256956656327a9e7e1653d9d646/server/src/modules/purchase/middleware/invoiceUpload.middleware.ts#L35) | Cannot verify multer#default limits.fileSize |
 | 193 | `NODEMAILER-009` | [server/src/shared/provider/email.provider.ts:60](https://github.com/aabhushanCD/spims/blob/68b0f09fd7cfb256956656327a9e7e1653d9d646/server/src/shared/provider/email.provider.ts#L60) | Cannot verify nodemailer#default.createTransport secure |
 | 194 | `RHF-001` | [client/src/components/ui/form.tsx:34](https://github.com/aabhushanCD/spims/blob/68b0f09fd7cfb256956656327a9e7e1653d9d646/client/src/components/ui/form.tsx#L34) | Cannot verify react-hook-form#Controller render |
@@ -351,17 +352,17 @@ The following table lists the libraries in this project that have a rule pack.
 | `ioredis` | 6.0.0 | 0 | 0 | 12 | 0 |
 | `multer` | 2.5.0 | 0 | 7 | 1 | 0 |
 | `@vitejs/plugin-react` | 6.3.0 | 0 | 5 | 0 | 1 |
-| `i18next` | 27.2.5 | 0 | 5 | 0 | 0 |
 | `cors` | 2.8.6 | 0 | 2 | 0 | 0 |
+| `i18next` | 27.2.5 | 0 | 2 | 0 | 0 |
 | `vite` | 8.3.8 | 0 | 1 | 1 | 0 |
 | `react-dom` | 19.3.1 | 0 | 1 | 0 | 0 |
 | `cookie-parser` | 1.4.7 | 0 | 0 | 0 | 0 |
 | `react-router` | 8.5.2 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 4.3.5 | 0 | 0 | 0 | 0 |
-| **Total** | | **1** | **1,997** | **262** | **48** |
+| **Total** | | **1** | **1,994** | **262** | **48** |
 
 <details>
-<summary>Results by rule (144 rules)</summary>
+<summary>Results by rule (143 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
@@ -392,7 +393,6 @@ The following table lists the libraries in this project that have a rule pack.
 | [`HELMET-016`](https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/index.ts#L210-L225) | 0 | 0 | 0 | 1 |
 | [`HELMET-017`](https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/index.ts#L334-L347) | 0 | 0 | 0 | 1 |
 | [`I18NEXT-001`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L369-L371) | 0 | 1 | 0 | 0 |
-| [`I18NEXT-008`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L520-L534) | 0 | 3 | 0 | 0 |
 | [`I18NEXT-016`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/EventEmitter.js#L17-L24) | 0 | 1 | 0 | 0 |
 | [`IOREDIS-009`](https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/lib/Redis.ts#L1486-L1490) | 0 | 0 | 2 | 0 |
 | [`IOREDIS-010`](https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/lib/connectors/SentinelConnector/index.ts#L92-L97) | 0 | 0 | 2 | 0 |
@@ -527,7 +527,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/aabhushanCD/spims.git

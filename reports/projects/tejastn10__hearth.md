@@ -1,13 +1,13 @@
 # tejastn10/hearth
 
-The scan reported 1 warning. Nobody has reviewed the warning yet.
+The scan reported 1 warning. The review confirmed it.
 
 | | |
 |---|---|
 | Project | [tejastn10/hearth](https://github.com/tejastn10/hearth) |
 | Commit | [`63b8e41`](https://github.com/tejastn10/hearth/tree/63b8e41df95e3bfd6dd4cbaddb966776054a7bd8) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 47 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -35,7 +35,7 @@ Every check is listed in [tejastn10__hearth.csv](tejastn10__hearth.csv). Some ro
 | Rule | `RXJS-011` ([source](https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/docs_app/content/guide/importing.md#L11-L30)) |
 | Severity | Warning |
 | Library | `rxjs` 7.8.2 |
-| Review | Not reviewed |
+| Review | Confirmed by a script |
 
 **Problem.** Since RxJS 7.2 the documented import site for pipeable operators is 'rxjs'; importing from 'rxjs/operators' is deprecated for almost all operators (only a few old operators such as merge/concat/zip/race/combineLatest/onErrorResumeNext/partition remain there) and the path is announced for removal in a future major. The module is still exported in 7.8.2, so the rule is advisory.
 
@@ -54,8 +54,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 17 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| A module or registration cannot be read | 2 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 13 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 6 | It is added in a way that the source does not show completely. |
 | **Total** | **19** | |
 
 <details>
@@ -68,8 +68,8 @@ The following table groups the open checks by the reason that Code Assist record
 | 3 | `IOREDIS-016` | [src/cache/redis/redis.service.ts:20](https://github.com/tejastn10/hearth/blob/63b8e41df95e3bfd6dd4cbaddb966776054a7bd8/src/cache/redis/redis.service.ts#L20) | Cannot verify ioredis#default retryStrategy |
 | 4 | `IOREDIS-017` | [src/cache/redis/redis.service.ts:20](https://github.com/tejastn10/hearth/blob/63b8e41df95e3bfd6dd4cbaddb966776054a7bd8/src/cache/redis/redis.service.ts#L20) | Cannot verify ioredis#default maxRetriesPerRequest |
 | 5 | `IOREDIS-019` | [src/cache/redis/redis.service.ts:20](https://github.com/tejastn10/hearth/blob/63b8e41df95e3bfd6dd4cbaddb966776054a7bd8/src/cache/redis/redis.service.ts#L20) | Cannot verify ioredis#default himportFieldsets |
-| 6 | `MONGOOSE-005` | [src/database/database.connection.ts:30](https://github.com/tejastn10/hearth/blob/63b8e41df95e3bfd6dd4cbaddb966776054a7bd8/src/database/database.connection.ts#L30) | Unresolved argument of mongoose#default.connect |
-| 7 | `MONGOOSE-012` | [src/database/database.connection.ts:30](https://github.com/tejastn10/hearth/blob/63b8e41df95e3bfd6dd4cbaddb966776054a7bd8/src/database/database.connection.ts#L30) | Unresolved argument of mongoose#default.connect |
+| 6 | `MONGOOSE-005` | [src/database/database.connection.ts:30](https://github.com/tejastn10/hearth/blob/63b8e41df95e3bfd6dd4cbaddb966776054a7bd8/src/database/database.connection.ts#L30) | A condition decides whether mongoose#default.connect runs |
+| 7 | `MONGOOSE-012` | [src/database/database.connection.ts:30](https://github.com/tejastn10/hearth/blob/63b8e41df95e3bfd6dd4cbaddb966776054a7bd8/src/database/database.connection.ts#L30) | A condition decides whether mongoose#default.connect runs |
 | 8 | `NEST-HEALTH-002` | [src/app.controller.ts:47](https://github.com/tejastn10/hearth/blob/63b8e41df95e3bfd6dd4cbaddb966776054a7bd8/src/app.controller.ts#L47) | Unresolved unit value |
 | 9 | `NEST-HEALTH-004` | [src/app.controller.ts:49](https://github.com/tejastn10/hearth/blob/63b8e41df95e3bfd6dd4cbaddb966776054a7bd8/src/app.controller.ts#L49) | Unresolved argument of @nestjs/terminus#DiskHealthIndicator |
 | 10 | `NEST-INT-002` | [src/main.ts:58](https://github.com/tejastn10/hearth/blob/63b8e41df95e3bfd6dd4cbaddb966776054a7bd8/src/main.ts#L58) | Unproven argument context |
@@ -78,10 +78,10 @@ The following table groups the open checks by the reason that Code Assist record
 | 13 | `NEST-PIPE-001` | [src/core/v1/controllers/core.controller.ts:26](https://github.com/tejastn10/hearth/blob/63b8e41df95e3bfd6dd4cbaddb966776054a7bd8/src/core/v1/controllers/core.controller.ts#L26) | Unproven argument context |
 | 14 | `NEST-PIPE-001` | [src/crux/v1/controllers/crux.controller.ts:26](https://github.com/tejastn10/hearth/blob/63b8e41df95e3bfd6dd4cbaddb966776054a7bd8/src/crux/v1/controllers/crux.controller.ts#L26) | Unproven argument context |
 | 15 | `NEST-PIPE-002` | [src/main.ts:57](https://github.com/tejastn10/hearth/blob/63b8e41df95e3bfd6dd4cbaddb966776054a7bd8/src/main.ts#L57) | Unproven argument context |
-| 16 | `NEST-UPLOAD-003` | [src/main.ts:27](https://github.com/tejastn10/hearth/blob/63b8e41df95e3bfd6dd4cbaddb966776054a7bd8/src/main.ts#L27) | Unresolved argument of @nestjs/platform-fastify#FastifyAdapter |
+| 16 | `NEST-UPLOAD-003` | [src/main.ts:27](https://github.com/tejastn10/hearth/blob/63b8e41df95e3bfd6dd4cbaddb966776054a7bd8/src/main.ts#L27) | A condition decides whether @nestjs/platform-fastify#FastifyAdapter runs |
 | 17 | `NEST-VALIDATE-002` | [src/core/v1/controllers/core.controller.ts:26](https://github.com/tejastn10/hearth/blob/63b8e41df95e3bfd6dd4cbaddb966776054a7bd8/src/core/v1/controllers/core.controller.ts#L26) | Unresolved argument of @nestjs/common#ValidationPipe |
 | 18 | `NEST-VALIDATE-002` | [src/crux/v1/controllers/crux.controller.ts:26](https://github.com/tejastn10/hearth/blob/63b8e41df95e3bfd6dd4cbaddb966776054a7bd8/src/crux/v1/controllers/crux.controller.ts#L26) | Unresolved argument of @nestjs/common#ValidationPipe |
-| 19 | `RXJS-008` | [src/interceptors/exception.interceptor.ts:41](https://github.com/tejastn10/hearth/blob/63b8e41df95e3bfd6dd4cbaddb966776054a7bd8/src/interceptors/exception.interceptor.ts#L41) | Unresolved argument of rxjs#throwError |
+| 19 | `RXJS-008` | [src/interceptors/exception.interceptor.ts:41](https://github.com/tejastn10/hearth/blob/63b8e41df95e3bfd6dd4cbaddb966776054a7bd8/src/interceptors/exception.interceptor.ts#L41) | A condition decides whether rxjs#throwError runs |
 
 </details>
 
@@ -169,7 +169,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/tejastn10/hearth.git

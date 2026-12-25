@@ -1,5 +1,5 @@
 library,rule,outcome,file,line,reason
-date-fns,DATEFNS-008,Open,src/lib/lightningChart.ts,30,Unresolved argument of date-fns#format
+date-fns,DATEFNS-008,Open,src/lib/lightningChart.ts,30,A condition decides whether date-fns#format runs
 openapi-fetch,OPENAPI-FETCH-004,Passed,src/api/index.ts,308,
 openapi-fetch,OPENAPI-FETCH-004,Passed,src/api/index.ts,316,
 openapi-fetch,OPENAPI-FETCH-004,Passed,src/api/index.ts,327,
@@ -66,11 +66,11 @@ openapi-fetch,OPENAPI-FETCH-007,Not applicable,src/api/client.ts,15,
 openapi-fetch,OPENAPI-FETCH-007,Not applicable,src/api/client.ts,18,
 openapi-fetch,OPENAPI-FETCH-008,Passed,src/api/client.ts,15,
 openapi-fetch,OPENAPI-FETCH-008,Passed,src/api/client.ts,18,
-svelte,SVELTE-006,Open,src/entrypoints/android.ts,38,"Cannot verify svelte#mount target, anchor, renderer"
-svelte,SVELTE-006,Open,src/entrypoints/archive.ts,27,"Cannot verify svelte#mount target, anchor, renderer"
-svelte,SVELTE-006,Open,src/entrypoints/ios.ts,40,"Cannot verify svelte#mount target, anchor, renderer"
-svelte,SVELTE-006,Open,src/entrypoints/main.ts,48,"Cannot verify svelte#mount target, anchor, renderer"
-svelte,SVELTE-006,Open,src/entrypoints/meteoair.ts,47,"Cannot verify svelte#mount target, anchor, renderer"
+svelte,SVELTE-006,Open,src/entrypoints/android.ts,38,A condition decides whether svelte#mount runs
+svelte,SVELTE-006,Open,src/entrypoints/archive.ts,27,A condition decides whether svelte#mount runs
+svelte,SVELTE-006,Open,src/entrypoints/ios.ts,40,A condition decides whether svelte#mount runs
+svelte,SVELTE-006,Open,src/entrypoints/main.ts,48,A condition decides whether svelte#mount runs
+svelte,SVELTE-006,Open,src/entrypoints/meteoair.ts,47,A condition decides whether svelte#mount runs
 svelte,SVELTE-006,Open,src/lib/studio/flightPage.ts,83,"Cannot verify svelte#mount target, anchor, renderer"
 vite,VITE-004,Not applicable,scripts/tests/features.test.ts,24,
 vite,VITE-004,Not applicable,scripts/tests/features.test.ts,30,

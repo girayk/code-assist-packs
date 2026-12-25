@@ -1,26 +1,26 @@
 # TryCaspian/Caspian
 
-The scan reported no problems. 54 of the 1,537 checks stayed open.
+The scan reported no problems. 54 of the 1,495 checks stayed open.
 
 | | |
 |---|---|
 | Project | [TryCaspian/Caspian](https://github.com/TryCaspian/Caspian), "AI-powered development environment" |
 | Commit | [`a254c97`](https://github.com/TryCaspian/Caspian/tree/a254c973df4c450d4f9807f1b38ba03b89c526b6) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 677 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 1,537 checks. A check is one rule applied to one place in the code.
+Code Assist made 1,495 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
-| Passed | 1,476 | The code follows the rule |
+| Passed | 1,434 | The code follows the rule |
 | Open | 54 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 7 | The rule does not concern this place or the installed version |
-| **Total** | **1,537** | |
+| **Total** | **1,495** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 54 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 47 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 7 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | **Total** | **54** | |
 
 <details>
@@ -41,59 +42,59 @@ The following table groups the open checks by the reason that Code Assist record
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
 | 1 | `DATEFNS-015` | [src/renderer/components/NewNodeModal/components/ExistingWorktreesList/components/WorktreesSection.tsx:58](https://github.com/TryCaspian/Caspian/blob/a254c973df4c450d4f9807f1b38ba03b89c526b6/src/renderer/components/NewNodeModal/components/ExistingWorktreesList/components/WorktreesSection.tsx#L58) | Unresolved argument of date-fns#formatDistanceToNow |
-| 2 | `DATEFNS-015` | [src/renderer/screens/main/components/NodeSidebar/components/NodeHoverCard.tsx:108](https://github.com/TryCaspian/Caspian/blob/a254c973df4c450d4f9807f1b38ba03b89c526b6/src/renderer/screens/main/components/NodeSidebar/components/NodeHoverCard.tsx#L108) | Unresolved argument of date-fns#formatDistanceToNow |
-| 3 | `DRIZZLE-006` | [src/lib/trpc/routers/nodes/procedures/create.ts:521](https://github.com/TryCaspian/Caspian/blob/a254c973df4c450d4f9807f1b38ba03b89c526b6/src/lib/trpc/routers/nodes/procedures/create.ts#L521) | Unresolved argument of drizzle-orm/better-sqlite3#drizzle |
-| 4 | `DRIZZLE-006` | [src/lib/trpc/routers/nodes/procedures/git-status.ts:100](https://github.com/TryCaspian/Caspian/blob/a254c973df4c450d4f9807f1b38ba03b89c526b6/src/lib/trpc/routers/nodes/procedures/git-status.ts#L100) | Unresolved argument of drizzle-orm/better-sqlite3#drizzle |
-| 5 | `DRIZZLE-006` | [src/lib/trpc/routers/nodes/procedures/git-status.ts:116](https://github.com/TryCaspian/Caspian/blob/a254c973df4c450d4f9807f1b38ba03b89c526b6/src/lib/trpc/routers/nodes/procedures/git-status.ts#L116) | Unresolved argument of drizzle-orm/better-sqlite3#drizzle |
-| 6 | `DRIZZLE-006` | [src/lib/trpc/routers/nodes/procedures/query.ts:70](https://github.com/TryCaspian/Caspian/blob/a254c973df4c450d4f9807f1b38ba03b89c526b6/src/lib/trpc/routers/nodes/procedures/query.ts#L70) | Unresolved argument of drizzle-orm/better-sqlite3#drizzle |
-| 7 | `DRIZZLE-006` | [src/lib/trpc/routers/nodes/procedures/query.ts:77](https://github.com/TryCaspian/Caspian/blob/a254c973df4c450d4f9807f1b38ba03b89c526b6/src/lib/trpc/routers/nodes/procedures/query.ts#L77) | Unresolved argument of drizzle-orm/better-sqlite3#drizzle |
-| 8 | `DRIZZLE-006` | [src/lib/trpc/routers/nodes/procedures/query.ts:84](https://github.com/TryCaspian/Caspian/blob/a254c973df4c450d4f9807f1b38ba03b89c526b6/src/lib/trpc/routers/nodes/procedures/query.ts#L84) | Unresolved argument of drizzle-orm/better-sqlite3#drizzle |
-| 9 | `DRIZZLE-006` | [src/lib/trpc/routers/nodes/utils/node-init.ts:105](https://github.com/TryCaspian/Caspian/blob/a254c973df4c450d4f9807f1b38ba03b89c526b6/src/lib/trpc/routers/nodes/utils/node-init.ts#L105) | Unresolved argument of drizzle-orm/better-sqlite3#drizzle |
-| 10 | `DRIZZLE-006` | [src/lib/trpc/routers/nodes/utils/node-init.ts:142](https://github.com/TryCaspian/Caspian/blob/a254c973df4c450d4f9807f1b38ba03b89c526b6/src/lib/trpc/routers/nodes/utils/node-init.ts#L142) | Unresolved argument of drizzle-orm/better-sqlite3#drizzle |
-| 11 | `DRIZZLE-006` | [src/lib/trpc/routers/nodes/utils/node-init.ts:156](https://github.com/TryCaspian/Caspian/blob/a254c973df4c450d4f9807f1b38ba03b89c526b6/src/lib/trpc/routers/nodes/utils/node-init.ts#L156) | Unresolved argument of drizzle-orm/better-sqlite3#drizzle |
-| 12 | `DRIZZLE-006` | [src/lib/trpc/routers/repositories/repositories.ts:67](https://github.com/TryCaspian/Caspian/blob/a254c973df4c450d4f9807f1b38ba03b89c526b6/src/lib/trpc/routers/repositories/repositories.ts#L67) | Unresolved argument of drizzle-orm/better-sqlite3#drizzle |
-| 13 | `DRIZZLE-006` | [src/lib/trpc/routers/repositories/repositories.ts:142](https://github.com/TryCaspian/Caspian/blob/a254c973df4c450d4f9807f1b38ba03b89c526b6/src/lib/trpc/routers/repositories/repositories.ts#L142) | Unresolved argument of drizzle-orm/better-sqlite3#drizzle |
-| 14 | `DRIZZLE-006` | [src/lib/trpc/routers/repositories/repositories.ts:408](https://github.com/TryCaspian/Caspian/blob/a254c973df4c450d4f9807f1b38ba03b89c526b6/src/lib/trpc/routers/repositories/repositories.ts#L408) | Unresolved argument of drizzle-orm/better-sqlite3#drizzle |
-| 15 | `DRIZZLE-006` | [src/lib/trpc/routers/repositories/repositories.ts:624](https://github.com/TryCaspian/Caspian/blob/a254c973df4c450d4f9807f1b38ba03b89c526b6/src/lib/trpc/routers/repositories/repositories.ts#L624) | Unresolved argument of drizzle-orm/better-sqlite3#drizzle |
-| 16 | `DRIZZLE-006` | [src/lib/trpc/routers/repositories/repositories.ts:803](https://github.com/TryCaspian/Caspian/blob/a254c973df4c450d4f9807f1b38ba03b89c526b6/src/lib/trpc/routers/repositories/repositories.ts#L803) | Unresolved argument of drizzle-orm/better-sqlite3#drizzle |
-| 17 | `DRIZZLE-006` | [src/lib/trpc/routers/repositories/repositories.ts:875](https://github.com/TryCaspian/Caspian/blob/a254c973df4c450d4f9807f1b38ba03b89c526b6/src/lib/trpc/routers/repositories/repositories.ts#L875) | Unresolved argument of drizzle-orm/better-sqlite3#drizzle |
-| 18 | `DRIZZLE-006` | [src/lib/trpc/routers/repositories/repositories.ts:984](https://github.com/TryCaspian/Caspian/blob/a254c973df4c450d4f9807f1b38ba03b89c526b6/src/lib/trpc/routers/repositories/repositories.ts#L984) | Unresolved argument of drizzle-orm/better-sqlite3#drizzle |
-| 19 | `DRIZZLE-018` | [src/lib/trpc/routers/settings/index.ts:25](https://github.com/TryCaspian/Caspian/blob/a254c973df4c450d4f9807f1b38ba03b89c526b6/src/lib/trpc/routers/settings/index.ts#L25) | Unresolved argument of drizzle-orm/better-sqlite3#drizzle |
+| 2 | `DATEFNS-015` | [src/renderer/screens/main/components/NodeSidebar/components/NodeHoverCard.tsx:108](https://github.com/TryCaspian/Caspian/blob/a254c973df4c450d4f9807f1b38ba03b89c526b6/src/renderer/screens/main/components/NodeSidebar/components/NodeHoverCard.tsx#L108) | A condition decides whether date-fns#formatDistanceToNow runs |
+| 3 | `DRIZZLE-006` | [src/lib/trpc/routers/nodes/procedures/create.ts:521](https://github.com/TryCaspian/Caspian/blob/a254c973df4c450d4f9807f1b38ba03b89c526b6/src/lib/trpc/routers/nodes/procedures/create.ts#L521) | A condition decides whether drizzle-orm/better-sqlite3#drizzle runs |
+| 4 | `DRIZZLE-006` | [src/lib/trpc/routers/nodes/procedures/git-status.ts:100](https://github.com/TryCaspian/Caspian/blob/a254c973df4c450d4f9807f1b38ba03b89c526b6/src/lib/trpc/routers/nodes/procedures/git-status.ts#L100) | A condition decides whether drizzle-orm/better-sqlite3#drizzle runs |
+| 5 | `DRIZZLE-006` | [src/lib/trpc/routers/nodes/procedures/git-status.ts:116](https://github.com/TryCaspian/Caspian/blob/a254c973df4c450d4f9807f1b38ba03b89c526b6/src/lib/trpc/routers/nodes/procedures/git-status.ts#L116) | A condition decides whether drizzle-orm/better-sqlite3#drizzle runs |
+| 6 | `DRIZZLE-006` | [src/lib/trpc/routers/nodes/procedures/query.ts:70](https://github.com/TryCaspian/Caspian/blob/a254c973df4c450d4f9807f1b38ba03b89c526b6/src/lib/trpc/routers/nodes/procedures/query.ts#L70) | A condition decides whether drizzle-orm/better-sqlite3#drizzle runs |
+| 7 | `DRIZZLE-006` | [src/lib/trpc/routers/nodes/procedures/query.ts:77](https://github.com/TryCaspian/Caspian/blob/a254c973df4c450d4f9807f1b38ba03b89c526b6/src/lib/trpc/routers/nodes/procedures/query.ts#L77) | A condition decides whether drizzle-orm/better-sqlite3#drizzle runs |
+| 8 | `DRIZZLE-006` | [src/lib/trpc/routers/nodes/procedures/query.ts:84](https://github.com/TryCaspian/Caspian/blob/a254c973df4c450d4f9807f1b38ba03b89c526b6/src/lib/trpc/routers/nodes/procedures/query.ts#L84) | A condition decides whether drizzle-orm/better-sqlite3#drizzle runs |
+| 9 | `DRIZZLE-006` | [src/lib/trpc/routers/nodes/utils/node-init.ts:105](https://github.com/TryCaspian/Caspian/blob/a254c973df4c450d4f9807f1b38ba03b89c526b6/src/lib/trpc/routers/nodes/utils/node-init.ts#L105) | A condition decides whether drizzle-orm/better-sqlite3#drizzle runs |
+| 10 | `DRIZZLE-006` | [src/lib/trpc/routers/nodes/utils/node-init.ts:142](https://github.com/TryCaspian/Caspian/blob/a254c973df4c450d4f9807f1b38ba03b89c526b6/src/lib/trpc/routers/nodes/utils/node-init.ts#L142) | A condition decides whether drizzle-orm/better-sqlite3#drizzle runs |
+| 11 | `DRIZZLE-006` | [src/lib/trpc/routers/nodes/utils/node-init.ts:156](https://github.com/TryCaspian/Caspian/blob/a254c973df4c450d4f9807f1b38ba03b89c526b6/src/lib/trpc/routers/nodes/utils/node-init.ts#L156) | A condition decides whether drizzle-orm/better-sqlite3#drizzle runs |
+| 12 | `DRIZZLE-006` | [src/lib/trpc/routers/repositories/repositories.ts:67](https://github.com/TryCaspian/Caspian/blob/a254c973df4c450d4f9807f1b38ba03b89c526b6/src/lib/trpc/routers/repositories/repositories.ts#L67) | A condition decides whether drizzle-orm/better-sqlite3#drizzle runs |
+| 13 | `DRIZZLE-006` | [src/lib/trpc/routers/repositories/repositories.ts:142](https://github.com/TryCaspian/Caspian/blob/a254c973df4c450d4f9807f1b38ba03b89c526b6/src/lib/trpc/routers/repositories/repositories.ts#L142) | A condition decides whether drizzle-orm/better-sqlite3#drizzle runs |
+| 14 | `DRIZZLE-006` | [src/lib/trpc/routers/repositories/repositories.ts:408](https://github.com/TryCaspian/Caspian/blob/a254c973df4c450d4f9807f1b38ba03b89c526b6/src/lib/trpc/routers/repositories/repositories.ts#L408) | A condition decides whether drizzle-orm/better-sqlite3#drizzle runs |
+| 15 | `DRIZZLE-006` | [src/lib/trpc/routers/repositories/repositories.ts:624](https://github.com/TryCaspian/Caspian/blob/a254c973df4c450d4f9807f1b38ba03b89c526b6/src/lib/trpc/routers/repositories/repositories.ts#L624) | A condition decides whether drizzle-orm/better-sqlite3#drizzle runs |
+| 16 | `DRIZZLE-006` | [src/lib/trpc/routers/repositories/repositories.ts:803](https://github.com/TryCaspian/Caspian/blob/a254c973df4c450d4f9807f1b38ba03b89c526b6/src/lib/trpc/routers/repositories/repositories.ts#L803) | A condition decides whether drizzle-orm/better-sqlite3#drizzle runs |
+| 17 | `DRIZZLE-006` | [src/lib/trpc/routers/repositories/repositories.ts:875](https://github.com/TryCaspian/Caspian/blob/a254c973df4c450d4f9807f1b38ba03b89c526b6/src/lib/trpc/routers/repositories/repositories.ts#L875) | A condition decides whether drizzle-orm/better-sqlite3#drizzle runs |
+| 18 | `DRIZZLE-006` | [src/lib/trpc/routers/repositories/repositories.ts:984](https://github.com/TryCaspian/Caspian/blob/a254c973df4c450d4f9807f1b38ba03b89c526b6/src/lib/trpc/routers/repositories/repositories.ts#L984) | A condition decides whether drizzle-orm/better-sqlite3#drizzle runs |
+| 19 | `DRIZZLE-018` | [src/lib/trpc/routers/settings/index.ts:25](https://github.com/TryCaspian/Caspian/blob/a254c973df4c450d4f9807f1b38ba03b89c526b6/src/lib/trpc/routers/settings/index.ts#L25) | A condition decides whether drizzle-orm/better-sqlite3#drizzle runs |
 | 20 | `RHF-001` | [src/ui/components/ui/form.tsx:38](https://github.com/TryCaspian/Caspian/blob/a254c973df4c450d4f9807f1b38ba03b89c526b6/src/ui/components/ui/form.tsx#L38) | Cannot verify react-hook-form#Controller render |
 | 21 | `RHF-010` | [src/ui/components/ui/form.tsx:38](https://github.com/TryCaspian/Caspian/blob/a254c973df4c450d4f9807f1b38ba03b89c526b6/src/ui/components/ui/form.tsx#L38) | Cannot verify react-hook-form#Controller name |
 | 22 | `TQ-QUERY-002` | [src/renderer/providers/ElectronTRPCProvider/ElectronTRPCProvider.tsx:26](https://github.com/TryCaspian/Caspian/blob/a254c973df4c450d4f9807f1b38ba03b89c526b6/src/renderer/providers/ElectronTRPCProvider/ElectronTRPCProvider.tsx#L26) | Cannot verify @tanstack/react-query#QueryClientProvider client |
 | 23 | `TQ-ROUTER-004` | [src/renderer/index.tsx:20](https://github.com/TryCaspian/Caspian/blob/a254c973df4c450d4f9807f1b38ba03b89c526b6/src/renderer/index.tsx#L20) | Cannot verify @tanstack/react-router#createRouter routeTree |
 | 24 | `TQ-ROUTER-005` | [src/renderer/index.tsx:60](https://github.com/TryCaspian/Caspian/blob/a254c973df4c450d4f9807f1b38ba03b89c526b6/src/renderer/index.tsx#L60) | Cannot verify @tanstack/react-router#RouterProvider router |
-| 25 | `TQ-ROUTER-009` | [src/renderer/routes/\_authenticated/\_dashboard/node/$nodeId/page.tsx:41](https://github.com/TryCaspian/Caspian/blob/a254c973df4c450d4f9807f1b38ba03b89c526b6/src/renderer/routes/_authenticated/_dashboard/node/%24nodeId/page.tsx#L41) | Unresolved argument of @tanstack/react-router#notFound |
-| 26 | `TQ-ROUTER-009` | [src/renderer/routes/\_authenticated/\_dashboard/project/$projectId/page.tsx:38](https://github.com/TryCaspian/Caspian/blob/a254c973df4c450d4f9807f1b38ba03b89c526b6/src/renderer/routes/_authenticated/_dashboard/project/%24projectId/page.tsx#L38) | Unresolved argument of @tanstack/react-router#notFound |
+| 25 | `TQ-ROUTER-009` | [src/renderer/routes/\_authenticated/\_dashboard/node/$nodeId/page.tsx:41](https://github.com/TryCaspian/Caspian/blob/a254c973df4c450d4f9807f1b38ba03b89c526b6/src/renderer/routes/_authenticated/_dashboard/node/%24nodeId/page.tsx#L41) | A condition decides whether @tanstack/react-router#notFound runs |
+| 26 | `TQ-ROUTER-009` | [src/renderer/routes/\_authenticated/\_dashboard/project/$projectId/page.tsx:38](https://github.com/TryCaspian/Caspian/blob/a254c973df4c450d4f9807f1b38ba03b89c526b6/src/renderer/routes/_authenticated/_dashboard/project/%24projectId/page.tsx#L38) | A condition decides whether @tanstack/react-router#notFound runs |
 | 27 | `TRPC-008` | [src/lib/trpc/index.ts:10](https://github.com/TryCaspian/Caspian/blob/a254c973df4c450d4f9807f1b38ba03b89c526b6/src/lib/trpc/index.ts#L10) | Cannot verify @trpc/server#initTRPC.create transformer |
-| 28 | `TRPC-010` | [src/lib/trpc/routers/nodes/procedures/create.ts:290](https://github.com/TryCaspian/Caspian/blob/a254c973df4c450d4f9807f1b38ba03b89c526b6/src/lib/trpc/routers/nodes/procedures/create.ts#L290) | Cannot verify @trpc/server#TRPCError code |
-| 29 | `TRPC-010` | [src/lib/trpc/routers/nodes/procedures/query.ts:44](https://github.com/TryCaspian/Caspian/blob/a254c973df4c450d4f9807f1b38ba03b89c526b6/src/lib/trpc/routers/nodes/procedures/query.ts#L44) | Cannot verify @trpc/server#TRPCError code |
-| 30 | `TRPC-010` | [src/lib/trpc/routers/nodes/utils/usability.ts:67](https://github.com/TryCaspian/Caspian/blob/a254c973df4c450d4f9807f1b38ba03b89c526b6/src/lib/trpc/routers/nodes/utils/usability.ts#L67) | Cannot verify @trpc/server#TRPCError code |
-| 31 | `TRPC-010` | [src/lib/trpc/routers/nodes/utils/usability.ts:73](https://github.com/TryCaspian/Caspian/blob/a254c973df4c450d4f9807f1b38ba03b89c526b6/src/lib/trpc/routers/nodes/utils/usability.ts#L73) | Cannot verify @trpc/server#TRPCError code |
-| 32 | `TRPC-010` | [src/lib/trpc/routers/repositories/repositories.ts:240](https://github.com/TryCaspian/Caspian/blob/a254c973df4c450d4f9807f1b38ba03b89c526b6/src/lib/trpc/routers/repositories/repositories.ts#L240) | Cannot verify @trpc/server#TRPCError code |
-| 33 | `TRPC-010` | [src/lib/trpc/routers/repositories/repositories.ts:900](https://github.com/TryCaspian/Caspian/blob/a254c973df4c450d4f9807f1b38ba03b89c526b6/src/lib/trpc/routers/repositories/repositories.ts#L900) | Cannot verify @trpc/server#TRPCError code |
-| 34 | `TRPC-010` | [src/lib/trpc/routers/repositories/repositories.ts:953](https://github.com/TryCaspian/Caspian/blob/a254c973df4c450d4f9807f1b38ba03b89c526b6/src/lib/trpc/routers/repositories/repositories.ts#L953) | Cannot verify @trpc/server#TRPCError code |
-| 35 | `TRPC-010` | [src/lib/trpc/routers/settings/index.ts:91](https://github.com/TryCaspian/Caspian/blob/a254c973df4c450d4f9807f1b38ba03b89c526b6/src/lib/trpc/routers/settings/index.ts#L91) | Cannot verify @trpc/server#TRPCError code |
-| 36 | `TRPC-010` | [src/lib/trpc/routers/terminal/terminal.ts:151](https://github.com/TryCaspian/Caspian/blob/a254c973df4c450d4f9807f1b38ba03b89c526b6/src/lib/trpc/routers/terminal/terminal.ts#L151) | Cannot verify @trpc/server#TRPCError code |
-| 37 | `TRPC-011` | [src/lib/trpc/routers/nodes/procedures/create.ts:290](https://github.com/TryCaspian/Caspian/blob/a254c973df4c450d4f9807f1b38ba03b89c526b6/src/lib/trpc/routers/nodes/procedures/create.ts#L290) | Cannot verify @trpc/server#TRPCError code |
-| 38 | `TRPC-011` | [src/lib/trpc/routers/nodes/procedures/query.ts:44](https://github.com/TryCaspian/Caspian/blob/a254c973df4c450d4f9807f1b38ba03b89c526b6/src/lib/trpc/routers/nodes/procedures/query.ts#L44) | Cannot verify @trpc/server#TRPCError code |
-| 39 | `TRPC-011` | [src/lib/trpc/routers/nodes/utils/usability.ts:67](https://github.com/TryCaspian/Caspian/blob/a254c973df4c450d4f9807f1b38ba03b89c526b6/src/lib/trpc/routers/nodes/utils/usability.ts#L67) | Cannot verify @trpc/server#TRPCError code |
-| 40 | `TRPC-011` | [src/lib/trpc/routers/nodes/utils/usability.ts:73](https://github.com/TryCaspian/Caspian/blob/a254c973df4c450d4f9807f1b38ba03b89c526b6/src/lib/trpc/routers/nodes/utils/usability.ts#L73) | Cannot verify @trpc/server#TRPCError code |
-| 41 | `TRPC-011` | [src/lib/trpc/routers/repositories/repositories.ts:240](https://github.com/TryCaspian/Caspian/blob/a254c973df4c450d4f9807f1b38ba03b89c526b6/src/lib/trpc/routers/repositories/repositories.ts#L240) | Cannot verify @trpc/server#TRPCError code |
-| 42 | `TRPC-011` | [src/lib/trpc/routers/repositories/repositories.ts:900](https://github.com/TryCaspian/Caspian/blob/a254c973df4c450d4f9807f1b38ba03b89c526b6/src/lib/trpc/routers/repositories/repositories.ts#L900) | Cannot verify @trpc/server#TRPCError code |
-| 43 | `TRPC-011` | [src/lib/trpc/routers/repositories/repositories.ts:953](https://github.com/TryCaspian/Caspian/blob/a254c973df4c450d4f9807f1b38ba03b89c526b6/src/lib/trpc/routers/repositories/repositories.ts#L953) | Cannot verify @trpc/server#TRPCError code |
-| 44 | `TRPC-011` | [src/lib/trpc/routers/settings/index.ts:91](https://github.com/TryCaspian/Caspian/blob/a254c973df4c450d4f9807f1b38ba03b89c526b6/src/lib/trpc/routers/settings/index.ts#L91) | Cannot verify @trpc/server#TRPCError code |
-| 45 | `TRPC-011` | [src/lib/trpc/routers/terminal/terminal.ts:151](https://github.com/TryCaspian/Caspian/blob/a254c973df4c450d4f9807f1b38ba03b89c526b6/src/lib/trpc/routers/terminal/terminal.ts#L151) | Cannot verify @trpc/server#TRPCError code |
-| 46 | `TRPC-012` | [src/lib/trpc/routers/nodes/procedures/create.ts:290](https://github.com/TryCaspian/Caspian/blob/a254c973df4c450d4f9807f1b38ba03b89c526b6/src/lib/trpc/routers/nodes/procedures/create.ts#L290) | Unresolved argument of @trpc/server#TRPCError |
-| 47 | `TRPC-012` | [src/lib/trpc/routers/nodes/procedures/query.ts:44](https://github.com/TryCaspian/Caspian/blob/a254c973df4c450d4f9807f1b38ba03b89c526b6/src/lib/trpc/routers/nodes/procedures/query.ts#L44) | Unresolved argument of @trpc/server#TRPCError |
-| 48 | `TRPC-012` | [src/lib/trpc/routers/nodes/utils/usability.ts:67](https://github.com/TryCaspian/Caspian/blob/a254c973df4c450d4f9807f1b38ba03b89c526b6/src/lib/trpc/routers/nodes/utils/usability.ts#L67) | Unresolved argument of @trpc/server#TRPCError |
-| 49 | `TRPC-012` | [src/lib/trpc/routers/nodes/utils/usability.ts:73](https://github.com/TryCaspian/Caspian/blob/a254c973df4c450d4f9807f1b38ba03b89c526b6/src/lib/trpc/routers/nodes/utils/usability.ts#L73) | Unresolved argument of @trpc/server#TRPCError |
-| 50 | `TRPC-012` | [src/lib/trpc/routers/repositories/repositories.ts:240](https://github.com/TryCaspian/Caspian/blob/a254c973df4c450d4f9807f1b38ba03b89c526b6/src/lib/trpc/routers/repositories/repositories.ts#L240) | Unresolved argument of @trpc/server#TRPCError |
-| 51 | `TRPC-012` | [src/lib/trpc/routers/repositories/repositories.ts:900](https://github.com/TryCaspian/Caspian/blob/a254c973df4c450d4f9807f1b38ba03b89c526b6/src/lib/trpc/routers/repositories/repositories.ts#L900) | Unresolved argument of @trpc/server#TRPCError |
-| 52 | `TRPC-012` | [src/lib/trpc/routers/repositories/repositories.ts:953](https://github.com/TryCaspian/Caspian/blob/a254c973df4c450d4f9807f1b38ba03b89c526b6/src/lib/trpc/routers/repositories/repositories.ts#L953) | Unresolved argument of @trpc/server#TRPCError |
-| 53 | `TRPC-012` | [src/lib/trpc/routers/settings/index.ts:91](https://github.com/TryCaspian/Caspian/blob/a254c973df4c450d4f9807f1b38ba03b89c526b6/src/lib/trpc/routers/settings/index.ts#L91) | Unresolved argument of @trpc/server#TRPCError |
-| 54 | `TRPC-012` | [src/lib/trpc/routers/terminal/terminal.ts:151](https://github.com/TryCaspian/Caspian/blob/a254c973df4c450d4f9807f1b38ba03b89c526b6/src/lib/trpc/routers/terminal/terminal.ts#L151) | Unresolved argument of @trpc/server#TRPCError |
+| 28 | `TRPC-010` | [src/lib/trpc/routers/nodes/procedures/create.ts:290](https://github.com/TryCaspian/Caspian/blob/a254c973df4c450d4f9807f1b38ba03b89c526b6/src/lib/trpc/routers/nodes/procedures/create.ts#L290) | A condition decides whether @trpc/server#TRPCError runs |
+| 29 | `TRPC-010` | [src/lib/trpc/routers/nodes/procedures/query.ts:44](https://github.com/TryCaspian/Caspian/blob/a254c973df4c450d4f9807f1b38ba03b89c526b6/src/lib/trpc/routers/nodes/procedures/query.ts#L44) | A condition decides whether @trpc/server#TRPCError runs |
+| 30 | `TRPC-010` | [src/lib/trpc/routers/nodes/utils/usability.ts:67](https://github.com/TryCaspian/Caspian/blob/a254c973df4c450d4f9807f1b38ba03b89c526b6/src/lib/trpc/routers/nodes/utils/usability.ts#L67) | A condition decides whether @trpc/server#TRPCError runs |
+| 31 | `TRPC-010` | [src/lib/trpc/routers/nodes/utils/usability.ts:73](https://github.com/TryCaspian/Caspian/blob/a254c973df4c450d4f9807f1b38ba03b89c526b6/src/lib/trpc/routers/nodes/utils/usability.ts#L73) | A condition decides whether @trpc/server#TRPCError runs |
+| 32 | `TRPC-010` | [src/lib/trpc/routers/repositories/repositories.ts:240](https://github.com/TryCaspian/Caspian/blob/a254c973df4c450d4f9807f1b38ba03b89c526b6/src/lib/trpc/routers/repositories/repositories.ts#L240) | A condition decides whether @trpc/server#TRPCError runs |
+| 33 | `TRPC-010` | [src/lib/trpc/routers/repositories/repositories.ts:900](https://github.com/TryCaspian/Caspian/blob/a254c973df4c450d4f9807f1b38ba03b89c526b6/src/lib/trpc/routers/repositories/repositories.ts#L900) | A condition decides whether @trpc/server#TRPCError runs |
+| 34 | `TRPC-010` | [src/lib/trpc/routers/repositories/repositories.ts:953](https://github.com/TryCaspian/Caspian/blob/a254c973df4c450d4f9807f1b38ba03b89c526b6/src/lib/trpc/routers/repositories/repositories.ts#L953) | A condition decides whether @trpc/server#TRPCError runs |
+| 35 | `TRPC-010` | [src/lib/trpc/routers/settings/index.ts:91](https://github.com/TryCaspian/Caspian/blob/a254c973df4c450d4f9807f1b38ba03b89c526b6/src/lib/trpc/routers/settings/index.ts#L91) | A condition decides whether @trpc/server#TRPCError runs |
+| 36 | `TRPC-010` | [src/lib/trpc/routers/terminal/terminal.ts:151](https://github.com/TryCaspian/Caspian/blob/a254c973df4c450d4f9807f1b38ba03b89c526b6/src/lib/trpc/routers/terminal/terminal.ts#L151) | A condition decides whether @trpc/server#TRPCError runs |
+| 37 | `TRPC-011` | [src/lib/trpc/routers/nodes/procedures/create.ts:290](https://github.com/TryCaspian/Caspian/blob/a254c973df4c450d4f9807f1b38ba03b89c526b6/src/lib/trpc/routers/nodes/procedures/create.ts#L290) | A condition decides whether @trpc/server#TRPCError runs |
+| 38 | `TRPC-011` | [src/lib/trpc/routers/nodes/procedures/query.ts:44](https://github.com/TryCaspian/Caspian/blob/a254c973df4c450d4f9807f1b38ba03b89c526b6/src/lib/trpc/routers/nodes/procedures/query.ts#L44) | A condition decides whether @trpc/server#TRPCError runs |
+| 39 | `TRPC-011` | [src/lib/trpc/routers/nodes/utils/usability.ts:67](https://github.com/TryCaspian/Caspian/blob/a254c973df4c450d4f9807f1b38ba03b89c526b6/src/lib/trpc/routers/nodes/utils/usability.ts#L67) | A condition decides whether @trpc/server#TRPCError runs |
+| 40 | `TRPC-011` | [src/lib/trpc/routers/nodes/utils/usability.ts:73](https://github.com/TryCaspian/Caspian/blob/a254c973df4c450d4f9807f1b38ba03b89c526b6/src/lib/trpc/routers/nodes/utils/usability.ts#L73) | A condition decides whether @trpc/server#TRPCError runs |
+| 41 | `TRPC-011` | [src/lib/trpc/routers/repositories/repositories.ts:240](https://github.com/TryCaspian/Caspian/blob/a254c973df4c450d4f9807f1b38ba03b89c526b6/src/lib/trpc/routers/repositories/repositories.ts#L240) | A condition decides whether @trpc/server#TRPCError runs |
+| 42 | `TRPC-011` | [src/lib/trpc/routers/repositories/repositories.ts:900](https://github.com/TryCaspian/Caspian/blob/a254c973df4c450d4f9807f1b38ba03b89c526b6/src/lib/trpc/routers/repositories/repositories.ts#L900) | A condition decides whether @trpc/server#TRPCError runs |
+| 43 | `TRPC-011` | [src/lib/trpc/routers/repositories/repositories.ts:953](https://github.com/TryCaspian/Caspian/blob/a254c973df4c450d4f9807f1b38ba03b89c526b6/src/lib/trpc/routers/repositories/repositories.ts#L953) | A condition decides whether @trpc/server#TRPCError runs |
+| 44 | `TRPC-011` | [src/lib/trpc/routers/settings/index.ts:91](https://github.com/TryCaspian/Caspian/blob/a254c973df4c450d4f9807f1b38ba03b89c526b6/src/lib/trpc/routers/settings/index.ts#L91) | A condition decides whether @trpc/server#TRPCError runs |
+| 45 | `TRPC-011` | [src/lib/trpc/routers/terminal/terminal.ts:151](https://github.com/TryCaspian/Caspian/blob/a254c973df4c450d4f9807f1b38ba03b89c526b6/src/lib/trpc/routers/terminal/terminal.ts#L151) | A condition decides whether @trpc/server#TRPCError runs |
+| 46 | `TRPC-012` | [src/lib/trpc/routers/nodes/procedures/create.ts:290](https://github.com/TryCaspian/Caspian/blob/a254c973df4c450d4f9807f1b38ba03b89c526b6/src/lib/trpc/routers/nodes/procedures/create.ts#L290) | A condition decides whether @trpc/server#TRPCError runs |
+| 47 | `TRPC-012` | [src/lib/trpc/routers/nodes/procedures/query.ts:44](https://github.com/TryCaspian/Caspian/blob/a254c973df4c450d4f9807f1b38ba03b89c526b6/src/lib/trpc/routers/nodes/procedures/query.ts#L44) | A condition decides whether @trpc/server#TRPCError runs |
+| 48 | `TRPC-012` | [src/lib/trpc/routers/nodes/utils/usability.ts:67](https://github.com/TryCaspian/Caspian/blob/a254c973df4c450d4f9807f1b38ba03b89c526b6/src/lib/trpc/routers/nodes/utils/usability.ts#L67) | A condition decides whether @trpc/server#TRPCError runs |
+| 49 | `TRPC-012` | [src/lib/trpc/routers/nodes/utils/usability.ts:73](https://github.com/TryCaspian/Caspian/blob/a254c973df4c450d4f9807f1b38ba03b89c526b6/src/lib/trpc/routers/nodes/utils/usability.ts#L73) | A condition decides whether @trpc/server#TRPCError runs |
+| 50 | `TRPC-012` | [src/lib/trpc/routers/repositories/repositories.ts:240](https://github.com/TryCaspian/Caspian/blob/a254c973df4c450d4f9807f1b38ba03b89c526b6/src/lib/trpc/routers/repositories/repositories.ts#L240) | A condition decides whether @trpc/server#TRPCError runs |
+| 51 | `TRPC-012` | [src/lib/trpc/routers/repositories/repositories.ts:900](https://github.com/TryCaspian/Caspian/blob/a254c973df4c450d4f9807f1b38ba03b89c526b6/src/lib/trpc/routers/repositories/repositories.ts#L900) | A condition decides whether @trpc/server#TRPCError runs |
+| 52 | `TRPC-012` | [src/lib/trpc/routers/repositories/repositories.ts:953](https://github.com/TryCaspian/Caspian/blob/a254c973df4c450d4f9807f1b38ba03b89c526b6/src/lib/trpc/routers/repositories/repositories.ts#L953) | A condition decides whether @trpc/server#TRPCError runs |
+| 53 | `TRPC-012` | [src/lib/trpc/routers/settings/index.ts:91](https://github.com/TryCaspian/Caspian/blob/a254c973df4c450d4f9807f1b38ba03b89c526b6/src/lib/trpc/routers/settings/index.ts#L91) | A condition decides whether @trpc/server#TRPCError runs |
+| 54 | `TRPC-012` | [src/lib/trpc/routers/terminal/terminal.ts:151](https://github.com/TryCaspian/Caspian/blob/a254c973df4c450d4f9807f1b38ba03b89c526b6/src/lib/trpc/routers/terminal/terminal.ts#L151) | A condition decides whether @trpc/server#TRPCError runs |
 
 </details>
 
@@ -105,7 +106,7 @@ The following table lists the libraries in this project that have a rule pack.
 |---|---|---:|---:|---:|---:|
 | `zod` | 4.3.6 | 0 | 544 | 0 | 0 |
 | `react` | 19.2.4 | 0 | 465 | 0 | 0 |
-| `drizzle-orm` | 0.45.1 | 0 | 384 | 17 | 0 |
+| `drizzle-orm` | 0.45.1 | 0 | 342 | 17 | 0 |
 | `@trpc/server` | 11.9.0 | 0 | 23 | 28 | 0 |
 | `zustand` | 5.0.11 | 0 | 34 | 0 | 0 |
 | `@tanstack/react-router` | 1.158.0 | 0 | 16 | 4 | 0 |
@@ -120,10 +121,10 @@ The following table lists the libraries in this project that have a rule pack.
 | `jose` | 6.1.3 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 4.1.18 | 0 | 0 | 0 | 0 |
 | `vite` | 7.3.1 | 0 | 0 | 0 | 0 |
-| **Total** | | **0** | **1,476** | **54** | **7** |
+| **Total** | | **0** | **1,434** | **54** | **7** |
 
 <details>
-<summary>Results by rule (53 rules)</summary>
+<summary>Results by rule (52 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
@@ -133,7 +134,6 @@ The following table lists the libraries in this project that have a rule pack.
 | [`DRIZZLE-006`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/utils.ts#L115-L132) | 0 | 19 | 16 | 0 |
 | [`DRIZZLE-012`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/query-promise.ts#L27-L34) | 0 | 278 | 0 | 0 |
 | [`DRIZZLE-018`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/insert.ts#L84-L90) | 0 | 22 | 1 | 0 |
-| [`DRIZZLE-019`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/dialect.ts#L140-L149) | 0 | 42 | 0 | 0 |
 | [`DRIZZLE-022`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sqlite-core/query-builders/insert.ts#L348-L366) | 0 | 12 | 0 | 0 |
 | [`EXPRESS-005`](https://github.com/expressjs/express/blob/cf6722bf89a86905281d9160b6482e08166b5ef0/lib/application.js#L210-L214) | 0 | 3 | 0 | 0 |
 | [`EXPRESS-007`](https://github.com/expressjs/express/blob/cf6722bf89a86905281d9160b6482e08166b5ef0/lib/response.js#L65-L77) | 0 | 2 | 0 | 0 |
@@ -198,7 +198,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/TryCaspian/Caspian.git

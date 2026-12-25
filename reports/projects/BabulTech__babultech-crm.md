@@ -1,13 +1,13 @@
 # BabulTech/babultech-crm
 
-The scan reported 2 warnings. Nobody has reviewed the warnings yet.
+The scan reported no problems. 750 of the 9,282 checks stayed open.
 
 | | |
 |---|---|
 | Project | [BabulTech/babultech-crm](https://github.com/BabulTech/babultech-crm) |
 | Commit | [`35a7947`](https://github.com/BabulTech/babultech-crm/tree/35a79478058ece1d4703cac4a9ee378b764fcc7e) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 1,033 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -16,38 +16,15 @@ Code Assist made 9,282 checks. A check is one rule applied to one place in the c
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 2 | Code Assist found that the code breaks the rule |
+| Failed | 0 | Code Assist found that the code breaks the rule |
 | Passed | 2,869 | The code follows the rule |
 | Open | 750 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 5,661 | The rule does not concern this place or the installed version |
+| Not applicable | 5,663 | The rule does not concern this place or the installed version |
 | **Total** | **9,282** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
 Every check is listed in [BabulTech__babultech-crm.csv.gz](BabulTech__babultech-crm.csv.gz). Some rows look the same, because a rule can make several checks on one line, for example one per argument.
-
-## Findings
-
-### 1. Warning: `NEXT-REVALIDATE-001`, 2 places
-
-| | |
-|---|---|
-| Rule | `NEXT-REVALIDATE-001` ([source](https://github.com/vercel/next.js/blob/v16.5.2/packages/next/src/server/web/spec-extension/revalidate.ts#L41-L45)) |
-| Severity | Warning |
-| Library | `next` 15.5.23 |
-| Review | Not reviewed |
-
-**Problem.** revalidateTag requires a cacheLife profile as its second argument in Next.js 16; the single-argument form is deprecated and produces a TypeScript error.
-
-**Fix.** Pass a profile, for example revalidateTag('posts', 'max'), or call updateTag(tag) inside a Server Action when the write must be visible immediately.
-
-<details>
-<summary>All 2 places</summary>
-
-- [src/server/picklists.ts:88](https://github.com/BabulTech/babultech-crm/blob/35a79478058ece1d4703cac4a9ee378b764fcc7e/src/server/picklists.ts#L88)
-- [src/server/picklists.ts:127](https://github.com/BabulTech/babultech-crm/blob/35a79478058ece1d4703cac4a9ee378b764fcc7e/src/server/picklists.ts#L127)
-
-</details>
 
 ## Open checks
 
@@ -56,8 +33,9 @@ The following table groups the open checks by the reason that Code Assist record
 | Cause | Checks | Explanation |
 |---|---:|---|
 | The rendered output cannot be read | 447 | It comes from other components or from a condition. |
-| A value cannot be read with certainty | 293 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 292 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | An export or result cannot be read | 10 | Another function builds it. |
+| A module or registration cannot be read | 1 | It is added in a way that the source does not show completely. |
 | **Total** | **750** | |
 
 To see all 750 open checks, filter [BabulTech__babultech-crm.csv.gz](BabulTech__babultech-crm.csv.gz) by the outcome `Open`.
@@ -68,7 +46,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 | Library | Installed | Failed | Passed | Open | Not applicable |
 |---|---|---:|---:|---:|---:|
-| `next` | 15.5.23 | 2 | 2,369 | 502 | 4,191 |
+| `next` | 15.5.23 | 0 | 2,369 | 502 | 4,193 |
 | `zod` | 3.25.76 | 0 | 0 | 0 | 1,364 |
 | `@supabase/supabase-js` | 2.112.3 | 0 | 118 | 236 | 0 |
 | `react` | 19.2.8 | 0 | 232 | 2 | 0 |
@@ -79,7 +57,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `@anthropic-ai/sdk` | 1.21.0 | 0 | 1 | 0 | 1 |
 | `react-dom` | 19.2.8 | 0 | 0 | 2 | 0 |
 | `tailwindcss` | 3.4.19 | 0 | 0 | 0 | 0 |
-| **Total** | | **2** | **2,869** | **750** | **5,661** |
+| **Total** | | **0** | **2,869** | **750** | **5,663** |
 
 <details>
 <summary>Results by rule (70 rules)</summary>
@@ -108,7 +86,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`NEXT-LOCALE-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/02-guides/static-exports.mdx#L284-L334) | 0 | 0 | 0 | 1 |
 | [`NEXT-META-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/04-functions/generate-metadata.mdx#L111) | 0 | 234 | 0 | 0 |
 | [`NEXT-MIG-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/02-guides/upgrading/version-16.mdx#L93-L105) | 0 | 0 | 0 | 1 |
-| [`NEXT-REVALIDATE-001`](https://github.com/vercel/next.js/blob/v16.5.2/packages/next/src/server/web/spec-extension/revalidate.ts#L41-L45) | 2 | 0 | 0 | 0 |
+| [`NEXT-REVALIDATE-001`](https://github.com/vercel/next.js/blob/v16.5.2/packages/next/src/server/web/spec-extension/revalidate.ts#L41-L45) | 0 | 0 | 0 | 2 |
 | [`NEXT-RSC-001`](https://github.com/vercel/next.js/blob/v16.5.2/errors/react-client-hook-in-server-component.mdx#L5-L23) | 0 | 403 | 218 | 0 |
 | [`NEXT-RUNTIME-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/07-edge.mdx#L146-L165) | 0 | 0 | 0 | 11 |
 | [`NEXT-RUNTIME-002`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/03-file-conventions/02-route-segment-config/runtime.mdx#L6-L25) | 0 | 0 | 0 | 244 |
@@ -173,7 +151,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/BabulTech/babultech-crm.git

@@ -82,24 +82,25 @@ drizzle-orm,DRIZZLE-004,Passed,app/db/auth-schema.ts,132,
 drizzle-orm,DRIZZLE-005,Open,app/lib/disputes/approval.server.ts,69,Unresolved argument of drizzle-orm#sql.join
 drizzle-orm,DRIZZLE-006,Passed,app/lib/admin/staged.server.ts,259,
 drizzle-orm,DRIZZLE-006,Passed,app/lib/admin/staged.server.ts,272,
-drizzle-orm,DRIZZLE-006,Open,app/lib/audit/monthly.server.ts,260,Unresolved argument of drizzle-orm/d1#drizzle
-drizzle-orm,DRIZZLE-006,Open,app/lib/audit/monthly.server.ts,289,Unresolved argument of drizzle-orm/d1#drizzle
+drizzle-orm,DRIZZLE-006,Open,app/lib/audit/monthly.server.ts,260,A condition decides whether drizzle-orm/d1#drizzle runs
+drizzle-orm,DRIZZLE-006,Open,app/lib/audit/monthly.server.ts,289,A condition decides whether drizzle-orm/d1#drizzle runs
 drizzle-orm,DRIZZLE-006,Passed,app/lib/audit/monthly.server.ts,332,
 drizzle-orm,DRIZZLE-006,Passed,app/lib/audit/monthly.server.ts,348,
 drizzle-orm,DRIZZLE-006,Passed,app/lib/cron/one-time-guard.ts,114,
 drizzle-orm,DRIZZLE-006,Passed,app/lib/email/suppression.ts,117,
 drizzle-orm,DRIZZLE-006,Passed,app/lib/intelligence/sync.server.ts,383,
-drizzle-orm,DRIZZLE-006,Open,app/lib/settings/sender-domain.server.ts,160,Unresolved argument of drizzle-orm/d1#drizzle
+drizzle-orm,DRIZZLE-006,Open,app/lib/settings/sender-domain.server.ts,160,A condition decides whether drizzle-orm/d1#drizzle runs
 drizzle-orm,DRIZZLE-006,Passed,app/lib/settings/sender-domain.server.ts,248,
-drizzle-orm,DRIZZLE-006,Open,app/lib/settings/sender-domain.server.ts,280,Unresolved argument of drizzle-orm/d1#drizzle
-drizzle-orm,DRIZZLE-006,Open,app/lib/stripe-app/link.server.ts,219,Unresolved argument of drizzle-orm/d1#drizzle
+drizzle-orm,DRIZZLE-006,Open,app/lib/settings/sender-domain.server.ts,280,A condition decides whether drizzle-orm/d1#drizzle runs
+drizzle-orm,DRIZZLE-006,Open,app/lib/stripe-app/link.server.ts,219,A condition decides whether drizzle-orm/d1#drizzle runs
 drizzle-orm,DRIZZLE-006,Passed,app/lib/stripe-app/link.server.ts,333,
 drizzle-orm,DRIZZLE-006,Passed,app/lib/stripe-app/link.server.ts,367,
 drizzle-orm,DRIZZLE-006,Passed,app/lib/stripe-app/tokens.server.ts,155,
 drizzle-orm,DRIZZLE-006,Passed,app/lib/stripe/deauthorize-retry.server.ts,38,
 drizzle-orm,DRIZZLE-006,Passed,app/lib/webhooks/subscription-payments.ts,134,
-drizzle-orm,DRIZZLE-006,Open,app/routes/stripe-app/installed.tsx,197,Unresolved argument of drizzle-orm/d1#drizzle
+drizzle-orm,DRIZZLE-006,Open,app/routes/stripe-app/installed.tsx,197,A condition decides whether drizzle-orm/d1#drizzle runs
 drizzle-orm,DRIZZLE-008,Open,app/lib/intelligence/sync.server.ts,355,Unresolved argument of drizzle-orm#sql.raw
+drizzle-orm,DRIZZLE-008,Passed,app/lib/page-dates.server.ts,38,
 drizzle-orm,DRIZZLE-012,Passed,app/lib/admin/merchant-controls.server.ts,93,
 drizzle-orm,DRIZZLE-012,Passed,app/lib/admin/merchant-controls.server.ts,93,
 drizzle-orm,DRIZZLE-012,Passed,app/lib/admin/merchant-controls.server.ts,93,
@@ -422,38 +423,10 @@ drizzle-orm,DRIZZLE-018,Passed,app/lib/email/suppression.ts,88,
 drizzle-orm,DRIZZLE-018,Passed,app/lib/intelligence/sync.server.ts,358,
 drizzle-orm,DRIZZLE-018,Passed,app/lib/stripe-app/held-install.server.ts,41,
 drizzle-orm,DRIZZLE-018,Passed,app/lib/stripe-app/link.server.ts,254,
-drizzle-orm,DRIZZLE-018,Open,app/lib/stripe-app/link.server.ts,407,Unresolved argument of drizzle-orm/d1#drizzle
-drizzle-orm,DRIZZLE-019,Passed,app/lib/admin/staged.server.ts,259,
-drizzle-orm,DRIZZLE-019,Passed,app/lib/admin/staged.server.ts,272,
-drizzle-orm,DRIZZLE-019,Passed,app/lib/audit/monthly.server.ts,260,
-drizzle-orm,DRIZZLE-019,Passed,app/lib/audit/monthly.server.ts,289,
-drizzle-orm,DRIZZLE-019,Passed,app/lib/audit/monthly.server.ts,332,
-drizzle-orm,DRIZZLE-019,Passed,app/lib/audit/monthly.server.ts,348,
-drizzle-orm,DRIZZLE-019,Passed,app/lib/cron/one-time-guard.ts,114,
-drizzle-orm,DRIZZLE-019,Passed,app/lib/cron/retention.ts,222,
-drizzle-orm,DRIZZLE-019,Passed,app/lib/email/suppression.ts,117,
-drizzle-orm,DRIZZLE-019,Passed,app/lib/intelligence/sync.server.ts,350,
-drizzle-orm,DRIZZLE-019,Passed,app/lib/intelligence/sync.server.ts,383,
-drizzle-orm,DRIZZLE-019,Passed,app/lib/settings/sender-domain.server.ts,160,
-drizzle-orm,DRIZZLE-019,Passed,app/lib/settings/sender-domain.server.ts,248,
-drizzle-orm,DRIZZLE-019,Passed,app/lib/settings/sender-domain.server.ts,280,
-drizzle-orm,DRIZZLE-019,Passed,app/lib/stripe-app/held-install.server.ts,77,
-drizzle-orm,DRIZZLE-019,Passed,app/lib/stripe-app/held-install.server.ts,80,
-drizzle-orm,DRIZZLE-019,Passed,app/lib/stripe-app/held-install.server.ts,94,
-drizzle-orm,DRIZZLE-019,Passed,app/lib/stripe-app/link.server.ts,219,
-drizzle-orm,DRIZZLE-019,Passed,app/lib/stripe-app/link.server.ts,273,
-drizzle-orm,DRIZZLE-019,Passed,app/lib/stripe-app/link.server.ts,333,
-drizzle-orm,DRIZZLE-019,Passed,app/lib/stripe-app/link.server.ts,367,
-drizzle-orm,DRIZZLE-019,Passed,app/lib/stripe-app/link.server.ts,380,
-drizzle-orm,DRIZZLE-019,Passed,app/lib/stripe-app/link.server.ts,419,
-drizzle-orm,DRIZZLE-019,Passed,app/lib/stripe-app/tokens.server.ts,155,
-drizzle-orm,DRIZZLE-019,Passed,app/lib/stripe/deauthorize-retry.server.ts,38,
-drizzle-orm,DRIZZLE-019,Passed,app/lib/webhooks/missed-events.server.ts,106,
-drizzle-orm,DRIZZLE-019,Passed,app/lib/webhooks/subscription-payments.ts,134,
-drizzle-orm,DRIZZLE-019,Passed,app/routes/stripe-app/installed.tsx,197,
+drizzle-orm,DRIZZLE-018,Open,app/lib/stripe-app/link.server.ts,407,A condition decides whether drizzle-orm/d1#drizzle runs
 drizzle-orm,DRIZZLE-022,Passed,app/lib/cron/retention.ts,197,
 drizzle-orm,DRIZZLE-022,Passed,app/lib/stripe-app/link.server.ts,254,
-drizzle-orm,DRIZZLE-022,Open,app/lib/stripe-app/link.server.ts,407,Cannot verify drizzle-orm/d1#drizzle set
+drizzle-orm,DRIZZLE-022,Open,app/lib/stripe-app/link.server.ts,407,A condition decides whether drizzle-orm/d1#drizzle runs
 playwright,PLAYWRIGHT-001,Passed,package.json,1,
 playwright,PLAYWRIGHT-007,Passed,test/form-action-browser.test.ts,157,
 playwright,PLAYWRIGHT-008,Passed,test/form-action-browser.test.ts,157,
@@ -593,158 +566,158 @@ react-router,REACT-ROUTER-005,Passed,test/marketing-pricing-derivation.test.ts,2
 react-router,REACT-ROUTER-005,Passed,test/oauth-provider.test.ts,398,
 react-router,REACT-ROUTER-005,Passed,test/pay-page-one-time.test.ts,438,
 react-router,REACT-ROUTER-008,Open,app/lib/audit/run-now.server.ts,57,Unresolved argument of react-router#redirect
-react-router,REACT-ROUTER-008,Open,app/lib/auth/guards.ts,115,Unresolved argument of react-router#redirect
-react-router,REACT-ROUTER-008,Open,app/lib/auth/guards.ts,145,Unresolved argument of react-router#redirect
+react-router,REACT-ROUTER-008,Open,app/lib/auth/guards.ts,115,A condition decides whether react-router#redirect runs
+react-router,REACT-ROUTER-008,Open,app/lib/auth/guards.ts,145,A condition decides whether react-router#redirect runs
 react-router,REACT-ROUTER-008,Open,app/lib/auth/guards.ts,161,Unresolved argument of react-router#redirect
-react-router,REACT-ROUTER-008,Open,app/lib/auth/sign-in-link.server.ts,63,Unresolved argument of react-router#redirect
-react-router,REACT-ROUTER-008,Open,app/lib/card-update/one-time.server.ts,161,Unresolved argument of react-router#redirect
+react-router,REACT-ROUTER-008,Open,app/lib/auth/sign-in-link.server.ts,63,A condition decides whether react-router#redirect runs
+react-router,REACT-ROUTER-008,Open,app/lib/card-update/one-time.server.ts,161,A condition decides whether react-router#redirect runs
 react-router,REACT-ROUTER-008,Open,app/lib/card-update/resubscribe.server.ts,121,Unresolved argument of react-router#redirect
 react-router,REACT-ROUTER-008,Open,app/lib/marketing/demo-entry.server.ts,24,Unresolved argument of react-router#redirect
 react-router,REACT-ROUTER-008,Passed,app/lib/settings/alerts-section.server.ts,68,
 react-router,REACT-ROUTER-008,Open,app/routes/admin/view-as-stop.ts,20,Unresolved argument of react-router#redirect
 react-router,REACT-ROUTER-008,Passed,app/routes/admin/view-as.ts,16,
 react-router,REACT-ROUTER-008,Open,app/routes/api/account-switch.ts,36,Unresolved argument of react-router#redirect
-react-router,REACT-ROUTER-008,Open,app/routes/app/billing/index.tsx,55,Unresolved argument of react-router#redirect
-react-router,REACT-ROUTER-008,Open,app/routes/app/billing/index.tsx,63,Unresolved argument of react-router#redirect
+react-router,REACT-ROUTER-008,Open,app/routes/app/billing/index.tsx,55,A condition decides whether react-router#redirect runs
+react-router,REACT-ROUTER-008,Open,app/routes/app/billing/index.tsx,63,A condition decides whether react-router#redirect runs
 react-router,REACT-ROUTER-008,Open,app/routes/app/billing/index.tsx,117,Unresolved argument of react-router#redirect
-react-router,REACT-ROUTER-008,Open,app/routes/app/disputes/detail.action.server.ts,258,Unresolved argument of react-router#redirect
-react-router,REACT-ROUTER-008,Open,app/routes/app/open.tsx,28,Unresolved argument of react-router#redirect
-react-router,REACT-ROUTER-008,Open,app/routes/app/settings/account.tsx,164,Unresolved argument of react-router#redirect
+react-router,REACT-ROUTER-008,Open,app/routes/app/disputes/detail.action.server.ts,258,A condition decides whether react-router#redirect runs
+react-router,REACT-ROUTER-008,Open,app/routes/app/open.tsx,28,A condition decides whether react-router#redirect runs
+react-router,REACT-ROUTER-008,Open,app/routes/app/settings/account.tsx,164,A condition decides whether react-router#redirect runs
 react-router,REACT-ROUTER-008,Open,app/routes/app/settings/account.tsx,291,Unresolved argument of react-router#redirect
 react-router,REACT-ROUTER-008,Passed,app/routes/app/settings/stripe.tsx,133,
 react-router,REACT-ROUTER-008,Open,app/routes/audit/callback.ts,30,Unresolved argument of react-router#redirect
 react-router,REACT-ROUTER-008,Open,app/routes/audit/callback.ts,84,Unresolved argument of react-router#redirect
 react-router,REACT-ROUTER-008,Passed,app/routes/audit/connect.tsx,69,
 react-router,REACT-ROUTER-008,Passed,app/routes/audit/connect.tsx,79,
-react-router,REACT-ROUTER-008,Open,app/routes/audit/connect.tsx,83,Unresolved argument of react-router#redirect
+react-router,REACT-ROUTER-008,Open,app/routes/audit/connect.tsx,83,A condition decides whether react-router#redirect runs
 react-router,REACT-ROUTER-008,Passed,app/routes/audit/connect.tsx,86,
 react-router,REACT-ROUTER-008,Open,app/routes/audit/connect.tsx,91,Unresolved argument of react-router#redirect
-react-router,REACT-ROUTER-008,Open,app/routes/audit/results.tsx,58,Unresolved argument of react-router#redirect
-react-router,REACT-ROUTER-008,Open,app/routes/audit/results.tsx,62,Unresolved argument of react-router#redirect
-react-router,REACT-ROUTER-008,Open,app/routes/auth/connect.tsx,60,Unresolved argument of react-router#redirect
+react-router,REACT-ROUTER-008,Open,app/routes/audit/results.tsx,58,A condition decides whether react-router#redirect runs
+react-router,REACT-ROUTER-008,Open,app/routes/audit/results.tsx,62,A condition decides whether react-router#redirect runs
+react-router,REACT-ROUTER-008,Open,app/routes/auth/connect.tsx,60,A condition decides whether react-router#redirect runs
 react-router,REACT-ROUTER-008,Passed,app/routes/auth/connect.tsx,114,
-react-router,REACT-ROUTER-008,Open,app/routes/auth/connect.tsx,124,Unresolved argument of react-router#redirect
+react-router,REACT-ROUTER-008,Open,app/routes/auth/connect.tsx,124,A condition decides whether react-router#redirect runs
 react-router,REACT-ROUTER-008,Open,app/routes/auth/connect.tsx,155,Unresolved argument of react-router#redirect
 react-router,REACT-ROUTER-008,Passed,app/routes/auth/invite.tsx,44,
-react-router,REACT-ROUTER-008,Open,app/routes/auth/invite.tsx,86,Unresolved argument of react-router#redirect
-react-router,REACT-ROUTER-008,Open,app/routes/auth/login.tsx,44,Unresolved argument of react-router#redirect
+react-router,REACT-ROUTER-008,Open,app/routes/auth/invite.tsx,86,A condition decides whether react-router#redirect runs
+react-router,REACT-ROUTER-008,Open,app/routes/auth/login.tsx,44,A condition decides whether react-router#redirect runs
 react-router,REACT-ROUTER-008,Passed,app/routes/auth/logout.ts,28,
 react-router,REACT-ROUTER-008,Passed,app/routes/auth/logout.ts,32,
 react-router,REACT-ROUTER-008,Passed,app/routes/auth/passkey-offer.tsx,33,
-react-router,REACT-ROUTER-008,Open,app/routes/auth/passkey-offer.tsx,46,Unresolved argument of react-router#redirect
+react-router,REACT-ROUTER-008,Open,app/routes/auth/passkey-offer.tsx,46,A condition decides whether react-router#redirect runs
 react-router,REACT-ROUTER-008,Open,app/routes/auth/passkey-offer.tsx,54,Unresolved argument of react-router#redirect
-react-router,REACT-ROUTER-008,Open,app/routes/auth/signup.tsx,44,Unresolved argument of react-router#redirect
+react-router,REACT-ROUTER-008,Open,app/routes/auth/signup.tsx,44,A condition decides whether react-router#redirect runs
 react-router,REACT-ROUTER-008,Passed,app/routes/auth/social-start.ts,26,
 react-router,REACT-ROUTER-008,Passed,app/routes/auth/social-start.ts,31,
-react-router,REACT-ROUTER-008,Open,app/routes/auth/social-start.ts,54,Unresolved argument of react-router#redirect
+react-router,REACT-ROUTER-008,Open,app/routes/auth/social-start.ts,54,A condition decides whether react-router#redirect runs
 react-router,REACT-ROUTER-008,Open,app/routes/auth/social-start.ts,56,Unresolved argument of react-router#redirect
 react-router,REACT-ROUTER-008,Passed,app/routes/auth/social-start.ts,60,
-react-router,REACT-ROUTER-008,Open,app/routes/decline-codes/code.tsx,33,Unresolved argument of react-router#redirect
+react-router,REACT-ROUTER-008,Open,app/routes/decline-codes/code.tsx,33,A condition decides whether react-router#redirect runs
 react-router,REACT-ROUTER-008,Open,app/routes/demo/exit.ts,13,Unresolved argument of react-router#redirect
 react-router,REACT-ROUTER-008,Passed,app/routes/marketing/generate-email-sample.ts,25,
 react-router,REACT-ROUTER-008,Open,app/routes/oauth/authorize.tsx,82,Unresolved argument of react-router#redirect
 react-router,REACT-ROUTER-008,Passed,app/routes/oauth/authorize.tsx,106,
-react-router,REACT-ROUTER-008,Open,app/routes/oauth/authorize.tsx,164,Unresolved argument of react-router#redirect
+react-router,REACT-ROUTER-008,Open,app/routes/oauth/authorize.tsx,164,A condition decides whether react-router#redirect runs
 react-router,REACT-ROUTER-008,Passed,app/routes/oauth/authorize.tsx,181,
 react-router,REACT-ROUTER-008,Open,app/routes/oauth/authorize.tsx,205,Unresolved argument of react-router#redirect
 react-router,REACT-ROUTER-008,Open,app/routes/product-home.ts,19,Unresolved argument of react-router#redirect
-react-router,REACT-ROUTER-008,Open,app/routes/stripe-app/authorize.tsx,84,Unresolved argument of react-router#redirect
-react-router,REACT-ROUTER-008,Open,app/routes/stripe-app/authorize.tsx,108,Unresolved argument of react-router#redirect
+react-router,REACT-ROUTER-008,Open,app/routes/stripe-app/authorize.tsx,84,A condition decides whether react-router#redirect runs
+react-router,REACT-ROUTER-008,Open,app/routes/stripe-app/authorize.tsx,108,A condition decides whether react-router#redirect runs
 react-router,REACT-ROUTER-008,Open,app/routes/stripe-app/authorize.tsx,120,Unresolved argument of react-router#redirect
 react-router,REACT-ROUTER-008,Open,app/routes/stripe-app/installed.tsx,109,Unresolved argument of react-router#redirect
 react-router,REACT-ROUTER-008,Passed,app/routes/stripe-app/installed.tsx,114,
 react-router,REACT-ROUTER-008,Open,app/routes/stripe-app/installed.tsx,143,Unresolved argument of react-router#redirect
 react-router,REACT-ROUTER-008,Open,app/routes/stripe-app/installed.tsx,223,Unresolved argument of react-router#redirect
-react-router,REACT-ROUTER-008,Open,app/routes/utility/card-update.tsx,124,Unresolved argument of react-router#redirect
-react-router,REACT-ROUTER-008,Open,app/routes/utility/card-update.tsx,179,Unresolved argument of react-router#redirect
-react-router,REACT-ROUTER-008,Open,app/routes/utility/card-update.tsx,196,Unresolved argument of react-router#redirect
-react-router,REACT-ROUTER-008,Open,app/routes/utility/card-update.tsx,249,Unresolved argument of react-router#redirect
+react-router,REACT-ROUTER-008,Open,app/routes/utility/card-update.tsx,124,A condition decides whether react-router#redirect runs
+react-router,REACT-ROUTER-008,Open,app/routes/utility/card-update.tsx,179,A condition decides whether react-router#redirect runs
+react-router,REACT-ROUTER-008,Open,app/routes/utility/card-update.tsx,196,A condition decides whether react-router#redirect runs
+react-router,REACT-ROUTER-008,Open,app/routes/utility/card-update.tsx,249,A condition decides whether react-router#redirect runs
 react-router,REACT-ROUTER-008,Open,app/routes/utility/card-update.tsx,281,Unresolved argument of react-router#redirect
-react-router,REACT-ROUTER-009,Open,app/lib/audit/run-now.server.ts,54,Unresolved argument of react-router#data
+react-router,REACT-ROUTER-009,Open,app/lib/audit/run-now.server.ts,54,A condition decides whether react-router#data runs
 react-router,REACT-ROUTER-009,Passed,app/lib/audit/run-now.server.ts,64,
 react-router,REACT-ROUTER-009,Passed,app/lib/auth/guards.ts,57,
-react-router,REACT-ROUTER-009,Open,app/lib/auth/guards.ts,100,Unresolved argument of react-router#data
-react-router,REACT-ROUTER-009,Open,app/lib/auth/guards.ts,136,Unresolved argument of react-router#data
+react-router,REACT-ROUTER-009,Open,app/lib/auth/guards.ts,100,A condition decides whether react-router#data runs
+react-router,REACT-ROUTER-009,Open,app/lib/auth/guards.ts,136,A condition decides whether react-router#data runs
 react-router,REACT-ROUTER-009,Passed,app/lib/auth/rate-limit.server.ts,54,
 react-router,REACT-ROUTER-009,Passed,app/lib/auth/sign-in-link.server.ts,64,
 react-router,REACT-ROUTER-009,Passed,app/lib/card-update/resubscribe.server.ts,45,
 react-router,REACT-ROUTER-009,Passed,app/lib/card-update/resubscribe.server.ts,61,
 react-router,REACT-ROUTER-009,Passed,app/lib/card-update/resubscribe.server.ts,89,
 react-router,REACT-ROUTER-009,Passed,app/lib/card-update/resubscribe.server.ts,99,
-react-router,REACT-ROUTER-009,Open,app/lib/card-update/resubscribe.server.ts,119,Unresolved argument of react-router#data
+react-router,REACT-ROUTER-009,Open,app/lib/card-update/resubscribe.server.ts,119,A condition decides whether react-router#data runs
 react-router,REACT-ROUTER-009,Passed,app/lib/card-update/resubscribe.server.ts,124,
 react-router,REACT-ROUTER-009,Passed,app/lib/disputes/manual-import.server.ts,159,
 react-router,REACT-ROUTER-009,Passed,app/lib/disputes/manual-import.server.ts,162,
-react-router,REACT-ROUTER-009,Open,app/lib/settings/alerts-section.server.ts,61,Unresolved argument of react-router#data
-react-router,REACT-ROUTER-009,Open,app/lib/settings/alerts-section.server.ts,78,Unresolved argument of react-router#data
-react-router,REACT-ROUTER-009,Open,app/lib/settings/alerts-section.server.ts,83,Unresolved argument of react-router#data
+react-router,REACT-ROUTER-009,Open,app/lib/settings/alerts-section.server.ts,61,A condition decides whether react-router#data runs
+react-router,REACT-ROUTER-009,Open,app/lib/settings/alerts-section.server.ts,78,A condition decides whether react-router#data runs
+react-router,REACT-ROUTER-009,Open,app/lib/settings/alerts-section.server.ts,83,A condition decides whether react-router#data runs
 react-router,REACT-ROUTER-009,Passed,app/lib/settings/alerts-section.server.ts,86,
-react-router,REACT-ROUTER-009,Open,app/routes/admin/brake.tsx,57,Unresolved argument of react-router#data
-react-router,REACT-ROUTER-009,Open,app/routes/admin/brake.tsx,66,Unresolved argument of react-router#data
-react-router,REACT-ROUTER-009,Open,app/routes/admin/brake.tsx,81,Unresolved argument of react-router#data
-react-router,REACT-ROUTER-009,Open,app/routes/admin/brake.tsx,89,Unresolved argument of react-router#data
-react-router,REACT-ROUTER-009,Open,app/routes/admin/brake.tsx,95,Unresolved argument of react-router#data
-react-router,REACT-ROUTER-009,Open,app/routes/admin/brake.tsx,102,Unresolved argument of react-router#data
+react-router,REACT-ROUTER-009,Open,app/routes/admin/brake.tsx,57,A condition decides whether react-router#data runs
+react-router,REACT-ROUTER-009,Open,app/routes/admin/brake.tsx,66,A condition decides whether react-router#data runs
+react-router,REACT-ROUTER-009,Open,app/routes/admin/brake.tsx,81,A condition decides whether react-router#data runs
+react-router,REACT-ROUTER-009,Open,app/routes/admin/brake.tsx,89,A condition decides whether react-router#data runs
+react-router,REACT-ROUTER-009,Open,app/routes/admin/brake.tsx,95,A condition decides whether react-router#data runs
+react-router,REACT-ROUTER-009,Open,app/routes/admin/brake.tsx,102,A condition decides whether react-router#data runs
 react-router,REACT-ROUTER-009,Passed,app/routes/admin/brake.tsx,112,
-react-router,REACT-ROUTER-009,Open,app/routes/admin/crons.tsx,60,Unresolved argument of react-router#data
-react-router,REACT-ROUTER-009,Open,app/routes/admin/crons.tsx,64,Unresolved argument of react-router#data
-react-router,REACT-ROUTER-009,Open,app/routes/admin/crons.tsx,69,Unresolved argument of react-router#data
+react-router,REACT-ROUTER-009,Open,app/routes/admin/crons.tsx,60,A condition decides whether react-router#data runs
+react-router,REACT-ROUTER-009,Open,app/routes/admin/crons.tsx,64,A condition decides whether react-router#data runs
+react-router,REACT-ROUTER-009,Open,app/routes/admin/crons.tsx,69,A condition decides whether react-router#data runs
 react-router,REACT-ROUTER-009,Passed,app/routes/admin/crons.tsx,84,
 react-router,REACT-ROUTER-009,Passed,app/routes/admin/merchants/detail.tsx,78,
-react-router,REACT-ROUTER-009,Open,app/routes/admin/merchants/detail.tsx,91,Unresolved argument of react-router#data
-react-router,REACT-ROUTER-009,Open,app/routes/admin/merchants/detail.tsx,97,Unresolved argument of react-router#data
-react-router,REACT-ROUTER-009,Open,app/routes/admin/merchants/detail.tsx,102,Unresolved argument of react-router#data
-react-router,REACT-ROUTER-009,Open,app/routes/admin/merchants/detail.tsx,108,Unresolved argument of react-router#data
-react-router,REACT-ROUTER-009,Open,app/routes/admin/merchants/detail.tsx,130,Unresolved argument of react-router#data
-react-router,REACT-ROUTER-009,Open,app/routes/admin/merchants/detail.tsx,137,Unresolved argument of react-router#data
-react-router,REACT-ROUTER-009,Open,app/routes/admin/merchants/detail.tsx,156,Unresolved argument of react-router#data
+react-router,REACT-ROUTER-009,Open,app/routes/admin/merchants/detail.tsx,91,A condition decides whether react-router#data runs
+react-router,REACT-ROUTER-009,Open,app/routes/admin/merchants/detail.tsx,97,A condition decides whether react-router#data runs
+react-router,REACT-ROUTER-009,Open,app/routes/admin/merchants/detail.tsx,102,A condition decides whether react-router#data runs
+react-router,REACT-ROUTER-009,Open,app/routes/admin/merchants/detail.tsx,108,A condition decides whether react-router#data runs
+react-router,REACT-ROUTER-009,Open,app/routes/admin/merchants/detail.tsx,130,A condition decides whether react-router#data runs
+react-router,REACT-ROUTER-009,Open,app/routes/admin/merchants/detail.tsx,137,A condition decides whether react-router#data runs
+react-router,REACT-ROUTER-009,Open,app/routes/admin/merchants/detail.tsx,156,A condition decides whether react-router#data runs
 react-router,REACT-ROUTER-009,Passed,app/routes/admin/merchants/detail.tsx,159,
 react-router,REACT-ROUTER-009,Passed,app/routes/admin/merchants/index.tsx,66,
-react-router,REACT-ROUTER-009,Open,app/routes/admin/merchants/index.tsx,97,Unresolved argument of react-router#data
+react-router,REACT-ROUTER-009,Open,app/routes/admin/merchants/index.tsx,97,A condition decides whether react-router#data runs
 react-router,REACT-ROUTER-009,Passed,app/routes/admin/merchants/index.tsx,155,
-react-router,REACT-ROUTER-009,Open,app/routes/admin/operations.tsx,85,Unresolved argument of react-router#data
-react-router,REACT-ROUTER-009,Open,app/routes/admin/operations.tsx,95,Unresolved argument of react-router#data
-react-router,REACT-ROUTER-009,Open,app/routes/admin/operations.tsx,101,Unresolved argument of react-router#data
-react-router,REACT-ROUTER-009,Open,app/routes/admin/operations.tsx,102,Unresolved argument of react-router#data
+react-router,REACT-ROUTER-009,Open,app/routes/admin/operations.tsx,85,A condition decides whether react-router#data runs
+react-router,REACT-ROUTER-009,Open,app/routes/admin/operations.tsx,95,A condition decides whether react-router#data runs
+react-router,REACT-ROUTER-009,Open,app/routes/admin/operations.tsx,101,A condition decides whether react-router#data runs
+react-router,REACT-ROUTER-009,Open,app/routes/admin/operations.tsx,102,A condition decides whether react-router#data runs
 react-router,REACT-ROUTER-009,Passed,app/routes/admin/operations.tsx,108,
-react-router,REACT-ROUTER-009,Open,app/routes/admin/staged.tsx,71,Unresolved argument of react-router#data
-react-router,REACT-ROUTER-009,Open,app/routes/admin/staged.tsx,72,Unresolved argument of react-router#data
-react-router,REACT-ROUTER-009,Open,app/routes/admin/staged.tsx,77,Unresolved argument of react-router#data
-react-router,REACT-ROUTER-009,Open,app/routes/admin/staged.tsx,78,Unresolved argument of react-router#data
+react-router,REACT-ROUTER-009,Open,app/routes/admin/staged.tsx,71,A condition decides whether react-router#data runs
+react-router,REACT-ROUTER-009,Open,app/routes/admin/staged.tsx,72,A condition decides whether react-router#data runs
+react-router,REACT-ROUTER-009,Open,app/routes/admin/staged.tsx,77,A condition decides whether react-router#data runs
+react-router,REACT-ROUTER-009,Open,app/routes/admin/staged.tsx,78,A condition decides whether react-router#data runs
 react-router,REACT-ROUTER-009,Passed,app/routes/admin/staged.tsx,80,
-react-router,REACT-ROUTER-009,Open,app/routes/admin/view-as.ts,15,Unresolved argument of react-router#data
+react-router,REACT-ROUTER-009,Open,app/routes/admin/view-as.ts,15,A condition decides whether react-router#data runs
 react-router,REACT-ROUTER-009,Passed,app/routes/app/audit/dashboard.tsx,100,
 react-router,REACT-ROUTER-009,Passed,app/routes/app/audit/dashboard.tsx,103,
 react-router,REACT-ROUTER-009,Passed,app/routes/app/billing/index.tsx,92,
-react-router,REACT-ROUTER-009,Open,app/routes/app/billing/index.tsx,97,Unresolved argument of react-router#data
+react-router,REACT-ROUTER-009,Open,app/routes/app/billing/index.tsx,97,A condition decides whether react-router#data runs
 react-router,REACT-ROUTER-009,Passed,app/routes/app/billing/index.tsx,121,
-react-router,REACT-ROUTER-009,Open,app/routes/app/disputes/detail.action.server.ts,63,Unresolved argument of react-router#data
-react-router,REACT-ROUTER-009,Open,app/routes/app/disputes/detail.action.server.ts,68,Unresolved argument of react-router#data
-react-router,REACT-ROUTER-009,Open,app/routes/app/disputes/detail.action.server.ts,78,Unresolved argument of react-router#data
-react-router,REACT-ROUTER-009,Open,app/routes/app/disputes/detail.action.server.ts,124,Unresolved argument of react-router#data
-react-router,REACT-ROUTER-009,Open,app/routes/app/disputes/detail.action.server.ts,128,Unresolved argument of react-router#data
-react-router,REACT-ROUTER-009,Open,app/routes/app/disputes/detail.action.server.ts,137,Unresolved argument of react-router#data
-react-router,REACT-ROUTER-009,Open,app/routes/app/disputes/detail.action.server.ts,142,Unresolved argument of react-router#data
-react-router,REACT-ROUTER-009,Open,app/routes/app/disputes/detail.action.server.ts,161,Unresolved argument of react-router#data
-react-router,REACT-ROUTER-009,Open,app/routes/app/disputes/detail.action.server.ts,171,Unresolved argument of react-router#data
-react-router,REACT-ROUTER-009,Open,app/routes/app/disputes/detail.action.server.ts,172,Unresolved argument of react-router#data
-react-router,REACT-ROUTER-009,Open,app/routes/app/disputes/detail.action.server.ts,205,Unresolved argument of react-router#data
-react-router,REACT-ROUTER-009,Open,app/routes/app/disputes/detail.action.server.ts,215,Unresolved argument of react-router#data
-react-router,REACT-ROUTER-009,Open,app/routes/app/disputes/detail.action.server.ts,221,Unresolved argument of react-router#data
-react-router,REACT-ROUTER-009,Open,app/routes/app/disputes/detail.action.server.ts,242,Unresolved argument of react-router#data
-react-router,REACT-ROUTER-009,Open,app/routes/app/disputes/detail.action.server.ts,250,Unresolved argument of react-router#data
-react-router,REACT-ROUTER-009,Open,app/routes/app/disputes/detail.action.server.ts,267,Unresolved argument of react-router#data
-react-router,REACT-ROUTER-009,Open,app/routes/app/disputes/detail.action.server.ts,268,Unresolved argument of react-router#data
+react-router,REACT-ROUTER-009,Open,app/routes/app/disputes/detail.action.server.ts,63,A condition decides whether react-router#data runs
+react-router,REACT-ROUTER-009,Open,app/routes/app/disputes/detail.action.server.ts,68,A condition decides whether react-router#data runs
+react-router,REACT-ROUTER-009,Open,app/routes/app/disputes/detail.action.server.ts,78,A condition decides whether react-router#data runs
+react-router,REACT-ROUTER-009,Open,app/routes/app/disputes/detail.action.server.ts,124,A condition decides whether react-router#data runs
+react-router,REACT-ROUTER-009,Open,app/routes/app/disputes/detail.action.server.ts,128,A condition decides whether react-router#data runs
+react-router,REACT-ROUTER-009,Open,app/routes/app/disputes/detail.action.server.ts,137,A condition decides whether react-router#data runs
+react-router,REACT-ROUTER-009,Open,app/routes/app/disputes/detail.action.server.ts,142,A condition decides whether react-router#data runs
+react-router,REACT-ROUTER-009,Open,app/routes/app/disputes/detail.action.server.ts,161,A condition decides whether react-router#data runs
+react-router,REACT-ROUTER-009,Open,app/routes/app/disputes/detail.action.server.ts,171,A condition decides whether react-router#data runs
+react-router,REACT-ROUTER-009,Open,app/routes/app/disputes/detail.action.server.ts,172,A condition decides whether react-router#data runs
+react-router,REACT-ROUTER-009,Open,app/routes/app/disputes/detail.action.server.ts,205,A condition decides whether react-router#data runs
+react-router,REACT-ROUTER-009,Open,app/routes/app/disputes/detail.action.server.ts,215,A condition decides whether react-router#data runs
+react-router,REACT-ROUTER-009,Open,app/routes/app/disputes/detail.action.server.ts,221,A condition decides whether react-router#data runs
+react-router,REACT-ROUTER-009,Open,app/routes/app/disputes/detail.action.server.ts,242,A condition decides whether react-router#data runs
+react-router,REACT-ROUTER-009,Open,app/routes/app/disputes/detail.action.server.ts,250,A condition decides whether react-router#data runs
+react-router,REACT-ROUTER-009,Open,app/routes/app/disputes/detail.action.server.ts,267,A condition decides whether react-router#data runs
+react-router,REACT-ROUTER-009,Open,app/routes/app/disputes/detail.action.server.ts,268,A condition decides whether react-router#data runs
 react-router,REACT-ROUTER-009,Passed,app/routes/app/disputes/detail.action.server.ts,271,
 react-router,REACT-ROUTER-009,Passed,app/routes/app/disputes/detail.action.server.ts,293,
 react-router,REACT-ROUTER-009,Passed,app/routes/app/disputes/index.tsx,136,
-react-router,REACT-ROUTER-009,Open,app/routes/app/disputes/index.tsx,147,Unresolved argument of react-router#data
+react-router,REACT-ROUTER-009,Open,app/routes/app/disputes/index.tsx,147,A condition decides whether react-router#data runs
 react-router,REACT-ROUTER-009,Passed,app/routes/app/intelligence/index.tsx,81,
 react-router,REACT-ROUTER-009,Passed,app/routes/app/intelligence/index.tsx,106,
-react-router,REACT-ROUTER-009,Open,app/routes/app/open.tsx,30,Unresolved argument of react-router#data
+react-router,REACT-ROUTER-009,Open,app/routes/app/open.tsx,30,A condition decides whether react-router#data runs
 react-router,REACT-ROUTER-009,Passed,app/routes/app/recovery/payments/detail.tsx,146,
 react-router,REACT-ROUTER-009,Passed,app/routes/app/recovery/payments/detail.tsx,151,
-react-router,REACT-ROUTER-009,Open,app/routes/app/recovery/payments/detail.tsx,152,Unresolved argument of react-router#data
+react-router,REACT-ROUTER-009,Open,app/routes/app/recovery/payments/detail.tsx,152,A condition decides whether react-router#data runs
 react-router,REACT-ROUTER-009,Passed,app/routes/app/recovery/payments/detail.tsx,171,
 react-router,REACT-ROUTER-009,Passed,app/routes/app/recovery/payments/detail.tsx,173,
 react-router,REACT-ROUTER-009,Passed,app/routes/app/recovery/payments/detail.tsx,175,
@@ -760,60 +733,60 @@ react-router,REACT-ROUTER-009,Passed,app/routes/app/recovery/payments/detail.tsx
 react-router,REACT-ROUTER-009,Passed,app/routes/app/recovery/payments/detail.tsx,229,
 react-router,REACT-ROUTER-009,Passed,app/routes/app/recovery/payments/detail.tsx,244,
 react-router,REACT-ROUTER-009,Passed,app/routes/app/recovery/payments/index.tsx,176,
-react-router,REACT-ROUTER-009,Open,app/routes/app/settings/account.tsx,165,Unresolved argument of react-router#data
-react-router,REACT-ROUTER-009,Open,app/routes/app/settings/account.tsx,175,Unresolved argument of react-router#data
-react-router,REACT-ROUTER-009,Open,app/routes/app/settings/account.tsx,200,Unresolved argument of react-router#data
+react-router,REACT-ROUTER-009,Open,app/routes/app/settings/account.tsx,165,A condition decides whether react-router#data runs
+react-router,REACT-ROUTER-009,Open,app/routes/app/settings/account.tsx,175,A condition decides whether react-router#data runs
+react-router,REACT-ROUTER-009,Open,app/routes/app/settings/account.tsx,200,A condition decides whether react-router#data runs
 react-router,REACT-ROUTER-009,Passed,app/routes/app/settings/account.tsx,215,
 react-router,REACT-ROUTER-009,Passed,app/routes/app/settings/account.tsx,217,
-react-router,REACT-ROUTER-009,Open,app/routes/app/settings/account.tsx,222,Unresolved argument of react-router#data
+react-router,REACT-ROUTER-009,Open,app/routes/app/settings/account.tsx,222,A condition decides whether react-router#data runs
 react-router,REACT-ROUTER-009,Passed,app/routes/app/settings/account.tsx,235,
-react-router,REACT-ROUTER-009,Open,app/routes/app/settings/account.tsx,246,Unresolved argument of react-router#data
-react-router,REACT-ROUTER-009,Open,app/routes/app/settings/account.tsx,252,Unresolved argument of react-router#data
-react-router,REACT-ROUTER-009,Open,app/routes/app/settings/account.tsx,266,Unresolved argument of react-router#data
-react-router,REACT-ROUTER-009,Open,app/routes/app/settings/account.tsx,279,Unresolved argument of react-router#data
+react-router,REACT-ROUTER-009,Open,app/routes/app/settings/account.tsx,246,A condition decides whether react-router#data runs
+react-router,REACT-ROUTER-009,Open,app/routes/app/settings/account.tsx,252,A condition decides whether react-router#data runs
+react-router,REACT-ROUTER-009,Open,app/routes/app/settings/account.tsx,266,A condition decides whether react-router#data runs
+react-router,REACT-ROUTER-009,Open,app/routes/app/settings/account.tsx,279,A condition decides whether react-router#data runs
 react-router,REACT-ROUTER-009,Passed,app/routes/app/settings/account.tsx,294,
-react-router,REACT-ROUTER-009,Open,app/routes/app/settings/api-keys.tsx,98,Unresolved argument of react-router#data
-react-router,REACT-ROUTER-009,Open,app/routes/app/settings/api-keys.tsx,104,Unresolved argument of react-router#data
-react-router,REACT-ROUTER-009,Open,app/routes/app/settings/api-keys.tsx,114,Unresolved argument of react-router#data
-react-router,REACT-ROUTER-009,Open,app/routes/app/settings/api-keys.tsx,124,Unresolved argument of react-router#data
-react-router,REACT-ROUTER-009,Open,app/routes/app/settings/api-keys.tsx,134,Unresolved argument of react-router#data
-react-router,REACT-ROUTER-009,Open,app/routes/app/settings/api-keys.tsx,141,Unresolved argument of react-router#data
-react-router,REACT-ROUTER-009,Open,app/routes/app/settings/api-keys.tsx,150,Unresolved argument of react-router#data
+react-router,REACT-ROUTER-009,Open,app/routes/app/settings/api-keys.tsx,98,A condition decides whether react-router#data runs
+react-router,REACT-ROUTER-009,Open,app/routes/app/settings/api-keys.tsx,104,A condition decides whether react-router#data runs
+react-router,REACT-ROUTER-009,Open,app/routes/app/settings/api-keys.tsx,114,A condition decides whether react-router#data runs
+react-router,REACT-ROUTER-009,Open,app/routes/app/settings/api-keys.tsx,124,A condition decides whether react-router#data runs
+react-router,REACT-ROUTER-009,Open,app/routes/app/settings/api-keys.tsx,134,A condition decides whether react-router#data runs
+react-router,REACT-ROUTER-009,Open,app/routes/app/settings/api-keys.tsx,141,A condition decides whether react-router#data runs
+react-router,REACT-ROUTER-009,Open,app/routes/app/settings/api-keys.tsx,150,A condition decides whether react-router#data runs
 react-router,REACT-ROUTER-009,Passed,app/routes/app/settings/api-keys.tsx,153,
 react-router,REACT-ROUTER-009,Passed,app/routes/app/settings/audit.tsx,50,
 react-router,REACT-ROUTER-009,Passed,app/routes/app/settings/audit.tsx,51,
 react-router,REACT-ROUTER-009,Passed,app/routes/app/settings/audit.tsx,54,
 react-router,REACT-ROUTER-009,Passed,app/routes/app/settings/brand-voice.tsx,85,
-react-router,REACT-ROUTER-009,Open,app/routes/app/settings/brand-voice.tsx,88,Unresolved argument of react-router#data
+react-router,REACT-ROUTER-009,Open,app/routes/app/settings/brand-voice.tsx,88,A condition decides whether react-router#data runs
 react-router,REACT-ROUTER-009,Passed,app/routes/app/settings/brand-voice.tsx,90,
-react-router,REACT-ROUTER-009,Open,app/routes/app/settings/disputes.tsx,43,Unresolved argument of react-router#data
+react-router,REACT-ROUTER-009,Open,app/routes/app/settings/disputes.tsx,43,A condition decides whether react-router#data runs
 react-router,REACT-ROUTER-009,Passed,app/routes/app/settings/disputes.tsx,52,
 react-router,REACT-ROUTER-009,Passed,app/routes/app/settings/disputes.tsx,59,
-react-router,REACT-ROUTER-009,Open,app/routes/app/settings/disputes.tsx,78,Unresolved argument of react-router#data
+react-router,REACT-ROUTER-009,Open,app/routes/app/settings/disputes.tsx,78,A condition decides whether react-router#data runs
 react-router,REACT-ROUTER-009,Passed,app/routes/app/settings/disputes.tsx,81,
 react-router,REACT-ROUTER-009,Passed,app/routes/app/settings/disputes.tsx,83,
-react-router,REACT-ROUTER-009,Open,app/routes/app/settings/email.tsx,154,Unresolved argument of react-router#data
-react-router,REACT-ROUTER-009,Open,app/routes/app/settings/email.tsx,157,Unresolved argument of react-router#data
-react-router,REACT-ROUTER-009,Open,app/routes/app/settings/email.tsx,162,Unresolved argument of react-router#data
-react-router,REACT-ROUTER-009,Open,app/routes/app/settings/email.tsx,176,Unresolved argument of react-router#data
-react-router,REACT-ROUTER-009,Open,app/routes/app/settings/email.tsx,178,Unresolved argument of react-router#data
-react-router,REACT-ROUTER-009,Open,app/routes/app/settings/email.tsx,186,Unresolved argument of react-router#data
-react-router,REACT-ROUTER-009,Open,app/routes/app/settings/email.tsx,187,Unresolved argument of react-router#data
-react-router,REACT-ROUTER-009,Open,app/routes/app/settings/email.tsx,194,Unresolved argument of react-router#data
-react-router,REACT-ROUTER-009,Open,app/routes/app/settings/email.tsx,202,Unresolved argument of react-router#data
-react-router,REACT-ROUTER-009,Open,app/routes/app/settings/email.tsx,210,Unresolved argument of react-router#data
+react-router,REACT-ROUTER-009,Open,app/routes/app/settings/email.tsx,154,A condition decides whether react-router#data runs
+react-router,REACT-ROUTER-009,Open,app/routes/app/settings/email.tsx,157,A condition decides whether react-router#data runs
+react-router,REACT-ROUTER-009,Open,app/routes/app/settings/email.tsx,162,A condition decides whether react-router#data runs
+react-router,REACT-ROUTER-009,Open,app/routes/app/settings/email.tsx,176,A condition decides whether react-router#data runs
+react-router,REACT-ROUTER-009,Open,app/routes/app/settings/email.tsx,178,A condition decides whether react-router#data runs
+react-router,REACT-ROUTER-009,Open,app/routes/app/settings/email.tsx,186,A condition decides whether react-router#data runs
+react-router,REACT-ROUTER-009,Open,app/routes/app/settings/email.tsx,187,A condition decides whether react-router#data runs
+react-router,REACT-ROUTER-009,Open,app/routes/app/settings/email.tsx,194,A condition decides whether react-router#data runs
+react-router,REACT-ROUTER-009,Open,app/routes/app/settings/email.tsx,202,A condition decides whether react-router#data runs
+react-router,REACT-ROUTER-009,Open,app/routes/app/settings/email.tsx,210,A condition decides whether react-router#data runs
 react-router,REACT-ROUTER-009,Passed,app/routes/app/settings/email.tsx,214,
 react-router,REACT-ROUTER-009,Passed,app/routes/app/settings/notifications.tsx,121,
-react-router,REACT-ROUTER-009,Open,app/routes/app/settings/notifications.tsx,124,Unresolved argument of react-router#data
+react-router,REACT-ROUTER-009,Open,app/routes/app/settings/notifications.tsx,124,A condition decides whether react-router#data runs
 react-router,REACT-ROUTER-009,Passed,app/routes/app/settings/notifications.tsx,145,
-react-router,REACT-ROUTER-009,Open,app/routes/app/settings/stripe.tsx,69,Unresolved argument of react-router#data
-react-router,REACT-ROUTER-009,Open,app/routes/app/settings/stripe.tsx,76,Unresolved argument of react-router#data
-react-router,REACT-ROUTER-009,Open,app/routes/app/settings/stripe.tsx,85,Unresolved argument of react-router#data
-react-router,REACT-ROUTER-009,Open,app/routes/app/settings/stripe.tsx,96,Unresolved argument of react-router#data
+react-router,REACT-ROUTER-009,Open,app/routes/app/settings/stripe.tsx,69,A condition decides whether react-router#data runs
+react-router,REACT-ROUTER-009,Open,app/routes/app/settings/stripe.tsx,76,A condition decides whether react-router#data runs
+react-router,REACT-ROUTER-009,Open,app/routes/app/settings/stripe.tsx,85,A condition decides whether react-router#data runs
+react-router,REACT-ROUTER-009,Open,app/routes/app/settings/stripe.tsx,96,A condition decides whether react-router#data runs
 react-router,REACT-ROUTER-009,Passed,app/routes/app/settings/stripe.tsx,126,
-react-router,REACT-ROUTER-009,Open,app/routes/app/settings/stripe.tsx,132,Unresolved argument of react-router#data
-react-router,REACT-ROUTER-009,Open,app/routes/app/settings/team.tsx,79,Unresolved argument of react-router#data
-react-router,REACT-ROUTER-009,Open,app/routes/app/settings/team.tsx,100,Unresolved argument of react-router#data
+react-router,REACT-ROUTER-009,Open,app/routes/app/settings/stripe.tsx,132,A condition decides whether react-router#data runs
+react-router,REACT-ROUTER-009,Open,app/routes/app/settings/team.tsx,79,A condition decides whether react-router#data runs
+react-router,REACT-ROUTER-009,Open,app/routes/app/settings/team.tsx,100,A condition decides whether react-router#data runs
 react-router,REACT-ROUTER-009,Passed,app/routes/app/settings/team.tsx,110,
 react-router,REACT-ROUTER-009,Passed,app/routes/app/settings/team.tsx,148,
 react-router,REACT-ROUTER-009,Passed,app/routes/auth/connect.tsx,64,
@@ -822,7 +795,7 @@ react-router,REACT-ROUTER-009,Passed,app/routes/auth/connect.tsx,147,
 react-router,REACT-ROUTER-009,Passed,app/routes/auth/connect.tsx,151,
 react-router,REACT-ROUTER-009,Passed,app/routes/auth/email-confirm.tsx,39,
 react-router,REACT-ROUTER-009,Passed,app/routes/auth/invite.tsx,47,
-react-router,REACT-ROUTER-009,Open,app/routes/auth/invite.tsx,68,Unresolved argument of react-router#data
+react-router,REACT-ROUTER-009,Open,app/routes/auth/invite.tsx,68,A condition decides whether react-router#data runs
 react-router,REACT-ROUTER-009,Passed,app/routes/auth/invite.tsx,77,
 react-router,REACT-ROUTER-009,Passed,app/routes/auth/invite.tsx,82,
 react-router,REACT-ROUTER-009,Passed,app/routes/auth/sign-in-confirm.tsx,48,
@@ -832,30 +805,30 @@ react-router,REACT-ROUTER-009,Passed,app/routes/marketing/generate-email-sample.
 react-router,REACT-ROUTER-009,Passed,app/routes/marketing/generate-email-sample.ts,62,
 react-router,REACT-ROUTER-009,Passed,app/routes/not-found.tsx,10,
 react-router,REACT-ROUTER-009,Passed,app/routes/not-found.tsx,15,
-react-router,REACT-ROUTER-009,Open,app/routes/oauth/authorize.tsx,93,Unresolved argument of react-router#data
+react-router,REACT-ROUTER-009,Open,app/routes/oauth/authorize.tsx,93,A condition decides whether react-router#data runs
 react-router,REACT-ROUTER-009,Passed,app/routes/oauth/authorize.tsx,109,
 react-router,REACT-ROUTER-009,Passed,app/routes/oauth/authorize.tsx,146,
-react-router,REACT-ROUTER-009,Open,app/routes/oauth/authorize.tsx,160,Unresolved argument of react-router#data
-react-router,REACT-ROUTER-009,Open,app/routes/oauth/authorize.tsx,174,Unresolved argument of react-router#data
+react-router,REACT-ROUTER-009,Open,app/routes/oauth/authorize.tsx,160,A condition decides whether react-router#data runs
+react-router,REACT-ROUTER-009,Open,app/routes/oauth/authorize.tsx,174,A condition decides whether react-router#data runs
 react-router,REACT-ROUTER-009,Passed,app/routes/oauth/authorize.tsx,182,
-react-router,REACT-ROUTER-009,Open,app/routes/oauth/authorize.tsx,186,Unresolved argument of react-router#data
-react-router,REACT-ROUTER-009,Open,app/routes/oauth/authorize.tsx,204,Unresolved argument of react-router#data
-react-router,REACT-ROUTER-009,Open,app/routes/stripe-app/authorize.tsx,82,Unresolved argument of react-router#data
-react-router,REACT-ROUTER-009,Open,app/routes/stripe-app/authorize.tsx,87,Unresolved argument of react-router#data
+react-router,REACT-ROUTER-009,Open,app/routes/oauth/authorize.tsx,186,A condition decides whether react-router#data runs
+react-router,REACT-ROUTER-009,Open,app/routes/oauth/authorize.tsx,204,A condition decides whether react-router#data runs
+react-router,REACT-ROUTER-009,Open,app/routes/stripe-app/authorize.tsx,82,A condition decides whether react-router#data runs
+react-router,REACT-ROUTER-009,Open,app/routes/stripe-app/authorize.tsx,87,A condition decides whether react-router#data runs
 react-router,REACT-ROUTER-009,Passed,app/routes/stripe-app/authorize.tsx,89,
 react-router,REACT-ROUTER-009,Passed,app/routes/stripe-app/authorize.tsx,100,
-react-router,REACT-ROUTER-009,Open,app/routes/stripe-app/authorize.tsx,103,Unresolved argument of react-router#data
+react-router,REACT-ROUTER-009,Open,app/routes/stripe-app/authorize.tsx,103,A condition decides whether react-router#data runs
 react-router,REACT-ROUTER-009,Passed,app/routes/stripe-app/authorize.tsx,105,
-react-router,REACT-ROUTER-009,Open,app/routes/stripe-app/authorize.tsx,117,Unresolved argument of react-router#data
-react-router,REACT-ROUTER-009,Open,app/routes/stripe-app/authorize.tsx,119,Unresolved argument of react-router#data
+react-router,REACT-ROUTER-009,Open,app/routes/stripe-app/authorize.tsx,117,A condition decides whether react-router#data runs
+react-router,REACT-ROUTER-009,Open,app/routes/stripe-app/authorize.tsx,119,A condition decides whether react-router#data runs
 react-router,REACT-ROUTER-009,Passed,app/routes/stripe-app/installed.tsx,128,
 react-router,REACT-ROUTER-009,Passed,app/routes/stripe-app/installed.tsx,140,
 react-router,REACT-ROUTER-009,Passed,app/routes/utility/card-update.tsx,106,
 react-router,REACT-ROUTER-009,Passed,app/routes/utility/card-update.tsx,117,
 react-router,REACT-ROUTER-009,Passed,app/routes/utility/card-update.tsx,205,
 react-router,REACT-ROUTER-009,Passed,app/routes/utility/card-update.tsx,220,
-react-router,REACT-ROUTER-009,Open,app/routes/utility/card-update.tsx,236,Unresolved argument of react-router#data
-react-router,REACT-ROUTER-009,Open,app/routes/utility/card-update.tsx,250,Unresolved argument of react-router#data
+react-router,REACT-ROUTER-009,Open,app/routes/utility/card-update.tsx,236,A condition decides whether react-router#data runs
+react-router,REACT-ROUTER-009,Open,app/routes/utility/card-update.tsx,250,A condition decides whether react-router#data runs
 react-router,REACT-ROUTER-009,Passed,app/routes/utility/card-update.tsx,255,
 react-router,REACT-ROUTER-009,Passed,app/routes/utility/card-update.tsx,264,
 react-router,REACT-ROUTER-009,Passed,app/routes/utility/card-update.tsx,284,
@@ -1604,4 +1577,3 @@ vitest,VITEST-008,Passed,test/payment-detail.test.ts,134,
 vitest,VITEST-008,Passed,test/recovery-collapse.test.ts,128,
 vitest,VITEST-008,Passed,test/recovery-collapse.test.ts,154,
 vitest,VITEST-008,Passed,test/recovery-collapse.test.ts,173,
-drizzle-orm,DRIZZLE-008,Failed,,,location withheld

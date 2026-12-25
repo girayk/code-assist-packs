@@ -1,13 +1,13 @@
 # tkc310/yorozuya
 
-The scan reported 1 warning. Nobody has reviewed the warning yet.
+The scan reported 1 warning. The review confirmed it.
 
 | | |
 |---|---|
 | Project | [tkc310/yorozuya](https://github.com/tkc310/yorozuya) |
 | Commit | [`ff0abc8`](https://github.com/tkc310/yorozuya/tree/ff0abc81d65add16fa0c231d005c58fd7f6132ea) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 189 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -35,7 +35,7 @@ Every check is listed in [tkc310__yorozuya.csv](tkc310__yorozuya.csv). Some rows
 | Rule | `TQ-FORM-014` ([source](https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/docs/framework/react/guides/reactivity.md#L31-L31)) |
 | Severity | Warning |
 | Library | `@tanstack/react-form` 1.33.5 |
-| Review | Not reviewed |
+| Review | Confirmed by a script |
 
 **Problem.** useStore is a deprecated alias re-exported from @tanstack/react-store; the React guide tells you to replace it with useSelector.
 
@@ -54,7 +54,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 183 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 171 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 12 | It is added in a way that the source does not show completely. |
 | **Total** | **183** | |
 
 <details>
@@ -233,18 +234,18 @@ The following table groups the open checks by the reason that Code Assist record
 | 169 | `VALIBOT-015` | [src/shared/features/work-report/report.schema.ts:114](https://github.com/tkc310/yorozuya/blob/ff0abc81d65add16fa0c231d005c58fd7f6132ea/src/shared/features/work-report/report.schema.ts#L114) | Cannot verify valibot#nullable ~run |
 | 170 | `VALIBOT-015` | [src/shared/features/work-report/report.schema.ts:128](https://github.com/tkc310/yorozuya/blob/ff0abc81d65add16fa0c231d005c58fd7f6132ea/src/shared/features/work-report/report.schema.ts#L128) | Cannot verify valibot#nullable ~run |
 | 171 | `VALIBOT-015` | [src/shared/features/work-report/report.schema.ts:129](https://github.com/tkc310/yorozuya/blob/ff0abc81d65add16fa0c231d005c58fd7f6132ea/src/shared/features/work-report/report.schema.ts#L129) | Cannot verify valibot#nullable ~run |
-| 172 | `VITE-REACT-002` | [vite.config.ts:21](https://github.com/tkc310/yorozuya/blob/ff0abc81d65add16fa0c231d005c58fd7f6132ea/vite.config.ts#L21) | Cannot verify @vitejs/plugin-react#default babel |
-| 173 | `VITE-REACT-002` | [vite.config.ts:21](https://github.com/tkc310/yorozuya/blob/ff0abc81d65add16fa0c231d005c58fd7f6132ea/vite.config.ts#L21) | Cannot verify @vitejs/plugin-react#default babel |
-| 174 | `VITE-REACT-003` | [vite.config.ts:21](https://github.com/tkc310/yorozuya/blob/ff0abc81d65add16fa0c231d005c58fd7f6132ea/vite.config.ts#L21) | Cannot verify @vitejs/plugin-react#default fastRefresh, jsxPure |
-| 175 | `VITE-REACT-003` | [vite.config.ts:21](https://github.com/tkc310/yorozuya/blob/ff0abc81d65add16fa0c231d005c58fd7f6132ea/vite.config.ts#L21) | Cannot verify @vitejs/plugin-react#default fastRefresh, jsxPure |
-| 176 | `VITE-REACT-004` | [vite.config.ts:21](https://github.com/tkc310/yorozuya/blob/ff0abc81d65add16fa0c231d005c58fd7f6132ea/vite.config.ts#L21) | Cannot verify @vitejs/plugin-react#default disableOxcRecommendation |
-| 177 | `VITE-REACT-004` | [vite.config.ts:21](https://github.com/tkc310/yorozuya/blob/ff0abc81d65add16fa0c231d005c58fd7f6132ea/vite.config.ts#L21) | Cannot verify @vitejs/plugin-react#default disableOxcRecommendation |
-| 178 | `VITE-REACT-005` | [vite.config.ts:21](https://github.com/tkc310/yorozuya/blob/ff0abc81d65add16fa0c231d005c58fd7f6132ea/vite.config.ts#L21) | Cannot verify @vitejs/plugin-react#default compiler.logDiagnostics |
-| 179 | `VITE-REACT-005` | [vite.config.ts:21](https://github.com/tkc310/yorozuya/blob/ff0abc81d65add16fa0c231d005c58fd7f6132ea/vite.config.ts#L21) | Cannot verify @vitejs/plugin-react#default compiler.logDiagnostics |
-| 180 | `VITE-REACT-006` | [vite.config.ts:21](https://github.com/tkc310/yorozuya/blob/ff0abc81d65add16fa0c231d005c58fd7f6132ea/vite.config.ts#L21) | Cannot verify @vitejs/plugin-react#default compiler |
-| 181 | `VITE-REACT-006` | [vite.config.ts:21](https://github.com/tkc310/yorozuya/blob/ff0abc81d65add16fa0c231d005c58fd7f6132ea/vite.config.ts#L21) | Cannot verify @vitejs/plugin-react#default compiler |
-| 182 | `VITE-REACT-007` | [vite.config.ts:21](https://github.com/tkc310/yorozuya/blob/ff0abc81d65add16fa0c231d005c58fd7f6132ea/vite.config.ts#L21) | Cannot verify @vitejs/plugin-react#default jsxImportSource |
-| 183 | `VITE-REACT-007` | [vite.config.ts:21](https://github.com/tkc310/yorozuya/blob/ff0abc81d65add16fa0c231d005c58fd7f6132ea/vite.config.ts#L21) | Cannot verify @vitejs/plugin-react#default jsxImportSource |
+| 172 | `VITE-REACT-002` | [vite.config.ts:21](https://github.com/tkc310/yorozuya/blob/ff0abc81d65add16fa0c231d005c58fd7f6132ea/vite.config.ts#L21) | A condition decides whether @vitejs/plugin-react#default runs |
+| 173 | `VITE-REACT-002` | [vite.config.ts:21](https://github.com/tkc310/yorozuya/blob/ff0abc81d65add16fa0c231d005c58fd7f6132ea/vite.config.ts#L21) | A condition decides whether @vitejs/plugin-react#default runs |
+| 174 | `VITE-REACT-003` | [vite.config.ts:21](https://github.com/tkc310/yorozuya/blob/ff0abc81d65add16fa0c231d005c58fd7f6132ea/vite.config.ts#L21) | A condition decides whether @vitejs/plugin-react#default runs |
+| 175 | `VITE-REACT-003` | [vite.config.ts:21](https://github.com/tkc310/yorozuya/blob/ff0abc81d65add16fa0c231d005c58fd7f6132ea/vite.config.ts#L21) | A condition decides whether @vitejs/plugin-react#default runs |
+| 176 | `VITE-REACT-004` | [vite.config.ts:21](https://github.com/tkc310/yorozuya/blob/ff0abc81d65add16fa0c231d005c58fd7f6132ea/vite.config.ts#L21) | A condition decides whether @vitejs/plugin-react#default runs |
+| 177 | `VITE-REACT-004` | [vite.config.ts:21](https://github.com/tkc310/yorozuya/blob/ff0abc81d65add16fa0c231d005c58fd7f6132ea/vite.config.ts#L21) | A condition decides whether @vitejs/plugin-react#default runs |
+| 178 | `VITE-REACT-005` | [vite.config.ts:21](https://github.com/tkc310/yorozuya/blob/ff0abc81d65add16fa0c231d005c58fd7f6132ea/vite.config.ts#L21) | A condition decides whether @vitejs/plugin-react#default runs |
+| 179 | `VITE-REACT-005` | [vite.config.ts:21](https://github.com/tkc310/yorozuya/blob/ff0abc81d65add16fa0c231d005c58fd7f6132ea/vite.config.ts#L21) | A condition decides whether @vitejs/plugin-react#default runs |
+| 180 | `VITE-REACT-006` | [vite.config.ts:21](https://github.com/tkc310/yorozuya/blob/ff0abc81d65add16fa0c231d005c58fd7f6132ea/vite.config.ts#L21) | A condition decides whether @vitejs/plugin-react#default runs |
+| 181 | `VITE-REACT-006` | [vite.config.ts:21](https://github.com/tkc310/yorozuya/blob/ff0abc81d65add16fa0c231d005c58fd7f6132ea/vite.config.ts#L21) | A condition decides whether @vitejs/plugin-react#default runs |
+| 182 | `VITE-REACT-007` | [vite.config.ts:21](https://github.com/tkc310/yorozuya/blob/ff0abc81d65add16fa0c231d005c58fd7f6132ea/vite.config.ts#L21) | A condition decides whether @vitejs/plugin-react#default runs |
+| 183 | `VITE-REACT-007` | [vite.config.ts:21](https://github.com/tkc310/yorozuya/blob/ff0abc81d65add16fa0c231d005c58fd7f6132ea/vite.config.ts#L21) | A condition decides whether @vitejs/plugin-react#default runs |
 
 </details>
 
@@ -340,7 +341,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/tkc310/yorozuya.git

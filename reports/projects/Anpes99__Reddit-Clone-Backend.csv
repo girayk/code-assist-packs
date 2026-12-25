@@ -11,12 +11,12 @@ axios,AXIOS-012,Not applicable,controllers/news.ts,20,
 axios,AXIOS-012,Not applicable,workers/moderation.worker.ts,46,
 bullmq,BULLMQ-002,Passed,queues/moderation.queue.ts,14,
 bullmq,BULLMQ-003,Passed,workers/moderation.worker.ts,35,
-bullmq,BULLMQ-005,Open,controllers/posts.ts,96,Cannot verify bullmq#Queue debounce
-bullmq,BULLMQ-006,Open,controllers/posts.ts,96,"Cannot verify bullmq#Queue failParentOnFailure, continueParentOnFailure, ignoreDependencyOnFailure"
-bullmq,BULLMQ-007,Open,controllers/posts.ts,96,Cannot verify bullmq#Queue priority
-bullmq,BULLMQ-008,Open,controllers/posts.ts,96,Cannot verify bullmq#Queue repeat
-bullmq,BULLMQ-016,Open,controllers/posts.ts,96,"Cannot verify bullmq#Queue continueParentOnFailure, ignoreDependencyOnFailure"
-bullmq,BULLMQ-017,Open,controllers/posts.ts,96,Cannot verify bullmq#Queue ignoreDependencyOnFailure
+bullmq,BULLMQ-005,Open,controllers/posts.ts,96,A condition decides whether bullmq#Queue runs
+bullmq,BULLMQ-006,Open,controllers/posts.ts,96,A condition decides whether bullmq#Queue runs
+bullmq,BULLMQ-007,Open,controllers/posts.ts,96,A condition decides whether bullmq#Queue runs
+bullmq,BULLMQ-008,Open,controllers/posts.ts,96,A condition decides whether bullmq#Queue runs
+bullmq,BULLMQ-016,Open,controllers/posts.ts,96,A condition decides whether bullmq#Queue runs
+bullmq,BULLMQ-017,Open,controllers/posts.ts,96,A condition decides whether bullmq#Queue runs
 cors,CORS-002,Open,app.ts,63,Cannot verify cors#default origin
 cors,CORS-003,Passed,app.ts,63,
 express,EXPRESS-001,Not applicable,app.ts,70,
@@ -201,15 +201,15 @@ jsonwebtoken,JWT-002,Passed,tests/middleware.test.ts,183,
 jsonwebtoken,JWT-002,Passed,tests/middleware.test.ts,188,
 jsonwebtoken,JWT-002,Passed,tests/middleware.test.ts,212,
 jsonwebtoken,JWT-003,Open,controllers/auth.ts,183,Unresolved argument of jsonwebtoken#default.verify
-jsonwebtoken,JWT-003,Open,controllers/auth.ts,297,Unresolved argument of jsonwebtoken#default.verify
+jsonwebtoken,JWT-003,Open,controllers/auth.ts,297,A condition decides whether jsonwebtoken#default.verify runs
 jsonwebtoken,JWT-003,Open,index.ts,27,Unresolved argument of jsonwebtoken#default.verify
 jsonwebtoken,JWT-003,Open,tests/auth.test.ts,303,Unresolved argument of jsonwebtoken#default.verify
-jsonwebtoken,JWT-003,Open,utils/middleware/middleware.ts,39,Unresolved argument of jsonwebtoken#default.verify
+jsonwebtoken,JWT-003,Open,utils/middleware/middleware.ts,39,A condition decides whether jsonwebtoken#default.verify runs
 jsonwebtoken,JWT-004,Not applicable,controllers/auth.ts,183,
-jsonwebtoken,JWT-004,Open,controllers/auth.ts,297,Unresolved argument of jsonwebtoken#default.verify
+jsonwebtoken,JWT-004,Open,controllers/auth.ts,297,A condition decides whether jsonwebtoken#default.verify runs
 jsonwebtoken,JWT-004,Open,index.ts,27,Unresolved argument of jsonwebtoken#default.verify
 jsonwebtoken,JWT-004,Open,tests/auth.test.ts,303,Unresolved argument of jsonwebtoken#default.verify
-jsonwebtoken,JWT-004,Open,utils/middleware/middleware.ts,39,Unresolved argument of jsonwebtoken#default.verify
+jsonwebtoken,JWT-004,Open,utils/middleware/middleware.ts,39,A condition decides whether jsonwebtoken#default.verify runs
 jsonwebtoken,JWT-006,Passed,controllers/auth.ts,121,
 jsonwebtoken,JWT-006,Passed,controllers/auth.ts,135,
 jsonwebtoken,JWT-006,Passed,controllers/auth.ts,238,
@@ -244,15 +244,15 @@ jsonwebtoken,JWT-008,Not applicable,tests/middleware.test.ts,183,
 jsonwebtoken,JWT-008,Not applicable,tests/middleware.test.ts,188,
 jsonwebtoken,JWT-008,Not applicable,tests/middleware.test.ts,212,
 jsonwebtoken,JWT-009,Passed,controllers/auth.ts,183,
-jsonwebtoken,JWT-009,Open,controllers/auth.ts,297,Cannot verify jsonwebtoken#default.verify algorithms
+jsonwebtoken,JWT-009,Open,controllers/auth.ts,297,A condition decides whether jsonwebtoken#default.verify runs
 jsonwebtoken,JWT-009,Passed,index.ts,27,
 jsonwebtoken,JWT-009,Passed,tests/auth.test.ts,303,
-jsonwebtoken,JWT-009,Open,utils/middleware/middleware.ts,39,Cannot verify jsonwebtoken#default.verify algorithms
+jsonwebtoken,JWT-009,Open,utils/middleware/middleware.ts,39,A condition decides whether jsonwebtoken#default.verify runs
 jsonwebtoken,JWT-010,Not applicable,controllers/auth.ts,183,
-jsonwebtoken,JWT-010,Open,controllers/auth.ts,297,Cannot verify jsonwebtoken#default.verify nonce
+jsonwebtoken,JWT-010,Open,controllers/auth.ts,297,A condition decides whether jsonwebtoken#default.verify runs
 jsonwebtoken,JWT-010,Not applicable,index.ts,27,
 jsonwebtoken,JWT-010,Not applicable,tests/auth.test.ts,303,
-jsonwebtoken,JWT-010,Open,utils/middleware/middleware.ts,39,Cannot verify jsonwebtoken#default.verify nonce
+jsonwebtoken,JWT-010,Open,utils/middleware/middleware.ts,39,A condition decides whether jsonwebtoken#default.verify runs
 jsonwebtoken,JWT-011,Passed,controllers/auth.ts,121,
 jsonwebtoken,JWT-011,Passed,controllers/auth.ts,135,
 jsonwebtoken,JWT-011,Passed,controllers/auth.ts,238,
@@ -276,15 +276,15 @@ jsonwebtoken,JWT-012,Not applicable,tests/middleware.test.ts,183,
 jsonwebtoken,JWT-012,Not applicable,tests/middleware.test.ts,188,
 jsonwebtoken,JWT-012,Not applicable,tests/middleware.test.ts,212,
 jsonwebtoken,JWT-013,Passed,controllers/auth.ts,183,
-jsonwebtoken,JWT-013,Open,controllers/auth.ts,297,Cannot verify jsonwebtoken#default.verify clockTimestamp
+jsonwebtoken,JWT-013,Open,controllers/auth.ts,297,A condition decides whether jsonwebtoken#default.verify runs
 jsonwebtoken,JWT-013,Not applicable,index.ts,27,
 jsonwebtoken,JWT-013,Not applicable,tests/auth.test.ts,303,
-jsonwebtoken,JWT-013,Open,utils/middleware/middleware.ts,39,Cannot verify jsonwebtoken#default.verify clockTimestamp
+jsonwebtoken,JWT-013,Open,utils/middleware/middleware.ts,39,A condition decides whether jsonwebtoken#default.verify runs
 jsonwebtoken,JWT-014,Passed,controllers/auth.ts,183,
-jsonwebtoken,JWT-014,Open,controllers/auth.ts,297,Cannot verify jsonwebtoken#default.verify allowInvalidAsymmetricKeyTypes
+jsonwebtoken,JWT-014,Open,controllers/auth.ts,297,A condition decides whether jsonwebtoken#default.verify runs
 jsonwebtoken,JWT-014,Not applicable,index.ts,27,
 jsonwebtoken,JWT-014,Not applicable,tests/auth.test.ts,303,
-jsonwebtoken,JWT-014,Open,utils/middleware/middleware.ts,39,Cannot verify jsonwebtoken#default.verify allowInvalidAsymmetricKeyTypes
+jsonwebtoken,JWT-014,Open,utils/middleware/middleware.ts,39,A condition decides whether jsonwebtoken#default.verify runs
 jsonwebtoken,JWT-015,Passed,controllers/auth.ts,121,
 jsonwebtoken,JWT-015,Passed,controllers/auth.ts,135,
 jsonwebtoken,JWT-015,Passed,controllers/auth.ts,238,
@@ -297,15 +297,15 @@ jsonwebtoken,JWT-015,Not applicable,tests/middleware.test.ts,183,
 jsonwebtoken,JWT-015,Not applicable,tests/middleware.test.ts,188,
 jsonwebtoken,JWT-015,Not applicable,tests/middleware.test.ts,212,
 jsonwebtoken,JWT-016,Passed,controllers/auth.ts,183,
-jsonwebtoken,JWT-016,Open,controllers/auth.ts,297,Cannot verify jsonwebtoken#default.verify algorithms
+jsonwebtoken,JWT-016,Open,controllers/auth.ts,297,A condition decides whether jsonwebtoken#default.verify runs
 jsonwebtoken,JWT-016,Not applicable,index.ts,27,
 jsonwebtoken,JWT-016,Not applicable,tests/auth.test.ts,303,
-jsonwebtoken,JWT-016,Open,utils/middleware/middleware.ts,39,Cannot verify jsonwebtoken#default.verify algorithms
+jsonwebtoken,JWT-016,Open,utils/middleware/middleware.ts,39,A condition decides whether jsonwebtoken#default.verify runs
 jsonwebtoken,JWT-017,Passed,controllers/auth.ts,183,
-jsonwebtoken,JWT-017,Open,controllers/auth.ts,297,"Cannot verify jsonwebtoken#default.verify ignoreExpiration, ignoreNotBefore"
+jsonwebtoken,JWT-017,Open,controllers/auth.ts,297,A condition decides whether jsonwebtoken#default.verify runs
 jsonwebtoken,JWT-017,Not applicable,index.ts,27,
 jsonwebtoken,JWT-017,Not applicable,tests/auth.test.ts,303,
-jsonwebtoken,JWT-017,Open,utils/middleware/middleware.ts,39,"Cannot verify jsonwebtoken#default.verify ignoreExpiration, ignoreNotBefore"
+jsonwebtoken,JWT-017,Open,utils/middleware/middleware.ts,39,A condition decides whether jsonwebtoken#default.verify runs
 nodemailer,NODEMAILER-002,Passed,utils/email.ts,19,
 nodemailer,NODEMAILER-003,Not applicable,utils/email.ts,19,
 nodemailer,NODEMAILER-004,Not applicable,utils/email.ts,19,

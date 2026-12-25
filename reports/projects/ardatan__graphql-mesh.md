@@ -1,13 +1,13 @@
 # ardatan/graphql-mesh
 
-The scan reported 2 errors and 52 warnings. An AI reviewer read the code behind each error and confirmed them. Nobody has reviewed the warnings yet.
+The scan reported 2 errors and 52 warnings. The review confirmed all of them.
 
 | | |
 |---|---|
 | Project | [ardatan/graphql-mesh](https://github.com/ardatan/graphql-mesh) |
 | Commit | [`a05eff7`](https://github.com/ardatan/graphql-mesh/tree/a05eff75bfdbff41bf7ecbe82aad49870009ad9e) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 2,078 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -75,7 +75,7 @@ ReactDOM.render(
 | Rule | `GRAPHQL-027` ([source](https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/src/type/definition.ts#L2315-L2332)) |
 | Severity | Warning |
 | Library | `graphql` 17.1.0 |
-| Review | Not reviewed |
+| Review | Confirmed by a script: 25, Confirmed by reading the code: 16 |
 
 **Problem.** The GraphQLScalarType config hooks `serialize`, `parseValue` and `parseLiteral` are deprecated in graphql 17 (removed in v18) in favour of the coercion-model names.
 
@@ -135,7 +135,7 @@ ReactDOM.render(
 | Rule | `GRAPHQL-025` ([source](https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/src/utilities/index.ts#L79-L89)) |
 | Severity | Warning |
 | Library | `graphql` 17.1.0 |
-| Review | Not reviewed |
+| Review | Confirmed by reading the code |
 
 **Problem.** `astFromValue()` is deprecated in graphql 17 in favour of `valueToLiteral()` and is removed in v18.
 
@@ -160,7 +160,7 @@ ReactDOM.render(
 | Rule | `GRAPHQL-024` ([source](https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/src/utilities/index.ts#L67-L76)) |
 | Severity | Warning |
 | Library | `graphql` 17.1.0 |
-| Review | Not reviewed |
+| Review | Confirmed by reading the code |
 
 **Problem.** `valueFromAST()` is deprecated in graphql 17 in favour of `coerceInputLiteral()` and is removed in v18.
 
@@ -183,7 +183,7 @@ ReactDOM.render(
 | Rule | `GRAPHQL-015` ([source](https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/src/error/GraphQLError.ts#L49-L56)) |
 | Severity | Warning |
 | Library | `graphql` 17.1.0 |
-| Review | Not reviewed |
+| Review | Confirmed by reading the code |
 
 **Problem.** `GraphQLErrorOptions.originalError` is deprecated in graphql 17 in favour of the standard Error `cause` option; it is kept only as a migration bridge and is removed in v18.
 
@@ -202,12 +202,12 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 1,175 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 844 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 332 | It is added in a way that the source does not show completely. |
 | No separate reason recorded | 36 | Usually a project-wide gap, listed below, keeps these checks open. |
+| A configuration value cannot be read | 14 | For example, a function builds the configuration. |
 | The rendered output cannot be read | 13 | It comes from other components or from a condition. |
-| An export or result cannot be read | 9 | Another function builds it. |
-| A configuration value cannot be read | 7 | For example, a function builds the configuration. |
-| A module or registration cannot be read | 1 | It is added in a way that the source does not show completely. |
+| An export or result cannot be read | 2 | Another function builds it. |
 | **Total** | **1,241** | |
 
 The scan also recorded these project-wide gaps:
@@ -349,7 +349,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/ardatan/graphql-mesh.git

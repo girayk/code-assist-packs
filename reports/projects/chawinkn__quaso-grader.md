@@ -1,13 +1,13 @@
 # chawinkn/quaso-grader
 
-The scan reported no problems. 253 of the 1,044 checks stayed open.
+The scan reported no problems. 81 of the 1,044 checks stayed open.
 
 | | |
 |---|---|
 | Project | [chawinkn/quaso-grader](https://github.com/chawinkn/quaso-grader) |
 | Commit | [`8a88931`](https://github.com/chawinkn/quaso-grader/tree/8a889313f08c28f59f5f2a2ae654479f769020a6) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 112 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -17,9 +17,9 @@ Code Assist made 1,044 checks. A check is one rule applied to one place in the c
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
-| Passed | 240 | The code follows the rule |
-| Open | 253 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 551 | The rule does not concern this place or the installed version |
+| Passed | 370 | The code follows the rule |
+| Open | 81 | The source does not show enough to decide, so nothing is reported |
+| Not applicable | 593 | The rule does not concern this place or the installed version |
 | **Total** | **1,044** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
@@ -32,276 +32,99 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| No separate reason recorded | 130 | Usually a project-wide gap, listed below, keeps these checks open. |
-| An export or result cannot be read | 66 | Another function builds it. |
+| An export or result cannot be read | 31 | Another function builds it. |
 | The call cannot be followed | 27 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
-| A value cannot be read with certainty | 15 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 11 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | The rendered output cannot be read | 8 | It comes from other components or from a condition. |
-| A configuration value cannot be read | 7 | For example, a function builds the configuration. |
-| **Total** | **253** | |
-
-The scan also recorded these project-wide gaps:
-
-- Cannot resolve configuration ([next.config.js:2](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/next.config.js#L2))
+| A module or registration cannot be read | 4 | It is added in a way that the source does not show completely. |
+| **Total** | **81** | |
 
 <details>
-<summary>All 253 open checks</summary>
+<summary>All 81 open checks</summary>
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `NEXT-APP-001` | [src/app/api/announcements/route.ts:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/announcements/route.ts#L1) | - |
-| 2 | `NEXT-APP-001` | [src/app/api/auth/\[...nextauth\]/route.ts:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/auth/%5B...nextauth%5D/route.ts#L1) | - |
-| 3 | `NEXT-APP-001` | [src/app/api/auth/signup/route.ts:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/auth/signup/route.ts#L1) | - |
-| 4 | `NEXT-APP-001` | [src/app/api/config/\[key\]/route.ts:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/config/%5Bkey%5D/route.ts#L1) | - |
-| 5 | `NEXT-APP-001` | [src/app/api/groups/\[id\]/route.ts:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/groups/%5Bid%5D/route.ts#L1) | - |
-| 6 | `NEXT-APP-001` | [src/app/api/score/route.ts:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/score/route.ts#L1) | - |
-| 7 | `NEXT-APP-001` | [src/app/api/statement/\[id\]/route.ts:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/statement/%5Bid%5D/route.ts#L1) | - |
-| 8 | `NEXT-APP-001` | [src/app/api/submissions/\[id\]/route.ts:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/submissions/%5Bid%5D/route.ts#L1) | - |
-| 9 | `NEXT-APP-001` | [src/app/api/submissions/route.ts:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/submissions/route.ts#L1) | - |
-| 10 | `NEXT-APP-001` | [src/app/api/tasks/\[id\]/route.ts:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/tasks/%5Bid%5D/route.ts#L1) | - |
-| 11 | `NEXT-APP-001` | [src/app/api/tasks/groups/\[id\]/route.ts:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/tasks/groups/%5Bid%5D/route.ts#L1) | - |
-| 12 | `NEXT-APP-001` | [src/app/api/tasks/groups/route.ts:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/tasks/groups/route.ts#L1) | - |
-| 13 | `NEXT-APP-001` | [src/app/api/tasks/route.ts:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/tasks/route.ts#L1) | - |
-| 14 | `NEXT-APP-001` | [src/app/api/tasks/testcases/\[id\]/route.ts:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/tasks/testcases/%5Bid%5D/route.ts#L1) | - |
-| 15 | `NEXT-APP-001` | [src/app/api/users/\[id\]/route.ts:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/users/%5Bid%5D/route.ts#L1) | - |
-| 16 | `NEXT-APP-001` | [src/app/api/users/route.ts:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/users/route.ts#L1) | - |
-| 17 | `NEXT-APP-001` | [src/app/dashboard/general/page.tsx:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/dashboard/general/page.tsx#L1) | - |
-| 18 | `NEXT-APP-001` | [src/app/dashboard/page.tsx:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/dashboard/page.tsx#L1) | - |
-| 19 | `NEXT-APP-001` | [src/app/dashboard/tasks/\[id\]/page.tsx:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/dashboard/tasks/%5Bid%5D/page.tsx#L1) | - |
-| 20 | `NEXT-APP-001` | [src/app/dashboard/tasks/create/\[id\]/page.tsx:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/dashboard/tasks/create/%5Bid%5D/page.tsx#L1) | - |
-| 21 | `NEXT-APP-001` | [src/app/dashboard/tasks/edit/\[id\]/page.tsx:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/dashboard/tasks/edit/%5Bid%5D/page.tsx#L1) | - |
-| 22 | `NEXT-APP-001` | [src/app/dashboard/tasks/page.tsx:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/dashboard/tasks/page.tsx#L1) | - |
-| 23 | `NEXT-APP-001` | [src/app/dashboard/users/page.tsx:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/dashboard/users/page.tsx#L1) | - |
-| 24 | `NEXT-APP-001` | [src/app/login/page.tsx:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/login/page.tsx#L1) | - |
-| 25 | `NEXT-APP-001` | [src/app/page.tsx:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/page.tsx#L1) | - |
-| 26 | `NEXT-APP-001` | [src/app/profile/\[id\]/page.tsx:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/profile/%5Bid%5D/page.tsx#L1) | - |
-| 27 | `NEXT-APP-001` | [src/app/register/page.tsx:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/register/page.tsx#L1) | - |
-| 28 | `NEXT-APP-001` | [src/app/scoreboard/page.tsx:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/scoreboard/page.tsx#L1) | - |
-| 29 | `NEXT-APP-001` | [src/app/submissions/\[id\]/page.tsx:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/submissions/%5Bid%5D/page.tsx#L1) | - |
-| 30 | `NEXT-APP-001` | [src/app/submissions/all/page.tsx:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/submissions/all/page.tsx#L1) | - |
-| 31 | `NEXT-APP-001` | [src/app/submissions/page.tsx:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/submissions/page.tsx#L1) | - |
-| 32 | `NEXT-APP-001` | [src/app/tasks/\[id\]/page.tsx:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/tasks/%5Bid%5D/page.tsx#L1) | - |
-| 33 | `NEXT-APP-001` | [src/app/tasks/page.tsx:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/tasks/page.tsx#L1) | - |
-| 34 | `NEXT-CLIENT-001` | [src/app/login/page.tsx:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/login/page.tsx#L1) | - |
-| 35 | `NEXT-CLIENT-001` | [src/app/login/page.tsx:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/login/page.tsx#L1) | - |
-| 36 | `NEXT-CLIENT-001` | [src/app/register/page.tsx:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/register/page.tsx#L1) | - |
-| 37 | `NEXT-CLIENT-001` | [src/app/register/page.tsx:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/register/page.tsx#L1) | - |
-| 38 | `NEXT-CONFIG-001` | [next.config.js:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/next.config.js#L1) | Unresolved configuration field pageExtensions |
-| 39 | `NEXT-CONFIG-002` | [next.config.js:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/next.config.js#L1) | Unresolved configuration field distDir |
-| 40 | `NEXT-CONFIG-003` | [next.config.js:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/next.config.js#L1) | Unresolved configuration field basePath |
-| 41 | `NEXT-EXPORT-001` | [next.config.js:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/next.config.js#L1) | Unresolved configuration combination |
-| 42 | `NEXT-FETCH-001` | [src/app/dashboard/general/page.tsx:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/dashboard/general/page.tsx#L1) | - |
-| 43 | `NEXT-FETCH-001` | [src/app/dashboard/layout.tsx:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/dashboard/layout.tsx#L1) | - |
-| 44 | `NEXT-FETCH-001` | [src/app/dashboard/page.tsx:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/dashboard/page.tsx#L1) | - |
-| 45 | `NEXT-FETCH-001` | [src/app/dashboard/tasks/\[id\]/page.tsx:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/dashboard/tasks/%5Bid%5D/page.tsx#L1) | - |
-| 46 | `NEXT-FETCH-001` | [src/app/dashboard/tasks/create/\[id\]/page.tsx:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/dashboard/tasks/create/%5Bid%5D/page.tsx#L1) | - |
-| 47 | `NEXT-FETCH-001` | [src/app/dashboard/tasks/edit/\[id\]/page.tsx:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/dashboard/tasks/edit/%5Bid%5D/page.tsx#L1) | - |
-| 48 | `NEXT-FETCH-001` | [src/app/dashboard/tasks/page.tsx:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/dashboard/tasks/page.tsx#L1) | - |
-| 49 | `NEXT-FETCH-001` | [src/app/dashboard/users/page.tsx:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/dashboard/users/page.tsx#L1) | - |
-| 50 | `NEXT-FETCH-001` | [src/app/layout.tsx:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/layout.tsx#L1) | - |
-| 51 | `NEXT-FETCH-001` | [src/app/page.tsx:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/page.tsx#L1) | Unresolved nested view calls |
-| 52 | `NEXT-FETCH-001` | [src/app/profile/\[id\]/page.tsx:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/profile/%5Bid%5D/page.tsx#L1) | Unresolved nested view calls |
-| 53 | `NEXT-FETCH-001` | [src/app/scoreboard/page.tsx:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/scoreboard/page.tsx#L1) | - |
-| 54 | `NEXT-FETCH-001` | [src/app/submissions/\[id\]/page.tsx:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/submissions/%5Bid%5D/page.tsx#L1) | - |
-| 55 | `NEXT-FETCH-001` | [src/app/submissions/all/page.tsx:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/submissions/all/page.tsx#L1) | Unresolved nested view calls |
-| 56 | `NEXT-FETCH-001` | [src/app/submissions/page.tsx:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/submissions/page.tsx#L1) | Unresolved nested view calls |
-| 57 | `NEXT-FETCH-001` | [src/app/tasks/\[id\]/page.tsx:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/tasks/%5Bid%5D/page.tsx#L1) | - |
-| 58 | `NEXT-FETCH-001` | [src/app/tasks/page.tsx:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/tasks/page.tsx#L1) | - |
-| 59 | `NEXT-GROUP-001` | [src/app/dashboard/general/page.tsx:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/dashboard/general/page.tsx#L1) | - |
-| 60 | `NEXT-GROUP-001` | [src/app/dashboard/page.tsx:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/dashboard/page.tsx#L1) | - |
-| 61 | `NEXT-GROUP-001` | [src/app/dashboard/tasks/page.tsx:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/dashboard/tasks/page.tsx#L1) | - |
-| 62 | `NEXT-GROUP-001` | [src/app/dashboard/users/page.tsx:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/dashboard/users/page.tsx#L1) | - |
-| 63 | `NEXT-GROUP-001` | [src/app/login/page.tsx:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/login/page.tsx#L1) | - |
-| 64 | `NEXT-GROUP-001` | [src/app/page.tsx:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/page.tsx#L1) | - |
-| 65 | `NEXT-GROUP-001` | [src/app/register/page.tsx:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/register/page.tsx#L1) | - |
-| 66 | `NEXT-GROUP-001` | [src/app/scoreboard/page.tsx:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/scoreboard/page.tsx#L1) | - |
-| 67 | `NEXT-GROUP-001` | [src/app/submissions/all/page.tsx:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/submissions/all/page.tsx#L1) | - |
-| 68 | `NEXT-GROUP-001` | [src/app/submissions/page.tsx:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/submissions/page.tsx#L1) | - |
-| 69 | `NEXT-GROUP-001` | [src/app/tasks/page.tsx:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/tasks/page.tsx#L1) | - |
-| 70 | `NEXT-HANDLER-001` | [src/app/api/announcements/route.ts:7](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/announcements/route.ts#L7) | Unresolved result flow for GET |
-| 71 | `NEXT-HANDLER-001` | [src/app/api/announcements/route.ts:32](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/announcements/route.ts#L32) | Unresolved result flow for POST |
-| 72 | `NEXT-HANDLER-001` | [src/app/api/announcements/route.ts:52](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/announcements/route.ts#L52) | Unresolved result flow for DELETE |
-| 73 | `NEXT-HANDLER-001` | [src/app/api/auth/\[...nextauth\]/route.ts:6](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/auth/%5B...nextauth%5D/route.ts#L6) | Unresolved entry GET |
-| 74 | `NEXT-HANDLER-001` | [src/app/api/auth/\[...nextauth\]/route.ts:6](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/auth/%5B...nextauth%5D/route.ts#L6) | Unresolved entry POST |
-| 75 | `NEXT-HANDLER-001` | [src/app/api/auth/signup/route.ts:6](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/auth/signup/route.ts#L6) | Unresolved result flow for POST |
-| 76 | `NEXT-HANDLER-001` | [src/app/api/config/\[key\]/route.ts:7](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/config/%5Bkey%5D/route.ts#L7) | Unresolved result flow for GET |
-| 77 | `NEXT-HANDLER-001` | [src/app/api/config/\[key\]/route.ts:33](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/config/%5Bkey%5D/route.ts#L33) | Unresolved result flow for PUT |
-| 78 | `NEXT-HANDLER-001` | [src/app/api/groups/\[id\]/route.ts:6](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/groups/%5Bid%5D/route.ts#L6) | Unresolved result flow for GET |
-| 79 | `NEXT-HANDLER-001` | [src/app/api/score/route.ts:6](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/score/route.ts#L6) | Unresolved result flow for GET |
-| 80 | `NEXT-HANDLER-001` | [src/app/api/statement/\[id\]/route.ts:6](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/statement/%5Bid%5D/route.ts#L6) | Unresolved result flow for GET |
-| 81 | `NEXT-HANDLER-001` | [src/app/api/submissions/\[id\]/route.ts:7](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/submissions/%5Bid%5D/route.ts#L7) | Unresolved result flow for GET |
-| 82 | `NEXT-HANDLER-001` | [src/app/api/submissions/route.ts:7](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/submissions/route.ts#L7) | Unresolved result flow for POST |
-| 83 | `NEXT-HANDLER-001` | [src/app/api/tasks/\[id\]/route.ts:6](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/tasks/%5Bid%5D/route.ts#L6) | Unresolved result flow for GET |
-| 84 | `NEXT-HANDLER-001` | [src/app/api/tasks/\[id\]/route.ts:38](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/tasks/%5Bid%5D/route.ts#L38) | Unresolved result flow for POST |
-| 85 | `NEXT-HANDLER-001` | [src/app/api/tasks/\[id\]/route.ts:65](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/tasks/%5Bid%5D/route.ts#L65) | Unresolved result flow for PUT |
-| 86 | `NEXT-HANDLER-001` | [src/app/api/tasks/\[id\]/route.ts:89](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/tasks/%5Bid%5D/route.ts#L89) | Unresolved result flow for DELETE |
-| 87 | `NEXT-HANDLER-001` | [src/app/api/tasks/groups/\[id\]/route.ts:6](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/tasks/groups/%5Bid%5D/route.ts#L6) | Unresolved result flow for GET |
-| 88 | `NEXT-HANDLER-001` | [src/app/api/tasks/groups/\[id\]/route.ts:31](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/tasks/groups/%5Bid%5D/route.ts#L31) | Unresolved result flow for DELETE |
-| 89 | `NEXT-HANDLER-001` | [src/app/api/tasks/groups/route.ts:7](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/tasks/groups/route.ts#L7) | Unresolved result flow for GET |
-| 90 | `NEXT-HANDLER-001` | [src/app/api/tasks/groups/route.ts:19](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/tasks/groups/route.ts#L19) | Unresolved result flow for POST |
-| 91 | `NEXT-HANDLER-001` | [src/app/api/tasks/route.ts:7](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/tasks/route.ts#L7) | Unresolved result flow for GET |
-| 92 | `NEXT-HANDLER-001` | [src/app/api/tasks/route.ts:30](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/tasks/route.ts#L30) | Unresolved result flow for POST |
-| 93 | `NEXT-HANDLER-001` | [src/app/api/tasks/testcases/\[id\]/route.ts:5](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/tasks/testcases/%5Bid%5D/route.ts#L5) | Unresolved result flow for GET |
-| 94 | `NEXT-HANDLER-001` | [src/app/api/users/\[id\]/route.ts:7](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/users/%5Bid%5D/route.ts#L7) | Unresolved result flow for GET |
-| 95 | `NEXT-HANDLER-001` | [src/app/api/users/\[id\]/route.ts:35](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/users/%5Bid%5D/route.ts#L35) | Unresolved result flow for DELETE |
-| 96 | `NEXT-HANDLER-001` | [src/app/api/users/\[id\]/route.ts:66](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/users/%5Bid%5D/route.ts#L66) | Unresolved result flow for PUT |
-| 97 | `NEXT-HANDLER-001` | [src/app/api/users/route.ts:8](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/users/route.ts#L8) | Unresolved result flow for GET |
-| 98 | `NEXT-HANDLER-001` | [src/app/api/users/route.ts:20](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/users/route.ts#L20) | Unresolved result flow for PUT |
-| 99 | `NEXT-ISR-001` | [src/app/api/announcements/route.ts:7](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/announcements/route.ts#L7) | Unresolved invocation target |
-| 100 | `NEXT-ISR-001` | [src/app/api/announcements/route.ts:32](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/announcements/route.ts#L32) | Unresolved invocation target |
-| 101 | `NEXT-ISR-001` | [src/app/api/announcements/route.ts:52](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/announcements/route.ts#L52) | Unresolved invocation target |
-| 102 | `NEXT-ISR-001` | [src/app/api/auth/\[...nextauth\]/route.ts:6](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/auth/%5B...nextauth%5D/route.ts#L6) | Unresolved entry GET |
-| 103 | `NEXT-ISR-001` | [src/app/api/auth/\[...nextauth\]/route.ts:6](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/auth/%5B...nextauth%5D/route.ts#L6) | Unresolved entry POST |
-| 104 | `NEXT-ISR-001` | [src/app/api/auth/signup/route.ts:6](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/auth/signup/route.ts#L6) | Unsupported invocation path |
-| 105 | `NEXT-ISR-001` | [src/app/api/config/\[key\]/route.ts:7](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/config/%5Bkey%5D/route.ts#L7) | Unresolved invocation target |
-| 106 | `NEXT-ISR-001` | [src/app/api/config/\[key\]/route.ts:33](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/config/%5Bkey%5D/route.ts#L33) | Unresolved invocation target |
-| 107 | `NEXT-ISR-001` | [src/app/api/groups/\[id\]/route.ts:6](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/groups/%5Bid%5D/route.ts#L6) | Unresolved invocation target |
-| 108 | `NEXT-ISR-001` | [src/app/api/score/route.ts:6](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/score/route.ts#L6) | Unresolved invocation target |
-| 109 | `NEXT-ISR-001` | [src/app/api/statement/\[id\]/route.ts:6](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/statement/%5Bid%5D/route.ts#L6) | Unresolved invocation target |
-| 110 | `NEXT-ISR-001` | [src/app/api/submissions/\[id\]/route.ts:7](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/submissions/%5Bid%5D/route.ts#L7) | Unresolved invocation target |
-| 111 | `NEXT-ISR-001` | [src/app/api/submissions/route.ts:7](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/submissions/route.ts#L7) | Unresolved invocation target |
-| 112 | `NEXT-ISR-001` | [src/app/api/tasks/\[id\]/route.ts:6](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/tasks/%5Bid%5D/route.ts#L6) | Unresolved invocation target |
-| 113 | `NEXT-ISR-001` | [src/app/api/tasks/\[id\]/route.ts:38](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/tasks/%5Bid%5D/route.ts#L38) | Unresolved invocation target |
-| 114 | `NEXT-ISR-001` | [src/app/api/tasks/\[id\]/route.ts:65](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/tasks/%5Bid%5D/route.ts#L65) | Unresolved invocation target |
-| 115 | `NEXT-ISR-001` | [src/app/api/tasks/\[id\]/route.ts:89](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/tasks/%5Bid%5D/route.ts#L89) | Unsupported invocation path |
-| 116 | `NEXT-ISR-001` | [src/app/api/tasks/groups/\[id\]/route.ts:6](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/tasks/groups/%5Bid%5D/route.ts#L6) | Unresolved invocation target |
-| 117 | `NEXT-ISR-001` | [src/app/api/tasks/groups/\[id\]/route.ts:31](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/tasks/groups/%5Bid%5D/route.ts#L31) | Unresolved invocation target |
-| 118 | `NEXT-ISR-001` | [src/app/api/tasks/groups/route.ts:7](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/tasks/groups/route.ts#L7) | Unresolved invocation target |
-| 119 | `NEXT-ISR-001` | [src/app/api/tasks/groups/route.ts:19](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/tasks/groups/route.ts#L19) | Unresolved invocation target |
-| 120 | `NEXT-ISR-001` | [src/app/api/tasks/route.ts:7](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/tasks/route.ts#L7) | Unresolved invocation target |
-| 121 | `NEXT-ISR-001` | [src/app/api/tasks/route.ts:30](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/tasks/route.ts#L30) | Unresolved invocation target |
-| 122 | `NEXT-ISR-001` | [src/app/api/tasks/testcases/\[id\]/route.ts:5](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/tasks/testcases/%5Bid%5D/route.ts#L5) | Unsupported invocation path |
-| 123 | `NEXT-ISR-001` | [src/app/api/users/\[id\]/route.ts:7](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/users/%5Bid%5D/route.ts#L7) | Unresolved invocation target |
-| 124 | `NEXT-ISR-001` | [src/app/api/users/\[id\]/route.ts:35](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/users/%5Bid%5D/route.ts#L35) | Unresolved invocation target |
-| 125 | `NEXT-ISR-001` | [src/app/api/users/\[id\]/route.ts:66](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/users/%5Bid%5D/route.ts#L66) | Unresolved invocation target |
-| 126 | `NEXT-ISR-001` | [src/app/api/users/route.ts:8](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/users/route.ts#L8) | Unresolved invocation target |
-| 127 | `NEXT-ISR-001` | [src/app/api/users/route.ts:20](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/users/route.ts#L20) | Unresolved invocation target |
-| 128 | `NEXT-LAYOUT-001` | [src/app/layout.tsx:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/layout.tsx#L1) | - |
-| 129 | `NEXT-LOADING-001` | [src/app/loading.tsx:3](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/loading.tsx#L3) | - |
-| 130 | `NEXT-LOCALE-001` | [next.config.js:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/next.config.js#L1) | Unresolved configuration combination |
-| 131 | `NEXT-META-001` | [src/app/dashboard/general/page.tsx:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/dashboard/general/page.tsx#L1) | - |
-| 132 | `NEXT-META-001` | [src/app/dashboard/layout.tsx:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/dashboard/layout.tsx#L1) | - |
-| 133 | `NEXT-META-001` | [src/app/dashboard/page.tsx:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/dashboard/page.tsx#L1) | - |
-| 134 | `NEXT-META-001` | [src/app/dashboard/tasks/\[id\]/page.tsx:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/dashboard/tasks/%5Bid%5D/page.tsx#L1) | - |
-| 135 | `NEXT-META-001` | [src/app/dashboard/tasks/create/\[id\]/page.tsx:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/dashboard/tasks/create/%5Bid%5D/page.tsx#L1) | - |
-| 136 | `NEXT-META-001` | [src/app/dashboard/tasks/edit/\[id\]/page.tsx:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/dashboard/tasks/edit/%5Bid%5D/page.tsx#L1) | - |
-| 137 | `NEXT-META-001` | [src/app/dashboard/tasks/page.tsx:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/dashboard/tasks/page.tsx#L1) | - |
-| 138 | `NEXT-META-001` | [src/app/dashboard/users/page.tsx:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/dashboard/users/page.tsx#L1) | - |
-| 139 | `NEXT-META-001` | [src/app/layout.tsx:27](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/layout.tsx#L27) | - |
-| 140 | `NEXT-META-001` | [src/app/login/page.tsx:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/login/page.tsx#L1) | - |
-| 141 | `NEXT-META-001` | [src/app/page.tsx:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/page.tsx#L1) | - |
-| 142 | `NEXT-META-001` | [src/app/profile/\[id\]/page.tsx:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/profile/%5Bid%5D/page.tsx#L1) | - |
-| 143 | `NEXT-META-001` | [src/app/register/page.tsx:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/register/page.tsx#L1) | - |
-| 144 | `NEXT-META-001` | [src/app/scoreboard/page.tsx:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/scoreboard/page.tsx#L1) | - |
-| 145 | `NEXT-META-001` | [src/app/submissions/\[id\]/page.tsx:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/submissions/%5Bid%5D/page.tsx#L1) | - |
-| 146 | `NEXT-META-001` | [src/app/submissions/all/page.tsx:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/submissions/all/page.tsx#L1) | - |
-| 147 | `NEXT-META-001` | [src/app/submissions/page.tsx:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/submissions/page.tsx#L1) | - |
-| 148 | `NEXT-META-001` | [src/app/tasks/\[id\]/page.tsx:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/tasks/%5Bid%5D/page.tsx#L1) | - |
-| 149 | `NEXT-META-001` | [src/app/tasks/page.tsx:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/tasks/page.tsx#L1) | - |
-| 150 | `NEXT-PROXY-001` | [src/proxy.ts:4](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/proxy.ts#L4) | - |
-| 151 | `NEXT-PROXY-002` | [src/proxy.ts:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/proxy.ts#L1) | - |
-| 152 | `NEXT-RSC-001` | [src/app/api/announcements/route.ts:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/announcements/route.ts#L1) | - |
-| 153 | `NEXT-RSC-001` | [src/app/api/auth/\[...nextauth\]/route.ts:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/auth/%5B...nextauth%5D/route.ts#L1) | - |
-| 154 | `NEXT-RSC-001` | [src/app/api/auth/signup/route.ts:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/auth/signup/route.ts#L1) | - |
-| 155 | `NEXT-RSC-001` | [src/app/api/config/\[key\]/route.ts:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/config/%5Bkey%5D/route.ts#L1) | - |
-| 156 | `NEXT-RSC-001` | [src/app/api/groups/\[id\]/route.ts:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/groups/%5Bid%5D/route.ts#L1) | - |
-| 157 | `NEXT-RSC-001` | [src/app/api/score/route.ts:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/score/route.ts#L1) | - |
-| 158 | `NEXT-RSC-001` | [src/app/api/statement/\[id\]/route.ts:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/statement/%5Bid%5D/route.ts#L1) | - |
-| 159 | `NEXT-RSC-001` | [src/app/api/submissions/\[id\]/route.ts:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/submissions/%5Bid%5D/route.ts#L1) | - |
-| 160 | `NEXT-RSC-001` | [src/app/api/submissions/route.ts:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/submissions/route.ts#L1) | - |
-| 161 | `NEXT-RSC-001` | [src/app/api/tasks/\[id\]/route.ts:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/tasks/%5Bid%5D/route.ts#L1) | - |
-| 162 | `NEXT-RSC-001` | [src/app/api/tasks/groups/\[id\]/route.ts:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/tasks/groups/%5Bid%5D/route.ts#L1) | - |
-| 163 | `NEXT-RSC-001` | [src/app/api/tasks/groups/route.ts:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/tasks/groups/route.ts#L1) | - |
-| 164 | `NEXT-RSC-001` | [src/app/api/tasks/route.ts:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/tasks/route.ts#L1) | - |
-| 165 | `NEXT-RSC-001` | [src/app/api/tasks/testcases/\[id\]/route.ts:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/tasks/testcases/%5Bid%5D/route.ts#L1) | - |
-| 166 | `NEXT-RSC-001` | [src/app/api/users/\[id\]/route.ts:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/users/%5Bid%5D/route.ts#L1) | - |
-| 167 | `NEXT-RSC-001` | [src/app/api/users/route.ts:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/users/route.ts#L1) | - |
-| 168 | `NEXT-RSC-001` | [src/app/dashboard/general/page.tsx:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/dashboard/general/page.tsx#L1) | - |
-| 169 | `NEXT-RSC-001` | [src/app/dashboard/layout.tsx:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/dashboard/layout.tsx#L1) | - |
-| 170 | `NEXT-RSC-001` | [src/app/dashboard/page.tsx:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/dashboard/page.tsx#L1) | - |
-| 171 | `NEXT-RSC-001` | [src/app/dashboard/tasks/\[id\]/page.tsx:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/dashboard/tasks/%5Bid%5D/page.tsx#L1) | - |
-| 172 | `NEXT-RSC-001` | [src/app/dashboard/tasks/create/\[id\]/page.tsx:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/dashboard/tasks/create/%5Bid%5D/page.tsx#L1) | - |
-| 173 | `NEXT-RSC-001` | [src/app/dashboard/tasks/edit/\[id\]/page.tsx:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/dashboard/tasks/edit/%5Bid%5D/page.tsx#L1) | - |
-| 174 | `NEXT-RSC-001` | [src/app/dashboard/tasks/page.tsx:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/dashboard/tasks/page.tsx#L1) | - |
-| 175 | `NEXT-RSC-001` | [src/app/dashboard/users/page.tsx:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/dashboard/users/page.tsx#L1) | - |
-| 176 | `NEXT-RSC-001` | [src/app/layout.tsx:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/layout.tsx#L1) | - |
-| 177 | `NEXT-RSC-001` | [src/app/loading.tsx:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/loading.tsx#L1) | - |
-| 178 | `NEXT-RSC-001` | [src/app/not-found.tsx:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/not-found.tsx#L1) | - |
-| 179 | `NEXT-RSC-001` | [src/app/page.tsx:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/page.tsx#L1) | Unresolved nested view calls |
-| 180 | `NEXT-RSC-001` | [src/app/profile/\[id\]/page.tsx:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/profile/%5Bid%5D/page.tsx#L1) | Unresolved nested view calls |
-| 181 | `NEXT-RSC-001` | [src/app/scoreboard/page.tsx:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/scoreboard/page.tsx#L1) | - |
-| 182 | `NEXT-RSC-001` | [src/app/submissions/\[id\]/page.tsx:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/submissions/%5Bid%5D/page.tsx#L1) | - |
-| 183 | `NEXT-RSC-001` | [src/app/submissions/all/page.tsx:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/submissions/all/page.tsx#L1) | Unresolved nested view calls |
-| 184 | `NEXT-RSC-001` | [src/app/submissions/page.tsx:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/submissions/page.tsx#L1) | Unresolved nested view calls |
-| 185 | `NEXT-RSC-001` | [src/app/tasks/\[id\]/page.tsx:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/tasks/%5Bid%5D/page.tsx#L1) | - |
-| 186 | `NEXT-RSC-001` | [src/app/tasks/page.tsx:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/tasks/page.tsx#L1) | - |
-| 187 | `NEXT-RSC-001` | [src/components/admin/AdminUserPanel.tsx:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/components/admin/AdminUserPanel.tsx#L1) | - |
-| 188 | `NEXT-RSC-001` | [src/components/announcement/Announcement.tsx:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/components/announcement/Announcement.tsx#L1) | - |
-| 189 | `NEXT-RSC-001` | [src/components/common/Footer.tsx:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/components/common/Footer.tsx#L1) | - |
-| 190 | `NEXT-RSC-001` | [src/components/skeletons.tsx:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/components/skeletons.tsx#L1) | - |
-| 191 | `NEXT-RSC-001` | [src/components/ui/badge.tsx:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/components/ui/badge.tsx#L1) | - |
-| 192 | `NEXT-RSC-001` | [src/components/ui/button.tsx:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/components/ui/button.tsx#L1) | - |
-| 193 | `NEXT-RSC-001` | [src/components/ui/skeleton.tsx:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/components/ui/skeleton.tsx#L1) | - |
-| 194 | `NEXT-RSC-001` | [src/lib/auth.ts:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/lib/auth.ts#L1) | - |
-| 195 | `NEXT-RSC-001` | [src/lib/compress.ts:3](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/lib/compress.ts#L3) | - |
-| 196 | `NEXT-RSC-001` | [src/lib/prisma.ts:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/lib/prisma.ts#L1) | - |
-| 197 | `NEXT-RSC-001` | [src/lib/session.ts:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/lib/session.ts#L1) | - |
-| 198 | `NEXT-RSC-001` | [src/lib/utils.ts:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/lib/utils.ts#L1) | - |
-| 199 | `NEXT-RSC-001` | [src/proxy.ts:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/proxy.ts#L1) | - |
-| 200 | `NEXT-RSC-001` | [src/svg/Logo.tsx:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/svg/Logo.tsx#L1) | - |
-| 201 | `NEXT-RSC-001` | [src/utils/apiResponse.ts:3](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/utils/apiResponse.ts#L3) | - |
-| 202 | `NEXT-RUNTIME-002` | [src/app/api/announcements/route.ts:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/announcements/route.ts#L1) | Unresolved file contract |
-| 203 | `NEXT-RUNTIME-002` | [src/app/api/auth/\[...nextauth\]/route.ts:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/auth/%5B...nextauth%5D/route.ts#L1) | Unresolved file contract |
-| 204 | `NEXT-RUNTIME-002` | [src/app/api/auth/signup/route.ts:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/auth/signup/route.ts#L1) | Unresolved file contract |
-| 205 | `NEXT-RUNTIME-002` | [src/app/api/config/\[key\]/route.ts:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/config/%5Bkey%5D/route.ts#L1) | Unresolved file contract |
-| 206 | `NEXT-RUNTIME-002` | [src/app/api/groups/\[id\]/route.ts:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/groups/%5Bid%5D/route.ts#L1) | Unresolved file contract |
-| 207 | `NEXT-RUNTIME-002` | [src/app/api/score/route.ts:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/score/route.ts#L1) | Unresolved file contract |
-| 208 | `NEXT-RUNTIME-002` | [src/app/api/statement/\[id\]/route.ts:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/statement/%5Bid%5D/route.ts#L1) | Unresolved file contract |
-| 209 | `NEXT-RUNTIME-002` | [src/app/api/submissions/\[id\]/route.ts:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/submissions/%5Bid%5D/route.ts#L1) | Unresolved file contract |
-| 210 | `NEXT-RUNTIME-002` | [src/app/api/submissions/route.ts:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/submissions/route.ts#L1) | Unresolved file contract |
-| 211 | `NEXT-RUNTIME-002` | [src/app/api/tasks/\[id\]/route.ts:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/tasks/%5Bid%5D/route.ts#L1) | Unresolved file contract |
-| 212 | `NEXT-RUNTIME-002` | [src/app/api/tasks/groups/\[id\]/route.ts:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/tasks/groups/%5Bid%5D/route.ts#L1) | Unresolved file contract |
-| 213 | `NEXT-RUNTIME-002` | [src/app/api/tasks/groups/route.ts:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/tasks/groups/route.ts#L1) | Unresolved file contract |
-| 214 | `NEXT-RUNTIME-002` | [src/app/api/tasks/route.ts:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/tasks/route.ts#L1) | Unresolved file contract |
-| 215 | `NEXT-RUNTIME-002` | [src/app/api/tasks/testcases/\[id\]/route.ts:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/tasks/testcases/%5Bid%5D/route.ts#L1) | Unresolved file contract |
-| 216 | `NEXT-RUNTIME-002` | [src/app/api/users/\[id\]/route.ts:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/users/%5Bid%5D/route.ts#L1) | Unresolved file contract |
-| 217 | `NEXT-RUNTIME-002` | [src/app/api/users/route.ts:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/users/route.ts#L1) | Unresolved file contract |
-| 218 | `NEXT-RUNTIME-002` | [src/app/dashboard/general/page.tsx:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/dashboard/general/page.tsx#L1) | Unresolved file contract |
-| 219 | `NEXT-RUNTIME-002` | [src/app/dashboard/layout.tsx:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/dashboard/layout.tsx#L1) | Unresolved file contract |
-| 220 | `NEXT-RUNTIME-002` | [src/app/dashboard/page.tsx:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/dashboard/page.tsx#L1) | Unresolved file contract |
-| 221 | `NEXT-RUNTIME-002` | [src/app/dashboard/tasks/\[id\]/page.tsx:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/dashboard/tasks/%5Bid%5D/page.tsx#L1) | Unresolved file contract |
-| 222 | `NEXT-RUNTIME-002` | [src/app/dashboard/tasks/create/\[id\]/page.tsx:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/dashboard/tasks/create/%5Bid%5D/page.tsx#L1) | Unresolved file contract |
-| 223 | `NEXT-RUNTIME-002` | [src/app/dashboard/tasks/edit/\[id\]/page.tsx:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/dashboard/tasks/edit/%5Bid%5D/page.tsx#L1) | Unresolved file contract |
-| 224 | `NEXT-RUNTIME-002` | [src/app/dashboard/tasks/page.tsx:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/dashboard/tasks/page.tsx#L1) | Unresolved file contract |
-| 225 | `NEXT-RUNTIME-002` | [src/app/dashboard/users/page.tsx:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/dashboard/users/page.tsx#L1) | Unresolved file contract |
-| 226 | `NEXT-RUNTIME-002` | [src/app/layout.tsx:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/layout.tsx#L1) | Unresolved file contract |
-| 227 | `NEXT-RUNTIME-002` | [src/app/login/page.tsx:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/login/page.tsx#L1) | Unresolved file contract |
-| 228 | `NEXT-RUNTIME-002` | [src/app/page.tsx:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/page.tsx#L1) | Unresolved file contract |
-| 229 | `NEXT-RUNTIME-002` | [src/app/profile/\[id\]/page.tsx:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/profile/%5Bid%5D/page.tsx#L1) | Unresolved file contract |
-| 230 | `NEXT-RUNTIME-002` | [src/app/register/page.tsx:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/register/page.tsx#L1) | Unresolved file contract |
-| 231 | `NEXT-RUNTIME-002` | [src/app/scoreboard/page.tsx:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/scoreboard/page.tsx#L1) | Unresolved file contract |
-| 232 | `NEXT-RUNTIME-002` | [src/app/submissions/\[id\]/page.tsx:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/submissions/%5Bid%5D/page.tsx#L1) | Unresolved file contract |
-| 233 | `NEXT-RUNTIME-002` | [src/app/submissions/all/page.tsx:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/submissions/all/page.tsx#L1) | Unresolved file contract |
-| 234 | `NEXT-RUNTIME-002` | [src/app/submissions/page.tsx:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/submissions/page.tsx#L1) | Unresolved file contract |
-| 235 | `NEXT-RUNTIME-002` | [src/app/tasks/\[id\]/page.tsx:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/tasks/%5Bid%5D/page.tsx#L1) | Unresolved file contract |
-| 236 | `NEXT-RUNTIME-002` | [src/app/tasks/page.tsx:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/tasks/page.tsx#L1) | Unresolved file contract |
-| 237 | `NEXT-TARGET-001` | [next.config.js:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/next.config.js#L1) | Unresolved configuration field target |
-| 238 | `NEXT-WORKSPACE-001` | [next.config.js:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/next.config.js#L1) | Unresolved configuration field transpilePackages |
-| 239 | `NEXTAUTH-002` | [src/app/api/auth/\[...nextauth\]/route.ts:4](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/auth/%5B...nextauth%5D/route.ts#L4) | Cannot verify next-auth#default providers |
-| 240 | `NEXTAUTH-003` | [src/proxy.ts:5](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/proxy.ts#L5) | Cannot verify next-auth/jwt#getToken req |
-| 241 | `PRISMA-002` | [src/app/api/score/route.ts:11](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/score/route.ts#L11) | Unresolved argument of @prisma/client#PrismaClient |
-| 242 | `PRISMA-002` | [src/app/api/score/route.ts:28](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/score/route.ts#L28) | Unresolved argument of @prisma/client#PrismaClient |
-| 243 | `PRISMA-007` | [src/app/api/score/route.ts:11](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/score/route.ts#L11) | Unresolved argument of @prisma/client#PrismaClient |
-| 244 | `PRISMA-007` | [src/app/api/score/route.ts:28](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/score/route.ts#L28) | Unresolved argument of @prisma/client#PrismaClient |
-| 245 | `RHF-001` | [src/components/ui/form.tsx:40](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/components/ui/form.tsx#L40) | Cannot verify react-hook-form#Controller render |
-| 246 | `RHF-010` | [src/components/ui/form.tsx:40](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/components/ui/form.tsx#L40) | Cannot verify react-hook-form#Controller name |
-| 247 | `TQ-TABLE-002` | [src/components/admin/AdminGroupTable.tsx:83](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/components/admin/AdminGroupTable.tsx#L83) | Cannot verify @tanstack/react-table#useTable features |
-| 248 | `TQ-TABLE-002` | [src/components/admin/AdminTaskTable.tsx:76](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/components/admin/AdminTaskTable.tsx#L76) | Cannot verify @tanstack/react-table#useTable features |
-| 249 | `TQ-TABLE-002` | [src/components/admin/AdminUserTable.tsx:71](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/components/admin/AdminUserTable.tsx#L71) | Cannot verify @tanstack/react-table#useTable features |
-| 250 | `TQ-TABLE-002` | [src/components/result/Resultstable.tsx:26](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/components/result/Resultstable.tsx#L26) | Cannot verify @tanstack/react-table#useTable features |
-| 251 | `TQ-TABLE-002` | [src/components/scoreboard/ScoreboardTable.tsx:54](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/components/scoreboard/ScoreboardTable.tsx#L54) | Cannot verify @tanstack/react-table#useTable features |
-| 252 | `TQ-TABLE-002` | [src/components/submission/Submissionstable.tsx:45](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/components/submission/Submissionstable.tsx#L45) | Cannot verify @tanstack/react-table#useTable features |
-| 253 | `TQ-TABLE-002` | [src/components/task/Taskstable.tsx:56](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/components/task/Taskstable.tsx#L56) | Cannot verify @tanstack/react-table#useTable features |
+| 1 | `NEXT-FETCH-001` | [src/app/page.tsx:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/page.tsx#L1) | Unresolved nested view calls |
+| 2 | `NEXT-FETCH-001` | [src/app/profile/\[id\]/page.tsx:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/profile/%5Bid%5D/page.tsx#L1) | Unresolved nested view calls |
+| 3 | `NEXT-FETCH-001` | [src/app/submissions/all/page.tsx:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/submissions/all/page.tsx#L1) | Unresolved nested view calls |
+| 4 | `NEXT-FETCH-001` | [src/app/submissions/page.tsx:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/submissions/page.tsx#L1) | Unresolved nested view calls |
+| 5 | `NEXT-HANDLER-001` | [src/app/api/announcements/route.ts:7](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/announcements/route.ts#L7) | Unresolved result flow for GET |
+| 6 | `NEXT-HANDLER-001` | [src/app/api/announcements/route.ts:32](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/announcements/route.ts#L32) | Unresolved result flow for POST |
+| 7 | `NEXT-HANDLER-001` | [src/app/api/announcements/route.ts:52](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/announcements/route.ts#L52) | Unresolved result flow for DELETE |
+| 8 | `NEXT-HANDLER-001` | [src/app/api/auth/\[...nextauth\]/route.ts:6](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/auth/%5B...nextauth%5D/route.ts#L6) | Unresolved entry GET |
+| 9 | `NEXT-HANDLER-001` | [src/app/api/auth/\[...nextauth\]/route.ts:6](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/auth/%5B...nextauth%5D/route.ts#L6) | Unresolved entry POST |
+| 10 | `NEXT-HANDLER-001` | [src/app/api/auth/signup/route.ts:6](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/auth/signup/route.ts#L6) | Unresolved result flow for POST |
+| 11 | `NEXT-HANDLER-001` | [src/app/api/config/\[key\]/route.ts:7](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/config/%5Bkey%5D/route.ts#L7) | Unresolved result flow for GET |
+| 12 | `NEXT-HANDLER-001` | [src/app/api/config/\[key\]/route.ts:33](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/config/%5Bkey%5D/route.ts#L33) | Unresolved result flow for PUT |
+| 13 | `NEXT-HANDLER-001` | [src/app/api/groups/\[id\]/route.ts:6](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/groups/%5Bid%5D/route.ts#L6) | Unresolved result flow for GET |
+| 14 | `NEXT-HANDLER-001` | [src/app/api/score/route.ts:6](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/score/route.ts#L6) | Unresolved result flow for GET |
+| 15 | `NEXT-HANDLER-001` | [src/app/api/statement/\[id\]/route.ts:6](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/statement/%5Bid%5D/route.ts#L6) | Unresolved result flow for GET |
+| 16 | `NEXT-HANDLER-001` | [src/app/api/submissions/\[id\]/route.ts:7](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/submissions/%5Bid%5D/route.ts#L7) | Unresolved result flow for GET |
+| 17 | `NEXT-HANDLER-001` | [src/app/api/submissions/route.ts:7](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/submissions/route.ts#L7) | Unresolved result flow for POST |
+| 18 | `NEXT-HANDLER-001` | [src/app/api/tasks/\[id\]/route.ts:6](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/tasks/%5Bid%5D/route.ts#L6) | Unresolved result flow for GET |
+| 19 | `NEXT-HANDLER-001` | [src/app/api/tasks/\[id\]/route.ts:38](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/tasks/%5Bid%5D/route.ts#L38) | Unresolved result flow for POST |
+| 20 | `NEXT-HANDLER-001` | [src/app/api/tasks/\[id\]/route.ts:65](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/tasks/%5Bid%5D/route.ts#L65) | Unresolved result flow for PUT |
+| 21 | `NEXT-HANDLER-001` | [src/app/api/tasks/\[id\]/route.ts:89](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/tasks/%5Bid%5D/route.ts#L89) | Unresolved result flow for DELETE |
+| 22 | `NEXT-HANDLER-001` | [src/app/api/tasks/groups/\[id\]/route.ts:6](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/tasks/groups/%5Bid%5D/route.ts#L6) | Unresolved result flow for GET |
+| 23 | `NEXT-HANDLER-001` | [src/app/api/tasks/groups/\[id\]/route.ts:31](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/tasks/groups/%5Bid%5D/route.ts#L31) | Unresolved result flow for DELETE |
+| 24 | `NEXT-HANDLER-001` | [src/app/api/tasks/groups/route.ts:7](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/tasks/groups/route.ts#L7) | Unresolved result flow for GET |
+| 25 | `NEXT-HANDLER-001` | [src/app/api/tasks/groups/route.ts:19](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/tasks/groups/route.ts#L19) | Unresolved result flow for POST |
+| 26 | `NEXT-HANDLER-001` | [src/app/api/tasks/route.ts:7](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/tasks/route.ts#L7) | Unresolved result flow for GET |
+| 27 | `NEXT-HANDLER-001` | [src/app/api/tasks/route.ts:30](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/tasks/route.ts#L30) | Unresolved result flow for POST |
+| 28 | `NEXT-HANDLER-001` | [src/app/api/tasks/testcases/\[id\]/route.ts:5](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/tasks/testcases/%5Bid%5D/route.ts#L5) | Unresolved result flow for GET |
+| 29 | `NEXT-HANDLER-001` | [src/app/api/users/\[id\]/route.ts:7](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/users/%5Bid%5D/route.ts#L7) | Unresolved result flow for GET |
+| 30 | `NEXT-HANDLER-001` | [src/app/api/users/\[id\]/route.ts:35](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/users/%5Bid%5D/route.ts#L35) | Unresolved result flow for DELETE |
+| 31 | `NEXT-HANDLER-001` | [src/app/api/users/\[id\]/route.ts:66](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/users/%5Bid%5D/route.ts#L66) | Unresolved result flow for PUT |
+| 32 | `NEXT-HANDLER-001` | [src/app/api/users/route.ts:8](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/users/route.ts#L8) | Unresolved result flow for GET |
+| 33 | `NEXT-HANDLER-001` | [src/app/api/users/route.ts:20](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/users/route.ts#L20) | Unresolved result flow for PUT |
+| 34 | `NEXT-ISR-001` | [src/app/api/announcements/route.ts:7](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/announcements/route.ts#L7) | Unresolved invocation target |
+| 35 | `NEXT-ISR-001` | [src/app/api/announcements/route.ts:32](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/announcements/route.ts#L32) | Unresolved invocation target |
+| 36 | `NEXT-ISR-001` | [src/app/api/announcements/route.ts:52](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/announcements/route.ts#L52) | Unresolved invocation target |
+| 37 | `NEXT-ISR-001` | [src/app/api/auth/\[...nextauth\]/route.ts:6](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/auth/%5B...nextauth%5D/route.ts#L6) | Unresolved entry GET |
+| 38 | `NEXT-ISR-001` | [src/app/api/auth/\[...nextauth\]/route.ts:6](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/auth/%5B...nextauth%5D/route.ts#L6) | Unresolved entry POST |
+| 39 | `NEXT-ISR-001` | [src/app/api/auth/signup/route.ts:6](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/auth/signup/route.ts#L6) | Unsupported invocation path |
+| 40 | `NEXT-ISR-001` | [src/app/api/config/\[key\]/route.ts:7](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/config/%5Bkey%5D/route.ts#L7) | Unresolved invocation target |
+| 41 | `NEXT-ISR-001` | [src/app/api/config/\[key\]/route.ts:33](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/config/%5Bkey%5D/route.ts#L33) | Unresolved invocation target |
+| 42 | `NEXT-ISR-001` | [src/app/api/groups/\[id\]/route.ts:6](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/groups/%5Bid%5D/route.ts#L6) | Unresolved invocation target |
+| 43 | `NEXT-ISR-001` | [src/app/api/score/route.ts:6](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/score/route.ts#L6) | Unresolved invocation target |
+| 44 | `NEXT-ISR-001` | [src/app/api/statement/\[id\]/route.ts:6](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/statement/%5Bid%5D/route.ts#L6) | Unresolved invocation target |
+| 45 | `NEXT-ISR-001` | [src/app/api/submissions/\[id\]/route.ts:7](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/submissions/%5Bid%5D/route.ts#L7) | Unresolved invocation target |
+| 46 | `NEXT-ISR-001` | [src/app/api/submissions/route.ts:7](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/submissions/route.ts#L7) | Unresolved invocation target |
+| 47 | `NEXT-ISR-001` | [src/app/api/tasks/\[id\]/route.ts:6](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/tasks/%5Bid%5D/route.ts#L6) | Unresolved invocation target |
+| 48 | `NEXT-ISR-001` | [src/app/api/tasks/\[id\]/route.ts:38](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/tasks/%5Bid%5D/route.ts#L38) | Unresolved invocation target |
+| 49 | `NEXT-ISR-001` | [src/app/api/tasks/\[id\]/route.ts:65](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/tasks/%5Bid%5D/route.ts#L65) | Unresolved invocation target |
+| 50 | `NEXT-ISR-001` | [src/app/api/tasks/\[id\]/route.ts:89](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/tasks/%5Bid%5D/route.ts#L89) | Unsupported invocation path |
+| 51 | `NEXT-ISR-001` | [src/app/api/tasks/groups/\[id\]/route.ts:6](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/tasks/groups/%5Bid%5D/route.ts#L6) | Unresolved invocation target |
+| 52 | `NEXT-ISR-001` | [src/app/api/tasks/groups/\[id\]/route.ts:31](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/tasks/groups/%5Bid%5D/route.ts#L31) | Unresolved invocation target |
+| 53 | `NEXT-ISR-001` | [src/app/api/tasks/groups/route.ts:7](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/tasks/groups/route.ts#L7) | Unresolved invocation target |
+| 54 | `NEXT-ISR-001` | [src/app/api/tasks/groups/route.ts:19](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/tasks/groups/route.ts#L19) | Unresolved invocation target |
+| 55 | `NEXT-ISR-001` | [src/app/api/tasks/route.ts:7](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/tasks/route.ts#L7) | Unresolved invocation target |
+| 56 | `NEXT-ISR-001` | [src/app/api/tasks/route.ts:30](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/tasks/route.ts#L30) | Unresolved invocation target |
+| 57 | `NEXT-ISR-001` | [src/app/api/tasks/testcases/\[id\]/route.ts:5](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/tasks/testcases/%5Bid%5D/route.ts#L5) | Unsupported invocation path |
+| 58 | `NEXT-ISR-001` | [src/app/api/users/\[id\]/route.ts:7](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/users/%5Bid%5D/route.ts#L7) | Unresolved invocation target |
+| 59 | `NEXT-ISR-001` | [src/app/api/users/\[id\]/route.ts:35](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/users/%5Bid%5D/route.ts#L35) | Unresolved invocation target |
+| 60 | `NEXT-ISR-001` | [src/app/api/users/\[id\]/route.ts:66](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/users/%5Bid%5D/route.ts#L66) | Unresolved invocation target |
+| 61 | `NEXT-ISR-001` | [src/app/api/users/route.ts:8](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/users/route.ts#L8) | Unresolved invocation target |
+| 62 | `NEXT-ISR-001` | [src/app/api/users/route.ts:20](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/users/route.ts#L20) | Unresolved invocation target |
+| 63 | `NEXT-RSC-001` | [src/app/page.tsx:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/page.tsx#L1) | Unresolved nested view calls |
+| 64 | `NEXT-RSC-001` | [src/app/profile/\[id\]/page.tsx:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/profile/%5Bid%5D/page.tsx#L1) | Unresolved nested view calls |
+| 65 | `NEXT-RSC-001` | [src/app/submissions/all/page.tsx:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/submissions/all/page.tsx#L1) | Unresolved nested view calls |
+| 66 | `NEXT-RSC-001` | [src/app/submissions/page.tsx:1](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/submissions/page.tsx#L1) | Unresolved nested view calls |
+| 67 | `NEXTAUTH-002` | [src/app/api/auth/\[...nextauth\]/route.ts:4](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/auth/%5B...nextauth%5D/route.ts#L4) | Cannot verify next-auth#default providers |
+| 68 | `NEXTAUTH-003` | [src/proxy.ts:5](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/proxy.ts#L5) | Cannot verify next-auth/jwt#getToken req |
+| 69 | `PRISMA-002` | [src/app/api/score/route.ts:11](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/score/route.ts#L11) | A condition decides whether @prisma/client#PrismaClient runs |
+| 70 | `PRISMA-002` | [src/app/api/score/route.ts:28](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/score/route.ts#L28) | A condition decides whether @prisma/client#PrismaClient runs |
+| 71 | `PRISMA-007` | [src/app/api/score/route.ts:11](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/score/route.ts#L11) | A condition decides whether @prisma/client#PrismaClient runs |
+| 72 | `PRISMA-007` | [src/app/api/score/route.ts:28](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/app/api/score/route.ts#L28) | A condition decides whether @prisma/client#PrismaClient runs |
+| 73 | `RHF-001` | [src/components/ui/form.tsx:40](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/components/ui/form.tsx#L40) | Cannot verify react-hook-form#Controller render |
+| 74 | `RHF-010` | [src/components/ui/form.tsx:40](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/components/ui/form.tsx#L40) | Cannot verify react-hook-form#Controller name |
+| 75 | `TQ-TABLE-002` | [src/components/admin/AdminGroupTable.tsx:83](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/components/admin/AdminGroupTable.tsx#L83) | Cannot verify @tanstack/react-table#useTable features |
+| 76 | `TQ-TABLE-002` | [src/components/admin/AdminTaskTable.tsx:76](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/components/admin/AdminTaskTable.tsx#L76) | Cannot verify @tanstack/react-table#useTable features |
+| 77 | `TQ-TABLE-002` | [src/components/admin/AdminUserTable.tsx:71](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/components/admin/AdminUserTable.tsx#L71) | Cannot verify @tanstack/react-table#useTable features |
+| 78 | `TQ-TABLE-002` | [src/components/result/Resultstable.tsx:26](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/components/result/Resultstable.tsx#L26) | Cannot verify @tanstack/react-table#useTable features |
+| 79 | `TQ-TABLE-002` | [src/components/scoreboard/ScoreboardTable.tsx:54](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/components/scoreboard/ScoreboardTable.tsx#L54) | Cannot verify @tanstack/react-table#useTable features |
+| 80 | `TQ-TABLE-002` | [src/components/submission/Submissionstable.tsx:45](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/components/submission/Submissionstable.tsx#L45) | Cannot verify @tanstack/react-table#useTable features |
+| 81 | `TQ-TABLE-002` | [src/components/task/Taskstable.tsx:56](https://github.com/chawinkn/quaso-grader/blob/8a889313f08c28f59f5f2a2ae654479f769020a6/src/components/task/Taskstable.tsx#L56) | Cannot verify @tanstack/react-table#useTable features |
 
 </details>
 
@@ -311,7 +134,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 | Library | Installed | Failed | Passed | Open | Not applicable |
 |---|---|---:|---:|---:|---:|
-| `next` | 16.4.0 | 0 | 43 | 238 | 551 |
+| `next` | 16.4.0 | 0 | 173 | 66 | 593 |
 | `zod` | 4.6.6 | 0 | 66 | 0 | 0 |
 | `react-hook-form` | 7.90.0 | 0 | 61 | 2 | 0 |
 | `@tanstack/react-table` | 9.2.8 | 0 | 30 | 7 | 0 |
@@ -320,7 +143,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `next-auth` | 4.24.15 | 0 | 3 | 2 | 0 |
 | `react-dom` | 19.3.0 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 4.3.3 | 0 | 0 | 0 | 0 |
-| **Total** | | **0** | **240** | **253** | **551** |
+| **Total** | | **0** | **370** | **81** | **593** |
 
 <details>
 <summary>Results by rule (66 rules)</summary>
@@ -328,32 +151,32 @@ The following table lists the libraries in this project that have a rule pack.
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
 | [`NEXT-ACTION-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/01-directives/use-server.mdx#L48) | 0 | 0 | 0 | 232 |
-| [`NEXT-APP-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/01-getting-started/15-route-handlers.mdx#L140-L171) | 0 | 0 | 33 | 0 |
+| [`NEXT-APP-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/01-getting-started/15-route-handlers.mdx#L140-L171) | 0 | 33 | 0 | 0 |
 | [`NEXT-CACHE-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/01-directives/use-cache.mdx#L42-L62) | 0 | 0 | 0 | 232 |
-| [`NEXT-CLIENT-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/04-functions/generate-metadata.mdx#L110-L120) | 0 | 0 | 4 | 34 |
-| [`NEXT-CONFIG-001`](https://github.com/vercel/next.js/blob/v16.5.2/packages/next/src/server/config.ts#L423-L441) | 0 | 0 | 1 | 0 |
-| [`NEXT-CONFIG-002`](https://github.com/vercel/next.js/blob/v16.5.2/packages/next/src/server/config.ts#L406-L419) | 0 | 0 | 1 | 0 |
-| [`NEXT-CONFIG-003`](https://github.com/vercel/next.js/blob/v16.5.2/packages/next/src/server/config.ts#L755-L778) | 0 | 0 | 1 | 0 |
-| [`NEXT-EXPORT-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/02-guides/static-exports.mdx#L284-L334) | 0 | 0 | 1 | 0 |
-| [`NEXT-FETCH-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/04-functions/fetch.mdx#L70-L79) | 0 | 0 | 17 | 2 |
-| [`NEXT-GROUP-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/03-file-conventions/route-groups.mdx#L31) | 0 | 0 | 11 | 0 |
+| [`NEXT-CLIENT-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/04-functions/generate-metadata.mdx#L110-L120) | 0 | 4 | 0 | 34 |
+| [`NEXT-CONFIG-001`](https://github.com/vercel/next.js/blob/v16.5.2/packages/next/src/server/config.ts#L423-L441) | 0 | 0 | 0 | 1 |
+| [`NEXT-CONFIG-002`](https://github.com/vercel/next.js/blob/v16.5.2/packages/next/src/server/config.ts#L406-L419) | 0 | 0 | 0 | 1 |
+| [`NEXT-CONFIG-003`](https://github.com/vercel/next.js/blob/v16.5.2/packages/next/src/server/config.ts#L755-L778) | 0 | 0 | 0 | 1 |
+| [`NEXT-EXPORT-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/02-guides/static-exports.mdx#L284-L334) | 0 | 0 | 0 | 1 |
+| [`NEXT-FETCH-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/04-functions/fetch.mdx#L70-L79) | 0 | 13 | 4 | 2 |
+| [`NEXT-GROUP-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/03-file-conventions/route-groups.mdx#L31) | 0 | 11 | 0 | 0 |
 | [`NEXT-HANDLER-001`](https://github.com/vercel/next.js/blob/v16.5.2/packages/next/src/server/route-modules/app-route/module.ts#L504-L520) | 0 | 0 | 29 | 0 |
 | [`NEXT-IMAGE-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/02-components/image.mdx#L104-L118) | 0 | 0 | 0 | 2 |
 | [`NEXT-ISR-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/01-getting-started/09-revalidating.mdx#L119-L165) | 0 | 0 | 29 | 0 |
-| [`NEXT-LAYOUT-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/03-file-conventions/layout.mdx#L141-L147) | 0 | 0 | 1 | 0 |
+| [`NEXT-LAYOUT-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/03-file-conventions/layout.mdx#L141-L147) | 0 | 1 | 0 | 0 |
 | [`NEXT-LINK-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/02-components/link.mdx#L58-L81) | 0 | 42 | 0 | 0 |
-| [`NEXT-LOADING-001`](https://github.com/vercel/next.js/blob/v16.5.2/packages/next/src/server/app-render/create-component-tree.tsx#L444) | 0 | 0 | 1 | 0 |
-| [`NEXT-LOCALE-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/02-guides/static-exports.mdx#L284-L334) | 0 | 0 | 1 | 0 |
-| [`NEXT-META-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/04-functions/generate-metadata.mdx#L111) | 0 | 0 | 19 | 0 |
+| [`NEXT-LOADING-001`](https://github.com/vercel/next.js/blob/v16.5.2/packages/next/src/server/app-render/create-component-tree.tsx#L444) | 0 | 1 | 0 | 0 |
+| [`NEXT-LOCALE-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/02-guides/static-exports.mdx#L284-L334) | 0 | 0 | 0 | 1 |
+| [`NEXT-META-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/04-functions/generate-metadata.mdx#L111) | 0 | 19 | 0 | 0 |
 | [`NEXT-MIG-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/02-guides/upgrading/version-16.mdx#L93-L105) | 0 | 1 | 0 | 0 |
-| [`NEXT-PROXY-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/03-file-conventions/proxy.mdx#L55-L68) | 0 | 0 | 1 | 0 |
-| [`NEXT-PROXY-002`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/03-file-conventions/proxy.mdx#L253-L260) | 0 | 0 | 1 | 0 |
-| [`NEXT-RSC-001`](https://github.com/vercel/next.js/blob/v16.5.2/errors/react-client-hook-in-server-component.mdx#L5-L23) | 0 | 0 | 50 | 2 |
+| [`NEXT-PROXY-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/03-file-conventions/proxy.mdx#L55-L68) | 0 | 1 | 0 | 0 |
+| [`NEXT-PROXY-002`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/03-file-conventions/proxy.mdx#L253-L260) | 0 | 1 | 0 | 0 |
+| [`NEXT-RSC-001`](https://github.com/vercel/next.js/blob/v16.5.2/errors/react-client-hook-in-server-component.mdx#L5-L23) | 0 | 46 | 4 | 2 |
 | [`NEXT-RUNTIME-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/07-edge.mdx#L146-L165) | 0 | 0 | 0 | 29 |
-| [`NEXT-RUNTIME-002`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/03-file-conventions/02-route-segment-config/runtime.mdx#L6-L25) | 0 | 0 | 35 | 0 |
+| [`NEXT-RUNTIME-002`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/03-file-conventions/02-route-segment-config/runtime.mdx#L6-L25) | 0 | 0 | 0 | 35 |
 | [`NEXT-SCRIPT-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/02-components/script.mdx#L72-L83) | 0 | 0 | 0 | 18 |
-| [`NEXT-TARGET-001`](https://github.com/vercel/next.js/blob/v16.5.2/packages/next/src/server/config.ts#L2363-L2367) | 0 | 0 | 1 | 0 |
-| [`NEXT-WORKSPACE-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/05-config/01-next-config-js/transpilePackages.mdx#L29) | 0 | 0 | 1 | 0 |
+| [`NEXT-TARGET-001`](https://github.com/vercel/next.js/blob/v16.5.2/packages/next/src/server/config.ts#L2363-L2367) | 0 | 0 | 0 | 1 |
+| [`NEXT-WORKSPACE-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/05-config/01-next-config-js/transpilePackages.mdx#L29) | 0 | 0 | 0 | 1 |
 | [`NEXTAUTH-002`](https://github.com/nextauthjs/next-auth/blob/d857eec560fb99c8b18d3b22a2693b849a62d1c3/packages/next-auth/src/core/lib/assert.ts#L93-L101) | 0 | 0 | 1 | 0 |
 | [`NEXTAUTH-003`](https://github.com/nextauthjs/next-auth/blob/d857eec560fb99c8b18d3b22a2693b849a62d1c3/packages/next-auth/src/jwt/index.ts#L64-L120) | 0 | 0 | 1 | 0 |
 | [`NEXTAUTH-004`](https://github.com/nextauthjs/next-auth/blob/d857eec560fb99c8b18d3b22a2693b849a62d1c3/packages/next-auth/src/jwt/index.ts#L64-L120) | 0 | 1 | 0 | 0 |
@@ -410,7 +233,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/chawinkn/quaso-grader.git

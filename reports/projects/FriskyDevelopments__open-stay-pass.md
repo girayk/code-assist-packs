@@ -6,8 +6,8 @@ The scan reported no problems. 40 of the 467 checks stayed open.
 |---|---|
 | Project | [FriskyDevelopments/open-stay-pass](https://github.com/FriskyDevelopments/open-stay-pass) |
 | Commit | [`6da192a`](https://github.com/FriskyDevelopments/open-stay-pass/tree/6da192acb455a6e63103753190b32558b695f44e) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 216 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 40 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 30 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 10 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | **Total** | **40** | |
 
 <details>
@@ -40,12 +41,12 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `DATEFNS-008` | [client/src/pages/ComponentShowcase.tsx:485](https://github.com/FriskyDevelopments/open-stay-pass/blob/6da192acb455a6e63103753190b32558b695f44e/client/src/pages/ComponentShowcase.tsx#L485) | Unresolved argument of date-fns#format |
-| 2 | `DATEFNS-008` | [client/src/pages/ComponentShowcase.tsx:508](https://github.com/FriskyDevelopments/open-stay-pass/blob/6da192acb455a6e63103753190b32558b695f44e/client/src/pages/ComponentShowcase.tsx#L508) | Unresolved argument of date-fns#format |
-| 3 | `DATEFNS-008` | [client/src/pages/ComponentShowcase.tsx:530](https://github.com/FriskyDevelopments/open-stay-pass/blob/6da192acb455a6e63103753190b32558b695f44e/client/src/pages/ComponentShowcase.tsx#L530) | Unresolved argument of date-fns#format |
-| 4 | `DRIZZLE-011` | [server/db.ts:12](https://github.com/FriskyDevelopments/open-stay-pass/blob/6da192acb455a6e63103753190b32558b695f44e/server/db.ts#L12) | Cannot verify drizzle-orm/mysql2#drizzle mode |
-| 5 | `REACT-001` | [docs/brand/claude-design/components/core/Input.jsx:4](https://github.com/FriskyDevelopments/open-stay-pass/blob/6da192acb455a6e63103753190b32558b695f44e/docs/brand/claude-design/components/core/Input.jsx#L4) | Unresolved argument of react#default.createElement |
-| 6 | `REACT-001` | [docs/brand/claude-design/components/core/Input.jsx:8](https://github.com/FriskyDevelopments/open-stay-pass/blob/6da192acb455a6e63103753190b32558b695f44e/docs/brand/claude-design/components/core/Input.jsx#L8) | Unresolved argument of react#default.createElement |
+| 1 | `DATEFNS-008` | [client/src/pages/ComponentShowcase.tsx:485](https://github.com/FriskyDevelopments/open-stay-pass/blob/6da192acb455a6e63103753190b32558b695f44e/client/src/pages/ComponentShowcase.tsx#L485) | A condition decides whether date-fns#format runs |
+| 2 | `DATEFNS-008` | [client/src/pages/ComponentShowcase.tsx:508](https://github.com/FriskyDevelopments/open-stay-pass/blob/6da192acb455a6e63103753190b32558b695f44e/client/src/pages/ComponentShowcase.tsx#L508) | A condition decides whether date-fns#format runs |
+| 3 | `DATEFNS-008` | [client/src/pages/ComponentShowcase.tsx:530](https://github.com/FriskyDevelopments/open-stay-pass/blob/6da192acb455a6e63103753190b32558b695f44e/client/src/pages/ComponentShowcase.tsx#L530) | A condition decides whether date-fns#format runs |
+| 4 | `DRIZZLE-011` | [server/db.ts:12](https://github.com/FriskyDevelopments/open-stay-pass/blob/6da192acb455a6e63103753190b32558b695f44e/server/db.ts#L12) | A condition decides whether drizzle-orm/mysql2#drizzle runs |
+| 5 | `REACT-001` | [docs/brand/claude-design/components/core/Input.jsx:4](https://github.com/FriskyDevelopments/open-stay-pass/blob/6da192acb455a6e63103753190b32558b695f44e/docs/brand/claude-design/components/core/Input.jsx#L4) | A condition decides whether react#default.createElement runs |
+| 6 | `REACT-001` | [docs/brand/claude-design/components/core/Input.jsx:8](https://github.com/FriskyDevelopments/open-stay-pass/blob/6da192acb455a6e63103753190b32558b695f44e/docs/brand/claude-design/components/core/Input.jsx#L8) | A condition decides whether react#default.createElement runs |
 | 7 | `RHF-001` | [client/src/components/ui/form.tsx:40](https://github.com/FriskyDevelopments/open-stay-pass/blob/6da192acb455a6e63103753190b32558b695f44e/client/src/components/ui/form.tsx#L40) | Cannot verify react-hook-form#Controller render |
 | 8 | `RHF-010` | [client/src/components/ui/form.tsx:40](https://github.com/FriskyDevelopments/open-stay-pass/blob/6da192acb455a6e63103753190b32558b695f44e/client/src/components/ui/form.tsx#L40) | Cannot verify react-hook-form#Controller name |
 | 9 | `SUPABASE-002` | [client/src/lib/hostCasaAuth.ts:11](https://github.com/FriskyDevelopments/open-stay-pass/blob/6da192acb455a6e63103753190b32558b695f44e/client/src/lib/hostCasaAuth.ts#L11) | Unresolved argument of @supabase/supabase-js#createClient |
@@ -54,32 +55,32 @@ The following table groups the open checks by the reason that Code Assist record
 | 12 | `SUPABASE-003` | [server/hostCasaAuth.ts:34](https://github.com/FriskyDevelopments/open-stay-pass/blob/6da192acb455a6e63103753190b32558b695f44e/server/hostCasaAuth.ts#L34) | Unresolved argument of @supabase/supabase-js#createClient |
 | 13 | `SUPABASE-006` | [client/src/lib/hostCasaAuth.ts:11](https://github.com/FriskyDevelopments/open-stay-pass/blob/6da192acb455a6e63103753190b32558b695f44e/client/src/lib/hostCasaAuth.ts#L11) | Cannot verify @supabase/supabase-js#createClient schema |
 | 14 | `TRPC-009` | [server/\_core/trpc.ts:6](https://github.com/FriskyDevelopments/open-stay-pass/blob/6da192acb455a6e63103753190b32558b695f44e/server/_core/trpc.ts#L6) | Cannot verify @trpc/server#initTRPC.context transformer |
-| 15 | `TRPC-010` | [server/\_core/heartbeat.ts:47](https://github.com/FriskyDevelopments/open-stay-pass/blob/6da192acb455a6e63103753190b32558b695f44e/server/_core/heartbeat.ts#L47) | Cannot verify @trpc/server#TRPCError code |
-| 16 | `TRPC-010` | [server/\_core/heartbeat.ts:53](https://github.com/FriskyDevelopments/open-stay-pass/blob/6da192acb455a6e63103753190b32558b695f44e/server/_core/heartbeat.ts#L53) | Cannot verify @trpc/server#TRPCError code |
+| 15 | `TRPC-010` | [server/\_core/heartbeat.ts:47](https://github.com/FriskyDevelopments/open-stay-pass/blob/6da192acb455a6e63103753190b32558b695f44e/server/_core/heartbeat.ts#L47) | A condition decides whether @trpc/server#TRPCError runs |
+| 16 | `TRPC-010` | [server/\_core/heartbeat.ts:53](https://github.com/FriskyDevelopments/open-stay-pass/blob/6da192acb455a6e63103753190b32558b695f44e/server/_core/heartbeat.ts#L53) | A condition decides whether @trpc/server#TRPCError runs |
 | 17 | `TRPC-010` | [server/\_core/heartbeat.ts:115](https://github.com/FriskyDevelopments/open-stay-pass/blob/6da192acb455a6e63103753190b32558b695f44e/server/_core/heartbeat.ts#L115) | Cannot verify @trpc/server#TRPCError code |
-| 18 | `TRPC-010` | [server/\_core/notification.ts:44](https://github.com/FriskyDevelopments/open-stay-pass/blob/6da192acb455a6e63103753190b32558b695f44e/server/_core/notification.ts#L44) | Cannot verify @trpc/server#TRPCError code |
-| 19 | `TRPC-010` | [server/\_core/notification.ts:51](https://github.com/FriskyDevelopments/open-stay-pass/blob/6da192acb455a6e63103753190b32558b695f44e/server/_core/notification.ts#L51) | Cannot verify @trpc/server#TRPCError code |
-| 20 | `TRPC-010` | [server/\_core/notification.ts:72](https://github.com/FriskyDevelopments/open-stay-pass/blob/6da192acb455a6e63103753190b32558b695f44e/server/_core/notification.ts#L72) | Cannot verify @trpc/server#TRPCError code |
-| 21 | `TRPC-010` | [server/\_core/notification.ts:79](https://github.com/FriskyDevelopments/open-stay-pass/blob/6da192acb455a6e63103753190b32558b695f44e/server/_core/notification.ts#L79) | Cannot verify @trpc/server#TRPCError code |
-| 22 | `TRPC-010` | [server/openStayRouter.ts:46](https://github.com/FriskyDevelopments/open-stay-pass/blob/6da192acb455a6e63103753190b32558b695f44e/server/openStayRouter.ts#L46) | Cannot verify @trpc/server#TRPCError code |
-| 23 | `TRPC-010` | [server/openStayRouter.ts:287](https://github.com/FriskyDevelopments/open-stay-pass/blob/6da192acb455a6e63103753190b32558b695f44e/server/openStayRouter.ts#L287) | Cannot verify @trpc/server#TRPCError code |
-| 24 | `TRPC-011` | [server/\_core/heartbeat.ts:47](https://github.com/FriskyDevelopments/open-stay-pass/blob/6da192acb455a6e63103753190b32558b695f44e/server/_core/heartbeat.ts#L47) | Cannot verify @trpc/server#TRPCError code |
-| 25 | `TRPC-011` | [server/\_core/heartbeat.ts:53](https://github.com/FriskyDevelopments/open-stay-pass/blob/6da192acb455a6e63103753190b32558b695f44e/server/_core/heartbeat.ts#L53) | Cannot verify @trpc/server#TRPCError code |
+| 18 | `TRPC-010` | [server/\_core/notification.ts:44](https://github.com/FriskyDevelopments/open-stay-pass/blob/6da192acb455a6e63103753190b32558b695f44e/server/_core/notification.ts#L44) | A condition decides whether @trpc/server#TRPCError runs |
+| 19 | `TRPC-010` | [server/\_core/notification.ts:51](https://github.com/FriskyDevelopments/open-stay-pass/blob/6da192acb455a6e63103753190b32558b695f44e/server/_core/notification.ts#L51) | A condition decides whether @trpc/server#TRPCError runs |
+| 20 | `TRPC-010` | [server/\_core/notification.ts:72](https://github.com/FriskyDevelopments/open-stay-pass/blob/6da192acb455a6e63103753190b32558b695f44e/server/_core/notification.ts#L72) | A condition decides whether @trpc/server#TRPCError runs |
+| 21 | `TRPC-010` | [server/\_core/notification.ts:79](https://github.com/FriskyDevelopments/open-stay-pass/blob/6da192acb455a6e63103753190b32558b695f44e/server/_core/notification.ts#L79) | A condition decides whether @trpc/server#TRPCError runs |
+| 22 | `TRPC-010` | [server/openStayRouter.ts:46](https://github.com/FriskyDevelopments/open-stay-pass/blob/6da192acb455a6e63103753190b32558b695f44e/server/openStayRouter.ts#L46) | A condition decides whether @trpc/server#TRPCError runs |
+| 23 | `TRPC-010` | [server/openStayRouter.ts:287](https://github.com/FriskyDevelopments/open-stay-pass/blob/6da192acb455a6e63103753190b32558b695f44e/server/openStayRouter.ts#L287) | A condition decides whether @trpc/server#TRPCError runs |
+| 24 | `TRPC-011` | [server/\_core/heartbeat.ts:47](https://github.com/FriskyDevelopments/open-stay-pass/blob/6da192acb455a6e63103753190b32558b695f44e/server/_core/heartbeat.ts#L47) | A condition decides whether @trpc/server#TRPCError runs |
+| 25 | `TRPC-011` | [server/\_core/heartbeat.ts:53](https://github.com/FriskyDevelopments/open-stay-pass/blob/6da192acb455a6e63103753190b32558b695f44e/server/_core/heartbeat.ts#L53) | A condition decides whether @trpc/server#TRPCError runs |
 | 26 | `TRPC-011` | [server/\_core/heartbeat.ts:115](https://github.com/FriskyDevelopments/open-stay-pass/blob/6da192acb455a6e63103753190b32558b695f44e/server/_core/heartbeat.ts#L115) | Cannot verify @trpc/server#TRPCError code |
-| 27 | `TRPC-011` | [server/\_core/notification.ts:44](https://github.com/FriskyDevelopments/open-stay-pass/blob/6da192acb455a6e63103753190b32558b695f44e/server/_core/notification.ts#L44) | Cannot verify @trpc/server#TRPCError code |
-| 28 | `TRPC-011` | [server/\_core/notification.ts:51](https://github.com/FriskyDevelopments/open-stay-pass/blob/6da192acb455a6e63103753190b32558b695f44e/server/_core/notification.ts#L51) | Cannot verify @trpc/server#TRPCError code |
-| 29 | `TRPC-011` | [server/\_core/notification.ts:72](https://github.com/FriskyDevelopments/open-stay-pass/blob/6da192acb455a6e63103753190b32558b695f44e/server/_core/notification.ts#L72) | Cannot verify @trpc/server#TRPCError code |
-| 30 | `TRPC-011` | [server/\_core/notification.ts:79](https://github.com/FriskyDevelopments/open-stay-pass/blob/6da192acb455a6e63103753190b32558b695f44e/server/_core/notification.ts#L79) | Cannot verify @trpc/server#TRPCError code |
-| 31 | `TRPC-011` | [server/openStayRouter.ts:46](https://github.com/FriskyDevelopments/open-stay-pass/blob/6da192acb455a6e63103753190b32558b695f44e/server/openStayRouter.ts#L46) | Cannot verify @trpc/server#TRPCError code |
-| 32 | `TRPC-011` | [server/openStayRouter.ts:287](https://github.com/FriskyDevelopments/open-stay-pass/blob/6da192acb455a6e63103753190b32558b695f44e/server/openStayRouter.ts#L287) | Cannot verify @trpc/server#TRPCError code |
-| 33 | `TRPC-012` | [server/\_core/heartbeat.ts:47](https://github.com/FriskyDevelopments/open-stay-pass/blob/6da192acb455a6e63103753190b32558b695f44e/server/_core/heartbeat.ts#L47) | Unresolved argument of @trpc/server#TRPCError |
-| 34 | `TRPC-012` | [server/\_core/heartbeat.ts:53](https://github.com/FriskyDevelopments/open-stay-pass/blob/6da192acb455a6e63103753190b32558b695f44e/server/_core/heartbeat.ts#L53) | Unresolved argument of @trpc/server#TRPCError |
-| 35 | `TRPC-012` | [server/\_core/notification.ts:44](https://github.com/FriskyDevelopments/open-stay-pass/blob/6da192acb455a6e63103753190b32558b695f44e/server/_core/notification.ts#L44) | Unresolved argument of @trpc/server#TRPCError |
-| 36 | `TRPC-012` | [server/\_core/notification.ts:51](https://github.com/FriskyDevelopments/open-stay-pass/blob/6da192acb455a6e63103753190b32558b695f44e/server/_core/notification.ts#L51) | Unresolved argument of @trpc/server#TRPCError |
-| 37 | `TRPC-012` | [server/\_core/notification.ts:72](https://github.com/FriskyDevelopments/open-stay-pass/blob/6da192acb455a6e63103753190b32558b695f44e/server/_core/notification.ts#L72) | Unresolved argument of @trpc/server#TRPCError |
-| 38 | `TRPC-012` | [server/\_core/notification.ts:79](https://github.com/FriskyDevelopments/open-stay-pass/blob/6da192acb455a6e63103753190b32558b695f44e/server/_core/notification.ts#L79) | Unresolved argument of @trpc/server#TRPCError |
-| 39 | `TRPC-012` | [server/openStayRouter.ts:46](https://github.com/FriskyDevelopments/open-stay-pass/blob/6da192acb455a6e63103753190b32558b695f44e/server/openStayRouter.ts#L46) | Unresolved argument of @trpc/server#TRPCError |
-| 40 | `TRPC-012` | [server/openStayRouter.ts:287](https://github.com/FriskyDevelopments/open-stay-pass/blob/6da192acb455a6e63103753190b32558b695f44e/server/openStayRouter.ts#L287) | Unresolved argument of @trpc/server#TRPCError |
+| 27 | `TRPC-011` | [server/\_core/notification.ts:44](https://github.com/FriskyDevelopments/open-stay-pass/blob/6da192acb455a6e63103753190b32558b695f44e/server/_core/notification.ts#L44) | A condition decides whether @trpc/server#TRPCError runs |
+| 28 | `TRPC-011` | [server/\_core/notification.ts:51](https://github.com/FriskyDevelopments/open-stay-pass/blob/6da192acb455a6e63103753190b32558b695f44e/server/_core/notification.ts#L51) | A condition decides whether @trpc/server#TRPCError runs |
+| 29 | `TRPC-011` | [server/\_core/notification.ts:72](https://github.com/FriskyDevelopments/open-stay-pass/blob/6da192acb455a6e63103753190b32558b695f44e/server/_core/notification.ts#L72) | A condition decides whether @trpc/server#TRPCError runs |
+| 30 | `TRPC-011` | [server/\_core/notification.ts:79](https://github.com/FriskyDevelopments/open-stay-pass/blob/6da192acb455a6e63103753190b32558b695f44e/server/_core/notification.ts#L79) | A condition decides whether @trpc/server#TRPCError runs |
+| 31 | `TRPC-011` | [server/openStayRouter.ts:46](https://github.com/FriskyDevelopments/open-stay-pass/blob/6da192acb455a6e63103753190b32558b695f44e/server/openStayRouter.ts#L46) | A condition decides whether @trpc/server#TRPCError runs |
+| 32 | `TRPC-011` | [server/openStayRouter.ts:287](https://github.com/FriskyDevelopments/open-stay-pass/blob/6da192acb455a6e63103753190b32558b695f44e/server/openStayRouter.ts#L287) | A condition decides whether @trpc/server#TRPCError runs |
+| 33 | `TRPC-012` | [server/\_core/heartbeat.ts:47](https://github.com/FriskyDevelopments/open-stay-pass/blob/6da192acb455a6e63103753190b32558b695f44e/server/_core/heartbeat.ts#L47) | A condition decides whether @trpc/server#TRPCError runs |
+| 34 | `TRPC-012` | [server/\_core/heartbeat.ts:53](https://github.com/FriskyDevelopments/open-stay-pass/blob/6da192acb455a6e63103753190b32558b695f44e/server/_core/heartbeat.ts#L53) | A condition decides whether @trpc/server#TRPCError runs |
+| 35 | `TRPC-012` | [server/\_core/notification.ts:44](https://github.com/FriskyDevelopments/open-stay-pass/blob/6da192acb455a6e63103753190b32558b695f44e/server/_core/notification.ts#L44) | A condition decides whether @trpc/server#TRPCError runs |
+| 36 | `TRPC-012` | [server/\_core/notification.ts:51](https://github.com/FriskyDevelopments/open-stay-pass/blob/6da192acb455a6e63103753190b32558b695f44e/server/_core/notification.ts#L51) | A condition decides whether @trpc/server#TRPCError runs |
+| 37 | `TRPC-012` | [server/\_core/notification.ts:72](https://github.com/FriskyDevelopments/open-stay-pass/blob/6da192acb455a6e63103753190b32558b695f44e/server/_core/notification.ts#L72) | A condition decides whether @trpc/server#TRPCError runs |
+| 38 | `TRPC-012` | [server/\_core/notification.ts:79](https://github.com/FriskyDevelopments/open-stay-pass/blob/6da192acb455a6e63103753190b32558b695f44e/server/_core/notification.ts#L79) | A condition decides whether @trpc/server#TRPCError runs |
+| 39 | `TRPC-012` | [server/openStayRouter.ts:46](https://github.com/FriskyDevelopments/open-stay-pass/blob/6da192acb455a6e63103753190b32558b695f44e/server/openStayRouter.ts#L46) | A condition decides whether @trpc/server#TRPCError runs |
+| 40 | `TRPC-012` | [server/openStayRouter.ts:287](https://github.com/FriskyDevelopments/open-stay-pass/blob/6da192acb455a6e63103753190b32558b695f44e/server/openStayRouter.ts#L287) | A condition decides whether @trpc/server#TRPCError runs |
 
 </details>
 
@@ -192,7 +193,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/FriskyDevelopments/open-stay-pass.git

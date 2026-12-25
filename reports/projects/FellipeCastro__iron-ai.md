@@ -1,26 +1,26 @@
 # FellipeCastro/iron-ai
 
-The scan reported no problems. 256 of the 2,651 checks stayed open.
+The scan reported no problems. 256 of the 2,645 checks stayed open.
 
 | | |
 |---|---|
 | Project | [FellipeCastro/iron-ai](https://github.com/FellipeCastro/iron-ai) |
 | Commit | [`822f871`](https://github.com/FellipeCastro/iron-ai/tree/822f8712f75ffca4a33edc13e496fc3cb408d006) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 309 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 2,651 checks. A check is one rule applied to one place in the code.
+Code Assist made 2,645 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
-| Passed | 409 | The code follows the rule |
+| Passed | 403 | The code follows the rule |
 | Open | 256 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 1,986 | The rule does not concern this place or the installed version |
-| **Total** | **2,651** | |
+| **Total** | **2,645** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
@@ -33,12 +33,12 @@ The following table groups the open checks by the reason that Code Assist record
 | Cause | Checks | Explanation |
 |---|---:|---|
 | No separate reason recorded | 168 | Usually a project-wide gap, listed below, keeps these checks open. |
-| An export or result cannot be read | 30 | Another function builds it. |
-| A value cannot be read with certainty | 26 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A configuration value cannot be read | 31 | For example, a function builds the configuration. |
+| A value cannot be read with certainty | 23 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | The rendered output cannot be read | 17 | It comes from other components or from a condition. |
-| A configuration value cannot be read | 7 | For example, a function builds the configuration. |
+| An export or result cannot be read | 7 | Another function builds it. |
 | The call cannot be followed | 7 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
-| A module or registration cannot be read | 1 | It is added in a way that the source does not show completely. |
+| A module or registration cannot be read | 3 | It is added in a way that the source does not show completely. |
 | **Total** | **256** | |
 
 The scan also recorded these project-wide gaps:
@@ -54,10 +54,10 @@ The scan also recorded these project-wide gaps:
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `DRIZZLE-005` | [lib/services/workout/log.ts:21](https://github.com/FellipeCastro/iron-ai/blob/822f8712f75ffca4a33edc13e496fc3cb408d006/lib/services/workout/log.ts#L21) | Unresolved argument of drizzle-orm#sql.join |
-| 2 | `DRIZZLE-005` | [lib/services/workout/log.ts:148](https://github.com/FellipeCastro/iron-ai/blob/822f8712f75ffca4a33edc13e496fc3cb408d006/lib/services/workout/log.ts#L148) | Unresolved argument of drizzle-orm#sql.join |
+| 1 | `DRIZZLE-005` | [lib/services/workout/log.ts:21](https://github.com/FellipeCastro/iron-ai/blob/822f8712f75ffca4a33edc13e496fc3cb408d006/lib/services/workout/log.ts#L21) | A condition decides whether drizzle-orm#sql.join runs |
+| 2 | `DRIZZLE-005` | [lib/services/workout/log.ts:148](https://github.com/FellipeCastro/iron-ai/blob/822f8712f75ffca4a33edc13e496fc3cb408d006/lib/services/workout/log.ts#L148) | A condition decides whether drizzle-orm#sql.join runs |
 | 3 | `DRIZZLE-005` | [lib/services/workout/logging.ts:70](https://github.com/FellipeCastro/iron-ai/blob/822f8712f75ffca4a33edc13e496fc3cb408d006/lib/services/workout/logging.ts#L70) | Unresolved argument of drizzle-orm#sql.join |
-| 4 | `DRIZZLE-005` | [lib/services/workout/rewrite.ts:76](https://github.com/FellipeCastro/iron-ai/blob/822f8712f75ffca4a33edc13e496fc3cb408d006/lib/services/workout/rewrite.ts#L76) | Unresolved argument of drizzle-orm#sql.join |
+| 4 | `DRIZZLE-005` | [lib/services/workout/rewrite.ts:76](https://github.com/FellipeCastro/iron-ai/blob/822f8712f75ffca4a33edc13e496fc3cb408d006/lib/services/workout/rewrite.ts#L76) | A condition decides whether drizzle-orm#sql.join runs |
 | 5 | `DRIZZLE-009` | [db/seed/index.ts:20](https://github.com/FellipeCastro/iron-ai/blob/822f8712f75ffca4a33edc13e496fc3cb408d006/db/seed/index.ts#L20) | Cannot verify drizzle-orm/neon-http#drizzle target, set |
 | 6 | `DRIZZLE-009` | [lib/limits/ai-budget.ts:187](https://github.com/FellipeCastro/iron-ai/blob/822f8712f75ffca4a33edc13e496fc3cb408d006/lib/limits/ai-budget.ts#L187) | Cannot verify drizzle-orm/neon-http#drizzle target, set |
 | 7 | `DRIZZLE-018` | [lib/services/messages.ts:13](https://github.com/FellipeCastro/iron-ai/blob/822f8712f75ffca4a33edc13e496fc3cb408d006/lib/services/messages.ts#L13) | Unresolved argument of drizzle-orm/neon-http#drizzle |
@@ -133,7 +133,7 @@ The scan also recorded these project-wide gaps:
 | 77 | `NEXT-HANDLER-001` | [app/assinar/sucesso/route.ts:13](https://github.com/FellipeCastro/iron-ai/blob/822f8712f75ffca4a33edc13e496fc3cb408d006/app/assinar/sucesso/route.ts#L13) | Unresolved result flow for GET |
 | 78 | `NEXT-IMAGE-001` | [components/brand/logo.tsx:9](https://github.com/FellipeCastro/iron-ai/blob/822f8712f75ffca4a33edc13e496fc3cb408d006/components/brand/logo.tsx#L9) | Cannot verify next/image#default width, height |
 | 79 | `NEXT-IMAGE-001` | [components/brand/logo.tsx:10](https://github.com/FellipeCastro/iron-ai/blob/822f8712f75ffca4a33edc13e496fc3cb408d006/components/brand/logo.tsx#L10) | Cannot verify next/image#default width, height |
-| 80 | `NEXT-INSTRUMENT-001` | [instrumentation.ts:4](https://github.com/FellipeCastro/iron-ai/blob/822f8712f75ffca4a33edc13e496fc3cb408d006/instrumentation.ts#L4) | Unresolved optional hook register |
+| 80 | `NEXT-INSTRUMENT-001` | [instrumentation.ts:4](https://github.com/FellipeCastro/iron-ai/blob/822f8712f75ffca4a33edc13e496fc3cb408d006/instrumentation.ts#L4) | Unresolved configuration field output |
 | 81 | `NEXT-ISR-001` | [app/api/email/unsubscribe/route.ts:33](https://github.com/FellipeCastro/iron-ai/blob/822f8712f75ffca4a33edc13e496fc3cb408d006/app/api/email/unsubscribe/route.ts#L33) | Unresolved invocation target |
 | 82 | `NEXT-ISR-001` | [app/api/email/unsubscribe/route.ts:44](https://github.com/FellipeCastro/iron-ai/blob/822f8712f75ffca4a33edc13e496fc3cb408d006/app/api/email/unsubscribe/route.ts#L44) | Unresolved invocation target |
 | 83 | `NEXT-ISR-001` | [app/api/health/route.ts:11](https://github.com/FellipeCastro/iron-ai/blob/822f8712f75ffca4a33edc13e496fc3cb408d006/app/api/health/route.ts#L11) | Unsupported invocation path |
@@ -272,29 +272,29 @@ The scan also recorded these project-wide gaps:
 | 216 | `NEXT-RSC-001` | [lib/trace.ts:1](https://github.com/FellipeCastro/iron-ai/blob/822f8712f75ffca4a33edc13e496fc3cb408d006/lib/trace.ts#L1) | - |
 | 217 | `NEXT-RSC-001` | [lib/utils.ts:1](https://github.com/FellipeCastro/iron-ai/blob/822f8712f75ffca4a33edc13e496fc3cb408d006/lib/utils.ts#L1) | - |
 | 218 | `NEXT-RSC-001` | [proxy.ts:1](https://github.com/FellipeCastro/iron-ai/blob/822f8712f75ffca4a33edc13e496fc3cb408d006/proxy.ts#L1) | - |
-| 219 | `NEXT-RUNTIME-002` | [app/(app)/dashboard/page.tsx:1](https://github.com/FellipeCastro/iron-ai/blob/822f8712f75ffca4a33edc13e496fc3cb408d006/app/%28app%29/dashboard/page.tsx#L1) | Unresolved file contract |
-| 220 | `NEXT-RUNTIME-002` | [app/(app)/exercises/\[id\]/page.tsx:1](https://github.com/FellipeCastro/iron-ai/blob/822f8712f75ffca4a33edc13e496fc3cb408d006/app/%28app%29/exercises/%5Bid%5D/page.tsx#L1) | Unresolved file contract |
-| 221 | `NEXT-RUNTIME-002` | [app/(app)/exercises/page.tsx:1](https://github.com/FellipeCastro/iron-ai/blob/822f8712f75ffca4a33edc13e496fc3cb408d006/app/%28app%29/exercises/page.tsx#L1) | Unresolved file contract |
-| 222 | `NEXT-RUNTIME-002` | [app/(app)/history/\[id\]/page.tsx:1](https://github.com/FellipeCastro/iron-ai/blob/822f8712f75ffca4a33edc13e496fc3cb408d006/app/%28app%29/history/%5Bid%5D/page.tsx#L1) | Unresolved file contract |
-| 223 | `NEXT-RUNTIME-002` | [app/(app)/history/page.tsx:1](https://github.com/FellipeCastro/iron-ai/blob/822f8712f75ffca4a33edc13e496fc3cb408d006/app/%28app%29/history/page.tsx#L1) | Unresolved file contract |
-| 224 | `NEXT-RUNTIME-002` | [app/(app)/layout.tsx:1](https://github.com/FellipeCastro/iron-ai/blob/822f8712f75ffca4a33edc13e496fc3cb408d006/app/%28app%29/layout.tsx#L1) | Unresolved file contract |
-| 225 | `NEXT-RUNTIME-002` | [app/(app)/routine/page.tsx:1](https://github.com/FellipeCastro/iron-ai/blob/822f8712f75ffca4a33edc13e496fc3cb408d006/app/%28app%29/routine/page.tsx#L1) | Unresolved file contract |
-| 226 | `NEXT-RUNTIME-002` | [app/(app)/settings/page.tsx:1](https://github.com/FellipeCastro/iron-ai/blob/822f8712f75ffca4a33edc13e496fc3cb408d006/app/%28app%29/settings/page.tsx#L1) | Unresolved file contract |
-| 227 | `NEXT-RUNTIME-002` | [app/(auth)/layout.tsx:1](https://github.com/FellipeCastro/iron-ai/blob/822f8712f75ffca4a33edc13e496fc3cb408d006/app/%28auth%29/layout.tsx#L1) | Unresolved file contract |
-| 228 | `NEXT-RUNTIME-002` | [app/(auth)/sign-in/\[\[...sign-in\]\]/page.tsx:1](https://github.com/FellipeCastro/iron-ai/blob/822f8712f75ffca4a33edc13e496fc3cb408d006/app/%28auth%29/sign-in/%5B%5B...sign-in%5D%5D/page.tsx#L1) | Unresolved file contract |
-| 229 | `NEXT-RUNTIME-002` | [app/(auth)/sign-up/\[\[...sign-up\]\]/page.tsx:1](https://github.com/FellipeCastro/iron-ai/blob/822f8712f75ffca4a33edc13e496fc3cb408d006/app/%28auth%29/sign-up/%5B%5B...sign-up%5D%5D/page.tsx#L1) | Unresolved file contract |
-| 230 | `NEXT-RUNTIME-002` | [app/(legal)/layout.tsx:1](https://github.com/FellipeCastro/iron-ai/blob/822f8712f75ffca4a33edc13e496fc3cb408d006/app/%28legal%29/layout.tsx#L1) | Unresolved file contract |
-| 231 | `NEXT-RUNTIME-002` | [app/(legal)/privacidade/page.tsx:1](https://github.com/FellipeCastro/iron-ai/blob/822f8712f75ffca4a33edc13e496fc3cb408d006/app/%28legal%29/privacidade/page.tsx#L1) | Unresolved file contract |
-| 232 | `NEXT-RUNTIME-002` | [app/(legal)/termos/page.tsx:1](https://github.com/FellipeCastro/iron-ai/blob/822f8712f75ffca4a33edc13e496fc3cb408d006/app/%28legal%29/termos/page.tsx#L1) | Unresolved file contract |
-| 233 | `NEXT-RUNTIME-002` | [app/api/email/unsubscribe/route.ts:1](https://github.com/FellipeCastro/iron-ai/blob/822f8712f75ffca4a33edc13e496fc3cb408d006/app/api/email/unsubscribe/route.ts#L1) | Unresolved file contract |
-| 234 | `NEXT-RUNTIME-002` | [app/api/health/route.ts:1](https://github.com/FellipeCastro/iron-ai/blob/822f8712f75ffca4a33edc13e496fc3cb408d006/app/api/health/route.ts#L1) | Unresolved file contract |
-| 235 | `NEXT-RUNTIME-002` | [app/api/telegram/webhook/route.ts:1](https://github.com/FellipeCastro/iron-ai/blob/822f8712f75ffca4a33edc13e496fc3cb408d006/app/api/telegram/webhook/route.ts#L1) | Unresolved file contract |
-| 236 | `NEXT-RUNTIME-002` | [app/api/webhooks/clerk/route.ts:1](https://github.com/FellipeCastro/iron-ai/blob/822f8712f75ffca4a33edc13e496fc3cb408d006/app/api/webhooks/clerk/route.ts#L1) | Unresolved file contract |
-| 237 | `NEXT-RUNTIME-002` | [app/api/webhooks/stripe/route.ts:1](https://github.com/FellipeCastro/iron-ai/blob/822f8712f75ffca4a33edc13e496fc3cb408d006/app/api/webhooks/stripe/route.ts#L1) | Unresolved file contract |
-| 238 | `NEXT-RUNTIME-002` | [app/assinar/page.tsx:1](https://github.com/FellipeCastro/iron-ai/blob/822f8712f75ffca4a33edc13e496fc3cb408d006/app/assinar/page.tsx#L1) | Unresolved file contract |
-| 239 | `NEXT-RUNTIME-002` | [app/assinar/sucesso/route.ts:1](https://github.com/FellipeCastro/iron-ai/blob/822f8712f75ffca4a33edc13e496fc3cb408d006/app/assinar/sucesso/route.ts#L1) | Unresolved file contract |
-| 240 | `NEXT-RUNTIME-002` | [app/layout.tsx:1](https://github.com/FellipeCastro/iron-ai/blob/822f8712f75ffca4a33edc13e496fc3cb408d006/app/layout.tsx#L1) | Unresolved file contract |
-| 241 | `NEXT-RUNTIME-002` | [app/page.tsx:1](https://github.com/FellipeCastro/iron-ai/blob/822f8712f75ffca4a33edc13e496fc3cb408d006/app/page.tsx#L1) | Unresolved file contract |
+| 219 | `NEXT-RUNTIME-002` | [app/(app)/dashboard/page.tsx:1](https://github.com/FellipeCastro/iron-ai/blob/822f8712f75ffca4a33edc13e496fc3cb408d006/app/%28app%29/dashboard/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 220 | `NEXT-RUNTIME-002` | [app/(app)/exercises/\[id\]/page.tsx:1](https://github.com/FellipeCastro/iron-ai/blob/822f8712f75ffca4a33edc13e496fc3cb408d006/app/%28app%29/exercises/%5Bid%5D/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 221 | `NEXT-RUNTIME-002` | [app/(app)/exercises/page.tsx:1](https://github.com/FellipeCastro/iron-ai/blob/822f8712f75ffca4a33edc13e496fc3cb408d006/app/%28app%29/exercises/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 222 | `NEXT-RUNTIME-002` | [app/(app)/history/\[id\]/page.tsx:1](https://github.com/FellipeCastro/iron-ai/blob/822f8712f75ffca4a33edc13e496fc3cb408d006/app/%28app%29/history/%5Bid%5D/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 223 | `NEXT-RUNTIME-002` | [app/(app)/history/page.tsx:1](https://github.com/FellipeCastro/iron-ai/blob/822f8712f75ffca4a33edc13e496fc3cb408d006/app/%28app%29/history/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 224 | `NEXT-RUNTIME-002` | [app/(app)/layout.tsx:1](https://github.com/FellipeCastro/iron-ai/blob/822f8712f75ffca4a33edc13e496fc3cb408d006/app/%28app%29/layout.tsx#L1) | Unresolved configuration field cacheComponents |
+| 225 | `NEXT-RUNTIME-002` | [app/(app)/routine/page.tsx:1](https://github.com/FellipeCastro/iron-ai/blob/822f8712f75ffca4a33edc13e496fc3cb408d006/app/%28app%29/routine/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 226 | `NEXT-RUNTIME-002` | [app/(app)/settings/page.tsx:1](https://github.com/FellipeCastro/iron-ai/blob/822f8712f75ffca4a33edc13e496fc3cb408d006/app/%28app%29/settings/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 227 | `NEXT-RUNTIME-002` | [app/(auth)/layout.tsx:1](https://github.com/FellipeCastro/iron-ai/blob/822f8712f75ffca4a33edc13e496fc3cb408d006/app/%28auth%29/layout.tsx#L1) | Unresolved configuration field cacheComponents |
+| 228 | `NEXT-RUNTIME-002` | [app/(auth)/sign-in/\[\[...sign-in\]\]/page.tsx:1](https://github.com/FellipeCastro/iron-ai/blob/822f8712f75ffca4a33edc13e496fc3cb408d006/app/%28auth%29/sign-in/%5B%5B...sign-in%5D%5D/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 229 | `NEXT-RUNTIME-002` | [app/(auth)/sign-up/\[\[...sign-up\]\]/page.tsx:1](https://github.com/FellipeCastro/iron-ai/blob/822f8712f75ffca4a33edc13e496fc3cb408d006/app/%28auth%29/sign-up/%5B%5B...sign-up%5D%5D/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 230 | `NEXT-RUNTIME-002` | [app/(legal)/layout.tsx:1](https://github.com/FellipeCastro/iron-ai/blob/822f8712f75ffca4a33edc13e496fc3cb408d006/app/%28legal%29/layout.tsx#L1) | Unresolved configuration field cacheComponents |
+| 231 | `NEXT-RUNTIME-002` | [app/(legal)/privacidade/page.tsx:1](https://github.com/FellipeCastro/iron-ai/blob/822f8712f75ffca4a33edc13e496fc3cb408d006/app/%28legal%29/privacidade/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 232 | `NEXT-RUNTIME-002` | [app/(legal)/termos/page.tsx:1](https://github.com/FellipeCastro/iron-ai/blob/822f8712f75ffca4a33edc13e496fc3cb408d006/app/%28legal%29/termos/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 233 | `NEXT-RUNTIME-002` | [app/api/email/unsubscribe/route.ts:1](https://github.com/FellipeCastro/iron-ai/blob/822f8712f75ffca4a33edc13e496fc3cb408d006/app/api/email/unsubscribe/route.ts#L1) | Unresolved configuration field cacheComponents |
+| 234 | `NEXT-RUNTIME-002` | [app/api/health/route.ts:1](https://github.com/FellipeCastro/iron-ai/blob/822f8712f75ffca4a33edc13e496fc3cb408d006/app/api/health/route.ts#L1) | Unresolved configuration field cacheComponents |
+| 235 | `NEXT-RUNTIME-002` | [app/api/telegram/webhook/route.ts:1](https://github.com/FellipeCastro/iron-ai/blob/822f8712f75ffca4a33edc13e496fc3cb408d006/app/api/telegram/webhook/route.ts#L1) | Unresolved configuration field cacheComponents |
+| 236 | `NEXT-RUNTIME-002` | [app/api/webhooks/clerk/route.ts:1](https://github.com/FellipeCastro/iron-ai/blob/822f8712f75ffca4a33edc13e496fc3cb408d006/app/api/webhooks/clerk/route.ts#L1) | Unresolved configuration field cacheComponents |
+| 237 | `NEXT-RUNTIME-002` | [app/api/webhooks/stripe/route.ts:1](https://github.com/FellipeCastro/iron-ai/blob/822f8712f75ffca4a33edc13e496fc3cb408d006/app/api/webhooks/stripe/route.ts#L1) | Unresolved configuration field cacheComponents |
+| 238 | `NEXT-RUNTIME-002` | [app/assinar/page.tsx:1](https://github.com/FellipeCastro/iron-ai/blob/822f8712f75ffca4a33edc13e496fc3cb408d006/app/assinar/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 239 | `NEXT-RUNTIME-002` | [app/assinar/sucesso/route.ts:1](https://github.com/FellipeCastro/iron-ai/blob/822f8712f75ffca4a33edc13e496fc3cb408d006/app/assinar/sucesso/route.ts#L1) | Unresolved configuration field cacheComponents |
+| 240 | `NEXT-RUNTIME-002` | [app/layout.tsx:1](https://github.com/FellipeCastro/iron-ai/blob/822f8712f75ffca4a33edc13e496fc3cb408d006/app/layout.tsx#L1) | Unresolved configuration field cacheComponents |
+| 241 | `NEXT-RUNTIME-002` | [app/page.tsx:1](https://github.com/FellipeCastro/iron-ai/blob/822f8712f75ffca4a33edc13e496fc3cb408d006/app/page.tsx#L1) | Unresolved configuration field cacheComponents |
 | 242 | `NEXT-SCRIPT-001` | [app/(app)/history/page.tsx:1](https://github.com/FellipeCastro/iron-ai/blob/822f8712f75ffca4a33edc13e496fc3cb408d006/app/%28app%29/history/page.tsx#L1) | Unsupported view flow |
 | 243 | `NEXT-TARGET-001` | [next.config.ts:1](https://github.com/FellipeCastro/iron-ai/blob/822f8712f75ffca4a33edc13e496fc3cb408d006/next.config.ts#L1) | Unresolved configuration field target |
 | 244 | `NEXT-WORKSPACE-001` | [next.config.ts:1](https://github.com/FellipeCastro/iron-ai/blob/822f8712f75ffca4a33edc13e496fc3cb408d006/next.config.ts#L1) | Unresolved configuration field transpilePackages |
@@ -321,7 +321,7 @@ The following table lists the libraries in this project that have a rule pack.
 |---|---|---:|---:|---:|---:|
 | `next` | 16.4.6 | 0 | 37 | 237 | 1,980 |
 | `zod` | 4.6.7 | 0 | 140 | 0 | 0 |
-| `drizzle-orm` | 0.45.4 | 0 | 94 | 7 | 0 |
+| `drizzle-orm` | 0.45.4 | 0 | 88 | 7 | 0 |
 | `vitest` | 5.0.5 | 0 | 77 | 0 | 0 |
 | `react` | 19.3.0 | 0 | 33 | 0 | 0 |
 | `stripe` | 23.0.1 | 0 | 8 | 7 | 6 |
@@ -331,10 +331,10 @@ The following table lists the libraries in this project that have a rule pack.
 | `pg` | 8.23.1 | 0 | 1 | 0 | 0 |
 | `react-dom` | 19.3.0 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 4.3.3 | 0 | 0 | 0 | 0 |
-| **Total** | | **0** | **409** | **256** | **1,986** |
+| **Total** | | **0** | **403** | **256** | **1,986** |
 
 <details>
-<summary>Results by rule (80 rules)</summary>
+<summary>Results by rule (79 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
@@ -350,7 +350,6 @@ The following table lists the libraries in this project that have a rule pack.
 | [`DRIZZLE-009`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/insert.ts#L369-L389) | 0 | 1 | 2 | 0 |
 | [`DRIZZLE-012`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/query-promise.ts#L27-L34) | 0 | 37 | 0 | 0 |
 | [`DRIZZLE-018`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/insert.ts#L84-L90) | 0 | 5 | 1 | 0 |
-| [`DRIZZLE-019`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/dialect.ts#L140-L149) | 0 | 6 | 0 | 0 |
 | [`DRIZZLE-020`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/insert.ts#L369-L389) | 0 | 3 | 0 | 0 |
 | [`DRIZZLE-025`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/query.ts#L65-L67) | 0 | 1 | 0 | 0 |
 | [`NEXT-ACTION-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/01-directives/use-server.mdx#L48) | 0 | 0 | 13 | 951 |
@@ -436,7 +435,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/FellipeCastro/iron-ai.git

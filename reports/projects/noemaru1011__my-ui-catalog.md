@@ -1,26 +1,26 @@
 # noemaru1011/my-ui-catalog
 
-The scan reported no problems. 14 of the 2,105 checks stayed open.
+The scan reported no problems. 14 of the 2,094 checks stayed open.
 
 | | |
 |---|---|
 | Project | [noemaru1011/my-ui-catalog](https://github.com/noemaru1011/my-ui-catalog) |
 | Commit | [`13aa3d5`](https://github.com/noemaru1011/my-ui-catalog/tree/13aa3d560f1b8d941c366c91db0fa0b006992db3) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 172 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 2,105 checks. A check is one rule applied to one place in the code.
+Code Assist made 2,094 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
-| Passed | 1,784 | The code follows the rule |
+| Passed | 1,773 | The code follows the rule |
 | Open | 14 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 307 | The rule does not concern this place or the installed version |
-| **Total** | **2,105** | |
+| **Total** | **2,094** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 14 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 8 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 6 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | **Total** | **14** | |
 
 <details>
@@ -40,14 +41,14 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `DATEFNS-008` | [src/components/elements/DatePicker/DatePicker.tsx:80](https://github.com/noemaru1011/my-ui-catalog/blob/13aa3d560f1b8d941c366c91db0fa0b006992db3/src/components/elements/DatePicker/DatePicker.tsx#L80) | Unresolved argument of date-fns#format |
-| 2 | `DATEFNS-008` | [src/components/elements/DateTimePicker/DateTimePicker.tsx:112](https://github.com/noemaru1011/my-ui-catalog/blob/13aa3d560f1b8d941c366c91db0fa0b006992db3/src/components/elements/DateTimePicker/DateTimePicker.tsx#L112) | Unresolved argument of date-fns#format |
-| 3 | `DATEFNS-008` | [src/components/elements/DateTimePicker/DateTimePicker.tsx:152](https://github.com/noemaru1011/my-ui-catalog/blob/13aa3d560f1b8d941c366c91db0fa0b006992db3/src/components/elements/DateTimePicker/DateTimePicker.tsx#L152) | Unresolved argument of date-fns#format |
-| 4 | `DATEFNS-008` | [src/components/elements/DateTimeRange/DateTimeRange.tsx:83](https://github.com/noemaru1011/my-ui-catalog/blob/13aa3d560f1b8d941c366c91db0fa0b006992db3/src/components/elements/DateTimeRange/DateTimeRange.tsx#L83) | Unresolved argument of date-fns#format |
-| 5 | `DATEFNS-008` | [src/components/elements/DateTimeRange/DateTimeRange.tsx:83](https://github.com/noemaru1011/my-ui-catalog/blob/13aa3d560f1b8d941c366c91db0fa0b006992db3/src/components/elements/DateTimeRange/DateTimeRange.tsx#L83) | Unresolved argument of date-fns#format |
-| 6 | `DATEFNS-008` | [src/components/elements/DateTimeRange/DateTimeRange.tsx:84](https://github.com/noemaru1011/my-ui-catalog/blob/13aa3d560f1b8d941c366c91db0fa0b006992db3/src/components/elements/DateTimeRange/DateTimeRange.tsx#L84) | Unresolved argument of date-fns#format |
-| 7 | `DATEFNS-008` | [src/components/elements/DateTimeRange/DateTimeRange.tsx:188](https://github.com/noemaru1011/my-ui-catalog/blob/13aa3d560f1b8d941c366c91db0fa0b006992db3/src/components/elements/DateTimeRange/DateTimeRange.tsx#L188) | Unresolved argument of date-fns#format |
-| 8 | `DATEFNS-008` | [src/components/elements/DateTimeRange/DateTimeRange.tsx:205](https://github.com/noemaru1011/my-ui-catalog/blob/13aa3d560f1b8d941c366c91db0fa0b006992db3/src/components/elements/DateTimeRange/DateTimeRange.tsx#L205) | Unresolved argument of date-fns#format |
+| 1 | `DATEFNS-008` | [src/components/elements/DatePicker/DatePicker.tsx:80](https://github.com/noemaru1011/my-ui-catalog/blob/13aa3d560f1b8d941c366c91db0fa0b006992db3/src/components/elements/DatePicker/DatePicker.tsx#L80) | A condition decides whether date-fns#format runs |
+| 2 | `DATEFNS-008` | [src/components/elements/DateTimePicker/DateTimePicker.tsx:112](https://github.com/noemaru1011/my-ui-catalog/blob/13aa3d560f1b8d941c366c91db0fa0b006992db3/src/components/elements/DateTimePicker/DateTimePicker.tsx#L112) | A condition decides whether date-fns#format runs |
+| 3 | `DATEFNS-008` | [src/components/elements/DateTimePicker/DateTimePicker.tsx:152](https://github.com/noemaru1011/my-ui-catalog/blob/13aa3d560f1b8d941c366c91db0fa0b006992db3/src/components/elements/DateTimePicker/DateTimePicker.tsx#L152) | A condition decides whether date-fns#format runs |
+| 4 | `DATEFNS-008` | [src/components/elements/DateTimeRange/DateTimeRange.tsx:83](https://github.com/noemaru1011/my-ui-catalog/blob/13aa3d560f1b8d941c366c91db0fa0b006992db3/src/components/elements/DateTimeRange/DateTimeRange.tsx#L83) | A condition decides whether date-fns#format runs |
+| 5 | `DATEFNS-008` | [src/components/elements/DateTimeRange/DateTimeRange.tsx:83](https://github.com/noemaru1011/my-ui-catalog/blob/13aa3d560f1b8d941c366c91db0fa0b006992db3/src/components/elements/DateTimeRange/DateTimeRange.tsx#L83) | A condition decides whether date-fns#format runs |
+| 6 | `DATEFNS-008` | [src/components/elements/DateTimeRange/DateTimeRange.tsx:84](https://github.com/noemaru1011/my-ui-catalog/blob/13aa3d560f1b8d941c366c91db0fa0b006992db3/src/components/elements/DateTimeRange/DateTimeRange.tsx#L84) | A condition decides whether date-fns#format runs |
+| 7 | `DATEFNS-008` | [src/components/elements/DateTimeRange/DateTimeRange.tsx:188](https://github.com/noemaru1011/my-ui-catalog/blob/13aa3d560f1b8d941c366c91db0fa0b006992db3/src/components/elements/DateTimeRange/DateTimeRange.tsx#L188) | A condition decides whether date-fns#format runs |
+| 8 | `DATEFNS-008` | [src/components/elements/DateTimeRange/DateTimeRange.tsx:205](https://github.com/noemaru1011/my-ui-catalog/blob/13aa3d560f1b8d941c366c91db0fa0b006992db3/src/components/elements/DateTimeRange/DateTimeRange.tsx#L205) | A condition decides whether date-fns#format runs |
 | 9 | `REACT-020` | [src/components/elements/List/List.tsx:46](https://github.com/noemaru1011/my-ui-catalog/blob/13aa3d560f1b8d941c366c91db0fa0b006992db3/src/components/elements/List/List.tsx#L46) | Unresolved argument of react#Children.map |
 | 10 | `TQ-QUERY-013` | [src/components/example/form/components/FormExample.test.tsx:15](https://github.com/noemaru1011/my-ui-catalog/blob/13aa3d560f1b8d941c366c91db0fa0b006992db3/src/components/example/form/components/FormExample.test.tsx#L15) | Cannot verify @tanstack/react-query#QueryClient queryCache, mutationCache, defaultOptions |
 | 11 | `TQ-QUERY-013` | [src/components/example/form/components/FormExample.test.tsx:26](https://github.com/noemaru1011/my-ui-catalog/blob/13aa3d560f1b8d941c366c91db0fa0b006992db3/src/components/example/form/components/FormExample.test.tsx#L26) | Cannot verify @tanstack/react-query#QueryClient queryCache, mutationCache, defaultOptions |
@@ -72,25 +73,24 @@ The following table lists the libraries in this project that have a rule pack.
 | `zod` | 4.6.7 | 0 | 22 | 0 | 0 |
 | `@tanstack/react-query` | 5.108.4 | 0 | 13 | 4 | 0 |
 | `@vitejs/plugin-react` | 6.3.1 | 0 | 11 | 0 | 2 |
-| `i18next` | 27.2.10 | 0 | 13 | 0 | 0 |
 | `date-fns` | 4.4.0 | 0 | 0 | 8 | 0 |
 | `@tanstack/react-table` | 9.3.1 | 0 | 6 | 1 | 0 |
+| `i18next` | 27.2.10 | 0 | 2 | 0 | 0 |
 | `playwright` | 1.65.2 | 0 | 1 | 0 | 1 |
 | `react-router` | 7.18.7 | 0 | 0 | 0 | 1 |
 | `vite` | 8.4.1 | 0 | 1 | 0 | 0 |
 | `react-dom` | 19.3.1 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 4.3.5 | 0 | 0 | 0 | 0 |
-| **Total** | | **0** | **1,784** | **14** | **307** |
+| **Total** | | **0** | **1,773** | **14** | **307** |
 
 <details>
-<summary>Results by rule (78 rules)</summary>
+<summary>Results by rule (77 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
 | [`DATEFNS-008`](https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/src/format/index.ts#L346-L376) | 0 | 0 | 8 | 0 |
 | [`I18NEXT-001`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L369-L371) | 0 | 1 | 0 | 0 |
 | [`I18NEXT-006`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/package.json#L59-L61) | 0 | 1 | 0 | 0 |
-| [`I18NEXT-008`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L520-L534) | 0 | 11 | 0 | 0 |
 | [`PLAYWRIGHT-001`](https://github.com/microsoft/playwright/blob/4222ebe7f99e30789ee65f29b14ac9f29f7ff9bd/packages/playwright/package.json#L10-L12) | 0 | 1 | 0 | 0 |
 | [`PLAYWRIGHT-005`](https://github.com/microsoft/playwright/blob/4222ebe7f99e30789ee65f29b14ac9f29f7ff9bd/packages/playwright-core/src/client/frame.ts#L536-L541) | 0 | 0 | 0 | 1 |
 | [`REACT-001`](https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react/src/jsx/ReactJSXElement.js#L610-L624) | 0 | 4 | 0 | 0 |
@@ -183,7 +183,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/noemaru1011/my-ui-catalog.git

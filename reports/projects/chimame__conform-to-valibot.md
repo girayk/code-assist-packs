@@ -6,8 +6,8 @@ The scan reported no problems. 206 of the 425 checks stayed open.
 |---|---|
 | Project | [chimame/conform-to-valibot](https://github.com/chimame/conform-to-valibot), "Conform helpers for integrating with Valibot" |
 | Commit | [`3950f0f`](https://github.com/chimame/conform-to-valibot/tree/3950f0f89773a2833886de4f4542bc54e44bde64) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 56 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 206 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 197 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 9 | It is added in a way that the source does not show completely. |
 | **Total** | **206** | |
 
 <details>
@@ -40,17 +41,17 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `VALIBOT-006` | [parse.ts:157](https://github.com/chimame/conform-to-valibot/blob/3950f0f89773a2833886de4f4542bc54e44bde64/parse.ts#L157) | Cannot verify valibot#safeParseAsync ~run |
+| 1 | `VALIBOT-006` | [parse.ts:157](https://github.com/chimame/conform-to-valibot/blob/3950f0f89773a2833886de4f4542bc54e44bde64/parse.ts#L157) | A condition decides whether valibot#safeParseAsync runs |
 | 2 | `VALIBOT-006` | [parse.ts:160](https://github.com/chimame/conform-to-valibot/blob/3950f0f89773a2833886de4f4542bc54e44bde64/parse.ts#L160) | Cannot verify valibot#safeParse ~run |
 | 3 | `VALIBOT-006` | [tests/coercion.test.ts:28](https://github.com/chimame/conform-to-valibot/blob/3950f0f89773a2833886de4f4542bc54e44bde64/tests/coercion.test.ts#L28) | Cannot verify valibot#safeParse ~run |
 | 4 | `VALIBOT-006` | [tests/coercion.test.ts:67](https://github.com/chimame/conform-to-valibot/blob/3950f0f89773a2833886de4f4542bc54e44bde64/tests/coercion.test.ts#L67) | Cannot verify valibot#safeParse ~run |
 | 5 | `VALIBOT-006` | [tests/coercion.test.ts:134](https://github.com/chimame/conform-to-valibot/blob/3950f0f89773a2833886de4f4542bc54e44bde64/tests/coercion.test.ts#L134) | Cannot verify valibot#safeParse ~run |
 | 6 | `VALIBOT-006` | [tests/coercion.test.ts:215](https://github.com/chimame/conform-to-valibot/blob/3950f0f89773a2833886de4f4542bc54e44bde64/tests/coercion.test.ts#L215) | Cannot verify valibot#safeParse ~run |
-| 7 | `VALIBOT-007` | [coercion.ts:61](https://github.com/chimame/conform-to-valibot/blob/3950f0f89773a2833886de4f4542bc54e44bde64/coercion.ts#L61) | Cannot verify valibot#pipe ~run |
+| 7 | `VALIBOT-007` | [coercion.ts:61](https://github.com/chimame/conform-to-valibot/blob/3950f0f89773a2833886de4f4542bc54e44bde64/coercion.ts#L61) | A condition decides whether valibot#pipe runs |
 | 8 | `VALIBOT-007` | [coercion.ts:190](https://github.com/chimame/conform-to-valibot/blob/3950f0f89773a2833886de4f4542bc54e44bde64/coercion.ts#L190) | Cannot verify valibot#pipe ~run |
-| 9 | `VALIBOT-007` | [coercion.ts:228](https://github.com/chimame/conform-to-valibot/blob/3950f0f89773a2833886de4f4542bc54e44bde64/coercion.ts#L228) | Cannot verify valibot#pipe ~run |
-| 10 | `VALIBOT-007` | [coercion.ts:247](https://github.com/chimame/conform-to-valibot/blob/3950f0f89773a2833886de4f4542bc54e44bde64/coercion.ts#L247) | Cannot verify valibot#pipe ~run |
-| 11 | `VALIBOT-007` | [coercion.ts:302](https://github.com/chimame/conform-to-valibot/blob/3950f0f89773a2833886de4f4542bc54e44bde64/coercion.ts#L302) | Cannot verify valibot#pipe ~run |
+| 9 | `VALIBOT-007` | [coercion.ts:228](https://github.com/chimame/conform-to-valibot/blob/3950f0f89773a2833886de4f4542bc54e44bde64/coercion.ts#L228) | A condition decides whether valibot#pipe runs |
+| 10 | `VALIBOT-007` | [coercion.ts:247](https://github.com/chimame/conform-to-valibot/blob/3950f0f89773a2833886de4f4542bc54e44bde64/coercion.ts#L247) | A condition decides whether valibot#pipe runs |
+| 11 | `VALIBOT-007` | [coercion.ts:302](https://github.com/chimame/conform-to-valibot/blob/3950f0f89773a2833886de4f4542bc54e44bde64/coercion.ts#L302) | A condition decides whether valibot#pipe runs |
 | 12 | `VALIBOT-007` | [tests/coercion/schema/array.test.ts:45](https://github.com/chimame/conform-to-valibot/blob/3950f0f89773a2833886de4f4542bc54e44bde64/tests/coercion/schema/array.test.ts#L45) | Cannot verify valibot#pipe ~run |
 | 13 | `VALIBOT-007` | [tests/coercion/schema/blob.test.ts:26](https://github.com/chimame/conform-to-valibot/blob/3950f0f89773a2833886de4f4542bc54e44bde64/tests/coercion/schema/blob.test.ts#L26) | Cannot verify valibot#pipe ~run |
 | 14 | `VALIBOT-007` | [tests/coercion/schema/file.test.ts:29](https://github.com/chimame/conform-to-valibot/blob/3950f0f89773a2833886de4f4542bc54e44bde64/tests/coercion/schema/file.test.ts#L29) | Cannot verify valibot#pipe ~run |
@@ -98,11 +99,11 @@ The following table groups the open checks by the reason that Code Assist record
 | 56 | `VALIBOT-007` | [tests/parse.test.ts:37](https://github.com/chimame/conform-to-valibot/blob/3950f0f89773a2833886de4f4542bc54e44bde64/tests/parse.test.ts#L37) | Cannot verify valibot#pipe ~run |
 | 57 | `VALIBOT-007` | [tests/parse.test.ts:73](https://github.com/chimame/conform-to-valibot/blob/3950f0f89773a2833886de4f4542bc54e44bde64/tests/parse.test.ts#L73) | Cannot verify valibot#pipe ~run |
 | 58 | `VALIBOT-007` | [tests/parse.test.ts:89](https://github.com/chimame/conform-to-valibot/blob/3950f0f89773a2833886de4f4542bc54e44bde64/tests/parse.test.ts#L89) | Cannot verify valibot#pipe ~run |
-| 59 | `VALIBOT-008` | [coercion.ts:61](https://github.com/chimame/conform-to-valibot/blob/3950f0f89773a2833886de4f4542bc54e44bde64/coercion.ts#L61) | Unresolved argument of valibot#pipe |
+| 59 | `VALIBOT-008` | [coercion.ts:61](https://github.com/chimame/conform-to-valibot/blob/3950f0f89773a2833886de4f4542bc54e44bde64/coercion.ts#L61) | A condition decides whether valibot#pipe runs |
 | 60 | `VALIBOT-008` | [coercion.ts:190](https://github.com/chimame/conform-to-valibot/blob/3950f0f89773a2833886de4f4542bc54e44bde64/coercion.ts#L190) | Unresolved argument of valibot#pipe |
-| 61 | `VALIBOT-008` | [coercion.ts:228](https://github.com/chimame/conform-to-valibot/blob/3950f0f89773a2833886de4f4542bc54e44bde64/coercion.ts#L228) | Unresolved argument of valibot#pipe |
-| 62 | `VALIBOT-008` | [coercion.ts:247](https://github.com/chimame/conform-to-valibot/blob/3950f0f89773a2833886de4f4542bc54e44bde64/coercion.ts#L247) | Unresolved argument of valibot#pipe |
-| 63 | `VALIBOT-008` | [coercion.ts:302](https://github.com/chimame/conform-to-valibot/blob/3950f0f89773a2833886de4f4542bc54e44bde64/coercion.ts#L302) | Unresolved argument of valibot#pipe |
+| 61 | `VALIBOT-008` | [coercion.ts:228](https://github.com/chimame/conform-to-valibot/blob/3950f0f89773a2833886de4f4542bc54e44bde64/coercion.ts#L228) | A condition decides whether valibot#pipe runs |
+| 62 | `VALIBOT-008` | [coercion.ts:247](https://github.com/chimame/conform-to-valibot/blob/3950f0f89773a2833886de4f4542bc54e44bde64/coercion.ts#L247) | A condition decides whether valibot#pipe runs |
+| 63 | `VALIBOT-008` | [coercion.ts:302](https://github.com/chimame/conform-to-valibot/blob/3950f0f89773a2833886de4f4542bc54e44bde64/coercion.ts#L302) | A condition decides whether valibot#pipe runs |
 | 64 | `VALIBOT-008` | [tests/coercion/schema/array.test.ts:45](https://github.com/chimame/conform-to-valibot/blob/3950f0f89773a2833886de4f4542bc54e44bde64/tests/coercion/schema/array.test.ts#L45) | Unresolved argument of valibot#pipe |
 | 65 | `VALIBOT-008` | [tests/coercion/schema/blob.test.ts:26](https://github.com/chimame/conform-to-valibot/blob/3950f0f89773a2833886de4f4542bc54e44bde64/tests/coercion/schema/blob.test.ts#L26) | Unresolved argument of valibot#pipe |
 | 66 | `VALIBOT-008` | [tests/coercion/schema/file.test.ts:29](https://github.com/chimame/conform-to-valibot/blob/3950f0f89773a2833886de4f4542bc54e44bde64/tests/coercion/schema/file.test.ts#L29) | Unresolved argument of valibot#pipe |
@@ -291,7 +292,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/chimame/conform-to-valibot.git

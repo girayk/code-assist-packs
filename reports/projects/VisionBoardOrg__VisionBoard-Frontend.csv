@@ -2189,42 +2189,42 @@ next-auth,NEXTAUTH-003,Not applicable,proxy.ts,104,
 next-auth,NEXTAUTH-004,Not applicable,proxy.ts,87,
 next-auth,NEXTAUTH-004,Not applicable,proxy.ts,95,
 next-auth,NEXTAUTH-004,Not applicable,proxy.ts,104,
-nodemailer,NODEMAILER-002,Open,lib/account-deletion-email.ts,299,Unresolved argument of nodemailer#default.createTransport
-nodemailer,NODEMAILER-002,Open,lib/email-verification.ts,181,Unresolved argument of nodemailer#default.createTransport
-nodemailer,NODEMAILER-002,Open,lib/email/email-service.ts,184,Unresolved argument of nodemailer#default.createTransport
-nodemailer,NODEMAILER-002,Open,lib/workspace-invite-email.ts,163,Unresolved argument of nodemailer#default.createTransport
-nodemailer,NODEMAILER-003,Open,lib/account-deletion-email.ts,299,Cannot verify nodemailer#default.createTransport SES.ses
-nodemailer,NODEMAILER-003,Open,lib/email-verification.ts,181,Cannot verify nodemailer#default.createTransport SES.ses
-nodemailer,NODEMAILER-003,Open,lib/email/email-service.ts,184,Cannot verify nodemailer#default.createTransport SES.ses
-nodemailer,NODEMAILER-003,Open,lib/workspace-invite-email.ts,163,Cannot verify nodemailer#default.createTransport SES.ses
-nodemailer,NODEMAILER-004,Open,lib/account-deletion-email.ts,299,Cannot verify nodemailer#default.createTransport SES.sesClient
-nodemailer,NODEMAILER-004,Open,lib/email-verification.ts,181,Cannot verify nodemailer#default.createTransport SES.sesClient
-nodemailer,NODEMAILER-004,Open,lib/email/email-service.ts,184,Cannot verify nodemailer#default.createTransport SES.sesClient
-nodemailer,NODEMAILER-004,Open,lib/workspace-invite-email.ts,163,Cannot verify nodemailer#default.createTransport SES.sesClient
+nodemailer,NODEMAILER-002,Open,lib/account-deletion-email.ts,299,A condition decides whether nodemailer#default.createTransport runs
+nodemailer,NODEMAILER-002,Open,lib/email-verification.ts,181,A condition decides whether nodemailer#default.createTransport runs
+nodemailer,NODEMAILER-002,Open,lib/email/email-service.ts,184,A condition decides whether nodemailer#default.createTransport runs
+nodemailer,NODEMAILER-002,Open,lib/workspace-invite-email.ts,163,A condition decides whether nodemailer#default.createTransport runs
+nodemailer,NODEMAILER-003,Open,lib/account-deletion-email.ts,299,A condition decides whether nodemailer#default.createTransport runs
+nodemailer,NODEMAILER-003,Open,lib/email-verification.ts,181,A condition decides whether nodemailer#default.createTransport runs
+nodemailer,NODEMAILER-003,Open,lib/email/email-service.ts,184,A condition decides whether nodemailer#default.createTransport runs
+nodemailer,NODEMAILER-003,Open,lib/workspace-invite-email.ts,163,A condition decides whether nodemailer#default.createTransport runs
+nodemailer,NODEMAILER-004,Open,lib/account-deletion-email.ts,299,A condition decides whether nodemailer#default.createTransport runs
+nodemailer,NODEMAILER-004,Open,lib/email-verification.ts,181,A condition decides whether nodemailer#default.createTransport runs
+nodemailer,NODEMAILER-004,Open,lib/email/email-service.ts,184,A condition decides whether nodemailer#default.createTransport runs
+nodemailer,NODEMAILER-004,Open,lib/workspace-invite-email.ts,163,A condition decides whether nodemailer#default.createTransport runs
 nodemailer,NODEMAILER-005,Passed,lib/account-deletion-email.ts,306,
 nodemailer,NODEMAILER-005,Passed,lib/email-verification.ts,188,
 nodemailer,NODEMAILER-005,Passed,lib/email/email-service.ts,199,
 nodemailer,NODEMAILER-005,Passed,lib/workspace-invite-email.ts,170,
-nodemailer,NODEMAILER-007,Open,lib/account-deletion-email.ts,299,Cannot verify nodemailer#default.createTransport pool
-nodemailer,NODEMAILER-007,Open,lib/email-verification.ts,181,Cannot verify nodemailer#default.createTransport pool
-nodemailer,NODEMAILER-007,Open,lib/email/email-service.ts,184,Cannot verify nodemailer#default.createTransport pool
-nodemailer,NODEMAILER-007,Open,lib/workspace-invite-email.ts,163,Cannot verify nodemailer#default.createTransport pool
-nodemailer,NODEMAILER-008,Open,lib/account-deletion-email.ts,299,"Cannot verify nodemailer#default.createTransport sendmail, streamTransport, jsonTransport, SES"
-nodemailer,NODEMAILER-008,Open,lib/email-verification.ts,181,"Cannot verify nodemailer#default.createTransport sendmail, streamTransport, jsonTransport, SES"
-nodemailer,NODEMAILER-008,Open,lib/email/email-service.ts,184,"Cannot verify nodemailer#default.createTransport sendmail, streamTransport, jsonTransport, SES"
-nodemailer,NODEMAILER-008,Open,lib/workspace-invite-email.ts,163,"Cannot verify nodemailer#default.createTransport sendmail, streamTransport, jsonTransport, SES"
-nodemailer,NODEMAILER-009,Open,lib/account-deletion-email.ts,299,Cannot verify nodemailer#default.createTransport secure
-nodemailer,NODEMAILER-009,Open,lib/email-verification.ts,181,Cannot verify nodemailer#default.createTransport secure
-nodemailer,NODEMAILER-009,Open,lib/email/email-service.ts,184,Cannot verify nodemailer#default.createTransport secure
-nodemailer,NODEMAILER-009,Open,lib/workspace-invite-email.ts,163,Cannot verify nodemailer#default.createTransport secure
-nodemailer,NODEMAILER-010,Open,lib/account-deletion-email.ts,299,Cannot verify nodemailer#default.createTransport tls
-nodemailer,NODEMAILER-010,Open,lib/email-verification.ts,181,Cannot verify nodemailer#default.createTransport tls
-nodemailer,NODEMAILER-010,Open,lib/email/email-service.ts,184,Cannot verify nodemailer#default.createTransport tls
-nodemailer,NODEMAILER-010,Open,lib/workspace-invite-email.ts,163,Cannot verify nodemailer#default.createTransport tls
-nodemailer,NODEMAILER-011,Open,lib/account-deletion-email.ts,306,"Cannot verify nodemailer#default.createTransport otp.code, otp.origin"
-nodemailer,NODEMAILER-011,Open,lib/email-verification.ts,188,"Cannot verify nodemailer#default.createTransport otp.code, otp.origin"
-nodemailer,NODEMAILER-011,Open,lib/email/email-service.ts,199,"Cannot verify nodemailer#default.createTransport otp.code, otp.origin"
-nodemailer,NODEMAILER-011,Open,lib/workspace-invite-email.ts,170,"Cannot verify nodemailer#default.createTransport otp.code, otp.origin"
+nodemailer,NODEMAILER-007,Open,lib/account-deletion-email.ts,299,A condition decides whether nodemailer#default.createTransport runs
+nodemailer,NODEMAILER-007,Open,lib/email-verification.ts,181,A condition decides whether nodemailer#default.createTransport runs
+nodemailer,NODEMAILER-007,Open,lib/email/email-service.ts,184,A condition decides whether nodemailer#default.createTransport runs
+nodemailer,NODEMAILER-007,Open,lib/workspace-invite-email.ts,163,A condition decides whether nodemailer#default.createTransport runs
+nodemailer,NODEMAILER-008,Open,lib/account-deletion-email.ts,299,A condition decides whether nodemailer#default.createTransport runs
+nodemailer,NODEMAILER-008,Open,lib/email-verification.ts,181,A condition decides whether nodemailer#default.createTransport runs
+nodemailer,NODEMAILER-008,Open,lib/email/email-service.ts,184,A condition decides whether nodemailer#default.createTransport runs
+nodemailer,NODEMAILER-008,Open,lib/workspace-invite-email.ts,163,A condition decides whether nodemailer#default.createTransport runs
+nodemailer,NODEMAILER-009,Open,lib/account-deletion-email.ts,299,A condition decides whether nodemailer#default.createTransport runs
+nodemailer,NODEMAILER-009,Open,lib/email-verification.ts,181,A condition decides whether nodemailer#default.createTransport runs
+nodemailer,NODEMAILER-009,Open,lib/email/email-service.ts,184,A condition decides whether nodemailer#default.createTransport runs
+nodemailer,NODEMAILER-009,Open,lib/workspace-invite-email.ts,163,A condition decides whether nodemailer#default.createTransport runs
+nodemailer,NODEMAILER-010,Open,lib/account-deletion-email.ts,299,A condition decides whether nodemailer#default.createTransport runs
+nodemailer,NODEMAILER-010,Open,lib/email-verification.ts,181,A condition decides whether nodemailer#default.createTransport runs
+nodemailer,NODEMAILER-010,Open,lib/email/email-service.ts,184,A condition decides whether nodemailer#default.createTransport runs
+nodemailer,NODEMAILER-010,Open,lib/workspace-invite-email.ts,163,A condition decides whether nodemailer#default.createTransport runs
+nodemailer,NODEMAILER-011,Open,lib/account-deletion-email.ts,306,A condition decides whether nodemailer#default.createTransport runs
+nodemailer,NODEMAILER-011,Open,lib/email-verification.ts,188,A condition decides whether nodemailer#default.createTransport runs
+nodemailer,NODEMAILER-011,Open,lib/email/email-service.ts,199,A condition decides whether nodemailer#default.createTransport runs
+nodemailer,NODEMAILER-011,Open,lib/workspace-invite-email.ts,170,A condition decides whether nodemailer#default.createTransport runs
 openai,OPENAI-002,Not applicable,app/api/ai/copilot/chat/route.ts,13,
 openai,OPENAI-002,Not applicable,app/api/ai/copilot/executive-summary/route.ts,11,
 openai,OPENAI-002,Not applicable,app/api/ai/copilot/standup/route.ts,10,
@@ -2700,7 +2700,7 @@ react,REACT-018,Passed,store/board-store.ts,209,
 react,REACT-018,Passed,store/board-store.ts,235,
 react,REACT-018,Passed,store/board-store.ts,243,
 react,REACT-018,Passed,store/board-store.ts,252,
-react-dom,REACT-DOM-003,Open,components/board/BoardToolbar.tsx,461,Unresolved argument of react-dom#createPortal
+react-dom,REACT-DOM-003,Open,components/board/BoardToolbar.tsx,461,A condition decides whether react-dom#createPortal runs
 resend,RESEND-002,Passed,app/api/auth/reset-password/route.ts,198,
 resend,RESEND-002,Passed,lib/account-deletion-email.ts,264,
 resend,RESEND-002,Passed,lib/billing-email.ts,49,
@@ -2708,30 +2708,30 @@ resend,RESEND-002,Passed,lib/email-change-alert.ts,84,
 resend,RESEND-002,Passed,lib/email-verification.ts,145,
 resend,RESEND-002,Passed,lib/email/email-service.ts,156,
 resend,RESEND-002,Passed,lib/workspace-invite-email.ts,122,
-resend,RESEND-004,Open,app/api/auth/reset-password/route.ts,197,Unresolved argument of resend#Resend
-resend,RESEND-004,Open,lib/account-deletion-email.ts,263,Unresolved argument of resend#Resend
-resend,RESEND-004,Open,lib/billing-email.ts,48,Unresolved argument of resend#Resend
+resend,RESEND-004,Open,app/api/auth/reset-password/route.ts,197,A condition decides whether resend#Resend runs
+resend,RESEND-004,Open,lib/account-deletion-email.ts,263,A condition decides whether resend#Resend runs
+resend,RESEND-004,Open,lib/billing-email.ts,48,A condition decides whether resend#Resend runs
 resend,RESEND-004,Open,lib/email-change-alert.ts,82,Unresolved argument of resend#Resend
-resend,RESEND-004,Open,lib/email-verification.ts,144,Unresolved argument of resend#Resend
-resend,RESEND-004,Open,lib/email/email-service.ts,155,Unresolved argument of resend#Resend
+resend,RESEND-004,Open,lib/email-verification.ts,144,A condition decides whether resend#Resend runs
+resend,RESEND-004,Open,lib/email/email-service.ts,155,A condition decides whether resend#Resend runs
 resend,RESEND-004,Open,lib/resend-sync.ts,61,Unresolved argument of resend#Resend
 resend,RESEND-004,Open,lib/resend-sync.ts,153,Unresolved argument of resend#Resend
 resend,RESEND-004,Open,lib/resend-sync.ts,225,Unresolved argument of resend#Resend
-resend,RESEND-004,Open,lib/workspace-invite-email.ts,121,Unresolved argument of resend#Resend
+resend,RESEND-004,Open,lib/workspace-invite-email.ts,121,A condition decides whether resend#Resend runs
 resend,RESEND-004,Open,scripts/sync-supabase-to-resend.cjs,54,Unresolved argument of resend#Resend
-resend,RESEND-005,Open,app/api/auth/reset-password/route.ts,198,Cannot verify resend#Resend idempotencyKey
-resend,RESEND-005,Open,lib/account-deletion-email.ts,264,Cannot verify resend#Resend idempotencyKey
-resend,RESEND-005,Open,lib/billing-email.ts,49,Cannot verify resend#Resend idempotencyKey
+resend,RESEND-005,Open,app/api/auth/reset-password/route.ts,198,A condition decides whether resend#Resend runs
+resend,RESEND-005,Open,lib/account-deletion-email.ts,264,A condition decides whether resend#Resend runs
+resend,RESEND-005,Open,lib/billing-email.ts,49,A condition decides whether resend#Resend runs
 resend,RESEND-005,Passed,lib/email-change-alert.ts,84,
-resend,RESEND-005,Open,lib/email-verification.ts,145,Cannot verify resend#Resend idempotencyKey
-resend,RESEND-005,Open,lib/email/email-service.ts,156,Cannot verify resend#Resend idempotencyKey
-resend,RESEND-005,Open,lib/workspace-invite-email.ts,122,Cannot verify resend#Resend idempotencyKey
+resend,RESEND-005,Open,lib/email-verification.ts,145,A condition decides whether resend#Resend runs
+resend,RESEND-005,Open,lib/email/email-service.ts,156,A condition decides whether resend#Resend runs
+resend,RESEND-005,Open,lib/workspace-invite-email.ts,122,A condition decides whether resend#Resend runs
 resend,RESEND-008,Open,lib/resend-sync.ts,188,"Cannot verify resend#Resend id, email"
-resend,RESEND-008,Open,lib/resend-sync.ts,203,"Cannot verify resend#Resend id, email"
+resend,RESEND-008,Open,lib/resend-sync.ts,203,A condition decides whether resend#Resend runs
 resend,RESEND-008,Open,scripts/sync-supabase-to-resend.cjs,108,"Cannot verify resend#Resend id, email"
 resend,RESEND-010,Open,lib/resend-sync.ts,183,"Cannot verify resend#Resend segments, topics"
-resend,RESEND-010,Open,lib/resend-sync.ts,202,"Cannot verify resend#Resend segments, topics"
-resend,RESEND-010,Open,scripts/sync-supabase-to-resend.cjs,119,"Cannot verify resend#Resend segments, topics"
+resend,RESEND-010,Open,lib/resend-sync.ts,202,A condition decides whether resend#Resend runs
+resend,RESEND-010,Open,scripts/sync-supabase-to-resend.cjs,119,A condition decides whether resend#Resend runs
 stripe,STRIPE-002,Not applicable,lib/stripe.ts,22,
 stripe,STRIPE-003,Not applicable,lib/stripe.ts,22,
 stripe,STRIPE-008,Not applicable,lib/stripe.ts,22,

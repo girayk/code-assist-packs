@@ -2,8 +2,8 @@ library,rule,outcome,file,line,reason
 express,EXPRESS-001,Passed,src/web.ts,160,
 express,EXPRESS-005,Open,src/web.ts,344,Unresolved condition argument of express#default
 express,EXPRESS-007,Passed,src/web.ts,202,
-express,EXPRESS-007,Open,src/web.ts,214,Unresolved argument of express#default.Router
-express,EXPRESS-007,Open,src/web.ts,219,Unresolved argument of express#default.Router
+express,EXPRESS-007,Open,src/web.ts,214,A condition decides whether express#default.Router runs
+express,EXPRESS-007,Open,src/web.ts,219,A condition decides whether express#default.Router runs
 express,EXPRESS-010,Not applicable,src/web.ts,158,
 express,EXPRESS-010,Not applicable,src/web.ts,159,
 express,EXPRESS-011,Not applicable,src/web.ts,158,
@@ -15,9 +15,9 @@ express,EXPRESS-019,Not applicable,src/web.ts,160,
 express,EXPRESS-022,Open,src/web.ts,166,Unresolved argument of express#default.Router
 express,EXPRESS-022,Passed,src/web.ts,207,
 express,EXPRESS-022,Open,src/web.ts,306,Unresolved argument of express#default.Router
-express,EXPRESS-022,Open,src/web.ts,308,Unresolved argument of express#default.Router
-express,EXPRESS-022,Open,src/web.ts,318,Unresolved argument of express#default.Router
-express,EXPRESS-022,Open,src/web.ts,329,Unresolved argument of express#default.Router
+express,EXPRESS-022,Open,src/web.ts,308,A condition decides whether express#default.Router runs
+express,EXPRESS-022,Open,src/web.ts,318,A condition decides whether express#default.Router runs
+express,EXPRESS-022,Open,src/web.ts,329,A condition decides whether express#default.Router runs
 express,EXPRESS-022,Passed,src/web.ts,338,
 express,EXPRESS-022,Passed,src/web.ts,340,
 i18next,I18NEXT-001,Not applicable,src/web.ts,133,
@@ -30,4 +30,4 @@ nodemailer,NODEMAILER-007,Open,src/web.ts,115,Cannot verify nodemailer#createTra
 nodemailer,NODEMAILER-008,Open,src/web.ts,115,"Cannot verify nodemailer#createTransport sendmail, streamTransport, jsonTransport, SES"
 nodemailer,NODEMAILER-009,Open,src/web.ts,115,Cannot verify nodemailer#createTransport secure
 nodemailer,NODEMAILER-010,Open,src/web.ts,115,Cannot verify nodemailer#createTransport tls
-nodemailer,NODEMAILER-011,Open,src/web.ts,271,"Cannot verify nodemailer#createTransport otp.code, otp.origin"
+nodemailer,NODEMAILER-011,Open,src/web.ts,271,A condition decides whether nodemailer#createTransport runs

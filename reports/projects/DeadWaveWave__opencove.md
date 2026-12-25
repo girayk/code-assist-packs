@@ -6,8 +6,8 @@ The scan reported no problems. 41 of the 10,704 checks stayed open.
 |---|---|
 | Project | [DeadWaveWave/opencove](https://github.com/DeadWaveWave/opencove), "An infinite canvas for Claude Code, Codex, terminals, tasks, and notes." |
 | Commit | [`efcd911`](https://github.com/DeadWaveWave/opencove/tree/efcd911ee7ec1dc8ca945eb1d34ba5dac75c9cda) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 5,944 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 41 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 31 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 10 | It is added in a way that the source does not show completely. |
 | **Total** | **41** | |
 
 <details>
@@ -62,19 +63,19 @@ The following table groups the open checks by the reason that Code Assist record
 | 20 | `REACT-014` | [src/contexts/workspace/presentation/renderer/components/workspaceCanvas/view/WorkspaceCanvasBackground.tsx:55](https://github.com/DeadWaveWave/opencove/blob/efcd911ee7ec1dc8ca945eb1d34ba5dac75c9cda/src/contexts/workspace/presentation/renderer/components/workspaceCanvas/view/WorkspaceCanvasBackground.tsx#L55) | Unresolved argument of react#useSyncExternalStore |
 | 21 | `REACT-014` | [src/contexts/workspace/presentation/renderer/worktreeInfo/useWorktreeInfo.ts:77](https://github.com/DeadWaveWave/opencove/blob/efcd911ee7ec1dc8ca945eb1d34ba5dac75c9cda/src/contexts/workspace/presentation/renderer/worktreeInfo/useWorktreeInfo.ts#L77) | Unresolved argument of react#useSyncExternalStore |
 | 22 | `REACT-022` | [src/contexts/workspace/presentation/renderer/components/workspaceCanvas/hooks/usePtyTaskCompletion.ts:79](https://github.com/DeadWaveWave/opencove/blob/efcd911ee7ec1dc8ca945eb1d34ba5dac75c9cda/src/contexts/workspace/presentation/renderer/components/workspaceCanvas/hooks/usePtyTaskCompletion.ts#L79) | Unresolved argument of react#useEffectEvent |
-| 23 | `REACT-DOM-003` | [src/app/renderer/components/CoveSelect.tsx:376](https://github.com/DeadWaveWave/opencove/blob/efcd911ee7ec1dc8ca945eb1d34ba5dac75c9cda/src/app/renderer/components/CoveSelect.tsx#L376) | Unresolved argument of react-dom#createPortal |
-| 24 | `REACT-DOM-003` | [src/app/renderer/components/ui/Tooltip.tsx:197](https://github.com/DeadWaveWave/opencove/blob/efcd911ee7ec1dc8ca945eb1d34ba5dac75c9cda/src/app/renderer/components/ui/Tooltip.tsx#L197) | Unresolved argument of react-dom#createPortal |
-| 25 | `REACT-DOM-003` | [src/contexts/workspace/presentation/renderer/components/terminalNode/links/TerminalLinkSurface.tsx:68](https://github.com/DeadWaveWave/opencove/blob/efcd911ee7ec1dc8ca945eb1d34ba5dac75c9cda/src/contexts/workspace/presentation/renderer/components/terminalNode/links/TerminalLinkSurface.tsx#L68) | Unresolved argument of react-dom#createPortal |
-| 26 | `REACT-DOM-003` | [src/contexts/workspace/presentation/renderer/components/workspaceCanvas/view/WorkspacePixelWall.tsx:453](https://github.com/DeadWaveWave/opencove/blob/efcd911ee7ec1dc8ca945eb1d34ba5dac75c9cda/src/contexts/workspace/presentation/renderer/components/workspaceCanvas/view/WorkspacePixelWall.tsx#L453) | Unresolved argument of react-dom#createPortal |
-| 27 | `VITEST-001` | [tests/unit/agentTurnArchive/agentHistoryClear.spec.ts:135](https://github.com/DeadWaveWave/opencove/blob/efcd911ee7ec1dc8ca945eb1d34ba5dac75c9cda/tests/unit/agentTurnArchive/agentHistoryClear.spec.ts#L135) | Unresolved argument of vitest#vi.spyOn |
-| 28 | `VITEST-001` | [tests/unit/app/claudeNonClearFuzz.spec.ts:49](https://github.com/DeadWaveWave/opencove/blob/efcd911ee7ec1dc8ca945eb1d34ba5dac75c9cda/tests/unit/app/claudeNonClearFuzz.spec.ts#L49) | Unresolved argument of vitest#vi.spyOn |
-| 29 | `VITEST-001` | [tests/unit/app/claudeNonClearFuzz.spec.ts:60](https://github.com/DeadWaveWave/opencove/blob/efcd911ee7ec1dc8ca945eb1d34ba5dac75c9cda/tests/unit/app/claudeNonClearFuzz.spec.ts#L60) | Unresolved argument of vitest#vi.spyOn |
-| 30 | `VITEST-001` | [tests/unit/contexts/claudeResumeTranscriptReader.deadline.spec.ts:128](https://github.com/DeadWaveWave/opencove/blob/efcd911ee7ec1dc8ca945eb1d34ba5dac75c9cda/tests/unit/contexts/claudeResumeTranscriptReader.deadline.spec.ts#L128) | Unresolved argument of vitest#vi.spyOn |
+| 23 | `REACT-DOM-003` | [src/app/renderer/components/CoveSelect.tsx:376](https://github.com/DeadWaveWave/opencove/blob/efcd911ee7ec1dc8ca945eb1d34ba5dac75c9cda/src/app/renderer/components/CoveSelect.tsx#L376) | A condition decides whether react-dom#createPortal runs |
+| 24 | `REACT-DOM-003` | [src/app/renderer/components/ui/Tooltip.tsx:197](https://github.com/DeadWaveWave/opencove/blob/efcd911ee7ec1dc8ca945eb1d34ba5dac75c9cda/src/app/renderer/components/ui/Tooltip.tsx#L197) | A condition decides whether react-dom#createPortal runs |
+| 25 | `REACT-DOM-003` | [src/contexts/workspace/presentation/renderer/components/terminalNode/links/TerminalLinkSurface.tsx:68](https://github.com/DeadWaveWave/opencove/blob/efcd911ee7ec1dc8ca945eb1d34ba5dac75c9cda/src/contexts/workspace/presentation/renderer/components/terminalNode/links/TerminalLinkSurface.tsx#L68) | A condition decides whether react-dom#createPortal runs |
+| 26 | `REACT-DOM-003` | [src/contexts/workspace/presentation/renderer/components/workspaceCanvas/view/WorkspacePixelWall.tsx:453](https://github.com/DeadWaveWave/opencove/blob/efcd911ee7ec1dc8ca945eb1d34ba5dac75c9cda/src/contexts/workspace/presentation/renderer/components/workspaceCanvas/view/WorkspacePixelWall.tsx#L453) | A condition decides whether react-dom#createPortal runs |
+| 27 | `VITEST-001` | [tests/unit/agentTurnArchive/agentHistoryClear.spec.ts:135](https://github.com/DeadWaveWave/opencove/blob/efcd911ee7ec1dc8ca945eb1d34ba5dac75c9cda/tests/unit/agentTurnArchive/agentHistoryClear.spec.ts#L135) | A condition decides whether vitest#vi.spyOn runs |
+| 28 | `VITEST-001` | [tests/unit/app/claudeNonClearFuzz.spec.ts:49](https://github.com/DeadWaveWave/opencove/blob/efcd911ee7ec1dc8ca945eb1d34ba5dac75c9cda/tests/unit/app/claudeNonClearFuzz.spec.ts#L49) | A condition decides whether vitest#vi.spyOn runs |
+| 29 | `VITEST-001` | [tests/unit/app/claudeNonClearFuzz.spec.ts:60](https://github.com/DeadWaveWave/opencove/blob/efcd911ee7ec1dc8ca945eb1d34ba5dac75c9cda/tests/unit/app/claudeNonClearFuzz.spec.ts#L60) | A condition decides whether vitest#vi.spyOn runs |
+| 30 | `VITEST-001` | [tests/unit/contexts/claudeResumeTranscriptReader.deadline.spec.ts:128](https://github.com/DeadWaveWave/opencove/blob/efcd911ee7ec1dc8ca945eb1d34ba5dac75c9cda/tests/unit/contexts/claudeResumeTranscriptReader.deadline.spec.ts#L128) | A condition decides whether vitest#vi.spyOn runs |
 | 31 | `VITEST-002` | [src/contexts/plugins/presentation/renderer/PluginReadme.spec.tsx:5](https://github.com/DeadWaveWave/opencove/blob/efcd911ee7ec1dc8ca945eb1d34ba5dac75c9cda/src/contexts/plugins/presentation/renderer/PluginReadme.spec.tsx#L5) | Unresolved argument of vitest#afterEach |
 | 32 | `VITEST-002` | [tests/unit/app/agentCompletionSignal.integration.spec.tsx:21](https://github.com/DeadWaveWave/opencove/blob/efcd911ee7ec1dc8ca945eb1d34ba5dac75c9cda/tests/unit/app/agentCompletionSignal.integration.spec.tsx#L21) | Unresolved argument of vitest#afterEach |
 | 33 | `VITEST-002` | [tests/unit/app/agentStandbyTerminalNotification.spec.ts:89](https://github.com/DeadWaveWave/opencove/blob/efcd911ee7ec1dc8ca945eb1d34ba5dac75c9cda/tests/unit/app/agentStandbyTerminalNotification.spec.ts#L89) | Unresolved argument of vitest#afterEach |
-| 34 | `VITEST-002` | [tests/unit/app/claudeNonClearFuzz.spec.ts:25](https://github.com/DeadWaveWave/opencove/blob/efcd911ee7ec1dc8ca945eb1d34ba5dac75c9cda/tests/unit/app/claudeNonClearFuzz.spec.ts#L25) | Unresolved argument of vitest#beforeAll |
-| 35 | `VITEST-002` | [tests/unit/app/claudeNonClearFuzz.spec.ts:36](https://github.com/DeadWaveWave/opencove/blob/efcd911ee7ec1dc8ca945eb1d34ba5dac75c9cda/tests/unit/app/claudeNonClearFuzz.spec.ts#L36) | Unresolved argument of vitest#afterAll |
+| 34 | `VITEST-002` | [tests/unit/app/claudeNonClearFuzz.spec.ts:25](https://github.com/DeadWaveWave/opencove/blob/efcd911ee7ec1dc8ca945eb1d34ba5dac75c9cda/tests/unit/app/claudeNonClearFuzz.spec.ts#L25) | A condition decides whether vitest#beforeAll runs |
+| 35 | `VITEST-002` | [tests/unit/app/claudeNonClearFuzz.spec.ts:36](https://github.com/DeadWaveWave/opencove/blob/efcd911ee7ec1dc8ca945eb1d34ba5dac75c9cda/tests/unit/app/claudeNonClearFuzz.spec.ts#L36) | A condition decides whether vitest#afterAll runs |
 | 36 | `VITEST-002` | [tests/unit/contexts/canvasNodeTypes.readers.spec.tsx:176](https://github.com/DeadWaveWave/opencove/blob/efcd911ee7ec1dc8ca945eb1d34ba5dac75c9cda/tests/unit/contexts/canvasNodeTypes.readers.spec.tsx#L176) | Unresolved argument of vitest#afterEach |
 | 37 | `VITEST-002` | [tests/unit/contexts/canvasNodeTypes.spaceSubscription.spec.tsx:200](https://github.com/DeadWaveWave/opencove/blob/efcd911ee7ec1dc8ca945eb1d34ba5dac75c9cda/tests/unit/contexts/canvasNodeTypes.spaceSubscription.spec.tsx#L200) | Unresolved argument of vitest#afterEach |
 | 38 | `VITEST-002` | [tests/unit/contexts/filesystemNativeDrop.spec.tsx:134](https://github.com/DeadWaveWave/opencove/blob/efcd911ee7ec1dc8ca945eb1d34ba5dac75c9cda/tests/unit/contexts/filesystemNativeDrop.spec.tsx#L134) | Unresolved argument of vitest#afterEach |
@@ -180,7 +181,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/DeadWaveWave/opencove.git

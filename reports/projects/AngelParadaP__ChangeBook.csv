@@ -1,5 +1,5 @@
 library,rule,outcome,file,line,reason
-date-fns,DATEFNS-015,Open,app/(dashboard)/communities/[id]/CommunityDetailClient.tsx,768,Unresolved argument of date-fns#formatDistanceToNow
+date-fns,DATEFNS-015,Open,app/(dashboard)/communities/[id]/CommunityDetailClient.tsx,768,A condition decides whether date-fns#formatDistanceToNow runs
 date-fns,DATEFNS-015,Open,app/(dashboard)/communities/[id]/posts/[postId]/PostDetailClient.tsx,99,Unresolved argument of date-fns#formatDistanceToNow
 date-fns,DATEFNS-015,Open,app/(dashboard)/communities/[id]/posts/[postId]/PostDetailClient.tsx,417,Unresolved argument of date-fns#formatDistanceToNow
 date-fns,DATEFNS-015,Open,components/community/BookRecommendationSidebar.tsx,464,Unresolved argument of date-fns#formatDistanceToNow
@@ -29,18 +29,18 @@ drizzle-orm,DRIZZLE-001,Passed,db/schema.ts,446,
 drizzle-orm,DRIZZLE-001,Passed,db/schema.ts,471,
 drizzle-orm,DRIZZLE-001,Passed,db/schema.ts,478,
 drizzle-orm,DRIZZLE-001,Passed,db/schema.ts,485,
-drizzle-orm,DRIZZLE-005,Open,server/actions/communities/getRecommendedCommunities.ts,46,Unresolved argument of drizzle-orm#sql.join
-drizzle-orm,DRIZZLE-005,Open,server/actions/feed/getCommunityRecommendationLog.ts,56,Unresolved argument of drizzle-orm#sql.join
+drizzle-orm,DRIZZLE-005,Open,server/actions/communities/getRecommendedCommunities.ts,46,A condition decides whether drizzle-orm#sql.join runs
+drizzle-orm,DRIZZLE-005,Open,server/actions/feed/getCommunityRecommendationLog.ts,56,A condition decides whether drizzle-orm#sql.join runs
 drizzle-orm,DRIZZLE-006,Passed,app/api/cron/exchanges/route.ts,31,
 drizzle-orm,DRIZZLE-006,Passed,app/api/cron/exchanges/route.ts,85,
 drizzle-orm,DRIZZLE-006,Passed,app/api/cron/exchanges/route.ts,93,
 drizzle-orm,DRIZZLE-006,Passed,app/api/cron/exchanges/route.ts,120,
-drizzle-orm,DRIZZLE-006,Open,app/api/cron/exchanges/route.ts,154,Unresolved argument of drizzle-orm/node-postgres#drizzle
+drizzle-orm,DRIZZLE-006,Open,app/api/cron/exchanges/route.ts,154,A condition decides whether drizzle-orm/node-postgres#drizzle runs
 drizzle-orm,DRIZZLE-006,Passed,server/actions/admin/adminActions.ts,65,
 drizzle-orm,DRIZZLE-006,Passed,server/actions/admin/adminActions.ts,101,
 drizzle-orm,DRIZZLE-006,Passed,server/actions/admin/adminActions.ts,110,
-drizzle-orm,DRIZZLE-006,Open,server/actions/admin/adminActions.ts,130,Unresolved argument of drizzle-orm/node-postgres#drizzle
-drizzle-orm,DRIZZLE-006,Open,server/actions/admin/adminActions.ts,135,Unresolved argument of drizzle-orm/node-postgres#drizzle
+drizzle-orm,DRIZZLE-006,Open,server/actions/admin/adminActions.ts,130,A condition decides whether drizzle-orm/node-postgres#drizzle runs
+drizzle-orm,DRIZZLE-006,Open,server/actions/admin/adminActions.ts,135,A condition decides whether drizzle-orm/node-postgres#drizzle runs
 drizzle-orm,DRIZZLE-006,Passed,server/actions/auth/passwordReset.ts,109,
 drizzle-orm,DRIZZLE-006,Passed,server/actions/auth/passwordReset.ts,115,
 drizzle-orm,DRIZZLE-006,Passed,server/actions/auth/resendVerificationEmailAction.ts,36,
@@ -48,38 +48,38 @@ drizzle-orm,DRIZZLE-006,Passed,server/actions/auth/verifyEmailAction.ts,29,
 drizzle-orm,DRIZZLE-006,Passed,server/actions/auth/verifyEmailAction.ts,35,
 drizzle-orm,DRIZZLE-006,Open,server/actions/books/updateBook.ts,89,Unresolved argument of drizzle-orm/node-postgres#drizzle
 drizzle-orm,DRIZZLE-006,Passed,server/actions/chat/editMessage.ts,30,
-drizzle-orm,DRIZZLE-006,Open,server/actions/chat/getMessages.ts,53,Unresolved argument of drizzle-orm/node-postgres#drizzle
+drizzle-orm,DRIZZLE-006,Open,server/actions/chat/getMessages.ts,53,A condition decides whether drizzle-orm/node-postgres#drizzle runs
 drizzle-orm,DRIZZLE-006,Passed,server/actions/chat/markAsRead.ts,22,
 drizzle-orm,DRIZZLE-006,Open,server/actions/communities/manageCommunity.ts,115,Unresolved argument of drizzle-orm/node-postgres#drizzle
 drizzle-orm,DRIZZLE-006,Passed,server/actions/communities/moderation.ts,105,
 drizzle-orm,DRIZZLE-006,Passed,server/actions/communities/moderation.ts,160,
-drizzle-orm,DRIZZLE-006,Open,server/actions/communities/moderation.ts,175,Unresolved argument of drizzle-orm/node-postgres#drizzle
-drizzle-orm,DRIZZLE-006,Open,server/actions/communities/togglePostLike.ts,26,Unresolved argument of drizzle-orm/node-postgres#drizzle
-drizzle-orm,DRIZZLE-006,Open,server/actions/communities/togglePostLike.ts,37,Unresolved argument of drizzle-orm/node-postgres#drizzle
+drizzle-orm,DRIZZLE-006,Open,server/actions/communities/moderation.ts,175,A condition decides whether drizzle-orm/node-postgres#drizzle runs
+drizzle-orm,DRIZZLE-006,Open,server/actions/communities/togglePostLike.ts,26,A condition decides whether drizzle-orm/node-postgres#drizzle runs
+drizzle-orm,DRIZZLE-006,Open,server/actions/communities/togglePostLike.ts,37,A condition decides whether drizzle-orm/node-postgres#drizzle runs
 drizzle-orm,DRIZZLE-006,Open,server/actions/exchanges/updateExchange.ts,162,Unresolved argument of drizzle-orm/node-postgres#drizzle
-drizzle-orm,DRIZZLE-006,Open,server/actions/exchanges/updateExchange.ts,186,Unresolved argument of drizzle-orm/node-postgres#drizzle
+drizzle-orm,DRIZZLE-006,Open,server/actions/exchanges/updateExchange.ts,186,A condition decides whether drizzle-orm/node-postgres#drizzle runs
 drizzle-orm,DRIZZLE-006,Passed,server/actions/exchanges/updateExchange.ts,266,
-drizzle-orm,DRIZZLE-006,Open,server/actions/exchanges/updateExchange.ts,287,Unresolved argument of drizzle-orm/node-postgres#drizzle
-drizzle-orm,DRIZZLE-006,Open,server/actions/friends/index.ts,83,Unresolved argument of drizzle-orm/node-postgres#drizzle
+drizzle-orm,DRIZZLE-006,Open,server/actions/exchanges/updateExchange.ts,287,A condition decides whether drizzle-orm/node-postgres#drizzle runs
+drizzle-orm,DRIZZLE-006,Open,server/actions/friends/index.ts,83,A condition decides whether drizzle-orm/node-postgres#drizzle runs
 drizzle-orm,DRIZZLE-006,Passed,server/actions/friends/index.ts,139,
 drizzle-orm,DRIZZLE-006,Passed,server/actions/friends/index.ts,181,
 drizzle-orm,DRIZZLE-006,Passed,server/actions/notifications/index.ts,75,
 drizzle-orm,DRIZZLE-006,Passed,server/actions/notifications/index.ts,100,
-drizzle-orm,DRIZZLE-006,Open,server/actions/support/supportActions.ts,165,Unresolved argument of drizzle-orm/node-postgres#drizzle
-drizzle-orm,DRIZZLE-006,Open,server/actions/support/supportActions.ts,167,Unresolved argument of drizzle-orm/node-postgres#drizzle
+drizzle-orm,DRIZZLE-006,Open,server/actions/support/supportActions.ts,165,A condition decides whether drizzle-orm/node-postgres#drizzle runs
+drizzle-orm,DRIZZLE-006,Open,server/actions/support/supportActions.ts,167,A condition decides whether drizzle-orm/node-postgres#drizzle runs
 drizzle-orm,DRIZZLE-006,Passed,server/actions/support/supportActions.ts,187,
 drizzle-orm,DRIZZLE-006,Open,server/actions/user/updateUserProfile.ts,119,Unresolved argument of drizzle-orm/node-postgres#drizzle
 drizzle-orm,DRIZZLE-007,Passed,server/actions/communities/createCommunity.ts,62,
 drizzle-orm,DRIZZLE-007,Passed,server/actions/communities/manageCommunity.ts,157,
-drizzle-orm,DRIZZLE-008,Open,server/actions/communities/getRecommendedCommunities.ts,79,Unresolved argument of drizzle-orm#sql.raw
-drizzle-orm,DRIZZLE-008,Open,server/actions/communities/getRecommendedCommunities.ts,146,Unresolved argument of drizzle-orm#sql.raw
-drizzle-orm,DRIZZLE-008,Open,server/actions/feed/getCommunityRecommendationLog.ts,82,Unresolved argument of drizzle-orm#sql.raw
-drizzle-orm,DRIZZLE-008,Open,server/actions/feed/getCommunityRecommendationLog.ts,133,Unresolved argument of drizzle-orm#sql.raw
-drizzle-orm,DRIZZLE-008,Open,server/actions/feed/getPersonalizedFeed.ts,65,Unresolved argument of drizzle-orm#sql.raw
-drizzle-orm,DRIZZLE-008,Open,server/actions/feed/getPersonalizedFeed.ts,83,Unresolved argument of drizzle-orm#sql.raw
-drizzle-orm,DRIZZLE-008,Open,server/actions/feed/getPersonalizedFeed.ts,154,Unresolved argument of drizzle-orm#sql.raw
-drizzle-orm,DRIZZLE-008,Open,server/actions/feed/getRecommendationLog.ts,78,Unresolved argument of drizzle-orm#sql.raw
-drizzle-orm,DRIZZLE-008,Open,server/actions/feed/getRecommendationLog.ts,133,Unresolved argument of drizzle-orm#sql.raw
+drizzle-orm,DRIZZLE-008,Open,server/actions/communities/getRecommendedCommunities.ts,79,A condition decides whether drizzle-orm#sql.raw runs
+drizzle-orm,DRIZZLE-008,Open,server/actions/communities/getRecommendedCommunities.ts,146,A condition decides whether drizzle-orm#sql.raw runs
+drizzle-orm,DRIZZLE-008,Open,server/actions/feed/getCommunityRecommendationLog.ts,82,A condition decides whether drizzle-orm#sql.raw runs
+drizzle-orm,DRIZZLE-008,Open,server/actions/feed/getCommunityRecommendationLog.ts,133,A condition decides whether drizzle-orm#sql.raw runs
+drizzle-orm,DRIZZLE-008,Open,server/actions/feed/getPersonalizedFeed.ts,65,A condition decides whether drizzle-orm#sql.raw runs
+drizzle-orm,DRIZZLE-008,Open,server/actions/feed/getPersonalizedFeed.ts,83,A condition decides whether drizzle-orm#sql.raw runs
+drizzle-orm,DRIZZLE-008,Open,server/actions/feed/getPersonalizedFeed.ts,154,A condition decides whether drizzle-orm#sql.raw runs
+drizzle-orm,DRIZZLE-008,Open,server/actions/feed/getRecommendationLog.ts,78,A condition decides whether drizzle-orm#sql.raw runs
+drizzle-orm,DRIZZLE-008,Open,server/actions/feed/getRecommendationLog.ts,133,A condition decides whether drizzle-orm#sql.raw runs
 drizzle-orm,DRIZZLE-010,Passed,db/index.ts,12,
 drizzle-orm,DRIZZLE-012,Passed,app/(dashboard)/admin/page.tsx,17,
 drizzle-orm,DRIZZLE-012,Passed,app/(dashboard)/admin/page.tsx,17,
@@ -580,10 +580,10 @@ drizzle-orm,DRIZZLE-012,Passed,server/actions/user/updateUserProfile.ts,119,
 drizzle-orm,DRIZZLE-018,Passed,app/api/auth/registerAuth.ts,54,
 drizzle-orm,DRIZZLE-018,Passed,app/api/auth/registerAuth.ts,67,
 drizzle-orm,DRIZZLE-018,Passed,app/api/cron/exchanges/route.ts,45,
-drizzle-orm,DRIZZLE-018,Open,app/api/cron/exchanges/route.ts,234,Unresolved argument of drizzle-orm/node-postgres#drizzle
-drizzle-orm,DRIZZLE-018,Open,app/api/cron/exchanges/route.ts,266,Unresolved argument of drizzle-orm/node-postgres#drizzle
+drizzle-orm,DRIZZLE-018,Open,app/api/cron/exchanges/route.ts,234,A condition decides whether drizzle-orm/node-postgres#drizzle runs
+drizzle-orm,DRIZZLE-018,Open,app/api/cron/exchanges/route.ts,266,A condition decides whether drizzle-orm/node-postgres#drizzle runs
 drizzle-orm,DRIZZLE-018,Passed,app/api/support/guest-ticket/route.ts,43,
-drizzle-orm,DRIZZLE-018,Open,server/actions/admin/adminActions.ts,147,Unresolved argument of drizzle-orm/node-postgres#drizzle
+drizzle-orm,DRIZZLE-018,Open,server/actions/admin/adminActions.ts,147,A condition decides whether drizzle-orm/node-postgres#drizzle runs
 drizzle-orm,DRIZZLE-018,Passed,server/actions/admin/adminActions.ts,169,
 drizzle-orm,DRIZZLE-018,Passed,server/actions/auth/passwordReset.ts,42,
 drizzle-orm,DRIZZLE-018,Passed,server/actions/auth/resendVerificationEmailAction.ts,45,
@@ -596,17 +596,17 @@ drizzle-orm,DRIZZLE-018,Passed,server/actions/communities/actions.ts,101,
 drizzle-orm,DRIZZLE-018,Passed,server/actions/communities/bookRecommendations.ts,93,
 drizzle-orm,DRIZZLE-018,Passed,server/actions/communities/comments.ts,31,
 drizzle-orm,DRIZZLE-018,Passed,server/actions/communities/createPostAction.ts,65,
-drizzle-orm,DRIZZLE-018,Open,server/actions/communities/togglePostLike.ts,33,Unresolved argument of drizzle-orm/node-postgres#drizzle
+drizzle-orm,DRIZZLE-018,Open,server/actions/communities/togglePostLike.ts,33,A condition decides whether drizzle-orm/node-postgres#drizzle runs
 drizzle-orm,DRIZZLE-018,Passed,server/actions/exchanges/createExchange.ts,90,
 drizzle-orm,DRIZZLE-018,Passed,server/actions/exchanges/createExchange.ts,113,
-drizzle-orm,DRIZZLE-018,Open,server/actions/exchanges/updateExchange.ts,203,Unresolved argument of drizzle-orm/node-postgres#drizzle
+drizzle-orm,DRIZZLE-018,Open,server/actions/exchanges/updateExchange.ts,203,A condition decides whether drizzle-orm/node-postgres#drizzle runs
 drizzle-orm,DRIZZLE-018,Passed,server/actions/exchanges/updateExchange.ts,214,
 drizzle-orm,DRIZZLE-018,Passed,server/actions/exchanges/updateExchange.ts,221,
 drizzle-orm,DRIZZLE-018,Passed,server/actions/exchanges/updateExchange.ts,228,
 drizzle-orm,DRIZZLE-018,Passed,server/actions/exchanges/updateExchange.ts,236,
 drizzle-orm,DRIZZLE-018,Passed,server/actions/exchanges/updateExchange.ts,245,
 drizzle-orm,DRIZZLE-018,Passed,server/actions/favorites/index.ts,40,
-drizzle-orm,DRIZZLE-018,Open,server/actions/friends/index.ts,88,Unresolved argument of drizzle-orm/node-postgres#drizzle
+drizzle-orm,DRIZZLE-018,Open,server/actions/friends/index.ts,88,A condition decides whether drizzle-orm/node-postgres#drizzle runs
 drizzle-orm,DRIZZLE-018,Passed,server/actions/friends/index.ts,101,
 drizzle-orm,DRIZZLE-018,Passed,server/actions/friends/index.ts,108,
 drizzle-orm,DRIZZLE-018,Passed,server/actions/friends/index.ts,151,
@@ -617,61 +617,6 @@ drizzle-orm,DRIZZLE-018,Passed,server/actions/support/supportActions.ts,22,
 drizzle-orm,DRIZZLE-018,Passed,server/actions/support/supportActions.ts,155,
 drizzle-orm,DRIZZLE-018,Passed,server/actions/test/simpleRegister.ts,74,
 drizzle-orm,DRIZZLE-018,Passed,server/actions/user/reportUserAction.ts,40,
-drizzle-orm,DRIZZLE-019,Passed,app/api/cron/exchanges/route.ts,31,
-drizzle-orm,DRIZZLE-019,Passed,app/api/cron/exchanges/route.ts,85,
-drizzle-orm,DRIZZLE-019,Passed,app/api/cron/exchanges/route.ts,93,
-drizzle-orm,DRIZZLE-019,Passed,app/api/cron/exchanges/route.ts,120,
-drizzle-orm,DRIZZLE-019,Passed,app/api/cron/exchanges/route.ts,154,
-drizzle-orm,DRIZZLE-019,Passed,server/actions/admin/adminActions.ts,65,
-drizzle-orm,DRIZZLE-019,Passed,server/actions/admin/adminActions.ts,101,
-drizzle-orm,DRIZZLE-019,Passed,server/actions/admin/adminActions.ts,110,
-drizzle-orm,DRIZZLE-019,Passed,server/actions/admin/adminActions.ts,130,
-drizzle-orm,DRIZZLE-019,Passed,server/actions/admin/adminActions.ts,135,
-drizzle-orm,DRIZZLE-019,Passed,server/actions/auth/passwordReset.ts,109,
-drizzle-orm,DRIZZLE-019,Passed,server/actions/auth/passwordReset.ts,115,
-drizzle-orm,DRIZZLE-019,Passed,server/actions/auth/resendVerificationEmailAction.ts,36,
-drizzle-orm,DRIZZLE-019,Passed,server/actions/auth/verifyEmailAction.ts,29,
-drizzle-orm,DRIZZLE-019,Passed,server/actions/auth/verifyEmailAction.ts,35,
-drizzle-orm,DRIZZLE-019,Passed,server/actions/books/deleteBook.ts,57,
-drizzle-orm,DRIZZLE-019,Passed,server/actions/books/deleteBook.ts,58,
-drizzle-orm,DRIZZLE-019,Passed,server/actions/books/deleteBook.ts,59,
-drizzle-orm,DRIZZLE-019,Passed,server/actions/books/updateBook.ts,89,
-drizzle-orm,DRIZZLE-019,Passed,server/actions/chat/editMessage.ts,30,
-drizzle-orm,DRIZZLE-019,Passed,server/actions/chat/getMessages.ts,53,
-drizzle-orm,DRIZZLE-019,Passed,server/actions/chat/hideChat.ts,35,
-drizzle-orm,DRIZZLE-019,Passed,server/actions/chat/markAsRead.ts,22,
-drizzle-orm,DRIZZLE-019,Passed,server/actions/communities/actions.ts,36,
-drizzle-orm,DRIZZLE-019,Passed,server/actions/communities/bookRecommendations.ts,143,
-drizzle-orm,DRIZZLE-019,Passed,server/actions/communities/manageCommunity.ts,115,
-drizzle-orm,DRIZZLE-019,Passed,server/actions/communities/moderation.ts,47,
-drizzle-orm,DRIZZLE-019,Passed,server/actions/communities/moderation.ts,48,
-drizzle-orm,DRIZZLE-019,Passed,server/actions/communities/moderation.ts,49,
-drizzle-orm,DRIZZLE-019,Passed,server/actions/communities/moderation.ts,105,
-drizzle-orm,DRIZZLE-019,Passed,server/actions/communities/moderation.ts,160,
-drizzle-orm,DRIZZLE-019,Passed,server/actions/communities/moderation.ts,175,
-drizzle-orm,DRIZZLE-019,Passed,server/actions/communities/moderation.ts,190,
-drizzle-orm,DRIZZLE-019,Passed,server/actions/communities/togglePostLike.ts,24,
-drizzle-orm,DRIZZLE-019,Passed,server/actions/communities/togglePostLike.ts,26,
-drizzle-orm,DRIZZLE-019,Passed,server/actions/communities/togglePostLike.ts,37,
-drizzle-orm,DRIZZLE-019,Passed,server/actions/exchanges/updateExchange.ts,162,
-drizzle-orm,DRIZZLE-019,Passed,server/actions/exchanges/updateExchange.ts,186,
-drizzle-orm,DRIZZLE-019,Passed,server/actions/exchanges/updateExchange.ts,266,
-drizzle-orm,DRIZZLE-019,Passed,server/actions/exchanges/updateExchange.ts,287,
-drizzle-orm,DRIZZLE-019,Passed,server/actions/favorites/index.ts,60,
-drizzle-orm,DRIZZLE-019,Passed,server/actions/friends/index.ts,83,
-drizzle-orm,DRIZZLE-019,Passed,server/actions/friends/index.ts,139,
-drizzle-orm,DRIZZLE-019,Passed,server/actions/friends/index.ts,147,
-drizzle-orm,DRIZZLE-019,Passed,server/actions/friends/index.ts,181,
-drizzle-orm,DRIZZLE-019,Passed,server/actions/friends/index.ts,189,
-drizzle-orm,DRIZZLE-019,Passed,server/actions/friends/index.ts,212,
-drizzle-orm,DRIZZLE-019,Passed,server/actions/notifications/index.ts,75,
-drizzle-orm,DRIZZLE-019,Passed,server/actions/notifications/index.ts,100,
-drizzle-orm,DRIZZLE-019,Passed,server/actions/notifications/index.ts,125,
-drizzle-orm,DRIZZLE-019,Passed,server/actions/notifications/index.ts,149,
-drizzle-orm,DRIZZLE-019,Passed,server/actions/support/supportActions.ts,165,
-drizzle-orm,DRIZZLE-019,Passed,server/actions/support/supportActions.ts,167,
-drizzle-orm,DRIZZLE-019,Passed,server/actions/support/supportActions.ts,187,
-drizzle-orm,DRIZZLE-019,Passed,server/actions/user/updateUserProfile.ts,119,
 drizzle-orm,DRIZZLE-025,Passed,app/api/cron/exchanges/route.ts,40,
 drizzle-orm,DRIZZLE-025,Passed,app/api/cron/exchanges/route.ts,196,
 drizzle-orm,DRIZZLE-025,Passed,app/api/cron/exchanges/route.ts,202,

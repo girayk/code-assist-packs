@@ -6,8 +6,8 @@ The scan reported no problems. 19 of the 71 checks stayed open.
 |---|---|
 | Project | [nebulajs-com/nebulajs-cloud](https://github.com/nebulajs-com/nebulajs-cloud) |
 | Commit | [`1463d6d`](https://github.com/nebulajs-com/nebulajs-cloud/tree/1463d6d5d2ceead4a2560a94b3be9a2b83ede009) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 234 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 19 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 12 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 7 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | **Total** | **19** | |
 
 <details>
@@ -41,23 +42,23 @@ The following table groups the open checks by the reason that Code Assist record
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
 | 1 | `SEQUELIZE-002` | [src/services/common/DatabaseService.ts:63](https://github.com/nebulajs-com/nebulajs-cloud/blob/1463d6d5d2ceead4a2560a94b3be9a2b83ede009/src/services/common/DatabaseService.ts#L63) | Unresolved argument of sequelize#Sequelize |
-| 2 | `SEQUELIZE-002` | [src/services/common/DatabaseService.ts:87](https://github.com/nebulajs-com/nebulajs-cloud/blob/1463d6d5d2ceead4a2560a94b3be9a2b83ede009/src/services/common/DatabaseService.ts#L87) | Unresolved argument of sequelize#Sequelize |
+| 2 | `SEQUELIZE-002` | [src/services/common/DatabaseService.ts:87](https://github.com/nebulajs-com/nebulajs-cloud/blob/1463d6d5d2ceead4a2560a94b3be9a2b83ede009/src/services/common/DatabaseService.ts#L87) | A condition decides whether sequelize#Sequelize runs |
 | 3 | `SEQUELIZE-002` | [src/services/common/DatabaseService.ts:139](https://github.com/nebulajs-com/nebulajs-cloud/blob/1463d6d5d2ceead4a2560a94b3be9a2b83ede009/src/services/common/DatabaseService.ts#L139) | Unresolved argument of sequelize#Sequelize |
-| 4 | `SEQUELIZE-005` | [src/services/common/DatabaseService.ts:18](https://github.com/nebulajs-com/nebulajs-cloud/blob/1463d6d5d2ceead4a2560a94b3be9a2b83ede009/src/services/common/DatabaseService.ts#L18) | Cannot verify sequelize#Sequelize operatorsAliases |
-| 5 | `SEQUELIZE-005` | [src/services/common/DatabaseService.ts:27](https://github.com/nebulajs-com/nebulajs-cloud/blob/1463d6d5d2ceead4a2560a94b3be9a2b83ede009/src/services/common/DatabaseService.ts#L27) | Cannot verify sequelize#Sequelize operatorsAliases |
-| 6 | `SEQUELIZE-005` | [src/services/common/DatabaseService.ts:81](https://github.com/nebulajs-com/nebulajs-cloud/blob/1463d6d5d2ceead4a2560a94b3be9a2b83ede009/src/services/common/DatabaseService.ts#L81) | Cannot verify sequelize#Sequelize operatorsAliases |
+| 4 | `SEQUELIZE-005` | [src/services/common/DatabaseService.ts:18](https://github.com/nebulajs-com/nebulajs-cloud/blob/1463d6d5d2ceead4a2560a94b3be9a2b83ede009/src/services/common/DatabaseService.ts#L18) | A condition decides whether sequelize#Sequelize runs |
+| 5 | `SEQUELIZE-005` | [src/services/common/DatabaseService.ts:27](https://github.com/nebulajs-com/nebulajs-cloud/blob/1463d6d5d2ceead4a2560a94b3be9a2b83ede009/src/services/common/DatabaseService.ts#L27) | A condition decides whether sequelize#Sequelize runs |
+| 6 | `SEQUELIZE-005` | [src/services/common/DatabaseService.ts:81](https://github.com/nebulajs-com/nebulajs-cloud/blob/1463d6d5d2ceead4a2560a94b3be9a2b83ede009/src/services/common/DatabaseService.ts#L81) | A condition decides whether sequelize#Sequelize runs |
 | 7 | `SEQUELIZE-007` | [src/services/common/DatabaseService.ts:63](https://github.com/nebulajs-com/nebulajs-cloud/blob/1463d6d5d2ceead4a2560a94b3be9a2b83ede009/src/services/common/DatabaseService.ts#L63) | Cannot verify sequelize#Sequelize bind |
-| 8 | `SEQUELIZE-007` | [src/services/common/DatabaseService.ts:87](https://github.com/nebulajs-com/nebulajs-cloud/blob/1463d6d5d2ceead4a2560a94b3be9a2b83ede009/src/services/common/DatabaseService.ts#L87) | Cannot verify sequelize#Sequelize bind |
+| 8 | `SEQUELIZE-007` | [src/services/common/DatabaseService.ts:87](https://github.com/nebulajs-com/nebulajs-cloud/blob/1463d6d5d2ceead4a2560a94b3be9a2b83ede009/src/services/common/DatabaseService.ts#L87) | A condition decides whether sequelize#Sequelize runs |
 | 9 | `SEQUELIZE-007` | [src/services/common/DatabaseService.ts:139](https://github.com/nebulajs-com/nebulajs-cloud/blob/1463d6d5d2ceead4a2560a94b3be9a2b83ede009/src/services/common/DatabaseService.ts#L139) | Cannot verify sequelize#Sequelize bind |
 | 10 | `SEQUELIZE-008` | [src/services/common/DatabaseService.ts:63](https://github.com/nebulajs-com/nebulajs-cloud/blob/1463d6d5d2ceead4a2560a94b3be9a2b83ede009/src/services/common/DatabaseService.ts#L63) | Cannot verify sequelize#Sequelize replacements |
-| 11 | `SEQUELIZE-008` | [src/services/common/DatabaseService.ts:87](https://github.com/nebulajs-com/nebulajs-cloud/blob/1463d6d5d2ceead4a2560a94b3be9a2b83ede009/src/services/common/DatabaseService.ts#L87) | Cannot verify sequelize#Sequelize replacements |
+| 11 | `SEQUELIZE-008` | [src/services/common/DatabaseService.ts:87](https://github.com/nebulajs-com/nebulajs-cloud/blob/1463d6d5d2ceead4a2560a94b3be9a2b83ede009/src/services/common/DatabaseService.ts#L87) | A condition decides whether sequelize#Sequelize runs |
 | 12 | `SEQUELIZE-008` | [src/services/common/DatabaseService.ts:139](https://github.com/nebulajs-com/nebulajs-cloud/blob/1463d6d5d2ceead4a2560a94b3be9a2b83ede009/src/services/common/DatabaseService.ts#L139) | Cannot verify sequelize#Sequelize replacements |
-| 13 | `SEQUELIZE-009` | [src/services/common/DatabaseService.ts:18](https://github.com/nebulajs-com/nebulajs-cloud/blob/1463d6d5d2ceead4a2560a94b3be9a2b83ede009/src/services/common/DatabaseService.ts#L18) | Cannot verify sequelize#Sequelize dialect |
-| 14 | `SEQUELIZE-009` | [src/services/common/DatabaseService.ts:27](https://github.com/nebulajs-com/nebulajs-cloud/blob/1463d6d5d2ceead4a2560a94b3be9a2b83ede009/src/services/common/DatabaseService.ts#L27) | Cannot verify sequelize#Sequelize dialect |
-| 15 | `SEQUELIZE-009` | [src/services/common/DatabaseService.ts:81](https://github.com/nebulajs-com/nebulajs-cloud/blob/1463d6d5d2ceead4a2560a94b3be9a2b83ede009/src/services/common/DatabaseService.ts#L81) | Cannot verify sequelize#Sequelize dialect |
-| 16 | `SEQUELIZE-010` | [src/services/common/DatabaseService.ts:18](https://github.com/nebulajs-com/nebulajs-cloud/blob/1463d6d5d2ceead4a2560a94b3be9a2b83ede009/src/services/common/DatabaseService.ts#L18) | Cannot verify sequelize#Sequelize timezone |
-| 17 | `SEQUELIZE-010` | [src/services/common/DatabaseService.ts:27](https://github.com/nebulajs-com/nebulajs-cloud/blob/1463d6d5d2ceead4a2560a94b3be9a2b83ede009/src/services/common/DatabaseService.ts#L27) | Cannot verify sequelize#Sequelize timezone |
-| 18 | `SEQUELIZE-010` | [src/services/common/DatabaseService.ts:81](https://github.com/nebulajs-com/nebulajs-cloud/blob/1463d6d5d2ceead4a2560a94b3be9a2b83ede009/src/services/common/DatabaseService.ts#L81) | Cannot verify sequelize#Sequelize timezone |
+| 13 | `SEQUELIZE-009` | [src/services/common/DatabaseService.ts:18](https://github.com/nebulajs-com/nebulajs-cloud/blob/1463d6d5d2ceead4a2560a94b3be9a2b83ede009/src/services/common/DatabaseService.ts#L18) | A condition decides whether sequelize#Sequelize runs |
+| 14 | `SEQUELIZE-009` | [src/services/common/DatabaseService.ts:27](https://github.com/nebulajs-com/nebulajs-cloud/blob/1463d6d5d2ceead4a2560a94b3be9a2b83ede009/src/services/common/DatabaseService.ts#L27) | A condition decides whether sequelize#Sequelize runs |
+| 15 | `SEQUELIZE-009` | [src/services/common/DatabaseService.ts:81](https://github.com/nebulajs-com/nebulajs-cloud/blob/1463d6d5d2ceead4a2560a94b3be9a2b83ede009/src/services/common/DatabaseService.ts#L81) | A condition decides whether sequelize#Sequelize runs |
+| 16 | `SEQUELIZE-010` | [src/services/common/DatabaseService.ts:18](https://github.com/nebulajs-com/nebulajs-cloud/blob/1463d6d5d2ceead4a2560a94b3be9a2b83ede009/src/services/common/DatabaseService.ts#L18) | A condition decides whether sequelize#Sequelize runs |
+| 17 | `SEQUELIZE-010` | [src/services/common/DatabaseService.ts:27](https://github.com/nebulajs-com/nebulajs-cloud/blob/1463d6d5d2ceead4a2560a94b3be9a2b83ede009/src/services/common/DatabaseService.ts#L27) | A condition decides whether sequelize#Sequelize runs |
+| 18 | `SEQUELIZE-010` | [src/services/common/DatabaseService.ts:81](https://github.com/nebulajs-com/nebulajs-cloud/blob/1463d6d5d2ceead4a2560a94b3be9a2b83ede009/src/services/common/DatabaseService.ts#L81) | A condition decides whether sequelize#Sequelize runs |
 | 19 | `SOCKETIO-004` | [bin/www.js:25](https://github.com/nebulajs-com/nebulajs-cloud/blob/1463d6d5d2ceead4a2560a94b3be9a2b83ede009/bin/www.js#L25) | Unresolved argument of socket.io#Server |
 
 </details>
@@ -134,7 +135,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/nebulajs-com/nebulajs-cloud.git

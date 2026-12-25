@@ -1,13 +1,13 @@
 # Malicounda/app
 
-The scan reported 3 warnings. Nobody has reviewed the warnings yet.
+The scan reported 1 warning. The review confirmed it.
 
 | | |
 |---|---|
 | Project | [Malicounda/app](https://github.com/Malicounda/app) |
 | Commit | [`6dd4a72`](https://github.com/Malicounda/app/tree/6dd4a72f46bba8214b240bb41eeec5cd9aee2a53) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 745 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -16,9 +16,9 @@ Code Assist made 8,618 checks. A check is one rule applied to one place in the c
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 3 | Code Assist found that the code breaks the rule |
+| Failed | 1 | Code Assist found that the code breaks the rule |
 | Passed | 3,201 | The code follows the rule |
-| Open | 327 | The source does not show enough to decide, so nothing is reported |
+| Open | 329 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 5,087 | The rule does not concern this place or the installed version |
 | **Total** | **8,618** | |
 
@@ -28,29 +28,14 @@ Every check is listed in [Malicounda__app.csv.gz](Malicounda__app.csv.gz). Some 
 
 ## Findings
 
-### 1. Warning: `DRIZZLE-008`, 2 places
-
-| | |
-|---|---|
-| Rule | `DRIZZLE-008` ([source](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L508-L513)) |
-| Severity | Warning |
-| Library | `drizzle-orm` 0.45.4 |
-| Review | Not reviewed |
-
-**Problem.** sql.raw() embeds the string verbatim, so interpolated values bypass parameter binding.
-
-**Fix.** Use sql`...` with bound parameters or sql.placeholder() instead of interpolating values into sql.raw().
-
-**Locations.** Withheld, because this kind of warning can point to a security weakness. It does not prove one.
-
-### 2. Warning: `PG-016`, 1 place
+### 1. Warning: `PG-016`, 1 place
 
 | | |
 |---|---|
 | Rule | `PG-016` ([source](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L799-L836)) |
 | Severity | Warning |
 | Library | `pg` 8.20.0 |
-| Review | Not reviewed |
+| Review | Confirmed by reading the code |
 
 **Problem.** client.end() returns a promise when no callback is passed; a bare statement leaves the shutdown unobserved.
 
@@ -69,10 +54,11 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 327 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| **Total** | **327** | |
+| A value cannot be read with certainty | 294 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 35 | It is added in a way that the source does not show completely. |
+| **Total** | **329** | |
 
-To see all 327 open checks, filter [Malicounda__app.csv.gz](Malicounda__app.csv.gz) by the outcome `Open`.
+To see all 329 open checks, filter [Malicounda__app.csv.gz](Malicounda__app.csv.gz) by the outcome `Open`.
 
 ## Results by library
 
@@ -83,7 +69,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `@tanstack/react-query` | 5.100.10 | 0 | 2,683 | 230 | 0 |
 | `react` | 18.3.1 | 0 | 0 | 0 | 2,459 |
 | `express` | 4.22.3 | 0 | 0 | 0 | 2,195 |
-| `drizzle-orm` | 0.45.4 | 2 | 198 | 13 | 0 |
+| `drizzle-orm` | 0.45.4 | 0 | 198 | 15 | 0 |
 | `zod` | 3.25.76 | 0 | 0 | 0 | 206 |
 | `jsonwebtoken` | 9.0.3 | 0 | 94 | 51 | 15 |
 | `multer` | 2.5.0 | 0 | 105 | 15 | 0 |
@@ -106,7 +92,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `passport` | 0.7.0 | 0 | 0 | 0 | 0 |
 | `socket.io` | 4.8.3 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 3.4.19 | 0 | 0 | 0 | 0 |
-| **Total** | | **3** | **3,201** | **327** | **5,087** |
+| **Total** | | **1** | **3,201** | **329** | **5,087** |
 
 <details>
 <summary>Results by rule (136 rules)</summary>
@@ -122,7 +108,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`DATEFNS-009`](https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/src/parseISO/index.ts#L52-L59) | 0 | 0 | 0 | 3 |
 | [`DATEFNS-015`](https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/src/formatDistance/index.ts#L100-L112) | 0 | 0 | 0 | 3 |
 | [`DRIZZLE-001`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/table.ts#L96-L106) | 0 | 134 | 0 | 0 |
-| [`DRIZZLE-008`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L508-L513) | 2 | 2 | 12 | 0 |
+| [`DRIZZLE-008`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L508-L513) | 0 | 2 | 14 | 0 |
 | [`DRIZZLE-012`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/query-promise.ts#L27-L34) | 0 | 60 | 0 | 0 |
 | [`DRIZZLE-015`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/db.ts#L636-L641) | 0 | 1 | 0 | 0 |
 | [`DRIZZLE-018`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/insert.ts#L84-L90) | 0 | 1 | 1 | 0 |
@@ -269,7 +255,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Malicounda/app.git

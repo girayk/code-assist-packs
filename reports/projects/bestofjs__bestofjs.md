@@ -1,26 +1,26 @@
 # bestofjs/bestofjs
 
-The scan reported no problems. 90 of the 2,644 checks stayed open.
+The scan reported no problems. 90 of the 2,639 checks stayed open.
 
 | | |
 |---|---|
 | Project | [bestofjs/bestofjs](https://github.com/bestofjs/bestofjs), "Best of JS monorepo" |
 | Commit | [`3538eac`](https://github.com/bestofjs/bestofjs/tree/3538eacbe02ae3ceaa773daca1fa63ce57da0e18) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 780 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 2,644 checks. A check is one rule applied to one place in the code.
+Code Assist made 2,639 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
-| Passed | 985 | The code follows the rule |
+| Passed | 980 | The code follows the rule |
 | Open | 90 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 1,569 | The rule does not concern this place or the installed version |
-| **Total** | **2,644** | |
+| **Total** | **2,639** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
@@ -34,8 +34,9 @@ The following table groups the open checks by the reason that Code Assist record
 |---|---:|---|
 | An export or result cannot be read | 29 | Another function builds it. |
 | The call cannot be followed | 26 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
-| A value cannot be read with certainty | 25 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 24 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | The rendered output cannot be read | 10 | It comes from other components or from a condition. |
+| A module or registration cannot be read | 1 | It is added in a way that the source does not show completely. |
 | **Total** | **90** | |
 
 <details>
@@ -121,7 +122,7 @@ The following table groups the open checks by the reason that Code Assist record
 | 76 | `NEXT-LINK-001` | [apps/web/src/components/tags/project-tag.tsx:28](https://github.com/bestofjs/bestofjs/blob/3538eacbe02ae3ceaa773daca1fa63ce57da0e18/apps/web/src/components/tags/project-tag.tsx#L28) | Cannot verify next/link#default href, as |
 | 77 | `NEXT-RENDER-001` | [apps/web/src/app/projects/\[slug\]/page.tsx:96](https://github.com/bestofjs/bestofjs/blob/3538eacbe02ae3ceaa773daca1fa63ce57da0e18/apps/web/src/app/projects/%5Bslug%5D/page.tsx#L96) | Unresolved return for generateStaticParams |
 | 78 | `NEXT-RENDER-001` | [apps/web/src/app/rankings/monthly/\[year\]/\[month\]/page.tsx:100](https://github.com/bestofjs/bestofjs/blob/3538eacbe02ae3ceaa773daca1fa63ce57da0e18/apps/web/src/app/rankings/monthly/%5Byear%5D/%5Bmonth%5D/page.tsx#L100) | Unresolved return for generateStaticParams |
-| 79 | `NEXT-REVALIDATE-001` | [apps/web/src/app/api/revalidate/route.ts:12](https://github.com/bestofjs/bestofjs/blob/3538eacbe02ae3ceaa773daca1fa63ce57da0e18/apps/web/src/app/api/revalidate/route.ts#L12) | Unresolved argument of next/cache#revalidateTag |
+| 79 | `NEXT-REVALIDATE-001` | [apps/web/src/app/api/revalidate/route.ts:12](https://github.com/bestofjs/bestofjs/blob/3538eacbe02ae3ceaa773daca1fa63ce57da0e18/apps/web/src/app/api/revalidate/route.ts#L12) | A condition decides whether next/cache#revalidateTag runs |
 | 80 | `NEXT-RSC-001` | [apps/admin/src/app/(dashboard)/tags/\[slug\]/page.tsx:1](https://github.com/bestofjs/bestofjs/blob/3538eacbe02ae3ceaa773daca1fa63ce57da0e18/apps/admin/src/app/%28dashboard%29/tags/%5Bslug%5D/page.tsx#L1) | Unresolved nested view calls |
 | 81 | `NEXT-RSC-001` | [apps/admin/src/app/(dashboard)/tags/page.tsx:1](https://github.com/bestofjs/bestofjs/blob/3538eacbe02ae3ceaa773daca1fa63ce57da0e18/apps/admin/src/app/%28dashboard%29/tags/page.tsx#L1) | Unresolved nested view calls |
 | 82 | `NEXT-RSC-001` | [apps/admin/src/app/(dashboard)/tags/tree/page.tsx:1](https://github.com/bestofjs/bestofjs/blob/3538eacbe02ae3ceaa773daca1fa63ce57da0e18/apps/admin/src/app/%28dashboard%29/tags/tree/page.tsx#L1) | Unresolved nested view calls |
@@ -146,7 +147,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `react` | 17.0.2, 19.2.8 | 0 | 235 | 1 | 22 |
 | `zod` | 4.6.7 | 0 | 227 | 0 | 0 |
 | `@testing-library/user-event` | 13.5.0 | 0 | 0 | 0 | 99 |
-| `drizzle-orm` | 0.45.2 | 0 | 67 | 3 | 0 |
+| `drizzle-orm` | 0.45.2 | 0 | 62 | 3 | 0 |
 | `react-hook-form` | 7.66.0 | 0 | 36 | 0 | 0 |
 | `@tanstack/react-table` | 8.21.3, 9.2.8 | 0 | 7 | 5 | 6 |
 | `@testing-library/react` | 12.1.5 | 0 | 0 | 0 | 8 |
@@ -156,10 +157,10 @@ The following table lists the libraries in this project that have a rule pack.
 | `date-fns` | 4.1.0 | 0 | 2 | 0 | 0 |
 | `react-dom` | 17.0.2, 19.2.8 | 0 | 1 | 0 | 1 |
 | `tailwindcss` | 3.4.15, 4.1.18 | 0 | 0 | 0 | 0 |
-| **Total** | | **0** | **985** | **90** | **1,569** |
+| **Total** | | **0** | **980** | **90** | **1,569** |
 
 <details>
-<summary>Results by rule (98 rules)</summary>
+<summary>Results by rule (97 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
@@ -170,7 +171,6 @@ The following table lists the libraries in this project that have a rule pack.
 | [`DRIZZLE-007`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/db.ts#L636-L641) | 0 | 3 | 0 | 0 |
 | [`DRIZZLE-012`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/query-promise.ts#L27-L34) | 0 | 27 | 0 | 0 |
 | [`DRIZZLE-018`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/insert.ts#L84-L90) | 0 | 3 | 1 | 0 |
-| [`DRIZZLE-019`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/dialect.ts#L140-L149) | 0 | 5 | 0 | 0 |
 | [`DRIZZLE-025`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/query.ts#L65-L67) | 0 | 4 | 0 | 0 |
 | [`NEXT-ACTION-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/01-directives/use-server.mdx#L48) | 0 | 11 | 0 | 648 |
 | [`NEXT-APP-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/01-getting-started/15-route-handlers.mdx#L140-L171) | 0 | 47 | 0 | 0 |
@@ -279,7 +279,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/bestofjs/bestofjs.git

@@ -6,8 +6,8 @@ The scan reported no problems. 34 of the 2,425 checks stayed open.
 |---|---|
 | Project | [ThreadLearn/ThreadLearn_WEB_BE](https://github.com/ThreadLearn/ThreadLearn_WEB_BE), "Scalable modular backend architecture for ThreadLearn using NestJS, MongoDB, Mongoose, and Redis." |
 | Commit | [`e7e08f5`](https://github.com/ThreadLearn/ThreadLearn_WEB_BE/tree/e7e08f558cc6d8b8a68153a35cf379b21fa9b0ff) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 617 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 34 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 26 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 8 | It is added in a way that the source does not show completely. |
 | **Total** | **34** | |
 
 <details>
@@ -54,7 +55,7 @@ The following table groups the open checks by the reason that Code Assist record
 | 12 | `JWT-003` | [src/common/guards/jwt-auth.guard.ts:21](https://github.com/ThreadLearn/ThreadLearn_WEB_BE/blob/e7e08f558cc6d8b8a68153a35cf379b21fa9b0ff/src/common/guards/jwt-auth.guard.ts#L21) | Unresolved argument of jsonwebtoken#default.verify |
 | 13 | `JWT-003` | [src/common/guards/optional-jwt-auth.guard.ts:19](https://github.com/ThreadLearn/ThreadLearn_WEB_BE/blob/e7e08f558cc6d8b8a68153a35cf379b21fa9b0ff/src/common/guards/optional-jwt-auth.guard.ts#L19) | Unresolved argument of jsonwebtoken#default.verify |
 | 14 | `JWT-003` | [src/middlewares/rate-limit.middleware.ts:62](https://github.com/ThreadLearn/ThreadLearn_WEB_BE/blob/e7e08f558cc6d8b8a68153a35cf379b21fa9b0ff/src/middlewares/rate-limit.middleware.ts#L62) | Unresolved argument of jsonwebtoken#default.verify |
-| 15 | `JWT-003` | [src/modules/auth/services/auth.service.ts:247](https://github.com/ThreadLearn/ThreadLearn_WEB_BE/blob/e7e08f558cc6d8b8a68153a35cf379b21fa9b0ff/src/modules/auth/services/auth.service.ts#L247) | Unresolved argument of jsonwebtoken#default.verify |
+| 15 | `JWT-003` | [src/modules/auth/services/auth.service.ts:247](https://github.com/ThreadLearn/ThreadLearn_WEB_BE/blob/e7e08f558cc6d8b8a68153a35cf379b21fa9b0ff/src/modules/auth/services/auth.service.ts#L247) | A condition decides whether jsonwebtoken#default.verify runs |
 | 16 | `JWT-003` | [src/modules/auth/services/auth.service.ts:267](https://github.com/ThreadLearn/ThreadLearn_WEB_BE/blob/e7e08f558cc6d8b8a68153a35cf379b21fa9b0ff/src/modules/auth/services/auth.service.ts#L267) | Unresolved argument of jsonwebtoken#default.verify |
 | 17 | `JWT-003` | [src/socket/index.ts:43](https://github.com/ThreadLearn/ThreadLearn_WEB_BE/blob/e7e08f558cc6d8b8a68153a35cf379b21fa9b0ff/src/socket/index.ts#L43) | Unresolved argument of jsonwebtoken#default.verify |
 | 18 | `JWT-003` | [src/utils/index.ts:38](https://github.com/ThreadLearn/ThreadLearn_WEB_BE/blob/e7e08f558cc6d8b8a68153a35cf379b21fa9b0ff/src/utils/index.ts#L38) | Unresolved argument of jsonwebtoken#default.verify |
@@ -62,17 +63,17 @@ The following table groups the open checks by the reason that Code Assist record
 | 20 | `JWT-004` | [src/common/guards/jwt-auth.guard.ts:21](https://github.com/ThreadLearn/ThreadLearn_WEB_BE/blob/e7e08f558cc6d8b8a68153a35cf379b21fa9b0ff/src/common/guards/jwt-auth.guard.ts#L21) | Unresolved argument of jsonwebtoken#default.verify |
 | 21 | `JWT-004` | [src/common/guards/optional-jwt-auth.guard.ts:19](https://github.com/ThreadLearn/ThreadLearn_WEB_BE/blob/e7e08f558cc6d8b8a68153a35cf379b21fa9b0ff/src/common/guards/optional-jwt-auth.guard.ts#L19) | Unresolved argument of jsonwebtoken#default.verify |
 | 22 | `JWT-004` | [src/middlewares/rate-limit.middleware.ts:62](https://github.com/ThreadLearn/ThreadLearn_WEB_BE/blob/e7e08f558cc6d8b8a68153a35cf379b21fa9b0ff/src/middlewares/rate-limit.middleware.ts#L62) | Unresolved argument of jsonwebtoken#default.verify |
-| 23 | `JWT-004` | [src/modules/auth/services/auth.service.ts:247](https://github.com/ThreadLearn/ThreadLearn_WEB_BE/blob/e7e08f558cc6d8b8a68153a35cf379b21fa9b0ff/src/modules/auth/services/auth.service.ts#L247) | Unresolved argument of jsonwebtoken#default.verify |
+| 23 | `JWT-004` | [src/modules/auth/services/auth.service.ts:247](https://github.com/ThreadLearn/ThreadLearn_WEB_BE/blob/e7e08f558cc6d8b8a68153a35cf379b21fa9b0ff/src/modules/auth/services/auth.service.ts#L247) | A condition decides whether jsonwebtoken#default.verify runs |
 | 24 | `JWT-004` | [src/modules/auth/services/auth.service.ts:267](https://github.com/ThreadLearn/ThreadLearn_WEB_BE/blob/e7e08f558cc6d8b8a68153a35cf379b21fa9b0ff/src/modules/auth/services/auth.service.ts#L267) | Unresolved argument of jsonwebtoken#default.verify |
 | 25 | `JWT-004` | [src/socket/index.ts:43](https://github.com/ThreadLearn/ThreadLearn_WEB_BE/blob/e7e08f558cc6d8b8a68153a35cf379b21fa9b0ff/src/socket/index.ts#L43) | Unresolved argument of jsonwebtoken#default.verify |
 | 26 | `JWT-004` | [src/utils/index.ts:38](https://github.com/ThreadLearn/ThreadLearn_WEB_BE/blob/e7e08f558cc6d8b8a68153a35cf379b21fa9b0ff/src/utils/index.ts#L38) | Unresolved argument of jsonwebtoken#default.verify |
 | 27 | `JWT-004` | [src/utils/index.ts:45](https://github.com/ThreadLearn/ThreadLearn_WEB_BE/blob/e7e08f558cc6d8b8a68153a35cf379b21fa9b0ff/src/utils/index.ts#L45) | Unresolved argument of jsonwebtoken#default.verify |
-| 28 | `JWT-009` | [src/modules/auth/services/auth.service.ts:247](https://github.com/ThreadLearn/ThreadLearn_WEB_BE/blob/e7e08f558cc6d8b8a68153a35cf379b21fa9b0ff/src/modules/auth/services/auth.service.ts#L247) | Cannot verify jsonwebtoken#default.verify algorithms |
-| 29 | `JWT-010` | [src/modules/auth/services/auth.service.ts:247](https://github.com/ThreadLearn/ThreadLearn_WEB_BE/blob/e7e08f558cc6d8b8a68153a35cf379b21fa9b0ff/src/modules/auth/services/auth.service.ts#L247) | Cannot verify jsonwebtoken#default.verify nonce |
-| 30 | `JWT-013` | [src/modules/auth/services/auth.service.ts:247](https://github.com/ThreadLearn/ThreadLearn_WEB_BE/blob/e7e08f558cc6d8b8a68153a35cf379b21fa9b0ff/src/modules/auth/services/auth.service.ts#L247) | Cannot verify jsonwebtoken#default.verify clockTimestamp |
-| 31 | `JWT-014` | [src/modules/auth/services/auth.service.ts:247](https://github.com/ThreadLearn/ThreadLearn_WEB_BE/blob/e7e08f558cc6d8b8a68153a35cf379b21fa9b0ff/src/modules/auth/services/auth.service.ts#L247) | Cannot verify jsonwebtoken#default.verify allowInvalidAsymmetricKeyTypes |
-| 32 | `JWT-016` | [src/modules/auth/services/auth.service.ts:247](https://github.com/ThreadLearn/ThreadLearn_WEB_BE/blob/e7e08f558cc6d8b8a68153a35cf379b21fa9b0ff/src/modules/auth/services/auth.service.ts#L247) | Cannot verify jsonwebtoken#default.verify algorithms |
-| 33 | `JWT-017` | [src/modules/auth/services/auth.service.ts:247](https://github.com/ThreadLearn/ThreadLearn_WEB_BE/blob/e7e08f558cc6d8b8a68153a35cf379b21fa9b0ff/src/modules/auth/services/auth.service.ts#L247) | Cannot verify jsonwebtoken#default.verify ignoreExpiration, ignoreNotBefore |
+| 28 | `JWT-009` | [src/modules/auth/services/auth.service.ts:247](https://github.com/ThreadLearn/ThreadLearn_WEB_BE/blob/e7e08f558cc6d8b8a68153a35cf379b21fa9b0ff/src/modules/auth/services/auth.service.ts#L247) | A condition decides whether jsonwebtoken#default.verify runs |
+| 29 | `JWT-010` | [src/modules/auth/services/auth.service.ts:247](https://github.com/ThreadLearn/ThreadLearn_WEB_BE/blob/e7e08f558cc6d8b8a68153a35cf379b21fa9b0ff/src/modules/auth/services/auth.service.ts#L247) | A condition decides whether jsonwebtoken#default.verify runs |
+| 30 | `JWT-013` | [src/modules/auth/services/auth.service.ts:247](https://github.com/ThreadLearn/ThreadLearn_WEB_BE/blob/e7e08f558cc6d8b8a68153a35cf379b21fa9b0ff/src/modules/auth/services/auth.service.ts#L247) | A condition decides whether jsonwebtoken#default.verify runs |
+| 31 | `JWT-014` | [src/modules/auth/services/auth.service.ts:247](https://github.com/ThreadLearn/ThreadLearn_WEB_BE/blob/e7e08f558cc6d8b8a68153a35cf379b21fa9b0ff/src/modules/auth/services/auth.service.ts#L247) | A condition decides whether jsonwebtoken#default.verify runs |
+| 32 | `JWT-016` | [src/modules/auth/services/auth.service.ts:247](https://github.com/ThreadLearn/ThreadLearn_WEB_BE/blob/e7e08f558cc6d8b8a68153a35cf379b21fa9b0ff/src/modules/auth/services/auth.service.ts#L247) | A condition decides whether jsonwebtoken#default.verify runs |
+| 33 | `JWT-017` | [src/modules/auth/services/auth.service.ts:247](https://github.com/ThreadLearn/ThreadLearn_WEB_BE/blob/e7e08f558cc6d8b8a68153a35cf379b21fa9b0ff/src/modules/auth/services/auth.service.ts#L247) | A condition decides whether jsonwebtoken#default.verify runs |
 | 34 | `SOCKETIO-009` | [src/socket/index.ts:37](https://github.com/ThreadLearn/ThreadLearn_WEB_BE/blob/e7e08f558cc6d8b8a68153a35cf379b21fa9b0ff/src/socket/index.ts#L37) | Unresolved argument of socket.io#Server |
 
 </details>
@@ -226,7 +227,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/ThreadLearn/ThreadLearn_WEB_BE.git

@@ -1,13 +1,13 @@
 # luomus/lajistore
 
-The scan reported 16 warnings. Nobody has reviewed the warnings yet.
+The scan reported 16 warnings. The review confirmed all of them.
 
 | | |
 |---|---|
 | Project | [luomus/lajistore](https://github.com/luomus/lajistore) |
 | Commit | [`b27f49b`](https://github.com/luomus/lajistore/tree/b27f49be9a6d956e292fa577b25054c76876bddc) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 336 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -35,7 +35,7 @@ Every check is listed in [luomus__lajistore.csv](luomus__lajistore.csv). Some ro
 | Rule | `RXJS-011` ([source](https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/docs_app/content/guide/importing.md#L11-L30)) |
 | Severity | Warning |
 | Library | `rxjs` 7.8.2 |
-| Review | Not reviewed |
+| Review | Confirmed by a script |
 
 **Problem.** Since RxJS 7.2 the documented import site for pipeable operators is 'rxjs'; importing from 'rxjs/operators' is deprecated for almost all operators (only a few old operators such as merge/concat/zip/race/combineLatest/onErrorResumeNext/partition remain there) and the path is announced for removal in a future major. The module is still exported in 7.8.2, so the rule is advisory.
 
@@ -69,8 +69,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 39 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| A module or registration cannot be read | 19 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 31 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 27 | It is added in a way that the source does not show completely. |
 | The call cannot be followed | 10 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
 | An export or result cannot be read | 10 | Another function builds it. |
 | **Total** | **78** | |
@@ -145,14 +145,14 @@ The following table groups the open checks by the reason that Code Assist record
 | 63 | `NEST-MS-001` | [apps/store-worker/src/app/controllers/warehouse.controller.ts:20](https://github.com/luomus/lajistore/blob/b27f49be9a6d956e292fa577b25054c76876bddc/apps/store-worker/src/app/controllers/warehouse.controller.ts#L20) | Unresolved participant handler ownership |
 | 64 | `NEST-TEST-001` | [apps/store-api/src/app/document/document.controller.spec.ts:12](https://github.com/luomus/lajistore/blob/b27f49be9a6d956e292fa577b25054c76876bddc/apps/store-api/src/app/document/document.controller.spec.ts#L12) | Unresolved lookup lifetime |
 | 65 | `NEST-TEST-001` | [apps/store-api/src/app/document/document.controller.spec.ts:12](https://github.com/luomus/lajistore/blob/b27f49be9a6d956e292fa577b25054c76876bddc/apps/store-api/src/app/document/document.controller.spec.ts#L12) | Unresolved lookup lifetime |
-| 66 | `RXJS-007` | [apps/store-worker/src/app/services/data-warehouse.service.ts:162](https://github.com/luomus/lajistore/blob/b27f49be9a6d956e292fa577b25054c76876bddc/apps/store-worker/src/app/services/data-warehouse.service.ts#L162) | Unresolved argument of rxjs#lastValueFrom |
-| 67 | `RXJS-007` | [apps/store-worker/src/app/services/data-warehouse.service.ts:203](https://github.com/luomus/lajistore/blob/b27f49be9a6d956e292fa577b25054c76876bddc/apps/store-worker/src/app/services/data-warehouse.service.ts#L203) | Unresolved argument of rxjs#lastValueFrom |
-| 68 | `RXJS-007` | [apps/store-worker/src/app/services/data-warehouse.service.ts:210](https://github.com/luomus/lajistore/blob/b27f49be9a6d956e292fa577b25054c76876bddc/apps/store-worker/src/app/services/data-warehouse.service.ts#L210) | Unresolved argument of rxjs#lastValueFrom |
-| 69 | `RXJS-007` | [apps/store-worker/src/app/services/data-warehouse.service.ts:223](https://github.com/luomus/lajistore/blob/b27f49be9a6d956e292fa577b25054c76876bddc/apps/store-worker/src/app/services/data-warehouse.service.ts#L223) | Unresolved argument of rxjs#lastValueFrom |
-| 70 | `RXJS-007` | [apps/store-worker/src/app/services/data-warehouse.service.ts:230](https://github.com/luomus/lajistore/blob/b27f49be9a6d956e292fa577b25054c76876bddc/apps/store-worker/src/app/services/data-warehouse.service.ts#L230) | Unresolved argument of rxjs#lastValueFrom |
-| 71 | `RXJS-007` | [libs/store/generate/src/lib/generate/abstract-generate.service.ts:34](https://github.com/luomus/lajistore/blob/b27f49be9a6d956e292fa577b25054c76876bddc/libs/store/generate/src/lib/generate/abstract-generate.service.ts#L34) | Unresolved argument of rxjs#lastValueFrom |
-| 72 | `RXJS-007` | [libs/store/shared/src/lib/services/json-ld.service.ts:27](https://github.com/luomus/lajistore/blob/b27f49be9a6d956e292fa577b25054c76876bddc/libs/store/shared/src/lib/services/json-ld.service.ts#L27) | Unresolved argument of rxjs#lastValueFrom |
-| 73 | `RXJS-007` | [libs/store/shared/src/lib/services/json-schema.service.ts:126](https://github.com/luomus/lajistore/blob/b27f49be9a6d956e292fa577b25054c76876bddc/libs/store/shared/src/lib/services/json-schema.service.ts#L126) | Unresolved argument of rxjs#lastValueFrom |
+| 66 | `RXJS-007` | [apps/store-worker/src/app/services/data-warehouse.service.ts:162](https://github.com/luomus/lajistore/blob/b27f49be9a6d956e292fa577b25054c76876bddc/apps/store-worker/src/app/services/data-warehouse.service.ts#L162) | A condition decides whether rxjs#lastValueFrom runs |
+| 67 | `RXJS-007` | [apps/store-worker/src/app/services/data-warehouse.service.ts:203](https://github.com/luomus/lajistore/blob/b27f49be9a6d956e292fa577b25054c76876bddc/apps/store-worker/src/app/services/data-warehouse.service.ts#L203) | A condition decides whether rxjs#lastValueFrom runs |
+| 68 | `RXJS-007` | [apps/store-worker/src/app/services/data-warehouse.service.ts:210](https://github.com/luomus/lajistore/blob/b27f49be9a6d956e292fa577b25054c76876bddc/apps/store-worker/src/app/services/data-warehouse.service.ts#L210) | A condition decides whether rxjs#lastValueFrom runs |
+| 69 | `RXJS-007` | [apps/store-worker/src/app/services/data-warehouse.service.ts:223](https://github.com/luomus/lajistore/blob/b27f49be9a6d956e292fa577b25054c76876bddc/apps/store-worker/src/app/services/data-warehouse.service.ts#L223) | A condition decides whether rxjs#lastValueFrom runs |
+| 70 | `RXJS-007` | [apps/store-worker/src/app/services/data-warehouse.service.ts:230](https://github.com/luomus/lajistore/blob/b27f49be9a6d956e292fa577b25054c76876bddc/apps/store-worker/src/app/services/data-warehouse.service.ts#L230) | A condition decides whether rxjs#lastValueFrom runs |
+| 71 | `RXJS-007` | [libs/store/generate/src/lib/generate/abstract-generate.service.ts:34](https://github.com/luomus/lajistore/blob/b27f49be9a6d956e292fa577b25054c76876bddc/libs/store/generate/src/lib/generate/abstract-generate.service.ts#L34) | A condition decides whether rxjs#lastValueFrom runs |
+| 72 | `RXJS-007` | [libs/store/shared/src/lib/services/json-ld.service.ts:27](https://github.com/luomus/lajistore/blob/b27f49be9a6d956e292fa577b25054c76876bddc/libs/store/shared/src/lib/services/json-ld.service.ts#L27) | A condition decides whether rxjs#lastValueFrom runs |
+| 73 | `RXJS-007` | [libs/store/shared/src/lib/services/json-schema.service.ts:126](https://github.com/luomus/lajistore/blob/b27f49be9a6d956e292fa577b25054c76876bddc/libs/store/shared/src/lib/services/json-schema.service.ts#L126) | A condition decides whether rxjs#lastValueFrom runs |
 | 74 | `RXJS-008` | [libs/store/api-core/src/lib/interceptor/timer.interceptor.ts:27](https://github.com/luomus/lajistore/blob/b27f49be9a6d956e292fa577b25054c76876bddc/libs/store/api-core/src/lib/interceptor/timer.interceptor.ts#L27) | Unresolved argument of rxjs#throwError |
 | 75 | `RXJS-008` | [libs/store/api-core/src/lib/services/api-util-service.ts:12](https://github.com/luomus/lajistore/blob/b27f49be9a6d956e292fa577b25054c76876bddc/libs/store/api-core/src/lib/services/api-util-service.ts#L12) | Unresolved argument of rxjs#throwError |
 | 76 | `TYPEORM-011` | [apps/store-worker/src/app/services/laji-api-token.service.ts:35](https://github.com/luomus/lajistore/blob/b27f49be9a6d956e292fa577b25054c76876bddc/apps/store-worker/src/app/services/laji-api-token.service.ts#L35) | Unresolved argument of typeorm#DataSource |
@@ -240,7 +240,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/luomus/lajistore.git

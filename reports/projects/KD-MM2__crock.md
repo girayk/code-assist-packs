@@ -6,21 +6,21 @@ The scan reported no problems.
 |---|---|
 | Project | [KD-MM2/crock](https://github.com/KD-MM2/crock), "A polished Electron + React desktop companion for croc transfers." |
 | Commit | [`f7c6a38`](https://github.com/KD-MM2/crock/tree/f7c6a38ed2080e81ed9edc492874fae20171a3a7) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 101 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 240 checks. A check is one rule applied to one place in the code.
+Code Assist made 239 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
 | Passed | 213 | The code follows the rule |
 | Open | 0 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 27 | The rule does not concern this place or the installed version |
-| **Total** | **240** | |
+| Not applicable | 26 | The rule does not concern this place or the installed version |
+| **Total** | **239** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
@@ -37,19 +37,18 @@ The following table lists the libraries in this project that have a rule pack.
 | `react-i18next` | 16.0.0 | 0 | 0 | 0 | 19 |
 | `zustand` | 5.0.8 | 0 | 8 | 0 | 0 |
 | `@vitejs/plugin-react` | 5.0.4 | 0 | 0 | 0 | 6 |
-| `i18next` | 25.6.0 | 0 | 0 | 0 | 2 |
+| `i18next` | 25.6.0 | 0 | 0 | 0 | 1 |
 | `react-dom` | 19.2.0 | 0 | 1 | 0 | 0 |
 | `tailwindcss` | 4.1.14 | 0 | 0 | 0 | 0 |
 | `vite` | 7.1.9 | 0 | 0 | 0 | 0 |
-| **Total** | | **0** | **213** | **0** | **27** |
+| **Total** | | **0** | **213** | **0** | **26** |
 
 <details>
-<summary>Results by rule (23 rules)</summary>
+<summary>Results by rule (22 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
 | [`I18NEXT-001`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L369-L371) | 0 | 0 | 0 | 1 |
-| [`I18NEXT-008`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L520-L534) | 0 | 0 | 0 | 1 |
 | [`REACT-005`](https://github.com/reactjs/react.dev/blob/3d9862bce9612a3aefb110d6e1f623e907e8bce2/src/content/reference/react/useContext.md#L35-L41) | 0 | 1 | 0 | 0 |
 | [`REACT-007`](https://github.com/reactjs/react.dev/blob/3d9862bce9612a3aefb110d6e1f623e907e8bce2/src/content/reference/react/lazy.md#L33-L39) | 0 | 5 | 0 | 0 |
 | [`REACT-008`](https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react/src/ReactForwardRef.js#L12-L29) | 0 | 16 | 0 | 0 |
@@ -89,7 +88,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/KD-MM2/crock.git

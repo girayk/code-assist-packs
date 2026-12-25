@@ -6,8 +6,8 @@ The scan reported no problems. 107 of the 6,116 checks stayed open.
 |---|---|
 | Project | [cortexapps/engrams](https://github.com/cortexapps/engrams) |
 | Commit | [`342a2ab`](https://github.com/cortexapps/engrams/tree/342a2abf0cbc5408ce29a1985b669c2e7bf9b165) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 1,230 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 107 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 93 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 14 | It is added in a way that the source does not show completely. |
 | **Total** | **107** | |
 
 <details>
@@ -55,20 +56,20 @@ The following table groups the open checks by the reason that Code Assist record
 | 13 | `DRIZZLE-008` | [orchestrator/src/db/reviews.ts:564](https://github.com/cortexapps/engrams/blob/342a2abf0cbc5408ce29a1985b669c2e7bf9b165/orchestrator/src/db/reviews.ts#L564) | Unresolved argument of drizzle-orm#sql.raw |
 | 14 | `DRIZZLE-008` | [orchestrator/src/db/reviews.ts:578](https://github.com/cortexapps/engrams/blob/342a2abf0cbc5408ce29a1985b669c2e7bf9b165/orchestrator/src/db/reviews.ts#L578) | Unresolved argument of drizzle-orm#sql.raw |
 | 15 | `DRIZZLE-008` | [orchestrator/src/db/reviews.ts:581](https://github.com/cortexapps/engrams/blob/342a2abf0cbc5408ce29a1985b669c2e7bf9b165/orchestrator/src/db/reviews.ts#L581) | Unresolved argument of drizzle-orm#sql.raw |
-| 16 | `PINO-001` | [orchestrator/src/log.ts:36](https://github.com/cortexapps/engrams/blob/342a2abf0cbc5408ce29a1985b669c2e7bf9b165/orchestrator/src/log.ts#L36) | Cannot verify pino#default prettyPrint |
-| 17 | `PINO-001` | [orchestrator/src/log.ts:40](https://github.com/cortexapps/engrams/blob/342a2abf0cbc5408ce29a1985b669c2e7bf9b165/orchestrator/src/log.ts#L40) | Cannot verify pino#default prettyPrint |
-| 18 | `PINO-002` | [orchestrator/src/log.ts:36](https://github.com/cortexapps/engrams/blob/342a2abf0cbc5408ce29a1985b669c2e7bf9b165/orchestrator/src/log.ts#L36) | Cannot verify pino#default customLevels |
-| 19 | `PINO-002` | [orchestrator/src/log.ts:40](https://github.com/cortexapps/engrams/blob/342a2abf0cbc5408ce29a1985b669c2e7bf9b165/orchestrator/src/log.ts#L40) | Cannot verify pino#default customLevels |
-| 20 | `PINO-003` | [orchestrator/src/log.ts:36](https://github.com/cortexapps/engrams/blob/342a2abf0cbc5408ce29a1985b669c2e7bf9b165/orchestrator/src/log.ts#L36) | Cannot verify pino#default transport |
-| 21 | `PINO-003` | [orchestrator/src/log.ts:40](https://github.com/cortexapps/engrams/blob/342a2abf0cbc5408ce29a1985b669c2e7bf9b165/orchestrator/src/log.ts#L40) | Cannot verify pino#default transport |
-| 22 | `PINO-007` | [orchestrator/src/log.ts:36](https://github.com/cortexapps/engrams/blob/342a2abf0cbc5408ce29a1985b669c2e7bf9b165/orchestrator/src/log.ts#L36) | Cannot verify pino#default transport.targets |
-| 23 | `PINO-007` | [orchestrator/src/log.ts:40](https://github.com/cortexapps/engrams/blob/342a2abf0cbc5408ce29a1985b669c2e7bf9b165/orchestrator/src/log.ts#L40) | Cannot verify pino#default transport.targets |
-| 24 | `PINO-009` | [orchestrator/src/log.ts:36](https://github.com/cortexapps/engrams/blob/342a2abf0cbc5408ce29a1985b669c2e7bf9b165/orchestrator/src/log.ts#L36) | Cannot verify pino#default mixin |
-| 25 | `PINO-009` | [orchestrator/src/log.ts:40](https://github.com/cortexapps/engrams/blob/342a2abf0cbc5408ce29a1985b669c2e7bf9b165/orchestrator/src/log.ts#L40) | Cannot verify pino#default mixin |
-| 26 | `PINO-010` | [orchestrator/src/log.ts:36](https://github.com/cortexapps/engrams/blob/342a2abf0cbc5408ce29a1985b669c2e7bf9b165/orchestrator/src/log.ts#L36) | Cannot verify pino#default levelComparison |
-| 27 | `PINO-010` | [orchestrator/src/log.ts:40](https://github.com/cortexapps/engrams/blob/342a2abf0cbc5408ce29a1985b669c2e7bf9b165/orchestrator/src/log.ts#L40) | Cannot verify pino#default levelComparison |
-| 28 | `PINO-011` | [orchestrator/src/log.ts:36](https://github.com/cortexapps/engrams/blob/342a2abf0cbc5408ce29a1985b669c2e7bf9b165/orchestrator/src/log.ts#L36) | Cannot verify pino#default redact.paths |
-| 29 | `PINO-011` | [orchestrator/src/log.ts:40](https://github.com/cortexapps/engrams/blob/342a2abf0cbc5408ce29a1985b669c2e7bf9b165/orchestrator/src/log.ts#L40) | Cannot verify pino#default redact.paths |
+| 16 | `PINO-001` | [orchestrator/src/log.ts:36](https://github.com/cortexapps/engrams/blob/342a2abf0cbc5408ce29a1985b669c2e7bf9b165/orchestrator/src/log.ts#L36) | A condition decides whether pino#default runs |
+| 17 | `PINO-001` | [orchestrator/src/log.ts:40](https://github.com/cortexapps/engrams/blob/342a2abf0cbc5408ce29a1985b669c2e7bf9b165/orchestrator/src/log.ts#L40) | A condition decides whether pino#default runs |
+| 18 | `PINO-002` | [orchestrator/src/log.ts:36](https://github.com/cortexapps/engrams/blob/342a2abf0cbc5408ce29a1985b669c2e7bf9b165/orchestrator/src/log.ts#L36) | A condition decides whether pino#default runs |
+| 19 | `PINO-002` | [orchestrator/src/log.ts:40](https://github.com/cortexapps/engrams/blob/342a2abf0cbc5408ce29a1985b669c2e7bf9b165/orchestrator/src/log.ts#L40) | A condition decides whether pino#default runs |
+| 20 | `PINO-003` | [orchestrator/src/log.ts:36](https://github.com/cortexapps/engrams/blob/342a2abf0cbc5408ce29a1985b669c2e7bf9b165/orchestrator/src/log.ts#L36) | A condition decides whether pino#default runs |
+| 21 | `PINO-003` | [orchestrator/src/log.ts:40](https://github.com/cortexapps/engrams/blob/342a2abf0cbc5408ce29a1985b669c2e7bf9b165/orchestrator/src/log.ts#L40) | A condition decides whether pino#default runs |
+| 22 | `PINO-007` | [orchestrator/src/log.ts:36](https://github.com/cortexapps/engrams/blob/342a2abf0cbc5408ce29a1985b669c2e7bf9b165/orchestrator/src/log.ts#L36) | A condition decides whether pino#default runs |
+| 23 | `PINO-007` | [orchestrator/src/log.ts:40](https://github.com/cortexapps/engrams/blob/342a2abf0cbc5408ce29a1985b669c2e7bf9b165/orchestrator/src/log.ts#L40) | A condition decides whether pino#default runs |
+| 24 | `PINO-009` | [orchestrator/src/log.ts:36](https://github.com/cortexapps/engrams/blob/342a2abf0cbc5408ce29a1985b669c2e7bf9b165/orchestrator/src/log.ts#L36) | A condition decides whether pino#default runs |
+| 25 | `PINO-009` | [orchestrator/src/log.ts:40](https://github.com/cortexapps/engrams/blob/342a2abf0cbc5408ce29a1985b669c2e7bf9b165/orchestrator/src/log.ts#L40) | A condition decides whether pino#default runs |
+| 26 | `PINO-010` | [orchestrator/src/log.ts:36](https://github.com/cortexapps/engrams/blob/342a2abf0cbc5408ce29a1985b669c2e7bf9b165/orchestrator/src/log.ts#L36) | A condition decides whether pino#default runs |
+| 27 | `PINO-010` | [orchestrator/src/log.ts:40](https://github.com/cortexapps/engrams/blob/342a2abf0cbc5408ce29a1985b669c2e7bf9b165/orchestrator/src/log.ts#L40) | A condition decides whether pino#default runs |
+| 28 | `PINO-011` | [orchestrator/src/log.ts:36](https://github.com/cortexapps/engrams/blob/342a2abf0cbc5408ce29a1985b669c2e7bf9b165/orchestrator/src/log.ts#L36) | A condition decides whether pino#default runs |
+| 29 | `PINO-011` | [orchestrator/src/log.ts:40](https://github.com/cortexapps/engrams/blob/342a2abf0cbc5408ce29a1985b669c2e7bf9b165/orchestrator/src/log.ts#L40) | A condition decides whether pino#default runs |
 | 30 | `RHF-001` | [web/src/components/ui/form.tsx:38](https://github.com/cortexapps/engrams/blob/342a2abf0cbc5408ce29a1985b669c2e7bf9b165/web/src/components/ui/form.tsx#L38) | Cannot verify react-hook-form#Controller render |
 | 31 | `RHF-010` | [web/src/components/settings/ImagesPanel.tsx:483](https://github.com/cortexapps/engrams/blob/342a2abf0cbc5408ce29a1985b669c2e7bf9b165/web/src/components/settings/ImagesPanel.tsx#L483) | Cannot verify react-hook-form#Controller name |
 | 32 | `RHF-010` | [web/src/components/settings/ImagesPanel.tsx:497](https://github.com/cortexapps/engrams/blob/342a2abf0cbc5408ce29a1985b669c2e7bf9b165/web/src/components/settings/ImagesPanel.tsx#L497) | Cannot verify react-hook-form#Controller name |
@@ -334,7 +335,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/cortexapps/engrams.git

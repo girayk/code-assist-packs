@@ -6,8 +6,8 @@ The scan reported no problems. 25 of the 70 checks stayed open.
 |---|---|
 | Project | [12anupa-baral/Mern3_Project2](https://github.com/12anupa-baral/Mern3_Project2) |
 | Commit | [`1993268`](https://github.com/12anupa-baral/Mern3_Project2/tree/1993268c4fd8b969cdd01a41a649f80dd413ef64) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 33 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 25 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 15 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 10 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | **Total** | **25** | |
 
 <details>
@@ -40,30 +41,30 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `AXIOS-007` | [src/controllers/orderController.ts:109](https://github.com/12anupa-baral/Mern3_Project2/blob/1993268c4fd8b969cdd01a41a649f80dd413ef64/src/controllers/orderController.ts#L109) | Cannot verify axios#default.post baseUrl, withXsrfToken |
-| 2 | `AXIOS-010` | [src/controllers/orderController.ts:109](https://github.com/12anupa-baral/Mern3_Project2/blob/1993268c4fd8b969cdd01a41a649f80dd413ef64/src/controllers/orderController.ts#L109) | Cannot verify axios#default.post transitional.silentJSONParsing, transitional.forcedJSONParsing, transitional.clarifyTimeoutError, transitional.legacyIntercepto |
-| 3 | `AXIOS-013` | [src/controllers/orderController.ts:109](https://github.com/12anupa-baral/Mern3_Project2/blob/1993268c4fd8b969cdd01a41a649f80dd413ef64/src/controllers/orderController.ts#L109) | Cannot verify axios#default.post validateStatus |
+| 1 | `AXIOS-007` | [src/controllers/orderController.ts:109](https://github.com/12anupa-baral/Mern3_Project2/blob/1993268c4fd8b969cdd01a41a649f80dd413ef64/src/controllers/orderController.ts#L109) | A condition decides whether axios#default.post runs |
+| 2 | `AXIOS-010` | [src/controllers/orderController.ts:109](https://github.com/12anupa-baral/Mern3_Project2/blob/1993268c4fd8b969cdd01a41a649f80dd413ef64/src/controllers/orderController.ts#L109) | A condition decides whether axios#default.post runs |
+| 3 | `AXIOS-013` | [src/controllers/orderController.ts:109](https://github.com/12anupa-baral/Mern3_Project2/blob/1993268c4fd8b969cdd01a41a649f80dd413ef64/src/controllers/orderController.ts#L109) | A condition decides whether axios#default.post runs |
 | 4 | `JWT-002` | [src/services/generateToken.ts:7](https://github.com/12anupa-baral/Mern3_Project2/blob/1993268c4fd8b969cdd01a41a649f80dd413ef64/src/services/generateToken.ts#L7) | Unresolved argument of jsonwebtoken#default.sign |
-| 5 | `JWT-003` | [server.ts:171](https://github.com/12anupa-baral/Mern3_Project2/blob/1993268c4fd8b969cdd01a41a649f80dd413ef64/server.ts#L171) | Unresolved argument of jsonwebtoken#default.verify |
+| 5 | `JWT-003` | [server.ts:171](https://github.com/12anupa-baral/Mern3_Project2/blob/1993268c4fd8b969cdd01a41a649f80dd413ef64/server.ts#L171) | A condition decides whether jsonwebtoken#default.verify runs |
 | 6 | `JWT-003` | [src/middleware/userMiddleware.ts:33](https://github.com/12anupa-baral/Mern3_Project2/blob/1993268c4fd8b969cdd01a41a649f80dd413ef64/src/middleware/userMiddleware.ts#L33) | Unresolved argument of jsonwebtoken#default.verify |
-| 7 | `JWT-004` | [server.ts:171](https://github.com/12anupa-baral/Mern3_Project2/blob/1993268c4fd8b969cdd01a41a649f80dd413ef64/server.ts#L171) | Unresolved argument of jsonwebtoken#default.verify |
+| 7 | `JWT-004` | [server.ts:171](https://github.com/12anupa-baral/Mern3_Project2/blob/1993268c4fd8b969cdd01a41a649f80dd413ef64/server.ts#L171) | A condition decides whether jsonwebtoken#default.verify runs |
 | 8 | `JWT-004` | [src/middleware/userMiddleware.ts:33](https://github.com/12anupa-baral/Mern3_Project2/blob/1993268c4fd8b969cdd01a41a649f80dd413ef64/src/middleware/userMiddleware.ts#L33) | Unresolved argument of jsonwebtoken#default.verify |
-| 9 | `JWT-009` | [server.ts:171](https://github.com/12anupa-baral/Mern3_Project2/blob/1993268c4fd8b969cdd01a41a649f80dd413ef64/server.ts#L171) | Cannot verify jsonwebtoken#default.verify algorithms |
+| 9 | `JWT-009` | [server.ts:171](https://github.com/12anupa-baral/Mern3_Project2/blob/1993268c4fd8b969cdd01a41a649f80dd413ef64/server.ts#L171) | A condition decides whether jsonwebtoken#default.verify runs |
 | 10 | `JWT-009` | [src/middleware/userMiddleware.ts:33](https://github.com/12anupa-baral/Mern3_Project2/blob/1993268c4fd8b969cdd01a41a649f80dd413ef64/src/middleware/userMiddleware.ts#L33) | Cannot verify jsonwebtoken#default.verify algorithms |
-| 11 | `JWT-010` | [server.ts:171](https://github.com/12anupa-baral/Mern3_Project2/blob/1993268c4fd8b969cdd01a41a649f80dd413ef64/server.ts#L171) | Cannot verify jsonwebtoken#default.verify nonce |
+| 11 | `JWT-010` | [server.ts:171](https://github.com/12anupa-baral/Mern3_Project2/blob/1993268c4fd8b969cdd01a41a649f80dd413ef64/server.ts#L171) | A condition decides whether jsonwebtoken#default.verify runs |
 | 12 | `JWT-010` | [src/middleware/userMiddleware.ts:33](https://github.com/12anupa-baral/Mern3_Project2/blob/1993268c4fd8b969cdd01a41a649f80dd413ef64/src/middleware/userMiddleware.ts#L33) | Cannot verify jsonwebtoken#default.verify nonce |
-| 13 | `JWT-013` | [server.ts:171](https://github.com/12anupa-baral/Mern3_Project2/blob/1993268c4fd8b969cdd01a41a649f80dd413ef64/server.ts#L171) | Cannot verify jsonwebtoken#default.verify clockTimestamp |
+| 13 | `JWT-013` | [server.ts:171](https://github.com/12anupa-baral/Mern3_Project2/blob/1993268c4fd8b969cdd01a41a649f80dd413ef64/server.ts#L171) | A condition decides whether jsonwebtoken#default.verify runs |
 | 14 | `JWT-013` | [src/middleware/userMiddleware.ts:33](https://github.com/12anupa-baral/Mern3_Project2/blob/1993268c4fd8b969cdd01a41a649f80dd413ef64/src/middleware/userMiddleware.ts#L33) | Cannot verify jsonwebtoken#default.verify clockTimestamp |
-| 15 | `JWT-014` | [server.ts:171](https://github.com/12anupa-baral/Mern3_Project2/blob/1993268c4fd8b969cdd01a41a649f80dd413ef64/server.ts#L171) | Cannot verify jsonwebtoken#default.verify allowInvalidAsymmetricKeyTypes |
+| 15 | `JWT-014` | [server.ts:171](https://github.com/12anupa-baral/Mern3_Project2/blob/1993268c4fd8b969cdd01a41a649f80dd413ef64/server.ts#L171) | A condition decides whether jsonwebtoken#default.verify runs |
 | 16 | `JWT-014` | [src/middleware/userMiddleware.ts:33](https://github.com/12anupa-baral/Mern3_Project2/blob/1993268c4fd8b969cdd01a41a649f80dd413ef64/src/middleware/userMiddleware.ts#L33) | Cannot verify jsonwebtoken#default.verify allowInvalidAsymmetricKeyTypes |
-| 17 | `JWT-016` | [server.ts:171](https://github.com/12anupa-baral/Mern3_Project2/blob/1993268c4fd8b969cdd01a41a649f80dd413ef64/server.ts#L171) | Cannot verify jsonwebtoken#default.verify algorithms |
+| 17 | `JWT-016` | [server.ts:171](https://github.com/12anupa-baral/Mern3_Project2/blob/1993268c4fd8b969cdd01a41a649f80dd413ef64/server.ts#L171) | A condition decides whether jsonwebtoken#default.verify runs |
 | 18 | `JWT-016` | [src/middleware/userMiddleware.ts:33](https://github.com/12anupa-baral/Mern3_Project2/blob/1993268c4fd8b969cdd01a41a649f80dd413ef64/src/middleware/userMiddleware.ts#L33) | Cannot verify jsonwebtoken#default.verify algorithms |
-| 19 | `JWT-017` | [server.ts:171](https://github.com/12anupa-baral/Mern3_Project2/blob/1993268c4fd8b969cdd01a41a649f80dd413ef64/server.ts#L171) | Cannot verify jsonwebtoken#default.verify ignoreExpiration, ignoreNotBefore |
+| 19 | `JWT-017` | [server.ts:171](https://github.com/12anupa-baral/Mern3_Project2/blob/1993268c4fd8b969cdd01a41a649f80dd413ef64/server.ts#L171) | A condition decides whether jsonwebtoken#default.verify runs |
 | 20 | `JWT-017` | [src/middleware/userMiddleware.ts:33](https://github.com/12anupa-baral/Mern3_Project2/blob/1993268c4fd8b969cdd01a41a649f80dd413ef64/src/middleware/userMiddleware.ts#L33) | Cannot verify jsonwebtoken#default.verify ignoreExpiration, ignoreNotBefore |
-| 21 | `SOCKETIO-001` | [server.ts:195](https://github.com/12anupa-baral/Mern3_Project2/blob/1993268c4fd8b969cdd01a41a649f80dd413ef64/server.ts#L195) | Unresolved argument of socket.io#Server |
-| 22 | `SOCKETIO-002` | [server.ts:176](https://github.com/12anupa-baral/Mern3_Project2/blob/1993268c4fd8b969cdd01a41a649f80dd413ef64/server.ts#L176) | Unresolved argument of socket.io#Server |
-| 23 | `SOCKETIO-002` | [server.ts:180](https://github.com/12anupa-baral/Mern3_Project2/blob/1993268c4fd8b969cdd01a41a649f80dd413ef64/server.ts#L180) | Unresolved argument of socket.io#Server |
-| 24 | `SOCKETIO-002` | [server.ts:189](https://github.com/12anupa-baral/Mern3_Project2/blob/1993268c4fd8b969cdd01a41a649f80dd413ef64/server.ts#L189) | Unresolved argument of socket.io#Server |
+| 21 | `SOCKETIO-001` | [server.ts:195](https://github.com/12anupa-baral/Mern3_Project2/blob/1993268c4fd8b969cdd01a41a649f80dd413ef64/server.ts#L195) | A condition decides whether socket.io#Server runs |
+| 22 | `SOCKETIO-002` | [server.ts:176](https://github.com/12anupa-baral/Mern3_Project2/blob/1993268c4fd8b969cdd01a41a649f80dd413ef64/server.ts#L176) | A condition decides whether socket.io#Server runs |
+| 23 | `SOCKETIO-002` | [server.ts:180](https://github.com/12anupa-baral/Mern3_Project2/blob/1993268c4fd8b969cdd01a41a649f80dd413ef64/server.ts#L180) | A condition decides whether socket.io#Server runs |
+| 24 | `SOCKETIO-002` | [server.ts:189](https://github.com/12anupa-baral/Mern3_Project2/blob/1993268c4fd8b969cdd01a41a649f80dd413ef64/server.ts#L189) | A condition decides whether socket.io#Server runs |
 | 25 | `SOCKETIO-004` | [server.ts:156](https://github.com/12anupa-baral/Mern3_Project2/blob/1993268c4fd8b969cdd01a41a649f80dd413ef64/server.ts#L156) | Unresolved argument of socket.io#Server |
 
 </details>
@@ -152,7 +153,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/12anupa-baral/Mern3_Project2.git

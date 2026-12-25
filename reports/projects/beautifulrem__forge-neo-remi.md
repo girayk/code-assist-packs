@@ -1,26 +1,26 @@
 # beautifulrem/forge-neo-remi
 
-The scan reported no problems. 524 of the 5,842 checks stayed open.
+The scan reported no problems. 524 of the 5,777 checks stayed open.
 
 | | |
 |---|---|
 | Project | [beautifulrem/forge-neo-remi](https://github.com/beautifulrem/forge-neo-remi) |
 | Commit | [`6575a24`](https://github.com/beautifulrem/forge-neo-remi/tree/6575a246ce95226498a362dceee54f5c37b52f45) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 769 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 5,842 checks. A check is one rule applied to one place in the code.
+Code Assist made 5,777 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
-| Passed | 4,922 | The code follows the rule |
+| Passed | 4,857 | The code follows the rule |
 | Open | 524 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 396 | The rule does not concern this place or the installed version |
-| **Total** | **5,842** | |
+| **Total** | **5,777** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 524 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 521 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 3 | It is added in a way that the source does not show completely. |
 | **Total** | **524** | |
 
 To see all 524 open checks, filter [beautifulrem__forge-neo-remi.csv.gz](beautifulrem__forge-neo-remi.csv.gz) by the outcome `Open`.
@@ -44,25 +45,25 @@ The following table lists the libraries in this project that have a rule pack.
 | Library | Installed | Failed | Passed | Open | Not applicable |
 |---|---|---:|---:|---:|---:|
 | `@testing-library/react` | 16.3.3 | 0 | 2,146 | 0 | 395 |
-| `@tanstack/react-query` | 5.108.7 | 0 | 724 | 508 | 0 |
+| `@tanstack/react-query` | 5.108.7 | 0 | 722 | 508 | 0 |
 | `vitest` | 5.1.2 | 0 | 1,023 | 0 | 0 |
 | `react` | 19.3.1 | 0 | 430 | 10 | 0 |
 | `react-i18next` | 18.0.3 | 0 | 300 | 1 | 0 |
 | `@testing-library/user-event` | 14.6.15 | 0 | 128 | 0 | 0 |
 | `zustand` | 5.1.0 | 0 | 96 | 2 | 0 |
-| `i18next` | 27.2.12 | 0 | 65 | 0 | 0 |
 | `@vitejs/plugin-react` | 6.3.1 | 0 | 5 | 0 | 1 |
 | `vite` | 8.4.3 | 0 | 4 | 2 | 0 |
+| `i18next` | 27.2.12 | 0 | 2 | 0 | 0 |
 | `react-dom` | 19.3.1 | 0 | 1 | 1 | 0 |
 | `tailwindcss` | 4.3.5 | 0 | 0 | 0 | 0 |
-| **Total** | | **0** | **4,922** | **524** | **396** |
+| **Total** | | **0** | **4,857** | **524** | **396** |
 
 <details>
 <summary>Results by rule (71 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
-| [`I18NEXT-015`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L810-L814) | 0 | 65 | 0 | 0 |
+| [`I18NEXT-015`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L810-L814) | 0 | 2 | 0 | 0 |
 | [`REACT-001`](https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react/src/jsx/ReactJSXElement.js#L610-L624) | 0 | 2 | 2 | 0 |
 | [`REACT-003`](https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react/src/ReactMemo.js#L12-L29) | 0 | 3 | 0 | 0 |
 | [`REACT-005`](https://github.com/reactjs/react.dev/blob/3d9862bce9612a3aefb110d6e1f623e907e8bce2/src/content/reference/react/useContext.md#L35-L41) | 0 | 3 | 0 | 0 |
@@ -107,7 +108,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`TQ-QUERY-005`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/packages/react-query/src/queryOptions.ts#L241-L252) | 0 | 31 | 0 | 0 |
 | [`TQ-QUERY-006`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/query-keys.md#L6-L13) | 0 | 12 | 95 | 0 |
 | [`TQ-QUERY-007`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/parallel-queries.md#L31-L45) | 0 | 0 | 2 | 0 |
-| [`TQ-QUERY-008`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/migrating-to-v5.md#L371-L377) | 0 | 4 | 3 | 0 |
+| [`TQ-QUERY-008`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/migrating-to-v5.md#L371-L377) | 0 | 2 | 3 | 0 |
 | [`TQ-QUERY-011`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/parallel-queries.md#L31-L45) | 0 | 2 | 0 | 0 |
 | [`TQ-QUERY-012`](https://github.com/TanStack/query/blob/40991b1632e48d50b43c0016fdf4253bd78bc62e/packages/query-core/src/queryObserver.ts#L203-L213) | 0 | 10 | 63 | 0 |
 | [`TQ-QUERY-013`](https://github.com/TanStack/query/blob/40991b1632e48d50b43c0016fdf4253bd78bc62e/packages/query-core/src/queryClient.ts#L91-L98) | 0 | 38 | 5 | 0 |
@@ -150,7 +151,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/beautifulrem/forge-neo-remi.git

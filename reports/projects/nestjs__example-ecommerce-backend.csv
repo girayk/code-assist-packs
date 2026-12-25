@@ -1,0 +1,198 @@
+library,rule,outcome,file,line,reason
+drizzle-orm,DRIZZLE-001,Not applicable,src/database/schema.ts,6,
+drizzle-orm,DRIZZLE-001,Not applicable,src/database/schema.ts,14,
+drizzle-orm,DRIZZLE-001,Not applicable,src/database/schema.ts,33,
+drizzle-orm,DRIZZLE-001,Not applicable,src/database/schema.ts,47,
+drizzle-orm,DRIZZLE-001,Not applicable,src/database/schema.ts,62,
+drizzle-orm,DRIZZLE-001,Not applicable,src/database/schema.ts,79,
+drizzle-orm,DRIZZLE-006,Not applicable,test/checkout.e2e-spec.ts,49,
+drizzle-orm,DRIZZLE-010,Not applicable,test/checkout.e2e-spec.ts,18,
+drizzle-orm,DRIZZLE-010,Not applicable,test/refresh-token.store.e2e-spec.ts,14,
+drizzle-orm,DRIZZLE-012,Not applicable,test/checkout.e2e-spec.ts,23,
+drizzle-orm,DRIZZLE-012,Not applicable,test/checkout.e2e-spec.ts,49,
+drizzle-orm,DRIZZLE-012,Not applicable,test/checkout.e2e-spec.ts,49,
+drizzle-orm,DRIZZLE-012,Not applicable,test/checkout.e2e-spec.ts,81,
+drizzle-orm,DRIZZLE-012,Not applicable,test/checkout.e2e-spec.ts,81,
+@nestjs/config,NEST-CONFIG-001,Passed,src/app.module.ts,30,
+@nestjs/config,NEST-CONFIG-004,Passed,src/app.module.ts,30,
+@nestjs/config,NEST-CONFIG-005,Open,src/app.module.ts,30,Unresolved argument of @nestjs/config#ConfigModule.forRoot
+@nestjs/core,NEST-CTRL-002,Passed,src/auth/auth.controller.ts,15,
+@nestjs/core,NEST-CTRL-002,Passed,src/cart/cart.controller.ts,11,
+@nestjs/core,NEST-CTRL-002,Passed,src/health/health.controller.ts,8,
+@nestjs/core,NEST-CTRL-002,Passed,src/orders/orders.controller.ts,10,
+@nestjs/core,NEST-CTRL-002,Passed,src/products/products.controller.ts,19,
+@nestjs/core,NEST-CTRL-002,Passed,src/users/me.controller.ts,6,
+@nestjs/core,NEST-DI-002,Open,src/main.ts,22,Unresolved lookup lifetime
+@nestjs/core,NEST-DI-003,Open,src/main.ts,22,Unresolved lookup lifetime
+@nestjs/core,NEST-DI-006,Passed,src/auth/auth.controller.ts,22,
+@nestjs/core,NEST-DI-006,Open,src/auth/auth.controller.ts,23,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,src/auth/credentials.service.ts,9,
+@nestjs/core,NEST-DI-006,Open,src/auth/credentials.service.ts,10,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/auth/drizzle-refresh-token.store.ts,12,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/auth/drizzle-refresh-token.store.ts,13,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,src/auth/jwt-auth.provider.ts,9,
+@nestjs/core,NEST-DI-006,Open,src/auth/jwt-auth.provider.ts,10,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,src/cart/cart.controller.ts,14,
+@nestjs/core,NEST-DI-006,Open,src/cart/cart.service.ts,24,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/health/database.health.ts,10,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/health/database.health.ts,11,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/health/health.controller.ts,14,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,src/health/health.controller.ts,15,
+@nestjs/core,NEST-DI-006,Passed,src/orders/orders.controller.ts,12,
+@nestjs/core,NEST-DI-006,Open,src/orders/orders.service.ts,11,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,src/products/products.controller.ts,21,
+@nestjs/core,NEST-DI-006,Open,src/products/products.service.ts,10,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/users/users.repository.ts,13,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Passed,src/auth/auth.controller.ts,22,
+@nestjs/core,NEST-DI-009,Passed,src/auth/auth.controller.ts,23,
+@nestjs/core,NEST-DI-009,Passed,src/auth/credentials.service.ts,9,
+@nestjs/core,NEST-DI-009,Passed,src/auth/credentials.service.ts,10,
+@nestjs/core,NEST-DI-009,Open,src/auth/drizzle-refresh-token.store.ts,12,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Passed,src/auth/drizzle-refresh-token.store.ts,13,
+@nestjs/core,NEST-DI-009,Passed,src/auth/jwt-auth.provider.ts,9,
+@nestjs/core,NEST-DI-009,Passed,src/auth/jwt-auth.provider.ts,10,
+@nestjs/core,NEST-DI-009,Passed,src/cart/cart.controller.ts,14,
+@nestjs/core,NEST-DI-009,Open,src/cart/cart.service.ts,24,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Passed,src/health/database.health.ts,10,
+@nestjs/core,NEST-DI-009,Open,src/health/database.health.ts,11,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Passed,src/health/health.controller.ts,14,
+@nestjs/core,NEST-DI-009,Passed,src/health/health.controller.ts,15,
+@nestjs/core,NEST-DI-009,Passed,src/orders/orders.controller.ts,12,
+@nestjs/core,NEST-DI-009,Open,src/orders/orders.service.ts,11,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Passed,src/products/products.controller.ts,21,
+@nestjs/core,NEST-DI-009,Open,src/products/products.service.ts,10,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Open,src/users/users.repository.ts,13,Unsupported or implicit key
+@nestjs/core,NEST-GLOBAL-001,Open,src/app.module.ts,73,Unresolved shared registration
+@nestjs/core,NEST-GLOBAL-002,Open,src/app.module.ts,73,Unresolved shared registration
+@nestjs/core,NEST-GLOBAL-003,Open,src/app.module.ts,73,Unresolved shared registration
+@nestjs/core,NEST-LIFE-001,Passed,src/main.ts,20,
+@nestjs/core,NEST-MOD-001,Open,src/app.module.ts,24,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,src/app.module.ts,30,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,src/app.module.ts,31,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,src/app.module.ts,38,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,src/app.module.ts,51,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,src/app.module.ts,52,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,64,
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,65,
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,66,
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,67,
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,68,
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,69,
+@nestjs/core,NEST-MOD-001,Passed,src/auth/auth.module.ts,9,
+@nestjs/core,NEST-MOD-001,Open,src/health/health.module.ts,7,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,src/app.module.ts,24,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,src/app.module.ts,30,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,src/app.module.ts,31,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,src/app.module.ts,38,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,src/app.module.ts,51,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,src/app.module.ts,52,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,64,
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,65,
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,66,
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,67,
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,68,
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,69,
+@nestjs/core,NEST-MOD-002,Passed,src/auth/auth.module.ts,9,
+@nestjs/core,NEST-MOD-002,Open,src/health/health.module.ts,7,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,src/app.module.ts,24,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,src/app.module.ts,30,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,src/app.module.ts,31,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,src/app.module.ts,38,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,src/app.module.ts,51,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,src/app.module.ts,52,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,64,
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,65,
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,66,
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,67,
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,68,
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,69,
+@nestjs/core,NEST-MOD-003,Passed,src/auth/auth.module.ts,9,
+@nestjs/core,NEST-MOD-003,Open,src/health/health.module.ts,7,Unresolved import marker
+@nestjs/core,NEST-MOD-004,Open,src/app.module.ts,24,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,src/app.module.ts,30,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,src/app.module.ts,31,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,src/app.module.ts,38,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,src/app.module.ts,51,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,src/app.module.ts,52,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,64,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,65,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,66,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,67,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,68,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,69,
+@nestjs/core,NEST-MOD-004,Passed,src/auth/auth.module.ts,9,
+@nestjs/core,NEST-MOD-004,Open,src/health/health.module.ts,7,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,src/app.module.ts,24,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,src/app.module.ts,30,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,src/app.module.ts,31,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,src/app.module.ts,38,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,src/app.module.ts,51,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,src/app.module.ts,52,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,64,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,65,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,66,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,67,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,68,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,69,
+@nestjs/core,NEST-MOD-005,Passed,src/auth/auth.module.ts,9,
+@nestjs/core,NEST-MOD-005,Open,src/health/health.module.ts,7,Unresolved collection entry
+@nestjs/core,NEST-MOD-006,Passed,src/app.module.ts,72,
+@nestjs/core,NEST-MOD-006,Passed,src/app.module.ts,73,
+@nestjs/core,NEST-MOD-006,Passed,src/auth/auth.module.ts,11,
+@nestjs/core,NEST-MOD-006,Passed,src/auth/auth.module.ts,11,
+@nestjs/core,NEST-MOD-006,Passed,src/auth/auth.module.ts,11,
+@nestjs/core,NEST-MOD-006,Passed,src/cart/cart.module.ts,7,
+@nestjs/core,NEST-MOD-006,Passed,src/health/health.module.ts,9,
+@nestjs/core,NEST-MOD-006,Passed,src/orders/orders.module.ts,8,
+@nestjs/core,NEST-MOD-006,Passed,src/orders/orders.module.ts,8,
+@nestjs/core,NEST-MOD-006,Passed,src/products/products.module.ts,8,
+@nestjs/core,NEST-MOD-006,Passed,src/products/products.module.ts,8,
+@nestjs/core,NEST-MOD-006,Passed,src/users/users.module.ts,7,
+@nestjs/core,NEST-MOD-007,Passed,src/auth/auth.module.ts,10,
+@nestjs/core,NEST-MOD-007,Passed,src/cart/cart.module.ts,6,
+@nestjs/core,NEST-MOD-007,Passed,src/health/health.module.ts,8,
+@nestjs/core,NEST-MOD-007,Passed,src/orders/orders.module.ts,7,
+@nestjs/core,NEST-MOD-007,Passed,src/products/products.module.ts,7,
+@nestjs/core,NEST-MOD-007,Passed,src/users/users.module.ts,6,
+@nestjs/core,NEST-MOD-008,Passed,src/users/users.module.ts,8,
+@nestjs/swagger,NEST-OAS-005,Passed,src/main.ts,25,
+@nestjs/swagger,NEST-OAS-006,Not applicable,src/main.ts,31,
+@nestjs/core,NEST-PRV-001,Open,src/app.module.ts,72,Unresolved registration strategy
+@nestjs/core,NEST-PRV-001,Open,src/app.module.ts,73,Unresolved registration strategy
+@nestjs/testing,NEST-TEST-002,Passed,test/checkout.e2e-spec.ts,24,
+@nestjs/throttler,NEST-THROTTLE-005,Passed,src/auth/auth.controller.ts,27,
+@nestjs/throttler,NEST-THROTTLE-005,Passed,src/auth/auth.controller.ts,34,
+@nestjs/throttler,NEST-THROTTLE-006,Passed,src/auth/auth.controller.ts,27,
+@nestjs/throttler,NEST-THROTTLE-006,Passed,src/auth/auth.controller.ts,34,
+pg,PG-002,Open,test/refresh-token.store.e2e-spec.ts,23,Unresolved argument of pg#Pool
+pg,PG-005,Open,test/refresh-token.store.e2e-spec.ts,23,Unresolved argument of pg#Pool
+pg,PG-006,Open,test/refresh-token.store.e2e-spec.ts,23,Unresolved argument of pg#Pool
+pg,PG-008,Open,test/refresh-token.store.e2e-spec.ts,23,Cannot verify pg#Pool text
+pg,PG-009,Passed,test/refresh-token.store.e2e-spec.ts,23,
+pg,PG-010,Open,test/refresh-token.store.e2e-spec.ts,23,Unresolved argument of pg#Pool
+pg,PG-018,Passed,test/refresh-token.store.e2e-spec.ts,19,
+pg,PG-019,Open,test/refresh-token.store.e2e-spec.ts,23,Unresolved argument of pg#Pool
+pg,PG-021,Not applicable,test/refresh-token.store.e2e-spec.ts,23,
+pg,PG-022,Not applicable,test/refresh-token.store.e2e-spec.ts,19,
+zod,ZOD-027,Passed,src/auth/auth.schemas.ts,3,
+zod,ZOD-027,Passed,src/auth/auth.schemas.ts,10,
+zod,ZOD-027,Passed,src/auth/auth.schemas.ts,16,
+zod,ZOD-027,Passed,src/cart/cart.schemas.ts,3,
+zod,ZOD-027,Passed,src/config.ts,3,
+zod,ZOD-027,Passed,src/products/products.schemas.ts,9,
+zod,ZOD-027,Passed,src/products/products.schemas.ts,12,
+zod,ZOD-027,Passed,src/products/products.schemas.ts,15,
+zod,ZOD-029,Passed,src/config.ts,4,
+zod,ZOD-031,Passed,src/config.ts,14,
+zod,ZOD-056,Passed,src/auth/auth.schemas.ts,5,
+zod,ZOD-056,Passed,src/auth/auth.schemas.ts,12,
+zod,ZOD-056,Passed,src/auth/auth.schemas.ts,17,
+zod,ZOD-056,Passed,src/cart/cart.schemas.ts,4,
+zod,ZOD-056,Passed,src/config.ts,8,
+zod,ZOD-056,Passed,src/config.ts,10,
+zod,ZOD-056,Passed,src/products/products.schemas.ts,3,
+zod,ZOD-056,Passed,src/products/products.schemas.ts,4,
+zod,ZOD-056,Passed,src/products/products.schemas.ts,6,
+zod,ZOD-056,Passed,src/products/products.schemas.ts,7,
+zod,ZOD-056,Passed,src/products/products.schemas.ts,12,
+zod,ZOD-056,Passed,src/products/products.schemas.ts,16,

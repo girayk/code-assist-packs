@@ -1,13 +1,13 @@
 # Aam-Digital/replication-backend
 
-The scan reported 1 warning. Nobody has reviewed the warning yet.
+The scan reported 1 warning. The review confirmed it.
 
 | | |
 |---|---|
 | Project | [Aam-Digital/replication-backend](https://github.com/Aam-Digital/replication-backend), "A proxy that implements the CouchDB replication protocol" |
 | Commit | [`6ccb840`](https://github.com/Aam-Digital/replication-backend/tree/6ccb840657f9615ac806dd46c95a8e45d12237ad) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 127 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -35,7 +35,7 @@ Every check is listed in [Aam-Digital__replication-backend.csv](Aam-Digital__rep
 | Rule | `SENTRY-NODE-009` ([source](https://github.com/getsentry/sentry-javascript/blob/5de8a7284fa68d83585022218b1a2d69db575441/packages/server-utils/src/integrations/express/error-handler.ts#L75-L79)) |
 | Severity | Warning |
 | Library | `@sentry/node` 11.28.0 |
-| Review | Not reviewed |
+| Review | Confirmed by reading the code |
 
 **Problem.** The framework error-handler setup helpers are deprecated in v11: expressIntegration(), fastifyIntegration(), koaIntegration() and hapiIntegration() capture route errors themselves. They still work but are documented for removal in the next major version.
 
@@ -54,8 +54,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A module or registration cannot be read | 70 | It is added in a way that the source does not show completely. |
-| A value cannot be read with certainty | 46 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 79 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 37 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | An export or result cannot be read | 20 | Another function builds it. |
 | **Total** | **136** | |
 
@@ -186,15 +186,15 @@ The following table groups the open checks by the reason that Code Assist record
 | 120 | `NEST-PRV-001` | [src/couchdb/couchdb.module.ts:79](https://github.com/Aam-Digital/replication-backend/blob/6ccb840657f9615ac806dd46c95a8e45d12237ad/src/couchdb/couchdb.module.ts#L79) | Unresolved registration token |
 | 121 | `NEST-PRV-001` | [src/permissions/permission.module.ts:20](https://github.com/Aam-Digital/replication-backend/blob/6ccb840657f9615ac806dd46c95a8e45d12237ad/src/permissions/permission.module.ts#L20) | Unresolved registration token |
 | 122 | `NEST-REFLECTOR-001` | [src/auth/guards/combined-auth/combined-auth.guard.ts:56](https://github.com/Aam-Digital/replication-backend/blob/6ccb840657f9615ac806dd46c95a8e45d12237ad/src/auth/guards/combined-auth/combined-auth.guard.ts#L56) | Unresolved argument of @nestjs/core#Reflector |
-| 123 | `RXJS-006` | [src/restricted-endpoints/document/document-write.service.ts:85](https://github.com/Aam-Digital/replication-backend/blob/6ccb840657f9615ac806dd46c95a8e45d12237ad/src/restricted-endpoints/document/document-write.service.ts#L85) | Unresolved argument of rxjs#firstValueFrom |
-| 124 | `RXJS-006` | [src/restricted-endpoints/replication/bulk-document/bulk-doc-endpoints.controller.ts:226](https://github.com/Aam-Digital/replication-backend/blob/6ccb840657f9615ac806dd46c95a8e45d12237ad/src/restricted-endpoints/replication/bulk-document/bulk-doc-endpoints.controller.ts#L226) | Unresolved argument of rxjs#firstValueFrom |
-| 125 | `RXJS-008` | [src/couchdb/attachment-cleanup.service.spec.ts:40](https://github.com/Aam-Digital/replication-backend/blob/6ccb840657f9615ac806dd46c95a8e45d12237ad/src/couchdb/attachment-cleanup.service.spec.ts#L40) | Unresolved argument of rxjs#throwError |
-| 126 | `RXJS-008` | [src/couchdb/attachment-cleanup.service.spec.ts:44](https://github.com/Aam-Digital/replication-backend/blob/6ccb840657f9615ac806dd46c95a8e45d12237ad/src/couchdb/attachment-cleanup.service.spec.ts#L44) | Unresolved argument of rxjs#throwError |
-| 127 | `RXJS-008` | [src/couchdb/couchdb-startup-invariants.service.spec.ts:91](https://github.com/Aam-Digital/replication-backend/blob/6ccb840657f9615ac806dd46c95a8e45d12237ad/src/couchdb/couchdb-startup-invariants.service.spec.ts#L91) | Unresolved argument of rxjs#throwError |
-| 128 | `RXJS-008` | [src/couchdb/couchdb-startup-invariants.service.spec.ts:110](https://github.com/Aam-Digital/replication-backend/blob/6ccb840657f9615ac806dd46c95a8e45d12237ad/src/couchdb/couchdb-startup-invariants.service.spec.ts#L110) | Unresolved argument of rxjs#throwError |
-| 129 | `RXJS-008` | [src/couchdb/couchdb-startup-invariants.service.spec.ts:112](https://github.com/Aam-Digital/replication-backend/blob/6ccb840657f9615ac806dd46c95a8e45d12237ad/src/couchdb/couchdb-startup-invariants.service.spec.ts#L112) | Unresolved argument of rxjs#throwError |
-| 130 | `RXJS-008` | [src/couchdb/couchdb-startup-invariants.service.ts:87](https://github.com/Aam-Digital/replication-backend/blob/6ccb840657f9615ac806dd46c95a8e45d12237ad/src/couchdb/couchdb-startup-invariants.service.ts#L87) | Unresolved argument of rxjs#throwError |
-| 131 | `RXJS-008` | [src/permissions/rules/rules.service.ts:240](https://github.com/Aam-Digital/replication-backend/blob/6ccb840657f9615ac806dd46c95a8e45d12237ad/src/permissions/rules/rules.service.ts#L240) | Unresolved argument of rxjs#throwError |
+| 123 | `RXJS-006` | [src/restricted-endpoints/document/document-write.service.ts:85](https://github.com/Aam-Digital/replication-backend/blob/6ccb840657f9615ac806dd46c95a8e45d12237ad/src/restricted-endpoints/document/document-write.service.ts#L85) | A condition decides whether rxjs#firstValueFrom runs |
+| 124 | `RXJS-006` | [src/restricted-endpoints/replication/bulk-document/bulk-doc-endpoints.controller.ts:226](https://github.com/Aam-Digital/replication-backend/blob/6ccb840657f9615ac806dd46c95a8e45d12237ad/src/restricted-endpoints/replication/bulk-document/bulk-doc-endpoints.controller.ts#L226) | A condition decides whether rxjs#firstValueFrom runs |
+| 125 | `RXJS-008` | [src/couchdb/attachment-cleanup.service.spec.ts:40](https://github.com/Aam-Digital/replication-backend/blob/6ccb840657f9615ac806dd46c95a8e45d12237ad/src/couchdb/attachment-cleanup.service.spec.ts#L40) | A condition decides whether rxjs#throwError runs |
+| 126 | `RXJS-008` | [src/couchdb/attachment-cleanup.service.spec.ts:44](https://github.com/Aam-Digital/replication-backend/blob/6ccb840657f9615ac806dd46c95a8e45d12237ad/src/couchdb/attachment-cleanup.service.spec.ts#L44) | A condition decides whether rxjs#throwError runs |
+| 127 | `RXJS-008` | [src/couchdb/couchdb-startup-invariants.service.spec.ts:91](https://github.com/Aam-Digital/replication-backend/blob/6ccb840657f9615ac806dd46c95a8e45d12237ad/src/couchdb/couchdb-startup-invariants.service.spec.ts#L91) | A condition decides whether rxjs#throwError runs |
+| 128 | `RXJS-008` | [src/couchdb/couchdb-startup-invariants.service.spec.ts:110](https://github.com/Aam-Digital/replication-backend/blob/6ccb840657f9615ac806dd46c95a8e45d12237ad/src/couchdb/couchdb-startup-invariants.service.spec.ts#L110) | A condition decides whether rxjs#throwError runs |
+| 129 | `RXJS-008` | [src/couchdb/couchdb-startup-invariants.service.spec.ts:112](https://github.com/Aam-Digital/replication-backend/blob/6ccb840657f9615ac806dd46c95a8e45d12237ad/src/couchdb/couchdb-startup-invariants.service.spec.ts#L112) | A condition decides whether rxjs#throwError runs |
+| 130 | `RXJS-008` | [src/couchdb/couchdb-startup-invariants.service.ts:87](https://github.com/Aam-Digital/replication-backend/blob/6ccb840657f9615ac806dd46c95a8e45d12237ad/src/couchdb/couchdb-startup-invariants.service.ts#L87) | A condition decides whether rxjs#throwError runs |
+| 131 | `RXJS-008` | [src/permissions/rules/rules.service.ts:240](https://github.com/Aam-Digital/replication-backend/blob/6ccb840657f9615ac806dd46c95a8e45d12237ad/src/permissions/rules/rules.service.ts#L240) | A condition decides whether rxjs#throwError runs |
 | 132 | `SUPERTEST-001` | [test/database-name.e2e-spec.ts:61](https://github.com/Aam-Digital/replication-backend/blob/6ccb840657f9615ac806dd46c95a8e45d12237ad/test/database-name.e2e-spec.ts#L61) | Unresolved argument of supertest#default |
 | 133 | `SUPERTEST-001` | [test/database-name.e2e-spec.ts:113](https://github.com/Aam-Digital/replication-backend/blob/6ccb840657f9615ac806dd46c95a8e45d12237ad/test/database-name.e2e-spec.ts#L113) | Unresolved argument of supertest#default |
 | 134 | `SUPERTEST-001` | [test/database-name.e2e-spec.ts:149](https://github.com/Aam-Digital/replication-backend/blob/6ccb840657f9615ac806dd46c95a8e45d12237ad/test/database-name.e2e-spec.ts#L149) | Unresolved argument of supertest#default |
@@ -306,7 +306,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Aam-Digital/replication-backend.git

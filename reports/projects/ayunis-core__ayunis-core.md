@@ -1,58 +1,30 @@
 # ayunis-core/ayunis-core
 
-The scan reported 7 warnings. Nobody has reviewed the warnings yet.
+The scan reported no problems. 2,533 of the 13,119 checks stayed open.
 
 | | |
 |---|---|
 | Project | [ayunis-core/ayunis-core](https://github.com/ayunis-core/ayunis-core) |
 | Commit | [`1e6c8ab`](https://github.com/ayunis-core/ayunis-core/tree/1e6c8ab1e496fa2cf7ce0f52e72d733fdbf2c1c4) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 9,883 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 13,127 checks. A check is one rule applied to one place in the code.
+Code Assist made 13,119 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 7 | Code Assist found that the code breaks the rule |
-| Passed | 6,454 | The code follows the rule |
+| Failed | 0 | Code Assist found that the code breaks the rule |
+| Passed | 6,461 | The code follows the rule |
 | Open | 2,533 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 4,133 | The rule does not concern this place or the installed version |
-| **Total** | **13,127** | |
+| Not applicable | 4,125 | The rule does not concern this place or the installed version |
+| **Total** | **13,119** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
 Every check is listed in [ayunis-core__ayunis-core.csv.gz](ayunis-core__ayunis-core.csv.gz). Some rows look the same, because a rule can make several checks on one line, for example one per argument.
-
-## Findings
-
-### 1. Warning: `NEST-QUEUE-004`, 7 places
-
-| | |
-|---|---|
-| Rule | `NEST-QUEUE-004` ([source](https://github.com/nestjs/bull/blob/e1161aa41c204d583d8d4869a6234efc942464c8/packages/bullmq/lib/bull.module.ts#L194-L209)) |
-| Severity | Warning |
-| Library | `@nestjs/bullmq` 12.0.0 |
-| Review | Not reviewed |
-
-**Problem.** "routine-sweep" (context: default) is not registered via BullModule.registerQueue in RoutinesModule.
-
-**Fix.** Register the queue with BullModule.registerQueue in the owning module, or import a module that exports the queue provider.
-
-<details>
-<summary>All 7 places</summary>
-
-- [ayunis-core-backend/src/domain/routines/infrastructure/queue/routine-sweep.consumer.ts:31](https://github.com/ayunis-core/ayunis-core/blob/1e6c8ab1e496fa2cf7ce0f52e72d733fdbf2c1c4/ayunis-core-backend/src/domain/routines/infrastructure/queue/routine-sweep.consumer.ts#L31)
-- [ayunis-core-backend/src/integrations/queue-telemetry/queue-telemetry.service.ts:22](https://github.com/ayunis-core/ayunis-core/blob/1e6c8ab1e496fa2cf7ce0f52e72d733fdbf2c1c4/ayunis-core-backend/src/integrations/queue-telemetry/queue-telemetry.service.ts#L22)
-- [ayunis-core-backend/src/integrations/queue-telemetry/queue-telemetry.service.ts:24](https://github.com/ayunis-core/ayunis-core/blob/1e6c8ab1e496fa2cf7ce0f52e72d733fdbf2c1c4/ayunis-core-backend/src/integrations/queue-telemetry/queue-telemetry.service.ts#L24)
-- [ayunis-core-backend/src/integrations/queue-telemetry/queue-telemetry.service.ts:25](https://github.com/ayunis-core/ayunis-core/blob/1e6c8ab1e496fa2cf7ce0f52e72d733fdbf2c1c4/ayunis-core-backend/src/integrations/queue-telemetry/queue-telemetry.service.ts#L25)
-- [ayunis-core-backend/src/integrations/queue-telemetry/queue-telemetry.service.ts:26](https://github.com/ayunis-core/ayunis-core/blob/1e6c8ab1e496fa2cf7ce0f52e72d733fdbf2c1c4/ayunis-core-backend/src/integrations/queue-telemetry/queue-telemetry.service.ts#L26)
-- [ayunis-core-backend/src/integrations/queue-telemetry/queue-telemetry.service.ts:28](https://github.com/ayunis-core/ayunis-core/blob/1e6c8ab1e496fa2cf7ce0f52e72d733fdbf2c1c4/ayunis-core-backend/src/integrations/queue-telemetry/queue-telemetry.service.ts#L28)
-- [ayunis-core-backend/src/integrations/queue-telemetry/queue-telemetry.service.ts:29](https://github.com/ayunis-core/ayunis-core/blob/1e6c8ab1e496fa2cf7ce0f52e72d733fdbf2c1c4/ayunis-core-backend/src/integrations/queue-telemetry/queue-telemetry.service.ts#L29)
-
-</details>
 
 ## Open checks
 
@@ -60,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 2,522 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 2,505 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 17 | It is added in a way that the source does not show completely. |
 | The call cannot be followed | 11 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
 | **Total** | **2,533** | |
 
@@ -88,14 +61,14 @@ The following table lists the libraries in this project that have a rule pack.
 | `@nestjs/config` | 12.0.1 | 0 | 92 | 0 | 2 |
 | `@nestjs/event-emitter` | 12.0.1 | 0 | 74 | 0 | 0 |
 | `@nestjs/core` | 12.2.0 | 0 | 20 | 52 | 0 |
-| `@nestjs/bullmq` | 12.0.0 | 7 | 25 | 2 | 6 |
+| `@nestjs/bullmq` | 12.0.0 | 0 | 32 | 2 | 6 |
 | `axios` | 1.20.0 | 0 | 16 | 0 | 7 |
-| `i18next` | 26.4.2 | 0 | 0 | 0 | 23 |
 | `@nestjs/jwt` | 12.0.3 | 0 | 3 | 17 | 2 |
 | `rxjs` | 7.8.2 | 0 | 22 | 0 | 0 |
 | `pino` | 10.3.1 | 0 | 0 | 21 | 0 |
 | `@vitejs/plugin-react` | 6.1.2 | 0 | 16 | 0 | 3 |
 | `helmet` | 8.3.0 | 0 | 0 | 0 | 15 |
+| `i18next` | 26.4.2 | 0 | 0 | 0 | 15 |
 | `openai` | 7.12.1 | 0 | 8 | 5 | 0 |
 | `express` | 5.3.0 | 0 | 8 | 2 | 0 |
 | `multer` | 2.4.0 | 0 | 1 | 8 | 0 |
@@ -113,10 +86,10 @@ The following table lists the libraries in this project that have a rule pack.
 | `vite` | 8.3.8 | 0 | 1 | 0 | 0 |
 | `@nestjs/schedule` | 12.0.2 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 4.3.3 | 0 | 0 | 0 | 0 |
-| **Total** | | **7** | **6,454** | **2,533** | **4,133** |
+| **Total** | | **0** | **6,461** | **2,533** | **4,125** |
 
 <details>
-<summary>Results by rule (241 rules)</summary>
+<summary>Results by rule (240 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
@@ -166,8 +139,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`HELMET-017`](https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/index.ts#L334-L347) | 0 | 0 | 0 | 1 |
 | [`I18NEXT-001`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L369-L371) | 0 | 0 | 0 | 1 |
 | [`I18NEXT-006`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/package.json#L59-L61) | 0 | 0 | 0 | 1 |
-| [`I18NEXT-008`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L520-L534) | 0 | 0 | 0 | 7 |
-| [`I18NEXT-015`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L810-L814) | 0 | 0 | 0 | 13 |
+| [`I18NEXT-015`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L810-L814) | 0 | 0 | 0 | 12 |
 | [`I18NEXT-016`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/EventEmitter.js#L17-L24) | 0 | 0 | 0 | 1 |
 | [`IOREDIS-004`](https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/package.json#L88-L90) | 0 | 0 | 0 | 1 |
 | [`JOSE-005`](https://github.com/panva/jose/blob/c7c6a996b2eb16f4c9a0ee51ebc50509a25f00eb/src/util/decode_jwt.ts#L50-L58) | 0 | 0 | 1 | 0 |
@@ -206,7 +178,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`NEST-OAS-006`](https://github.com/nestjs/swagger/blob/dba43d67cfebd36b782d32bccf0101a87224165c/lib/swagger-module.ts#L378-L398) | 0 | 0 | 0 | 1 |
 | [`NEST-PASSPORT-001`](https://github.com/nestjs/passport/blob/6f1682366e3a1bf10016ebd2f15a8e512138bed3/lib/passport/passport.strategy.ts#L64-L80) | 0 | 0 | 5 | 0 |
 | [`NEST-PIPE-003`](https://github.com/nestjs/nest/blob/v12.7.2/packages/common/pipes/parse-enum.pipe.ts#L43-L51) | 0 | 0 | 9 | 0 |
-| [`NEST-QUEUE-004`](https://github.com/nestjs/bull/blob/e1161aa41c204d583d8d4869a6234efc942464c8/packages/bullmq/lib/bull.module.ts#L194-L209) | 7 | 13 | 0 | 6 |
+| [`NEST-QUEUE-004`](https://github.com/nestjs/bull/blob/e1161aa41c204d583d8d4869a6234efc942464c8/packages/bullmq/lib/bull.module.ts#L194-L209) | 0 | 20 | 0 | 6 |
 | [`NEST-QUEUE-005`](https://github.com/nestjs/bull/blob/e1161aa41c204d583d8d4869a6234efc942464c8/packages/bullmq/lib/bull.providers.ts#L141-L164) | 0 | 10 | 2 | 0 |
 | [`NEST-QUEUE-006`](https://github.com/nestjs/bull/blob/e1161aa41c204d583d8d4869a6234efc942464c8/packages/bullmq/lib/bull.module.ts#L114-L141) | 0 | 2 | 0 | 0 |
 | [`NEST-REFLECTOR-001`](https://github.com/nestjs/nest/blob/v12.7.2/packages/core/services/reflector.service.ts#L264-L275) | 0 | 0 | 19 | 0 |
@@ -379,7 +351,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/ayunis-core/ayunis-core.git

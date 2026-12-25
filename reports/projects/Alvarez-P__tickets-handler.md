@@ -1,12 +1,12 @@
 # Alvarez-P/tickets-handler
 
-The scan reported 1 warning. Nobody has reviewed the warning yet.
+The scan reported no problems. 71 of the 585 checks stayed open.
 
 | | |
 |---|---|
 | Project | [Alvarez-P/tickets-handler](https://github.com/Alvarez-P/tickets-handler) |
 | Commit | [`3182d3a`](https://github.com/Alvarez-P/tickets-handler/tree/3182d3aba6a464bba3709eb71340d95d3d3b7aaa) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
 | Test date | 2026-12-24 |
 | Source files | 214 JavaScript and TypeScript files, not counting type declarations |
 
@@ -16,8 +16,8 @@ Code Assist made 585 checks. A check is one rule applied to one place in the cod
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 1 | Code Assist found that the code breaks the rule |
-| Passed | 502 | The code follows the rule |
+| Failed | 0 | Code Assist found that the code breaks the rule |
+| Passed | 503 | The code follows the rule |
 | Open | 71 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 11 | The rule does not concern this place or the installed version |
 | **Total** | **585** | |
@@ -25,23 +25,6 @@ Code Assist made 585 checks. A check is one rule applied to one place in the cod
 An open check is not a pass. There may or may not be a problem at that place.
 
 Every check is listed in [Alvarez-P__tickets-handler.csv](Alvarez-P__tickets-handler.csv). Some rows look the same, because a rule can make several checks on one line, for example one per argument.
-
-## Findings
-
-### 1. Warning: `DRIZZLE-008`, 1 place
-
-| | |
-|---|---|
-| Rule | `DRIZZLE-008` ([source](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L508-L513)) |
-| Severity | Warning |
-| Library | `drizzle-orm` 0.45.4 |
-| Review | Not reviewed |
-
-**Problem.** sql.raw() embeds the string verbatim, so interpolated values bypass parameter binding.
-
-**Fix.** Use sql`...` with bound parameters or sql.placeholder() instead of interpolating values into sql.raw().
-
-**Locations.** Withheld, because this kind of warning can point to a security weakness. It does not prove one.
 
 ## Open checks
 
@@ -143,7 +126,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `supertest` | 7.3.1 | 0 | 95 | 3 | 0 |
 | `zod` | 4.6.7 | 0 | 71 | 0 | 0 |
 | `@nestjs/cqrs` | 12.1.1 | 0 | 16 | 18 | 0 |
-| `drizzle-orm` | 0.45.4 | 1 | 10 | 2 | 0 |
+| `drizzle-orm` | 0.45.4 | 0 | 11 | 2 | 0 |
 | `ioredis` | 6.0.0 | 0 | 1 | 6 | 3 |
 | `nodemailer` | 10.4.0 | 0 | 5 | 0 | 3 |
 | `@nestjs/throttler` | 6.7.1 | 0 | 7 | 0 | 0 |
@@ -159,7 +142,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `pg` | 8.23.1 | 0 | 1 | 0 | 0 |
 | `vitest` | 5.0.5 | 0 | 1 | 0 | 0 |
 | `rxjs` | 7.8.2 | 0 | 0 | 0 | 0 |
-| **Total** | | **1** | **502** | **71** | **11** |
+| **Total** | | **0** | **503** | **71** | **11** |
 
 <details>
 <summary>Results by rule (87 rules)</summary>
@@ -169,7 +152,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`APOLLO-001`](https://github.com/apollographql/apollo-server/blob/e0f069fb47dfdcfd440bee63bbc97011b788f6d4/packages/server/package.json#L83-L85) | 0 | 0 | 0 | 1 |
 | [`DRIZZLE-001`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/table.ts#L96-L106) | 0 | 9 | 0 | 0 |
 | [`DRIZZLE-005`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L528-L537) | 0 | 0 | 1 | 0 |
-| [`DRIZZLE-008`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L508-L513) | 1 | 0 | 1 | 0 |
+| [`DRIZZLE-008`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L508-L513) | 0 | 1 | 1 | 0 |
 | [`DRIZZLE-010`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/node-postgres/driver.ts#L91-L140) | 0 | 1 | 0 | 0 |
 | [`GRAPHQL-001`](https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/package.json#L28-L30) | 0 | 1 | 0 | 0 |
 | [`GRAPHQL-014`](https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/src/error/GraphQLError.ts#L161-L175) | 0 | 1 | 0 | 0 |
@@ -271,7 +254,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Alvarez-P/tickets-handler.git

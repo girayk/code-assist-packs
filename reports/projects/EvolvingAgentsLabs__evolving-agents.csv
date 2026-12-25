@@ -21,37 +21,37 @@ ai,AI-SDK-009,Passed,packages/ai-sdk/test/middleware.test.ts,43,
 @aws-sdk/client-s3,AWS-S3-004,Open,ai-os/ai-base/src/files/durable-byte-store.ts,142,Cannot verify @aws-sdk/client-s3#PutObjectCommand Bucket
 @aws-sdk/client-s3,AWS-S3-004,Open,ai-os/ai-base/src/files/durable-byte-store.ts,150,Cannot verify @aws-sdk/client-s3#GetObjectCommand Bucket
 @aws-sdk/client-s3,AWS-S3-004,Open,ai-os/ai-base/src/files/durable-byte-store.ts,164,Cannot verify @aws-sdk/client-s3#DeleteObjectCommand Bucket
-@aws-sdk/client-s3,AWS-S3-004,Open,ai-os/ai-base/src/persistence/blob-transfer.ts,214,Cannot verify @aws-sdk/client-s3#PutObjectCommand Bucket
+@aws-sdk/client-s3,AWS-S3-004,Open,ai-os/ai-base/src/persistence/blob-transfer.ts,214,A condition decides whether @aws-sdk/client-s3#PutObjectCommand runs
 @aws-sdk/client-s3,AWS-S3-004,Open,ai-os/ai-base/src/persistence/blob-transfer.ts,218,Cannot verify @aws-sdk/client-s3#CreateMultipartUploadCommand Bucket
 @aws-sdk/client-s3,AWS-S3-004,Open,ai-os/ai-base/src/persistence/blob-transfer.ts,226,Cannot verify @aws-sdk/client-s3#UploadPartCommand Bucket
-@aws-sdk/client-s3,AWS-S3-004,Open,ai-os/ai-base/src/persistence/blob-transfer.ts,245,Cannot verify @aws-sdk/client-s3#CompleteMultipartUploadCommand Bucket
-@aws-sdk/client-s3,AWS-S3-004,Open,ai-os/ai-base/src/persistence/blob-transfer.ts,256,Cannot verify @aws-sdk/client-s3#AbortMultipartUploadCommand Bucket
+@aws-sdk/client-s3,AWS-S3-004,Open,ai-os/ai-base/src/persistence/blob-transfer.ts,245,A condition decides whether @aws-sdk/client-s3#CompleteMultipartUploadCommand runs
+@aws-sdk/client-s3,AWS-S3-004,Open,ai-os/ai-base/src/persistence/blob-transfer.ts,256,A condition decides whether @aws-sdk/client-s3#AbortMultipartUploadCommand runs
 @aws-sdk/client-s3,AWS-S3-004,Open,ai-os/ai-base/src/persistence/blob-transfer.ts,269,Cannot verify @aws-sdk/client-s3#DeleteObjectCommand Bucket
 @aws-sdk/client-s3,AWS-S3-004,Open,ai-os/ai-base/src/persistence/blob-transfer.ts,280,Cannot verify @aws-sdk/client-s3#GetObjectCommand Bucket
 @aws-sdk/client-s3,AWS-S3-004,Open,ai-os/ai-base/src/persistence/blob-transfer.ts,294,Cannot verify @aws-sdk/client-s3#DeleteObjectCommand Bucket
 @aws-sdk/client-s3,AWS-S3-004,Open,ai-os/ai-base/src/persistence/blob-transfer.ts,303,Cannot verify @aws-sdk/client-s3#ListObjectsV2Command Bucket
-@aws-sdk/client-s3,AWS-S3-004,Open,ai-os/ai-base/src/persistence/blob-transfer.ts,312,Cannot verify @aws-sdk/client-s3#DeleteObjectCommand Bucket
+@aws-sdk/client-s3,AWS-S3-004,Open,ai-os/ai-base/src/persistence/blob-transfer.ts,312,A condition decides whether @aws-sdk/client-s3#DeleteObjectCommand runs
 @aws-sdk/client-s3,AWS-S3-004,Open,ai-os/ai-base/src/sandbox/aws-sandbox.ts,184,Cannot verify @aws-sdk/client-s3#PutObjectCommand Bucket
 @aws-sdk/client-s3,AWS-S3-004,Open,ai-os/ai-base/src/sandbox/aws-sandbox.ts,190,Cannot verify @aws-sdk/client-s3#GetObjectCommand Bucket
-@aws-sdk/client-s3,AWS-S3-004,Open,ai-os/ai-base/src/sandbox/aws-sandbox.ts,460,Cannot verify @aws-sdk/client-s3#DeleteObjectCommand Bucket
+@aws-sdk/client-s3,AWS-S3-004,Open,ai-os/ai-base/src/sandbox/aws-sandbox.ts,460,A condition decides whether @aws-sdk/client-s3#DeleteObjectCommand runs
 @aws-sdk/client-s3,AWS-S3-005,Passed,ai-os/ai-base/scripts/aws-build-sandbox-image.ts,58,
 @aws-sdk/client-s3,AWS-S3-005,Passed,ai-os/ai-base/src/deploy/aws-deploy-provider.ts,279,
 @aws-sdk/client-s3,AWS-S3-005,Passed,ai-os/ai-base/src/deploy/aws-deploy-provider.ts,287,
 @aws-sdk/client-s3,AWS-S3-005,Open,ai-os/ai-base/src/files/durable-byte-store.ts,142,Cannot verify @aws-sdk/client-s3#PutObjectCommand Key
 @aws-sdk/client-s3,AWS-S3-005,Open,ai-os/ai-base/src/files/durable-byte-store.ts,150,Cannot verify @aws-sdk/client-s3#GetObjectCommand Key
 @aws-sdk/client-s3,AWS-S3-005,Open,ai-os/ai-base/src/files/durable-byte-store.ts,164,Cannot verify @aws-sdk/client-s3#DeleteObjectCommand Key
-@aws-sdk/client-s3,AWS-S3-005,Open,ai-os/ai-base/src/persistence/blob-transfer.ts,214,Cannot verify @aws-sdk/client-s3#PutObjectCommand Key
+@aws-sdk/client-s3,AWS-S3-005,Open,ai-os/ai-base/src/persistence/blob-transfer.ts,214,A condition decides whether @aws-sdk/client-s3#PutObjectCommand runs
 @aws-sdk/client-s3,AWS-S3-005,Open,ai-os/ai-base/src/persistence/blob-transfer.ts,218,Cannot verify @aws-sdk/client-s3#CreateMultipartUploadCommand Key
 @aws-sdk/client-s3,AWS-S3-005,Open,ai-os/ai-base/src/persistence/blob-transfer.ts,226,Cannot verify @aws-sdk/client-s3#UploadPartCommand Key
-@aws-sdk/client-s3,AWS-S3-005,Open,ai-os/ai-base/src/persistence/blob-transfer.ts,245,Cannot verify @aws-sdk/client-s3#CompleteMultipartUploadCommand Key
-@aws-sdk/client-s3,AWS-S3-005,Open,ai-os/ai-base/src/persistence/blob-transfer.ts,256,Cannot verify @aws-sdk/client-s3#AbortMultipartUploadCommand Key
+@aws-sdk/client-s3,AWS-S3-005,Open,ai-os/ai-base/src/persistence/blob-transfer.ts,245,A condition decides whether @aws-sdk/client-s3#CompleteMultipartUploadCommand runs
+@aws-sdk/client-s3,AWS-S3-005,Open,ai-os/ai-base/src/persistence/blob-transfer.ts,256,A condition decides whether @aws-sdk/client-s3#AbortMultipartUploadCommand runs
 @aws-sdk/client-s3,AWS-S3-005,Open,ai-os/ai-base/src/persistence/blob-transfer.ts,269,Cannot verify @aws-sdk/client-s3#DeleteObjectCommand Key
 @aws-sdk/client-s3,AWS-S3-005,Open,ai-os/ai-base/src/persistence/blob-transfer.ts,280,Cannot verify @aws-sdk/client-s3#GetObjectCommand Key
 @aws-sdk/client-s3,AWS-S3-005,Open,ai-os/ai-base/src/persistence/blob-transfer.ts,294,Cannot verify @aws-sdk/client-s3#DeleteObjectCommand Key
-@aws-sdk/client-s3,AWS-S3-005,Open,ai-os/ai-base/src/persistence/blob-transfer.ts,312,Cannot verify @aws-sdk/client-s3#DeleteObjectCommand Key
+@aws-sdk/client-s3,AWS-S3-005,Open,ai-os/ai-base/src/persistence/blob-transfer.ts,312,A condition decides whether @aws-sdk/client-s3#DeleteObjectCommand runs
 @aws-sdk/client-s3,AWS-S3-005,Passed,ai-os/ai-base/src/sandbox/aws-sandbox.ts,184,
 @aws-sdk/client-s3,AWS-S3-005,Passed,ai-os/ai-base/src/sandbox/aws-sandbox.ts,190,
-@aws-sdk/client-s3,AWS-S3-005,Open,ai-os/ai-base/src/sandbox/aws-sandbox.ts,460,Cannot verify @aws-sdk/client-s3#DeleteObjectCommand Key
+@aws-sdk/client-s3,AWS-S3-005,Open,ai-os/ai-base/src/sandbox/aws-sandbox.ts,460,A condition decides whether @aws-sdk/client-s3#DeleteObjectCommand runs
 @aws-sdk/client-s3,AWS-S3-006,Passed,ai-os/ai-base/scripts/aws-build-sandbox-image.ts,48,
 @aws-sdk/client-s3,AWS-S3-006,Passed,ai-os/ai-base/scripts/aws-build-sandbox-image.ts,50,
 @aws-sdk/client-s3,AWS-S3-006,Passed,ai-os/ai-base/scripts/aws-build-sandbox-image.ts,58,
@@ -59,15 +59,15 @@ ai,AI-SDK-009,Passed,packages/ai-sdk/test/middleware.test.ts,43,
 @aws-sdk/client-s3,AWS-S3-006,Passed,ai-os/ai-base/scripts/aws-litestream-smoke.ts,107,
 @aws-sdk/client-s3,AWS-S3-007,Passed,ai-os/ai-base/scripts/aws-build-sandbox-image.ts,37,
 @aws-sdk/client-s3,AWS-S3-007,Passed,ai-os/ai-base/scripts/aws-litestream-smoke.ts,28,
-@aws-sdk/client-s3,AWS-S3-007,Open,ai-os/ai-base/src/deploy/aws-deploy-provider.ts,134,"Cannot verify @aws-sdk/client-s3#S3Client s3ForcePathStyle, s3BucketEndpoint, s3UseArnRegion, maxRetries, signatureVersion, httpOptions, computeChecksums, sslEnabled, convertResponseTypes, correctClockSkew, hostPrefixEnabled, endpointDiscoveryEnabled"
+@aws-sdk/client-s3,AWS-S3-007,Open,ai-os/ai-base/src/deploy/aws-deploy-provider.ts,134,A condition decides whether @aws-sdk/client-s3#S3Client runs
 @aws-sdk/client-s3,AWS-S3-007,Open,ai-os/ai-base/src/persistence/s3.ts,9,"Cannot verify @aws-sdk/client-s3#S3Client s3ForcePathStyle, s3BucketEndpoint, s3UseArnRegion, maxRetries, signatureVersion, httpOptions, computeChecksums, sslEnabled, convertResponseTypes, correctClockSkew, hostPrefixEnabled, endpointDiscoveryEnabled"
-@aws-sdk/client-s3,AWS-S3-007,Open,ai-os/ai-base/src/sandbox/aws-sandbox.ts,110,"Cannot verify @aws-sdk/client-s3#S3Client s3ForcePathStyle, s3BucketEndpoint, s3UseArnRegion, maxRetries, signatureVersion, httpOptions, computeChecksums, sslEnabled, convertResponseTypes, correctClockSkew, hostPrefixEnabled, endpointDiscoveryEnabled"
+@aws-sdk/client-s3,AWS-S3-007,Open,ai-os/ai-base/src/sandbox/aws-sandbox.ts,110,A condition decides whether @aws-sdk/client-s3#S3Client runs
 @aws-sdk/client-s3,AWS-S3-008,Not applicable,ai-os/ai-base/scripts/aws-build-sandbox-image.ts,37,
 @aws-sdk/client-s3,AWS-S3-008,Not applicable,ai-os/ai-base/scripts/aws-litestream-smoke.ts,28,
-@aws-sdk/client-s3,AWS-S3-008,Open,ai-os/ai-base/src/deploy/aws-deploy-provider.ts,134,"Cannot verify @aws-sdk/client-s3#S3Client maxAttempts, retryMode"
+@aws-sdk/client-s3,AWS-S3-008,Open,ai-os/ai-base/src/deploy/aws-deploy-provider.ts,134,A condition decides whether @aws-sdk/client-s3#S3Client runs
 @aws-sdk/client-s3,AWS-S3-008,Open,ai-os/ai-base/src/persistence/s3.ts,9,"Cannot verify @aws-sdk/client-s3#S3Client maxAttempts, retryMode"
-@aws-sdk/client-s3,AWS-S3-008,Open,ai-os/ai-base/src/sandbox/aws-sandbox.ts,110,"Cannot verify @aws-sdk/client-s3#S3Client maxAttempts, retryMode"
-date-fns,DATEFNS-010,Open,ai-os/ai-base/plugins/web-ui/src/cron-format.ts,82,Unresolved argument of date-fns#addDays
+@aws-sdk/client-s3,AWS-S3-008,Open,ai-os/ai-base/src/sandbox/aws-sandbox.ts,110,A condition decides whether @aws-sdk/client-s3#S3Client runs
+date-fns,DATEFNS-010,Open,ai-os/ai-base/plugins/web-ui/src/cron-format.ts,82,A condition decides whether date-fns#addDays runs
 date-fns,DATEFNS-010,Open,ai-os/ai-base/plugins/web-ui/src/cron-format.ts,92,Unresolved argument of date-fns#addDays
 fastify,FASTIFY-003,Passed,ai-os/ai-base/src/api/server.ts,360,
 fastify,FASTIFY-004,Open,ai-os/ai-base/src/api/server.ts,404,Cannot verify fastify#default handler
@@ -85,13 +85,13 @@ fastify,FASTIFY-020,Open,ai-os/ai-base/src/api/server.ts,404,Cannot verify fasti
 fastify,FASTIFY-023,Open,ai-os/ai-base/src/api/server.ts,404,Cannot verify fastify#default version
 jose,JOSE-002,Passed,ai-os/ai-base/plugins/auth/src/keys.ts,16,
 jose,JOSE-003,Open,ai-os/ai-base/src/auth/signed-token.ts,13,Unresolved argument of jose#CompactSign
-jose,JOSE-005,Open,ai-os/ai-base/src/connectors/oauth.ts,162,Unresolved argument of jose#decodeJwt
+jose,JOSE-005,Open,ai-os/ai-base/src/connectors/oauth.ts,162,A condition decides whether jose#decodeJwt runs
 jose,JOSE-006,Open,ai-os/ai-base/plugins/auth/test/flow.test.ts,88,Cannot verify jose#createLocalJWKSet keys
-jose,JOSE-007,Open,ai-os/ai-base/plugins/portal/src/oidc.ts,99,Cannot verify jose#createRemoteJWKSet timeoutDuration
-jose,JOSE-007,Open,ai-os/ai-base/plugins/portal/src/oidc.ts,103,Cannot verify jose#createRemoteJWKSet timeoutDuration
+jose,JOSE-007,Open,ai-os/ai-base/plugins/portal/src/oidc.ts,99,A condition decides whether jose#createRemoteJWKSet runs
+jose,JOSE-007,Open,ai-os/ai-base/plugins/portal/src/oidc.ts,103,A condition decides whether jose#createRemoteJWKSet runs
 jose,JOSE-008,Passed,ai-os/ai-base/plugins/auth/src/keys.ts,15,
-jose,JOSE-009,Open,ai-os/ai-base/plugins/portal/src/oidc.ts,99,Unresolved argument of jose#createRemoteJWKSet
-jose,JOSE-009,Open,ai-os/ai-base/plugins/portal/src/oidc.ts,103,Unresolved argument of jose#createRemoteJWKSet
+jose,JOSE-009,Open,ai-os/ai-base/plugins/portal/src/oidc.ts,99,A condition decides whether jose#createRemoteJWKSet runs
+jose,JOSE-009,Open,ai-os/ai-base/plugins/portal/src/oidc.ts,103,A condition decides whether jose#createRemoteJWKSet runs
 jose,JOSE-010,Not applicable,ai-os/ai-base/plugins/auth/src/keys.ts,16,
 jose,JOSE-011,Open,ai-os/ai-base/plugins/auth/src/tokens.ts,83,Unresolved argument of jose#SignJWT
 jose,JOSE-011,Passed,ai-os/ai-base/plugins/auth/src/tokens.ts,204,

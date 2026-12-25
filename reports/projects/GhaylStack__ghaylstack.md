@@ -1,26 +1,26 @@
 # GhaylStack/ghaylstack
 
-The scan reported no problems. 77 of the 2,362 checks stayed open.
+The scan reported no problems. 77 of the 2,360 checks stayed open.
 
 | | |
 |---|---|
 | Project | [GhaylStack/ghaylstack](https://github.com/GhaylStack/ghaylstack) |
 | Commit | [`8ba1565`](https://github.com/GhaylStack/ghaylstack/tree/8ba1565bdec4e6360fae0c0ca2978efc185b7490) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 432 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 2,362 checks. A check is one rule applied to one place in the code.
+Code Assist made 2,360 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
-| Passed | 2,283 | The code follows the rule |
+| Passed | 2,281 | The code follows the rule |
 | Open | 77 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 2 | The rule does not concern this place or the installed version |
-| **Total** | **2,362** | |
+| **Total** | **2,360** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 77 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 70 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 7 | It is added in a way that the source does not show completely. |
 | **Total** | **77** | |
 
 <details>
@@ -40,13 +41,13 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `I18NEXT-003` | [clients/admin/src/i18n.ts:67](https://github.com/GhaylStack/ghaylstack/blob/8ba1565bdec4e6360fae0c0ca2978efc185b7490/clients/admin/src/i18n.ts#L67) | Unresolved argument of i18next#default.addResourceBundle |
-| 2 | `I18NEXT-003` | [clients/admin/src/i18n.ts:97](https://github.com/GhaylStack/ghaylstack/blob/8ba1565bdec4e6360fae0c0ca2978efc185b7490/clients/admin/src/i18n.ts#L97) | Unresolved argument of i18next#default.addResourceBundle |
-| 3 | `I18NEXT-003` | [clients/dashboard/src/i18n.ts:81](https://github.com/GhaylStack/ghaylstack/blob/8ba1565bdec4e6360fae0c0ca2978efc185b7490/clients/dashboard/src/i18n.ts#L81) | Unresolved argument of i18next#default.addResourceBundle |
-| 4 | `I18NEXT-003` | [clients/dashboard/src/i18n.ts:111](https://github.com/GhaylStack/ghaylstack/blob/8ba1565bdec4e6360fae0c0ca2978efc185b7490/clients/dashboard/src/i18n.ts#L111) | Unresolved argument of i18next#default.addResourceBundle |
-| 5 | `I18NEXT-016` | [clients/admin/src/i18n.ts:136](https://github.com/GhaylStack/ghaylstack/blob/8ba1565bdec4e6360fae0c0ca2978efc185b7490/clients/admin/src/i18n.ts#L136) | Unresolved argument of i18next#default.on |
-| 6 | `I18NEXT-016` | [clients/dashboard/src/i18n.ts:145](https://github.com/GhaylStack/ghaylstack/blob/8ba1565bdec4e6360fae0c0ca2978efc185b7490/clients/dashboard/src/i18n.ts#L145) | Unresolved argument of i18next#default.on |
-| 7 | `REACT-002` | [clients/admin/src/components/list/field.tsx:28](https://github.com/GhaylStack/ghaylstack/blob/8ba1565bdec4e6360fae0c0ca2978efc185b7490/clients/admin/src/components/list/field.tsx#L28) | Unresolved argument of react#cloneElement |
+| 1 | `I18NEXT-003` | [clients/admin/src/i18n.ts:67](https://github.com/GhaylStack/ghaylstack/blob/8ba1565bdec4e6360fae0c0ca2978efc185b7490/clients/admin/src/i18n.ts#L67) | A condition decides whether i18next#default.addResourceBundle runs |
+| 2 | `I18NEXT-003` | [clients/admin/src/i18n.ts:97](https://github.com/GhaylStack/ghaylstack/blob/8ba1565bdec4e6360fae0c0ca2978efc185b7490/clients/admin/src/i18n.ts#L97) | A condition decides whether i18next#default.addResourceBundle runs |
+| 3 | `I18NEXT-003` | [clients/dashboard/src/i18n.ts:81](https://github.com/GhaylStack/ghaylstack/blob/8ba1565bdec4e6360fae0c0ca2978efc185b7490/clients/dashboard/src/i18n.ts#L81) | A condition decides whether i18next#default.addResourceBundle runs |
+| 4 | `I18NEXT-003` | [clients/dashboard/src/i18n.ts:111](https://github.com/GhaylStack/ghaylstack/blob/8ba1565bdec4e6360fae0c0ca2978efc185b7490/clients/dashboard/src/i18n.ts#L111) | A condition decides whether i18next#default.addResourceBundle runs |
+| 5 | `I18NEXT-016` | [clients/admin/src/i18n.ts:136](https://github.com/GhaylStack/ghaylstack/blob/8ba1565bdec4e6360fae0c0ca2978efc185b7490/clients/admin/src/i18n.ts#L136) | A condition decides whether i18next#default.on runs |
+| 6 | `I18NEXT-016` | [clients/dashboard/src/i18n.ts:145](https://github.com/GhaylStack/ghaylstack/blob/8ba1565bdec4e6360fae0c0ca2978efc185b7490/clients/dashboard/src/i18n.ts#L145) | A condition decides whether i18next#default.on runs |
+| 7 | `REACT-002` | [clients/admin/src/components/list/field.tsx:28](https://github.com/GhaylStack/ghaylstack/blob/8ba1565bdec4e6360fae0c0ca2978efc185b7490/clients/admin/src/components/list/field.tsx#L28) | A condition decides whether react#cloneElement runs |
 | 8 | `TQ-QUERY-002` | [clients/admin/src/App.tsx:20](https://github.com/GhaylStack/ghaylstack/blob/8ba1565bdec4e6360fae0c0ca2978efc185b7490/clients/admin/src/App.tsx#L20) | Cannot verify @tanstack/react-query#QueryClientProvider client |
 | 9 | `TQ-QUERY-002` | [clients/dashboard/src/App.tsx:25](https://github.com/GhaylStack/ghaylstack/blob/8ba1565bdec4e6360fae0c0ca2978efc185b7490/clients/dashboard/src/App.tsx#L25) | Cannot verify @tanstack/react-query#QueryClientProvider client |
 | 10 | `TQ-QUERY-006` | [clients/admin/src/components/tenants/tenant-branding-card.tsx:47](https://github.com/GhaylStack/ghaylstack/blob/8ba1565bdec4e6360fae0c0ca2978efc185b7490/clients/admin/src/components/tenants/tenant-branding-card.tsx#L47) | Cannot verify @tanstack/react-query#useQuery queryKey |
@@ -131,22 +132,21 @@ The following table lists the libraries in this project that have a rule pack.
 | `react-i18next` | 18.0.3 | 0 | 405 | 0 | 0 |
 | `react-hook-form` | 7.93.0 | 0 | 38 | 0 | 0 |
 | `zod` | 4.6.7 | 0 | 33 | 0 | 0 |
-| `i18next` | 27.2.11 | 0 | 10 | 6 | 0 |
 | `@vitejs/plugin-react` | 6.3.1 | 0 | 12 | 0 | 2 |
+| `i18next` | 27.2.11 | 0 | 8 | 6 | 0 |
 | `vite` | 8.4.2 | 0 | 4 | 2 | 0 |
 | `react-dom` | 19.3.1 | 0 | 2 | 0 | 0 |
 | `tailwindcss` | 4.3.5 | 0 | 0 | 0 | 0 |
-| **Total** | | **0** | **2,283** | **77** | **2** |
+| **Total** | | **0** | **2,281** | **77** | **2** |
 
 <details>
-<summary>Results by rule (50 rules)</summary>
+<summary>Results by rule (49 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
 | [`I18NEXT-001`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L369-L371) | 0 | 2 | 0 | 0 |
 | [`I18NEXT-003`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/ResourceStore.js#L105-L113) | 0 | 0 | 4 | 0 |
 | [`I18NEXT-006`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/package.json#L59-L61) | 0 | 2 | 0 | 0 |
-| [`I18NEXT-008`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L520-L534) | 0 | 2 | 0 | 0 |
 | [`I18NEXT-015`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L810-L814) | 0 | 4 | 0 | 0 |
 | [`I18NEXT-016`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/EventEmitter.js#L17-L24) | 0 | 0 | 2 | 0 |
 | [`REACT-002`](https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react/src/jsx/ReactJSXElement.js#L769-L775) | 0 | 0 | 1 | 0 |
@@ -210,7 +210,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/GhaylStack/ghaylstack.git

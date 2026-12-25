@@ -6,8 +6,8 @@ The scan reported no problems. 107 of the 3,763 checks stayed open.
 |---|---|
 | Project | [aws/graph-explorer](https://github.com/aws/graph-explorer), "Graph Explorer" |
 | Commit | [`9f24dad`](https://github.com/aws/graph-explorer/tree/9f24dadee35b68b54d775098a1851c4bada64993) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 1,096 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 107 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 103 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 4 | It is added in a way that the source does not show completely. |
 | **Total** | **107** | |
 
 <details>
@@ -40,11 +41,11 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `CORS-002` | [packages/graph-explorer-proxy-server/src/app.ts:205](https://github.com/aws/graph-explorer/blob/9f24dadee35b68b54d775098a1851c4bada64993/packages/graph-explorer-proxy-server/src/app.ts#L205) | Cannot verify cors#default origin |
-| 2 | `CORS-003` | [packages/graph-explorer-proxy-server/src/app.ts:205](https://github.com/aws/graph-explorer/blob/9f24dadee35b68b54d775098a1851c4bada64993/packages/graph-explorer-proxy-server/src/app.ts#L205) | Cannot verify cors#default origin, methods, allowedHeaders, exposedHeaders, credentials, maxAge, preflightContinue, optionsSuccessStatus, headers |
+| 1 | `CORS-002` | [packages/graph-explorer-proxy-server/src/app.ts:205](https://github.com/aws/graph-explorer/blob/9f24dadee35b68b54d775098a1851c4bada64993/packages/graph-explorer-proxy-server/src/app.ts#L205) | A condition decides whether cors#default runs |
+| 2 | `CORS-003` | [packages/graph-explorer-proxy-server/src/app.ts:205](https://github.com/aws/graph-explorer/blob/9f24dadee35b68b54d775098a1851c4bada64993/packages/graph-explorer-proxy-server/src/app.ts#L205) | A condition decides whether cors#default runs |
 | 3 | `DATEFNS-008` | [packages/graph-explorer/src/utils/formatDate.ts:4](https://github.com/aws/graph-explorer/blob/9f24dadee35b68b54d775098a1851c4bada64993/packages/graph-explorer/src/utils/formatDate.ts#L4) | Unresolved argument of date-fns/format#format |
-| 4 | `EXPRESS-005` | [packages/graph-explorer-proxy-server/src/app.ts:200](https://github.com/aws/graph-explorer/blob/9f24dadee35b68b54d775098a1851c4bada64993/packages/graph-explorer-proxy-server/src/app.ts#L200) | Unresolved argument of express#default |
-| 5 | `EXPRESS-005` | [packages/graph-explorer-proxy-server/src/app.ts:204](https://github.com/aws/graph-explorer/blob/9f24dadee35b68b54d775098a1851c4bada64993/packages/graph-explorer-proxy-server/src/app.ts#L204) | Unresolved argument of express#default |
+| 4 | `EXPRESS-005` | [packages/graph-explorer-proxy-server/src/app.ts:200](https://github.com/aws/graph-explorer/blob/9f24dadee35b68b54d775098a1851c4bada64993/packages/graph-explorer-proxy-server/src/app.ts#L200) | A condition decides whether express#default runs |
+| 5 | `EXPRESS-005` | [packages/graph-explorer-proxy-server/src/app.ts:204](https://github.com/aws/graph-explorer/blob/9f24dadee35b68b54d775098a1851c4bada64993/packages/graph-explorer-proxy-server/src/app.ts#L204) | A condition decides whether express#default runs |
 | 6 | `EXPRESS-005` | [packages/graph-explorer-proxy-server/src/app.ts:231](https://github.com/aws/graph-explorer/blob/9f24dadee35b68b54d775098a1851c4bada64993/packages/graph-explorer-proxy-server/src/app.ts#L231) | Unresolved condition argument of express#default |
 | 7 | `EXPRESS-005` | [packages/graph-explorer-proxy-server/src/app.ts:256](https://github.com/aws/graph-explorer/blob/9f24dadee35b68b54d775098a1851c4bada64993/packages/graph-explorer-proxy-server/src/app.ts#L256) | Unresolved condition argument of express#default |
 | 8 | `REACT-013` | [packages/graph-explorer/src/core/StateProvider/persistence/usePersistenceStatus.ts:10](https://github.com/aws/graph-explorer/blob/9f24dadee35b68b54d775098a1851c4bada64993/packages/graph-explorer/src/core/StateProvider/persistence/usePersistenceStatus.ts#L10) | Unresolved argument of react#useSyncExternalStore |
@@ -300,7 +301,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/aws/graph-explorer.git

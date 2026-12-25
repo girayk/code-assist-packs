@@ -6,8 +6,8 @@ The scan reported no problems. 7 of the 332 checks stayed open.
 |---|---|
 | Project | [1045857717/off-duty-squad](https://github.com/1045857717/off-duty-squad), "带薪摸鱼 — 1–4人带薪摸鱼合作闯关 / 随机构筑无尽生存" |
 | Commit | [`3a0cd9a`](https://github.com/1045857717/off-duty-squad/tree/3a0cd9a1eeab70870b1966bcd8e29bb9f8784585) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 190 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -118,7 +118,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/1045857717/off-duty-squad.git

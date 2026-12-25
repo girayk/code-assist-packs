@@ -1,7 +1,7 @@
 library,rule,outcome,file,line,reason
 jose,JOSE-002,Open,packages/effect/test/jose/Jws.test.ts,74,Unresolved argument of jose#importJWK
-jose,JOSE-002,Open,packages/effect/test/jose/Jws.test.ts,132,Unresolved argument of jose#importJWK
-jose,JOSE-002,Open,packages/effect/test/jose/Jws.test.ts,134,Unresolved argument of jose#importJWK
+jose,JOSE-002,Open,packages/effect/test/jose/Jws.test.ts,132,A condition decides whether jose#importJWK runs
+jose,JOSE-002,Open,packages/effect/test/jose/Jws.test.ts,134,A condition decides whether jose#importJWK runs
 jose,JOSE-003,Open,packages/effect/test/jose/Jws.test.ts,145,Unresolved argument of jose#CompactSign
 jose,JOSE-003,Open,packages/effect/test/jose/Jwt.test.ts,159,Unresolved argument of jose#CompactSign
 jose,JOSE-004,Open,packages/effect/test/jose/Jwe.test.ts,26,Unresolved argument of jose#CompactEncrypt
@@ -11,8 +11,8 @@ jose,JOSE-008,Passed,packages/effect/test/jose/Jwk.test.ts,204,
 jose,JOSE-008,Passed,packages/effect/test/jose/Jwk.test.ts,211,
 jose,JOSE-008,Passed,packages/effect/test/jose/Jwk.test.ts,214,
 jose,JOSE-010,Not applicable,packages/effect/test/jose/Jws.test.ts,74,
-jose,JOSE-010,Open,packages/effect/test/jose/Jws.test.ts,132,Cannot verify jose#importJWK alg
-jose,JOSE-010,Open,packages/effect/test/jose/Jws.test.ts,134,Cannot verify jose#importJWK alg
+jose,JOSE-010,Open,packages/effect/test/jose/Jws.test.ts,132,A condition decides whether jose#importJWK runs
+jose,JOSE-010,Open,packages/effect/test/jose/Jws.test.ts,134,A condition decides whether jose#importJWK runs
 jose,JOSE-011,Passed,packages/effect/test/jose/Jwt.test.ts,65,
 jose,JOSE-011,Passed,packages/effect/test/jose/Jwt.test.ts,80,
 jose,JOSE-012,Passed,packages/effect/test/jose/Jwe.test.ts,18,
@@ -98,7 +98,7 @@ react,REACT-018,Passed,packages/atom/react/src/Hooks.ts,100,
 react,REACT-018,Passed,packages/atom/react/src/Hooks.ts,107,
 react,REACT-018,Passed,packages/atom/react/src/Hooks.ts,116,
 react,REACT-018,Passed,packages/atom/react/src/Hooks.ts,199,
-react,REACT-018,Open,packages/atom/react/src/Hooks.ts,217,Unresolved argument of react#useCallback
+react,REACT-018,Open,packages/atom/react/src/Hooks.ts,217,A condition decides whether react#useCallback runs
 react,REACT-018,Passed,packages/atom/react/src/Hooks.ts,227,
 react,REACT-018,Passed,packages/atom/react/src/Hooks.ts,336,
 react,REACT-018,Passed,packages/atom/react/src/Hooks.ts,505,
@@ -222,8 +222,8 @@ redis,REDIS-008,Open,packages/platform/node/src/NodeRedis.ts,86,Cannot verify re
 @testing-library/react,TLR-014,Passed,packages/atom/react/test/index.test.tsx,784,
 @testing-library/react,TLR-014,Passed,packages/atom/react/test/index.test.tsx,813,
 @testing-library/react,TLR-014,Passed,packages/atom/react/test/index.test.tsx,965,
-valibot,VALIBOT-006,Open,packages/effect/runtimeperf/suites/compiler-rebuild/fixtures/valibot.ts,66,Cannot verify valibot#is ~run
-valibot,VALIBOT-006,Open,packages/effect/runtimeperf/suites/compiler-rebuild/fixtures/valibot.ts,67,Cannot verify valibot#parse ~run
+valibot,VALIBOT-006,Open,packages/effect/runtimeperf/suites/compiler-rebuild/fixtures/valibot.ts,66,A condition decides whether valibot#is runs
+valibot,VALIBOT-006,Open,packages/effect/runtimeperf/suites/compiler-rebuild/fixtures/valibot.ts,67,A condition decides whether valibot#parse runs
 valibot,VALIBOT-006,Open,packages/effect/runtimeperf/suites/moltar/fixtures/valibot.ts,26,Cannot verify valibot#parse ~run
 valibot,VALIBOT-006,Open,packages/effect/runtimeperf/suites/moltar/fixtures/valibot.ts,32,Cannot verify valibot#parse ~run
 valibot,VALIBOT-006,Open,packages/effect/runtimeperf/suites/moltar/fixtures/valibot.ts,41,Cannot verify valibot#is ~run

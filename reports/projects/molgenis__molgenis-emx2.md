@@ -6,8 +6,8 @@ The scan reported no problems. 62 of the 388 checks stayed open.
 |---|---|
 | Project | [molgenis/molgenis-emx2](https://github.com/molgenis/molgenis-emx2) |
 | Commit | [`791bb20`](https://github.com/molgenis/molgenis-emx2/tree/791bb20637955662494c8bef45ee3dba2c65c2a2) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 640 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 62 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 43 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 19 | It is added in a way that the source does not show completely. |
 | **Total** | **62** | |
 
 <details>
@@ -42,9 +43,9 @@ The following table groups the open checks by the reason that Code Assist record
 |---:|---|---|---|
 | 1 | `NUXT-002` | [apps/tailwind-components/app/composables/useSchemaPermissions.ts:18](https://github.com/molgenis/molgenis-emx2/blob/791bb20637955662494c8bef45ee3dba2c65c2a2/apps/tailwind-components/app/composables/useSchemaPermissions.ts#L18) | Unresolved argument of nuxt/app#useAsyncData |
 | 2 | `NUXT-004` | [apps/tailwind-components/tests/vitest/composables/useSchemaPermissions.test.ts:53](https://github.com/molgenis/molgenis-emx2/blob/791bb20637955662494c8bef45ee3dba2c65c2a2/apps/tailwind-components/tests/vitest/composables/useSchemaPermissions.test.ts#L53) | Unresolved argument of nuxt/app#useState |
-| 3 | `NUXT-006` | [apps/catalogue/app/composables/fetchMetadata.ts:28](https://github.com/molgenis/molgenis-emx2/blob/791bb20637955662494c8bef45ee3dba2c65c2a2/apps/catalogue/app/composables/fetchMetadata.ts#L28) | Cannot verify #app#createError statusCode, statusMessage |
-| 4 | `NUXT-006` | [apps/tailwind-components/app/composables/fetchTableData.ts:67](https://github.com/molgenis/molgenis-emx2/blob/791bb20637955662494c8bef45ee3dba2c65c2a2/apps/tailwind-components/app/composables/fetchTableData.ts#L67) | Cannot verify nuxt/app#createError statusCode, statusMessage |
-| 5 | `NUXT-006` | [apps/tailwind-components/app/composables/fetchTableMetadata.ts:18](https://github.com/molgenis/molgenis-emx2/blob/791bb20637955662494c8bef45ee3dba2c65c2a2/apps/tailwind-components/app/composables/fetchTableMetadata.ts#L18) | Cannot verify nuxt/app#createError statusCode, statusMessage |
+| 3 | `NUXT-006` | [apps/catalogue/app/composables/fetchMetadata.ts:28](https://github.com/molgenis/molgenis-emx2/blob/791bb20637955662494c8bef45ee3dba2c65c2a2/apps/catalogue/app/composables/fetchMetadata.ts#L28) | A condition decides whether #app#createError runs |
+| 4 | `NUXT-006` | [apps/tailwind-components/app/composables/fetchTableData.ts:67](https://github.com/molgenis/molgenis-emx2/blob/791bb20637955662494c8bef45ee3dba2c65c2a2/apps/tailwind-components/app/composables/fetchTableData.ts#L67) | A condition decides whether nuxt/app#createError runs |
+| 5 | `NUXT-006` | [apps/tailwind-components/app/composables/fetchTableMetadata.ts:18](https://github.com/molgenis/molgenis-emx2/blob/791bb20637955662494c8bef45ee3dba2c65c2a2/apps/tailwind-components/app/composables/fetchTableMetadata.ts#L18) | A condition decides whether nuxt/app#createError runs |
 | 6 | `VUE-005` | [apps/aggregates/src/main.ts:8](https://github.com/molgenis/molgenis-emx2/blob/791bb20637955662494c8bef45ee3dba2c65c2a2/apps/aggregates/src/main.ts#L8) | Unresolved argument of vue#createApp |
 | 7 | `VUE-005` | [apps/central/src/main.js:35](https://github.com/molgenis/molgenis-emx2/blob/791bb20637955662494c8bef45ee3dba2c65c2a2/apps/central/src/main.js#L35) | Unresolved argument of vue#createApp |
 | 8 | `VUE-005` | [apps/cranio-provider/src/main.ts:8](https://github.com/molgenis/molgenis-emx2/blob/791bb20637955662494c8bef45ee3dba2c65c2a2/apps/cranio-provider/src/main.ts#L8) | Unresolved argument of vue#createApp |
@@ -81,23 +82,23 @@ The following table groups the open checks by the reason that Code Assist record
 | 39 | `VUE-007` | [apps/schema/src/main.js:23](https://github.com/molgenis/molgenis-emx2/blob/791bb20637955662494c8bef45ee3dba2c65c2a2/apps/schema/src/main.js#L23) | Unresolved argument of vue#createApp |
 | 40 | `VUE-007` | [apps/schema/src/main.js:24](https://github.com/molgenis/molgenis-emx2/blob/791bb20637955662494c8bef45ee3dba2c65c2a2/apps/schema/src/main.js#L24) | Unresolved argument of vue#createApp |
 | 41 | `VUE-007` | [apps/settings/src/main.js:54](https://github.com/molgenis/molgenis-emx2/blob/791bb20637955662494c8bef45ee3dba2c65c2a2/apps/settings/src/main.js#L54) | Unresolved argument of vue#createApp |
-| 42 | `VUE-008` | [apps/catalogue/app/stores/useCartStore.ts:66](https://github.com/molgenis/molgenis-emx2/blob/791bb20637955662494c8bef45ee3dba2c65c2a2/apps/catalogue/app/stores/useCartStore.ts#L66) | Unresolved argument of vue#watch |
+| 42 | `VUE-008` | [apps/catalogue/app/stores/useCartStore.ts:66](https://github.com/molgenis/molgenis-emx2/blob/791bb20637955662494c8bef45ee3dba2c65c2a2/apps/catalogue/app/stores/useCartStore.ts#L66) | A condition decides whether vue#watch runs |
 | 43 | `VUE-008` | [apps/directory/src/stores/filtersStore.ts:91](https://github.com/molgenis/molgenis-emx2/blob/791bb20637955662494c8bef45ee3dba2c65c2a2/apps/directory/src/stores/filtersStore.ts#L91) | Unresolved argument of vue#watch |
-| 44 | `VUE-008` | [apps/tailwind-components/app/composables/useForm.ts:36](https://github.com/molgenis/molgenis-emx2/blob/791bb20637955662494c8bef45ee3dba2c65c2a2/apps/tailwind-components/app/composables/useForm.ts#L36) | Unresolved argument of vue#watch |
-| 45 | `VUE-008` | [apps/tailwind-components/app/composables/useForm.ts:57](https://github.com/molgenis/molgenis-emx2/blob/791bb20637955662494c8bef45ee3dba2c65c2a2/apps/tailwind-components/app/composables/useForm.ts#L57) | Unresolved argument of vue#watch |
-| 46 | `VUE-009` | [apps/tailwind-components/app/composables/useFilters.ts:405](https://github.com/molgenis/molgenis-emx2/blob/791bb20637955662494c8bef45ee3dba2c65c2a2/apps/tailwind-components/app/composables/useFilters.ts#L405) | Unresolved argument of vue#computed |
-| 47 | `VUE-009` | [apps/tailwind-components/app/composables/useFilters.ts:419](https://github.com/molgenis/molgenis-emx2/blob/791bb20637955662494c8bef45ee3dba2c65c2a2/apps/tailwind-components/app/composables/useFilters.ts#L419) | Unresolved argument of vue#computed |
-| 48 | `VUE-009` | [apps/tailwind-components/app/composables/useFilters.ts:428](https://github.com/molgenis/molgenis-emx2/blob/791bb20637955662494c8bef45ee3dba2c65c2a2/apps/tailwind-components/app/composables/useFilters.ts#L428) | Unresolved argument of vue#computed |
-| 49 | `VUE-009` | [apps/tailwind-components/app/composables/useFilters.ts:437](https://github.com/molgenis/molgenis-emx2/blob/791bb20637955662494c8bef45ee3dba2c65c2a2/apps/tailwind-components/app/composables/useFilters.ts#L437) | Unresolved argument of vue#computed |
-| 50 | `VUE-009` | [apps/tailwind-components/app/composables/useForm.ts:166](https://github.com/molgenis/molgenis-emx2/blob/791bb20637955662494c8bef45ee3dba2c65c2a2/apps/tailwind-components/app/composables/useForm.ts#L166) | Unresolved argument of vue#computed |
-| 51 | `VUE-009` | [apps/tailwind-components/app/composables/useForm.ts:172](https://github.com/molgenis/molgenis-emx2/blob/791bb20637955662494c8bef45ee3dba2c65c2a2/apps/tailwind-components/app/composables/useForm.ts#L172) | Unresolved argument of vue#computed |
-| 52 | `VUE-009` | [apps/tailwind-components/app/composables/useForm.ts:185](https://github.com/molgenis/molgenis-emx2/blob/791bb20637955662494c8bef45ee3dba2c65c2a2/apps/tailwind-components/app/composables/useForm.ts#L185) | Unresolved argument of vue#computed |
-| 53 | `VUE-009` | [apps/tailwind-components/app/composables/useForm.ts:238](https://github.com/molgenis/molgenis-emx2/blob/791bb20637955662494c8bef45ee3dba2c65c2a2/apps/tailwind-components/app/composables/useForm.ts#L238) | Unresolved argument of vue#computed |
-| 54 | `VUE-009` | [apps/tailwind-components/app/composables/useForm.ts:247](https://github.com/molgenis/molgenis-emx2/blob/791bb20637955662494c8bef45ee3dba2c65c2a2/apps/tailwind-components/app/composables/useForm.ts#L247) | Unresolved argument of vue#computed |
-| 55 | `VUE-009` | [apps/tailwind-components/app/composables/useForm.ts:252](https://github.com/molgenis/molgenis-emx2/blob/791bb20637955662494c8bef45ee3dba2c65c2a2/apps/tailwind-components/app/composables/useForm.ts#L252) | Unresolved argument of vue#computed |
-| 56 | `VUE-009` | [apps/tailwind-components/app/composables/useForm.ts:284](https://github.com/molgenis/molgenis-emx2/blob/791bb20637955662494c8bef45ee3dba2c65c2a2/apps/tailwind-components/app/composables/useForm.ts#L284) | Unresolved argument of vue#computed |
-| 57 | `VUE-009` | [apps/tailwind-components/app/composables/useForm.ts:292](https://github.com/molgenis/molgenis-emx2/blob/791bb20637955662494c8bef45ee3dba2c65c2a2/apps/tailwind-components/app/composables/useForm.ts#L292) | Unresolved argument of vue#computed |
-| 58 | `VUE-009` | [apps/tailwind-components/app/composables/useForm.ts:295](https://github.com/molgenis/molgenis-emx2/blob/791bb20637955662494c8bef45ee3dba2c65c2a2/apps/tailwind-components/app/composables/useForm.ts#L295) | Unresolved argument of vue#computed |
+| 44 | `VUE-008` | [apps/tailwind-components/app/composables/useForm.ts:36](https://github.com/molgenis/molgenis-emx2/blob/791bb20637955662494c8bef45ee3dba2c65c2a2/apps/tailwind-components/app/composables/useForm.ts#L36) | A condition decides whether vue#watch runs |
+| 45 | `VUE-008` | [apps/tailwind-components/app/composables/useForm.ts:57](https://github.com/molgenis/molgenis-emx2/blob/791bb20637955662494c8bef45ee3dba2c65c2a2/apps/tailwind-components/app/composables/useForm.ts#L57) | A condition decides whether vue#watch runs |
+| 46 | `VUE-009` | [apps/tailwind-components/app/composables/useFilters.ts:405](https://github.com/molgenis/molgenis-emx2/blob/791bb20637955662494c8bef45ee3dba2c65c2a2/apps/tailwind-components/app/composables/useFilters.ts#L405) | A condition decides whether vue#computed runs |
+| 47 | `VUE-009` | [apps/tailwind-components/app/composables/useFilters.ts:419](https://github.com/molgenis/molgenis-emx2/blob/791bb20637955662494c8bef45ee3dba2c65c2a2/apps/tailwind-components/app/composables/useFilters.ts#L419) | A condition decides whether vue#computed runs |
+| 48 | `VUE-009` | [apps/tailwind-components/app/composables/useFilters.ts:428](https://github.com/molgenis/molgenis-emx2/blob/791bb20637955662494c8bef45ee3dba2c65c2a2/apps/tailwind-components/app/composables/useFilters.ts#L428) | A condition decides whether vue#computed runs |
+| 49 | `VUE-009` | [apps/tailwind-components/app/composables/useFilters.ts:437](https://github.com/molgenis/molgenis-emx2/blob/791bb20637955662494c8bef45ee3dba2c65c2a2/apps/tailwind-components/app/composables/useFilters.ts#L437) | A condition decides whether vue#computed runs |
+| 50 | `VUE-009` | [apps/tailwind-components/app/composables/useForm.ts:166](https://github.com/molgenis/molgenis-emx2/blob/791bb20637955662494c8bef45ee3dba2c65c2a2/apps/tailwind-components/app/composables/useForm.ts#L166) | A condition decides whether vue#computed runs |
+| 51 | `VUE-009` | [apps/tailwind-components/app/composables/useForm.ts:172](https://github.com/molgenis/molgenis-emx2/blob/791bb20637955662494c8bef45ee3dba2c65c2a2/apps/tailwind-components/app/composables/useForm.ts#L172) | A condition decides whether vue#computed runs |
+| 52 | `VUE-009` | [apps/tailwind-components/app/composables/useForm.ts:185](https://github.com/molgenis/molgenis-emx2/blob/791bb20637955662494c8bef45ee3dba2c65c2a2/apps/tailwind-components/app/composables/useForm.ts#L185) | A condition decides whether vue#computed runs |
+| 53 | `VUE-009` | [apps/tailwind-components/app/composables/useForm.ts:238](https://github.com/molgenis/molgenis-emx2/blob/791bb20637955662494c8bef45ee3dba2c65c2a2/apps/tailwind-components/app/composables/useForm.ts#L238) | A condition decides whether vue#computed runs |
+| 54 | `VUE-009` | [apps/tailwind-components/app/composables/useForm.ts:247](https://github.com/molgenis/molgenis-emx2/blob/791bb20637955662494c8bef45ee3dba2c65c2a2/apps/tailwind-components/app/composables/useForm.ts#L247) | A condition decides whether vue#computed runs |
+| 55 | `VUE-009` | [apps/tailwind-components/app/composables/useForm.ts:252](https://github.com/molgenis/molgenis-emx2/blob/791bb20637955662494c8bef45ee3dba2c65c2a2/apps/tailwind-components/app/composables/useForm.ts#L252) | A condition decides whether vue#computed runs |
+| 56 | `VUE-009` | [apps/tailwind-components/app/composables/useForm.ts:284](https://github.com/molgenis/molgenis-emx2/blob/791bb20637955662494c8bef45ee3dba2c65c2a2/apps/tailwind-components/app/composables/useForm.ts#L284) | A condition decides whether vue#computed runs |
+| 57 | `VUE-009` | [apps/tailwind-components/app/composables/useForm.ts:292](https://github.com/molgenis/molgenis-emx2/blob/791bb20637955662494c8bef45ee3dba2c65c2a2/apps/tailwind-components/app/composables/useForm.ts#L292) | A condition decides whether vue#computed runs |
+| 58 | `VUE-009` | [apps/tailwind-components/app/composables/useForm.ts:295](https://github.com/molgenis/molgenis-emx2/blob/791bb20637955662494c8bef45ee3dba2c65c2a2/apps/tailwind-components/app/composables/useForm.ts#L295) | A condition decides whether vue#computed runs |
 | 59 | `VUE-010` | [apps/catalogue/app/stores/useCartStore.ts:14](https://github.com/molgenis/molgenis-emx2/blob/791bb20637955662494c8bef45ee3dba2c65c2a2/apps/catalogue/app/stores/useCartStore.ts#L14) | Unresolved argument of vue#reactive |
 | 60 | `VUE-010` | [apps/tailwind-components/app/composables/useFilters.ts:815](https://github.com/molgenis/molgenis-emx2/blob/791bb20637955662494c8bef45ee3dba2c65c2a2/apps/tailwind-components/app/composables/useFilters.ts#L815) | Unresolved argument of vue#readonly |
 | 61 | `VUE-010` | [apps/tailwind-components/tests/vitest/composables/useFiltersBoolTree.test.ts:25](https://github.com/molgenis/molgenis-emx2/blob/791bb20637955662494c8bef45ee3dba2c65c2a2/apps/tailwind-components/tests/vitest/composables/useFiltersBoolTree.test.ts#L25) | Unresolved argument of vue#reactive |
@@ -176,7 +177,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/molgenis/molgenis-emx2.git

@@ -1,26 +1,26 @@
 # OfficialSubham/Self-Life-Household-Inventory-Tracker
 
-The scan reported no problems. 43 of the 212 checks stayed open.
+The scan reported no problems. 43 of the 205 checks stayed open.
 
 | | |
 |---|---|
 | Project | [OfficialSubham/Self-Life-Household-Inventory-Tracker](https://github.com/OfficialSubham/Self-Life-Household-Inventory-Tracker) |
 | Commit | [`157d1fb`](https://github.com/OfficialSubham/Self-Life-Household-Inventory-Tracker/tree/157d1fb249aa7b9eccb82caa52ed4afc55f90385) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 55 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 212 checks. A check is one rule applied to one place in the code.
+Code Assist made 205 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
-| Passed | 120 | The code follows the rule |
+| Passed | 113 | The code follows the rule |
 | Open | 43 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 49 | The rule does not concern this place or the installed version |
-| **Total** | **212** | |
+| **Total** | **205** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
@@ -32,8 +32,9 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 29 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 16 | It is added in a way that the source does not show completely. |
 | A configuration value cannot be read | 14 | For example, a function builds the configuration. |
+| A value cannot be read with certainty | 13 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | **Total** | **43** | |
 
 <details>
@@ -41,13 +42,13 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `JWT-001` | [app/api/createHome/route.ts:17](https://github.com/OfficialSubham/Self-Life-Household-Inventory-Tracker/blob/157d1fb249aa7b9eccb82caa52ed4afc55f90385/app/api/createHome/route.ts#L17) | Unresolved argument of jsonwebtoken#sign |
-| 2 | `JWT-001` | [app/api/joinHome/route.ts:25](https://github.com/OfficialSubham/Self-Life-Household-Inventory-Tracker/blob/157d1fb249aa7b9eccb82caa52ed4afc55f90385/app/api/joinHome/route.ts#L25) | Unresolved argument of jsonwebtoken#sign |
+| 1 | `JWT-001` | [app/api/createHome/route.ts:17](https://github.com/OfficialSubham/Self-Life-Household-Inventory-Tracker/blob/157d1fb249aa7b9eccb82caa52ed4afc55f90385/app/api/createHome/route.ts#L17) | A condition decides whether jsonwebtoken#sign runs |
+| 2 | `JWT-001` | [app/api/joinHome/route.ts:25](https://github.com/OfficialSubham/Self-Life-Household-Inventory-Tracker/blob/157d1fb249aa7b9eccb82caa52ed4afc55f90385/app/api/joinHome/route.ts#L25) | A condition decides whether jsonwebtoken#sign runs |
 | 3 | `JWT-002` | [actions/homeActions.ts:97](https://github.com/OfficialSubham/Self-Life-Household-Inventory-Tracker/blob/157d1fb249aa7b9eccb82caa52ed4afc55f90385/actions/homeActions.ts#L97) | Unresolved argument of jsonwebtoken#sign |
 | 4 | `JWT-002` | [app/api/auth/login/route.ts:48](https://github.com/OfficialSubham/Self-Life-Household-Inventory-Tracker/blob/157d1fb249aa7b9eccb82caa52ed4afc55f90385/app/api/auth/login/route.ts#L48) | Unresolved argument of jsonwebtoken#sign |
 | 5 | `JWT-002` | [app/api/auth/register/route.ts:44](https://github.com/OfficialSubham/Self-Life-Household-Inventory-Tracker/blob/157d1fb249aa7b9eccb82caa52ed4afc55f90385/app/api/auth/register/route.ts#L44) | Unresolved argument of jsonwebtoken#sign |
-| 6 | `JWT-002` | [app/api/createHome/route.ts:17](https://github.com/OfficialSubham/Self-Life-Household-Inventory-Tracker/blob/157d1fb249aa7b9eccb82caa52ed4afc55f90385/app/api/createHome/route.ts#L17) | Unresolved argument of jsonwebtoken#sign |
-| 7 | `JWT-002` | [app/api/joinHome/route.ts:25](https://github.com/OfficialSubham/Self-Life-Household-Inventory-Tracker/blob/157d1fb249aa7b9eccb82caa52ed4afc55f90385/app/api/joinHome/route.ts#L25) | Unresolved argument of jsonwebtoken#sign |
+| 6 | `JWT-002` | [app/api/createHome/route.ts:17](https://github.com/OfficialSubham/Self-Life-Household-Inventory-Tracker/blob/157d1fb249aa7b9eccb82caa52ed4afc55f90385/app/api/createHome/route.ts#L17) | A condition decides whether jsonwebtoken#sign runs |
+| 7 | `JWT-002` | [app/api/joinHome/route.ts:25](https://github.com/OfficialSubham/Self-Life-Household-Inventory-Tracker/blob/157d1fb249aa7b9eccb82caa52ed4afc55f90385/app/api/joinHome/route.ts#L25) | A condition decides whether jsonwebtoken#sign runs |
 | 8 | `JWT-003` | [actions/user.ts:19](https://github.com/OfficialSubham/Self-Life-Household-Inventory-Tracker/blob/157d1fb249aa7b9eccb82caa52ed4afc55f90385/actions/user.ts#L19) | Unresolved argument of jsonwebtoken#verify |
 | 9 | `JWT-003` | [actions/user.ts:45](https://github.com/OfficialSubham/Self-Life-Household-Inventory-Tracker/blob/157d1fb249aa7b9eccb82caa52ed4afc55f90385/actions/user.ts#L45) | Unresolved argument of jsonwebtoken#verify |
 | 10 | `JWT-003` | [actions/user.ts:85](https://github.com/OfficialSubham/Self-Life-Household-Inventory-Tracker/blob/157d1fb249aa7b9eccb82caa52ed4afc55f90385/actions/user.ts#L85) | Unresolved argument of jsonwebtoken#verify |
@@ -58,18 +59,18 @@ The following table groups the open checks by the reason that Code Assist record
 | 15 | `JWT-004` | [actions/user.ts:85](https://github.com/OfficialSubham/Self-Life-Household-Inventory-Tracker/blob/157d1fb249aa7b9eccb82caa52ed4afc55f90385/actions/user.ts#L85) | Unresolved argument of jsonwebtoken#verify |
 | 16 | `JWT-004` | [lib/auth.ts:12](https://github.com/OfficialSubham/Self-Life-Household-Inventory-Tracker/blob/157d1fb249aa7b9eccb82caa52ed4afc55f90385/lib/auth.ts#L12) | Unresolved argument of jsonwebtoken#verify |
 | 17 | `JWT-004` | [proxy.ts:27](https://github.com/OfficialSubham/Self-Life-Household-Inventory-Tracker/blob/157d1fb249aa7b9eccb82caa52ed4afc55f90385/proxy.ts#L27) | Unresolved argument of jsonwebtoken#verify |
-| 18 | `JWT-006` | [app/api/createHome/route.ts:17](https://github.com/OfficialSubham/Self-Life-Household-Inventory-Tracker/blob/157d1fb249aa7b9eccb82caa52ed4afc55f90385/app/api/createHome/route.ts#L17) | Cannot verify jsonwebtoken#sign expiresInSeconds |
-| 19 | `JWT-006` | [app/api/joinHome/route.ts:25](https://github.com/OfficialSubham/Self-Life-Household-Inventory-Tracker/blob/157d1fb249aa7b9eccb82caa52ed4afc55f90385/app/api/joinHome/route.ts#L25) | Cannot verify jsonwebtoken#sign expiresInSeconds |
-| 20 | `JWT-007` | [app/api/createHome/route.ts:17](https://github.com/OfficialSubham/Self-Life-Household-Inventory-Tracker/blob/157d1fb249aa7b9eccb82caa52ed4afc55f90385/app/api/createHome/route.ts#L17) | Cannot verify jsonwebtoken#sign expiresInMinutes, notBeforeInMinutes, notBeforeInSeconds, headers |
-| 21 | `JWT-007` | [app/api/joinHome/route.ts:25](https://github.com/OfficialSubham/Self-Life-Household-Inventory-Tracker/blob/157d1fb249aa7b9eccb82caa52ed4afc55f90385/app/api/joinHome/route.ts#L25) | Cannot verify jsonwebtoken#sign expiresInMinutes, notBeforeInMinutes, notBeforeInSeconds, headers |
-| 22 | `JWT-008` | [app/api/createHome/route.ts:17](https://github.com/OfficialSubham/Self-Life-Household-Inventory-Tracker/blob/157d1fb249aa7b9eccb82caa52ed4afc55f90385/app/api/createHome/route.ts#L17) | Cannot verify jsonwebtoken#sign algorithm |
-| 23 | `JWT-008` | [app/api/joinHome/route.ts:25](https://github.com/OfficialSubham/Self-Life-Household-Inventory-Tracker/blob/157d1fb249aa7b9eccb82caa52ed4afc55f90385/app/api/joinHome/route.ts#L25) | Cannot verify jsonwebtoken#sign algorithm |
-| 24 | `JWT-011` | [app/api/createHome/route.ts:17](https://github.com/OfficialSubham/Self-Life-Household-Inventory-Tracker/blob/157d1fb249aa7b9eccb82caa52ed4afc55f90385/app/api/createHome/route.ts#L17) | Cannot verify jsonwebtoken#sign noTimestamp |
-| 25 | `JWT-011` | [app/api/joinHome/route.ts:25](https://github.com/OfficialSubham/Self-Life-Household-Inventory-Tracker/blob/157d1fb249aa7b9eccb82caa52ed4afc55f90385/app/api/joinHome/route.ts#L25) | Cannot verify jsonwebtoken#sign noTimestamp |
-| 26 | `JWT-012` | [app/api/createHome/route.ts:17](https://github.com/OfficialSubham/Self-Life-Household-Inventory-Tracker/blob/157d1fb249aa7b9eccb82caa52ed4afc55f90385/app/api/createHome/route.ts#L17) | Cannot verify jsonwebtoken#sign mutatePayload, allowInsecureKeySizes, allowInvalidAsymmetricKeyTypes |
-| 27 | `JWT-012` | [app/api/joinHome/route.ts:25](https://github.com/OfficialSubham/Self-Life-Household-Inventory-Tracker/blob/157d1fb249aa7b9eccb82caa52ed4afc55f90385/app/api/joinHome/route.ts#L25) | Cannot verify jsonwebtoken#sign mutatePayload, allowInsecureKeySizes, allowInvalidAsymmetricKeyTypes |
-| 28 | `JWT-015` | [app/api/createHome/route.ts:17](https://github.com/OfficialSubham/Self-Life-Household-Inventory-Tracker/blob/157d1fb249aa7b9eccb82caa52ed4afc55f90385/app/api/createHome/route.ts#L17) | Cannot verify jsonwebtoken#sign header |
-| 29 | `JWT-015` | [app/api/joinHome/route.ts:25](https://github.com/OfficialSubham/Self-Life-Household-Inventory-Tracker/blob/157d1fb249aa7b9eccb82caa52ed4afc55f90385/app/api/joinHome/route.ts#L25) | Cannot verify jsonwebtoken#sign header |
+| 18 | `JWT-006` | [app/api/createHome/route.ts:17](https://github.com/OfficialSubham/Self-Life-Household-Inventory-Tracker/blob/157d1fb249aa7b9eccb82caa52ed4afc55f90385/app/api/createHome/route.ts#L17) | A condition decides whether jsonwebtoken#sign runs |
+| 19 | `JWT-006` | [app/api/joinHome/route.ts:25](https://github.com/OfficialSubham/Self-Life-Household-Inventory-Tracker/blob/157d1fb249aa7b9eccb82caa52ed4afc55f90385/app/api/joinHome/route.ts#L25) | A condition decides whether jsonwebtoken#sign runs |
+| 20 | `JWT-007` | [app/api/createHome/route.ts:17](https://github.com/OfficialSubham/Self-Life-Household-Inventory-Tracker/blob/157d1fb249aa7b9eccb82caa52ed4afc55f90385/app/api/createHome/route.ts#L17) | A condition decides whether jsonwebtoken#sign runs |
+| 21 | `JWT-007` | [app/api/joinHome/route.ts:25](https://github.com/OfficialSubham/Self-Life-Household-Inventory-Tracker/blob/157d1fb249aa7b9eccb82caa52ed4afc55f90385/app/api/joinHome/route.ts#L25) | A condition decides whether jsonwebtoken#sign runs |
+| 22 | `JWT-008` | [app/api/createHome/route.ts:17](https://github.com/OfficialSubham/Self-Life-Household-Inventory-Tracker/blob/157d1fb249aa7b9eccb82caa52ed4afc55f90385/app/api/createHome/route.ts#L17) | A condition decides whether jsonwebtoken#sign runs |
+| 23 | `JWT-008` | [app/api/joinHome/route.ts:25](https://github.com/OfficialSubham/Self-Life-Household-Inventory-Tracker/blob/157d1fb249aa7b9eccb82caa52ed4afc55f90385/app/api/joinHome/route.ts#L25) | A condition decides whether jsonwebtoken#sign runs |
+| 24 | `JWT-011` | [app/api/createHome/route.ts:17](https://github.com/OfficialSubham/Self-Life-Household-Inventory-Tracker/blob/157d1fb249aa7b9eccb82caa52ed4afc55f90385/app/api/createHome/route.ts#L17) | A condition decides whether jsonwebtoken#sign runs |
+| 25 | `JWT-011` | [app/api/joinHome/route.ts:25](https://github.com/OfficialSubham/Self-Life-Household-Inventory-Tracker/blob/157d1fb249aa7b9eccb82caa52ed4afc55f90385/app/api/joinHome/route.ts#L25) | A condition decides whether jsonwebtoken#sign runs |
+| 26 | `JWT-012` | [app/api/createHome/route.ts:17](https://github.com/OfficialSubham/Self-Life-Household-Inventory-Tracker/blob/157d1fb249aa7b9eccb82caa52ed4afc55f90385/app/api/createHome/route.ts#L17) | A condition decides whether jsonwebtoken#sign runs |
+| 27 | `JWT-012` | [app/api/joinHome/route.ts:25](https://github.com/OfficialSubham/Self-Life-Household-Inventory-Tracker/blob/157d1fb249aa7b9eccb82caa52ed4afc55f90385/app/api/joinHome/route.ts#L25) | A condition decides whether jsonwebtoken#sign runs |
+| 28 | `JWT-015` | [app/api/createHome/route.ts:17](https://github.com/OfficialSubham/Self-Life-Household-Inventory-Tracker/blob/157d1fb249aa7b9eccb82caa52ed4afc55f90385/app/api/createHome/route.ts#L17) | A condition decides whether jsonwebtoken#sign runs |
+| 29 | `JWT-015` | [app/api/joinHome/route.ts:25](https://github.com/OfficialSubham/Self-Life-Household-Inventory-Tracker/blob/157d1fb249aa7b9eccb82caa52ed4afc55f90385/app/api/joinHome/route.ts#L25) | A condition decides whether jsonwebtoken#sign runs |
 | 30 | `NEXT-CONFIG-001` | [next.config.js:1](https://github.com/OfficialSubham/Self-Life-Household-Inventory-Tracker/blob/157d1fb249aa7b9eccb82caa52ed4afc55f90385/next.config.js#L1) | Unresolved configuration field pageExtensions |
 | 31 | `NEXT-CONFIG-001` | [next.config.ts:1](https://github.com/OfficialSubham/Self-Life-Household-Inventory-Tracker/blob/157d1fb249aa7b9eccb82caa52ed4afc55f90385/next.config.ts#L1) | Unresolved configuration field pageExtensions |
 | 32 | `NEXT-CONFIG-002` | [next.config.js:1](https://github.com/OfficialSubham/Self-Life-Household-Inventory-Tracker/blob/157d1fb249aa7b9eccb82caa52ed4afc55f90385/next.config.js#L1) | Unresolved configuration field distDir |
@@ -94,7 +95,7 @@ The following table lists the libraries in this project that have a rule pack.
 | Library | Installed | Failed | Passed | Open | Not applicable |
 |---|---|---:|---:|---:|---:|
 | `jsonwebtoken` | 9.0.3 | 0 | 14 | 29 | 37 |
-| `drizzle-orm` | 0.45.2 | 0 | 73 | 0 | 0 |
+| `drizzle-orm` | 0.45.2 | 0 | 66 | 0 | 0 |
 | `next` | 16.2.4 | 0 | 0 | 14 | 2 |
 | `react` | 19.2.4 | 0 | 15 | 0 | 0 |
 | `nodemailer` | 8.0.10 | 0 | 0 | 0 | 10 |
@@ -103,10 +104,10 @@ The following table lists the libraries in this project that have a rule pack.
 | `pg` | 8.20.0 | 0 | 0 | 0 | 0 |
 | `react-dom` | 19.2.4 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 4.2.2 | 0 | 0 | 0 | 0 |
-| **Total** | | **0** | **120** | **43** | **49** |
+| **Total** | | **0** | **113** | **43** | **49** |
 
 <details>
-<summary>Results by rule (51 rules)</summary>
+<summary>Results by rule (50 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
@@ -116,7 +117,6 @@ The following table lists the libraries in this project that have a rule pack.
 | [`DRIZZLE-010`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/node-postgres/driver.ts#L91-L140) | 0 | 1 | 0 | 0 |
 | [`DRIZZLE-012`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/query-promise.ts#L27-L34) | 0 | 51 | 0 | 0 |
 | [`DRIZZLE-018`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/insert.ts#L84-L90) | 0 | 3 | 0 | 0 |
-| [`DRIZZLE-019`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/dialect.ts#L140-L149) | 0 | 7 | 0 | 0 |
 | [`JWT-001`](https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/sign.js#L140-L141) | 0 | 3 | 2 | 0 |
 | [`JWT-002`](https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/sign.js#L110-L112) | 0 | 0 | 5 | 0 |
 | [`JWT-003`](https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/verify.js#L59-L65) | 0 | 0 | 5 | 0 |
@@ -179,7 +179,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/OfficialSubham/Self-Life-Household-Inventory-Tracker.git

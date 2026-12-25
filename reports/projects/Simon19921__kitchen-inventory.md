@@ -1,26 +1,26 @@
 # Simon19921/kitchen-inventory
 
-The scan reported no problems. 26 of the 3,170 checks stayed open.
+The scan reported no problems. 26 of the 3,023 checks stayed open.
 
 | | |
 |---|---|
 | Project | [Simon19921/kitchen-inventory](https://github.com/Simon19921/kitchen-inventory) |
 | Commit | [`fe7867a`](https://github.com/Simon19921/kitchen-inventory/tree/fe7867af70184b17fd43a21950fadee2f720d62b) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 416 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 3,170 checks. A check is one rule applied to one place in the code.
+Code Assist made 3,023 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
-| Passed | 3,128 | The code follows the rule |
+| Passed | 2,981 | The code follows the rule |
 | Open | 26 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 16 | The rule does not concern this place or the installed version |
-| **Total** | **3,170** | |
+| **Total** | **3,023** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
@@ -79,22 +79,21 @@ The following table lists the libraries in this project that have a rule pack.
 | `react` | 19.3.1 | 0 | 440 | 0 | 0 |
 | `vitest` | 5.1.2 | 0 | 293 | 0 | 0 |
 | `zod` | 4.6.7 | 0 | 174 | 0 | 0 |
-| `i18next` | 27.2.16 | 0 | 152 | 0 | 0 |
 | `react-i18next` | 18.0.4 | 0 | 141 | 0 | 0 |
 | `@supabase/supabase-js` | 2.121.0 | 0 | 10 | 24 | 0 |
 | `@vitejs/plugin-react` | 6.4.0 | 0 | 5 | 0 | 1 |
+| `i18next` | 27.2.16 | 0 | 5 | 0 | 0 |
 | `react-dom` | 19.3.1 | 0 | 3 | 0 | 0 |
 | `vite` | 8.4.5 | 0 | 0 | 2 | 0 |
 | `tailwindcss` | 4.3.5 | 0 | 0 | 0 | 0 |
-| **Total** | | **0** | **3,128** | **26** | **16** |
+| **Total** | | **0** | **2,981** | **26** | **16** |
 
 <details>
-<summary>Results by rule (45 rules)</summary>
+<summary>Results by rule (44 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
 | [`I18NEXT-001`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L369-L371) | 0 | 1 | 0 | 0 |
-| [`I18NEXT-008`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L520-L534) | 0 | 147 | 0 | 0 |
 | [`I18NEXT-010`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L689-L722) | 0 | 2 | 0 | 0 |
 | [`I18NEXT-011`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L338-L367) | 0 | 1 | 0 | 0 |
 | [`I18NEXT-016`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/EventEmitter.js#L17-L24) | 0 | 1 | 0 | 0 |
@@ -155,7 +154,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Simon19921/kitchen-inventory.git

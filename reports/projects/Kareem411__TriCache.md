@@ -6,8 +6,8 @@ The scan reported no problems. 115 of the 1,364 checks stayed open.
 |---|---|
 | Project | [Kareem411/TriCache](https://github.com/Kareem411/TriCache), "Node.js caching with bounded memory, Redis/Valkey sharing, tag invalidation, stale-while-revalidate, per-process request coalescing, framework adapters, and optional local disk spill." |
 | Commit | [`63608bb`](https://github.com/Kareem411/TriCache/tree/63608bb47d9f09a3f39392cc1e5d3aed52707b7d) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 366 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,9 +32,9 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 66 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 52 | It is added in a way that the source does not show completely. |
 | A configuration value cannot be read | 40 | For example, a function builds the configuration. |
-| A module or registration cannot be read | 5 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 19 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | An export or result cannot be read | 2 | Another function builds it. |
 | The rendered output cannot be read | 2 | It comes from other components or from a condition. |
 | **Total** | **115** | |
@@ -53,53 +53,53 @@ The following table groups the open checks by the reason that Code Assist record
 | 7 | `FASTIFY-021` | [examples/fastify-api/src/server.ts:65](https://github.com/Kareem411/TriCache/blob/63608bb47d9f09a3f39392cc1e5d3aed52707b7d/examples/fastify-api/src/server.ts#L65) | Cannot verify fastify#default schema.body |
 | 8 | `FASTIFY-021` | [examples/fastify-api/src/server.ts:88](https://github.com/Kareem411/TriCache/blob/63608bb47d9f09a3f39392cc1e5d3aed52707b7d/examples/fastify-api/src/server.ts#L88) | Cannot verify fastify#default schema.body |
 | 9 | `FASTIFY-021` | [examples/fastify-api/src/server.ts:90](https://github.com/Kareem411/TriCache/blob/63608bb47d9f09a3f39392cc1e5d3aed52707b7d/examples/fastify-api/src/server.ts#L90) | Cannot verify fastify#default schema.body |
-| 10 | `IOREDIS-001` | [src/cache-service.ts:1900](https://github.com/Kareem411/TriCache/blob/63608bb47d9f09a3f39392cc1e5d3aed52707b7d/src/cache-service.ts#L1900) | Unresolved argument of ioredis#Cluster |
-| 11 | `IOREDIS-001` | [src/cache-service.ts:3266](https://github.com/Kareem411/TriCache/blob/63608bb47d9f09a3f39392cc1e5d3aed52707b7d/src/cache-service.ts#L3266) | Unresolved argument of ioredis#Cluster |
-| 12 | `IOREDIS-005` | [src/cache-service.ts:1900](https://github.com/Kareem411/TriCache/blob/63608bb47d9f09a3f39392cc1e5d3aed52707b7d/src/cache-service.ts#L1900) | Cannot verify ioredis#Cluster subscriberNodeRole |
-| 13 | `IOREDIS-005` | [src/cache-service.ts:3266](https://github.com/Kareem411/TriCache/blob/63608bb47d9f09a3f39392cc1e5d3aed52707b7d/src/cache-service.ts#L3266) | Cannot verify ioredis#Cluster subscriberNodeRole |
-| 14 | `IOREDIS-009` | [src/cache-service.ts:1910](https://github.com/Kareem411/TriCache/blob/63608bb47d9f09a3f39392cc1e5d3aed52707b7d/src/cache-service.ts#L1910) | Cannot verify ioredis#Redis protocol |
-| 15 | `IOREDIS-009` | [src/cache-service.ts:1923](https://github.com/Kareem411/TriCache/blob/63608bb47d9f09a3f39392cc1e5d3aed52707b7d/src/cache-service.ts#L1923) | Cannot verify ioredis#Redis protocol |
-| 16 | `IOREDIS-009` | [src/cache-service.ts:3287](https://github.com/Kareem411/TriCache/blob/63608bb47d9f09a3f39392cc1e5d3aed52707b7d/src/cache-service.ts#L3287) | Cannot verify ioredis#Redis protocol |
-| 17 | `IOREDIS-009` | [src/cache-service.ts:3308](https://github.com/Kareem411/TriCache/blob/63608bb47d9f09a3f39392cc1e5d3aed52707b7d/src/cache-service.ts#L3308) | Cannot verify ioredis#Redis protocol |
-| 18 | `IOREDIS-009` | [src/cli.ts:186](https://github.com/Kareem411/TriCache/blob/63608bb47d9f09a3f39392cc1e5d3aed52707b7d/src/cli.ts#L186) | Cannot verify ioredis#Redis protocol |
+| 10 | `IOREDIS-001` | [src/cache-service.ts:1900](https://github.com/Kareem411/TriCache/blob/63608bb47d9f09a3f39392cc1e5d3aed52707b7d/src/cache-service.ts#L1900) | A condition decides whether ioredis#Cluster runs |
+| 11 | `IOREDIS-001` | [src/cache-service.ts:3266](https://github.com/Kareem411/TriCache/blob/63608bb47d9f09a3f39392cc1e5d3aed52707b7d/src/cache-service.ts#L3266) | A condition decides whether ioredis#Cluster runs |
+| 12 | `IOREDIS-005` | [src/cache-service.ts:1900](https://github.com/Kareem411/TriCache/blob/63608bb47d9f09a3f39392cc1e5d3aed52707b7d/src/cache-service.ts#L1900) | A condition decides whether ioredis#Cluster runs |
+| 13 | `IOREDIS-005` | [src/cache-service.ts:3266](https://github.com/Kareem411/TriCache/blob/63608bb47d9f09a3f39392cc1e5d3aed52707b7d/src/cache-service.ts#L3266) | A condition decides whether ioredis#Cluster runs |
+| 14 | `IOREDIS-009` | [src/cache-service.ts:1910](https://github.com/Kareem411/TriCache/blob/63608bb47d9f09a3f39392cc1e5d3aed52707b7d/src/cache-service.ts#L1910) | A condition decides whether ioredis#Redis runs |
+| 15 | `IOREDIS-009` | [src/cache-service.ts:1923](https://github.com/Kareem411/TriCache/blob/63608bb47d9f09a3f39392cc1e5d3aed52707b7d/src/cache-service.ts#L1923) | A condition decides whether ioredis#Redis runs |
+| 16 | `IOREDIS-009` | [src/cache-service.ts:3287](https://github.com/Kareem411/TriCache/blob/63608bb47d9f09a3f39392cc1e5d3aed52707b7d/src/cache-service.ts#L3287) | A condition decides whether ioredis#Redis runs |
+| 17 | `IOREDIS-009` | [src/cache-service.ts:3308](https://github.com/Kareem411/TriCache/blob/63608bb47d9f09a3f39392cc1e5d3aed52707b7d/src/cache-service.ts#L3308) | A condition decides whether ioredis#Redis runs |
+| 18 | `IOREDIS-009` | [src/cli.ts:186](https://github.com/Kareem411/TriCache/blob/63608bb47d9f09a3f39392cc1e5d3aed52707b7d/src/cli.ts#L186) | A condition decides whether ioredis#Redis runs |
 | 19 | `IOREDIS-009` | [tests/integration/redis-fixture.ts:28](https://github.com/Kareem411/TriCache/blob/63608bb47d9f09a3f39392cc1e5d3aed52707b7d/tests/integration/redis-fixture.ts#L28) | Cannot verify ioredis#Redis protocol |
-| 20 | `IOREDIS-010` | [src/cache-service.ts:1910](https://github.com/Kareem411/TriCache/blob/63608bb47d9f09a3f39392cc1e5d3aed52707b7d/src/cache-service.ts#L1910) | Cannot verify ioredis#Redis sentinels |
-| 21 | `IOREDIS-010` | [src/cache-service.ts:1923](https://github.com/Kareem411/TriCache/blob/63608bb47d9f09a3f39392cc1e5d3aed52707b7d/src/cache-service.ts#L1923) | Cannot verify ioredis#Redis sentinels |
-| 22 | `IOREDIS-010` | [src/cache-service.ts:3287](https://github.com/Kareem411/TriCache/blob/63608bb47d9f09a3f39392cc1e5d3aed52707b7d/src/cache-service.ts#L3287) | Cannot verify ioredis#Redis sentinels |
-| 23 | `IOREDIS-010` | [src/cache-service.ts:3308](https://github.com/Kareem411/TriCache/blob/63608bb47d9f09a3f39392cc1e5d3aed52707b7d/src/cache-service.ts#L3308) | Cannot verify ioredis#Redis sentinels |
-| 24 | `IOREDIS-010` | [src/cli.ts:186](https://github.com/Kareem411/TriCache/blob/63608bb47d9f09a3f39392cc1e5d3aed52707b7d/src/cli.ts#L186) | Cannot verify ioredis#Redis sentinels |
+| 20 | `IOREDIS-010` | [src/cache-service.ts:1910](https://github.com/Kareem411/TriCache/blob/63608bb47d9f09a3f39392cc1e5d3aed52707b7d/src/cache-service.ts#L1910) | A condition decides whether ioredis#Redis runs |
+| 21 | `IOREDIS-010` | [src/cache-service.ts:1923](https://github.com/Kareem411/TriCache/blob/63608bb47d9f09a3f39392cc1e5d3aed52707b7d/src/cache-service.ts#L1923) | A condition decides whether ioredis#Redis runs |
+| 22 | `IOREDIS-010` | [src/cache-service.ts:3287](https://github.com/Kareem411/TriCache/blob/63608bb47d9f09a3f39392cc1e5d3aed52707b7d/src/cache-service.ts#L3287) | A condition decides whether ioredis#Redis runs |
+| 23 | `IOREDIS-010` | [src/cache-service.ts:3308](https://github.com/Kareem411/TriCache/blob/63608bb47d9f09a3f39392cc1e5d3aed52707b7d/src/cache-service.ts#L3308) | A condition decides whether ioredis#Redis runs |
+| 24 | `IOREDIS-010` | [src/cli.ts:186](https://github.com/Kareem411/TriCache/blob/63608bb47d9f09a3f39392cc1e5d3aed52707b7d/src/cli.ts#L186) | A condition decides whether ioredis#Redis runs |
 | 25 | `IOREDIS-010` | [tests/integration/redis-fixture.ts:28](https://github.com/Kareem411/TriCache/blob/63608bb47d9f09a3f39392cc1e5d3aed52707b7d/tests/integration/redis-fixture.ts#L28) | Cannot verify ioredis#Redis sentinels |
-| 26 | `IOREDIS-011` | [src/cache-service.ts:1910](https://github.com/Kareem411/TriCache/blob/63608bb47d9f09a3f39392cc1e5d3aed52707b7d/src/cache-service.ts#L1910) | Cannot verify ioredis#Redis name |
-| 27 | `IOREDIS-011` | [src/cache-service.ts:1923](https://github.com/Kareem411/TriCache/blob/63608bb47d9f09a3f39392cc1e5d3aed52707b7d/src/cache-service.ts#L1923) | Cannot verify ioredis#Redis name |
-| 28 | `IOREDIS-011` | [src/cache-service.ts:3287](https://github.com/Kareem411/TriCache/blob/63608bb47d9f09a3f39392cc1e5d3aed52707b7d/src/cache-service.ts#L3287) | Cannot verify ioredis#Redis name |
-| 29 | `IOREDIS-011` | [src/cache-service.ts:3308](https://github.com/Kareem411/TriCache/blob/63608bb47d9f09a3f39392cc1e5d3aed52707b7d/src/cache-service.ts#L3308) | Cannot verify ioredis#Redis name |
-| 30 | `IOREDIS-011` | [src/cli.ts:186](https://github.com/Kareem411/TriCache/blob/63608bb47d9f09a3f39392cc1e5d3aed52707b7d/src/cli.ts#L186) | Cannot verify ioredis#Redis name |
-| 31 | `IOREDIS-013` | [src/cache-service.ts:1900](https://github.com/Kareem411/TriCache/blob/63608bb47d9f09a3f39392cc1e5d3aed52707b7d/src/cache-service.ts#L1900) | Cannot verify ioredis#Cluster scaleReads |
-| 32 | `IOREDIS-013` | [src/cache-service.ts:3266](https://github.com/Kareem411/TriCache/blob/63608bb47d9f09a3f39392cc1e5d3aed52707b7d/src/cache-service.ts#L3266) | Cannot verify ioredis#Cluster scaleReads |
-| 33 | `IOREDIS-014` | [src/cache-service.ts:1900](https://github.com/Kareem411/TriCache/blob/63608bb47d9f09a3f39392cc1e5d3aed52707b7d/src/cache-service.ts#L1900) | Cannot verify ioredis#Cluster shardedSubscriberHealthCheckInterval |
-| 34 | `IOREDIS-014` | [src/cache-service.ts:3266](https://github.com/Kareem411/TriCache/blob/63608bb47d9f09a3f39392cc1e5d3aed52707b7d/src/cache-service.ts#L3266) | Cannot verify ioredis#Cluster shardedSubscriberHealthCheckInterval |
-| 35 | `IOREDIS-016` | [src/cache-service.ts:1910](https://github.com/Kareem411/TriCache/blob/63608bb47d9f09a3f39392cc1e5d3aed52707b7d/src/cache-service.ts#L1910) | Cannot verify ioredis#Redis retryStrategy |
-| 36 | `IOREDIS-016` | [src/cache-service.ts:1923](https://github.com/Kareem411/TriCache/blob/63608bb47d9f09a3f39392cc1e5d3aed52707b7d/src/cache-service.ts#L1923) | Cannot verify ioredis#Redis retryStrategy |
-| 37 | `IOREDIS-016` | [src/cache-service.ts:3287](https://github.com/Kareem411/TriCache/blob/63608bb47d9f09a3f39392cc1e5d3aed52707b7d/src/cache-service.ts#L3287) | Cannot verify ioredis#Redis retryStrategy |
-| 38 | `IOREDIS-016` | [src/cache-service.ts:3308](https://github.com/Kareem411/TriCache/blob/63608bb47d9f09a3f39392cc1e5d3aed52707b7d/src/cache-service.ts#L3308) | Cannot verify ioredis#Redis retryStrategy |
-| 39 | `IOREDIS-016` | [src/cli.ts:186](https://github.com/Kareem411/TriCache/blob/63608bb47d9f09a3f39392cc1e5d3aed52707b7d/src/cli.ts#L186) | Cannot verify ioredis#Redis retryStrategy |
+| 26 | `IOREDIS-011` | [src/cache-service.ts:1910](https://github.com/Kareem411/TriCache/blob/63608bb47d9f09a3f39392cc1e5d3aed52707b7d/src/cache-service.ts#L1910) | A condition decides whether ioredis#Redis runs |
+| 27 | `IOREDIS-011` | [src/cache-service.ts:1923](https://github.com/Kareem411/TriCache/blob/63608bb47d9f09a3f39392cc1e5d3aed52707b7d/src/cache-service.ts#L1923) | A condition decides whether ioredis#Redis runs |
+| 28 | `IOREDIS-011` | [src/cache-service.ts:3287](https://github.com/Kareem411/TriCache/blob/63608bb47d9f09a3f39392cc1e5d3aed52707b7d/src/cache-service.ts#L3287) | A condition decides whether ioredis#Redis runs |
+| 29 | `IOREDIS-011` | [src/cache-service.ts:3308](https://github.com/Kareem411/TriCache/blob/63608bb47d9f09a3f39392cc1e5d3aed52707b7d/src/cache-service.ts#L3308) | A condition decides whether ioredis#Redis runs |
+| 30 | `IOREDIS-011` | [src/cli.ts:186](https://github.com/Kareem411/TriCache/blob/63608bb47d9f09a3f39392cc1e5d3aed52707b7d/src/cli.ts#L186) | A condition decides whether ioredis#Redis runs |
+| 31 | `IOREDIS-013` | [src/cache-service.ts:1900](https://github.com/Kareem411/TriCache/blob/63608bb47d9f09a3f39392cc1e5d3aed52707b7d/src/cache-service.ts#L1900) | A condition decides whether ioredis#Cluster runs |
+| 32 | `IOREDIS-013` | [src/cache-service.ts:3266](https://github.com/Kareem411/TriCache/blob/63608bb47d9f09a3f39392cc1e5d3aed52707b7d/src/cache-service.ts#L3266) | A condition decides whether ioredis#Cluster runs |
+| 33 | `IOREDIS-014` | [src/cache-service.ts:1900](https://github.com/Kareem411/TriCache/blob/63608bb47d9f09a3f39392cc1e5d3aed52707b7d/src/cache-service.ts#L1900) | A condition decides whether ioredis#Cluster runs |
+| 34 | `IOREDIS-014` | [src/cache-service.ts:3266](https://github.com/Kareem411/TriCache/blob/63608bb47d9f09a3f39392cc1e5d3aed52707b7d/src/cache-service.ts#L3266) | A condition decides whether ioredis#Cluster runs |
+| 35 | `IOREDIS-016` | [src/cache-service.ts:1910](https://github.com/Kareem411/TriCache/blob/63608bb47d9f09a3f39392cc1e5d3aed52707b7d/src/cache-service.ts#L1910) | A condition decides whether ioredis#Redis runs |
+| 36 | `IOREDIS-016` | [src/cache-service.ts:1923](https://github.com/Kareem411/TriCache/blob/63608bb47d9f09a3f39392cc1e5d3aed52707b7d/src/cache-service.ts#L1923) | A condition decides whether ioredis#Redis runs |
+| 37 | `IOREDIS-016` | [src/cache-service.ts:3287](https://github.com/Kareem411/TriCache/blob/63608bb47d9f09a3f39392cc1e5d3aed52707b7d/src/cache-service.ts#L3287) | A condition decides whether ioredis#Redis runs |
+| 38 | `IOREDIS-016` | [src/cache-service.ts:3308](https://github.com/Kareem411/TriCache/blob/63608bb47d9f09a3f39392cc1e5d3aed52707b7d/src/cache-service.ts#L3308) | A condition decides whether ioredis#Redis runs |
+| 39 | `IOREDIS-016` | [src/cli.ts:186](https://github.com/Kareem411/TriCache/blob/63608bb47d9f09a3f39392cc1e5d3aed52707b7d/src/cli.ts#L186) | A condition decides whether ioredis#Redis runs |
 | 40 | `IOREDIS-016` | [tests/integration/redis-fixture.ts:28](https://github.com/Kareem411/TriCache/blob/63608bb47d9f09a3f39392cc1e5d3aed52707b7d/tests/integration/redis-fixture.ts#L28) | Cannot verify ioredis#Redis retryStrategy |
-| 41 | `IOREDIS-017` | [src/cache-service.ts:1910](https://github.com/Kareem411/TriCache/blob/63608bb47d9f09a3f39392cc1e5d3aed52707b7d/src/cache-service.ts#L1910) | Cannot verify ioredis#Redis maxRetriesPerRequest |
-| 42 | `IOREDIS-017` | [src/cache-service.ts:1923](https://github.com/Kareem411/TriCache/blob/63608bb47d9f09a3f39392cc1e5d3aed52707b7d/src/cache-service.ts#L1923) | Cannot verify ioredis#Redis maxRetriesPerRequest |
-| 43 | `IOREDIS-017` | [src/cache-service.ts:3287](https://github.com/Kareem411/TriCache/blob/63608bb47d9f09a3f39392cc1e5d3aed52707b7d/src/cache-service.ts#L3287) | Cannot verify ioredis#Redis maxRetriesPerRequest |
-| 44 | `IOREDIS-017` | [src/cache-service.ts:3308](https://github.com/Kareem411/TriCache/blob/63608bb47d9f09a3f39392cc1e5d3aed52707b7d/src/cache-service.ts#L3308) | Cannot verify ioredis#Redis maxRetriesPerRequest |
-| 45 | `IOREDIS-017` | [src/cli.ts:186](https://github.com/Kareem411/TriCache/blob/63608bb47d9f09a3f39392cc1e5d3aed52707b7d/src/cli.ts#L186) | Cannot verify ioredis#Redis maxRetriesPerRequest |
+| 41 | `IOREDIS-017` | [src/cache-service.ts:1910](https://github.com/Kareem411/TriCache/blob/63608bb47d9f09a3f39392cc1e5d3aed52707b7d/src/cache-service.ts#L1910) | A condition decides whether ioredis#Redis runs |
+| 42 | `IOREDIS-017` | [src/cache-service.ts:1923](https://github.com/Kareem411/TriCache/blob/63608bb47d9f09a3f39392cc1e5d3aed52707b7d/src/cache-service.ts#L1923) | A condition decides whether ioredis#Redis runs |
+| 43 | `IOREDIS-017` | [src/cache-service.ts:3287](https://github.com/Kareem411/TriCache/blob/63608bb47d9f09a3f39392cc1e5d3aed52707b7d/src/cache-service.ts#L3287) | A condition decides whether ioredis#Redis runs |
+| 44 | `IOREDIS-017` | [src/cache-service.ts:3308](https://github.com/Kareem411/TriCache/blob/63608bb47d9f09a3f39392cc1e5d3aed52707b7d/src/cache-service.ts#L3308) | A condition decides whether ioredis#Redis runs |
+| 45 | `IOREDIS-017` | [src/cli.ts:186](https://github.com/Kareem411/TriCache/blob/63608bb47d9f09a3f39392cc1e5d3aed52707b7d/src/cli.ts#L186) | A condition decides whether ioredis#Redis runs |
 | 46 | `IOREDIS-017` | [tests/integration/redis-fixture.ts:28](https://github.com/Kareem411/TriCache/blob/63608bb47d9f09a3f39392cc1e5d3aed52707b7d/tests/integration/redis-fixture.ts#L28) | Cannot verify ioredis#Redis maxRetriesPerRequest |
-| 47 | `IOREDIS-018` | [src/cache-service.ts:1900](https://github.com/Kareem411/TriCache/blob/63608bb47d9f09a3f39392cc1e5d3aed52707b7d/src/cache-service.ts#L1900) | Cannot verify ioredis#Cluster redisOptions.retryStrategy, redisOptions.enableOfflineQueue, redisOptions.readOnly, redisOptions.maintNotifications, redisOptions. |
-| 48 | `IOREDIS-018` | [src/cache-service.ts:3266](https://github.com/Kareem411/TriCache/blob/63608bb47d9f09a3f39392cc1e5d3aed52707b7d/src/cache-service.ts#L3266) | Cannot verify ioredis#Cluster redisOptions.retryStrategy, redisOptions.enableOfflineQueue, redisOptions.readOnly, redisOptions.maintNotifications, redisOptions. |
-| 49 | `IOREDIS-019` | [src/cache-service.ts:1910](https://github.com/Kareem411/TriCache/blob/63608bb47d9f09a3f39392cc1e5d3aed52707b7d/src/cache-service.ts#L1910) | Cannot verify ioredis#Redis himportFieldsets |
-| 50 | `IOREDIS-019` | [src/cache-service.ts:1923](https://github.com/Kareem411/TriCache/blob/63608bb47d9f09a3f39392cc1e5d3aed52707b7d/src/cache-service.ts#L1923) | Cannot verify ioredis#Redis himportFieldsets |
-| 51 | `IOREDIS-019` | [src/cache-service.ts:3287](https://github.com/Kareem411/TriCache/blob/63608bb47d9f09a3f39392cc1e5d3aed52707b7d/src/cache-service.ts#L3287) | Cannot verify ioredis#Redis himportFieldsets |
-| 52 | `IOREDIS-019` | [src/cache-service.ts:3308](https://github.com/Kareem411/TriCache/blob/63608bb47d9f09a3f39392cc1e5d3aed52707b7d/src/cache-service.ts#L3308) | Cannot verify ioredis#Redis himportFieldsets |
-| 53 | `IOREDIS-019` | [src/cli.ts:186](https://github.com/Kareem411/TriCache/blob/63608bb47d9f09a3f39392cc1e5d3aed52707b7d/src/cli.ts#L186) | Cannot verify ioredis#Redis himportFieldsets |
+| 47 | `IOREDIS-018` | [src/cache-service.ts:1900](https://github.com/Kareem411/TriCache/blob/63608bb47d9f09a3f39392cc1e5d3aed52707b7d/src/cache-service.ts#L1900) | A condition decides whether ioredis#Cluster runs |
+| 48 | `IOREDIS-018` | [src/cache-service.ts:3266](https://github.com/Kareem411/TriCache/blob/63608bb47d9f09a3f39392cc1e5d3aed52707b7d/src/cache-service.ts#L3266) | A condition decides whether ioredis#Cluster runs |
+| 49 | `IOREDIS-019` | [src/cache-service.ts:1910](https://github.com/Kareem411/TriCache/blob/63608bb47d9f09a3f39392cc1e5d3aed52707b7d/src/cache-service.ts#L1910) | A condition decides whether ioredis#Redis runs |
+| 50 | `IOREDIS-019` | [src/cache-service.ts:1923](https://github.com/Kareem411/TriCache/blob/63608bb47d9f09a3f39392cc1e5d3aed52707b7d/src/cache-service.ts#L1923) | A condition decides whether ioredis#Redis runs |
+| 51 | `IOREDIS-019` | [src/cache-service.ts:3287](https://github.com/Kareem411/TriCache/blob/63608bb47d9f09a3f39392cc1e5d3aed52707b7d/src/cache-service.ts#L3287) | A condition decides whether ioredis#Redis runs |
+| 52 | `IOREDIS-019` | [src/cache-service.ts:3308](https://github.com/Kareem411/TriCache/blob/63608bb47d9f09a3f39392cc1e5d3aed52707b7d/src/cache-service.ts#L3308) | A condition decides whether ioredis#Redis runs |
+| 53 | `IOREDIS-019` | [src/cli.ts:186](https://github.com/Kareem411/TriCache/blob/63608bb47d9f09a3f39392cc1e5d3aed52707b7d/src/cli.ts#L186) | A condition decides whether ioredis#Redis runs |
 | 54 | `IOREDIS-019` | [tests/integration/redis-fixture.ts:28](https://github.com/Kareem411/TriCache/blob/63608bb47d9f09a3f39392cc1e5d3aed52707b7d/tests/integration/redis-fixture.ts#L28) | Cannot verify ioredis#Redis himportFieldsets |
-| 55 | `IOREDIS-021` | [src/cache-service.ts:1900](https://github.com/Kareem411/TriCache/blob/63608bb47d9f09a3f39392cc1e5d3aed52707b7d/src/cache-service.ts#L1900) | Cannot verify ioredis#Cluster himportFieldsets |
-| 56 | `IOREDIS-021` | [src/cache-service.ts:3266](https://github.com/Kareem411/TriCache/blob/63608bb47d9f09a3f39392cc1e5d3aed52707b7d/src/cache-service.ts#L3266) | Cannot verify ioredis#Cluster himportFieldsets |
+| 55 | `IOREDIS-021` | [src/cache-service.ts:1900](https://github.com/Kareem411/TriCache/blob/63608bb47d9f09a3f39392cc1e5d3aed52707b7d/src/cache-service.ts#L1900) | A condition decides whether ioredis#Cluster runs |
+| 56 | `IOREDIS-021` | [src/cache-service.ts:3266](https://github.com/Kareem411/TriCache/blob/63608bb47d9f09a3f39392cc1e5d3aed52707b7d/src/cache-service.ts#L3266) | A condition decides whether ioredis#Cluster runs |
 | 57 | `NEST-DI-002` | [examples/nestjs-microservice/src/main.ts:19](https://github.com/Kareem411/TriCache/blob/63608bb47d9f09a3f39392cc1e5d3aed52707b7d/examples/nestjs-microservice/src/main.ts#L19) | Unresolved lookup lifetime |
 | 58 | `NEST-DI-003` | [examples/nestjs-microservice/src/main.ts:19](https://github.com/Kareem411/TriCache/blob/63608bb47d9f09a3f39392cc1e5d3aed52707b7d/examples/nestjs-microservice/src/main.ts#L19) | Unresolved lookup lifetime |
 | 59 | `NEST-DI-006` | [examples/nestjs-microservice/src/items.service.ts:22](https://github.com/Kareem411/TriCache/blob/63608bb47d9f09a3f39392cc1e5d3aed52707b7d/examples/nestjs-microservice/src/items.service.ts#L22) | unavailable value TRICACHE_SERVICE at examples/nestjs-microservice/src/items.service.ts:22 |
@@ -153,11 +153,11 @@ The following table groups the open checks by the reason that Code Assist record
 | 107 | `NEST-ROUTE-002` | [examples/nestjs-microservice/src/notes.controller.ts:32](https://github.com/Kareem411/TriCache/blob/63608bb47d9f09a3f39392cc1e5d3aed52707b7d/examples/nestjs-microservice/src/notes.controller.ts#L32) | Unresolved application route settings |
 | 108 | `NEXT-FETCH-001` | [examples/nextjs/app/layout.tsx:1](https://github.com/Kareem411/TriCache/blob/63608bb47d9f09a3f39392cc1e5d3aed52707b7d/examples/nextjs/app/layout.tsx#L1) | Unresolved nested view calls |
 | 109 | `NEXT-RSC-001` | [examples/nextjs/app/layout.tsx:1](https://github.com/Kareem411/TriCache/blob/63608bb47d9f09a3f39392cc1e5d3aed52707b7d/examples/nextjs/app/layout.tsx#L1) | Unresolved nested view calls |
-| 110 | `REDIS-002` | [bench/compare/app.ts:36](https://github.com/Kareem411/TriCache/blob/63608bb47d9f09a3f39392cc1e5d3aed52707b7d/bench/compare/app.ts#L36) | Cannot verify redis#createClient unstableResp3, unstableResp3Modules |
-| 111 | `REDIS-003` | [bench/compare/app.ts:36](https://github.com/Kareem411/TriCache/blob/63608bb47d9f09a3f39392cc1e5d3aed52707b7d/bench/compare/app.ts#L36) | Cannot verify redis#createClient RESP |
-| 112 | `REDIS-006` | [bench/compare/app.ts:36](https://github.com/Kareem411/TriCache/blob/63608bb47d9f09a3f39392cc1e5d3aed52707b7d/bench/compare/app.ts#L36) | Cannot verify redis#createClient RESP |
-| 113 | `REDIS-007` | [bench/compare/app.ts:36](https://github.com/Kareem411/TriCache/blob/63608bb47d9f09a3f39392cc1e5d3aed52707b7d/bench/compare/app.ts#L36) | Cannot verify redis#createClient emitInvalidate |
-| 114 | `REDIS-008` | [bench/compare/app.ts:36](https://github.com/Kareem411/TriCache/blob/63608bb47d9f09a3f39392cc1e5d3aed52707b7d/bench/compare/app.ts#L36) | Cannot verify redis#createClient RESP |
+| 110 | `REDIS-002` | [bench/compare/app.ts:36](https://github.com/Kareem411/TriCache/blob/63608bb47d9f09a3f39392cc1e5d3aed52707b7d/bench/compare/app.ts#L36) | A condition decides whether redis#createClient runs |
+| 111 | `REDIS-003` | [bench/compare/app.ts:36](https://github.com/Kareem411/TriCache/blob/63608bb47d9f09a3f39392cc1e5d3aed52707b7d/bench/compare/app.ts#L36) | A condition decides whether redis#createClient runs |
+| 112 | `REDIS-006` | [bench/compare/app.ts:36](https://github.com/Kareem411/TriCache/blob/63608bb47d9f09a3f39392cc1e5d3aed52707b7d/bench/compare/app.ts#L36) | A condition decides whether redis#createClient runs |
+| 113 | `REDIS-007` | [bench/compare/app.ts:36](https://github.com/Kareem411/TriCache/blob/63608bb47d9f09a3f39392cc1e5d3aed52707b7d/bench/compare/app.ts#L36) | A condition decides whether redis#createClient runs |
+| 114 | `REDIS-008` | [bench/compare/app.ts:36](https://github.com/Kareem411/TriCache/blob/63608bb47d9f09a3f39392cc1e5d3aed52707b7d/bench/compare/app.ts#L36) | A condition decides whether redis#createClient runs |
 | 115 | `TQ-TABLE-002` | [examples/nextjs/components/products/data-table.tsx:28](https://github.com/Kareem411/TriCache/blob/63608bb47d9f09a3f39392cc1e5d3aed52707b7d/examples/nextjs/components/products/data-table.tsx#L28) | Cannot verify @tanstack/react-table#useTable features |
 
 </details>
@@ -296,7 +296,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Kareem411/TriCache.git

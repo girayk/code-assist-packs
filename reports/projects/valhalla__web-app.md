@@ -6,8 +6,8 @@ The scan reported no problems. 14 of the 3,509 checks stayed open.
 |---|---|
 | Project | [valhalla/web-app](https://github.com/valhalla/web-app), "Web interface for Valhalla routing engine" |
 | Commit | [`4ee782e`](https://github.com/valhalla/web-app/tree/4ee782e7b6e51a6e1ea0ed05b6856c704a0dfa57) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 189 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 14 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 8 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 6 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | **Total** | **14** | |
 
 <details>
@@ -40,20 +41,20 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `DATEFNS-008` | [src/components/ui/date-time-button.tsx:52](https://github.com/valhalla/web-app/blob/4ee782e7b6e51a6e1ea0ed05b6856c704a0dfa57/src/components/ui/date-time-button.tsx#L52) | Unresolved argument of date-fns#format |
-| 2 | `DATEFNS-008` | [src/components/ui/date-time-button.tsx:53](https://github.com/valhalla/web-app/blob/4ee782e7b6e51a6e1ea0ed05b6856c704a0dfa57/src/components/ui/date-time-button.tsx#L53) | Unresolved argument of date-fns#format |
-| 3 | `DATEFNS-008` | [src/components/ui/date-time-button.tsx:71](https://github.com/valhalla/web-app/blob/4ee782e7b6e51a6e1ea0ed05b6856c704a0dfa57/src/components/ui/date-time-button.tsx#L71) | Unresolved argument of date-fns#format |
+| 1 | `DATEFNS-008` | [src/components/ui/date-time-button.tsx:52](https://github.com/valhalla/web-app/blob/4ee782e7b6e51a6e1ea0ed05b6856c704a0dfa57/src/components/ui/date-time-button.tsx#L52) | A condition decides whether date-fns#format runs |
+| 2 | `DATEFNS-008` | [src/components/ui/date-time-button.tsx:53](https://github.com/valhalla/web-app/blob/4ee782e7b6e51a6e1ea0ed05b6856c704a0dfa57/src/components/ui/date-time-button.tsx#L53) | A condition decides whether date-fns#format runs |
+| 3 | `DATEFNS-008` | [src/components/ui/date-time-button.tsx:71](https://github.com/valhalla/web-app/blob/4ee782e7b6e51a6e1ea0ed05b6856c704a0dfa57/src/components/ui/date-time-button.tsx#L71) | A condition decides whether date-fns#format runs |
 | 4 | `DATEFNS-009` | [src/components/ui/date-time-button.tsx:48](https://github.com/valhalla/web-app/blob/4ee782e7b6e51a6e1ea0ed05b6856c704a0dfa57/src/components/ui/date-time-button.tsx#L48) | Unresolved argument of date-fns#parseISO |
 | 5 | `DATEFNS-009` | [src/components/ui/date-time-button.tsx:69](https://github.com/valhalla/web-app/blob/4ee782e7b6e51a6e1ea0ed05b6856c704a0dfa57/src/components/ui/date-time-button.tsx#L69) | Unresolved argument of date-fns#parseISO |
 | 6 | `DATEFNS-013` | [src/utils/date-time.ts:4](https://github.com/valhalla/web-app/blob/4ee782e7b6e51a6e1ea0ed05b6856c704a0dfa57/src/utils/date-time.ts#L4) | Cannot verify date-fns#intervalToDuration start, end |
-| 7 | `DATEFNS-015` | [src/components/data-info-table.tsx:82](https://github.com/valhalla/web-app/blob/4ee782e7b6e51a6e1ea0ed05b6856c704a0dfa57/src/components/data-info-table.tsx#L82) | Unresolved argument of date-fns#formatDistanceToNow |
-| 8 | `TLUE-011` | [src/components/map/parts/map-info-popup.spec.tsx:35](https://github.com/valhalla/web-app/blob/4ee782e7b6e51a6e1ea0ed05b6856c704a0dfa57/src/components/map/parts/map-info-popup.spec.tsx#L35) | Unresolved argument of @testing-library/user-event#default.setup |
-| 9 | `TLUE-030` | [src/components/map/parts/map-info-popup.spec.tsx:35](https://github.com/valhalla/web-app/blob/4ee782e7b6e51a6e1ea0ed05b6856c704a0dfa57/src/components/map/parts/map-info-popup.spec.tsx#L35) | Cannot verify @testing-library/user-event#default.setup ctrlKey, shiftKey, altKey, metaKey, skipHover, skipClick, delay, advanceTimers, applyAccept, autoModify, |
+| 7 | `DATEFNS-015` | [src/components/data-info-table.tsx:82](https://github.com/valhalla/web-app/blob/4ee782e7b6e51a6e1ea0ed05b6856c704a0dfa57/src/components/data-info-table.tsx#L82) | A condition decides whether date-fns#formatDistanceToNow runs |
+| 8 | `TLUE-011` | [src/components/map/parts/map-info-popup.spec.tsx:35](https://github.com/valhalla/web-app/blob/4ee782e7b6e51a6e1ea0ed05b6856c704a0dfa57/src/components/map/parts/map-info-popup.spec.tsx#L35) | A condition decides whether @testing-library/user-event#default.setup runs |
+| 9 | `TLUE-030` | [src/components/map/parts/map-info-popup.spec.tsx:35](https://github.com/valhalla/web-app/blob/4ee782e7b6e51a6e1ea0ed05b6856c704a0dfa57/src/components/map/parts/map-info-popup.spec.tsx#L35) | A condition decides whether @testing-library/user-event#default.setup runs |
 | 10 | `TQ-QUERY-002` | [src/lib/tanstack-query/root-provider.tsx:28](https://github.com/valhalla/web-app/blob/4ee782e7b6e51a6e1ea0ed05b6856c704a0dfa57/src/lib/tanstack-query/root-provider.tsx#L28) | Cannot verify @tanstack/react-query#QueryClientProvider client |
 | 11 | `TQ-ROUTER-004` | [src/routes.tsx:83](https://github.com/valhalla/web-app/blob/4ee782e7b6e51a6e1ea0ed05b6856c704a0dfa57/src/routes.tsx#L83) | Cannot verify @tanstack/react-router#createRouter routeTree |
 | 12 | `TQ-ROUTER-005` | [src/index.tsx:24](https://github.com/valhalla/web-app/blob/4ee782e7b6e51a6e1ea0ed05b6856c704a0dfa57/src/index.tsx#L24) | Cannot verify @tanstack/react-router#RouterProvider router |
-| 13 | `TQ-ROUTER-008` | [src/routes.spec.ts:22](https://github.com/valhalla/web-app/blob/4ee782e7b6e51a6e1ea0ed05b6856c704a0dfa57/src/routes.spec.ts#L22) | Unresolved argument of @tanstack/react-router#redirect |
-| 14 | `TQ-ROUTER-008` | [src/routes.tsx:68](https://github.com/valhalla/web-app/blob/4ee782e7b6e51a6e1ea0ed05b6856c704a0dfa57/src/routes.tsx#L68) | Unresolved argument of @tanstack/react-router#redirect |
+| 13 | `TQ-ROUTER-008` | [src/routes.spec.ts:22](https://github.com/valhalla/web-app/blob/4ee782e7b6e51a6e1ea0ed05b6856c704a0dfa57/src/routes.spec.ts#L22) | A condition decides whether @tanstack/react-router#redirect runs |
+| 14 | `TQ-ROUTER-008` | [src/routes.tsx:68](https://github.com/valhalla/web-app/blob/4ee782e7b6e51a6e1ea0ed05b6856c704a0dfa57/src/routes.tsx#L68) | A condition decides whether @tanstack/react-router#redirect runs |
 
 </details>
 
@@ -177,7 +178,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/valhalla/web-app.git

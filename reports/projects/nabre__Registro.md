@@ -6,8 +6,8 @@ The scan reported no problems. 24 of the 322 checks stayed open.
 |---|---|
 | Project | [nabre/Registro](https://github.com/nabre/Registro), "Registro di classe per docenti: calendario delle lezioni, classi e persone in formazione, piani lezione e momenti di valutazione." |
 | Commit | [`8cb146a`](https://github.com/nabre/Registro/tree/8cb146a4b52ce3b4e6bc791dd1f562c1e07dfb6f) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 1,462 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 24 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 13 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 11 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | **Total** | **24** | |
 
 <details>
@@ -40,27 +41,27 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `REACT-DOM-001` | [ui/assistantWindow.tsx:36](https://github.com/nabre/Registro/blob/8cb146a4b52ce3b4e6bc791dd1f562c1e07dfb6f/ui/assistantWindow.tsx#L36) | Unresolved argument of react-dom/client#createRoot |
-| 2 | `REACT-DOM-001` | [ui/main.tsx:180](https://github.com/nabre/Registro/blob/8cb146a4b52ce3b4e6bc791dd1f562c1e07dfb6f/ui/main.tsx#L180) | Unresolved argument of react-dom/client#createRoot |
-| 3 | `REACT-DOM-001` | [ui/projection.tsx:46](https://github.com/nabre/Registro/blob/8cb146a4b52ce3b4e6bc791dd1f562c1e07dfb6f/ui/projection.tsx#L46) | Unresolved argument of react-dom/client#createRoot |
-| 4 | `REACT-DOM-003` | [ui/components/hint.tsx:178](https://github.com/nabre/Registro/blob/8cb146a4b52ce3b4e6bc791dd1f562c1e07dfb6f/ui/components/hint.tsx#L178) | Unresolved argument of react-dom#createPortal |
+| 1 | `REACT-DOM-001` | [ui/assistantWindow.tsx:36](https://github.com/nabre/Registro/blob/8cb146a4b52ce3b4e6bc791dd1f562c1e07dfb6f/ui/assistantWindow.tsx#L36) | A condition decides whether react-dom/client#createRoot runs |
+| 2 | `REACT-DOM-001` | [ui/main.tsx:180](https://github.com/nabre/Registro/blob/8cb146a4b52ce3b4e6bc791dd1f562c1e07dfb6f/ui/main.tsx#L180) | A condition decides whether react-dom/client#createRoot runs |
+| 3 | `REACT-DOM-001` | [ui/projection.tsx:46](https://github.com/nabre/Registro/blob/8cb146a4b52ce3b4e6bc791dd1f562c1e07dfb6f/ui/projection.tsx#L46) | A condition decides whether react-dom/client#createRoot runs |
+| 4 | `REACT-DOM-003` | [ui/components/hint.tsx:178](https://github.com/nabre/Registro/blob/8cb146a4b52ce3b4e6bc791dd1f562c1e07dfb6f/ui/components/hint.tsx#L178) | A condition decides whether react-dom#createPortal runs |
 | 5 | `VALIBOT-006` | [contract/schemas.ts:144](https://github.com/nabre/Registro/blob/8cb146a4b52ce3b4e6bc791dd1f562c1e07dfb6f/contract/schemas.ts#L144) | Cannot verify valibot#safeParse ~run |
 | 6 | `VALIBOT-007` | [contract/schemas.ts:162](https://github.com/nabre/Registro/blob/8cb146a4b52ce3b4e6bc791dd1f562c1e07dfb6f/contract/schemas.ts#L162) | Cannot verify valibot#pipe ~run |
-| 7 | `VALIBOT-007` | [contract/schemas.ts:385](https://github.com/nabre/Registro/blob/8cb146a4b52ce3b4e6bc791dd1f562c1e07dfb6f/contract/schemas.ts#L385) | Cannot verify valibot#pipe ~run |
+| 7 | `VALIBOT-007` | [contract/schemas.ts:385](https://github.com/nabre/Registro/blob/8cb146a4b52ce3b4e6bc791dd1f562c1e07dfb6f/contract/schemas.ts#L385) | A condition decides whether valibot#pipe runs |
 | 8 | `VALIBOT-008` | [contract/schemas.ts:162](https://github.com/nabre/Registro/blob/8cb146a4b52ce3b4e6bc791dd1f562c1e07dfb6f/contract/schemas.ts#L162) | Unresolved argument of valibot#pipe |
-| 9 | `VALIBOT-008` | [contract/schemas.ts:385](https://github.com/nabre/Registro/blob/8cb146a4b52ce3b4e6bc791dd1f562c1e07dfb6f/contract/schemas.ts#L385) | Unresolved argument of valibot#pipe |
-| 10 | `VALIBOT-009` | [contract/schemas.ts:190](https://github.com/nabre/Registro/blob/8cb146a4b52ce3b4e6bc791dd1f562c1e07dfb6f/contract/schemas.ts#L190) | Unresolved argument of valibot#regex |
+| 9 | `VALIBOT-008` | [contract/schemas.ts:385](https://github.com/nabre/Registro/blob/8cb146a4b52ce3b4e6bc791dd1f562c1e07dfb6f/contract/schemas.ts#L385) | A condition decides whether valibot#pipe runs |
+| 10 | `VALIBOT-009` | [contract/schemas.ts:190](https://github.com/nabre/Registro/blob/8cb146a4b52ce3b4e6bc791dd1f562c1e07dfb6f/contract/schemas.ts#L190) | A condition decides whether valibot#regex runs |
 | 11 | `VALIBOT-009` | [contract/schemas.ts:302](https://github.com/nabre/Registro/blob/8cb146a4b52ce3b4e6bc791dd1f562c1e07dfb6f/contract/schemas.ts#L302) | Unresolved argument of valibot#regex |
 | 12 | `VALIBOT-009` | [contract/schemas.ts:337](https://github.com/nabre/Registro/blob/8cb146a4b52ce3b4e6bc791dd1f562c1e07dfb6f/contract/schemas.ts#L337) | Unresolved argument of valibot#regex |
-| 13 | `VALIBOT-010` | [contract/schemas.ts:188](https://github.com/nabre/Registro/blob/8cb146a4b52ce3b4e6bc791dd1f562c1e07dfb6f/contract/schemas.ts#L188) | Unresolved argument of valibot#minLength |
-| 14 | `VALIBOT-010` | [contract/schemas.ts:189](https://github.com/nabre/Registro/blob/8cb146a4b52ce3b4e6bc791dd1f562c1e07dfb6f/contract/schemas.ts#L189) | Unresolved argument of valibot#maxLength |
-| 15 | `VALIBOT-010` | [contract/schemas.ts:359](https://github.com/nabre/Registro/blob/8cb146a4b52ce3b4e6bc791dd1f562c1e07dfb6f/contract/schemas.ts#L359) | Unresolved argument of valibot#minLength |
-| 16 | `VALIBOT-010` | [contract/schemas.ts:360](https://github.com/nabre/Registro/blob/8cb146a4b52ce3b4e6bc791dd1f562c1e07dfb6f/contract/schemas.ts#L360) | Unresolved argument of valibot#maxLength |
+| 13 | `VALIBOT-010` | [contract/schemas.ts:188](https://github.com/nabre/Registro/blob/8cb146a4b52ce3b4e6bc791dd1f562c1e07dfb6f/contract/schemas.ts#L188) | A condition decides whether valibot#minLength runs |
+| 14 | `VALIBOT-010` | [contract/schemas.ts:189](https://github.com/nabre/Registro/blob/8cb146a4b52ce3b4e6bc791dd1f562c1e07dfb6f/contract/schemas.ts#L189) | A condition decides whether valibot#maxLength runs |
+| 15 | `VALIBOT-010` | [contract/schemas.ts:359](https://github.com/nabre/Registro/blob/8cb146a4b52ce3b4e6bc791dd1f562c1e07dfb6f/contract/schemas.ts#L359) | A condition decides whether valibot#minLength runs |
+| 16 | `VALIBOT-010` | [contract/schemas.ts:360](https://github.com/nabre/Registro/blob/8cb146a4b52ce3b4e6bc791dd1f562c1e07dfb6f/contract/schemas.ts#L360) | A condition decides whether valibot#maxLength runs |
 | 17 | `VALIBOT-011` | [contract/schemas.ts:232](https://github.com/nabre/Registro/blob/8cb146a4b52ce3b4e6bc791dd1f562c1e07dfb6f/contract/schemas.ts#L232) | Unresolved argument of valibot#picklist |
 | 18 | `VALIBOT-015` | [contract/schemas.ts:358](https://github.com/nabre/Registro/blob/8cb146a4b52ce3b4e6bc791dd1f562c1e07dfb6f/contract/schemas.ts#L358) | Cannot verify valibot#array ~run |
 | 19 | `VALIBOT-015` | [contract/schemas.ts:363](https://github.com/nabre/Registro/blob/8cb146a4b52ce3b4e6bc791dd1f562c1e07dfb6f/contract/schemas.ts#L363) | Cannot verify valibot#array ~run |
-| 20 | `VALIBOT-015` | [contract/schemas.ts:384](https://github.com/nabre/Registro/blob/8cb146a4b52ce3b4e6bc791dd1f562c1e07dfb6f/contract/schemas.ts#L384) | Cannot verify valibot#optional ~run |
-| 21 | `VALIBOT-015` | [contract/schemas.ts:385](https://github.com/nabre/Registro/blob/8cb146a4b52ce3b4e6bc791dd1f562c1e07dfb6f/contract/schemas.ts#L385) | Cannot verify valibot#nullish ~run |
+| 20 | `VALIBOT-015` | [contract/schemas.ts:384](https://github.com/nabre/Registro/blob/8cb146a4b52ce3b4e6bc791dd1f562c1e07dfb6f/contract/schemas.ts#L384) | A condition decides whether valibot#optional runs |
+| 21 | `VALIBOT-015` | [contract/schemas.ts:385](https://github.com/nabre/Registro/blob/8cb146a4b52ce3b4e6bc791dd1f562c1e07dfb6f/contract/schemas.ts#L385) | A condition decides whether valibot#nullish runs |
 | 22 | `VALIBOT-015` | [contract/schemas.ts:404](https://github.com/nabre/Registro/blob/8cb146a4b52ce3b4e6bc791dd1f562c1e07dfb6f/contract/schemas.ts#L404) | Cannot verify valibot#nullable ~run |
 | 23 | `VALIBOT-016` | [contract/schemas.ts:477](https://github.com/nabre/Registro/blob/8cb146a4b52ce3b4e6bc791dd1f562c1e07dfb6f/contract/schemas.ts#L477) | Unresolved argument of valibot#objectWithRest |
 | 24 | `VALIBOT-016` | [contract/schemas.ts:478](https://github.com/nabre/Registro/blob/8cb146a4b52ce3b4e6bc791dd1f562c1e07dfb6f/contract/schemas.ts#L478) | Unresolved argument of valibot#object |
@@ -120,7 +121,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/nabre/Registro.git

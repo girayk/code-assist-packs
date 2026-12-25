@@ -6,8 +6,8 @@ The scan reported no problems. 3 of the 185 checks stayed open.
 |---|---|
 | Project | [fakhrul62/pharmaflow](https://github.com/fakhrul62/pharmaflow) |
 | Commit | [`b6f3ed1`](https://github.com/fakhrul62/pharmaflow/tree/b6f3ed1e1cccd4f15c7becfa47a962278201f24f) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 38 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 3 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 2 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 1 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | **Total** | **3** | |
 
 <details>
@@ -40,8 +41,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `EXPRESS-001` | [apps/api/src/main.ts:342](https://github.com/fakhrul62/pharmaflow/blob/b6f3ed1e1cccd4f15c7becfa47a962278201f24f/apps/api/src/main.ts#L342) | Unresolved argument of express#default.static |
-| 2 | `EXPRESS-019` | [apps/api/src/main.ts:342](https://github.com/fakhrul62/pharmaflow/blob/b6f3ed1e1cccd4f15c7becfa47a962278201f24f/apps/api/src/main.ts#L342) | Cannot verify express#default.static setHeaders |
+| 1 | `EXPRESS-001` | [apps/api/src/main.ts:342](https://github.com/fakhrul62/pharmaflow/blob/b6f3ed1e1cccd4f15c7becfa47a962278201f24f/apps/api/src/main.ts#L342) | A condition decides whether express#default.static runs |
+| 2 | `EXPRESS-019` | [apps/api/src/main.ts:342](https://github.com/fakhrul62/pharmaflow/blob/b6f3ed1e1cccd4f15c7becfa47a962278201f24f/apps/api/src/main.ts#L342) | A condition decides whether express#default.static runs |
 | 3 | `NEST-GUARD-002` | [apps/api/src/main.ts:369](https://github.com/fakhrul62/pharmaflow/blob/b6f3ed1e1cccd4f15c7becfa47a962278201f24f/apps/api/src/main.ts#L369) | Unproven argument context |
 
 </details>
@@ -155,7 +156,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/fakhrul62/pharmaflow.git

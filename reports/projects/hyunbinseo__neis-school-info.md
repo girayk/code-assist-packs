@@ -6,8 +6,8 @@ The scan reported no problems. 70 of the 110 checks stayed open.
 |---|---|
 | Project | [hyunbinseo/neis-school-info](https://github.com/hyunbinseo/neis-school-info), "대한민국 학교 기본 정보 조회 (나이스 Open API 기반)" |
 | Commit | [`1abbcd3`](https://github.com/hyunbinseo/neis-school-info/tree/1abbcd31dbd888246b0ec69380f7c6a5320010a3) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 17 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 70 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 69 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 1 | It is added in a way that the source does not show completely. |
 | **Total** | **70** | |
 
 <details>
@@ -106,7 +107,7 @@ The following table groups the open checks by the reason that Code Assist record
 | 64 | `VALIBOT-015` | [src/valibot.ts:148](https://github.com/hyunbinseo/neis-school-info/blob/1abbcd31dbd888246b0ec69380f7c6a5320010a3/src/valibot.ts#L148) | Cannot verify valibot#nullable ~run |
 | 65 | `VALIBOT-016` | [cli/scripts/crawl.ts:51](https://github.com/hyunbinseo/neis-school-info/blob/1abbcd31dbd888246b0ec69380f7c6a5320010a3/cli/scripts/crawl.ts#L51) | Unresolved argument of valibot#object |
 | 66 | `VALIBOT-016` | [src/valibot.ts:63](https://github.com/hyunbinseo/neis-school-info/blob/1abbcd31dbd888246b0ec69380f7c6a5320010a3/src/valibot.ts#L63) | Unresolved argument of valibot#strictObject |
-| 67 | `VALIBOT-017` | [src/search.ts:114](https://github.com/hyunbinseo/neis-school-info/blob/1abbcd31dbd888246b0ec69380f7c6a5320010a3/src/search.ts#L114) | Cannot verify valibot#pick ~run |
+| 67 | `VALIBOT-017` | [src/search.ts:114](https://github.com/hyunbinseo/neis-school-info/blob/1abbcd31dbd888246b0ec69380f7c6a5320010a3/src/search.ts#L114) | A condition decides whether valibot#pick runs |
 | 68 | `VALIBOT-017` | [src/valibot.ts:89](https://github.com/hyunbinseo/neis-school-info/blob/1abbcd31dbd888246b0ec69380f7c6a5320010a3/src/valibot.ts#L89) | Cannot verify valibot#fallback ~run |
 | 69 | `VALIBOT-017` | [src/valibot.ts:103](https://github.com/hyunbinseo/neis-school-info/blob/1abbcd31dbd888246b0ec69380f7c6a5320010a3/src/valibot.ts#L103) | Cannot verify valibot#fallback ~run |
 | 70 | `VALIBOT-017` | [src/valibot.ts:138](https://github.com/hyunbinseo/neis-school-info/blob/1abbcd31dbd888246b0ec69380f7c6a5320010a3/src/valibot.ts#L138) | Cannot verify valibot#fallback ~run |
@@ -152,7 +153,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/hyunbinseo/neis-school-info.git

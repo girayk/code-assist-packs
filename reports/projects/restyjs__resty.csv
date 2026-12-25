@@ -7,8 +7,8 @@ astro,ASTRO-007,Passed,website/astro.config.mjs,11,
 astro,ASTRO-010,Passed,website/src/content.config.ts,10,
 astro,ASTRO-010,Passed,website/src/content.config.ts,20,
 cors,CORS-001,Passed,packages/core/package.json,1,
-cors,CORS-002,Open,packages/core/src/resty.ts,302,Cannot verify cors#default origin
-cors,CORS-003,Open,packages/core/src/resty.ts,302,"Cannot verify cors#default origin, methods, allowedHeaders, exposedHeaders, credentials, maxAge, preflightContinue, optionsSuccessStatus, headers"
+cors,CORS-002,Open,packages/core/src/resty.ts,302,A condition decides whether cors#default runs
+cors,CORS-003,Open,packages/core/src/resty.ts,302,A condition decides whether cors#default runs
 drizzle-orm,DRIZZLE-001,Passed,examples/v3-bookmarks/src/db/schema.ts,3,
 drizzle-orm,DRIZZLE-001,Passed,examples/v3-bookmarks/src/db/schema.ts,10,
 express,EXPRESS-001,Not applicable,packages/core/src/resty.ts,139,
@@ -62,19 +62,19 @@ helmet,HELMET-016,Not applicable,packages/core/src/resty.ts,289,
 helmet,HELMET-017,Not applicable,packages/core/src/resty.ts,289,
 hono,HONO-001,Passed,examples/v3-bookmarks/package.json,1,
 hono,HONO-001,Passed,packages/v3/package.json,1,
-hono,HONO-002,Open,packages/v3/src/jwt.ts,106,Unresolved argument of hono/jwt#verify
-hono,HONO-002,Open,packages/v3/src/jwt.ts,111,Unresolved argument of hono/jwt#verify
+hono,HONO-002,Open,packages/v3/src/jwt.ts,106,A condition decides whether hono/jwt#verify runs
+hono,HONO-002,Open,packages/v3/src/jwt.ts,111,A condition decides whether hono/jwt#verify runs
 hono,HONO-005,Open,packages/v3/src/jwt.ts,127,Unresolved argument of hono/jwt#sign
 hono,HONO-005,Passed,packages/v3/src/security.spec.ts,199,
 hono,HONO-006,Passed,packages/v3/src/security.spec.ts,183,
 hono,HONO-007,Passed,packages/v3/src/security.spec.ts,183,
 hono,HONO-011,Open,packages/v3/src/app.spec.ts,321,"Cannot verify hono/bearer-auth#bearerAuth noAuthenticationHeaderMessage, invalidAuthenticationHeaderMessage, invalidTokenMessage"
 hono,HONO-011,Open,packages/v3/src/mcp.spec.ts,28,"Cannot verify hono/bearer-auth#bearerAuth noAuthenticationHeaderMessage, invalidAuthenticationHeaderMessage, invalidTokenMessage"
-hono,HONO-014,Open,packages/v3/src/jwt.ts,106,Cannot verify hono/jwt#verify alg
-hono,HONO-014,Open,packages/v3/src/jwt.ts,111,Cannot verify hono/jwt#verify alg
+hono,HONO-014,Open,packages/v3/src/jwt.ts,106,A condition decides whether hono/jwt#verify runs
+hono,HONO-014,Open,packages/v3/src/jwt.ts,111,A condition decides whether hono/jwt#verify runs
 hono,HONO-017,Open,packages/v3/src/app.spec.ts,321,"Cannot verify hono/bearer-auth#bearerAuth token, verifyToken"
 hono,HONO-017,Open,packages/v3/src/mcp.spec.ts,28,"Cannot verify hono/bearer-auth#bearerAuth token, verifyToken"
-hono,HONO-019,Open,packages/v3/src/jwt.ts,96,"Cannot verify hono/jwt#verifyWithJwks keys, jwks_uri"
+hono,HONO-019,Open,packages/v3/src/jwt.ts,96,A condition decides whether hono/jwt#verifyWithJwks runs
 ioredis,IOREDIS-004,Not applicable,packages/cache/package.json,1,
 ioredis,IOREDIS-004,Not applicable,packages/rate-limit/package.json,1,
 jsonwebtoken,JWT-001,Passed,packages/jwt/src/index.ts,96,

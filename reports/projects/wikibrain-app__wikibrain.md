@@ -6,8 +6,8 @@ The scan reported no problems. 1,762 of the 2,765 checks stayed open.
 |---|---|
 | Project | [wikibrain-app/wikibrain](https://github.com/wikibrain-app/wikibrain), "WikiBrain - a hosted LLM wiki: a Markdown knowledge base with a built-in MCP server" |
 | Commit | [`f4768c4`](https://github.com/wikibrain-app/wikibrain/tree/f4768c44fc45f22676d8f9a8d0e40b8c42c6bdd7) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 159 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -17,9 +17,9 @@ Code Assist made 2,765 checks. A check is one rule applied to one place in the c
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
-| Passed | 668 | The code follows the rule |
+| Passed | 667 | The code follows the rule |
 | Open | 1,762 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 335 | The rule does not concern this place or the installed version |
+| Not applicable | 336 | The rule does not concern this place or the installed version |
 | **Total** | **2,765** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 1,762 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 1,714 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 48 | It is added in a way that the source does not show completely. |
 | **Total** | **1,762** | |
 
 To see all 1,762 open checks, filter [wikibrain-app__wikibrain.csv](wikibrain-app__wikibrain.csv) by the outcome `Open`.
@@ -49,13 +50,13 @@ The following table lists the libraries in this project that have a rule pack.
 | `multer` | 2.3.0 | 0 | 15 | 2 | 0 |
 | `zod` | 4.5.4 | 0 | 11 | 0 | 0 |
 | `@anthropic-ai/sdk` | 0.123.0 | 0 | 0 | 0 | 8 |
-| `@vitejs/plugin-react` | 6.1.1 | 0 | 6 | 0 | 1 |
+| `@vitejs/plugin-react` | 6.1.1 | 0 | 5 | 0 | 2 |
 | `better-auth` | 1.7.2 | 0 | 1 | 1 | 1 |
 | `react-dom` | 19.2.8 | 0 | 1 | 0 | 0 |
 | `react-router` | 8.3.1 | 0 | 1 | 0 | 0 |
 | `vite` | 8.2.2 | 0 | 1 | 0 | 0 |
 | `tailwindcss` | 4.3.3 | 0 | 0 | 0 | 0 |
-| **Total** | | **0** | **668** | **1,762** | **335** |
+| **Total** | | **0** | **667** | **1,762** | **336** |
 
 <details>
 <summary>Results by rule (61 rules)</summary>
@@ -119,7 +120,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`VITE-REACT-002`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L117-L119) | 0 | 1 | 0 | 0 |
 | [`VITE-REACT-003`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L500-L501) | 0 | 1 | 0 | 0 |
 | [`VITE-REACT-004`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L233-L234) | 0 | 1 | 0 | 0 |
-| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 1 | 0 | 0 |
+| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 0 | 0 | 1 |
 | [`VITE-REACT-006`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L353-L361) | 0 | 1 | 0 | 0 |
 | [`VITE-REACT-007`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L118-L146) | 0 | 0 | 0 | 1 |
 | [`ZOD-056`](https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/docs/content/v4/changelog.mdx#L54-L92) | 0 | 11 | 0 | 0 |
@@ -141,7 +142,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/wikibrain-app/wikibrain.git

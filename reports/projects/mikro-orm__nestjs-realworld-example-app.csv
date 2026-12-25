@@ -2,27 +2,27 @@ library,rule,outcome,file,line,reason
 jsonwebtoken,JWT-001,Passed,src/user/user.service.ts,109,
 jsonwebtoken,JWT-002,Open,src/user/user.service.ts,109,Unresolved argument of jsonwebtoken#default.sign
 jsonwebtoken,JWT-003,Open,src/user/auth.middleware.ts,21,Unresolved argument of jsonwebtoken#default.verify
-jsonwebtoken,JWT-003,Open,src/user/user.decorator.ts,17,Unresolved argument of jsonwebtoken#default.verify
+jsonwebtoken,JWT-003,Open,src/user/user.decorator.ts,17,A condition decides whether jsonwebtoken#default.verify runs
 jsonwebtoken,JWT-004,Open,src/user/auth.middleware.ts,21,Unresolved argument of jsonwebtoken#default.verify
-jsonwebtoken,JWT-004,Open,src/user/user.decorator.ts,17,Unresolved argument of jsonwebtoken#default.verify
+jsonwebtoken,JWT-004,Open,src/user/user.decorator.ts,17,A condition decides whether jsonwebtoken#default.verify runs
 jsonwebtoken,JWT-006,Passed,src/user/user.service.ts,109,
 jsonwebtoken,JWT-007,Passed,src/user/user.service.ts,109,
 jsonwebtoken,JWT-008,Not applicable,src/user/user.service.ts,109,
 jsonwebtoken,JWT-009,Passed,src/user/auth.middleware.ts,21,
-jsonwebtoken,JWT-009,Open,src/user/user.decorator.ts,17,Cannot verify jsonwebtoken#default.verify algorithms
+jsonwebtoken,JWT-009,Open,src/user/user.decorator.ts,17,A condition decides whether jsonwebtoken#default.verify runs
 jsonwebtoken,JWT-010,Not applicable,src/user/auth.middleware.ts,21,
-jsonwebtoken,JWT-010,Open,src/user/user.decorator.ts,17,Cannot verify jsonwebtoken#default.verify nonce
+jsonwebtoken,JWT-010,Open,src/user/user.decorator.ts,17,A condition decides whether jsonwebtoken#default.verify runs
 jsonwebtoken,JWT-011,Not applicable,src/user/user.service.ts,109,
 jsonwebtoken,JWT-012,Not applicable,src/user/user.service.ts,109,
 jsonwebtoken,JWT-013,Not applicable,src/user/auth.middleware.ts,21,
-jsonwebtoken,JWT-013,Open,src/user/user.decorator.ts,17,Cannot verify jsonwebtoken#default.verify clockTimestamp
+jsonwebtoken,JWT-013,Open,src/user/user.decorator.ts,17,A condition decides whether jsonwebtoken#default.verify runs
 jsonwebtoken,JWT-014,Not applicable,src/user/auth.middleware.ts,21,
-jsonwebtoken,JWT-014,Open,src/user/user.decorator.ts,17,Cannot verify jsonwebtoken#default.verify allowInvalidAsymmetricKeyTypes
+jsonwebtoken,JWT-014,Open,src/user/user.decorator.ts,17,A condition decides whether jsonwebtoken#default.verify runs
 jsonwebtoken,JWT-015,Not applicable,src/user/user.service.ts,109,
 jsonwebtoken,JWT-016,Not applicable,src/user/auth.middleware.ts,21,
-jsonwebtoken,JWT-016,Open,src/user/user.decorator.ts,17,Cannot verify jsonwebtoken#default.verify algorithms
+jsonwebtoken,JWT-016,Open,src/user/user.decorator.ts,17,A condition decides whether jsonwebtoken#default.verify runs
 jsonwebtoken,JWT-017,Not applicable,src/user/auth.middleware.ts,21,
-jsonwebtoken,JWT-017,Open,src/user/user.decorator.ts,17,"Cannot verify jsonwebtoken#default.verify ignoreExpiration, ignoreNotBefore"
+jsonwebtoken,JWT-017,Open,src/user/user.decorator.ts,17,A condition decides whether jsonwebtoken#default.verify runs
 @mikro-orm/core,MIKRO-012,Open,src/user/auth.middleware.ts,22,"Cannot verify @mikro-orm/mysql#EntityManager fields, exclude"
 @nestjs/cli,NEST-CLI-001,Passed,nest-cli.json,1,
 @nestjs/core,NEST-CTRL-002,Passed,src/app.controller.ts,3,

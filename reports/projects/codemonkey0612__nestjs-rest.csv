@@ -1,0 +1,307 @@
+library,rule,outcome,file,line,reason
+@nestjs/core,NEST-CIRC-002,Open,src/database/database-connection.providers.ts,7,Unresolved factory cycle
+@nestjs/core,NEST-CIRC-002,Passed,src/database/database-models.providers.ts,13,
+@nestjs/core,NEST-CIRC-002,Open,src/database/database-models.providers.ts,18,Unresolved factory cycle
+@nestjs/core,NEST-CIRC-002,Passed,src/database/database-models.providers.ts,23,
+@nestjs/core,NEST-CIRC-002,Open,src/sendgrid/sendgrid.providers.ts,7,Unresolved factory cycle
+@nestjs/core,NEST-CIRC-003,Open,src/database/database-connection.providers.ts,7,Unresolved factory cycle
+@nestjs/core,NEST-CIRC-003,Passed,src/database/database-models.providers.ts,13,
+@nestjs/core,NEST-CIRC-003,Open,src/database/database-models.providers.ts,18,Unresolved factory cycle
+@nestjs/core,NEST-CIRC-003,Passed,src/database/database-models.providers.ts,23,
+@nestjs/core,NEST-CIRC-003,Open,src/sendgrid/sendgrid.providers.ts,7,Unresolved factory cycle
+@nestjs/cli,NEST-CLI-001,Passed,nest-cli.json,1,
+@nestjs/config,NEST-CONFIG-001,Passed,src/app.module.ts,14,
+@nestjs/config,NEST-CONFIG-002,Passed,src/auth/auth.module.ts,14,
+@nestjs/config,NEST-CONFIG-002,Open,src/auth/auth.module.ts,18,Unresolved argument of @nestjs/config#ConfigModule.forFeature
+@nestjs/config,NEST-CONFIG-002,Passed,src/config/jwt.config.spec.ts,9,
+@nestjs/config,NEST-CONFIG-002,Passed,src/config/mongodb.config.spec.ts,9,
+@nestjs/config,NEST-CONFIG-002,Passed,src/config/sendgrid.config.spec.ts,9,
+@nestjs/config,NEST-CONFIG-002,Passed,src/database/database-connection.providers.spec.ts,20,
+@nestjs/config,NEST-CONFIG-002,Passed,src/database/database.module.ts,8,
+@nestjs/config,NEST-CONFIG-002,Passed,src/sendgrid/sendgrid.module.ts,8,
+@nestjs/config,NEST-CONFIG-002,Passed,src/sendgrid/sendgrid.providers.spec.ts,13,
+@nestjs/config,NEST-CONFIG-003,Passed,src/config/jwt.config.ts,3,
+@nestjs/config,NEST-CONFIG-003,Passed,src/config/mongodb.config.ts,3,
+@nestjs/config,NEST-CONFIG-003,Passed,src/config/sendgrid.config.ts,3,
+@nestjs/config,NEST-CONFIG-004,Passed,src/app.module.ts,14,
+@nestjs/config,NEST-CONFIG-005,Passed,src/app.module.ts,14,
+@nestjs/core,NEST-CTRL-002,Passed,src/app.controller.ts,4,
+@nestjs/core,NEST-CTRL-002,Passed,src/auth/auth.controller.ts,9,
+@nestjs/core,NEST-CTRL-002,Passed,src/post/post.controller.ts,31,
+@nestjs/core,NEST-CTRL-002,Passed,src/user/profile.controller.ts,5,
+@nestjs/core,NEST-CTRL-002,Passed,src/user/register.controller.ts,8,
+@nestjs/core,NEST-CTRL-002,Passed,src/user/user.controller.ts,7,
+@nestjs/core,NEST-DI-001,Open,src/database/database-connection.providers.ts,23,unresolved property at src/database/database-connection.providers.ts:23
+@nestjs/core,NEST-DI-001,Passed,src/database/database-models.providers.ts,16,
+@nestjs/core,NEST-DI-001,Passed,src/database/database-models.providers.ts,21,
+@nestjs/core,NEST-DI-001,Passed,src/database/database-models.providers.ts,26,
+@nestjs/core,NEST-DI-001,Open,src/sendgrid/sendgrid.providers.ts,17,unresolved property at src/sendgrid/sendgrid.providers.ts:17
+@nestjs/core,NEST-DI-006,Passed,src/app.controller.ts,6,
+@nestjs/core,NEST-DI-006,Open,src/app.service.ts,7,Unresolved registration path declaration:src/logger/logger.service.ts#LoggerService
+@nestjs/core,NEST-DI-006,Open,src/auth/auth.controller.ts,11,Unresolved registration path declaration:src/auth/auth.service.ts#AuthService
+@nestjs/core,NEST-DI-006,Open,src/auth/auth.service.ts,13,Unresolved registration path declaration:src/user/user.service.ts#UserService
+@nestjs/core,NEST-DI-006,Open,src/auth/auth.service.ts,14,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/database/database-connection.providers.ts,23,unresolved property at src/database/database-connection.providers.ts:23
+@nestjs/core,NEST-DI-006,Passed,src/database/database-models.providers.ts,16,
+@nestjs/core,NEST-DI-006,Passed,src/database/database-models.providers.ts,21,
+@nestjs/core,NEST-DI-006,Passed,src/database/database-models.providers.ts,26,
+@nestjs/core,NEST-DI-006,Passed,src/post/post-data-initializer.service.ts,31,
+@nestjs/core,NEST-DI-006,Passed,src/post/post-data-initializer.service.ts,32,
+@nestjs/core,NEST-DI-006,Passed,src/post/post.controller.ts,33,
+@nestjs/core,NEST-DI-006,Passed,src/post/post.service.ts,17,
+@nestjs/core,NEST-DI-006,Passed,src/post/post.service.ts,18,
+@nestjs/core,NEST-DI-006,Open,src/post/post.service.ts,19,unavailable value REQUEST at src/post/post.service.ts:19
+@nestjs/core,NEST-DI-006,Open,src/sendgrid/sendgrid.providers.ts,17,unresolved property at src/sendgrid/sendgrid.providers.ts:17
+@nestjs/core,NEST-DI-006,Passed,src/sendgrid/sendgrid.service.ts,9,
+@nestjs/core,NEST-DI-006,Passed,src/user/register.controller.ts,10,
+@nestjs/core,NEST-DI-006,Passed,src/user/user-data-initializer.service.ts,14,
+@nestjs/core,NEST-DI-006,Passed,src/user/user.controller.ts,10,
+@nestjs/core,NEST-DI-006,Passed,src/user/user.service.ts,13,
+@nestjs/core,NEST-DI-006,Passed,src/user/user.service.ts,14,
+@nestjs/core,NEST-DI-009,Passed,src/app.controller.ts,6,
+@nestjs/core,NEST-DI-009,Passed,src/app.service.ts,7,
+@nestjs/core,NEST-DI-009,Passed,src/auth/auth.controller.ts,11,
+@nestjs/core,NEST-DI-009,Passed,src/auth/auth.service.ts,13,
+@nestjs/core,NEST-DI-009,Passed,src/auth/auth.service.ts,14,
+@nestjs/core,NEST-DI-009,Open,src/database/database-connection.providers.ts,23,unresolved property at src/database/database-connection.providers.ts:23
+@nestjs/core,NEST-DI-009,Passed,src/database/database-models.providers.ts,16,
+@nestjs/core,NEST-DI-009,Passed,src/database/database-models.providers.ts,21,
+@nestjs/core,NEST-DI-009,Passed,src/database/database-models.providers.ts,26,
+@nestjs/core,NEST-DI-009,Passed,src/post/post-data-initializer.service.ts,31,
+@nestjs/core,NEST-DI-009,Passed,src/post/post-data-initializer.service.ts,32,
+@nestjs/core,NEST-DI-009,Passed,src/post/post.controller.ts,33,
+@nestjs/core,NEST-DI-009,Passed,src/post/post.service.ts,17,
+@nestjs/core,NEST-DI-009,Passed,src/post/post.service.ts,18,
+@nestjs/core,NEST-DI-009,Open,src/post/post.service.ts,19,unavailable value REQUEST at src/post/post.service.ts:19
+@nestjs/core,NEST-DI-009,Open,src/sendgrid/sendgrid.providers.ts,17,unresolved property at src/sendgrid/sendgrid.providers.ts:17
+@nestjs/core,NEST-DI-009,Passed,src/sendgrid/sendgrid.service.ts,9,
+@nestjs/core,NEST-DI-009,Passed,src/user/register.controller.ts,10,
+@nestjs/core,NEST-DI-009,Passed,src/user/user-data-initializer.service.ts,14,
+@nestjs/core,NEST-DI-009,Passed,src/user/user.controller.ts,10,
+@nestjs/core,NEST-DI-009,Passed,src/user/user.service.ts,13,
+@nestjs/core,NEST-DI-009,Passed,src/user/user.service.ts,14,
+@nestjs/core,NEST-GLOBAL-001,Open,src/auth/auth.module.ts,28,Unresolved shared token
+@nestjs/core,NEST-GLOBAL-001,Open,src/auth/auth.module.ts,28,Unresolved shared token
+@nestjs/core,NEST-GLOBAL-002,Open,src/auth/auth.module.ts,28,Unresolved shared token
+@nestjs/core,NEST-GLOBAL-002,Open,src/auth/auth.module.ts,28,Unresolved shared token
+@nestjs/core,NEST-GLOBAL-003,Open,src/auth/auth.module.ts,28,Unresolved shared token
+@nestjs/core,NEST-GLOBAL-003,Open,src/auth/auth.module.ts,28,Unresolved shared token
+@nestjs/core,NEST-GUARD-001,Passed,src/auth/auth.controller.ts,13,
+@nestjs/core,NEST-GUARD-001,Passed,src/post/post.controller.ts,50,
+@nestjs/core,NEST-GUARD-001,Passed,src/post/post.controller.ts,67,
+@nestjs/core,NEST-GUARD-001,Passed,src/post/post.controller.ts,82,
+@nestjs/core,NEST-GUARD-001,Passed,src/post/post.controller.ts,96,
+@nestjs/core,NEST-GUARD-001,Passed,src/user/profile.controller.ts,8,
+@nestjs/jwt,NEST-JWT-001,Open,src/auth/auth.service.ts,57,Unresolved payload or options
+@nestjs/jwt,NEST-JWT-003,Passed,src/auth/auth.module.ts,17,
+@nestjs/jwt,NEST-JWT-004,Not applicable,src/auth/auth.service.ts,57,
+@nestjs/jwt,NEST-JWT-005,Passed,src/auth/auth.module.ts,17,
+@nestjs/core,NEST-LIFE-001,Passed,src/main.ts,9,
+@nestjs/core,NEST-MOD-001,Open,src/app.module.ts,14,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,15,
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,16,
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,17,
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,18,
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,19,
+@nestjs/core,NEST-MOD-001,Open,src/app.module.ts,20,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,src/auth/auth.module.ts,14,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,src/auth/auth.module.ts,15,
+@nestjs/core,NEST-MOD-001,Open,src/auth/auth.module.ts,16,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,src/auth/auth.module.ts,17,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,src/database/database.module.ts,8,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,src/post/post.module.ts,8,
+@nestjs/core,NEST-MOD-001,Open,src/sendgrid/sendgrid.module.ts,8,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,src/user/user.module.ts,10,
+@nestjs/core,NEST-MOD-001,Passed,src/user/user.module.ts,10,
+@nestjs/core,NEST-MOD-002,Open,src/app.module.ts,14,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,15,
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,16,
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,17,
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,18,
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,19,
+@nestjs/core,NEST-MOD-002,Open,src/app.module.ts,20,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,src/auth/auth.module.ts,14,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,src/auth/auth.module.ts,15,
+@nestjs/core,NEST-MOD-002,Open,src/auth/auth.module.ts,16,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,src/auth/auth.module.ts,17,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,src/database/database.module.ts,8,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,src/post/post.module.ts,8,
+@nestjs/core,NEST-MOD-002,Open,src/sendgrid/sendgrid.module.ts,8,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,src/user/user.module.ts,10,
+@nestjs/core,NEST-MOD-002,Passed,src/user/user.module.ts,10,
+@nestjs/core,NEST-MOD-003,Open,src/app.module.ts,14,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,15,
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,16,
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,17,
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,18,
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,19,
+@nestjs/core,NEST-MOD-003,Open,src/app.module.ts,20,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,src/auth/auth.module.ts,14,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,src/auth/auth.module.ts,15,
+@nestjs/core,NEST-MOD-003,Open,src/auth/auth.module.ts,16,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,src/auth/auth.module.ts,17,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,src/database/database.module.ts,8,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,src/post/post.module.ts,8,
+@nestjs/core,NEST-MOD-003,Open,src/sendgrid/sendgrid.module.ts,8,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,src/user/user.module.ts,10,
+@nestjs/core,NEST-MOD-003,Passed,src/user/user.module.ts,10,
+@nestjs/core,NEST-MOD-004,Open,src/app.module.ts,14,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,15,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,16,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,17,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,18,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,19,
+@nestjs/core,NEST-MOD-004,Open,src/app.module.ts,20,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,src/auth/auth.module.ts,14,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,src/auth/auth.module.ts,15,
+@nestjs/core,NEST-MOD-004,Open,src/auth/auth.module.ts,16,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,src/auth/auth.module.ts,17,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,src/database/database.module.ts,8,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,src/post/post.module.ts,8,
+@nestjs/core,NEST-MOD-004,Open,src/sendgrid/sendgrid.module.ts,8,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,src/user/user.module.ts,10,
+@nestjs/core,NEST-MOD-004,Passed,src/user/user.module.ts,10,
+@nestjs/core,NEST-MOD-005,Open,src/app.module.ts,14,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,15,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,16,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,17,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,18,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,19,
+@nestjs/core,NEST-MOD-005,Open,src/app.module.ts,20,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,src/auth/auth.module.ts,14,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,src/auth/auth.module.ts,15,
+@nestjs/core,NEST-MOD-005,Open,src/auth/auth.module.ts,16,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,src/auth/auth.module.ts,17,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,src/database/database.module.ts,8,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,src/post/post.module.ts,8,
+@nestjs/core,NEST-MOD-005,Open,src/sendgrid/sendgrid.module.ts,8,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,src/user/user.module.ts,10,
+@nestjs/core,NEST-MOD-005,Passed,src/user/user.module.ts,10,
+@nestjs/core,NEST-MOD-006,Passed,src/app.module.ts,23,
+@nestjs/core,NEST-MOD-006,Passed,src/auth/auth.module.ts,28,
+@nestjs/core,NEST-MOD-006,Open,src/auth/auth.module.ts,28,Unresolved collection entry
+@nestjs/core,NEST-MOD-006,Open,src/auth/auth.module.ts,28,Unresolved collection entry
+@nestjs/core,NEST-MOD-006,Passed,src/database/database-connection.providers.ts,7,
+@nestjs/core,NEST-MOD-006,Passed,src/database/database-models.providers.ts,13,
+@nestjs/core,NEST-MOD-006,Passed,src/database/database-models.providers.ts,18,
+@nestjs/core,NEST-MOD-006,Passed,src/database/database-models.providers.ts,23,
+@nestjs/core,NEST-MOD-006,Passed,src/post/post.module.ts,10,
+@nestjs/core,NEST-MOD-006,Passed,src/post/post.module.ts,10,
+@nestjs/core,NEST-MOD-006,Passed,src/sendgrid/sendgrid.module.ts,9,
+@nestjs/core,NEST-MOD-006,Passed,src/sendgrid/sendgrid.providers.ts,7,
+@nestjs/core,NEST-MOD-006,Passed,src/user/user.module.ts,11,
+@nestjs/core,NEST-MOD-006,Passed,src/user/user.module.ts,11,
+@nestjs/core,NEST-MOD-007,Passed,src/app.module.ts,22,
+@nestjs/core,NEST-MOD-007,Passed,src/auth/auth.module.ts,30,
+@nestjs/core,NEST-MOD-007,Passed,src/post/post.module.ts,9,
+@nestjs/core,NEST-MOD-007,Passed,src/user/user.module.ts,13,
+@nestjs/core,NEST-MOD-007,Passed,src/user/user.module.ts,13,
+@nestjs/core,NEST-MOD-007,Passed,src/user/user.module.ts,13,
+@nestjs/core,NEST-MOD-008,Passed,src/app.module.ts,24,
+@nestjs/core,NEST-MOD-008,Passed,src/auth/auth.module.ts,29,
+@nestjs/core,NEST-MOD-008,Passed,src/database/database-connection.providers.ts,7,
+@nestjs/core,NEST-MOD-008,Passed,src/database/database-models.providers.ts,13,
+@nestjs/core,NEST-MOD-008,Passed,src/database/database-models.providers.ts,18,
+@nestjs/core,NEST-MOD-008,Passed,src/database/database-models.providers.ts,23,
+@nestjs/core,NEST-MOD-008,Passed,src/sendgrid/sendgrid.module.ts,10,
+@nestjs/core,NEST-MOD-008,Passed,src/sendgrid/sendgrid.providers.ts,7,
+@nestjs/core,NEST-MOD-008,Passed,src/user/user.module.ts,12,
+@nestjs/passport,NEST-PASSPORT-001,Open,src/auth/strategy/jwt.strategy.ts,10,Unresolved argument of @nestjs/passport#PassportStrategy
+@nestjs/passport,NEST-PASSPORT-001,Open,src/auth/strategy/local.strategy.ts,9,Unresolved argument of @nestjs/passport#PassportStrategy
+@nestjs/core,NEST-PIPE-002,Open,src/main.ts,11,Unresolved callable member transform
+@nestjs/core,NEST-PRV-001,Open,src/auth/auth.module.ts,28,Unresolved registration token
+@nestjs/core,NEST-PRV-001,Open,src/auth/auth.module.ts,28,Unresolved registration token
+@nestjs/core,NEST-PRV-001,Passed,src/database/database-connection.providers.ts,7,
+@nestjs/core,NEST-PRV-001,Passed,src/database/database-models.providers.ts,13,
+@nestjs/core,NEST-PRV-001,Passed,src/database/database-models.providers.ts,18,
+@nestjs/core,NEST-PRV-001,Passed,src/database/database-models.providers.ts,23,
+@nestjs/core,NEST-PRV-001,Passed,src/sendgrid/sendgrid.providers.ts,7,
+@nestjs/core,NEST-REFLECTOR-002,Open,src/auth/guard/roles.guard.ts,14,Unresolved argument of @nestjs/core#Reflector
+@nestjs/core,NEST-RESP-001,Open,src/app.controller.ts,8,Unresolved application route settings
+@nestjs/core,NEST-RESP-001,Open,src/post/post.controller.ts,35,Unresolved application route settings
+@nestjs/core,NEST-RESP-001,Open,src/post/post.controller.ts,44,Unresolved application route settings
+@nestjs/core,NEST-RESP-001,Open,src/post/post.controller.ts,113,Unresolved application route settings
+@nestjs/core,NEST-RESP-001,Open,src/user/register.controller.ts,12,Unresolved application route settings
+@nestjs/core,NEST-RESP-001,Open,src/user/user.controller.ts,12,Unresolved application route settings
+@nestjs/core,NEST-RESP-002,Open,src/app.controller.ts,8,Unresolved application route settings
+@nestjs/core,NEST-RESP-002,Open,src/post/post.controller.ts,35,Unresolved application route settings
+@nestjs/core,NEST-RESP-002,Open,src/post/post.controller.ts,44,Unresolved application route settings
+@nestjs/core,NEST-RESP-002,Open,src/post/post.controller.ts,113,Unresolved application route settings
+@nestjs/core,NEST-RESP-002,Open,src/user/register.controller.ts,12,Unresolved application route settings
+@nestjs/core,NEST-RESP-002,Open,src/user/user.controller.ts,12,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-001,Open,src/app.controller.ts,8,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-001,Open,src/post/post.controller.ts,35,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-001,Open,src/post/post.controller.ts,44,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-001,Open,src/post/post.controller.ts,113,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-001,Open,src/user/register.controller.ts,12,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-001,Open,src/user/user.controller.ts,12,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-002,Open,src/app.controller.ts,8,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-002,Open,src/post/post.controller.ts,35,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-002,Open,src/post/post.controller.ts,44,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-002,Open,src/post/post.controller.ts,113,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-002,Open,src/user/register.controller.ts,12,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-002,Open,src/user/user.controller.ts,12,Unresolved application route settings
+@nestjs/testing,NEST-TEST-001,Open,src/user/profile.controller.spec.ts,12,Unresolved lookup lifetime
+@nestjs/testing,NEST-TEST-001,Open,src/user/profile.controller.spec.ts,12,Unresolved lookup lifetime
+@nestjs/testing,NEST-TEST-002,Passed,src/app.controller.spec.ts,10,
+@nestjs/testing,NEST-TEST-002,Passed,src/app.service.spec.ts,10,
+@nestjs/testing,NEST-TEST-002,Passed,src/auth/auth.controller.spec.ts,12,
+@nestjs/testing,NEST-TEST-002,Passed,src/auth/auth.service.spec.ts,15,
+@nestjs/testing,NEST-TEST-002,Passed,src/auth/guard/roles.guard.spec.ts,17,
+@nestjs/testing,NEST-TEST-002,Passed,src/auth/strategy/jwt.strategy.spec.ts,12,
+@nestjs/testing,NEST-TEST-002,Passed,src/auth/strategy/local.strategy.spec.ts,12,
+@nestjs/testing,NEST-TEST-002,Passed,src/config/jwt.config.spec.ts,8,
+@nestjs/testing,NEST-TEST-002,Passed,src/config/mongodb.config.spec.ts,8,
+@nestjs/testing,NEST-TEST-002,Passed,src/config/sendgrid.config.spec.ts,8,
+@nestjs/testing,NEST-TEST-002,Passed,src/database/database-connection.providers.spec.ts,19,
+@nestjs/testing,NEST-TEST-002,Passed,src/database/database-models.providers.spec.ts,21,
+@nestjs/testing,NEST-TEST-002,Passed,src/logger/logger.service.spec.ts,8,
+@nestjs/testing,NEST-TEST-002,Passed,src/post/post.controller.spec.ts,18,
+@nestjs/testing,NEST-TEST-002,Passed,src/post/post.controller.spec.ts,146,
+@nestjs/testing,NEST-TEST-002,Passed,src/post/post.controller.spec.ts,179,
+@nestjs/testing,NEST-TEST-002,Passed,src/post/post.service.spec.ts,17,
+@nestjs/testing,NEST-TEST-002,Passed,src/sendgrid/sendgrid.providers.spec.ts,12,
+@nestjs/testing,NEST-TEST-002,Passed,src/sendgrid/sendgrid.service.spec.ts,12,
+@nestjs/testing,NEST-TEST-002,Passed,src/user/profile.controller.spec.ts,8,
+@nestjs/testing,NEST-TEST-002,Passed,src/user/register.controller.spec.ts,13,
+@nestjs/testing,NEST-TEST-002,Passed,src/user/user.controller.spec.ts,10,
+@nestjs/testing,NEST-TEST-002,Passed,src/user/user.service.spec.ts,17,
+@nestjs/testing,NEST-TEST-002,Passed,test/app.e2e-spec.ts,11,
+@nestjs/core,NEST-VALIDATE-002,Passed,src/main.ts,11,
+@nestjs/core,NEST-VALIDATE-002,Passed,test/app.e2e-spec.ts,17,
+rxjs,RXJS-007,Passed,src/auth/auth.controller.spec.ts,35,
+rxjs,RXJS-007,Passed,src/auth/strategy/local.strategy.ts,34,
+rxjs,RXJS-007,Passed,src/database/user.mdoel.spec.ts,93,
+rxjs,RXJS-007,Passed,src/database/user.mdoel.spec.ts,106,
+rxjs,RXJS-007,Passed,src/post/post.controller.spec.ts,36,
+rxjs,RXJS-007,Passed,src/post/post.controller.spec.ts,52,
+rxjs,RXJS-007,Passed,src/post/post.controller.spec.ts,113,
+rxjs,RXJS-007,Passed,src/post/post.controller.spec.ts,134,
+rxjs,RXJS-007,Passed,src/post/post.controller.spec.ts,169,
+rxjs,RXJS-007,Passed,src/post/post.controller.spec.ts,208,
+rxjs,RXJS-007,Passed,src/post/post.controller.spec.ts,231,
+rxjs,RXJS-007,Passed,src/post/post.service.spec.ts,99,
+rxjs,RXJS-007,Passed,src/post/post.service.spec.ts,113,
+rxjs,RXJS-007,Passed,src/post/post.service.spec.ts,174,
+rxjs,RXJS-007,Passed,src/post/post.service.spec.ts,285,
+rxjs,RXJS-007,Passed,src/post/post.service.spec.ts,311,
+rxjs,RXJS-007,Passed,src/sendgrid/sendgrid.service.spec.ts,49,
+rxjs,RXJS-007,Passed,src/user/register.controller.spec.ts,53,
+rxjs,RXJS-007,Passed,src/user/register.controller.spec.ts,84,
+rxjs,RXJS-007,Passed,src/user/register.controller.spec.ts,119,
+rxjs,RXJS-007,Passed,src/user/user.controller.spec.ts,42,
+rxjs,RXJS-007,Passed,src/user/user.service.spec.ts,86,
+rxjs,RXJS-007,Passed,src/user/user.service.spec.ts,104,
+rxjs,RXJS-007,Passed,src/user/user.service.spec.ts,126,
+rxjs,RXJS-007,Passed,src/user/user.service.spec.ts,143,
+rxjs,RXJS-007,Passed,src/user/user.service.spec.ts,160,
+rxjs,RXJS-007,Passed,src/user/user.service.spec.ts,181,
+rxjs,RXJS-007,Passed,src/user/user.service.spec.ts,196,
+rxjs,RXJS-007,Passed,src/user/user.service.spec.ts,215,
+rxjs,RXJS-007,Passed,src/user/user.service.spec.ts,232,
+rxjs,RXJS-011,Failed,src/auth/auth.controller.ts,4,
+rxjs,RXJS-011,Failed,src/auth/auth.service.ts,4,
+rxjs,RXJS-011,Failed,src/post/post.controller.ts,18,
+rxjs,RXJS-011,Failed,src/post/post.service.ts,5,
+rxjs,RXJS-011,Failed,src/user/register.controller.ts,4,
+rxjs,RXJS-011,Failed,src/user/user.service.ts,3,

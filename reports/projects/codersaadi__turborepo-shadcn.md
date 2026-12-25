@@ -6,8 +6,8 @@ The scan reported no problems. 104 of the 1,634 checks stayed open.
 |---|---|
 | Project | [codersaadi/turborepo-shadcn](https://github.com/codersaadi/turborepo-shadcn) |
 | Commit | [`a514bd9`](https://github.com/codersaadi/turborepo-shadcn/tree/a514bd97d3f18eac675a03ee3242a17dd9888350) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 260 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -34,10 +34,10 @@ The following table groups the open checks by the reason that Code Assist record
 |---|---:|---|
 | No separate reason recorded | 33 | Usually a project-wide gap, listed below, keeps these checks open. |
 | An export or result cannot be read | 23 | Another function builds it. |
-| A value cannot be read with certainty | 21 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | The rendered output cannot be read | 14 | It comes from other components or from a condition. |
-| A configuration value cannot be read | 12 | For example, a function builds the configuration. |
-| A module or registration cannot be read | 1 | It is added in a way that the source does not show completely. |
+| A configuration value cannot be read | 13 | For example, a function builds the configuration. |
+| A value cannot be read with certainty | 12 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 9 | It is added in a way that the source does not show completely. |
 | **Total** | **104** | |
 
 The scan also recorded these project-wide gaps:
@@ -54,15 +54,15 @@ The scan also recorded these project-wide gaps:
 | 2 | `AWS-S3-004` | [packages/@plugins/aws-s3/index.ts:85](https://github.com/codersaadi/turborepo-shadcn/blob/a514bd97d3f18eac675a03ee3242a17dd9888350/packages/%40plugins/aws-s3/index.ts#L85) | Cannot verify @aws-sdk/client-s3#GetObjectCommand Bucket |
 | 3 | `AWS-S3-005` | [packages/@plugins/aws-s3/index.ts:29](https://github.com/codersaadi/turborepo-shadcn/blob/a514bd97d3f18eac675a03ee3242a17dd9888350/packages/%40plugins/aws-s3/index.ts#L29) | Cannot verify @aws-sdk/client-s3#GetObjectCommand Key |
 | 4 | `AWS-S3-005` | [packages/@plugins/aws-s3/index.ts:85](https://github.com/codersaadi/turborepo-shadcn/blob/a514bd97d3f18eac675a03ee3242a17dd9888350/packages/%40plugins/aws-s3/index.ts#L85) | Cannot verify @aws-sdk/client-s3#GetObjectCommand Key |
-| 5 | `DATEFNS-008` | [packages/ui/components/date-range-picker.tsx:103](https://github.com/codersaadi/turborepo-shadcn/blob/a514bd97d3f18eac675a03ee3242a17dd9888350/packages/ui/components/date-range-picker.tsx#L103) | Unresolved argument of date-fns#format |
-| 6 | `DATEFNS-008` | [packages/ui/components/date-range-picker.tsx:109](https://github.com/codersaadi/turborepo-shadcn/blob/a514bd97d3f18eac675a03ee3242a17dd9888350/packages/ui/components/date-range-picker.tsx#L109) | Unresolved argument of date-fns#format |
-| 7 | `DATEFNS-008` | [packages/ui/components/date-range-picker.tsx:135](https://github.com/codersaadi/turborepo-shadcn/blob/a514bd97d3f18eac675a03ee3242a17dd9888350/packages/ui/components/date-range-picker.tsx#L135) | Unresolved argument of date-fns#format |
-| 8 | `DATEFNS-008` | [packages/ui/components/date-range-picker.tsx:136](https://github.com/codersaadi/turborepo-shadcn/blob/a514bd97d3f18eac675a03ee3242a17dd9888350/packages/ui/components/date-range-picker.tsx#L136) | Unresolved argument of date-fns#format |
-| 9 | `DATEFNS-008` | [packages/ui/components/date-range-picker.tsx:139](https://github.com/codersaadi/turborepo-shadcn/blob/a514bd97d3f18eac675a03ee3242a17dd9888350/packages/ui/components/date-range-picker.tsx#L139) | Unresolved argument of date-fns#format |
-| 10 | `DATEFNS-010` | [packages/ui/components/date-range-picker.tsx:89](https://github.com/codersaadi/turborepo-shadcn/blob/a514bd97d3f18eac675a03ee3242a17dd9888350/packages/ui/components/date-range-picker.tsx#L89) | Unresolved argument of date-fns#addDays |
-| 11 | `DATEFNS-010` | [packages/ui/components/table/lib/filter-columns.ts:218](https://github.com/codersaadi/turborepo-shadcn/blob/a514bd97d3f18eac675a03ee3242a17dd9888350/packages/ui/components/table/lib/filter-columns.ts#L218) | Unresolved argument of date-fns#addDays |
-| 12 | `DATEFNS-010` | [packages/ui/components/table/lib/filter-columns.ts:223](https://github.com/codersaadi/turborepo-shadcn/blob/a514bd97d3f18eac675a03ee3242a17dd9888350/packages/ui/components/table/lib/filter-columns.ts#L223) | Unresolved argument of date-fns#addDays |
-| 13 | `DATEFNS-010` | [packages/ui/components/table/lib/filter-columns.ts:229](https://github.com/codersaadi/turborepo-shadcn/blob/a514bd97d3f18eac675a03ee3242a17dd9888350/packages/ui/components/table/lib/filter-columns.ts#L229) | Unresolved argument of date-fns#addDays |
+| 5 | `DATEFNS-008` | [packages/ui/components/date-range-picker.tsx:103](https://github.com/codersaadi/turborepo-shadcn/blob/a514bd97d3f18eac675a03ee3242a17dd9888350/packages/ui/components/date-range-picker.tsx#L103) | A condition decides whether date-fns#format runs |
+| 6 | `DATEFNS-008` | [packages/ui/components/date-range-picker.tsx:109](https://github.com/codersaadi/turborepo-shadcn/blob/a514bd97d3f18eac675a03ee3242a17dd9888350/packages/ui/components/date-range-picker.tsx#L109) | A condition decides whether date-fns#format runs |
+| 7 | `DATEFNS-008` | [packages/ui/components/date-range-picker.tsx:135](https://github.com/codersaadi/turborepo-shadcn/blob/a514bd97d3f18eac675a03ee3242a17dd9888350/packages/ui/components/date-range-picker.tsx#L135) | A condition decides whether date-fns#format runs |
+| 8 | `DATEFNS-008` | [packages/ui/components/date-range-picker.tsx:136](https://github.com/codersaadi/turborepo-shadcn/blob/a514bd97d3f18eac675a03ee3242a17dd9888350/packages/ui/components/date-range-picker.tsx#L136) | A condition decides whether date-fns#format runs |
+| 9 | `DATEFNS-008` | [packages/ui/components/date-range-picker.tsx:139](https://github.com/codersaadi/turborepo-shadcn/blob/a514bd97d3f18eac675a03ee3242a17dd9888350/packages/ui/components/date-range-picker.tsx#L139) | A condition decides whether date-fns#format runs |
+| 10 | `DATEFNS-010` | [packages/ui/components/date-range-picker.tsx:89](https://github.com/codersaadi/turborepo-shadcn/blob/a514bd97d3f18eac675a03ee3242a17dd9888350/packages/ui/components/date-range-picker.tsx#L89) | A condition decides whether date-fns#addDays runs |
+| 11 | `DATEFNS-010` | [packages/ui/components/table/lib/filter-columns.ts:218](https://github.com/codersaadi/turborepo-shadcn/blob/a514bd97d3f18eac675a03ee3242a17dd9888350/packages/ui/components/table/lib/filter-columns.ts#L218) | A condition decides whether date-fns#addDays runs |
+| 12 | `DATEFNS-010` | [packages/ui/components/table/lib/filter-columns.ts:223](https://github.com/codersaadi/turborepo-shadcn/blob/a514bd97d3f18eac675a03ee3242a17dd9888350/packages/ui/components/table/lib/filter-columns.ts#L223) | A condition decides whether date-fns#addDays runs |
+| 13 | `DATEFNS-010` | [packages/ui/components/table/lib/filter-columns.ts:229](https://github.com/codersaadi/turborepo-shadcn/blob/a514bd97d3f18eac675a03ee3242a17dd9888350/packages/ui/components/table/lib/filter-columns.ts#L229) | A condition decides whether date-fns#addDays runs |
 | 14 | `NEXT-APP-001` | [apps/api/app/cron/keep-alive/route.ts:1](https://github.com/codersaadi/turborepo-shadcn/blob/a514bd97d3f18eac675a03ee3242a17dd9888350/apps/api/app/cron/keep-alive/route.ts#L1) | - |
 | 15 | `NEXT-APP-001` | [apps/api/app/health/route.ts:1](https://github.com/codersaadi/turborepo-shadcn/blob/a514bd97d3f18eac675a03ee3242a17dd9888350/apps/api/app/health/route.ts#L1) | - |
 | 16 | `NEXT-APP-001` | [apps/docs/app/api/search/route.ts:1](https://github.com/codersaadi/turborepo-shadcn/blob/a514bd97d3f18eac675a03ee3242a17dd9888350/apps/docs/app/api/search/route.ts#L1) | - |
@@ -103,7 +103,7 @@ The scan also recorded these project-wide gaps:
 | 51 | `NEXT-HANDLER-001` | [apps/web/src/app/api/webhook/route.ts:18](https://github.com/codersaadi/turborepo-shadcn/blob/a514bd97d3f18eac675a03ee3242a17dd9888350/apps/web/src/app/api/webhook/route.ts#L18) | Unresolved result flow for POST |
 | 52 | `NEXT-IMAGE-001` | [apps/web/src/components/WebFavicon/index.tsx:15](https://github.com/codersaadi/turborepo-shadcn/blob/a514bd97d3f18eac675a03ee3242a17dd9888350/apps/web/src/components/WebFavicon/index.tsx#L15) | Cannot verify next/image#default width, height |
 | 53 | `NEXT-IMAGE-001` | [apps/web/src/components/auth-image.tsx:14](https://github.com/codersaadi/turborepo-shadcn/blob/a514bd97d3f18eac675a03ee3242a17dd9888350/apps/web/src/components/auth-image.tsx#L14) | Cannot verify next/image#default width, height |
-| 54 | `NEXT-INSTRUMENT-001` | [apps/api/instrumentation.ts:3](https://github.com/codersaadi/turborepo-shadcn/blob/a514bd97d3f18eac675a03ee3242a17dd9888350/apps/api/instrumentation.ts#L3) | Unresolved optional hook register |
+| 54 | `NEXT-INSTRUMENT-001` | [apps/api/instrumentation.ts:3](https://github.com/codersaadi/turborepo-shadcn/blob/a514bd97d3f18eac675a03ee3242a17dd9888350/apps/api/instrumentation.ts#L3) | Unresolved configuration field output |
 | 55 | `NEXT-LAYOUT-001` | [apps/api/app/layout.tsx:1](https://github.com/codersaadi/turborepo-shadcn/blob/a514bd97d3f18eac675a03ee3242a17dd9888350/apps/api/app/layout.tsx#L1) | - |
 | 56 | `NEXT-LAYOUT-001` | [apps/docs/app/layout.tsx:1](https://github.com/codersaadi/turborepo-shadcn/blob/a514bd97d3f18eac675a03ee3242a17dd9888350/apps/docs/app/layout.tsx#L1) | - |
 | 57 | `NEXT-LOCALE-001` | [apps/api/next.config.ts:1](https://github.com/codersaadi/turborepo-shadcn/blob/a514bd97d3f18eac675a03ee3242a17dd9888350/apps/api/next.config.ts#L1) | Unresolved configuration combination |
@@ -284,7 +284,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/codersaadi/turborepo-shadcn.git

@@ -6,8 +6,8 @@ The scan reported no problems. 36 of the 1,823 checks stayed open.
 |---|---|
 | Project | [GeovaneMT/Laborit-FinTechX-Chat](https://github.com/GeovaneMT/Laborit-FinTechX-Chat) |
 | Commit | [`01e4b6f`](https://github.com/GeovaneMT/Laborit-FinTechX-Chat/tree/01e4b6fe800539e5373c2e0f071a11cd62e2bdba) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 296 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,11 +32,12 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 22 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 21 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | The code may not run | 4 | It depends on a condition that the source does not settle. |
 | An export or result cannot be read | 4 | Another function builds it. |
 | The call cannot be followed | 4 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
 | The rendered output cannot be read | 2 | It comes from other components or from a condition. |
+| A module or registration cannot be read | 1 | It is added in a way that the source does not show completely. |
 | **Total** | **36** | |
 
 <details>
@@ -74,7 +75,7 @@ The following table groups the open checks by the reason that Code Assist record
 | 28 | `NEXT-LINK-001` | [src/presentation/layouts/site-header.tsx:25](https://github.com/GeovaneMT/Laborit-FinTechX-Chat/blob/01e4b6fe800539e5373c2e0f071a11cd62e2bdba/src/presentation/layouts/site-header.tsx#L25) | Cannot verify next/link#default href, as |
 | 29 | `NEXT-LINK-001` | [src/presentation/layouts/site-header.tsx:66](https://github.com/GeovaneMT/Laborit-FinTechX-Chat/blob/01e4b6fe800539e5373c2e0f071a11cd62e2bdba/src/presentation/layouts/site-header.tsx#L66) | Cannot verify next/link#default href, as |
 | 30 | `NEXT-LINK-001` | [src/presentation/ui/details-item.tsx:131](https://github.com/GeovaneMT/Laborit-FinTechX-Chat/blob/01e4b6fe800539e5373c2e0f071a11cd62e2bdba/src/presentation/ui/details-item.tsx#L131) | Cannot verify next/link#default href, as |
-| 31 | `NEXT-REVALIDATE-001` | [src/app/api/revalidate/route.ts:11](https://github.com/GeovaneMT/Laborit-FinTechX-Chat/blob/01e4b6fe800539e5373c2e0f071a11cd62e2bdba/src/app/api/revalidate/route.ts#L11) | Unresolved argument of next/cache#revalidateTag |
+| 31 | `NEXT-REVALIDATE-001` | [src/app/api/revalidate/route.ts:11](https://github.com/GeovaneMT/Laborit-FinTechX-Chat/blob/01e4b6fe800539e5373c2e0f071a11cd62e2bdba/src/app/api/revalidate/route.ts#L11) | A condition decides whether next/cache#revalidateTag runs |
 | 32 | `NEXT-RSC-001` | [src/app/\[locale\]/layout.tsx:1](https://github.com/GeovaneMT/Laborit-FinTechX-Chat/blob/01e4b6fe800539e5373c2e0f071a11cd62e2bdba/src/app/%5Blocale%5D/layout.tsx#L1) | Unresolved nested view calls |
 | 33 | `RHF-001` | [src/presentation/ui/form.tsx:42](https://github.com/GeovaneMT/Laborit-FinTechX-Chat/blob/01e4b6fe800539e5373c2e0f071a11cd62e2bdba/src/presentation/ui/form.tsx#L42) | Cannot verify react-hook-form#Controller render |
 | 34 | `RHF-010` | [src/presentation/ui/form.tsx:42](https://github.com/GeovaneMT/Laborit-FinTechX-Chat/blob/01e4b6fe800539e5373c2e0f071a11cd62e2bdba/src/presentation/ui/form.tsx#L42) | Cannot verify react-hook-form#Controller name |
@@ -206,7 +207,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/GeovaneMT/Laborit-FinTechX-Chat.git

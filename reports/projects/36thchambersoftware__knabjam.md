@@ -6,8 +6,8 @@ The scan reported no problems. 119 of the 477 checks stayed open.
 |---|---|
 | Project | [36thchambersoftware/knabjam](https://github.com/36thchambersoftware/knabjam) |
 | Commit | [`558b094`](https://github.com/36thchambersoftware/knabjam/tree/558b09415bdee44e1223db85cfc868371a5a0dd2) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 48 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,10 +32,11 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 105 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 104 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | An export or result cannot be read | 11 | Another function builds it. |
 | The rendered output cannot be read | 2 | It comes from other components or from a condition. |
 | The call cannot be followed | 1 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
+| A module or registration cannot be read | 1 | It is added in a way that the source does not show completely. |
 | **Total** | **119** | |
 
 <details>
@@ -161,7 +162,7 @@ The following table groups the open checks by the reason that Code Assist record
 | 116 | `PG-019` | [packages/db/test/foundation.integration.test.ts:650](https://github.com/36thchambersoftware/knabjam/blob/558b09415bdee44e1223db85cfc868371a5a0dd2/packages/db/test/foundation.integration.test.ts#L650) | Unresolved argument of pg#Pool |
 | 117 | `RESEND-004` | [apps/web/src/server/auth.ts:54](https://github.com/36thchambersoftware/knabjam/blob/558b09415bdee44e1223db85cfc868371a5a0dd2/apps/web/src/server/auth.ts#L54) | Unresolved argument of resend#Resend |
 | 118 | `TQ-QUERY-002` | [apps/web/src/app/providers.tsx:10](https://github.com/36thchambersoftware/knabjam/blob/558b09415bdee44e1223db85cfc868371a5a0dd2/apps/web/src/app/providers.tsx#L10) | Cannot verify @tanstack/react-query#QueryClientProvider client |
-| 119 | `ZOD-056` | [packages/db/src/client.ts:28](https://github.com/36thchambersoftware/knabjam/blob/558b09415bdee44e1223db85cfc868371a5a0dd2/packages/db/src/client.ts#L28) | Cannot verify zod#z.string errorMap, invalid_type_error, required_error |
+| 119 | `ZOD-056` | [packages/db/src/client.ts:28](https://github.com/36thchambersoftware/knabjam/blob/558b09415bdee44e1223db85cfc868371a5a0dd2/packages/db/src/client.ts#L28) | A condition decides whether zod#z.string runs |
 
 </details>
 
@@ -276,7 +277,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/36thchambersoftware/knabjam.git

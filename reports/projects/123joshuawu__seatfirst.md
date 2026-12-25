@@ -1,12 +1,12 @@
 # 123joshuawu/seatfirst
 
-The scan reported 8 warnings. Nobody has reviewed the warnings yet.
+The scan reported no problems. 2,789 of the 5,681 checks stayed open.
 
 | | |
 |---|---|
 | Project | [123joshuawu/seatfirst](https://github.com/123joshuawu/seatfirst) |
 | Commit | [`da44220`](https://github.com/123joshuawu/seatfirst/tree/da44220f1955d4e81a84ab8b07e97a4fffa0ff7c) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
 | Test date | 2026-12-24 |
 | Source files | 610 JavaScript and TypeScript files, not counting type declarations |
 
@@ -16,9 +16,9 @@ Code Assist made 5,681 checks. A check is one rule applied to one place in the c
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 8 | Code Assist found that the code breaks the rule |
+| Failed | 0 | Code Assist found that the code breaks the rule |
 | Passed | 1,075 | The code follows the rule |
-| Open | 2,781 | The source does not show enough to decide, so nothing is reported |
+| Open | 2,789 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 1,817 | The rule does not concern this place or the installed version |
 | **Total** | **5,681** | |
 
@@ -26,33 +26,17 @@ An open check is not a pass. There may or may not be a problem at that place.
 
 Every check is listed in [123joshuawu__seatfirst.csv.gz](123joshuawu__seatfirst.csv.gz). Some rows look the same, because a rule can make several checks on one line, for example one per argument.
 
-## Findings
-
-### 1. Warning: `PG-006`, 8 places
-
-| | |
-|---|---|
-| Rule | `PG-006` ([source](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698)) |
-| Severity | Warning |
-| Library | `pg` 8.16.3 |
-| Review | Not reviewed |
-
-**Problem.** Query text is sent verbatim, so interpolating runtime values into it bypasses parameter binding.
-
-**Fix.** Use parameters instead: client.query('SELECT * FROM t WHERE id = $1', [id]) or a { text, values } config object.
-
-**Locations.** Withheld, because this kind of warning can point to a security weakness. It does not prove one.
-
 ## Open checks
 
 The following table groups the open checks by the reason that Code Assist recorded. We did not test these reasons by hand.
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 2,781 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| **Total** | **2,781** | |
+| A value cannot be read with certainty | 2,759 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 30 | It is added in a way that the source does not show completely. |
+| **Total** | **2,789** | |
 
-To see all 2,781 open checks, filter [123joshuawu__seatfirst.csv.gz](123joshuawu__seatfirst.csv.gz) by the outcome `Open`.
+To see all 2,789 open checks, filter [123joshuawu__seatfirst.csv.gz](123joshuawu__seatfirst.csv.gz) by the outcome `Open`.
 
 ## Results by library
 
@@ -60,7 +44,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 | Library | Installed | Failed | Passed | Open | Not applicable |
 |---|---|---:|---:|---:|---:|
-| `pg` | 8.16.3 | 8 | 154 | 2,724 | 1,074 |
+| `pg` | 8.16.3 | 0 | 154 | 2,732 | 1,074 |
 | `vitest` | 4.1.10 | 0 | 0 | 0 | 557 |
 | `zod` | 4.4.3 | 0 | 399 | 0 | 0 |
 | `react` | 19.2.3 | 0 | 368 | 8 | 0 |
@@ -73,7 +57,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `zustand` | 5.0.15 | 0 | 6 | 0 | 0 |
 | `@tanstack/react-query` | 5.101.4 | 0 | 3 | 0 | 0 |
 | `react-dom` | 19.2.3 | 0 | 0 | 0 | 0 |
-| **Total** | | **8** | **1,075** | **2,781** | **1,817** |
+| **Total** | | **0** | **1,075** | **2,789** | **1,817** |
 
 <details>
 <summary>Results by rule (84 rules)</summary>
@@ -106,7 +90,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`PG-002`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg-pool/index.js#L467-L483) | 0 | 1 | 338 | 0 |
 | [`PG-004`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 10 | 136 | 0 |
 | [`PG-005`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg-pool/index.js#L431-L446) | 0 | 1 | 338 | 0 |
-| [`PG-006`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 8 | 11 | 466 | 0 |
+| [`PG-006`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 11 | 474 | 0 |
 | [`PG-008`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/query.js#L152-L155) | 0 | 0 | 474 | 11 |
 | [`PG-009`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 22 | 0 | 463 |
 | [`PG-010`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/query.js#L160-L162) | 0 | 11 | 474 | 0 |
@@ -182,7 +166,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/123joshuawu/seatfirst.git

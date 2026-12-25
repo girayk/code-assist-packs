@@ -2,13 +2,13 @@ library,rule,outcome,file,line,reason
 ai,AI-SDK-006,Passed,src/routes/api/chat.ts,606,
 ai,AI-SDK-006,Passed,src/routes/api/chat.ts,679,
 ai,AI-SDK-006,Passed,src/routes/api/chat.ts,718,
-ai,AI-SDK-008,Open,src/routes/api/chat.ts,725,"Cannot verify ai#tool inputSchema, outputSchema, contextSchema, execute, description, title, type, strict, inputExamples, needsApproval, toModelOutput, onInputStart, onInputDelta, onInputAvailable, providerOptions, metadata, deferLoading, replay, id, args, isProviderExecuted, supportsDeferredResults"
-ai,AI-SDK-008,Open,src/routes/api/chat.ts,738,"Cannot verify ai#tool inputSchema, outputSchema, contextSchema, execute, description, title, type, strict, inputExamples, needsApproval, toModelOutput, onInputStart, onInputDelta, onInputAvailable, providerOptions, metadata, deferLoading, replay, id, args, isProviderExecuted, supportsDeferredResults"
+ai,AI-SDK-008,Open,src/routes/api/chat.ts,725,A condition decides whether ai#tool runs
+ai,AI-SDK-008,Open,src/routes/api/chat.ts,738,A condition decides whether ai#tool runs
 ai,AI-SDK-008,Passed,src/routes/api/chat.ts,757,
 ai,AI-SDK-008,Passed,src/routes/api/chat.ts,767,
 ai,AI-SDK-008,Passed,src/routes/api/chat.ts,784,
 ai,AI-SDK-008,Passed,src/routes/api/chat.ts,798,
-ai,AI-SDK-009,Open,src/routes/api/chat.ts,679,"Cannot verify ai#generateText prompt, messages"
+ai,AI-SDK-009,Open,src/routes/api/chat.ts,679,A condition decides whether ai#generateText runs
 ai,AI-SDK-009,Passed,src/routes/api/chat.ts,710,
 drizzle-orm,DRIZZLE-001,Passed,src/db/postgres/catalog.schema.ts,12,
 drizzle-orm,DRIZZLE-001,Passed,src/db/postgres/catalog.schema.ts,47,
@@ -556,7 +556,7 @@ react,REACT-022,Passed,src/components/pages/connection-page/use-zen-mode.ts,19,
 react,REACT-022,Passed,src/components/pages/connection-page/use-zen-mode.ts,30,
 react,REACT-022,Passed,src/components/ui/editor-theme-picker.tsx,36,
 react,REACT-022,Passed,src/hooks/use-monaco-theme.ts,24,
-react-dom,REACT-DOM-003,Open,src/components/pages/connection-page/ai-chat.page.tsx,1725,Unresolved argument of react-dom#createPortal
+react-dom,REACT-DOM-003,Open,src/components/pages/connection-page/ai-chat.page.tsx,1725,A condition decides whether react-dom#createPortal runs
 @testing-library/react,TLR-001,Passed,src/components/pages/connection-page/use-chat-runtime.test.tsx,93,
 @testing-library/react,TLR-001,Passed,src/components/pages/connection-page/use-chat-runtime.test.tsx,117,
 @testing-library/react,TLR-001,Passed,src/components/pages/connection-page/use-chat-runtime.test.tsx,123,
@@ -1263,7 +1263,7 @@ react-dom,REACT-DOM-003,Open,src/components/pages/connection-page/ai-chat.page.t
 @vitejs/plugin-react,VITE-REACT-002,Passed,vite.config.ts,67,
 @vitejs/plugin-react,VITE-REACT-003,Passed,vite.config.ts,67,
 @vitejs/plugin-react,VITE-REACT-004,Passed,vite.config.ts,67,
-@vitejs/plugin-react,VITE-REACT-005,Passed,vite.config.ts,67,
+@vitejs/plugin-react,VITE-REACT-005,Not applicable,vite.config.ts,67,
 @vitejs/plugin-react,VITE-REACT-006,Passed,vite.config.ts,67,
 @vitejs/plugin-react,VITE-REACT-007,Not applicable,vite.config.ts,67,
 vitest,VITEST-001,Not applicable,src/components/pages/connection-page/use-chat-runtime.test.tsx,79,
@@ -1403,8 +1403,8 @@ zod,ZOD-027,Passed,src/lib/chat/web/chat-runtime/conversation-client.ts,367,
 zod,ZOD-027,Passed,src/lib/chat/web/chat-runtime/conversation-client.ts,416,
 zod,ZOD-027,Passed,src/routes/api/chat.ts,156,
 zod,ZOD-027,Passed,src/routes/api/chat.ts,167,
-zod,ZOD-027,Open,src/routes/api/chat.ts,728,Unresolved argument of zod#z.object
-zod,ZOD-027,Open,src/routes/api/chat.ts,742,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/routes/api/chat.ts,728,A condition decides whether zod#z.object runs
+zod,ZOD-027,Open,src/routes/api/chat.ts,742,A condition decides whether zod#z.object runs
 zod,ZOD-029,Passed,src/components/pages/connection.form.tsx,45,
 zod,ZOD-029,Passed,src/components/pages/connection.form.tsx,63,
 zod,ZOD-029,Passed,src/lib/ai/ai-stats.ts,13,
@@ -1657,9 +1657,9 @@ zod,ZOD-056,Passed,src/routes/api/chat.ts,169,
 zod,ZOD-056,Passed,src/routes/api/chat.ts,170,
 zod,ZOD-056,Passed,src/routes/api/chat.ts,171,
 zod,ZOD-056,Passed,src/routes/api/chat.ts,175,
-zod,ZOD-056,Open,src/routes/api/chat.ts,729,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
-zod,ZOD-056,Open,src/routes/api/chat.ts,730,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
-zod,ZOD-056,Open,src/routes/api/chat.ts,743,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/routes/api/chat.ts,729,A condition decides whether zod#z.string runs
+zod,ZOD-056,Open,src/routes/api/chat.ts,730,A condition decides whether zod#z.string runs
+zod,ZOD-056,Open,src/routes/api/chat.ts,743,A condition decides whether zod#z.string runs
 zod,ZOD-056,Passed,src/server/mcp/mcp-server.ts,106,
 zod,ZOD-056,Passed,src/server/mcp/mcp-server.ts,107,
 zod,ZOD-056,Passed,src/server/mcp/mcp-server.ts,109,

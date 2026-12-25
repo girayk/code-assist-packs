@@ -6,8 +6,8 @@ The scan reported no problems. 284 of the 2,408 checks stayed open.
 |---|---|
 | Project | [An071003/Nova-Studio](https://github.com/An071003/Nova-Studio) |
 | Commit | [`eb1ef69`](https://github.com/An071003/Nova-Studio/tree/eb1ef69d73438aeebb5dd2315ca5968fceb95092) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 229 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,8 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A module or registration cannot be read | 184 | It is added in a way that the source does not show completely. |
-| A value cannot be read with certainty | 100 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 206 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 78 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | **Total** | **284** | |
 
 <details>
@@ -43,7 +43,7 @@ The following table groups the open checks by the reason that Code Assist record
 |---:|---|---|---|
 | 1 | `AWS-S3-004` | [apps/api/src/assets/assets.service.ts:187](https://github.com/An071003/Nova-Studio/blob/eb1ef69d73438aeebb5dd2315ca5968fceb95092/apps/api/src/assets/assets.service.ts#L187) | Cannot verify @aws-sdk/client-s3#PutObjectCommand Bucket |
 | 2 | `AWS-S3-004` | [apps/api/src/assets/assets.service.ts:216](https://github.com/An071003/Nova-Studio/blob/eb1ef69d73438aeebb5dd2315ca5968fceb95092/apps/api/src/assets/assets.service.ts#L216) | Cannot verify @aws-sdk/client-s3#GetObjectCommand Bucket |
-| 3 | `AWS-S3-004` | [apps/api/src/assets/assets.service.ts:313](https://github.com/An071003/Nova-Studio/blob/eb1ef69d73438aeebb5dd2315ca5968fceb95092/apps/api/src/assets/assets.service.ts#L313) | Cannot verify @aws-sdk/client-s3#PutObjectCommand Bucket |
+| 3 | `AWS-S3-004` | [apps/api/src/assets/assets.service.ts:313](https://github.com/An071003/Nova-Studio/blob/eb1ef69d73438aeebb5dd2315ca5968fceb95092/apps/api/src/assets/assets.service.ts#L313) | A condition decides whether @aws-sdk/client-s3#PutObjectCommand runs |
 | 4 | `AWS-S3-004` | [apps/api/src/assets/assets.service.ts:358](https://github.com/An071003/Nova-Studio/blob/eb1ef69d73438aeebb5dd2315ca5968fceb95092/apps/api/src/assets/assets.service.ts#L358) | Cannot verify @aws-sdk/client-s3#PutObjectCommand Bucket |
 | 5 | `AWS-S3-004` | [apps/api/src/assets/assets.service.ts:413](https://github.com/An071003/Nova-Studio/blob/eb1ef69d73438aeebb5dd2315ca5968fceb95092/apps/api/src/assets/assets.service.ts#L413) | Cannot verify @aws-sdk/client-s3#GetObjectCommand Bucket |
 | 6 | `AWS-S3-004` | [apps/api/src/assets/assets.service.ts:431](https://github.com/An071003/Nova-Studio/blob/eb1ef69d73438aeebb5dd2315ca5968fceb95092/apps/api/src/assets/assets.service.ts#L431) | Cannot verify @aws-sdk/client-s3#DeleteObjectCommand Bucket |
@@ -56,43 +56,43 @@ The following table groups the open checks by the reason that Code Assist record
 | 13 | `AWS-S3-004` | [apps/api/src/studio3d/studio3d-tools.service.ts:659](https://github.com/An071003/Nova-Studio/blob/eb1ef69d73438aeebb5dd2315ca5968fceb95092/apps/api/src/studio3d/studio3d-tools.service.ts#L659) | Cannot verify @aws-sdk/client-s3#PutObjectCommand Bucket |
 | 14 | `AWS-S3-004` | [apps/api/src/studio3d/studio3d-tools.service.ts:707](https://github.com/An071003/Nova-Studio/blob/eb1ef69d73438aeebb5dd2315ca5968fceb95092/apps/api/src/studio3d/studio3d-tools.service.ts#L707) | Cannot verify @aws-sdk/client-s3#GetObjectCommand Bucket |
 | 15 | `AWS-S3-004` | [apps/api/src/studio3d/studio3d-tools.service.ts:766](https://github.com/An071003/Nova-Studio/blob/eb1ef69d73438aeebb5dd2315ca5968fceb95092/apps/api/src/studio3d/studio3d-tools.service.ts#L766) | Cannot verify @aws-sdk/client-s3#PutObjectCommand Bucket |
-| 16 | `AWS-S3-004` | [apps/api/src/studio3d/studio3d-tools.service.ts:1024](https://github.com/An071003/Nova-Studio/blob/eb1ef69d73438aeebb5dd2315ca5968fceb95092/apps/api/src/studio3d/studio3d-tools.service.ts#L1024) | Cannot verify @aws-sdk/client-s3#GetObjectCommand Bucket |
-| 17 | `AWS-S3-004` | [apps/api/src/studio3d/studio3d-tools.service.ts:1048](https://github.com/An071003/Nova-Studio/blob/eb1ef69d73438aeebb5dd2315ca5968fceb95092/apps/api/src/studio3d/studio3d-tools.service.ts#L1048) | Cannot verify @aws-sdk/client-s3#HeadObjectCommand Bucket |
-| 18 | `AWS-S3-004` | [apps/api/src/studio3d/studio3d-tools.service.ts:1055](https://github.com/An071003/Nova-Studio/blob/eb1ef69d73438aeebb5dd2315ca5968fceb95092/apps/api/src/studio3d/studio3d-tools.service.ts#L1055) | Cannot verify @aws-sdk/client-s3#GetObjectCommand Bucket |
-| 19 | `AWS-S3-004` | [apps/api/src/studio3d/studio3d-tools.service.ts:1064](https://github.com/An071003/Nova-Studio/blob/eb1ef69d73438aeebb5dd2315ca5968fceb95092/apps/api/src/studio3d/studio3d-tools.service.ts#L1064) | Cannot verify @aws-sdk/client-s3#GetObjectCommand Bucket |
+| 16 | `AWS-S3-004` | [apps/api/src/studio3d/studio3d-tools.service.ts:1024](https://github.com/An071003/Nova-Studio/blob/eb1ef69d73438aeebb5dd2315ca5968fceb95092/apps/api/src/studio3d/studio3d-tools.service.ts#L1024) | A condition decides whether @aws-sdk/client-s3#GetObjectCommand runs |
+| 17 | `AWS-S3-004` | [apps/api/src/studio3d/studio3d-tools.service.ts:1048](https://github.com/An071003/Nova-Studio/blob/eb1ef69d73438aeebb5dd2315ca5968fceb95092/apps/api/src/studio3d/studio3d-tools.service.ts#L1048) | A condition decides whether @aws-sdk/client-s3#HeadObjectCommand runs |
+| 18 | `AWS-S3-004` | [apps/api/src/studio3d/studio3d-tools.service.ts:1055](https://github.com/An071003/Nova-Studio/blob/eb1ef69d73438aeebb5dd2315ca5968fceb95092/apps/api/src/studio3d/studio3d-tools.service.ts#L1055) | A condition decides whether @aws-sdk/client-s3#GetObjectCommand runs |
+| 19 | `AWS-S3-004` | [apps/api/src/studio3d/studio3d-tools.service.ts:1064](https://github.com/An071003/Nova-Studio/blob/eb1ef69d73438aeebb5dd2315ca5968fceb95092/apps/api/src/studio3d/studio3d-tools.service.ts#L1064) | A condition decides whether @aws-sdk/client-s3#GetObjectCommand runs |
 | 20 | `AWS-S3-004` | [apps/api/src/studio3d/studio3d-tools.service.ts:1194](https://github.com/An071003/Nova-Studio/blob/eb1ef69d73438aeebb5dd2315ca5968fceb95092/apps/api/src/studio3d/studio3d-tools.service.ts#L1194) | Cannot verify @aws-sdk/client-s3#PutObjectCommand Bucket |
 | 21 | `AWS-S3-004` | [apps/worker/src/asset-worker.ts:39](https://github.com/An071003/Nova-Studio/blob/eb1ef69d73438aeebb5dd2315ca5968fceb95092/apps/worker/src/asset-worker.ts#L39) | Cannot verify @aws-sdk/client-s3#GetObjectCommand Bucket |
-| 22 | `AWS-S3-004` | [apps/worker/src/asset-worker.ts:49](https://github.com/An071003/Nova-Studio/blob/eb1ef69d73438aeebb5dd2315ca5968fceb95092/apps/worker/src/asset-worker.ts#L49) | Cannot verify @aws-sdk/client-s3#PutObjectCommand Bucket |
+| 22 | `AWS-S3-004` | [apps/worker/src/asset-worker.ts:49](https://github.com/An071003/Nova-Studio/blob/eb1ef69d73438aeebb5dd2315ca5968fceb95092/apps/worker/src/asset-worker.ts#L49) | A condition decides whether @aws-sdk/client-s3#PutObjectCommand runs |
 | 23 | `AWS-S3-004` | [apps/worker/src/asset-worker.ts:60](https://github.com/An071003/Nova-Studio/blob/eb1ef69d73438aeebb5dd2315ca5968fceb95092/apps/worker/src/asset-worker.ts#L60) | Cannot verify @aws-sdk/client-s3#PutObjectCommand Bucket |
 | 24 | `AWS-S3-004` | [apps/worker/src/export-worker.ts:199](https://github.com/An071003/Nova-Studio/blob/eb1ef69d73438aeebb5dd2315ca5968fceb95092/apps/worker/src/export-worker.ts#L199) | Cannot verify @aws-sdk/client-s3#GetObjectCommand Bucket |
 | 25 | `AWS-S3-004` | [apps/worker/src/export-worker.ts:219](https://github.com/An071003/Nova-Studio/blob/eb1ef69d73438aeebb5dd2315ca5968fceb95092/apps/worker/src/export-worker.ts#L219) | Cannot verify @aws-sdk/client-s3#PutObjectCommand Bucket |
-| 26 | `AWS-S3-004` | [apps/worker/src/export-worker.ts:233](https://github.com/An071003/Nova-Studio/blob/eb1ef69d73438aeebb5dd2315ca5968fceb95092/apps/worker/src/export-worker.ts#L233) | Cannot verify @aws-sdk/client-s3#PutObjectCommand Bucket |
-| 27 | `AWS-S3-004` | [apps/worker/src/gen3d-worker.ts:498](https://github.com/An071003/Nova-Studio/blob/eb1ef69d73438aeebb5dd2315ca5968fceb95092/apps/worker/src/gen3d-worker.ts#L498) | Cannot verify @aws-sdk/client-s3#GetObjectCommand Bucket |
+| 26 | `AWS-S3-004` | [apps/worker/src/export-worker.ts:233](https://github.com/An071003/Nova-Studio/blob/eb1ef69d73438aeebb5dd2315ca5968fceb95092/apps/worker/src/export-worker.ts#L233) | A condition decides whether @aws-sdk/client-s3#PutObjectCommand runs |
+| 27 | `AWS-S3-004` | [apps/worker/src/gen3d-worker.ts:498](https://github.com/An071003/Nova-Studio/blob/eb1ef69d73438aeebb5dd2315ca5968fceb95092/apps/worker/src/gen3d-worker.ts#L498) | A condition decides whether @aws-sdk/client-s3#GetObjectCommand runs |
 | 28 | `AWS-S3-004` | [apps/worker/src/gen3d-worker.ts:521](https://github.com/An071003/Nova-Studio/blob/eb1ef69d73438aeebb5dd2315ca5968fceb95092/apps/worker/src/gen3d-worker.ts#L521) | Cannot verify @aws-sdk/client-s3#PutObjectCommand Bucket |
-| 29 | `AWS-S3-004` | [apps/worker/src/render3d-worker.ts:348](https://github.com/An071003/Nova-Studio/blob/eb1ef69d73438aeebb5dd2315ca5968fceb95092/apps/worker/src/render3d-worker.ts#L348) | Cannot verify @aws-sdk/client-s3#GetObjectCommand Bucket |
-| 30 | `AWS-S3-004` | [apps/worker/src/render3d-worker.ts:368](https://github.com/An071003/Nova-Studio/blob/eb1ef69d73438aeebb5dd2315ca5968fceb95092/apps/worker/src/render3d-worker.ts#L368) | Cannot verify @aws-sdk/client-s3#PutObjectCommand Bucket |
-| 31 | `AWS-S3-004` | [apps/worker/src/render3d-worker.ts:390](https://github.com/An071003/Nova-Studio/blob/eb1ef69d73438aeebb5dd2315ca5968fceb95092/apps/worker/src/render3d-worker.ts#L390) | Cannot verify @aws-sdk/client-s3#PutObjectCommand Bucket |
+| 29 | `AWS-S3-004` | [apps/worker/src/render3d-worker.ts:348](https://github.com/An071003/Nova-Studio/blob/eb1ef69d73438aeebb5dd2315ca5968fceb95092/apps/worker/src/render3d-worker.ts#L348) | A condition decides whether @aws-sdk/client-s3#GetObjectCommand runs |
+| 30 | `AWS-S3-004` | [apps/worker/src/render3d-worker.ts:368](https://github.com/An071003/Nova-Studio/blob/eb1ef69d73438aeebb5dd2315ca5968fceb95092/apps/worker/src/render3d-worker.ts#L368) | A condition decides whether @aws-sdk/client-s3#PutObjectCommand runs |
+| 31 | `AWS-S3-004` | [apps/worker/src/render3d-worker.ts:390](https://github.com/An071003/Nova-Studio/blob/eb1ef69d73438aeebb5dd2315ca5968fceb95092/apps/worker/src/render3d-worker.ts#L390) | A condition decides whether @aws-sdk/client-s3#PutObjectCommand runs |
 | 32 | `AWS-S3-005` | [apps/api/src/assets/assets.service.ts:216](https://github.com/An071003/Nova-Studio/blob/eb1ef69d73438aeebb5dd2315ca5968fceb95092/apps/api/src/assets/assets.service.ts#L216) | Cannot verify @aws-sdk/client-s3#GetObjectCommand Key |
-| 33 | `AWS-S3-005` | [apps/api/src/assets/assets.service.ts:313](https://github.com/An071003/Nova-Studio/blob/eb1ef69d73438aeebb5dd2315ca5968fceb95092/apps/api/src/assets/assets.service.ts#L313) | Cannot verify @aws-sdk/client-s3#PutObjectCommand Key |
+| 33 | `AWS-S3-005` | [apps/api/src/assets/assets.service.ts:313](https://github.com/An071003/Nova-Studio/blob/eb1ef69d73438aeebb5dd2315ca5968fceb95092/apps/api/src/assets/assets.service.ts#L313) | A condition decides whether @aws-sdk/client-s3#PutObjectCommand runs |
 | 34 | `AWS-S3-005` | [apps/api/src/assets/assets.service.ts:413](https://github.com/An071003/Nova-Studio/blob/eb1ef69d73438aeebb5dd2315ca5968fceb95092/apps/api/src/assets/assets.service.ts#L413) | Cannot verify @aws-sdk/client-s3#GetObjectCommand Key |
 | 35 | `AWS-S3-005` | [apps/api/src/assets/assets.service.ts:431](https://github.com/An071003/Nova-Studio/blob/eb1ef69d73438aeebb5dd2315ca5968fceb95092/apps/api/src/assets/assets.service.ts#L431) | Cannot verify @aws-sdk/client-s3#DeleteObjectCommand Key |
 | 36 | `AWS-S3-005` | [apps/api/src/exports/exports.service.ts:311](https://github.com/An071003/Nova-Studio/blob/eb1ef69d73438aeebb5dd2315ca5968fceb95092/apps/api/src/exports/exports.service.ts#L311) | Cannot verify @aws-sdk/client-s3#GetObjectCommand Key |
 | 37 | `AWS-S3-005` | [apps/api/src/exports/exports.service.ts:369](https://github.com/An071003/Nova-Studio/blob/eb1ef69d73438aeebb5dd2315ca5968fceb95092/apps/api/src/exports/exports.service.ts#L369) | Cannot verify @aws-sdk/client-s3#GetObjectCommand Key |
 | 38 | `AWS-S3-005` | [apps/api/src/exports/exports.service.ts:536](https://github.com/An071003/Nova-Studio/blob/eb1ef69d73438aeebb5dd2315ca5968fceb95092/apps/api/src/exports/exports.service.ts#L536) | Cannot verify @aws-sdk/client-s3#GetObjectCommand Key |
-| 39 | `AWS-S3-005` | [apps/api/src/studio3d/studio3d-tools.service.ts:1024](https://github.com/An071003/Nova-Studio/blob/eb1ef69d73438aeebb5dd2315ca5968fceb95092/apps/api/src/studio3d/studio3d-tools.service.ts#L1024) | Cannot verify @aws-sdk/client-s3#GetObjectCommand Key |
-| 40 | `AWS-S3-005` | [apps/api/src/studio3d/studio3d-tools.service.ts:1048](https://github.com/An071003/Nova-Studio/blob/eb1ef69d73438aeebb5dd2315ca5968fceb95092/apps/api/src/studio3d/studio3d-tools.service.ts#L1048) | Cannot verify @aws-sdk/client-s3#HeadObjectCommand Key |
-| 41 | `AWS-S3-005` | [apps/api/src/studio3d/studio3d-tools.service.ts:1055](https://github.com/An071003/Nova-Studio/blob/eb1ef69d73438aeebb5dd2315ca5968fceb95092/apps/api/src/studio3d/studio3d-tools.service.ts#L1055) | Cannot verify @aws-sdk/client-s3#GetObjectCommand Key |
-| 42 | `AWS-S3-005` | [apps/api/src/studio3d/studio3d-tools.service.ts:1064](https://github.com/An071003/Nova-Studio/blob/eb1ef69d73438aeebb5dd2315ca5968fceb95092/apps/api/src/studio3d/studio3d-tools.service.ts#L1064) | Cannot verify @aws-sdk/client-s3#GetObjectCommand Key |
+| 39 | `AWS-S3-005` | [apps/api/src/studio3d/studio3d-tools.service.ts:1024](https://github.com/An071003/Nova-Studio/blob/eb1ef69d73438aeebb5dd2315ca5968fceb95092/apps/api/src/studio3d/studio3d-tools.service.ts#L1024) | A condition decides whether @aws-sdk/client-s3#GetObjectCommand runs |
+| 40 | `AWS-S3-005` | [apps/api/src/studio3d/studio3d-tools.service.ts:1048](https://github.com/An071003/Nova-Studio/blob/eb1ef69d73438aeebb5dd2315ca5968fceb95092/apps/api/src/studio3d/studio3d-tools.service.ts#L1048) | A condition decides whether @aws-sdk/client-s3#HeadObjectCommand runs |
+| 41 | `AWS-S3-005` | [apps/api/src/studio3d/studio3d-tools.service.ts:1055](https://github.com/An071003/Nova-Studio/blob/eb1ef69d73438aeebb5dd2315ca5968fceb95092/apps/api/src/studio3d/studio3d-tools.service.ts#L1055) | A condition decides whether @aws-sdk/client-s3#GetObjectCommand runs |
+| 42 | `AWS-S3-005` | [apps/api/src/studio3d/studio3d-tools.service.ts:1064](https://github.com/An071003/Nova-Studio/blob/eb1ef69d73438aeebb5dd2315ca5968fceb95092/apps/api/src/studio3d/studio3d-tools.service.ts#L1064) | A condition decides whether @aws-sdk/client-s3#GetObjectCommand runs |
 | 43 | `AWS-S3-005` | [apps/worker/src/asset-worker.ts:39](https://github.com/An071003/Nova-Studio/blob/eb1ef69d73438aeebb5dd2315ca5968fceb95092/apps/worker/src/asset-worker.ts#L39) | Cannot verify @aws-sdk/client-s3#GetObjectCommand Key |
-| 44 | `AWS-S3-005` | [apps/worker/src/asset-worker.ts:49](https://github.com/An071003/Nova-Studio/blob/eb1ef69d73438aeebb5dd2315ca5968fceb95092/apps/worker/src/asset-worker.ts#L49) | Cannot verify @aws-sdk/client-s3#PutObjectCommand Key |
+| 44 | `AWS-S3-005` | [apps/worker/src/asset-worker.ts:49](https://github.com/An071003/Nova-Studio/blob/eb1ef69d73438aeebb5dd2315ca5968fceb95092/apps/worker/src/asset-worker.ts#L49) | A condition decides whether @aws-sdk/client-s3#PutObjectCommand runs |
 | 45 | `AWS-S3-005` | [apps/worker/src/export-worker.ts:199](https://github.com/An071003/Nova-Studio/blob/eb1ef69d73438aeebb5dd2315ca5968fceb95092/apps/worker/src/export-worker.ts#L199) | Cannot verify @aws-sdk/client-s3#GetObjectCommand Key |
 | 46 | `AWS-S3-005` | [apps/worker/src/export-worker.ts:219](https://github.com/An071003/Nova-Studio/blob/eb1ef69d73438aeebb5dd2315ca5968fceb95092/apps/worker/src/export-worker.ts#L219) | Cannot verify @aws-sdk/client-s3#PutObjectCommand Key |
-| 47 | `AWS-S3-005` | [apps/worker/src/export-worker.ts:233](https://github.com/An071003/Nova-Studio/blob/eb1ef69d73438aeebb5dd2315ca5968fceb95092/apps/worker/src/export-worker.ts#L233) | Cannot verify @aws-sdk/client-s3#PutObjectCommand Key |
-| 48 | `AWS-S3-005` | [apps/worker/src/gen3d-worker.ts:498](https://github.com/An071003/Nova-Studio/blob/eb1ef69d73438aeebb5dd2315ca5968fceb95092/apps/worker/src/gen3d-worker.ts#L498) | Cannot verify @aws-sdk/client-s3#GetObjectCommand Key |
+| 47 | `AWS-S3-005` | [apps/worker/src/export-worker.ts:233](https://github.com/An071003/Nova-Studio/blob/eb1ef69d73438aeebb5dd2315ca5968fceb95092/apps/worker/src/export-worker.ts#L233) | A condition decides whether @aws-sdk/client-s3#PutObjectCommand runs |
+| 48 | `AWS-S3-005` | [apps/worker/src/gen3d-worker.ts:498](https://github.com/An071003/Nova-Studio/blob/eb1ef69d73438aeebb5dd2315ca5968fceb95092/apps/worker/src/gen3d-worker.ts#L498) | A condition decides whether @aws-sdk/client-s3#GetObjectCommand runs |
 | 49 | `AWS-S3-005` | [apps/worker/src/gen3d-worker.ts:521](https://github.com/An071003/Nova-Studio/blob/eb1ef69d73438aeebb5dd2315ca5968fceb95092/apps/worker/src/gen3d-worker.ts#L521) | Cannot verify @aws-sdk/client-s3#PutObjectCommand Key |
-| 50 | `AWS-S3-005` | [apps/worker/src/render3d-worker.ts:348](https://github.com/An071003/Nova-Studio/blob/eb1ef69d73438aeebb5dd2315ca5968fceb95092/apps/worker/src/render3d-worker.ts#L348) | Cannot verify @aws-sdk/client-s3#GetObjectCommand Key |
-| 51 | `AWS-S3-005` | [apps/worker/src/render3d-worker.ts:368](https://github.com/An071003/Nova-Studio/blob/eb1ef69d73438aeebb5dd2315ca5968fceb95092/apps/worker/src/render3d-worker.ts#L368) | Cannot verify @aws-sdk/client-s3#PutObjectCommand Key |
-| 52 | `AWS-S3-005` | [apps/worker/src/render3d-worker.ts:390](https://github.com/An071003/Nova-Studio/blob/eb1ef69d73438aeebb5dd2315ca5968fceb95092/apps/worker/src/render3d-worker.ts#L390) | Cannot verify @aws-sdk/client-s3#PutObjectCommand Key |
+| 50 | `AWS-S3-005` | [apps/worker/src/render3d-worker.ts:348](https://github.com/An071003/Nova-Studio/blob/eb1ef69d73438aeebb5dd2315ca5968fceb95092/apps/worker/src/render3d-worker.ts#L348) | A condition decides whether @aws-sdk/client-s3#GetObjectCommand runs |
+| 51 | `AWS-S3-005` | [apps/worker/src/render3d-worker.ts:368](https://github.com/An071003/Nova-Studio/blob/eb1ef69d73438aeebb5dd2315ca5968fceb95092/apps/worker/src/render3d-worker.ts#L368) | A condition decides whether @aws-sdk/client-s3#PutObjectCommand runs |
+| 52 | `AWS-S3-005` | [apps/worker/src/render3d-worker.ts:390](https://github.com/An071003/Nova-Studio/blob/eb1ef69d73438aeebb5dd2315ca5968fceb95092/apps/worker/src/render3d-worker.ts#L390) | A condition decides whether @aws-sdk/client-s3#PutObjectCommand runs |
 | 53 | `BULLMQ-002` | [apps/api/src/assets/assets.service.ts:136](https://github.com/An071003/Nova-Studio/blob/eb1ef69d73438aeebb5dd2315ca5968fceb95092/apps/api/src/assets/assets.service.ts#L136) | Unresolved argument of bullmq#Queue |
 | 54 | `BULLMQ-002` | [apps/api/src/exports/exports.service.ts:171](https://github.com/An071003/Nova-Studio/blob/eb1ef69d73438aeebb5dd2315ca5968fceb95092/apps/api/src/exports/exports.service.ts#L171) | Unresolved argument of bullmq#Queue |
 | 55 | `BULLMQ-002` | [apps/api/src/studio3d/studio3d-tools.service.ts:169](https://github.com/An071003/Nova-Studio/blob/eb1ef69d73438aeebb5dd2315ca5968fceb95092/apps/api/src/studio3d/studio3d-tools.service.ts#L169) | Unresolved argument of bullmq#Queue |
@@ -531,7 +531,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/An071003/Nova-Studio.git

@@ -6,8 +6,8 @@ The scan reported no problems. 48 of the 122 checks stayed open.
 |---|---|
 | Project | [Minn01/au-helpdesk-backend](https://github.com/Minn01/au-helpdesk-backend), "AU HelpDesk backend API" |
 | Commit | [`4fe59ab`](https://github.com/Minn01/au-helpdesk-backend/tree/4fe59ab6c685e68ba388b1401517c91fd3dbeef2) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 74 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 48 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 44 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 4 | It is added in a way that the source does not show completely. |
 | **Total** | **48** | |
 
 <details>
@@ -43,7 +44,7 @@ The following table groups the open checks by the reason that Code Assist record
 | 1 | `EXPRESS-005` | [src/app.ts:46](https://github.com/Minn01/au-helpdesk-backend/blob/4fe59ab6c685e68ba388b1401517c91fd3dbeef2/src/app.ts#L46) | Unresolved condition argument of express#default |
 | 2 | `EXPRESS-005` | [src/app.ts:47](https://github.com/Minn01/au-helpdesk-backend/blob/4fe59ab6c685e68ba388b1401517c91fd3dbeef2/src/app.ts#L47) | Unresolved condition argument of express#default |
 | 3 | `EXPRESS-005` | [src/app.ts:56](https://github.com/Minn01/au-helpdesk-backend/blob/4fe59ab6c685e68ba388b1401517c91fd3dbeef2/src/app.ts#L56) | Unresolved condition argument of express#default |
-| 4 | `EXPRESS-005` | [src/app.ts:61](https://github.com/Minn01/au-helpdesk-backend/blob/4fe59ab6c685e68ba388b1401517c91fd3dbeef2/src/app.ts#L61) | Unresolved argument of express#default |
+| 4 | `EXPRESS-005` | [src/app.ts:61](https://github.com/Minn01/au-helpdesk-backend/blob/4fe59ab6c685e68ba388b1401517c91fd3dbeef2/src/app.ts#L61) | A condition decides whether express#default runs |
 | 5 | `EXPRESS-005` | [src/app.ts:66](https://github.com/Minn01/au-helpdesk-backend/blob/4fe59ab6c685e68ba388b1401517c91fd3dbeef2/src/app.ts#L66) | Unresolved condition argument of express#default |
 | 6 | `EXPRESS-005` | [src/app.ts:75](https://github.com/Minn01/au-helpdesk-backend/blob/4fe59ab6c685e68ba388b1401517c91fd3dbeef2/src/app.ts#L75) | Unresolved condition argument of express#default |
 | 7 | `EXPRESS-022` | [src/routes/admin.routes.ts:20](https://github.com/Minn01/au-helpdesk-backend/blob/4fe59ab6c685e68ba388b1401517c91fd3dbeef2/src/routes/admin.routes.ts#L20) | Unresolved argument of express#Router |
@@ -57,8 +58,8 @@ The following table groups the open checks by the reason that Code Assist record
 | 15 | `EXPRESS-022` | [src/routes/admin.routes.ts:28](https://github.com/Minn01/au-helpdesk-backend/blob/4fe59ab6c685e68ba388b1401517c91fd3dbeef2/src/routes/admin.routes.ts#L28) | Unresolved argument of express#Router |
 | 16 | `EXPRESS-022` | [src/routes/admin.routes.ts:29](https://github.com/Minn01/au-helpdesk-backend/blob/4fe59ab6c685e68ba388b1401517c91fd3dbeef2/src/routes/admin.routes.ts#L29) | Unresolved argument of express#Router |
 | 17 | `EXPRESS-022` | [src/routes/admin.routes.ts:30](https://github.com/Minn01/au-helpdesk-backend/blob/4fe59ab6c685e68ba388b1401517c91fd3dbeef2/src/routes/admin.routes.ts#L30) | Unresolved argument of express#Router |
-| 18 | `EXPRESS-022` | [src/routes/auth.routes.ts:20](https://github.com/Minn01/au-helpdesk-backend/blob/4fe59ab6c685e68ba388b1401517c91fd3dbeef2/src/routes/auth.routes.ts#L20) | Unresolved argument of express#Router |
-| 19 | `EXPRESS-022` | [src/routes/auth.routes.ts:21](https://github.com/Minn01/au-helpdesk-backend/blob/4fe59ab6c685e68ba388b1401517c91fd3dbeef2/src/routes/auth.routes.ts#L21) | Unresolved argument of express#Router |
+| 18 | `EXPRESS-022` | [src/routes/auth.routes.ts:20](https://github.com/Minn01/au-helpdesk-backend/blob/4fe59ab6c685e68ba388b1401517c91fd3dbeef2/src/routes/auth.routes.ts#L20) | A condition decides whether express#Router runs |
+| 19 | `EXPRESS-022` | [src/routes/auth.routes.ts:21](https://github.com/Minn01/au-helpdesk-backend/blob/4fe59ab6c685e68ba388b1401517c91fd3dbeef2/src/routes/auth.routes.ts#L21) | A condition decides whether express#Router runs |
 | 20 | `EXPRESS-022` | [src/routes/auth.routes.ts:23](https://github.com/Minn01/au-helpdesk-backend/blob/4fe59ab6c685e68ba388b1401517c91fd3dbeef2/src/routes/auth.routes.ts#L23) | Unresolved argument of express#Router |
 | 21 | `EXPRESS-022` | [src/routes/auth.routes.ts:24](https://github.com/Minn01/au-helpdesk-backend/blob/4fe59ab6c685e68ba388b1401517c91fd3dbeef2/src/routes/auth.routes.ts#L24) | Unresolved argument of express#Router |
 | 22 | `EXPRESS-022` | [src/routes/category.routes.ts:19](https://github.com/Minn01/au-helpdesk-backend/blob/4fe59ab6c685e68ba388b1401517c91fd3dbeef2/src/routes/category.routes.ts#L19) | Unresolved argument of express#Router |
@@ -74,7 +75,7 @@ The following table groups the open checks by the reason that Code Assist record
 | 32 | `EXPRESS-022` | [src/routes/ticket.routes.ts:56](https://github.com/Minn01/au-helpdesk-backend/blob/4fe59ab6c685e68ba388b1401517c91fd3dbeef2/src/routes/ticket.routes.ts#L56) | Unresolved argument of express#Router |
 | 33 | `EXPRESS-022` | [src/routes/ticket.routes.ts:57](https://github.com/Minn01/au-helpdesk-backend/blob/4fe59ab6c685e68ba388b1401517c91fd3dbeef2/src/routes/ticket.routes.ts#L57) | Unresolved argument of express#Router |
 | 34 | `EXPRESS-022` | [src/routes/ticket.routes.ts:58](https://github.com/Minn01/au-helpdesk-backend/blob/4fe59ab6c685e68ba388b1401517c91fd3dbeef2/src/routes/ticket.routes.ts#L58) | Unresolved argument of express#Router |
-| 35 | `EXPRESS-022` | [src/routes/ticket.routes.ts:59](https://github.com/Minn01/au-helpdesk-backend/blob/4fe59ab6c685e68ba388b1401517c91fd3dbeef2/src/routes/ticket.routes.ts#L59) | Unresolved argument of express#Router |
+| 35 | `EXPRESS-022` | [src/routes/ticket.routes.ts:59](https://github.com/Minn01/au-helpdesk-backend/blob/4fe59ab6c685e68ba388b1401517c91fd3dbeef2/src/routes/ticket.routes.ts#L59) | A condition decides whether express#Router runs |
 | 36 | `EXPRESS-022` | [src/routes/ticket.routes.ts:60](https://github.com/Minn01/au-helpdesk-backend/blob/4fe59ab6c685e68ba388b1401517c91fd3dbeef2/src/routes/ticket.routes.ts#L60) | Unresolved argument of express#Router |
 | 37 | `EXPRESS-022` | [src/routes/ticket.routes.ts:65](https://github.com/Minn01/au-helpdesk-backend/blob/4fe59ab6c685e68ba388b1401517c91fd3dbeef2/src/routes/ticket.routes.ts#L65) | Unresolved argument of express#Router |
 | 38 | `EXPRESS-022` | [src/routes/ticket.routes.ts:70](https://github.com/Minn01/au-helpdesk-backend/blob/4fe59ab6c685e68ba388b1401517c91fd3dbeef2/src/routes/ticket.routes.ts#L70) | Unresolved argument of express#Router |
@@ -171,7 +172,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Minn01/au-helpdesk-backend.git

@@ -1,26 +1,26 @@
 # alansahai/promptwars-legalai
 
-The scan reported no problems. 26 of the 274 checks stayed open.
+The scan reported no problems. 8 of the 275 checks stayed open.
 
 | | |
 |---|---|
 | Project | [alansahai/promptwars-legalai](https://github.com/alansahai/promptwars-legalai), "AI-powered legal document analysis platform (Gemini API)" |
 | Commit | [`bd7158b`](https://github.com/alansahai/promptwars-legalai/tree/bd7158bbadcd848833a39970001687a199fe191c) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 44 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 274 checks. A check is one rule applied to one place in the code.
+Code Assist made 275 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
-| Passed | 129 | The code follows the rule |
-| Open | 26 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 119 | The rule does not concern this place or the installed version |
-| **Total** | **274** | |
+| Passed | 133 | The code follows the rule |
+| Open | 8 | The source does not show enough to decide, so nothing is reported |
+| Not applicable | 134 | The rule does not concern this place or the installed version |
+| **Total** | **275** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
@@ -33,17 +33,10 @@ The following table groups the open checks by the reason that Code Assist record
 | Cause | Checks | Explanation |
 |---|---:|---|
 | A value cannot be read with certainty | 8 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| An export or result cannot be read | 8 | Another function builds it. |
-| A configuration value cannot be read | 7 | For example, a function builds the configuration. |
-| No separate reason recorded | 3 | Usually a project-wide gap, listed below, keeps these checks open. |
-| **Total** | **26** | |
-
-The scan also recorded these project-wide gaps:
-
-- Cannot resolve configuration ([next.config.js:2](https://github.com/alansahai/promptwars-legalai/blob/bd7158bbadcd848833a39970001687a199fe191c/next.config.js#L2))
+| **Total** | **8** | |
 
 <details>
-<summary>All 26 open checks</summary>
+<summary>All 8 open checks</summary>
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
@@ -55,24 +48,6 @@ The scan also recorded these project-wide gaps:
 | 6 | `EXPRESS-022` | [src/api/routes/index.ts:22](https://github.com/alansahai/promptwars-legalai/blob/bd7158bbadcd848833a39970001687a199fe191c/src/api/routes/index.ts#L22) | Unresolved argument of express#Router |
 | 7 | `MULTER-004` | [pages/api/upload.ts:13](https://github.com/alansahai/promptwars-legalai/blob/bd7158bbadcd848833a39970001687a199fe191c/pages/api/upload.ts#L13) | Cannot verify multer#default limits.fileSize |
 | 8 | `MULTER-004` | [src/api/routes/index.ts:9](https://github.com/alansahai/promptwars-legalai/blob/bd7158bbadcd848833a39970001687a199fe191c/src/api/routes/index.ts#L9) | Cannot verify multer#default limits.fileSize |
-| 9 | `NEXT-CONFIG-001` | [next.config.js:1](https://github.com/alansahai/promptwars-legalai/blob/bd7158bbadcd848833a39970001687a199fe191c/next.config.js#L1) | Unresolved configuration field pageExtensions |
-| 10 | `NEXT-CONFIG-002` | [next.config.js:1](https://github.com/alansahai/promptwars-legalai/blob/bd7158bbadcd848833a39970001687a199fe191c/next.config.js#L1) | Unresolved configuration field distDir |
-| 11 | `NEXT-CONFIG-003` | [next.config.js:1](https://github.com/alansahai/promptwars-legalai/blob/bd7158bbadcd848833a39970001687a199fe191c/next.config.js#L1) | Unresolved configuration field basePath |
-| 12 | `NEXT-EXPORT-001` | [next.config.js:1](https://github.com/alansahai/promptwars-legalai/blob/bd7158bbadcd848833a39970001687a199fe191c/next.config.js#L1) | Unresolved configuration combination |
-| 13 | `NEXT-EXPORT-API` | [pages/api/analyze.ts:1](https://github.com/alansahai/promptwars-legalai/blob/bd7158bbadcd848833a39970001687a199fe191c/pages/api/analyze.ts#L1) | Unresolved file contract |
-| 14 | `NEXT-EXPORT-API` | [pages/api/ask.ts:1](https://github.com/alansahai/promptwars-legalai/blob/bd7158bbadcd848833a39970001687a199fe191c/pages/api/ask.ts#L1) | Unresolved file contract |
-| 15 | `NEXT-EXPORT-API` | [pages/api/compare.ts:1](https://github.com/alansahai/promptwars-legalai/blob/bd7158bbadcd848833a39970001687a199fe191c/pages/api/compare.ts#L1) | Unresolved file contract |
-| 16 | `NEXT-EXPORT-API` | [pages/api/health.ts:1](https://github.com/alansahai/promptwars-legalai/blob/bd7158bbadcd848833a39970001687a199fe191c/pages/api/health.ts#L1) | Unresolved file contract |
-| 17 | `NEXT-EXPORT-API` | [pages/api/upload.ts:1](https://github.com/alansahai/promptwars-legalai/blob/bd7158bbadcd848833a39970001687a199fe191c/pages/api/upload.ts#L1) | Unresolved file contract |
-| 18 | `NEXT-EXPORT-SSR` | [pages/404.tsx:1](https://github.com/alansahai/promptwars-legalai/blob/bd7158bbadcd848833a39970001687a199fe191c/pages/404.tsx#L1) | Unresolved file contract |
-| 19 | `NEXT-EXPORT-SSR` | [pages/dashboard.tsx:1](https://github.com/alansahai/promptwars-legalai/blob/bd7158bbadcd848833a39970001687a199fe191c/pages/dashboard.tsx#L1) | Unresolved file contract |
-| 20 | `NEXT-EXPORT-SSR` | [pages/index.tsx:1](https://github.com/alansahai/promptwars-legalai/blob/bd7158bbadcd848833a39970001687a199fe191c/pages/index.tsx#L1) | Unresolved file contract |
-| 21 | `NEXT-LOCALE-001` | [next.config.js:1](https://github.com/alansahai/promptwars-legalai/blob/bd7158bbadcd848833a39970001687a199fe191c/next.config.js#L1) | Unresolved configuration combination |
-| 22 | `NEXT-PAGES-001` | [pages/404.tsx:1](https://github.com/alansahai/promptwars-legalai/blob/bd7158bbadcd848833a39970001687a199fe191c/pages/404.tsx#L1) | - |
-| 23 | `NEXT-PAGES-001` | [pages/dashboard.tsx:1](https://github.com/alansahai/promptwars-legalai/blob/bd7158bbadcd848833a39970001687a199fe191c/pages/dashboard.tsx#L1) | - |
-| 24 | `NEXT-PAGES-001` | [pages/index.tsx:1](https://github.com/alansahai/promptwars-legalai/blob/bd7158bbadcd848833a39970001687a199fe191c/pages/index.tsx#L1) | - |
-| 25 | `NEXT-TARGET-001` | [next.config.js:1](https://github.com/alansahai/promptwars-legalai/blob/bd7158bbadcd848833a39970001687a199fe191c/next.config.js#L1) | Unresolved configuration field target |
-| 26 | `NEXT-WORKSPACE-001` | [next.config.js:1](https://github.com/alansahai/promptwars-legalai/blob/bd7158bbadcd848833a39970001687a199fe191c/next.config.js#L1) | Unresolved configuration field transpilePackages |
 
 </details>
 
@@ -82,7 +57,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 | Library | Installed | Failed | Passed | Open | Not applicable |
 |---|---|---:|---:|---:|---:|
-| `next` | 16.3.5 | 0 | 9 | 18 | 97 |
+| `next` | 16.3.5 | 0 | 13 | 0 | 112 |
 | `supertest` | 7.2.2 | 0 | 69 | 0 | 0 |
 | `@testing-library/react` | 16.3.3 | 0 | 22 | 0 | 7 |
 | `multer` | 2.3.0 | 0 | 15 | 2 | 0 |
@@ -92,10 +67,10 @@ The following table lists the libraries in this project that have a rule pack.
 | `react` | 19.3.0 | 0 | 2 | 0 | 0 |
 | `react-dom` | 19.3.0 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 3.4.19 | 0 | 0 | 0 | 0 |
-| **Total** | | **0** | **129** | **26** | **119** |
+| **Total** | | **0** | **133** | **8** | **134** |
 
 <details>
-<summary>Results by rule (59 rules)</summary>
+<summary>Results by rule (60 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
@@ -134,19 +109,20 @@ The following table lists the libraries in this project that have a rule pack.
 | [`NEXT-ACTION-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/01-directives/use-server.mdx#L48) | 0 | 0 | 0 | 46 |
 | [`NEXT-BUILD-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/02-guides/upgrading/version-16.mdx#L125-L140) | 0 | 0 | 0 | 1 |
 | [`NEXT-CACHE-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/01-directives/use-cache.mdx#L42-L62) | 0 | 0 | 0 | 46 |
-| [`NEXT-CONFIG-001`](https://github.com/vercel/next.js/blob/v16.5.2/packages/next/src/server/config.ts#L423-L441) | 0 | 0 | 1 | 0 |
-| [`NEXT-CONFIG-002`](https://github.com/vercel/next.js/blob/v16.5.2/packages/next/src/server/config.ts#L406-L419) | 0 | 0 | 1 | 0 |
-| [`NEXT-CONFIG-003`](https://github.com/vercel/next.js/blob/v16.5.2/packages/next/src/server/config.ts#L755-L778) | 0 | 0 | 1 | 0 |
-| [`NEXT-EXPORT-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/02-guides/static-exports.mdx#L284-L334) | 0 | 0 | 1 | 0 |
-| [`NEXT-EXPORT-API`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/02-guides/static-exports.mdx#L284-L334) | 0 | 0 | 5 | 0 |
-| [`NEXT-EXPORT-SSR`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/02-guides/static-exports.mdx#L284-L334) | 0 | 0 | 3 | 0 |
+| [`NEXT-CONFIG-001`](https://github.com/vercel/next.js/blob/v16.5.2/packages/next/src/server/config.ts#L423-L441) | 0 | 0 | 0 | 1 |
+| [`NEXT-CONFIG-002`](https://github.com/vercel/next.js/blob/v16.5.2/packages/next/src/server/config.ts#L406-L419) | 0 | 0 | 0 | 1 |
+| [`NEXT-CONFIG-003`](https://github.com/vercel/next.js/blob/v16.5.2/packages/next/src/server/config.ts#L755-L778) | 0 | 0 | 0 | 1 |
+| [`NEXT-EXPORT-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/02-guides/static-exports.mdx#L284-L334) | 0 | 0 | 0 | 1 |
+| [`NEXT-EXPORT-API`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/02-guides/static-exports.mdx#L284-L334) | 0 | 0 | 0 | 5 |
+| [`NEXT-EXPORT-SSR`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/02-guides/static-exports.mdx#L284-L334) | 0 | 0 | 0 | 3 |
+| [`NEXT-HEADER-001`](https://github.com/vercel/next.js/blob/v16.5.2/packages/next/src/lib/load-custom-routes.ts#L111-L135) | 0 | 1 | 0 | 0 |
 | [`NEXT-LINK-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/02-components/link.mdx#L58-L81) | 0 | 8 | 0 | 0 |
-| [`NEXT-LOCALE-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/02-guides/static-exports.mdx#L284-L334) | 0 | 0 | 1 | 0 |
+| [`NEXT-LOCALE-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/02-guides/static-exports.mdx#L284-L334) | 0 | 0 | 0 | 1 |
 | [`NEXT-MIG-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/02-guides/upgrading/version-16.mdx#L93-L105) | 0 | 1 | 0 | 0 |
-| [`NEXT-PAGES-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/02-pages/03-building-your-application/03-data-fetching/02-get-static-paths.mdx#L97-L103) | 0 | 0 | 3 | 0 |
+| [`NEXT-PAGES-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/02-pages/03-building-your-application/03-data-fetching/02-get-static-paths.mdx#L97-L103) | 0 | 3 | 0 | 0 |
 | [`NEXT-SCRIPT-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/02-components/script.mdx#L72-L83) | 0 | 0 | 0 | 4 |
-| [`NEXT-TARGET-001`](https://github.com/vercel/next.js/blob/v16.5.2/packages/next/src/server/config.ts#L2363-L2367) | 0 | 0 | 1 | 0 |
-| [`NEXT-WORKSPACE-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/05-config/01-next-config-js/transpilePackages.mdx#L29) | 0 | 0 | 1 | 0 |
+| [`NEXT-TARGET-001`](https://github.com/vercel/next.js/blob/v16.5.2/packages/next/src/server/config.ts#L2363-L2367) | 0 | 0 | 0 | 1 |
+| [`NEXT-WORKSPACE-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/05-config/01-next-config-js/transpilePackages.mdx#L29) | 0 | 0 | 0 | 1 |
 | [`REACT-017`](https://github.com/reactjs/react.dev/blob/3d9862bce9612a3aefb110d6e1f623e907e8bce2/src/content/reference/react/useMemo.md#L45-L53) | 0 | 1 | 0 | 0 |
 | [`REACT-018`](https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react-reconciler/src/ReactFiberHooks.js#L336-L349) | 0 | 1 | 0 | 0 |
 | [`SUPERTEST-001`](https://github.com/ladjs/supertest/blob/aff97e7c8eed2ff88d650f6b451f04a321790f88/index.js#L26-L31) | 0 | 18 | 0 | 0 |
@@ -176,7 +152,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/alansahai/promptwars-legalai.git

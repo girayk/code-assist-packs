@@ -1,13 +1,13 @@
 # Phalcode/gamevault-backend
 
-The scan reported 2 warnings. Nobody has reviewed the warnings yet.
+The scan reported 2 warnings. The review confirmed all of them.
 
 | | |
 |---|---|
 | Project | [Phalcode/gamevault-backend](https://github.com/Phalcode/gamevault-backend), "the self-hosted gaming platform for drm-free games" |
 | Commit | [`6a1ca76`](https://github.com/Phalcode/gamevault-backend/tree/6a1ca7644fa8276b5e0ee7709e85906437c73201) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 298 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -35,7 +35,7 @@ Every check is listed in [Phalcode__gamevault-backend.csv](Phalcode__gamevault-b
 | Rule | `RXJS-011` ([source](https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/docs_app/content/guide/importing.md#L11-L30)) |
 | Severity | Warning |
 | Library | `rxjs` 7.8.2 |
-| Review | Not reviewed |
+| Review | Confirmed by a script |
 
 **Problem.** Since RxJS 7.2 the documented import site for pipeable operators is 'rxjs'; importing from 'rxjs/operators' is deprecated for almost all operators (only a few old operators such as merge/concat/zip/race/combineLatest/onErrorResumeNext/partition remain there) and the path is announced for removal in a future major. The module is still exported in 7.8.2, so the rule is advisory.
 
@@ -55,8 +55,9 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 36 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 34 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | The call cannot be followed | 4 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
+| A module or registration cannot be read | 2 | It is added in a way that the source does not show completely. |
 | **Total** | **40** | |
 
 <details>
@@ -74,7 +75,7 @@ The following table groups the open checks by the reason that Code Assist record
 | 8 | `NEST-JWT-001` | [src/modules/auth/authentication.service.ts:153](https://github.com/Phalcode/gamevault-backend/blob/6a1ca7644fa8276b5e0ee7709e85906437c73201/src/modules/auth/authentication.service.ts#L153) | Unresolved payload or options |
 | 9 | `NEST-JWT-001` | [src/modules/auth/authentication.service.ts:175](https://github.com/Phalcode/gamevault-backend/blob/6a1ca7644fa8276b5e0ee7709e85906437c73201/src/modules/auth/authentication.service.ts#L175) | Unresolved payload or options |
 | 10 | `NEST-JWT-006` | [src/modules/auth/auth.module.ts:27](https://github.com/Phalcode/gamevault-backend/blob/6a1ca7644fa8276b5e0ee7709e85906437c73201/src/modules/auth/auth.module.ts#L27) | Cannot verify @nestjs/jwt#JwtModule.register secretOrKeyProvider |
-| 11 | `NEST-OAS-006` | [src/main.ts:145](https://github.com/Phalcode/gamevault-backend/blob/6a1ca7644fa8276b5e0ee7709e85906437c73201/src/main.ts#L145) | Cannot verify @nestjs/swagger#SwaggerModule.setup patchDocumentOnRequest |
+| 11 | `NEST-OAS-006` | [src/main.ts:145](https://github.com/Phalcode/gamevault-backend/blob/6a1ca7644fa8276b5e0ee7709e85906437c73201/src/main.ts#L145) | A condition decides whether @nestjs/swagger#SwaggerModule.setup runs |
 | 12 | `NEST-PASSPORT-001` | [src/modules/auth/strategies/authentication.strategy.ts:11](https://github.com/Phalcode/gamevault-backend/blob/6a1ca7644fa8276b5e0ee7709e85906437c73201/src/modules/auth/strategies/authentication.strategy.ts#L11) | Unresolved argument of @nestjs/passport#PassportStrategy |
 | 13 | `NEST-PASSPORT-001` | [src/modules/auth/strategies/basic-auth.strategy.ts:28](https://github.com/Phalcode/gamevault-backend/blob/6a1ca7644fa8276b5e0ee7709e85906437c73201/src/modules/auth/strategies/basic-auth.strategy.ts#L28) | Unresolved argument of @nestjs/passport#PassportStrategy |
 | 14 | `NEST-PASSPORT-001` | [src/modules/auth/strategies/oauth2.strategy.ts:21](https://github.com/Phalcode/gamevault-backend/blob/6a1ca7644fa8276b5e0ee7709e85906437c73201/src/modules/auth/strategies/oauth2.strategy.ts#L21) | Unresolved argument of @nestjs/passport#PassportStrategy |
@@ -89,7 +90,7 @@ The following table groups the open checks by the reason that Code Assist record
 | 23 | `NEST-REFLECTOR-002` | [src/interceptors/disable-api-if.interceptor.ts:18](https://github.com/Phalcode/gamevault-backend/blob/6a1ca7644fa8276b5e0ee7709e85906437c73201/src/interceptors/disable-api-if.interceptor.ts#L18) | Unresolved argument of @nestjs/core#Reflector |
 | 24 | `NEST-REFLECTOR-002` | [src/modules/auth/guards/authorization.guard.ts:58](https://github.com/Phalcode/gamevault-backend/blob/6a1ca7644fa8276b5e0ee7709e85906437c73201/src/modules/auth/guards/authorization.guard.ts#L58) | Unresolved argument of @nestjs/core#Reflector |
 | 25 | `NEST-STATIC-002` | [src/modules/web-ui/web-ui.module.ts:55](https://github.com/Phalcode/gamevault-backend/blob/6a1ca7644fa8276b5e0ee7709e85906437c73201/src/modules/web-ui/web-ui.module.ts#L55) | Unresolved argument of @nestjs/serve-static#ServeStaticModule.forRoot |
-| 26 | `RXJS-007` | [src/modules/games/files.service.ts:153](https://github.com/Phalcode/gamevault-backend/blob/6a1ca7644fa8276b5e0ee7709e85906437c73201/src/modules/games/files.service.ts#L153) | Unresolved argument of rxjs#lastValueFrom |
+| 26 | `RXJS-007` | [src/modules/games/files.service.ts:153](https://github.com/Phalcode/gamevault-backend/blob/6a1ca7644fa8276b5e0ee7709e85906437c73201/src/modules/games/files.service.ts#L153) | A condition decides whether rxjs#lastValueFrom runs |
 | 27 | `TYPEORM-007` | [src/modules/auth/authentication.service.ts:128](https://github.com/Phalcode/gamevault-backend/blob/6a1ca7644fa8276b5e0ee7709e85906437c73201/src/modules/auth/authentication.service.ts#L128) | Cannot verify typeorm#Repository where |
 | 28 | `TYPEORM-007` | [src/modules/auth/authentication.service.ts:194](https://github.com/Phalcode/gamevault-backend/blob/6a1ca7644fa8276b5e0ee7709e85906437c73201/src/modules/auth/authentication.service.ts#L194) | Cannot verify typeorm#Repository where |
 | 29 | `TYPEORM-007` | [src/modules/auth/authentication.service.ts:220](https://github.com/Phalcode/gamevault-backend/blob/6a1ca7644fa8276b5e0ee7709e85906437c73201/src/modules/auth/authentication.service.ts#L220) | Cannot verify typeorm#Repository where |
@@ -215,7 +216,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Phalcode/gamevault-backend.git

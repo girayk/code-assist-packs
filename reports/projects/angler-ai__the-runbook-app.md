@@ -1,13 +1,13 @@
 # angler-ai/the-runbook-app
 
-The scan reported 9 warnings. Nobody has reviewed the warnings yet.
+The scan reported no problems. 370 of the 7,216 checks stayed open.
 
 | | |
 |---|---|
 | Project | [angler-ai/the-runbook-app](https://github.com/angler-ai/the-runbook-app) |
 | Commit | [`942f1bf`](https://github.com/angler-ai/the-runbook-app/tree/942f1bfab42f6612e6c300e201f22bced049bd2e) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 1,002 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -16,9 +16,9 @@ Code Assist made 7,216 checks. A check is one rule applied to one place in the c
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 9 | Code Assist found that the code breaks the rule |
+| Failed | 0 | Code Assist found that the code breaks the rule |
 | Passed | 6,501 | The code follows the rule |
-| Open | 361 | The source does not show enough to decide, so nothing is reported |
+| Open | 370 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 345 | The rule does not concern this place or the installed version |
 | **Total** | **7,216** | |
 
@@ -26,34 +26,17 @@ An open check is not a pass. There may or may not be a problem at that place.
 
 Every check is listed in [angler-ai__the-runbook-app.csv.gz](angler-ai__the-runbook-app.csv.gz).
 
-## Findings
-
-### 1. Warning: `PG-006`, 9 places
-
-| | |
-|---|---|
-| Rule | `PG-006` ([source](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698)) |
-| Severity | Warning |
-| Library | `pg` 8.23.1 |
-| Review | Not reviewed |
-
-**Problem.** Query text is sent verbatim, so interpolating runtime values into it bypasses parameter binding.
-
-**Fix.** Use parameters instead: client.query('SELECT * FROM t WHERE id = $1', [id]) or a { text, values } config object.
-
-**Locations.** Withheld, because this kind of warning can point to a security weakness. It does not prove one.
-
 ## Open checks
 
 The following table groups the open checks by the reason that Code Assist recorded. We did not test these reasons by hand.
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 360 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| A module or registration cannot be read | 1 | It is added in a way that the source does not show completely. |
-| **Total** | **361** | |
+| A value cannot be read with certainty | 317 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 53 | It is added in a way that the source does not show completely. |
+| **Total** | **370** | |
 
-To see all 361 open checks, filter [angler-ai__the-runbook-app.csv.gz](angler-ai__the-runbook-app.csv.gz) by the outcome `Open`.
+To see all 370 open checks, filter [angler-ai__the-runbook-app.csv.gz](angler-ai__the-runbook-app.csv.gz) by the outcome `Open`.
 
 ## Results by library
 
@@ -66,7 +49,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `@tanstack/react-query` | 5.105.0 | 0 | 908 | 217 | 0 |
 | `@tanstack/react-router` | 1.170.46 | 0 | 371 | 32 | 0 |
 | `react` | 19.3.1 | 0 | 325 | 0 | 0 |
-| `pg` | 8.23.1 | 9 | 172 | 85 | 24 |
+| `pg` | 8.23.1 | 0 | 172 | 94 | 24 |
 | `vitest` | 5.0.5 | 0 | 123 | 3 | 0 |
 | `@anthropic-ai/sdk` | 1.16.0 | 0 | 36 | 8 | 0 |
 | `@vitejs/plugin-react` | 6.1.2 | 0 | 11 | 0 | 2 |
@@ -82,7 +65,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `react-dom` | 19.3.1 | 0 | 1 | 0 | 0 |
 | `vite` | 8.3.5 | 0 | 1 | 0 | 0 |
 | `tailwindcss` | 4.3.3 | 0 | 0 | 0 | 0 |
-| **Total** | | **9** | **6,501** | **361** | **345** |
+| **Total** | | **0** | **6,501** | **370** | **345** |
 
 <details>
 <summary>Results by rule (137 rules)</summary>
@@ -129,7 +112,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`PG-003`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/package.json#L72-L74) | 0 | 2 | 0 | 0 |
 | [`PG-004`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 16 | 17 | 0 |
 | [`PG-005`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg-pool/index.js#L431-L446) | 0 | 1 | 2 | 0 |
-| [`PG-006`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 9 | 17 | 10 | 0 |
+| [`PG-006`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 17 | 19 | 0 |
 | [`PG-008`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/query.js#L152-L155) | 0 | 0 | 19 | 17 |
 | [`PG-009`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 36 | 0 | 0 |
 | [`PG-010`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/query.js#L160-L162) | 0 | 17 | 19 | 0 |
@@ -244,7 +227,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/angler-ai/the-runbook-app.git

@@ -6,8 +6,8 @@ The scan reported no problems. 168 of the 248 checks stayed open.
 |---|---|
 | Project | [Kered13/wits-and-wagers](https://github.com/Kered13/wits-and-wagers), "Wits & Wagers multiplayer web game." |
 | Commit | [`926ab11`](https://github.com/Kered13/wits-and-wagers/tree/926ab1148270b16aa20c40054f2708b41aa75d36) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 119 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 168 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 162 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 6 | It is added in a way that the source does not show completely. |
 | **Total** | **168** | |
 
 <details>
@@ -40,15 +41,15 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `RXJS-006` | [client/routes/resolvers.ts:56](https://github.com/Kered13/wits-and-wagers/blob/926ab1148270b16aa20c40054f2708b41aa75d36/client/routes/resolvers.ts#L56) | Unresolved argument of rxjs#firstValueFrom |
-| 2 | `RXJS-006` | [client/routes/resolvers.ts:86](https://github.com/Kered13/wits-and-wagers/blob/926ab1148270b16aa20c40054f2708b41aa75d36/client/routes/resolvers.ts#L86) | Unresolved argument of rxjs#firstValueFrom |
-| 3 | `RXJS-006` | [client/routes/resolvers.ts:92](https://github.com/Kered13/wits-and-wagers/blob/926ab1148270b16aa20c40054f2708b41aa75d36/client/routes/resolvers.ts#L92) | Unresolved argument of rxjs#firstValueFrom |
-| 4 | `RXJS-008` | [client/utils/websocket.service.ts:61](https://github.com/Kered13/wits-and-wagers/blob/926ab1148270b16aa20c40054f2708b41aa75d36/client/utils/websocket.service.ts#L61) | Unresolved argument of rxjs#throwError |
+| 1 | `RXJS-006` | [client/routes/resolvers.ts:56](https://github.com/Kered13/wits-and-wagers/blob/926ab1148270b16aa20c40054f2708b41aa75d36/client/routes/resolvers.ts#L56) | A condition decides whether rxjs#firstValueFrom runs |
+| 2 | `RXJS-006` | [client/routes/resolvers.ts:86](https://github.com/Kered13/wits-and-wagers/blob/926ab1148270b16aa20c40054f2708b41aa75d36/client/routes/resolvers.ts#L86) | A condition decides whether rxjs#firstValueFrom runs |
+| 3 | `RXJS-006` | [client/routes/resolvers.ts:92](https://github.com/Kered13/wits-and-wagers/blob/926ab1148270b16aa20c40054f2708b41aa75d36/client/routes/resolvers.ts#L92) | A condition decides whether rxjs#firstValueFrom runs |
+| 4 | `RXJS-008` | [client/utils/websocket.service.ts:61](https://github.com/Kered13/wits-and-wagers/blob/926ab1148270b16aa20c40054f2708b41aa75d36/client/utils/websocket.service.ts#L61) | A condition decides whether rxjs#throwError runs |
 | 5 | `VALIBOT-006` | [client/game/game.service.ts:72](https://github.com/Kered13/wits-and-wagers/blob/926ab1148270b16aa20c40054f2708b41aa75d36/client/game/game.service.ts#L72) | Cannot verify valibot#safeParse ~run |
-| 6 | `VALIBOT-006` | [client/home/home.component.ts:39](https://github.com/Kered13/wits-and-wagers/blob/926ab1148270b16aa20c40054f2708b41aa75d36/client/home/home.component.ts#L39) | Cannot verify valibot#parse ~run |
+| 6 | `VALIBOT-006` | [client/home/home.component.ts:39](https://github.com/Kered13/wits-and-wagers/blob/926ab1148270b16aa20c40054f2708b41aa75d36/client/home/home.component.ts#L39) | A condition decides whether valibot#parse runs |
 | 7 | `VALIBOT-006` | [client/lobby/lobby.service.ts:47](https://github.com/Kered13/wits-and-wagers/blob/926ab1148270b16aa20c40054f2708b41aa75d36/client/lobby/lobby.service.ts#L47) | Cannot verify valibot#assert ~run |
 | 8 | `VALIBOT-006` | [client/lobby/lobby.service.ts:82](https://github.com/Kered13/wits-and-wagers/blob/926ab1148270b16aa20c40054f2708b41aa75d36/client/lobby/lobby.service.ts#L82) | Cannot verify valibot#safeParse ~run |
-| 9 | `VALIBOT-006` | [client/routes/resolvers.ts:47](https://github.com/Kered13/wits-and-wagers/blob/926ab1148270b16aa20c40054f2708b41aa75d36/client/routes/resolvers.ts#L47) | Cannot verify valibot#parse ~run |
+| 9 | `VALIBOT-006` | [client/routes/resolvers.ts:47](https://github.com/Kered13/wits-and-wagers/blob/926ab1148270b16aa20c40054f2708b41aa75d36/client/routes/resolvers.ts#L47) | A condition decides whether valibot#parse runs |
 | 10 | `VALIBOT-006` | [client/routes/resolvers.ts:98](https://github.com/Kered13/wits-and-wagers/blob/926ab1148270b16aa20c40054f2708b41aa75d36/client/routes/resolvers.ts#L98) | Cannot verify valibot#parse ~run |
 | 11 | `VALIBOT-006` | [client/routes/resolvers.ts:99](https://github.com/Kered13/wits-and-wagers/blob/926ab1148270b16aa20c40054f2708b41aa75d36/client/routes/resolvers.ts#L99) | Cannot verify valibot#parse ~run |
 | 12 | `VALIBOT-006` | [server/game/betting-phase.test.ts:18](https://github.com/Kered13/wits-and-wagers/blob/926ab1148270b16aa20c40054f2708b41aa75d36/server/game/betting-phase.test.ts#L18) | Cannot verify valibot#parse ~run |
@@ -264,7 +265,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Kered13/wits-and-wagers.git

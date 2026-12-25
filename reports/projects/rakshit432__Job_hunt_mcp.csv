@@ -2,13 +2,13 @@ library,rule,outcome,file,line,reason
 express,EXPRESS-005,Passed,src/http.ts,58,
 express,EXPRESS-005,Passed,src/http.ts,113,
 express,EXPRESS-005,Passed,src/http.ts,566,
-express,EXPRESS-007,Open,src/http.ts,81,Unresolved argument of express#default
-express,EXPRESS-007,Open,src/http.ts,98,Unresolved argument of express#default
+express,EXPRESS-007,Open,src/http.ts,81,A condition decides whether express#default runs
+express,EXPRESS-007,Open,src/http.ts,98,A condition decides whether express#default runs
 express,EXPRESS-007,Passed,src/http.ts,198,
 express,EXPRESS-007,Passed,src/http.ts,232,
-express,EXPRESS-007,Open,src/http.ts,238,Unresolved argument of express#default
+express,EXPRESS-007,Open,src/http.ts,238,A condition decides whether express#default runs
 express,EXPRESS-007,Passed,src/http.ts,456,
-express,EXPRESS-007,Open,src/http.ts,472,Unresolved argument of express#default
+express,EXPRESS-007,Open,src/http.ts,472,A condition decides whether express#default runs
 express,EXPRESS-017,Passed,src/http.ts,113,
 express,EXPRESS-022,Passed,src/http.ts,128,
 express,EXPRESS-022,Passed,src/http.ts,185,
@@ -50,6 +50,7 @@ pg,PG-005,Passed,src/db/smoke.ts,12,
 pg,PG-005,Passed,src/services/contactDiscovery.ts,30,
 pg,PG-005,Passed,src/services/contactDiscovery.ts,247,
 pg,PG-006,Passed,src/db/client.ts,53,
+pg,PG-006,Open,src/db/repositories/companies.ts,33,Unresolved argument of pg#default.Pool
 pg,PG-006,Passed,src/db/repositories/companies.ts,325,
 pg,PG-006,Passed,src/db/repositories/companies.ts,338,
 pg,PG-006,Passed,src/db/repositories/companies.ts,343,
@@ -181,4 +182,3 @@ zod,ZOD-056,Passed,src/validation.ts,42,
 zod,ZOD-056,Passed,src/validation.ts,47,
 zod,ZOD-056,Passed,src/validation.ts,50,
 zod,ZOD-056,Passed,src/validation.ts,51,
-pg,PG-006,Failed,,,location withheld

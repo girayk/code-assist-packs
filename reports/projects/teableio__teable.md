@@ -1,13 +1,13 @@
 # teableio/teable
 
-The scan reported 5 warnings. Nobody has reviewed the warnings yet.
+The scan reported 2 warnings. The review confirmed all of them.
 
 | | |
 |---|---|
 | Project | [teableio/teable](https://github.com/teableio/teable) |
 | Commit | [`ba82b94`](https://github.com/teableio/teable/tree/ba82b94e7eb315a03fc466f71f1b2474bf77249b) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 9,002 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -16,9 +16,9 @@ Code Assist made 37,231 checks. A check is one rule applied to one place in the 
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 5 | Code Assist found that the code breaks the rule |
+| Failed | 2 | Code Assist found that the code breaks the rule |
 | Passed | 19,096 | The code follows the rule |
-| Open | 2,346 | The source does not show enough to decide, so nothing is reported |
+| Open | 2,349 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 15,784 | The rule does not concern this place or the installed version |
 | **Total** | **37,231** | |
 
@@ -28,29 +28,14 @@ Every check is listed in [teableio__teable.csv.gz](teableio__teable.csv.gz). Som
 
 ## Findings
 
-### 1. Warning: `PG-006`, 2 places
-
-| | |
-|---|---|
-| Rule | `PG-006` ([source](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698)) |
-| Severity | Warning |
-| Library | `pg` 8.18.0 |
-| Review | Not reviewed |
-
-**Problem.** Query text is sent verbatim, so interpolating runtime values into it bypasses parameter binding.
-
-**Fix.** Use parameters instead: client.query('SELECT * FROM t WHERE id = $1', [id]) or a { text, values } config object.
-
-**Locations.** Withheld, because this kind of warning can point to a security weakness. It does not prove one.
-
-### 2. Warning: `RXJS-011`, 2 places
+### 1. Warning: `RXJS-011`, 2 places
 
 | | |
 |---|---|
 | Rule | `RXJS-011` ([source](https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/docs_app/content/guide/importing.md#L11-L30)) |
 | Severity | Warning |
 | Library | `rxjs` 7.8.1 |
-| Review | Not reviewed |
+| Review | Confirmed by a script |
 
 **Problem.** Since RxJS 7.2 the documented import site for pipeable operators is 'rxjs'; importing from 'rxjs/operators' is deprecated for almost all operators (only a few old operators such as merge/concat/zip/race/combineLatest/onErrorResumeNext/partition remain there) and the path is announced for removal in a future major. The module is still exported in 7.8.2, so the rule is advisory.
 
@@ -64,40 +49,20 @@ Every check is listed in [teableio__teable.csv.gz](teableio__teable.csv.gz). Som
 
 </details>
 
-### 3. Warning: `NEST-QUEUE-004`, 1 place
-
-| | |
-|---|---|
-| Rule | `NEST-QUEUE-004` ([source](https://github.com/nestjs/bull/blob/e1161aa41c204d583d8d4869a6234efc942464c8/packages/bullmq/lib/bull.module.ts#L194-L209)) |
-| Severity | Warning |
-| Library | `@nestjs/bullmq` 12.0.0 |
-| Review | Not reviewed |
-
-**Problem.** "v2-computed-outbox-wakeup" (context: default) is not registered via BullModule.registerQueue in ComputedOutboxWakeupConsumerRuntimeModule.
-
-**Fix.** Register the queue with BullModule.registerQueue in the owning module, or import a module that exports the queue provider.
-
-<details>
-<summary>The place</summary>
-
-- [apps/nestjs-backend/src/features/v2/computed-outbox-trigger/computed-outbox-base-admission.service.ts:98](https://github.com/teableio/teable/blob/ba82b94e7eb315a03fc466f71f1b2474bf77249b/apps/nestjs-backend/src/features/v2/computed-outbox-trigger/computed-outbox-base-admission.service.ts#L98)
-
-</details>
-
 ## Open checks
 
 The following table groups the open checks by the reason that Code Assist recorded. We did not test these reasons by hand.
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 2,125 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 2,103 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | No separate reason recorded | 101 | Usually a project-wide gap, listed below, keeps these checks open. |
-| An export or result cannot be read | 47 | Another function builds it. |
-| A module or registration cannot be read | 37 | It is added in a way that the source does not show completely. |
+| A module or registration cannot be read | 61 | It is added in a way that the source does not show completely. |
+| A configuration value cannot be read | 52 | For example, a function builds the configuration. |
 | The rendered output cannot be read | 26 | It comes from other components or from a condition. |
-| A configuration value cannot be read | 7 | For example, a function builds the configuration. |
+| An export or result cannot be read | 3 | Another function builds it. |
 | The call cannot be followed | 3 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
-| **Total** | **2,346** | |
+| **Total** | **2,349** | |
 
 The scan also recorded these project-wide gaps:
 
@@ -106,7 +71,7 @@ The scan also recorded these project-wide gaps:
 - Cannot resolve configuration ([apps/nextjs-app/next.config.js:3](https://github.com/teableio/teable/blob/ba82b94e7eb315a03fc466f71f1b2474bf77249b/apps/nextjs-app/next.config.js#L3))
 - Unverified application startup ([apps/nestjs-backend/src/bootstrap.ts:65](https://github.com/teableio/teable/blob/ba82b94e7eb315a03fc466f71f1b2474bf77249b/apps/nestjs-backend/src/bootstrap.ts#L65))
 
-To see all 2,346 open checks, filter [teableio__teable.csv.gz](teableio__teable.csv.gz) by the outcome `Open`.
+To see all 2,349 open checks, filter [teableio__teable.csv.gz](teableio__teable.csv.gz) by the outcome `Open`.
 
 ## Results by library
 
@@ -121,7 +86,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `kysely` | 0.28.17 | 0 | 0 | 0 | 2,596 |
 | `@tanstack/react-query` | 5.90.16 | 0 | 2,203 | 313 | 0 |
 | `@testing-library/react` | 16.3.3 | 0 | 2,043 | 3 | 415 |
-| `pg` | 8.18.0 | 2 | 372 | 1,596 | 377 |
+| `pg` | 8.18.0 | 0 | 372 | 1,598 | 377 |
 | `@testing-library/user-event` | 14.5.2 | 0 | 880 | 2 | 0 |
 | `@nestjs/core` | 12.0.3 | 0 | 160 | 47 | 3 |
 | `zustand` | 4.5.2 | 0 | 0 | 0 | 80 |
@@ -134,7 +99,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `react-hook-form` | 7.87.0 | 0 | 40 | 2 | 0 |
 | `@nestjs/event-emitter` | 12.0.1 | 0 | 36 | 0 | 0 |
 | `@nestjs/jwt` | 12.0.2 | 0 | 17 | 13 | 0 |
-| `@nestjs/bullmq` | 12.0.0 | 1 | 5 | 18 | 1 |
+| `@nestjs/bullmq` | 12.0.0 | 0 | 5 | 19 | 1 |
 | `ai` | 7.1.3 | 0 | 24 | 1 | 0 |
 | `nodemailer` | 10.1.4 | 0 | 6 | 15 | 2 |
 | `rxjs` | 7.8.1 | 2 | 21 | 0 | 0 |
@@ -159,7 +124,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `hono` | 4.13.19 | 0 | 0 | 0 | 0 |
 | `multer` | 2.5.0 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 3.4.1 | 0 | 0 | 0 | 0 |
-| **Total** | | **5** | **19,096** | **2,346** | **15,784** |
+| **Total** | | **2** | **19,096** | **2,349** | **15,784** |
 
 <details>
 <summary>Results by rule (249 rules)</summary>
@@ -245,7 +210,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`NEST-LOG-001`](https://github.com/nestjs/nest/blob/v12.7.2/packages/common/services/logger.service.ts#L304-L309) | 0 | 0 | 2 | 0 |
 | [`NEST-OAS-006`](https://github.com/nestjs/swagger/blob/dba43d67cfebd36b782d32bccf0101a87224165c/lib/swagger-module.ts#L378-L398) | 0 | 0 | 0 | 1 |
 | [`NEST-PASSPORT-001`](https://github.com/nestjs/passport/blob/6f1682366e3a1bf10016ebd2f15a8e512138bed3/lib/passport/passport.strategy.ts#L64-L80) | 0 | 4 | 9 | 0 |
-| [`NEST-QUEUE-004`](https://github.com/nestjs/bull/blob/e1161aa41c204d583d8d4869a6234efc942464c8/packages/bullmq/lib/bull.module.ts#L194-L209) | 1 | 1 | 18 | 1 |
+| [`NEST-QUEUE-004`](https://github.com/nestjs/bull/blob/e1161aa41c204d583d8d4869a6234efc942464c8/packages/bullmq/lib/bull.module.ts#L194-L209) | 0 | 1 | 19 | 1 |
 | [`NEST-QUEUE-005`](https://github.com/nestjs/bull/blob/e1161aa41c204d583d8d4869a6234efc942464c8/packages/bullmq/lib/bull.providers.ts#L141-L164) | 0 | 3 | 0 | 0 |
 | [`NEST-QUEUE-006`](https://github.com/nestjs/bull/blob/e1161aa41c204d583d8d4869a6234efc942464c8/packages/bullmq/lib/bull.module.ts#L114-L141) | 0 | 1 | 0 | 0 |
 | [`NEST-REFLECTOR-001`](https://github.com/nestjs/nest/blob/v12.7.2/packages/core/services/reflector.service.ts#L264-L275) | 0 | 0 | 24 | 0 |
@@ -298,7 +263,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`PG-002`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg-pool/index.js#L467-L483) | 0 | 6 | 63 | 0 |
 | [`PG-004`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 0 | 236 | 0 |
 | [`PG-005`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg-pool/index.js#L431-L446) | 0 | 6 | 63 | 0 |
-| [`PG-006`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 2 | 4 | 299 | 0 |
+| [`PG-006`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 4 | 301 | 0 |
 | [`PG-008`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/query.js#L152-L155) | 0 | 0 | 301 | 4 |
 | [`PG-009`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 144 | 0 | 161 |
 | [`PG-010`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/query.js#L160-L162) | 0 | 4 | 301 | 0 |
@@ -434,7 +399,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/teableio/teable.git

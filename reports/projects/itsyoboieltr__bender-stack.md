@@ -1,26 +1,26 @@
 # itsyoboieltr/bender-stack
 
-The scan reported no problems. 17 of the 121 checks stayed open.
+The scan reported no problems. 17 of the 120 checks stayed open.
 
 | | |
 |---|---|
 | Project | [itsyoboieltr/bender-stack](https://github.com/itsyoboieltr/bender-stack) |
 | Commit | [`80b6e61`](https://github.com/itsyoboieltr/bender-stack/tree/80b6e61a3a399908db822f989c50e48358b01249) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 50 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 121 checks. A check is one rule applied to one place in the code.
+Code Assist made 120 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
 | Passed | 73 | The code follows the rule |
 | Open | 17 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 31 | The rule does not concern this place or the installed version |
-| **Total** | **121** | |
+| Not applicable | 30 | The rule does not concern this place or the installed version |
+| **Total** | **120** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 17 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 14 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 3 | It is added in a way that the source does not show completely. |
 | **Total** | **17** | |
 
 <details>
@@ -54,9 +55,9 @@ The following table groups the open checks by the reason that Code Assist record
 | 12 | `TQ-QUERY-016` | [app/(app)/index.tsx:23](https://github.com/itsyoboieltr/bender-stack/blob/80b6e61a3a399908db822f989c50e48358b01249/app/%28app%29/index.tsx#L23) | Cannot verify @tanstack/react-query#useQuery cacheTime |
 | 13 | `TQ-QUERY-017` | [app/(app)/index.tsx:23](https://github.com/itsyoboieltr/bender-stack/blob/80b6e61a3a399908db822f989c50e48358b01249/app/%28app%29/index.tsx#L23) | Cannot verify @tanstack/react-query#useQuery keepPreviousData |
 | 14 | `TQ-QUERY-019` | [app/(app)/index.tsx:23](https://github.com/itsyoboieltr/bender-stack/blob/80b6e61a3a399908db822f989c50e48358b01249/app/%28app%29/index.tsx#L23) | Cannot verify @tanstack/react-query#useQuery isDataEqual |
-| 15 | `TRPC-010` | [server/trpc.ts:31](https://github.com/itsyoboieltr/bender-stack/blob/80b6e61a3a399908db822f989c50e48358b01249/server/trpc.ts#L31) | Cannot verify @trpc/server#TRPCError code |
-| 16 | `TRPC-011` | [server/trpc.ts:31](https://github.com/itsyoboieltr/bender-stack/blob/80b6e61a3a399908db822f989c50e48358b01249/server/trpc.ts#L31) | Cannot verify @trpc/server#TRPCError code |
-| 17 | `TRPC-012` | [server/trpc.ts:31](https://github.com/itsyoboieltr/bender-stack/blob/80b6e61a3a399908db822f989c50e48358b01249/server/trpc.ts#L31) | Unresolved argument of @trpc/server#TRPCError |
+| 15 | `TRPC-010` | [server/trpc.ts:31](https://github.com/itsyoboieltr/bender-stack/blob/80b6e61a3a399908db822f989c50e48358b01249/server/trpc.ts#L31) | A condition decides whether @trpc/server#TRPCError runs |
+| 16 | `TRPC-011` | [server/trpc.ts:31](https://github.com/itsyoboieltr/bender-stack/blob/80b6e61a3a399908db822f989c50e48358b01249/server/trpc.ts#L31) | A condition decides whether @trpc/server#TRPCError runs |
+| 17 | `TRPC-012` | [server/trpc.ts:31](https://github.com/itsyoboieltr/bender-stack/blob/80b6e61a3a399908db822f989c50e48358b01249/server/trpc.ts#L31) | A condition decides whether @trpc/server#TRPCError runs |
 
 </details>
 
@@ -68,7 +69,7 @@ The following table lists the libraries in this project that have a rule pack.
 |---|---|---:|---:|---:|---:|
 | `@tanstack/react-query` | 5.90.6 | 0 | 26 | 13 | 0 |
 | `zod` | 4.1.12 | 0 | 27 | 0 | 0 |
-| `drizzle-orm` | 0.44.7 | 0 | 0 | 0 | 19 |
+| `drizzle-orm` | 0.44.7 | 0 | 0 | 0 | 18 |
 | `react` | 19.1.0 | 0 | 13 | 0 | 0 |
 | `nodemailer` | 7.0.10 | 0 | 0 | 0 | 11 |
 | `@trpc/server` | 11.7.1 | 0 | 3 | 3 | 0 |
@@ -77,10 +78,10 @@ The following table lists the libraries in this project that have a rule pack.
 | `pg` | 8.16.3 | 0 | 0 | 0 | 0 |
 | `react-dom` | 19.1.0 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 3.4.17 | 0 | 0 | 0 | 0 |
-| **Total** | | **0** | **73** | **17** | **31** |
+| **Total** | | **0** | **73** | **17** | **30** |
 
 <details>
-<summary>Results by rule (44 rules)</summary>
+<summary>Results by rule (43 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
@@ -91,7 +92,6 @@ The following table lists the libraries in this project that have a rule pack.
 | [`DRIZZLE-010`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/node-postgres/driver.ts#L91-L140) | 0 | 0 | 0 | 1 |
 | [`DRIZZLE-012`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/query-promise.ts#L27-L34) | 0 | 0 | 0 | 8 |
 | [`DRIZZLE-018`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/insert.ts#L84-L90) | 0 | 0 | 0 | 3 |
-| [`DRIZZLE-019`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/dialect.ts#L140-L149) | 0 | 0 | 0 | 1 |
 | [`NODEMAILER-002`](https://github.com/nodemailer/nodemailer/blob/3b58ca545ef6fbeb01d049aaa6f6ccac52c56179/src/nodemailer.ts#L104-L111) | 0 | 0 | 0 | 1 |
 | [`NODEMAILER-003`](https://github.com/nodemailer/nodemailer/blob/e79e2b9801bc99cd5e875f4703b4381d920559b1/src/nodemailer.ts#L140-L149) | 0 | 0 | 0 | 1 |
 | [`NODEMAILER-004`](https://github.com/nodemailer/nodemailer/blob/e79e2b9801bc99cd5e875f4703b4381d920559b1/src/ses-transport/index.ts#L103-L117) | 0 | 0 | 0 | 1 |
@@ -146,7 +146,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/itsyoboieltr/bender-stack.git

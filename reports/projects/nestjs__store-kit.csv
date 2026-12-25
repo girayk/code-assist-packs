@@ -63,13 +63,13 @@ mysql2,MYSQL2-002,Open,tests/mysql/migrations.spec.ts,31,Cannot verify mysql2/pr
 mysql2,MYSQL2-002,Open,tests/mysql/readiness.spec.ts,27,Cannot verify mysql2/promise#default.createPool ssl
 mysql2,MYSQL2-002,Passed,tests/mysql/readiness.spec.ts,86,
 mysql2,MYSQL2-002,Passed,tests/mysql/readiness.spec.ts,205,
-mysql2,MYSQL2-002,Open,tests/mysql/sql.spec.ts,179,Cannot verify mysql2/promise#default.createPool ssl
+mysql2,MYSQL2-002,Open,tests/mysql/sql.spec.ts,179,A condition decides whether mysql2/promise#default.createPool runs
 mysql2,MYSQL2-002,Passed,tests/mysql/support.ts,73,
 mysql2,MYSQL2-002,Passed,tests/mysql/support.ts,107,
 mysql2,MYSQL2-002,Passed,tests/mysql/support.ts,169,
 mysql2,MYSQL2-002,Passed,tests/mysql/support.ts,188,
 mysql2,MYSQL2-002,Passed,tests/mysql/support.ts,276,
-mysql2,MYSQL2-002,Open,tests/mysql/traps.spec.ts,33,Cannot verify mysql2/promise#default.createPool ssl
+mysql2,MYSQL2-002,Open,tests/mysql/traps.spec.ts,33,A condition decides whether mysql2/promise#default.createPool runs
 mysql2,MYSQL2-002,Passed,tests/postgres/executors.spec.ts,412,
 mysql2,MYSQL2-002,Passed,tests/postgres/executors.spec.ts,436,
 mysql2,MYSQL2-002,Passed,tests/support/mysql.ts,121,
@@ -84,20 +84,20 @@ mysql2,MYSQL2-003,Open,tests/mysql/migrations.spec.ts,31,Cannot verify mysql2/pr
 mysql2,MYSQL2-003,Open,tests/mysql/readiness.spec.ts,27,Cannot verify mysql2/promise#default.createPool maxPreparedStatements
 mysql2,MYSQL2-003,Passed,tests/mysql/readiness.spec.ts,86,
 mysql2,MYSQL2-003,Open,tests/mysql/readiness.spec.ts,205,Cannot verify mysql2/promise#default.createPool maxPreparedStatements
-mysql2,MYSQL2-003,Open,tests/mysql/sql.spec.ts,179,Cannot verify mysql2/promise#default.createPool maxPreparedStatements
+mysql2,MYSQL2-003,Open,tests/mysql/sql.spec.ts,179,A condition decides whether mysql2/promise#default.createPool runs
 mysql2,MYSQL2-003,Open,tests/mysql/support.ts,73,Cannot verify mysql2/promise#default.createPool maxPreparedStatements
 mysql2,MYSQL2-003,Open,tests/mysql/support.ts,107,Cannot verify mysql2/promise#default.createPool maxPreparedStatements
 mysql2,MYSQL2-003,Open,tests/mysql/support.ts,169,Cannot verify mysql2#default.createPool maxPreparedStatements
 mysql2,MYSQL2-003,Open,tests/mysql/support.ts,188,Cannot verify mysql2/promise#default.createConnection maxPreparedStatements
 mysql2,MYSQL2-003,Open,tests/mysql/support.ts,276,Cannot verify mysql2/promise#default.createPool maxPreparedStatements
-mysql2,MYSQL2-003,Open,tests/mysql/traps.spec.ts,33,Cannot verify mysql2/promise#default.createPool maxPreparedStatements
+mysql2,MYSQL2-003,Open,tests/mysql/traps.spec.ts,33,A condition decides whether mysql2/promise#default.createPool runs
 mysql2,MYSQL2-003,Passed,tests/postgres/executors.spec.ts,412,
 mysql2,MYSQL2-003,Passed,tests/postgres/executors.spec.ts,436,
 mysql2,MYSQL2-003,Open,tests/support/mysql.ts,121,Cannot verify mysql2/promise#default.createConnection maxPreparedStatements
 mysql2,MYSQL2-004,Passed,tests/mysql/executors.spec.ts,193,
 mysql2,MYSQL2-004,Open,tests/mysql/migrations.spec.ts,309,Unresolved argument of mysql2/promise#default.createPool
 mysql2,MYSQL2-004,Open,tests/mysql/migrations.spec.ts,315,Unresolved argument of mysql2/promise#default.createPool
-mysql2,MYSQL2-004,Open,tests/mysql/support.ts,195,Unresolved argument of mysql2/promise#default.createConnection
+mysql2,MYSQL2-004,Open,tests/mysql/support.ts,195,A condition decides whether mysql2/promise#default.createConnection runs
 mysql2,MYSQL2-004,Passed,tests/mysql/support.ts,281,
 mysql2,MYSQL2-004,Passed,tests/support/mysql.ts,125,
 mysql2,MYSQL2-006,Passed,tests/mysql/executors.spec.ts,180,
