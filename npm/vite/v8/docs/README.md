@@ -25,6 +25,10 @@ test `config.spec.ts` "throw error if envPrefix contains ''". VITE-003, VITE-004
 and VITE-007 were run with the published release and throw every time. VITE-005
 only compares declared version ranges, so it is advisory.
 
+For the [8.4.6 pin](../releases/8.4.6.json) VITE-007 is not listed and stays
+advisory, because that release has no upstream test and no documentation contract
+for it; [evidence.md](evidence.md) records that.
+
 ## Best practices (40 across 8 topics)
 
 `core` renders inline in `guides/vite.md`; the other topics render as

@@ -110,7 +110,7 @@ jobs:
           # The branch is built from the current main, so a re-run refreshes an
           # older pin branch instead of checking out a stale tree.
           git fetch -q --depth=1 origin main
-          git switch -q -c "$branch" FETCH_HEAD
+          git switch -q -C "$branch" FETCH_HEAD
           mkdir -p "$(dirname "$path")"
           cp candidate.json "$path"
           node scripts/index.mjs --check
