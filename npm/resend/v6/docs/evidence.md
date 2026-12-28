@@ -6,6 +6,13 @@ root, so `src/`, `package.json`, `readme.md` and `CHANGELOG.md` are all in the
 same tree). Every line range below was checked with the archive line printer
 against that commit.
 
+Also verified with **6.51.2** (tag `v6.51.2`; the npm metadata omits `gitHead`): the one
+blocking rule is pinned in the [6.51.2 release](../releases/6.51.2.json) with the same proof
+at the new commit. Run with the published package, `webhooks.verify()` without
+`webhookSecret` throws `Error: Expected secret to be of type string`, the raw svix header
+bag throws `WebhookVerificationError: Missing required headers`, and a payload signed with
+the mapped `{ id, timestamp, signature }` headers verifies.
+
 ## 1. Deterministic rules
 
 | Rule | Source (pinned blob) | Upstream test | Verified contract |
