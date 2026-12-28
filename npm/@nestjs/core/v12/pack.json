@@ -460,7 +460,6 @@
       "hostField": "host",
       "hostRule": {
         "id": "NEST-CTRL-003",
-        "evidenceVersion": "12.7.2",
         "source": "https://github.com/nestjs/nest/blob/v12.7.2/packages/core/router/router-explorer.ts#L360-L391",
         "requirement": "Host array entries must be strings or regular expressions.",
         "fix": "Use a host string or regular expression for each controller host.",
@@ -476,7 +475,6 @@
         "finish": "forRoutes",
         "rule": {
           "id": "NEST-MW-001",
-          "evidenceVersion": "12.7.2",
           "source": "https://github.com/nestjs/nest/blob/v12.7.2/packages/core/middleware/utils.ts#L283-L293",
           "requirement": "Truthy middleware entries must be functions or classes.",
           "fix": "Pass a middleware class or function to apply().",
@@ -1603,7 +1601,7 @@
       "exampleLang": "ts",
       "source": "https://docs.nestjs.com/modules.md",
       "sources": [
-        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/core/injector/injector.ts#L893-L927",
+        "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/core/injector/injector.ts#L893-L927",
         "https://docs.nestjs.com/providers.md"
       ]
     },
@@ -1626,7 +1624,7 @@
       "exampleLang": "ts",
       "source": "https://docs.nestjs.com/migration-guide.md",
       "sources": [
-        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/core/injector/injector.ts#L693-L720",
+        "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/core/injector/injector.ts#L693-L720",
         "https://docs.nestjs.com/faq/common-errors.md"
       ]
     },
@@ -1647,9 +1645,9 @@
       ],
       "example": "const app = await NestFactory.create(AppModule);\napp.setGlobalPrefix('api', { exclude: ['health'] });\napp.enableVersioning({ type: VersioningType.URI, defaultVersion: '1' });\napp.useSecurityHeaders(); // also removes X-Powered-By by default\napp.enableCsrfProtection();\nawait app.listen(3000);",
       "exampleLang": "ts",
-      "source": "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/core/nest-application.ts#L700-L714",
+      "source": "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/core/nest-application.ts#L700-L714",
       "sources": [
-        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/core/nest-application.ts#L196-L231",
+        "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/core/nest-application.ts#L196-L231",
         "https://docs.nestjs.com/faq/global-prefix.md"
       ]
     },
@@ -1672,8 +1670,8 @@
       "exampleLang": "ts",
       "source": "https://docs.nestjs.com/fundamentals/circular-dependency.md",
       "sources": [
-        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/core/scanner.ts#L498-L509",
-        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/core/injector/injector.ts#L227-L234",
+        "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/core/scanner.ts#L498-L509",
+        "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/core/injector/injector.ts#L227-L234",
         "https://docs.nestjs.com/recipes/swc.md"
       ]
     },
@@ -1694,9 +1692,9 @@
       ],
       "example": "@Module({\n  providers: [\n    { provide: APP_GUARD, useClass: RolesGuard },\n    { provide: APP_PIPE, useClass: ValidationPipe },\n    { provide: APP_INTERCEPTOR, useClass: LoggingInterceptor },\n    { provide: APP_FILTER, useClass: AllExceptionsFilter },\n  ],\n})\nexport class AppModule {}",
       "exampleLang": "ts",
-      "source": "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/core/scanner.ts#L767-L797",
+      "source": "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/core/scanner.ts#L767-L797",
       "sources": [
-        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/core/helpers/assert-enhancer.ts#L21-L57",
+        "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/core/helpers/assert-enhancer.ts#L21-L57",
         "https://docs.nestjs.com/faq/request-lifecycle.md"
       ]
     },
@@ -1719,8 +1717,8 @@
       "exampleLang": "ts",
       "source": "https://docs.nestjs.com/controllers.md",
       "sources": [
-        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/common/interfaces/router-options.interface.ts#L7-L30",
-        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/core/router/route-conflict-detector.ts#L291-L316"
+        "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/common/interfaces/router-options.interface.ts#L7-L30",
+        "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/core/router/route-conflict-detector.ts#L291-L316"
       ]
     },
     {
@@ -1742,8 +1740,8 @@
       "exampleLang": "ts",
       "source": "https://docs.nestjs.com/fundamentals/injection-scopes.md",
       "sources": [
-        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/core/injector/abstract-instance-resolver.ts#L22-L40",
-        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/core/injector/instance-wrapper.ts#L483-L517"
+        "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/core/injector/abstract-instance-resolver.ts#L22-L40",
+        "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/core/injector/instance-wrapper.ts#L483-L517"
       ]
     },
     {
@@ -1765,7 +1763,7 @@
       "exampleLang": "ts",
       "source": "https://docs.nestjs.com/modules.md",
       "sources": [
-        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/core/injector/module.ts#L492-L508"
+        "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/core/injector/module.ts#L492-L508"
       ]
     },
     {
@@ -1787,7 +1785,7 @@
       "exampleLang": "ts",
       "source": "https://docs.nestjs.com/modules.md",
       "sources": [
-        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/core/injector/container.ts#L408-L423"
+        "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/core/injector/container.ts#L408-L423"
       ]
     },
     {
@@ -1809,7 +1807,7 @@
       "exampleLang": "ts",
       "source": "https://docs.nestjs.com/fundamentals/dynamic-modules.md",
       "sources": [
-        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/core/scanner.ts#L162-L175"
+        "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/core/scanner.ts#L162-L175"
       ]
     },
     {
@@ -1831,8 +1829,8 @@
       "exampleLang": "ts",
       "source": "https://docs.nestjs.com/fundamentals/custom-providers.md",
       "sources": [
-        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/core/injector/module.ts#L346-L348",
-        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/core/injector/abstract-instance-resolver.ts#L60-L70"
+        "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/core/injector/module.ts#L346-L348",
+        "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/core/injector/abstract-instance-resolver.ts#L60-L70"
       ]
     },
     {
@@ -1854,8 +1852,8 @@
       "exampleLang": "ts",
       "source": "https://docs.nestjs.com/fundamentals/module-ref.md",
       "sources": [
-        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/core/injector/instance-links-host.ts#L64-L92",
-        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/core/injector/abstract-instance-resolver.ts#L45-L88"
+        "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/core/injector/instance-links-host.ts#L64-L92",
+        "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/core/injector/abstract-instance-resolver.ts#L45-L88"
       ]
     },
     {
@@ -1877,7 +1875,7 @@
       "exampleLang": "ts",
       "source": "https://docs.nestjs.com/fundamentals/lazy-loading-modules.md",
       "sources": [
-        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/core/injector/lazy-module-loader/lazy-module-loader.ts#L31-L67"
+        "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/core/injector/lazy-module-loader/lazy-module-loader.ts#L31-L67"
       ]
     },
     {
@@ -1899,8 +1897,8 @@
       "exampleLang": "ts",
       "source": "https://docs.nestjs.com/middleware.md",
       "sources": [
-        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/core/middleware/utils.ts#L275-L293",
-        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/core/middleware/routes-mapper.ts#L37-L55"
+        "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/core/middleware/utils.ts#L275-L293",
+        "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/core/middleware/routes-mapper.ts#L37-L55"
       ]
     },
     {
@@ -1922,7 +1920,7 @@
       "exampleLang": "ts",
       "source": "https://docs.nestjs.com/controllers.md",
       "sources": [
-        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/core/router/router-execution-context.ts#L986-L1000",
+        "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/core/router/router-execution-context.ts#L986-L1000",
         "https://docs.nestjs.com/http/server-sent-events.md"
       ]
     },
@@ -1946,9 +1944,9 @@
       "exampleLang": "ts",
       "source": "https://docs.nestjs.com/faq/request-lifecycle.md",
       "sources": [
-        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/core/helpers/context-creator.ts#L17-L42",
-        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/core/guards/guards-consumer.ts#L9-L36",
-        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/core/pipes/pipes-consumer.ts#L29-L42"
+        "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/core/helpers/context-creator.ts#L17-L42",
+        "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/core/guards/guards-consumer.ts#L9-L36",
+        "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/core/pipes/pipes-consumer.ts#L29-L42"
       ]
     },
     {
@@ -1970,8 +1968,8 @@
       "exampleLang": "ts",
       "source": "https://docs.nestjs.com/interceptors.md",
       "sources": [
-        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/core/interceptors/interceptors-consumer.ts#L19-L66",
-        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/core/router/router-execution-context.ts#L223-L260"
+        "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/core/interceptors/interceptors-consumer.ts#L19-L66",
+        "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/core/router/router-execution-context.ts#L223-L260"
       ]
     },
     {
@@ -1993,8 +1991,8 @@
       "exampleLang": "ts",
       "source": "https://docs.nestjs.com/http/versioning.md",
       "sources": [
-        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/core/application-config.ts#L164-L176",
-        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/core/nest-application.ts#L457-L462"
+        "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/core/application-config.ts#L164-L176",
+        "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/core/nest-application.ts#L457-L462"
       ]
     },
     {
@@ -2016,7 +2014,7 @@
       "exampleLang": "ts",
       "source": "https://docs.nestjs.com/http/streaming-responses.md",
       "sources": [
-        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/core/router/router-execution-context.ts#L241-L260",
+        "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/core/router/router-execution-context.ts#L241-L260",
         "https://docs.nestjs.com/http/server-sent-events.md"
       ]
     },
@@ -2039,8 +2037,8 @@
       "exampleLang": "ts",
       "source": "https://docs.nestjs.com/guards.md",
       "sources": [
-        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/core/guards/guards-consumer.ts#L9-L36",
-        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/core/router/router-execution-context.ts#L523-L542"
+        "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/core/guards/guards-consumer.ts#L9-L36",
+        "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/core/router/router-execution-context.ts#L523-L542"
       ]
     },
     {
@@ -2062,8 +2060,8 @@
       "exampleLang": "ts",
       "source": "https://docs.nestjs.com/custom-decorators.md",
       "sources": [
-        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/core/services/reflector.service.ts#L264-L275",
-        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/core/services/reflector.service.ts#L202-L233"
+        "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/core/services/reflector.service.ts#L264-L275",
+        "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/core/services/reflector.service.ts#L202-L233"
       ]
     },
     {
@@ -2086,8 +2084,8 @@
       "exampleLang": "ts",
       "source": "https://docs.nestjs.com/application/validation.md",
       "sources": [
-        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/common/pipes/validation.pipe.ts#L43-L64",
-        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/common/pipes/validation.pipe.ts#L128-L138"
+        "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/common/pipes/validation.pipe.ts#L43-L64",
+        "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/common/pipes/validation.pipe.ts#L128-L138"
       ]
     },
     {
@@ -2109,8 +2107,8 @@
       "exampleLang": "ts",
       "source": "https://docs.nestjs.com/migration-guide.md",
       "sources": [
-        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/common/pipes/standard-schema-validation.pipe.ts#L23-L64",
-        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/common/pipes/standard-schema-validation.pipe.ts#L86-L112"
+        "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/common/pipes/standard-schema-validation.pipe.ts#L23-L64",
+        "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/common/pipes/standard-schema-validation.pipe.ts#L86-L112"
       ]
     },
     {
@@ -2132,8 +2130,8 @@
       "exampleLang": "ts",
       "source": "https://docs.nestjs.com/pipes.md",
       "sources": [
-        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/common/pipes/parse-enum.pipe.ts#L43-L59",
-        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/core/pipes/pipes-consumer.ts#L9-L42"
+        "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/common/pipes/parse-enum.pipe.ts#L43-L59",
+        "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/core/pipes/pipes-consumer.ts#L9-L42"
       ]
     },
     {
@@ -2155,8 +2153,8 @@
       "exampleLang": "ts",
       "source": "https://docs.nestjs.com/pipes.md",
       "sources": [
-        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/core/pipes/pipes-consumer.ts#L29-L42",
-        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/core/router/router-execution-context.ts#L498-L507"
+        "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/core/pipes/pipes-consumer.ts#L29-L42",
+        "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/core/router/router-execution-context.ts#L498-L507"
       ]
     },
     {
@@ -2178,8 +2176,8 @@
       "exampleLang": "ts",
       "source": "https://docs.nestjs.com/exception-filters.md",
       "sources": [
-        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/core/exceptions/base-exception-filter.ts#L33-L58",
-        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/core/exceptions/exceptions-handler.ts#L16-L21"
+        "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/core/exceptions/base-exception-filter.ts#L33-L58",
+        "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/core/exceptions/exceptions-handler.ts#L16-L21"
       ]
     },
     {
@@ -2201,9 +2199,9 @@
       "exampleLang": "ts",
       "source": "https://docs.nestjs.com/exception-filters.md",
       "sources": [
-        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/common/utils/select-exception-filter-metadata.util.ts#L3-L13",
-        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/core/exceptions/exceptions-handler.ts#L30-L53",
-        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/core/router/router-exception-filters.ts#L40-L50"
+        "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/common/utils/select-exception-filter-metadata.util.ts#L3-L13",
+        "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/core/exceptions/exceptions-handler.ts#L30-L53",
+        "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/core/router/router-exception-filters.ts#L40-L50"
       ]
     },
     {
@@ -2225,8 +2223,8 @@
       "exampleLang": "ts",
       "source": "https://docs.nestjs.com/fundamentals/execution-context.md",
       "sources": [
-        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/core/helpers/execution-context-host.ts#L42-L63",
-        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/core/exceptions/base-exception-filter.ts#L52-L58"
+        "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/core/helpers/execution-context-host.ts#L42-L63",
+        "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/core/exceptions/base-exception-filter.ts#L52-L58"
       ]
     },
     {
@@ -2248,8 +2246,8 @@
       "exampleLang": "ts",
       "source": "https://docs.nestjs.com/exception-filters.md",
       "sources": [
-        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/common/exceptions/http.exception.ts#L8-L34",
-        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/core/exceptions/base-exception-filter.ts#L41-L50"
+        "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/common/exceptions/http.exception.ts#L8-L34",
+        "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/core/exceptions/base-exception-filter.ts#L41-L50"
       ]
     },
     {
@@ -2271,8 +2269,8 @@
       "exampleLang": "ts",
       "source": "https://docs.nestjs.com/exception-filters.md",
       "sources": [
-        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/core/exceptions/base-exception-filter.ts#L60-L85",
-        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/core/exceptions/base-exception-filter.ts#L136-L170"
+        "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/core/exceptions/base-exception-filter.ts#L60-L85",
+        "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/core/exceptions/base-exception-filter.ts#L136-L170"
       ]
     },
     {
@@ -2294,8 +2292,8 @@
       "exampleLang": "ts",
       "source": "https://docs.nestjs.com/fundamentals/injection-scopes.md",
       "sources": [
-        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/core/injector/instance-wrapper.ts#L305-L335",
-        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/core/helpers/context-creator.ts#L75-L90"
+        "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/core/injector/instance-wrapper.ts#L305-L335",
+        "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/core/helpers/context-creator.ts#L75-L90"
       ]
     },
     {
@@ -2317,8 +2315,8 @@
       "exampleLang": "ts",
       "source": "https://docs.nestjs.com/fundamentals/injection-scopes.md",
       "sources": [
-        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/core/injector/abstract-instance-resolver.ts#L22-L40",
-        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/core/helpers/context-creator.ts#L75-L90"
+        "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/core/injector/abstract-instance-resolver.ts#L22-L40",
+        "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/core/helpers/context-creator.ts#L75-L90"
       ]
     },
     {
@@ -2340,8 +2338,8 @@
       "exampleLang": "ts",
       "source": "https://docs.nestjs.com/fundamentals/lifecycle-events.md",
       "sources": [
-        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/core/hooks/utils/get-instances-grouped-by-hierarchy-level.ts#L22-L40",
-        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/core/hooks/on-module-init.hook.ts#L34-L61"
+        "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/core/hooks/utils/get-instances-grouped-by-hierarchy-level.ts#L22-L40",
+        "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/core/hooks/on-module-init.hook.ts#L34-L61"
       ]
     },
     {
@@ -2364,8 +2362,8 @@
       "exampleLang": "ts",
       "source": "https://docs.nestjs.com/fundamentals/custom-providers.md",
       "sources": [
-        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/core/injector/injector.ts#L650-L680",
-        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/core/injector/injector.ts#L873-L884",
+        "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/core/injector/injector.ts#L650-L680",
+        "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/core/injector/injector.ts#L873-L884",
         "https://docs.nestjs.com/fundamentals/async-providers.md"
       ]
     },
@@ -2388,8 +2386,8 @@
       "exampleLang": "ts",
       "source": "https://docs.nestjs.com/fundamentals/custom-providers.md",
       "sources": [
-        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/core/injector/module.ts#L311-L332",
-        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/core/injector/module.ts#L334-L348"
+        "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/core/injector/module.ts#L311-L332",
+        "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/core/injector/module.ts#L334-L348"
       ]
     },
     {
@@ -2410,10 +2408,10 @@
       ],
       "example": "const app = await NestFactory.create(AppModule);\napp.enableShutdownHooks();          // listens for SIGTERM/SIGINT/etc.\nawait app.listen(3000);\n\n@Injectable()\nexport class DbPool implements OnApplicationShutdown {\n  async onApplicationShutdown(signal?: string) {\n    await this.pool.end(); // after the server has finished its requests\n    this.logger.log(`closed on ${signal}`);\n  }\n}",
       "exampleLang": "ts",
-      "source": "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/core/nest-application-context.ts#L298-L319",
+      "source": "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/core/nest-application-context.ts#L298-L319",
       "sources": [
-        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/core/nest-application-context.ts#L368-L384",
-        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/core/hooks/on-app-shutdown.hook.ts#L44-L68",
+        "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/core/nest-application-context.ts#L368-L384",
+        "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/core/hooks/on-app-shutdown.hook.ts#L44-L68",
         "https://docs.nestjs.com/fundamentals/lifecycle-events.md"
       ]
     },
@@ -2434,9 +2432,9 @@
       ],
       "example": "process.once('SIGTERM', async () => {\n  await app.close();            // drains, runs hooks, closes the server\n  process.exitCode = 0;\n});\n\n// tests\nafterAll(async () => { await app.close(); });",
       "exampleLang": "ts",
-      "source": "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/core/nest-application-context.ts#L285-L319",
+      "source": "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/core/nest-application-context.ts#L285-L319",
       "sources": [
-        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/core/nest-application-context.ts#L386-L396"
+        "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/core/nest-application-context.ts#L386-L396"
       ]
     },
     {
@@ -2456,9 +2454,9 @@
       ],
       "example": "const app = await NestFactory.create(AppModule, {\n  return503OnClosing: true,      // 503 for new requests while the shutdown hooks run\n  // forceCloseConnections: true would also cut the requests still running\n});",
       "exampleLang": "ts",
-      "source": "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/common/interfaces/nest-application-options.interface.ts#L33-L43",
+      "source": "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/common/interfaces/nest-application-options.interface.ts#L33-L43",
       "sources": [
-        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/core/nest-application.ts#L103-L122",
+        "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/core/nest-application.ts#L103-L122",
         "https://docs.nestjs.com/faq/keep-alive-connections.md"
       ]
     },
@@ -2479,10 +2477,10 @@
       ],
       "example": "@Injectable()\nexport class CacheWarmer implements OnApplicationBootstrap {\n  constructor(private readonly cache: CacheService, private readonly repo: Repo) {}\n\n  async onApplicationBootstrap() {\n    await this.cache.warm(await this.repo.keys());   // all modules already initialized\n  }\n}",
       "exampleLang": "ts",
-      "source": "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/core/hooks/on-module-init.hook.ts#L34-L61",
+      "source": "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/core/hooks/on-module-init.hook.ts#L34-L61",
       "sources": [
-        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/core/nest-application.ts#L215-L223",
-        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/core/hooks/utils/get-sorted-hierarchy-levels.ts#L1-L11",
+        "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/core/nest-application.ts#L215-L223",
+        "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/core/hooks/utils/get-sorted-hierarchy-levels.ts#L1-L11",
         "https://docs.nestjs.com/fundamentals/lifecycle-events.md"
       ]
     },
@@ -2506,8 +2504,8 @@
       "exampleLang": "ts",
       "source": "https://docs.nestjs.com/http/performance.md",
       "sources": [
-        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/core/pipes/pipes-consumer.ts#L29-L42",
-        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/core/injector/instance-wrapper.ts#L483-L517",
+        "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/core/pipes/pipes-consumer.ts#L29-L42",
+        "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/core/injector/instance-wrapper.ts#L483-L517",
         "https://docs.nestjs.com/application/serialization.md"
       ]
     },
@@ -2530,8 +2528,8 @@
       "exampleLang": "ts",
       "source": "https://docs.nestjs.com/standalone-applications.md",
       "sources": [
-        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/core/nest-application-context.ts#L260-L279",
-        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/core/nest-application-context.ts#L285-L319"
+        "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/core/nest-application-context.ts#L260-L279",
+        "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/core/nest-application-context.ts#L285-L319"
       ]
     },
     {
@@ -2551,9 +2549,9 @@
       ],
       "example": "import { UnknownDependenciesException } from '@nestjs/core/errors/exceptions/unknown-dependencies.exception.js';\n\nconst create = (module: Type<unknown>) =>\n  NestFactory.createApplicationContext(module, { abortOnError: false, logger: false });\n\nawait expect(create(BrokenModule)).rejects.toBeInstanceOf(UnknownDependenciesException);",
       "exampleLang": "ts",
-      "source": "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/core/nest-factory.ts#L415-L417",
+      "source": "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/core/nest-factory.ts#L415-L417",
       "sources": [
-        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/core/nest-factory.ts#L270-L280",
+        "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/core/nest-factory.ts#L270-L280",
         "https://docs.nestjs.com/fundamentals/testing.md"
       ]
     },
@@ -2575,7 +2573,7 @@
       ],
       "example": "// package.json of a Nest 12 app: { \"type\": \"module\" }\n// packages/core/package.json (v12): \"type\": \"module\", \"engines\": { \"node\": \">= 20\" }\n// commonjs consumers need Node >= 20.19 or >= 22.12 for require(esm)\n\n// relative imports in ESM sources\nimport { AppModule } from './app.module.js';",
       "exampleLang": "ts",
-      "source": "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/core/package.json#L20-L36",
+      "source": "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/core/package.json#L20-L36",
       "sources": [
         "https://docs.nestjs.com/migration-guide.md"
       ]
@@ -2599,7 +2597,7 @@
       "exampleLang": "ts",
       "source": "https://docs.nestjs.com/migration-guide.md",
       "sources": [
-        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/common/serializer/standard-schema-serializer.interceptor.ts#L168-L207",
+        "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/common/serializer/standard-schema-serializer.interceptor.ts#L168-L207",
         "https://docs.nestjs.com/application/serialization.md"
       ]
     },
@@ -2622,8 +2620,8 @@
       "exampleLang": "ts",
       "source": "https://docs.nestjs.com/application/logger.md",
       "sources": [
-        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/core/nest-application-context.ts#L342-L353",
-        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/core/nest-application.ts#L224-L229"
+        "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/core/nest-application-context.ts#L342-L353",
+        "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/core/nest-application.ts#L224-L229"
       ]
     }
   ]
