@@ -41,6 +41,17 @@ node scripts/anchors.mjs --pack openai --to v7.82.1   # where the anchors land i
 
 The first two forms fail when a cited file is missing at its commit or when an anchor is outside that file. `--to` names the anchors whose cited lines moved or changed since the pin, with the new line range, and fails when there is one. Downloads are cached in the system temp folder; pass `--cache ""` to disable the cache and `--json anchors.json` for the raw result.
 
+To pin a newer release of a pack, `scripts/upstream.mjs` builds the candidate release file and lists what still needs a person:
+
+```sh
+node scripts/upstream.mjs survey                                # packs behind the npm registry
+node scripts/upstream.mjs candidate --pack openai --version 7.82.1 --ref v7.82.1
+node scripts/upstream.mjs candidate --pack nestjs --version 12.7.6 --ref v12.7.6 \
+  --requires @nestjs/common=12.7.6 --contracts-from npm/@nestjs/core/v12/releases/12.6.3.json
+```
+
+`candidate` exits 0 when every blocking rule is pinned, 2 when the review list is not empty (a rule without test or contract, a cited block that changed, a missing companion version) and 1 on an error; `--write` writes the file into `releases/`. A companion package does not always follow the version of the pack, so every package in `requires` needs its own `--requires <package>=<version>`. The same command runs from the **Pin an upstream release** workflow (`workflow_dispatch`, inputs pack, version, ref, requires, contracts_from, write).
+
 Do **not** commit generated `index.json` or `index.json.sig` files — GitHub Actions builds and signs the release index automatically when a new version section of `CHANGELOG.md` reaches `main`, or when a `v*` tag is pushed.
 
 ## Pull requests

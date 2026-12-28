@@ -25,6 +25,11 @@ on:
         required: false
         type: string
         default: ""
+      requires:
+        description: Companion versions of the release, comma separated (for example @nestjs/common=12.7.6)
+        required: false
+        type: string
+        default: ""
       write:
         description: Commit the release file on a branch and open a pull request
         required: false
@@ -51,10 +56,14 @@ jobs:
           VERSION: ${{ inputs.version }}
           REF: ${{ inputs.ref }}
           CONTRACTS_FROM: ${{ inputs.contracts_from }}
+          REQUIRES: ${{ inputs.requires }}
         run: |
           set +e
           args=(candidate --pack "$PACK" --version "$VERSION" --ref "$REF" --out candidate.json --summary summary.json)
           if [ -n "$CONTRACTS_FROM" ]; then args+=(--contracts-from "$CONTRACTS_FROM"); fi
+          if [ -n "$REQUIRES" ]; then
+            for pair in $(echo "$REQUIRES" | tr ',' ' '); do args+=(--requires "$pair"); done
+          fi
           node scripts/upstream.mjs "${args[@]}" | tee report.txt
           status=${PIPESTATUS[0]}
           {
@@ -90,12 +99,18 @@ jobs:
             exit 1
           fi
           path=$(node -e 'console.log(JSON.parse(require("fs").readFileSync("summary.json", "utf8")).path)')
+          missing=$(node -e 'const s=JSON.parse(require("fs").readFileSync("summary.json","utf8"));console.log(s.review.filter((r)=>r.startsWith("requires:")).join(" | "))')
+          if [ -n "$missing" ]; then
+            echo "::error::$missing"
+            exit 1
+          fi
           branch="pin/$PACK-$VERSION"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          # The branch is built from the current main every time, so a re-run
-          # refreshes an older pin branch instead of checking out a stale tree.
-          git switch -q -c "$branch"
+          # The branch is built from the current main, so a re-run refreshes an
+          # older pin branch instead of checking out a stale tree.
+          git fetch -q --depth=1 origin main
+          git switch -q -c "$branch" FETCH_HEAD
           mkdir -p "$(dirname "$path")"
           cp candidate.json "$path"
           node scripts/index.mjs --check
@@ -105,8 +120,11 @@ jobs:
           else
             git commit -q -m "Pin $PACK $VERSION"
           fi
-          if ! git push -q origin "$branch"; then
-            git push -q --force-with-lease origin "$branch"
+          if [ "$(git ls-remote --heads origin "refs/heads/$branch" | wc -l | tr -d ' ')" != "0" ]; then
+            expected=$(git ls-remote origin "refs/heads/$branch" | cut -f1)
+            git push -q --force-with-lease="refs/heads/$branch:$expected" origin "$branch"
+          else
+            git push -q -u origin "$branch"
           fi
           node -e '
             const s = JSON.parse(require("fs").readFileSync("summary.json", "utf8"));
@@ -119,6 +137,7 @@ jobs:
               `- Pinned npm version and upstream ref: \`${s.version}\` — \`${s.ref}\``,
               `- Blocking rules pinned: ${s.pinned} of ${s.blocking}`,
               `- Proof links: same ${s.stats.same}, moved ${s.stats.shifted}, changed ${s.stats.changed}, missing ${s.stats.missing}, external ${s.stats.external}`,
+              ...(Object.keys(s.requires ?? {}).length ? [`- Companion versions: \`${JSON.stringify(s.requires)}\``] : []),
               "",
             ];
             if (s.review.length) {
