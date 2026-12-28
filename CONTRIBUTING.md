@@ -31,6 +31,16 @@ node scripts/index.mjs --check
 
 This check covers the layout, not the full schema. The engine validates every key; see its [pack reference](https://github.com/girayk/code-assist/blob/main/docs/pack-reference.md).
 
+The evidence anchors are checked against GitHub, so this one needs the network:
+
+```sh
+node scripts/anchors.mjs                              # every pinned permalink of the catalog
+node scripts/anchors.mjs --pack openai                # one pack and its releases/
+node scripts/anchors.mjs --pack openai --to v7.82.1   # where the anchors land in a newer release
+```
+
+The first two forms fail when a cited file is missing at its commit or when an anchor is outside that file. `--to` names the anchors whose cited lines moved or changed since the pin, with the new line range, and fails when there is one. Downloads are cached in the system temp folder; pass `--cache ""` to disable the cache and `--json anchors.json` for the raw result.
+
 Do **not** commit generated `index.json` or `index.json.sig` files — GitHub Actions builds and signs the release index automatically when a new version section of `CHANGELOG.md` reaches `main`, or when a `v*` tag is pushed.
 
 ## Pull requests
