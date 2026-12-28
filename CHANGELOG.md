@@ -4,6 +4,10 @@ Changes of the packs, by release. Each release is a dated tag with a signed `ind
 
 ## [Unreleased]
 
+## v2026.12.28 - 2026-12-28
+
+Needs `code-assist` 0.1.0-pre.21 or later. 0.1.0-pre.20 rejects 17 of these packs: `@clerk/nextjs`, `@nestjs/bullmq`, `@prisma/client`, `@tanstack/react-form`, `@vitejs/plugin-react`, `better-auth`, `drizzle-orm`, `elysia`, `graphql`, `i18next`, `kysely`, `mysql2`, `pg`, `rxjs`, `sequelize`, `typeorm` and `zod`. This release is therefore not marked as latest on GitHub, and 0.1.0-pre.20 keeps `v2026.12.24` for new projects. Update the plugin first.
+
 ### Added
 - Verified release `openai` 7.82.1: the 10 blocking rules of the pack are pinned in `npm/openai/v7/releases/7.82.1.json`. `OPENAI-006` and `OPENAI-008` cite moved lines in that release, and `OPENAI-012` and `OPENAI-013` cite the shipped `Beta` namespace list and the `runTools()` implementation next to the migration contract, because this release has no upstream test for the two removals.
 - Verified release `@nestjs/core` 12.7.6: all 48 blocking rules are pinned in `npm/@nestjs/core/v12/releases/12.7.6.json`. `NEST-MOD-008` cites its guard at the new lines, because the surrounding block gained the override handling.
