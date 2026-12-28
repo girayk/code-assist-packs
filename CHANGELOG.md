@@ -4,6 +4,9 @@ Changes of the packs, by release. Each release is a dated tag with a signed `ind
 
 ## [Unreleased]
 
+### Added
+- Verified release `resend` 6.51.2: the one blocking rule `RESEND-006` is pinned in `npm/resend/v6/releases/6.51.2.json`, with the proof at tag `v6.51.2` (the npm metadata has no `gitHead`). Run with the published package, the rule's failing forms throw and the mapped-header form verifies.
+
 ## v2026.12.28 - 2026-12-28
 
 Needs `code-assist` 0.1.0-pre.21 or later. 0.1.0-pre.20 rejects 17 of these packs: `@clerk/nextjs`, `@nestjs/bullmq`, `@prisma/client`, `@tanstack/react-form`, `@vitejs/plugin-react`, `better-auth`, `drizzle-orm`, `elysia`, `graphql`, `i18next`, `kysely`, `mysql2`, `pg`, `rxjs`, `sequelize`, `typeorm` and `zod`. This release is therefore not marked as latest on GitHub, and 0.1.0-pre.20 keeps `v2026.12.24` for new projects. Update the plugin first.
