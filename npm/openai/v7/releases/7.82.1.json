@@ -1,0 +1,46 @@
+{
+  "version": "7.82.1",
+  "requires": {},
+  "rules": {
+    "OPENAI-002": {
+      "source": "https://github.com/openai/openai-node/blob/bad04b40315e0c387335a8749224e4f3243eeaa7/src/client.ts#L637-L638",
+      "test": "https://github.com/openai/openai-node/blob/bad04b40315e0c387335a8749224e4f3243eeaa7/tests/lib/workload-identity.test.ts#L41-L50"
+    },
+    "OPENAI-004": {
+      "source": "https://github.com/openai/openai-node/blob/bad04b40315e0c387335a8749224e4f3243eeaa7/src/azure.ts#L115-L118",
+      "test": "https://github.com/openai/openai-node/blob/bad04b40315e0c387335a8749224e4f3243eeaa7/tests/lib/azure.test.ts#L361-L374"
+    },
+    "OPENAI-005": {
+      "source": "https://github.com/openai/openai-node/blob/bad04b40315e0c387335a8749224e4f3243eeaa7/src/azure.ts#L139-L140",
+      "test": "https://github.com/openai/openai-node/blob/bad04b40315e0c387335a8749224e4f3243eeaa7/tests/lib/azure.test.ts#L442-L452"
+    },
+    "OPENAI-006": {
+      "source": "https://github.com/openai/openai-node/blob/bad04b40315e0c387335a8749224e4f3243eeaa7/src/client.ts#L2564-L2566",
+      "test": "https://github.com/openai/openai-node/blob/bad04b40315e0c387335a8749224e4f3243eeaa7/tests/internal/utils.test.ts#L239-L244"
+    },
+    "OPENAI-008": {
+      "source": "https://github.com/openai/openai-node/blob/bad04b40315e0c387335a8749224e4f3243eeaa7/src/internal/uploads.ts#L681-L686",
+      "test": "https://github.com/openai/openai-node/blob/bad04b40315e0c387335a8749224e4f3243eeaa7/tests/internal/uploads-branches.test.ts#L244-L247"
+    },
+    "OPENAI-009": {
+      "source": "https://github.com/openai/openai-node/blob/bad04b40315e0c387335a8749224e4f3243eeaa7/src/internal/uploads.ts#L63-L70",
+      "test": "https://github.com/openai/openai-node/blob/bad04b40315e0c387335a8749224e4f3243eeaa7/tests/internal/uploads-branches.test.ts#L17-L22"
+    },
+    "OPENAI-010": {
+      "source": "https://github.com/openai/openai-node/blob/bad04b40315e0c387335a8749224e4f3243eeaa7/src/internal/query-request-options.ts#L49-L72",
+      "test": "https://github.com/openai/openai-node/blob/bad04b40315e0c387335a8749224e4f3243eeaa7/tests/lib/legacy-request-options-headers.test.ts#L78-L94"
+    },
+    "OPENAI-011": {
+      "source": "https://github.com/openai/openai-node/blob/bad04b40315e0c387335a8749224e4f3243eeaa7/src/internal/query-request-options.ts#L49-L72",
+      "test": "https://github.com/openai/openai-node/blob/bad04b40315e0c387335a8749224e4f3243eeaa7/tests/lib/legacy-request-options-headers.test.ts#L78-L94"
+    },
+    "OPENAI-012": {
+      "source": "https://github.com/openai/openai-node/blob/bad04b40315e0c387335a8749224e4f3243eeaa7/src/resources/beta/beta.ts#L457-L463",
+      "contract": "https://github.com/openai/openai-node/blob/bad04b40315e0c387335a8749224e4f3243eeaa7/MIGRATION.md#L452-L476"
+    },
+    "OPENAI-013": {
+      "source": "https://github.com/openai/openai-node/blob/bad04b40315e0c387335a8749224e4f3243eeaa7/src/resources/chat/completions/completions.ts#L299-L323",
+      "contract": "https://github.com/openai/openai-node/blob/bad04b40315e0c387335a8749224e4f3243eeaa7/MIGRATION.md#L478-L481"
+    }
+  }
+}

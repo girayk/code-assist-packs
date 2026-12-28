@@ -29,6 +29,17 @@ code runs, or the rule reads only package metadata.
 | OPENAI-012 | Reproduced | `MIGRATION.md#L452-L476`; shipped namespace list `src/resources/beta/beta.ts#L445-L451` | — (confirmed absent in `src/`: the `Beta` resource exposes `realtime`, `agents`, `responses`, `chatkit`, `assistants`, `threads` only) | `client.beta.chat.*` was removed: `TypeError: Cannot read properties of undefined (reading 'completions')`. The helpers live on `client.chat.completions.*`. |
 | OPENAI-013 | Reproduced | `MIGRATION.md#L478-L481` | — (confirmed absent in `src/`: `grep -rn runFunctions src/` has no hits) | `client.chat.completions.runFunctions()` was removed: `TypeError: client.chat.completions.runFunctions is not a function`. `runTools()` replaces it. |
 
+Also verified with **openai 7.82.1** (upstream tag `v7.82.1`, commit
+`bad04b40315e0c387335a8749224e4f3243eeaa7`): the 10 blocking rules were run with the
+published package and throw the documented errors, and the closest working forms stay
+unreported. They are pinned in the [7.82.1 release](../releases/7.82.1.json). Compared
+with 7.79.0 the cited lines moved for OPENAI-006 (`src/client.ts#L2564-L2566`) and
+OPENAI-008 (`src/internal/uploads.ts#L681-L686`); every other cited source and test
+line is unchanged. OPENAI-012 and OPENAI-013 cite the shipped `Beta` namespace list
+(`src/resources/beta/beta.ts#L457-L463`) and the `runTools()` implementation
+(`src/resources/chat/completions/completions.ts#L299-L323`) next to the migration
+contract, because this release has no upstream test for the two removals.
+
 Selector wiring reference: `src/client.ts#L565-L571` (env-backed client options),
 `src/client.ts#L637-L654` (constructor guards used by OPENAI-002),
 `src/azure.ts#L88-L140` (Azure guards used by OPENAI-004/005),
