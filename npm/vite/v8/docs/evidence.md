@@ -3,11 +3,11 @@
 The [npm release metadata](https://registry.npmjs.org/vite/8.4.2) and the [upstream tag](https://github.com/vitejs/vite/tree/v8.4.2) identify [commit `e6dcf986d63006cf31fdaa3dc31fdfa4237f11b6`](https://github.com/vitejs/vite/commit/e6dcf986d63006cf31fdaa3dc31fdfa4237f11b6). The npm version metadata omits `gitHead`. The provenance statement records `refs/heads/main` at the same commit as the release tag. The package tarball digest matches the registry and provenance statement.
 
 Also verified with **8.4.6**, tag `v8.4.6` at commit `b7d48ab6fa701064221b49f1fb1c4bd653b5af9b`
-(the npm metadata omits `gitHead` again): the 5 blocking rules VITE-001 to VITE-006 except
-VITE-007 are pinned in the [8.4.6 release](../releases/8.4.6.json). VITE-007 has no
-upstream test and no documentation contract, so it is not listed there and stays advisory
-for 8.4.6, although `loadEnv('local')` still throws `"local" cannot be used as a mode name`
-in the published package.
+(the npm metadata omits `gitHead` again): the blocking rules VITE-001, VITE-002, VITE-003,
+VITE-004 and VITE-006 are pinned in the [8.4.6 release](../releases/8.4.6.json); VITE-005 is
+advisory. VITE-007 has no upstream test and no documentation contract, so it is not listed
+there and stays advisory for 8.4.6, although `loadEnv('local')` still throws
+`"local" cannot be used as a mode name` in the published package.
 
 | Rule | Status | Evidence |
 | --- | --- | --- |

@@ -21,6 +21,9 @@
 //   --write                 write the candidate into the pack (releases/<version>.json)
 //   --summary <file>        JSON summary for a workflow step
 //   --contracts-from <file> reuse the contract links of an earlier release file
+//   --requires <pkg>=<ver>  companion version of the new release, repeatable. A pack
+//                           with requires needs every companion version here: the
+//                           script cannot know whether a companion follows the pack.
 //
 // Exit codes of candidate: 0 every blocking rule is pinned, 2 a person must look
 // at the review list, 1 an error. survey exits 0 and prints the list.
@@ -54,6 +57,13 @@ const flag = (name, fallback = "") => {
   return v === undefined || v === true ? fallback : v;
 };
 const has = (name) => flags.get(name) !== undefined && flags.get(name) !== false;
+const repeated = (name) => {
+  const out = [];
+  for (let i = 2; i < process.argv.length; i++) {
+    if (process.argv[i] === `--${name}` && process.argv[i + 1] !== undefined) out.push(process.argv[i + 1]);
+  }
+  return out;
+};
 
 const root = path.resolve(flag("dir", "."));
 const cacheDir = (() => {
@@ -340,9 +350,31 @@ async function candidate() {
     else if (notes.some((n) => /changed|missing|not-https/.test(n))) review.push(`${rule.id}: ${notes.join("; ")}`);
   }
 
+  // The release file repeats the companion set of pack.json. A companion package
+  // does not always follow the version of the pack (@nestjs/bullmq 12.1.0 still
+  // needs @nestjs/core 12.7.x), so every version must be given with --requires.
+  const requires = { ...(entry.pack.requires ?? {}) };
+  const given = new Map();
+  for (const value of repeated("requires")) {
+    const at = value.indexOf("=");
+    if (at < 1) throw new Error(`--requires expects <package>=<version>: ${value}`);
+    const name = value.slice(0, at);
+    if (!(name in requires)) throw new Error(`${name} is not a required package of ${packName}.`);
+    requires[name] = value.slice(at + 1);
+    given.set(name, value.slice(at + 1));
+  }
+  const missingRequires = Object.keys(requires).filter((name) => !given.has(name));
+  if (missingRequires.length) {
+    review.push(
+      `requires: give every companion version of ${version} with ` +
+        missingRequires.map((name) => `--requires ${name}=<version>`).join(" ") +
+        ` (pack.json requires ${JSON.stringify(entry.pack.requires)})`,
+    );
+  }
+
   const release = {
     version,
-    requires: Object.fromEntries(Object.keys(entry.pack.requires ?? {}).map((k) => [k, version])),
+    requires,
     rules: Object.fromEntries(Object.entries(candidateRules).sort(([a], [b]) => a.localeCompare(b))),
   };
   const listed = Object.keys(release.rules).length;
@@ -353,6 +385,7 @@ async function candidate() {
     `pack ${packName} ${entry.version} -> ${version} at ${newRef}`,
     `blocking rules: ${blocking.length} | pinned: ${listed} | left for review: ${blocking.length - listed}`,
     `proof links: same ${stats.same}, moved ${stats.shifted}, changed ${stats.changed}, missing ${stats.missing}, external ${stats.external}`,
+    `requires: ${JSON.stringify(requires)}`,
     `path: ${relative}`,
   ];
   if (review.length) {
@@ -370,7 +403,7 @@ async function candidate() {
   if (summary) {
     fs.writeFileSync(
       summary,
-      JSON.stringify({ pack: packName, version, ref: newRef, path: relative, blocking: blocking.length, pinned: listed, review, stats }, null, 2) + "\n",
+      JSON.stringify({ pack: packName, version, ref: newRef, path: relative, requires, blocking: blocking.length, pinned: listed, review, stats }, null, 2) + "\n",
     );
   }
   console.log(lines.join("\n"));
@@ -383,6 +416,6 @@ const command = positional[0];
 if (command === "survey") await survey();
 else if (command === "candidate") await candidate();
 else {
-  console.error("Usage:\n  node scripts/upstream.mjs survey [--json file] [--pack name]\n  node scripts/upstream.mjs candidate --pack name --version x.y.z --ref sha-or-tag [--out file] [--write] [--summary file] [--contracts-from file]");
+  console.error("Usage:\n  node scripts/upstream.mjs survey [--json file] [--pack name]\n  node scripts/upstream.mjs candidate --pack name --version x.y.z --ref sha-or-tag [--out file] [--write] [--summary file] [--contracts-from file] [--requires pkg=version ...]");
   process.exitCode = 1;
 }
