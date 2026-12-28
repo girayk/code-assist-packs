@@ -10,6 +10,12 @@ official page under the package archive, and every claim was checked against
 that archived page text (JavaScript/TypeScript pages only: `docs/guide/...`,
 `docs/patterns/...`, plus the pinned repo markdown `docs/gitbook/...`).
 
+Also verified with **6.9.3** (upstream commit `4c918c5ec9df24d1c0f8d2331015b53d40f4bace`, the
+`v6.9.3` tag commit and npm `gitHead`): 13 of the 14 blocking rules are pinned in the
+[6.9.3 release](../releases/6.9.3.json). BULLMQ-009 and BULLMQ-011 cite the changelog at its
+new lines with the v5-to-v6 migration guide as their contract. BULLMQ-015 (`Job#discard`)
+has no second proof in this release, so it is not listed and stays advisory for 6.9.3.
+
 ## Deterministic rule evidence
 
 | Rule | Status | Source (pinned blob) | Upstream test | Verified contract |

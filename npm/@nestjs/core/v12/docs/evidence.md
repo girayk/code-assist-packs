@@ -3,6 +3,15 @@
 Pinned pack version: `12.7.2`. Offline archive release: `12.7.3`.
 Full pinned commit: `5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf` (nestjs/nest).
 
+Also verified with **12.7.6** (upstream commit `985066a0118ab5c31a3a23161d8e61c8afc5d249`, the
+`v12.7.6` tag commit and npm `gitHead`): the 46 blocking rules are pinned in the
+[12.7.6 release](../releases/12.7.6.json). Every cited line is unchanged except
+`NEST-LIFE-001` and the other moved anchors, which the release file carries at their new
+lines, and `NEST-MOD-008`, whose block gained the override handling; that rule now cites
+the guard itself (`packages/core/scanner.ts#L361-L363`). `NEST-CTRL-003` and
+`NEST-MW-001` carry `evidenceVersion` 12.7.2, so no release file may list them: they stay
+advisory for 12.7.6 until that field is bumped.
+
 Every rule below was preserved from the coordinator's verified selector set for this pack.
 **No new selectors were added in this enrichment pass** — the 43 selectors, the 34 scope/files/contracts rules and the
 manifest rule(s) in `pack.json` are byte-identical to the baseline, and the only change to

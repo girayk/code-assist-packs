@@ -1,0 +1,50 @@
+{
+  "version": "5.0.6",
+  "requires": {},
+  "rules": {
+    "HONO-002": {
+      "source": "https://github.com/honojs/hono/blob/e0073a74542142b9c104cafe10b10d7118cdf3bf/src/utils/jwt/jwt.ts#L114-L116",
+      "test": "https://github.com/honojs/hono/blob/e0073a74542142b9c104cafe10b10d7118cdf3bf/src/utils/jwt/jwt.test.ts#L1700-L1716"
+    },
+    "HONO-003": {
+      "source": "https://github.com/honojs/hono/blob/e0073a74542142b9c104cafe10b10d7118cdf3bf/src/validator/validator.ts#L164-L171",
+      "contract": "https://hono.dev/docs/guides/validation"
+    },
+    "HONO-004": {
+      "source": "https://github.com/honojs/hono/blob/e0073a74542142b9c104cafe10b10d7118cdf3bf/src/middleware/mount/index.ts#L70-L73",
+      "contract": "https://github.com/honojs/hono/blob/e0073a74542142b9c104cafe10b10d7118cdf3bf/docs/MIGRATION.md#L143-L144"
+    },
+    "HONO-006": {
+      "source": "https://github.com/honojs/hono/blob/e0073a74542142b9c104cafe10b10d7118cdf3bf/src/middleware/jwt/jwt.ts#L70-L72",
+      "test": "https://github.com/honojs/hono/blob/e0073a74542142b9c104cafe10b10d7118cdf3bf/src/middleware/jwt/index.test.ts#L682-L687"
+    },
+    "HONO-007": {
+      "source": "https://github.com/honojs/hono/blob/e0073a74542142b9c104cafe10b10d7118cdf3bf/src/middleware/jwt/jwt.ts#L66-L68",
+      "contract": "https://hono.dev/docs/helpers/jwt"
+    },
+    "HONO-008": {
+      "source": "https://github.com/honojs/hono/blob/e0073a74542142b9c104cafe10b10d7118cdf3bf/src/utils/color.ts#L15-L17",
+      "contract": "https://github.com/honojs/hono/blob/e0073a74542142b9c104cafe10b10d7118cdf3bf/docs/MIGRATION.md#L29-L39"
+    },
+    "HONO-009": {
+      "source": "https://github.com/honojs/hono/blob/e0073a74542142b9c104cafe10b10d7118cdf3bf/src/router/utils.ts#L9-L11",
+      "contract": "https://github.com/honojs/hono/blob/e0073a74542142b9c104cafe10b10d7118cdf3bf/docs/MIGRATION.md#L41-L43"
+    },
+    "HONO-014": {
+      "source": "https://github.com/honojs/hono/blob/e0073a74542142b9c104cafe10b10d7118cdf3bf/src/utils/jwt/jwt.ts#L128-L130",
+      "test": "https://github.com/honojs/hono/blob/e0073a74542142b9c104cafe10b10d7118cdf3bf/src/utils/jwt/jwt.test.ts#L1718-L1733"
+    },
+    "HONO-016": {
+      "source": "https://github.com/honojs/hono/blob/e0073a74542142b9c104cafe10b10d7118cdf3bf/src/utils/cookie.ts#L264-L270",
+      "test": "https://github.com/honojs/hono/blob/e0073a74542142b9c104cafe10b10d7118cdf3bf/src/utils/cookie.test.ts#L476-L482"
+    },
+    "HONO-018": {
+      "source": "https://github.com/honojs/hono/blob/e0073a74542142b9c104cafe10b10d7118cdf3bf/src/middleware/jwk/jwk.ts#L70-L72",
+      "test": "https://github.com/honojs/hono/blob/e0073a74542142b9c104cafe10b10d7118cdf3bf/src/middleware/jwk/index.test.ts#L222-L227"
+    },
+    "HONO-019": {
+      "source": "https://github.com/honojs/hono/blob/e0073a74542142b9c104cafe10b10d7118cdf3bf/src/utils/jwt/jwt.ts#L263-L265",
+      "test": "https://github.com/honojs/hono/blob/e0073a74542142b9c104cafe10b10d7118cdf3bf/src/middleware/jwk/index.test.ts#L38-L43"
+    }
+  }
+}
