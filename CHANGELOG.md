@@ -6,10 +6,13 @@ Changes of the packs, by release. Each release is a dated tag with a signed `ind
 
 ### Added
 - Verified release `openai` 7.82.1: the 10 blocking rules of the pack are pinned in `npm/openai/v7/releases/7.82.1.json`. `OPENAI-006` and `OPENAI-008` cite moved lines in that release, and `OPENAI-012` and `OPENAI-013` cite the shipped `Beta` namespace list and the `runTools()` implementation next to the migration contract, because this release has no upstream test for the two removals.
-- Verified release `@nestjs/core` 12.7.6: 46 blocking rules are pinned in `npm/@nestjs/core/v12/releases/12.7.6.json`. `NEST-MOD-008` cites its guard at the new lines, because the surrounding block gained the override handling. `NEST-CTRL-003` and `NEST-MW-001` carry `evidenceVersion` 12.7.2, so the loader refuses them in a release file: they stay advisory for 12.7.6.
+- Verified release `@nestjs/core` 12.7.6: all 48 blocking rules are pinned in `npm/@nestjs/core/v12/releases/12.7.6.json`. `NEST-MOD-008` cites its guard at the new lines, because the surrounding block gained the override handling.
 - Verified release `vite` 8.4.6: 5 blocking rules are pinned in `npm/vite/v8/releases/8.4.6.json`. `VITE-007` has no upstream test and no documentation contract and stays advisory for 8.4.6, although the published package still throws for the `local` mode.
 - Verified release `hono` 5.0.6: 11 blocking rules are pinned in `npm/hono/v5/releases/5.0.6.json`. `HONO-003`, `HONO-004`, `HONO-007`, `HONO-008` and `HONO-009` use `docs/MIGRATION.md` or the official guide as their contract, because this release has no upstream test for them. `HONO-010` has no second proof and stays advisory for 5.0.6.
 - Verified release `bullmq` 6.9.3: 13 blocking rules are pinned in `npm/bullmq/v6/releases/6.9.3.json`. `BULLMQ-009` and `BULLMQ-011` cite the changelog at its new lines with the v5-to-v6 migration guide as their contract. `BULLMQ-015` has no second proof and stays advisory for 6.9.3.
+
+### Fixed
+- `@nestjs/core`: the 76 proof links that named the `v12.7.3` publish commit (`5c944cee`) now name the 12.7.2 release commit (`4b4b1d5`), which is the `v12.7.2` tag commit and the npm `gitHead`. The redundant `evidenceVersion` 12.7.2 on `NEST-CTRL-003` and `NEST-MW-001` is removed, so both rules block on 12.7.2 as before and the release file lists them for 12.7.6.
 
 ## v2026.12.25 - 2026-12-25
 
