@@ -2,8 +2,8 @@
 
 The [npm release metadata](https://registry.npmjs.org/hono/5.0.3) reports `gitHead` `046600606d8022e313104beba4afcc04a25ec2d3`, which is the [upstream commit](https://github.com/honojs/hono/commit/046600606d8022e313104beba4afcc04a25ec2d3) pinned here.
 
-Also verified with **5.0.6** (npm `gitHead` `e0073a74542142b9c104cafe10b10d7118cdf3bf`, the
-commit pinned here; the annotated tag `v5.0.6` points at another commit): 11 of the 12
+Also verified with **5.0.6** (npm `gitHead` `e0073a74542142b9c104cafe10b10d7118cdf3bf`, which is
+also the commit the annotated tag `v5.0.6` peels to): 11 of the 12
 blocking rules are pinned in the [5.0.6 release](../releases/5.0.6.json). HONO-003, HONO-004,
 HONO-007, HONO-008 and HONO-009 take their contract from `docs/MIGRATION.md` or the official
 guide because this release has no upstream test for them. HONO-010 has no second proof and

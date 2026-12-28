@@ -46,7 +46,6 @@ jobs:
           node-version: "22"
 
       - name: Build the candidate
-        id: build
         env:
           PACK: ${{ inputs.pack }}
           VERSION: ${{ inputs.version }}
@@ -58,7 +57,6 @@ jobs:
           if [ -n "$CONTRACTS_FROM" ]; then args+=(--contracts-from "$CONTRACTS_FROM"); fi
           node scripts/upstream.mjs "${args[@]}" | tee report.txt
           status=${PIPESTATUS[0]}
-          echo "status=$status" >> "$GITHUB_OUTPUT"
           {
             echo "## \`$PACK\` $VERSION"
             echo
@@ -95,21 +93,20 @@ jobs:
           branch="pin/$PACK-$VERSION"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if git ls-remote --exit-code --heads origin "$branch" > /dev/null 2>&1; then
-            git fetch -q origin "$branch"
-            git switch -q -C "$branch" FETCH_HEAD
-          else
-            git switch -q -c "$branch"
-          fi
+          # The branch is built from the current main every time, so a re-run
+          # refreshes an older pin branch instead of checking out a stale tree.
+          git switch -q -c "$branch"
           mkdir -p "$(dirname "$path")"
           cp candidate.json "$path"
           node scripts/index.mjs --check
           git add "$path"
           if git diff --cached --quiet; then
-            echo "The release file is already on $branch."
+            echo "The release file matches the candidate already."
           else
             git commit -q -m "Pin $PACK $VERSION"
-            git push -q origin "$branch"
+          fi
+          if ! git push -q origin "$branch"; then
+            git push -q --force-with-lease origin "$branch"
           fi
           node -e '
             const s = JSON.parse(require("fs").readFileSync("summary.json", "utf8"));
@@ -119,7 +116,7 @@ jobs:
               "## Summary",
               "",
               `- Pack(s) added or updated: \`${s.pack}\` — new \`${s.path}\``,
-              `- Pinned npm version(s) and upstream commit SHA(s): \`${s.version}\` — \`${s.ref}\``,
+              `- Pinned npm version and upstream ref: \`${s.version}\` — \`${s.ref}\``,
               `- Blocking rules pinned: ${s.pinned} of ${s.blocking}`,
               `- Proof links: same ${s.stats.same}, moved ${s.stats.shifted}, changed ${s.stats.changed}, missing ${s.stats.missing}, external ${s.stats.external}`,
               "",

@@ -19,8 +19,8 @@
 // Exits 1 as well when --to is given and at least one anchor moved or changed.
 //
 // Requires Node 22+. Network: raw.githubusercontent.com (public). A private
-// repository needs --token or GITHUB_TOKEN. Responses are cached in .anchors-cache
-// so a second run is free; pass --cache "" to disable it.
+// repository needs --token or GITHUB_TOKEN. Responses are cached in the system
+// temp folder so a second run is free; pass --cache "" to disable the cache.
 
 import fs from "node:fs";
 import os from "node:os";

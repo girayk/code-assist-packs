@@ -12,7 +12,7 @@ Changes of the packs, by release. Each release is a dated tag with a signed `ind
 - Verified release `bullmq` 6.9.3: 13 blocking rules are pinned in `npm/bullmq/v6/releases/6.9.3.json`. `BULLMQ-009` and `BULLMQ-011` cite the changelog at its new lines with the v5-to-v6 migration guide as their contract. `BULLMQ-015` has no second proof and stays advisory for 6.9.3.
 
 ### Fixed
-- `@nestjs/core`: the 76 proof links that named the `v12.7.3` publish commit (`5c944cee`) now name the 12.7.2 release commit (`4b4b1d5`), which is the `v12.7.2` tag commit and the npm `gitHead`. The redundant `evidenceVersion` 12.7.2 on `NEST-CTRL-003` and `NEST-MW-001` is removed, so both rules block on 12.7.2 as before and the release file lists them for 12.7.6.
+- `@nestjs/core`: the 84 best-practice links (76 unique URLs) that named the `v12.7.3` publish commit (`5c944cee`) now name the 12.7.2 release commit (`4b4b1d5`), which is the `v12.7.2` tag commit and the npm `gitHead`. The redundant `evidenceVersion` 12.7.2 on `NEST-CTRL-003` and `NEST-MW-001` is removed, so both rules block on 12.7.2 as before and the release file lists them for 12.7.6.
 
 ## v2026.12.25 - 2026-12-25
 
