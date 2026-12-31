@@ -26,7 +26,7 @@ jobs:
       - run: node --test scripts/revision-index.test.mjs
 
   schema-validation:
-    name: Released parser and rule identity validation
+    name: Full Zod parsePack & unique rule ID validation
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
