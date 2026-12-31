@@ -1,0 +1,102 @@
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { execFileSync } from "node:child_process";
+import { isDeepStrictEqual } from "node:util";
+import { packEntries, registry, compare } from "./upstream.mjs";
+
+const stable = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/;
+const major = v => Number(v.split(".")[0]);
+
+export async function discover(lines, versions, inspect) {
+  const rows = [];
+  const groups = Object.entries(Object.groupBy(lines, p => p.dependency));
+  let cursor = 0;
+  await Promise.all(Array.from({ length: 4 }, async () => {
+    while (cursor < groups.length) {
+      const [name, packs] = groups[cursor++];
+      let available;
+      try {
+        available = (await versions(name)).filter(v => stable.test(v) &&
+          v.split(".").every(n => Number.isSafeInteger(Number(n)))).sort(compare);
+        if (!available.length) throw Error();
+      } catch {
+        rows.push({ name, reason: "registry unavailable" });
+        continue;
+      }
+      for (const version of available) {
+        const line = packs.find(p => major(p.version) === major(version));
+        if (!line) {
+          if (major(version) > Math.min(...packs.map(p => major(p.version))))
+            rows.push({ name, version, reason: "unsupported major" });
+          continue;
+        }
+        const pins = [line.version, ...line.releases.map(f => f.slice(0,-5))];
+        if (pins.includes(version) || pins.every(v => compare(version,v) < 0)) continue;
+        rows.push({ name, version, line });
+      }
+    }
+  }));
+  rows.sort((a,b) => a.name.localeCompare(b.name) || compare(a.version,b.version));
+  // Deterministic bounded proof triage. Never let completion order choose candidates.
+  for (const row of rows) {
+    if (!row.line) continue;
+    const { line, version } = row;
+    delete row.line;
+    try {
+      row.reason = Object.keys(line.pack.requires ?? {}).length
+        ? "explicit companion pins required" : await inspect(line,version);
+    } catch {
+      row.reason = "candidate unavailable";
+    }
+  }
+  return rows;
+}
+
+async function inspect({name, dependency}, version) {
+  const res = await fetch("https://registry.npmjs.org/" + encodeURIComponent(dependency) + "/" + version,
+    { cache:"no-store", signal:AbortSignal.timeout(10000) });
+  if (!res.ok) throw Error();
+  const meta = await res.json();
+  if (meta.name !== dependency || meta.version !== version || !/^[a-f0-9]{40}$/.test(meta.gitHead))
+    return "missing immutable upstream ref";
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(),"daily-"));
+  try {
+    const summary = path.join(tmp,"summary.json");
+    execFileSync(process.execPath, ["scripts/upstream.mjs","candidate","--pack",name,
+      "--version",version,"--ref",meta.gitHead,"--summary",summary,"--cache",tmp],
+      {timeout:30000,stdio:"ignore"});
+    const s = JSON.parse(fs.readFileSync(summary));
+    if (!s.blocking || s.pinned !== s.blocking || s.review.length ||
+        s.stats.external || s.stats.changed || s.stats.missing) return "incomplete or changed proof";
+    return "proof mapped, published-package runtime tests required";
+  } catch (e) {
+    return e.status === 2 ? "incomplete or changed proof" : "candidate unavailable";
+  } finally {
+    fs.rmSync(tmp,{recursive:true,force:true});
+  }
+}
+
+export function report(rows) {
+  return ["## Verified versions and pack revisions", "None. No change to support.",
+    "", "## Needs review / unsupported", ...(!rows.length ? ["None."] :
+      rows.map(r => "- `" + r.name + (r.version ? "@" + r.version : "") + "` — " + r.reason)), ""].join("\n");
+}
+
+export function dailyGuard(prior, next) {
+  if (!isDeepStrictEqual(prior.packs,next.packs)) throw Error("Payload drift requires reviewed publication");
+  if (prior.release === next.release) return false;
+  if (prior.release > next.release) throw Error("Stale date");
+  return true;
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  const [, , command, only] = process.argv;
+  const lines = packEntries().filter(p => !only || p.name === only);
+  if (command !== "survey" || !lines.length) throw Error("Expected survey [pack]");
+  let remaining = 6;
+  const rows = await discover(lines, async name => (await registry(name,true)).versions,
+    (p,v) => remaining-- > 0 ? inspect(p,v) : "proof review queued, runtime tests required");
+  process.stdout.write(report(rows));
+}

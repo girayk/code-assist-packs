@@ -23,7 +23,7 @@ jobs:
           node-version: "22"
       - run: node scripts/index.mjs --check
 
-      - run: node --test scripts/revision-index.test.mjs
+      - run: node --test scripts/revision-index.test.mjs scripts/daily.test.mjs
 
   schema-validation:
     name: Full Zod parsePack & unique rule ID validation

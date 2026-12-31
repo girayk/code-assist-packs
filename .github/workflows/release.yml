@@ -3,6 +3,8 @@ name: Release pack index
 # Publishes the newest version of CHANGELOG.md when it reaches main and has no
 # tag yet. A tag that is pushed by hand works as well.
 on:
+  schedule:
+    - cron: '23 4 * * *'
   workflow_dispatch:
     inputs:
       catalog:
@@ -95,8 +97,49 @@ jobs:
             --title "$TAG" \
             --notes "Pack release $TAG. Verify index.json against index.json.sha256 or Ed25519 index.json.sig."
 
+  survey:
+    if: github.event_name == 'schedule' && github.ref == 'refs/heads/main'
+    permissions:
+      contents: read
+      actions: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      tag: ${{ steps.date.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+      - id: date
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          created=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --jq .created_at)
+          echo "tag=catalog-$(date -u -d "$created" +%Y.%m.%d).0" >> "$GITHUB_OUTPUT"
+      - run: |
+          node scripts/daily.mjs survey > report.md
+          cat report.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: survey-${{ github.run_id }}
+          path: report.md
+          overwrite: true
+          retention-days: 7
+
   catalog:
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    needs: survey
+    if: >-
+      !cancelled() && github.ref == 'refs/heads/main' &&
+      (github.event_name == 'workflow_dispatch' ||
+       (github.event_name == 'schedule' && needs.survey.result == 'success'))
+    permissions:
+      contents: write
+      actions: read
+    env:
+      TAG: ${{ needs.survey.outputs.tag || inputs.catalog }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -105,6 +148,18 @@ jobs:
       - uses: ./packs/.github/actions/catalog-check
         with:
           engine-token: ${{ secrets.ENGINE_TOKEN || github.token }}
+      - name: Require the latest main validation for this exact commit
+        if: github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          result=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/validate.yml/runs?branch=main&event=push&head_sha=$GITHUB_SHA&per_page=1" --jq '.workflow_runs[0].conclusion')
+          test "$result" = success
+      - uses: actions/download-artifact@v4
+        if: github.event_name == 'schedule'
+        with:
+          name: survey-${{ github.run_id }}
+          path: survey
       - name: Load current channel or require an explicit first publication
         working-directory: packs
         env:
@@ -121,19 +176,27 @@ jobs:
             git worktree add --detach ../channel FETCH_HEAD
           fi
       - name: Verify history, validate candidates and sign snapshot
+        id: sign
         working-directory: packs
         env:
           PACKS_SIGNING_KEY: ${{ secrets.PACKS_SIGNING_KEY }}
-          TAG: ${{ inputs.catalog }}
-          MODE: ${{ inputs.bootstrap && 'bootstrap' || 'publish' }}
+          MODE: ${{ github.event_name == 'schedule' && 'daily' || inputs.bootstrap && 'bootstrap' || 'publish' }}
         run: node scripts/catalog.mjs "$MODE" "$TAG" "$GITHUB_SHA" ../channel ../engine ../reader
       - name: Publish immutable snapshot before atomic channel update
+        if: steps.sign.outputs.skip != 'true'
         working-directory: channel
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: ${{ inputs.catalog }}
         run: |
           set -euo pipefail
+          if [ "$GITHUB_EVENT_NAME" = schedule ]; then
+            test -s ../survey/report.md
+            test ! -e "daily/$TAG.md"
+            mkdir -p daily
+            { echo "# $TAG"; echo; cat ../survey/report.md; } > "daily/$TAG.md"
+            git add "daily/$TAG.md"
+            test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
+          fi
           legacy_latest=$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq .tag_name)
           test -n "$legacy_latest"
           # Resume after publication only if both public assets match exactly.
