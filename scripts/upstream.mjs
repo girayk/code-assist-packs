@@ -32,6 +32,7 @@
 // cited lines are compared with the new ref, and a moved block is searched again
 // in the whole file; the nearest match wins.
 
+import { fileURLToPath } from "node:url";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -171,15 +172,17 @@ async function rawLines(repo, ref, file) {
 
 const registryCache = () => (cacheDir ? path.join(cacheDir, "registry") : null);
 
-async function registry(name) {
-  const dir = registryCache();
+async function registry(name, fresh = false) {
+  const dir = fresh ? null : registryCache();
   const file = dir ? path.join(dir, name.replace("/", "__") + ".json") : null;
   if (file && fs.existsSync(file)) return JSON.parse(fs.readFileSync(file, "utf8"));
   const res = await fetch(`https://registry.npmjs.org/${encodeURIComponent(name).replace(/^%40/, "@")}`, {
+    ...(fresh && { signal: AbortSignal.timeout(15000), cache: "no-store" }),
     headers: { accept: "application/vnd.npm.install-v1+json" },
   });
   if (!res.ok) throw new Error(`${name}: registry HTTP ${res.status}`);
   const doc = await res.json();
+  if (fresh && !Object.keys(doc.versions ?? {}).length) throw Error("Empty npm response");
   const out = { latest: doc["dist-tags"]?.latest ?? null, versions: Object.keys(doc.versions ?? {}) };
   if (file) {
     fs.mkdirSync(path.dirname(file), { recursive: true });
@@ -282,6 +285,16 @@ async function remapLink(url, newRef) {
   };
 }
 
+export function selectLine(entries, name, version, dependency) {
+  const major = parseVersion(version).major;
+  const matches = entries.filter(p => p.name === name &&
+    (!dependency || p.dependency === dependency) &&
+    parseVersion(p.version).major === major &&
+    path.resolve(p.dir) === path.join(root,"npm",p.dependency,"v" + major));
+  if (matches.length !== 1) throw Error("Expected one matching dependency and major for " + name);
+  return matches[0];
+}
+
 async function candidate() {
   const packName = flag("pack");
   const version = flag("version");
@@ -292,8 +305,7 @@ async function candidate() {
   if (!parseVersion(version) || parseVersion(version).pre) {
     throw new Error(`--version must be an exact release: ${version}`);
   }
-  const entry = packEntries().find((p) => p.name === packName);
-  if (!entry) throw new Error(`No pack named ${packName}.`);
+  const entry = selectLine(packEntries(), packName, version, flag("dependency"));
   if (entry.version === version) throw new Error(`${packName} is already pinned to ${version}.`);
   if (entry.releases.includes(version + ".json")) throw new Error(`${packName} already has a release file for ${version}.`);
   if (parseVersion(version).major !== parseVersion(entry.version).major) {
@@ -412,10 +424,13 @@ async function candidate() {
 
 // ------------------------------------------------------------------ main
 
-const command = positional[0];
-if (command === "survey") await survey();
-else if (command === "candidate") await candidate();
-else {
-  console.error("Usage:\n  node scripts/upstream.mjs survey [--json file] [--pack name]\n  node scripts/upstream.mjs candidate --pack name --version x.y.z --ref sha-or-tag [--out file] [--write] [--summary file] [--contracts-from file] [--requires pkg=version ...]");
-  process.exitCode = 1;
+export { packEntries, registry, compare };
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  const command = positional[0];
+  if (command === "survey") await survey();
+  else if (command === "candidate") await candidate();
+  else {
+    console.error("Usage:\n  node scripts/upstream.mjs survey [--json file] [--pack name]\n  node scripts/upstream.mjs candidate --pack name --version x.y.z --ref sha-or-tag [--out file] [--write] [--summary file] [--contracts-from file] [--requires pkg=version ...]");
+    process.exitCode = 1;
+  }
 }

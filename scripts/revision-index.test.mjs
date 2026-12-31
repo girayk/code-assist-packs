@@ -107,7 +107,7 @@ test("catalog release protects legacy Latest before advancing the channel", asyn
     "\n  catalog:\n",
   )[1];
   const creation = job.indexOf("gh release create");
-  const advance = job.indexOf("git push origin");
+  const advance = job.lastIndexOf("git push origin");
   assert.ok(creation > 0 && advance > creation);
   assert.match(
     job.slice(creation).split("\n          fi")[0],

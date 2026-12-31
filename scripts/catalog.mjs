@@ -1,3 +1,4 @@
+import { dailyGuard } from "./daily.mjs";
 import { execFileSync } from "node:child_process";
 import { createPrivateKey, createPublicKey } from "node:crypto";
 import os from "node:os";
@@ -153,11 +154,11 @@ export function validateTree(
 }
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const [mode, release, commit, stateDir, ...engines] = process.argv.slice(2);
-  if (!["check", "publish", "bootstrap"].includes(mode))
-    throw Error("Expected check, publish or bootstrap");
+  if (!["check", "publish", "bootstrap", "daily"].includes(mode))
+    throw Error("Expected check, publish, daily or bootstrap");
   if (mode !== "check") checkReaderPin();
   const previous =
-    mode !== "publish"
+    mode !== "publish" && mode !== "daily"
       ? {}
       : verifySnapshot(
           Object.fromEntries(
@@ -175,7 +176,18 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
           trusted,
         );
 
+  if (mode === "daily") {
+    if (!/^catalog-\d{4}\.\d{2}\.\d{2}\.0$/.test(release)) throw Error("Invalid daily tag");
+    if (previous.index.release.slice(0,18) === release.slice(0,18)) {
+      console.log("Catalog already published today");
+      if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, "skip=true\n");
+      process.exit(0);
+    }
+  }
   const { index, history } = validateTree(engines, previous, release, commit);
+  if (mode === "daily") dailyGuard(previous.index, index, {
+    version:process.env.RECHECKED_VERSION, digest:process.env.RECHECKED_DIGEST,
+  });
   if (mode !== "check") {
     if (
       mode === "bootstrap" &&
