@@ -120,23 +120,28 @@ export function writeLog(dir, index, survey) {
   fs.writeFileSync(cursor, JSON.stringify({count:index.packs.length,hash:anchor(index.packs.length)}) + "\n");
 }
 
-// One exact version per PR. Older gaps remain visible until independently proved.
-export async function triageResend(rows, verify = verifyResend) {
-  const row = rows.findLast(r => r.name === "resend" && r.version?.startsWith("6."));
-  if (!row) return;
-  try {
-    const result = await verify(row.version);
-    rows.splice(rows.indexOf(row),1);
-    return result;
-  } catch (err) {
-    row.reason = err.message;
+// Keep the newest attempt and rotate one older gap per UTC day.
+export async function triageResend(rows, verify = verifyResend, day = Math.floor(Date.now()/86400000)) {
+  const gaps = rows.filter(r => r.name === "resend" && r.version?.startsWith("6."));
+  const newest = gaps.pop();
+  if (!newest) return;
+  const attempts = [newest];
+  if (gaps.length) attempts.push(gaps[day % gaps.length]);
+  for (const row of attempts) {
+    try {
+      const result = await verify(row.version);
+      rows.splice(rows.indexOf(row),1);
+      return result;
+    } catch (err) {
+      row.reason = err.message;
+    }
   }
 }
 
 export function report(rows, verified) {
   return ["## Verified versions and pack revisions", verified
     ? "- resend@" + verified.version + " — RESEND-006 passed offline at " + verified.ref +
-      " (" + verified.integrity + "). Pending protected review and publication."
+      " (" + verified.integrity + "). Pending protected checks and publication."
     : "None from automatic verification.",
     "", "## Needs review / unsupported", "Versions below each line’s earliest pin are unsupported and excluded from forward discovery.", ...(!rows.length ? ["No change detected."] :
       rows.map(r => "- `" + r.name + (r.version ? "@" + r.version : "") + "` — " + r.reason)), ""].join("\n");

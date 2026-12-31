@@ -118,10 +118,10 @@ test("only exact isolated successes move out of review",async()=>{
   assert.deepEqual(rows.map(r=>r.version),["6.51.0","7.0.0"]);
   assert.match(report(rows,result),/6.51.3.*RESEND-006/);
 });
-test("a verified candidate can only propose one additive release, no direct merge", async()=>{
+test("only the guarded script can request a PR merge", async()=>{
   const s=(await import("node:fs")).readFileSync(".github/workflows/release.yml","utf8");
   const pr=s.split("\n  propose:\n")[1].split("\n  catalog:\n")[0];
-  assert.match(pr,/gh pr create[\s\S]*gh workflow run validate.yml/);
+  assert.match(pr,/gh pr create[\s\S]*node scripts\/protected-merge.mjs/);
   assert.doesNotMatch(pr,/--force|gh pr merge|PACKS_SIGNING_KEY|npm ci|docker run/);
 });
 
@@ -138,4 +138,51 @@ test("daily signer admits only the reverified additive Resend file",()=>{
   assert(dailyGuard(old,next,proof));
   after.files.base="changed";
   assert.throws(()=>dailyGuard(old,next,proof));
+});
+
+test("failed newest candidate falls back fairly with at most two attempts per day",async()=>{
+  const {triageResend}=await import("./daily.mjs");
+  const list=()=>[1,2,3,4].map(v=>({name:"resend",version:"6.0."+v}));
+  const seen=[];
+  for(let day=0;day<3;day++) {
+    const rows=list();
+    const selected=await triageResend(rows,async version=>{
+      seen.push(version);
+      if(version!=="6.0.2") throw Error("failed proof");
+      return {version};
+    },day);
+    assert.equal(selected?.version,day===1?"6.0.2":undefined);
+    assert.equal(rows.at(-1).reason,"failed proof");
+  }
+  assert.deepEqual(seen,["6.0.4","6.0.1","6.0.4","6.0.2","6.0.4","6.0.3"]);
+});
+
+test("only a clean bot PR with exact validated head, base, file and protected checks qualifies",async()=>{
+  const {eligible}=await import("./protected-merge.mjs");
+  const repo="owner/repo", branch="renew/resend-6.51.3", head="a".repeat(40), base="b".repeat(40);
+  const file="npm/resend/v6/releases/6.51.3.json";
+  const names=["Zero-dependency layout & index check","Full Zod parsePack & unique rule ID validation"];
+  const evidence={repo,branch,head,base,file,
+    pr:{state:"open",draft:false,user:{login:"github-actions[bot]"},mergeable:true,mergeable_state:"clean",
+      base:{sha:base,ref:"main",repo:{full_name:repo}},head:{sha:head,ref:branch,repo:{full_name:repo}},changed_files:1,commits:1},
+    files:[{filename:file,status:"added"}],
+    rules:[{type:"pull_request"},{type:"required_status_checks",parameters:{required_status_checks:names.map(context=>({context}))}}],
+    run:{event:"workflow_dispatch",head_sha:head,head_branch:branch,conclusion:"success"},
+    jobs:[...names,"Isolated Resend verification"].map(name=>({name,conclusion:"success",head_sha:head}))};
+  eligible(evidence);
+  for(const patch of [{base:"other"},{head:"other"},{repo:"fork"},{branch:"other"},{file:"other"},
+    {pr:{...evidence.pr,user:{login:"other"}}},{pr:{...evidence.pr,mergeable_state:"blocked"}},
+    {files:[{filename:file,status:"modified"}]},{rules:[]},{jobs:evidence.jobs.slice(0,2)},
+    {run:{...evidence.run,head_sha:"other"}},{run:{...evidence.run,conclusion:"failure"}}])
+    assert.throws(()=>eligible({...evidence,...patch}));
+});
+
+test("dispatch is independent and a merge is conditioned on the tested SHA", async()=>{
+  const {readFileSync}=await import("node:fs");
+  const workflow=readFileSync(".github/workflows/validate.yml","utf8").split("\n  runtime:\n")[1];
+  assert.match(workflow,/persist-credentials: false[\s\S]*resend.mjs recheck[\s\S]*test -n "\$VERIFIED"/);
+  assert.doesNotMatch(workflow,/secrets\.|write|GH_TOKEN/);
+  const guard=readFileSync("scripts/protected-merge.mjs","utf8");
+  assert.match(guard,/eligible\(\{repo[\s\S]*api\("branches\/main"\)[\s\S]*"\/merge".*"sha="\+head/);
+  assert.doesNotMatch(guard,/--admin|--auto|git push/);
 });
