@@ -191,10 +191,8 @@ jobs:
           set -euo pipefail
           if [ "$GITHUB_EVENT_NAME" = schedule ]; then
             test -s ../survey/report.md
-            test ! -e "daily/$TAG.md"
-            mkdir -p daily
-            { echo "# $TAG"; echo; cat ../survey/report.md; } > "daily/$TAG.md"
-            git add "daily/$TAG.md"
+            node ../packs/scripts/daily.mjs log ../survey/report.md
+            git add "daily/$TAG.md" daily/count.json
             test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
           fi
           legacy_latest=$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq .tag_name)

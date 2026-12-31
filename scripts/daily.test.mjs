@@ -46,3 +46,25 @@ test("scheduled publication requires successful validation at main and isolates 
   assert.match(publish,/validate.yml\/runs.*head_sha=\$GITHUB_SHA[\s\S]*success[\s\S]*PACKS_SIGNING_KEY/);
   assert.match(publish,/git add .*daily/);
 });
+
+test("daily log lists only newly published exact pins and revisions since the prior log", async () => {
+  const { publishedChanges } = await import("./daily.mjs");
+  const before = {id:"npm/demo/v3",version:"3.0.0",releases:["3.1.0"],packVersion:"1.0.0"};
+  const packs = [before,{...before, releases:["3.1.0","3.1.3"],packVersion:"1.0.1"}];
+  const changes = publishedChanges(packs,1);
+  assert.match(changes,/npm\/demo\/v3@1\.0\.1.*3\.1\.3/);
+  assert.doesNotMatch(changes,/3\.1\.[012]/);
+  assert.match(publishedChanges(packs,2),/No change/);
+  assert.throws(()=>publishedChanges(packs,3));
+});
+
+test("bounded batches rotate even when old gaps persist", async () => {
+  const versions = async () => Array.from({length:12},(_,i)=>"3.2."+i);
+  const seen = new Set();
+  for (const day of [0,1]) {
+    const rows = await discover([line],versions,async (_,v)=>{seen.add(v); return "no harness"},day);
+    assert.equal(rows.filter(r=>r.reason==="no harness").length,6);
+    assert.equal(rows.length,12);
+  }
+  assert.equal(seen.size,12);
+});

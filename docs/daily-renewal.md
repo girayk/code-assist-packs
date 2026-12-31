@@ -1,6 +1,6 @@
 # Daily pack renewal
 
-A UTC run surveys fresh npm version lists once per dependency. Compare stable exact versions against each supported major's base and explicit release files. Report every unpinned version above the base, including gaps below a later pin, and every higher unsupported major. Never change installed dependencies or infer support from a range, latest tag or successful download.
+A UTC run surveys fresh npm version lists once per dependency. Compare stable exact versions against each supported major's base and explicit release files. Report every unpinned version from the earliest explicit pin, including gaps below a later pin, and every higher unsupported major. Never change installed dependencies or infer support from a range, latest tag or successful download.
 
 ## Evidence and authority
 

@@ -9,7 +9,7 @@ import { packEntries, registry, compare } from "./upstream.mjs";
 const stable = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/;
 const major = v => Number(v.split(".")[0]);
 
-export async function discover(lines, versions, inspect) {
+export async function discover(lines, versions, inspect, day = 0) {
   const rows = [];
   const groups = Object.entries(Object.groupBy(lines, p => p.dependency));
   let cursor = 0;
@@ -40,13 +40,18 @@ export async function discover(lines, versions, inspect) {
   }));
   rows.sort((a,b) => a.name.localeCompare(b.name) || compare(a.version,b.version));
   // Deterministic bounded proof triage. Never let completion order choose candidates.
+  const pending = rows.filter(r => r.line && !Object.keys(r.line.pack.requires ?? {}).length);
+  const start = (day * 6) % (pending.length || 1);
+  const batch = new Set([...pending.slice(start), ...pending.slice(0,start)].slice(0,6));
   for (const row of rows) {
     if (!row.line) continue;
     const { line, version } = row;
     delete row.line;
     try {
       row.reason = Object.keys(line.pack.requires ?? {}).length
-        ? "explicit companion pins required" : await inspect(line,version);
+        ? "explicit companion pins required"
+        : batch.has(row) ? await inspect(line,version)
+        : "proof review queued, runtime tests required";
     } catch {
       row.reason = "candidate unavailable";
     }
@@ -78,9 +83,39 @@ async function inspect({name, dependency}, version) {
   }
 }
 
+// Compare only signed entries. The cursor controls reporting, never publication.
+export function publishedChanges(packs, count) {
+  if (!Number.isSafeInteger(count) || count < 0 || count > packs.length)
+    throw Error("Invalid daily history cursor");
+  const lines = [];
+  const previous = new Map();
+  for (const [i, entry] of packs.entries()) {
+    const pins = [entry.version, ...entry.releases];
+    const prior = previous.get(entry.id) ?? [];
+    previous.set(entry.id,pins);
+    if (i < count) continue;
+    const added = pins.filter(v => !prior.includes(v));
+    lines.push("- `" + entry.id + "@" + entry.packVersion + "` — " +
+      (added.length ? added.join(", ") : "no new exact pins"));
+  }
+  return lines.join("\n") || "No change to published revisions.";
+}
+
+export function writeLog(dir, index, survey) {
+  const daily = path.join(dir,"daily");
+  fs.mkdirSync(daily,{recursive:true});
+  const cursor = path.join(daily,"count.json");
+  const count = fs.existsSync(cursor) ? JSON.parse(fs.readFileSync(cursor)) :
+    index.packs.filter(p => p.commit === "49a92086688478e9635dd79ac46ffbe02bc78bdd").length;
+  const text = ["# " + index.release, "", "## Published since the last daily report",
+    publishedChanges(index.packs,count), "", survey].join("\n");
+  fs.writeFileSync(path.join(daily,index.release + ".md"),text,{flag:"wx"});
+  fs.writeFileSync(cursor, JSON.stringify(index.packs.length) + "\n");
+}
+
 export function report(rows) {
-  return ["## Verified versions and pack revisions", "None. No change to support.",
-    "", "## Needs review / unsupported", ...(!rows.length ? ["None."] :
+  return ["## Verified versions and pack revisions", "None from automatic verification.",
+    "", "## Needs review / unsupported", ...(!rows.length ? ["No change detected."] :
       rows.map(r => "- `" + r.name + (r.version ? "@" + r.version : "") + "` — " + r.reason)), ""].join("\n");
 }
 
@@ -93,10 +128,16 @@ export function dailyGuard(prior, next) {
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const [, , command, only] = process.argv;
+  if (command === "log") {
+    const index = JSON.parse(fs.readFileSync("index.json"));
+    if (!/^catalog-\d{4}\.\d{2}\.\d{2}\.0$/.test(index.release)) throw Error("Invalid daily tag");
+    writeLog(".", index, fs.readFileSync(only,"utf8"));
+    process.exit(0);
+  }
   const lines = packEntries().filter(p => !only || p.name === only);
   if (command !== "survey" || !lines.length) throw Error("Expected survey [pack]");
-  let remaining = 6;
+  const day = Math.floor(Date.now() / 86400000);
   const rows = await discover(lines, async name => (await registry(name,true)).versions,
-    (p,v) => remaining-- > 0 ? inspect(p,v) : "proof review queued, runtime tests required");
+    inspect, day);
   process.stdout.write(report(rows));
 }
