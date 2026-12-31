@@ -92,3 +92,50 @@ test("publisher checks final head and stops on an unverifiable draft", async () 
   assert.match(s,/git ls-remote origin refs\/heads\/main[^\n]*\n +git push origin HEAD:refs\/heads\/catalog-v2/);
   assert.match(s,/draft.*manual recovery/i);
 });
+
+test("Resend proof gate rejects partial coverage, changed links and altered integrity", async () => {
+  const {checkProof,installPlan} = await import("./resend.mjs");
+  const lock = JSON.parse((await import("node:fs")).readFileSync("scripts/resend/package-lock.json"));
+  const meta = {...lock.packages["node_modules/resend"],name:"resend"};
+  meta.dist={integrity:meta.integrity,tarball:meta.resolved};
+  assert.equal(installPlan(meta).packages["node_modules/resend"].integrity,meta.integrity);
+  assert.throws(()=>installPlan({...meta,dist:{...meta.dist,integrity:"sha512-"+"A".repeat(86)+"=="}}));
+  assert.throws(()=>installPlan({...meta,dependencies:{}}));
+  const s={blocking:1,pinned:1,review:[],stats:{same:2,shifted:0,external:0,changed:0,missing:0}};
+  checkProof(s);
+  assert.throws(()=>checkProof({...s,blocking:2}));
+  assert.throws(()=>checkProof({...s,stats:{...s.stats,changed:1}}));
+});
+
+test("only exact isolated successes move out of review",async()=>{
+  const {triageResend} = await import("./daily.mjs");
+  const rows = ["6.51.0","6.51.3","7.0.0"].map(version=>({name:"resend",version,reason:"pending"}));
+  await triageResend(rows,async()=>{throw Error("isolated runtime controls failed")});
+  assert.match(rows[1].reason,/runtime controls failed/);
+  assert.equal(rows.length,3);
+  const result = await triageResend(rows,async version=>({version,ref:"a".repeat(40),integrity:"pinned"}));
+  assert.equal(result.version,"6.51.3");
+  assert.deepEqual(rows.map(r=>r.version),["6.51.0","7.0.0"]);
+  assert.match(report(rows,result),/6.51.3.*RESEND-006/);
+});
+test("a verified candidate can only propose one additive release, no direct merge", async()=>{
+  const s=(await import("node:fs")).readFileSync(".github/workflows/release.yml","utf8");
+  const pr=s.split("\n  propose:\n")[1].split("\n  catalog:\n")[0];
+  assert.match(pr,/gh pr create[\s\S]*gh workflow run validate.yml/);
+  assert.doesNotMatch(pr,/--force|gh pr merge|PACKS_SIGNING_KEY|npm ci|docker run/);
+});
+
+test("daily signer admits only the reverified additive Resend file",()=>{
+  const id="npm/resend/v6", version="6.51.3", file=id+"/releases/"+version+".json";
+  const before={id,files:{base:"hash"},releases:[],releaseRequires:{},packVersion:"1.0.0",commit:"a"};
+  const after={...before,files:{...before.files,[file]:"b".repeat(64)},releases:[version],
+    releaseRequires:{[version]:{}},packVersion:"1.0.1",commit:"b"};
+  const old={release:"catalog-2027.01.01.0",packs:[before]};
+  const next={release:"catalog-2027.01.02.0",commit:"b",packs:[before,after]};
+  const proof={version,digest:"b".repeat(64)};
+  assert.throws(()=>dailyGuard(old,next));
+  assert.throws(()=>dailyGuard(old,next,{...proof,digest:"a".repeat(64)}));
+  assert(dailyGuard(old,next,proof));
+  after.files.base="changed";
+  assert.throws(()=>dailyGuard(old,next,proof));
+});

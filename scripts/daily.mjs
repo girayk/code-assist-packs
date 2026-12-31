@@ -1,3 +1,4 @@
+import { verifyResend } from "./resend.mjs";
 import { createHash } from "node:crypto";
 import fs from "node:fs";
 import os from "node:os";
@@ -119,14 +120,43 @@ export function writeLog(dir, index, survey) {
   fs.writeFileSync(cursor, JSON.stringify({count:index.packs.length,hash:anchor(index.packs.length)}) + "\n");
 }
 
-export function report(rows) {
-  return ["## Verified versions and pack revisions", "None from automatic verification.",
+// One exact version per PR. Older gaps remain visible until independently proved.
+export async function triageResend(rows, verify = verifyResend) {
+  const row = rows.findLast(r => r.name === "resend" && r.version?.startsWith("6."));
+  if (!row) return;
+  try {
+    const result = await verify(row.version);
+    rows.splice(rows.indexOf(row),1);
+    return result;
+  } catch (err) {
+    row.reason = err.message;
+  }
+}
+
+export function report(rows, verified) {
+  return ["## Verified versions and pack revisions", verified
+    ? "- resend@" + verified.version + " — RESEND-006 passed offline at " + verified.ref +
+      " (" + verified.integrity + "). Pending protected review and publication."
+    : "None from automatic verification.",
     "", "## Needs review / unsupported", "Versions below each line’s earliest pin are unsupported and excluded from forward discovery.", ...(!rows.length ? ["No change detected."] :
       rows.map(r => "- `" + r.name + (r.version ? "@" + r.version : "") + "` — " + r.reason)), ""].join("\n");
 }
 
-export function dailyGuard(prior, next) {
-  if (!isDeepStrictEqual(prior.packs,next.packs)) throw Error("Payload drift requires reviewed publication");
+export function dailyGuard(prior, next, proof) {
+  if (!isDeepStrictEqual(prior.packs,next.packs)) {
+    const id = "npm/resend/v6";
+    const old = prior.packs.findLast(p => p.id === id);
+    if (!old || !proof || !/^6\.\d+\.\d+$/.test(proof.version) ||
+        !/^[a-f0-9]{64}$/.test(proof.digest) || old.releases.includes(proof.version))
+      throw Error("Payload drift requires reviewed publication");
+    const {version,digest} = proof;
+    const file = id+"/releases/"+version+".json";
+    const expected = {...old, commit:next.commit, packVersion:"1.0."+(Number(old.packVersion.split(".")[2])+1),
+      files:{...old.files,[file]:digest}, releases:[...old.releases,version].sort(),
+      releaseRequires:{...old.releaseRequires,[version]:{}}};
+    if (!isDeepStrictEqual([...prior.packs,expected],next.packs))
+      throw Error("Only one reverified release may be added");
+  }
   if (prior.release === next.release) return false;
   if (prior.release > next.release) throw Error("Stale date");
   return true;
@@ -145,5 +175,10 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const day = Math.floor(Date.now() / 86400000);
   const rows = await discover(lines, async name => (await registry(name,true)).versions,
     inspect, day);
-  process.stdout.write(report(rows));
+  const verified = await triageResend(rows);
+  if (verified && process.env.GITHUB_OUTPUT) {
+    fs.appendFileSync(process.env.GITHUB_OUTPUT,
+      "version="+verified.version+"\nref="+verified.ref+"\nintegrity="+verified.integrity+"\n");
+  }
+  process.stdout.write(report(rows,verified));
 }
