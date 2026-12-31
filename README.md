@@ -36,7 +36,13 @@ The engine repository documents [every pack key](https://github.com/girayk/code-
 
 `code-assist` 0.1.0-pre.20 and older cannot load a clone that contains `reports/`. For local development with these versions, clone a release tag, as shown below. Normal use is not affected.
 
-## Validation and release index
+## Independent revisions
+
+Revision-aware clients discover a signed [channel](https://raw.githubusercontent.com/girayk/code-assist-packs/catalog-v2/channel.json) after its first publication. Its Ed25519-signed UTF-8 payload identifies an immutable catalog tag, source commit and index SHA-256. Each signed index entry records the pack line (its path), independent pack version, exact source commit and runtime file hashes, parser minimum, format, and library and companion evidence. An unchanged line retains its original commit. A new revision appends to history so clients can still select an older compatible revision.
+
+Ordinary updates require only this repository. An engine release is needed for a new capability. The revision catalog preserves the existing pack schema and evidence requirements. See [authoring and publication](CONTRIBUTING.md#independent-catalog-publication).
+
+## Legacy validation and release index
 
 Requires Node 22+:
 
@@ -51,7 +57,7 @@ A pack that uses a new schema key needs an engine that knows it. Older engines r
 
 ## Using with `code-assist`
 
-Normally you do nothing: `code-assist` takes the newest signed release that is marked as latest, or the one it was built with if that is newer, when a project is initialized, and the project keeps that release in `.code-assist/packs-lock.json`.
+Legacy clients take the newest signed release that is marked as latest, or the one it was built with if that is newer, when a project is initialized, and the project keeps that release in `.code-assist/packs-lock.json`.
 
 For local development inside a `code-assist` checkout:
 
