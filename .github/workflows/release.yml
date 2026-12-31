@@ -3,6 +3,16 @@ name: Release pack index
 # Publishes the newest version of CHANGELOG.md when it reaches main and has no
 # tag yet. A tag that is pushed by hand works as well.
 on:
+  workflow_dispatch:
+    inputs:
+      catalog:
+        description: "Immutable snapshot tag (catalog-YYYY.MM.DD.N)"
+        required: true
+        type: string
+      bootstrap:
+        description: "First verified snapshot only (channel must be absent)"
+        type: boolean
+        default: false
   push:
     branches: [main]
     tags:
@@ -17,6 +27,7 @@ concurrency:
 
 jobs:
   release:
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -83,3 +94,61 @@ jobs:
             --latest=false \
             --title "$TAG" \
             --notes "Pack release $TAG. Verify index.json against index.json.sha256 or Ed25519 index.json.sig."
+
+  catalog:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: packs
+      - uses: ./packs/.github/actions/catalog-check
+        with:
+          engine-token: ${{ secrets.ENGINE_TOKEN || github.token }}
+      - name: Load current channel or require an explicit first publication
+        working-directory: packs
+        env:
+          BOOTSTRAP: ${{ inputs.bootstrap }}
+        run: |
+          set -euo pipefail
+          node --input-type=module -e 'import {checkReaderPin} from "./scripts/catalog.mjs"; checkReaderPin()'
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
+          if [ "$BOOTSTRAP" = true ]; then
+            test -z "$(git ls-remote --heads origin refs/heads/catalog-v2)"
+            git worktree add --orphan -b catalog-v2 ../channel
+          else
+            git fetch --depth=1 origin refs/heads/catalog-v2
+            git worktree add --detach ../channel FETCH_HEAD
+          fi
+      - name: Verify history, validate candidates and sign snapshot
+        working-directory: packs
+        env:
+          PACKS_SIGNING_KEY: ${{ secrets.PACKS_SIGNING_KEY }}
+          TAG: ${{ inputs.catalog }}
+          MODE: ${{ inputs.bootstrap && 'bootstrap' || 'publish' }}
+        run: node scripts/catalog.mjs "$MODE" "$TAG" "$GITHUB_SHA" ../channel ../engine ../reader
+      - name: Publish immutable snapshot before atomic channel update
+        working-directory: channel
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.catalog }}
+        run: |
+          set -euo pipefail
+          legacy_latest=$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq .tag_name)
+          test -n "$legacy_latest"
+          # Resume after publication only if both public assets match exactly.
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" index.json index.json.sig \
+              --target "$GITHUB_SHA" --prerelease --latest=false --title "$TAG" --notes "Signed revision catalog"
+          fi
+          test "$(gh release view "$TAG" --json isDraft --jq .isDraft)" = false
+          test "$(gh release view "$TAG" --json isPrerelease --jq .isPrerelease)" = true
+          git fetch --depth=1 origin "refs/tags/$TAG"
+          test "$(git rev-parse 'FETCH_HEAD^{commit}')" = "$GITHUB_SHA"
+          gh release download "$TAG" --dir ../published -p index.json -p index.json.sig
+          cmp index.json ../published/index.json
+          cmp index.json.sig ../published/index.json.sig
+          git add channel.json index.json index.json.sig rules.json rules.json.sig
+          git -c user.name=github-actions -c user.email=github-actions[bot]@users.noreply.github.com commit -m "Advance catalog to $TAG"
+          test "$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq .tag_name)" = "$legacy_latest"
+          git push origin HEAD:refs/heads/catalog-v2

@@ -61,3 +61,24 @@ Do **not** commit generated `index.json` or `index.json.sig` files — GitHub Ac
 - Add an entry to `CHANGELOG.md` under `[Unreleased]`. Name the rule IDs whose outcome changes.
 - Never include private code, local paths, or secrets.
 - Write all pack descriptions, docs, and commit messages in English.
+
+## Independent catalog publication
+
+Keep a rule ID for the same meaning across revisions. Assign a fresh ID for a different condition. Review semantics even when the declaration path is unchanged. The publisher rejects duplicate IDs, reuse after retirement and changes to the recorded pack line, declaration role or selector identifiers. The signed rule ledger binds these checks to the prior index. It records the declaration and its ancestors, including nested predicate objects, ordered arrays and checked field names. Object key order is immaterial. A rule’s test URL is evidence, while an argument contract’s test tree is executable and participates in identity. To correct a changed condition, retire the old ID, assign a fresh ID, and update the release evidence and fixtures. Before first publication regenerate any local test snapshots with this ledger format. Never reset an existing published history to bypass a mismatch. Changes to prose or severity alone preserve identity.
+
+`scripts/compatibility.json` declares the parser baseline and per-path overrides under `lines`. For a new capability, first pin a released parser tag and its peeled SHA alongside the existing checkout in the catalog check action. Compile it with its lockfile and include its directory in both check and signing commands. Set the affected line's `minEngineVersion` and `packFormat` with the changed runtime files. Every line must pass its own minimum parser, including all release pins. Missing access, unknown schema keys and skipped parsers stop the job. Do not change compatibility on an unchanged revision.
+
+### First reader prerequisite
+
+Bootstrap and every publication are blocked while `reader.commit` in `scripts/compatibility.json` is null. After the engine publishes `v1.0.0-pre.3`, verify the release and record the full peeled tag commit in a reviewed packs change. The catalog action checks the published release, exact checkout SHA and package version, then compiles the reader and validates the index with it. The baseline parser remains pinned for existing content. The reader adds catalog support without changing the pack schema. No prospective tag, branch or local build may stand in for the release.
+
+From this repository with the compiled minimum engine in a sibling directory, run the following commands. Append `../reader` to the check command once pinned.
+
+```sh
+node --test scripts/revision-index.test.mjs
+node scripts/catalog.mjs check catalog-2000.01.01.0 "$(git rev-parse HEAD)" - ../engine
+```
+
+For an owner-approved publication after the reader ships, dispatch **Release pack index** on main with an increasing `catalog-YYYY.MM.DD.N` tag. Select bootstrap only for the initial reviewed tree when the channel branch is absent. Protect that branch against deletion and force pushes. The workflow requires the existing Ed25519 signing key and engine read access. It verifies the prior signed state, starts new lines at 1.0.0 and increments only the patch of each changed runtime payload (including release evidence). Documentation is excluded. It publishes each catalog snapshot as a prerelease, checks that any existing snapshot is also a prerelease, verifies that legacy Latest has not moved, downloads and compares both assets, then advances the channel and its signed history in one fast-forward Git update. A failed verification leaves the prior channel in place. Retry an interrupted upload only from the identical commit and tag with identical assets. Never replace a published snapshot. The legacy dated release route remains separate.
+
+Keep producer tests under `scripts/`. Released engine catalog runners parse every file in `tests/` as a JSON pack fixture.

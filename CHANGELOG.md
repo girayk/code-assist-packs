@@ -4,7 +4,11 @@ Changes of the packs, by release. Each release is a dated tag with a signed `ind
 
 ## [Unreleased]
 
+### Fixed
+- Keep catalog snapshots out of legacy Latest, require a released reader pin before bootstrap and reject reused rule IDs when checked fields or nested executable predicates change. Evidence URLs and guidance may change independently.
+
 ### Added
+- Independent pack revisions with signed catalog discovery, released-parser compatibility checks, and a signed history of rule identities. Publication requires a separate manual dispatch. Legacy releases and Latest are unchanged.
 - Verified release `resend` 6.51.2: the one blocking rule `RESEND-006` is pinned in `npm/resend/v6/releases/6.51.2.json`, with the proof at tag `v6.51.2` (the npm metadata has no `gitHead`). Run with the published package, the rule's failing forms throw and the mapped-header form verifies.
 
 ## v2026.12.28 - 2026-12-28
