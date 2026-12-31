@@ -68,3 +68,27 @@ test("bounded batches rotate even when old gaps persist", async () => {
   }
   assert.equal(seen.size,12);
 });
+
+test("bind duplicate names to exact line and dependency", async () => {
+  const {selectLine} = await import("./upstream.mjs");
+  const a = {...line, dir:"npm/demo/v3"}, b = {...line,version:"4.0.0",dir:"npm/demo/v4"};
+  assert.equal(selectLine([a,b],"demo","4.0.1","demo"),b);
+  assert.throws(()=>selectLine([a,b],"demo","4.0.1","other"));
+  assert.throws(()=>selectLine([b,b],"demo","4.0.1"));
+});
+test("manual same-day snapshot gets one report, cursor drift fails visibly", async t => {
+  const fs = await import("node:fs"), {writeLog} = await import("./daily.mjs");
+  const tmp = fs.mkdtempSync("/tmp/report-");
+  t.after(()=>fs.rmSync(tmp,{recursive:true,force:true}));
+  const index = {release:"catalog-2027.01.01.2",packs:[]};
+  writeLog(tmp,index,"first");
+  writeLog(tmp,index,"retry");
+  assert.match(fs.readFileSync(tmp+"/daily/catalog-2027.01.01.2.md","utf8"),/first/);
+  fs.writeFileSync(tmp+"/daily/count.json","0");
+  assert.throws(()=>writeLog(tmp,{...index,release:"catalog-2027.01.02.0"},"next"));
+});
+test("publisher checks final head and stops on an unverifiable draft", async () => {
+  const s=(await import("node:fs")).readFileSync(".github/workflows/release.yml","utf8");
+  assert.match(s,/git ls-remote origin refs\/heads\/main[^\n]*\n +git push origin HEAD:refs\/heads\/catalog-v2/);
+  assert.match(s,/draft.*manual recovery/i);
+});

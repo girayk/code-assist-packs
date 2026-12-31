@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -69,7 +70,7 @@ async function inspect({name, dependency}, version) {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(),"daily-"));
   try {
     const summary = path.join(tmp,"summary.json");
-    execFileSync(process.execPath, ["scripts/upstream.mjs","candidate","--pack",name,
+    execFileSync(process.execPath, ["scripts/upstream.mjs","candidate","--pack",name,"--dependency",dependency,
       "--version",version,"--ref",meta.gitHead,"--summary",summary,"--cache",tmp],
       {timeout:30000,stdio:"ignore"});
     const s = JSON.parse(fs.readFileSync(summary));
@@ -105,17 +106,22 @@ export function writeLog(dir, index, survey) {
   const daily = path.join(dir,"daily");
   fs.mkdirSync(daily,{recursive:true});
   const cursor = path.join(daily,"count.json");
-  const count = fs.existsSync(cursor) ? JSON.parse(fs.readFileSync(cursor)) :
+  const day = index.release.slice(0,18);
+  if (fs.readdirSync(daily).some(f => f.startsWith(day+".") && f.endsWith(".md"))) return;
+  const anchor = n => createHash("sha256").update(JSON.stringify(index.packs.slice(0,n))).digest("hex");
+  const prior = fs.existsSync(cursor) ? JSON.parse(fs.readFileSync(cursor)) : undefined;
+  if (prior !== undefined && prior?.hash !== anchor(prior?.count)) throw Error("Daily report history mismatch");
+  const count = prior ? prior.count :
     index.packs.filter(p => p.commit === "49a92086688478e9635dd79ac46ffbe02bc78bdd").length;
   const text = ["# " + index.release, "", "## Published since the last daily report",
     publishedChanges(index.packs,count), "", survey].join("\n");
   fs.writeFileSync(path.join(daily,index.release + ".md"),text,{flag:"wx"});
-  fs.writeFileSync(cursor, JSON.stringify(index.packs.length) + "\n");
+  fs.writeFileSync(cursor, JSON.stringify({count:index.packs.length,hash:anchor(index.packs.length)}) + "\n");
 }
 
 export function report(rows) {
   return ["## Verified versions and pack revisions", "None from automatic verification.",
-    "", "## Needs review / unsupported", ...(!rows.length ? ["No change detected."] :
+    "", "## Needs review / unsupported", "Versions below each line’s earliest pin are unsupported and excluded from forward discovery.", ...(!rows.length ? ["No change detected."] :
       rows.map(r => "- `" + r.name + (r.version ? "@" + r.version : "") + "` — " + r.reason)), ""].join("\n");
 }
 
@@ -130,7 +136,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const [, , command, only] = process.argv;
   if (command === "log") {
     const index = JSON.parse(fs.readFileSync("index.json"));
-    if (!/^catalog-\d{4}\.\d{2}\.\d{2}\.0$/.test(index.release)) throw Error("Invalid daily tag");
+    if (!/^catalog-\d{4}\.\d{2}\.\d{2}\.\d+$/.test(index.release)) throw Error("Invalid daily tag");
     writeLog(".", index, fs.readFileSync(only,"utf8"));
     process.exit(0);
   }

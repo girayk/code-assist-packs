@@ -182,6 +182,21 @@ jobs:
           PACKS_SIGNING_KEY: ${{ secrets.PACKS_SIGNING_KEY }}
           MODE: ${{ github.event_name == 'schedule' && 'daily' || inputs.bootstrap && 'bootstrap' || 'publish' }}
         run: node scripts/catalog.mjs "$MODE" "$TAG" "$GITHUB_SHA" ../channel ../engine ../reader
+      - name: Record daily report even after a manual publication
+        if: github.event_name == 'schedule'
+        working-directory: channel
+        env:
+          SKIP: ${{ steps.sign.outputs.skip }}
+        run: |
+          set -euo pipefail
+          test -s ../survey/report.md
+          node ../packs/scripts/daily.mjs log ../survey/report.md
+          git add daily
+          if [ "$SKIP" = true ] && ! git diff --cached --quiet; then
+            git -c user.name=github-actions -c user.email=github-actions[bot]@users.noreply.github.com commit -m "Record daily survey for $TAG"
+            test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
+            git push origin HEAD:refs/heads/catalog-v2
+          fi
       - name: Publish immutable snapshot before atomic channel update
         if: steps.sign.outputs.skip != 'true'
         working-directory: channel
@@ -189,18 +204,26 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          if [ "$GITHUB_EVENT_NAME" = schedule ]; then
-            test -s ../survey/report.md
-            node ../packs/scripts/daily.mjs log ../survey/report.md
-            git add "daily/$TAG.md" daily/count.json
-            test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
-          fi
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
           legacy_latest=$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq .tag_name)
           test -n "$legacy_latest"
           # Resume after publication only if both public assets match exactly.
           if ! gh release view "$TAG" >/dev/null 2>&1; then
             gh release create "$TAG" index.json index.json.sig \
               --target "$GITHUB_SHA" --prerelease --latest=false --title "$TAG" --notes "Signed revision catalog"
+          fi
+          if [ "$(gh release view "$TAG" --json isDraft --jq .isDraft)" = true ]; then
+            trap 'echo "::error::Draft $TAG needs manual recovery. Verify existing tag, target $GITHUB_SHA and both uploaded signed assets. Never replace mismatches."' ERR
+            test "$(gh release view "$TAG" --json targetCommitish --jq .targetCommitish)" = "$GITHUB_SHA"
+            test "$(gh release view "$TAG" --json isPrerelease --jq .isPrerelease)" = true
+            git fetch --depth=1 origin "refs/tags/$TAG"
+            test "$(git rev-parse 'FETCH_HEAD^{commit}')" = "$GITHUB_SHA"
+            test "$(gh release view "$TAG" --json assets --jq '.assets | length')" = 2
+            gh release download "$TAG" --dir ../draft -p index.json -p index.json.sig
+            cmp index.json ../draft/index.json
+            cmp index.json.sig ../draft/index.json.sig
+            gh release edit "$TAG" --draft=false --prerelease --latest=false
+            trap - ERR
           fi
           test "$(gh release view "$TAG" --json isDraft --jq .isDraft)" = false
           test "$(gh release view "$TAG" --json isPrerelease --jq .isPrerelease)" = true
@@ -212,4 +235,5 @@ jobs:
           git add channel.json index.json index.json.sig rules.json rules.json.sig
           git -c user.name=github-actions -c user.email=github-actions[bot]@users.noreply.github.com commit -m "Advance catalog to $TAG"
           test "$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq .tag_name)" = "$legacy_latest"
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
           git push origin HEAD:refs/heads/catalog-v2

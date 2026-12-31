@@ -285,6 +285,16 @@ async function remapLink(url, newRef) {
   };
 }
 
+export function selectLine(entries, name, version, dependency) {
+  const major = parseVersion(version).major;
+  const matches = entries.filter(p => p.name === name &&
+    (!dependency || p.dependency === dependency) &&
+    parseVersion(p.version).major === major &&
+    path.resolve(p.dir) === path.join(root,"npm",p.dependency,"v" + major));
+  if (matches.length !== 1) throw Error("Expected one matching dependency and major for " + name);
+  return matches[0];
+}
+
 async function candidate() {
   const packName = flag("pack");
   const version = flag("version");
@@ -295,8 +305,7 @@ async function candidate() {
   if (!parseVersion(version) || parseVersion(version).pre) {
     throw new Error(`--version must be an exact release: ${version}`);
   }
-  const entry = packEntries().find((p) => p.name === packName);
-  if (!entry) throw new Error(`No pack named ${packName}.`);
+  const entry = selectLine(packEntries(), packName, version, flag("dependency"));
   if (entry.version === version) throw new Error(`${packName} is already pinned to ${version}.`);
   if (entry.releases.includes(version + ".json")) throw new Error(`${packName} already has a release file for ${version}.`);
   if (parseVersion(version).major !== parseVersion(entry.version).major) {
