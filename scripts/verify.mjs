@@ -114,7 +114,7 @@ export async function verify(key,version) {
     stage = "blocking proof remap";
     // Recheck merged files from the reviewed base without overwriting them.
     fs.mkdirSync(tmp+"/"+line,{recursive:true});
-    fs.copyFileSync(line+"/pack.json",tmp+"/"+line+"/pack.json");
+    fs.writeFileSync(tmp+"/"+line+"/pack.json",JSON.stringify(p.pack));
     run(process.execPath,["scripts/upstream.mjs","candidate","--dir",tmp,"--pack",name,"--dependency",dependency,
       "--version",version,"--ref",ref,"--cache",process.env.SURVEY_PROOFS || tmp+"/cache","--summary",tmp+"/summary","--out",tmp+"/release"]);
     checkProof(read(tmp+"/summary"),rules.length);

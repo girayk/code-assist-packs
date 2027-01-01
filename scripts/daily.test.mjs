@@ -389,3 +389,31 @@ test("runtime-only controls never authorize staging or release",async()=>{
     }
   }
 });
+
+test("reviewed anchors retain file and role, never change the original pack",async()=>{
+  const {applyAnchors,profile}=await import("./profiles.mjs");
+  const {release}=await import("./batch.mjs");
+  const {walkRules}=await import("./upstream.mjs");
+  const {readFileSync}=await import("node:fs");
+  const p=profile("react-router");
+  const original=JSON.parse(readFileSync(p.line+"/pack.json"));
+  const ref="a".repeat(40);
+  const result=release(p.key,"1.172.1",ref);
+  for (const {id,field,start,end} of p.anchors){
+    const url=walkRules(original).find(r=>r.id===id)[field];
+    const expected=url.replace(/blob\/[a-f0-9]{40}/,"blob/"+ref).split("#")[0]+"#L"+start+"-L"+end;
+    assert.equal(result.rules[id][field],expected);
+    assert.notEqual(url,walkRules(p.pack).find(r=>r.id===id)[field]);
+  }
+  assert.deepEqual(JSON.parse(readFileSync(p.line+"/pack.json")),original);
+  const a=p.anchors[0];
+  for (const patch of [{id:"UNKNOWN"},{field:"contract"},{ref:"main"},{start:0},{end:a.start-1},{start:1.5},{path:"another"}])
+    assert.throws(()=>applyAnchors(structuredClone(p.blocking),[{...a,...patch}]));
+  assert.throws(()=>applyAnchors(structuredClone(p.blocking),[a,a]));
+});
+
+test("unreviewed shifts cannot pass the publication gate",async()=>{
+  const {checkProof}=await import("./verify.mjs");
+  assert.throws(()=>checkProof({blocking:1,pinned:1,review:[],
+    stats:{same:1,shifted:1,external:0,changed:0,missing:0}},1));
+});
