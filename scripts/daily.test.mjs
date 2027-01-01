@@ -279,7 +279,7 @@ test("1200 lines share bounded discovery, skip known versions and rotate fairly"
   assert.equal(batch.length,6);
   assert.equal(batch.at(-1).row.version,"1.0.2");
   const seen=new Set();
-  for(let day=0;day<1200;day+=60){
+  for(let day=0;day<20;day++){
     const window=plan(rows,lines,day,61).slice(0,60);
     assert(window.every(x=>x.row.version==="1.1.0"));
     window.forEach(x=>seen.add(x.key));
@@ -468,7 +468,7 @@ test("upstream declarations must be unique and fixes cannot hide inside version 
 test("generated batch binds contract paths and lock digest across staging and replay",async()=>{
   const {automatic}=await import("./profiles.mjs");
   const {batch}=await import("./batch.mjs");
-  const p=[...automatic().values()].find(x=>x.blocking.every(r=>!r.test));
+  const p=[...automatic().values()].find(x=>x.blocking.every(r=>!r.test)&&x.controls.every(c=>!["subpath","removed"].includes(c.kind)));
   const contracts=Object.fromEntries(p.rules.map(id=>[id,[0,1,1]]));
   const item={key:p.key,version:p.major+".99.9",ref:"b".repeat(40),
     integrity:"sha512-"+"B".repeat(86)+"==",proof:{contracts,graph:"c".repeat(64)}};
@@ -481,4 +481,70 @@ test("generated batch binds contract paths and lock digest across staging and re
   assert.throws(()=>batch([item]));
   delete contracts[p.rules[0]];
   assert.throws(()=>batch([item]));
+});
+
+test("every blocking rule needs both example polarities even for newly added packs",async()=>{
+  const {corpus}=await import("./corpus.mjs");
+  const entries=[{pack:{name:"unseen",selectors:[{prohibit:{id:"TEST-001",source:"https://example.org"}}]}}];
+  const pair=[true,false].map(blocks=>({blocks,rule:"TEST-001",files:{"src/app.ts":["foo()"]}}));
+  assert.equal(corpus(entries,()=>pair).paired,1);
+  assert.throws(()=>corpus(entries,()=>pair.slice(1)),/TEST-001/);
+  assert.throws(()=>corpus(entries,()=>[]),/TEST-001/);
+});
+
+test("removed API controls require a local package boundary and an exact export contract",async()=>{
+  const {derive}=await import("./derive.mjs");
+  const {exportMap}=await import("./automatic.mjs");
+  const source="https://github.com/example/demo/blob/"+"a".repeat(40)+"/CHANGELOG.md#L8";
+  const run=(kind,from,names)=>derive("npm/demo/v1",{dependency:"demo",name:"demo",version:"1.0.0",
+    selectors:[{kind,from,names,prohibit:{id:"DEMO-001",source}}]},
+    [false,true].map(blocks=>({blocks,rule:"DEMO-001",files:{"a.ts":["demo"]}})));
+  assert.equal(run("import","demo/old",["*"]).controls[0].kind,"subpath");
+  assert.equal(run("call","demo",["old"]).controls[0].kind,"removed");
+  assert(!run("import","demo/../outside",["*"]));
+  assert(!run("import","other/sub",["*"]));
+  assert(!run("call","demo",["constructor"]));
+  const lines=JSON.stringify({name:"demo",exports:{".":"./index.js"}},null,2).split("\n");
+  assert.deepEqual(exportMap(lines,"demo"),[3,5]);
+  assert.equal(exportMap(lines,"other"),null);
+  assert.equal(exportMap(["{}"],"demo"),null);
+});
+
+test("successive windows reach every line with the production attempt limit",async()=>{
+  const {plan}=await import("./daily.mjs");
+  const lines=Array.from({length:1200},(_,i)=>({key:"p"+i,dependency:"p"+i,major:"1"}));
+  const rows=lines.flatMap(p=>["1.0.1","1.0.2"].map(version=>({name:p.dependency,version})));
+  const seen=new Set();
+  for(let tick=0;tick<240;tick++){
+    const attempts=plan(rows,lines,tick);
+    assert.equal(attempts.length,6);
+    attempts.slice(0,5).forEach(x=>seen.add(x.key));
+  }
+  assert.equal(seen.size,lines.length);
+});
+
+test("only a complete unchanged changelog suffix permits prefix relocation",async()=>{
+  const {prefixLength}=await import("./automatic.mjs");
+  const old=["heading","","removed example",""];
+  assert.equal(prefixLength(old,["new heading","new feature",...old]),2);
+  assert.equal(prefixLength(old,old),0);
+  assert.throws(()=>prefixLength(old,["different heading","","removed example",""]));
+  assert.throws(()=>prefixLength(old,[...old,"changed"]));
+  assert.throws(()=>prefixLength([""],["new",""]));
+});
+
+test("a fully blocked window reaches new candidates without retrying failed versions",async()=>{
+  const {triage}=await import("./daily.mjs");
+  const {profiles}=await import("./profiles.mjs");
+  const rows=profiles().slice(0,10).map(p=>({name:p.dependency,version:p.major+".99.9"}));
+  const seen=new Set();
+  const passed=await triage(rows,async(key,version)=>{
+    assert(!seen.has(key));
+    seen.add(key);
+    if(seen.size<=6) throw Error("missing proof");
+    return {version};
+  },0);
+  assert.equal(seen.size,7);
+  assert.equal(passed.length,1);
+  assert.equal(rows.length,9);
 });

@@ -133,7 +133,11 @@ export function plan(rows, policies, day, limit = 6) {
     groups.get(p.key).push(row);
   }
   const work = [...groups.entries()].sort(([a],[b])=>a.localeCompare(b));
-  const start = day % (work.length || 1);
+  // Move past the whole planned window. A one-line shift repeats most
+  // work and makes the last lines wait almost a full catalog length.
+  const reserve=limit>1 && work.length>=limit && work.some(([,gaps])=>gaps.length>1);
+  const stride=limit-Number(reserve);
+  const start = (day * stride) % (work.length || 1);
   const queue = [], fallback = [];
   for (const [key,gaps] of [...work.slice(start),...work.slice(0,start)]) {
     gaps.sort((a,b)=>compare(a.version,b.version));
@@ -141,14 +145,21 @@ export function plan(rows, policies, day, limit = 6) {
     if (gaps.length) fallback.push({key,row:gaps[day % gaps.length]});
   }
   // Reserve one attempt for older gaps even when many lines have updates.
-  if (limit > 1 && queue.length >= limit && fallback.length)
+  if (reserve)
     return [...queue.slice(0,limit-1),fallback[0]];
   return queue.concat(fallback).slice(0,limit);
 }
 
 export async function triage(rows, run = verify, day = Math.floor(Date.now()/86400000)) {
   const passed=[];
-  for (const {key,row} of plan(rows,profiles(),day)) {
+  const policies=profiles();
+  const first=plan(rows,policies,day);
+  const tried=new Set(first.map(x=>x.row));
+  const spare=first.length===6 ? plan(rows,policies,day+1).filter(x=>!tried.has(x.row)) : [];
+  const deadline=Date.now()+20*60*1000;
+  for (const attempt of [...first,...spare]) {
+    if (Date.now()>=deadline || (passed.length && !tried.has(attempt.row))) break;
+    const {key,row}=attempt;
     if (passed.some(p=>p.key===key)) continue;
     try {
       const result = await run(key,row.version);
@@ -229,7 +240,8 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   }
   const rows = await discover(lines, async name => (await registry(name,true)).versions,
     inspect, day);
-  const verified = await triage(rows);
+  const window=day*2+Number(new Date().getUTCHours()>=11);
+  const verified = await triage(rows,verify,window);
   if (verified.length && process.env.GITHUB_OUTPUT)
     fs.appendFileSync(process.env.GITHUB_OUTPUT,"batch="+batch(verified).json+"\n");
   process.stdout.write(report(rows,verified));
