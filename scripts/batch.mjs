@@ -12,14 +12,25 @@ export function release(key,version,ref,proof) {
   const p=target(key,version);
   const {blocking}=p;
   if(p.strategy==="derived"){
-    assert.deepEqual(Object.keys(proof).sort(),["contracts","graph"]);
+    const fields=["contracts","graph"];
+    if(proof.offsets){
+      fields.push("offsets");
+      assert(Object.keys(proof.offsets).length);
+      for(const [id,n] of Object.entries(proof.offsets)){
+        const rule=blocking.find(r=>r.id===id);
+        assert(rule && /\/changelog\.md#L\d+-L\d+$/i.test(rule.source));
+        assert(Number.isSafeInteger(n) && n>0 && n<=1e7);
+      }
+    }
+    assert.deepEqual(Object.keys(proof).sort(),fields);
     assert.match(proof.graph,/^[a-f0-9]{64}$/);
     assert.deepEqual(Object.keys(proof.contracts).sort(),blocking.filter(r=>!r.test).map(r=>r.id).sort());
   } else assert.equal(proof,undefined);
   assert.match(ref,/^[a-f0-9]{40}$/);
   const pin = url => url.replace(/\/blob\/[a-f0-9]{40}\//,"/blob/"+ref+"/");
   const rules = Object.fromEntries(blocking.map(r=>{
-    const source=pin(r.source);
+    const offset=proof?.offsets?.[r.id]??0;
+    const source=pin(r.source).replace(/#L(\d+)-L(\d+)$/,(_,a,b)=>"#L"+(+a+offset)+"-L"+(+b+offset));
     if(r.test) return [r.id,{source,test:pin(r.test)}];
     const range=proof.contracts[r.id];
     assert(Array.isArray(range)&&range.length===3&&range.every(Number.isSafeInteger));

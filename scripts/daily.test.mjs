@@ -522,3 +522,13 @@ test("successive windows reach every line with the production attempt limit",asy
   }
   assert.equal(seen.size,lines.length);
 });
+
+test("only a complete unchanged changelog suffix permits prefix relocation",async()=>{
+  const {prefixLength}=await import("./automatic.mjs");
+  const old=["heading","","removed example",""];
+  assert.equal(prefixLength(old,["new heading","new feature",...old]),2);
+  assert.equal(prefixLength(old,old),0);
+  assert.throws(()=>prefixLength(old,["different heading","","removed example",""]));
+  assert.throws(()=>prefixLength(old,[...old,"changed"]));
+  assert.throws(()=>prefixLength([""],["new",""]));
+});

@@ -1,5 +1,5 @@
 import {batch,limit,release} from "./batch.mjs";
-import {contracts,graph,releaseRef} from "./automatic.mjs";
+import {contracts,graph,releaseRef,changelogOffsets} from "./automatic.mjs";
 import {profile,profiles,target,automatic} from "./profiles.mjs";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
@@ -170,6 +170,7 @@ export async function verify(key,version) {
     assert.equal(upstream.name,dependency);
     stage = "blocking proof remap";
     const ranges=generated ? await contracts(p,tmp+"/cache") : null;
+    const offsets=generated ? await changelogOffsets(p,ref,tmp+"/cache") : {};
     // Recheck merged files from the reviewed base without overwriting them.
     fs.mkdirSync(tmp+"/"+line,{recursive:true});
     fs.writeFileSync(tmp+"/"+line+"/pack.json",JSON.stringify(p.pack));
@@ -181,6 +182,7 @@ export async function verify(key,version) {
     const item={key,version,ref,integrity:meta.dist.integrity};
     if(generated) item.proof={contracts:ranges,graph:await derivedRuntime(tmp,p,meta)};
     else runFixture(tmp,p,version,lock);
+    if(Object.keys(offsets).length) item.proof.offsets=offsets;
     assert.deepEqual(read(tmp+"/release"),release(key,version,ref,item.proof));
     return item;
   } catch (err) {

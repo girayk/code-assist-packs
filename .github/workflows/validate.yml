@@ -40,9 +40,11 @@ jobs:
       - name: Check every catalog example with the pinned reader
         working-directory: reader
         env:
-          CODE_ASSIST_PACKS: ${{ github.workspace }}/packs
+          CODE_ASSIST_PACKS: ${{ runner.temp }}/reader-catalog
         run: |
           (cd ../packs && node scripts/corpus.mjs) | tee -a "$GITHUB_STEP_SUMMARY"
+          mkdir "$CODE_ASSIST_PACKS"
+          cp -R ../packs/npm ../packs/tests "$CODE_ASSIST_PACKS/"
           node --test tests/catalog/cases.cjs tests/catalog/generated.cjs
 
   runtime:

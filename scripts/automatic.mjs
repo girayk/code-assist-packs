@@ -91,3 +91,31 @@ export function exportMap(lines,dependency){
   assert.deepEqual(JSON.parse("{"+value+"}").exports,pkg.exports);
   return [start+1,end+1];
 }
+
+// A changelog can grow at the top without changing any prior byte. Never
+// search for a nearest matching snippet or relocate implementation code.
+export function prefixLength(before,after){
+  assert(before?.length && after?.length);
+  const delta=after.length-before.length;
+  assert(delta>=0 && before.some(line=>line.trim()));
+  assert.deepEqual(after.slice(delta),before);
+  return delta;
+}
+
+export async function changelogOffsets(p,ref,dir){
+  const offsets={};
+  for(const r of p.blocking){
+    const match=r.source.match(/\/blob\/([a-f0-9]{40})\/((?:[\w.-]+\/)*changelog\.md)#L(\d+)-L(\d+)$/i);
+    if(!match) continue;
+    const [,old,file,start,end]=match;
+    const before=await rawLines(p.repository,old,file,dir);
+    const after=await rawLines(p.repository,ref,file,dir);
+    const delta=prefixLength(before,after);
+    assert(+start>0 && +end>=+start && +end<=before.length);
+    if(delta){
+      offsets[r.id]=delta;
+      r.source=p.base+"/blob/"+ref+"/"+file+"#L"+(+start+delta)+"-L"+(+end+delta);
+    }
+  }
+  return offsets;
+}
