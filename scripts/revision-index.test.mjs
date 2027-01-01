@@ -101,7 +101,7 @@ test("missing parser stops validation even for well-formed layout", async () => 
   );
 });
 
-test("catalog release protects legacy Latest before advancing the channel", async () => {
+test("catalog release promotes the verified snapshot to Latest only after channel push", async () => {
   const { readFileSync } = await import("node:fs");
   const job = readFileSync(".github/workflows/release.yml", "utf8").split(
     "\n  catalog:\n",
@@ -116,12 +116,18 @@ test("catalog release protects legacy Latest before advancing the channel", asyn
   assert.match(job.slice(creation, advance), /isPrerelease\)?" = true/);
   assert.match(
     job.slice(0, creation),
-    /legacy_latest=\$\(gh api .*releases\/latest/,
+    /previous_latest=\$\(gh api .*releases\/latest/,
   );
   assert.match(
     job.slice(creation, advance),
-    /test "\$\(gh api .*releases\/latest" .*\)" = "\$legacy_latest"/,
+    /test "\$\(gh api .*releases\/latest" .*\)" = "\$previous_latest"/,
   );
+  const promote = job.indexOf('gh release edit "$TAG" --prerelease=false --latest');
+  assert.ok(job.indexOf("cmp index.json.sig ../published/index.json.sig") > creation);
+  assert.ok(job.indexOf("cmp index.json.sig ../published/index.json.sig") < advance);
+  assert.ok(promote > advance);
+  assert.match(job.slice(promote), /isPrerelease.* = false/);
+  assert.match(job.slice(promote), /releases\/latest.* = "\$TAG"/);
 });
 test("unreleased reader blocks bootstrap and publication", async () => {
   const { checkReaderPin } = await import("./catalog.mjs");
