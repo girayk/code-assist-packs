@@ -1,5 +1,6 @@
 import {batch,limit,release} from "./batch.mjs";
-import {contracts,graph,releaseRef,changelogOffsets} from "./automatic.mjs";
+import {contracts,graph,releaseRef,proofOffsets,provenanceRef} from "./automatic.mjs";
+import {candidate,outcomes,prepare,save,select,source,transpiler} from "./examples.mjs";
 import {profile,profiles,target,automatic} from "./profiles.mjs";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
@@ -43,18 +44,31 @@ async function json(url) {
   return res.json();
 }
 
-function offline(tmp,{dir,rules,controls,dependency}) {
-  if (controls) fs.writeFileSync(tmp+"/controls.json",JSON.stringify({dependency,controls}));
-  fs.copyFileSync(controls?"scripts/controls.cjs":dir+"/verify.cjs",tmp+"/verify.cjs");
-  const output = process.env.GITHUB_ACTIONS
+function sandbox(tmp,script,{pids=32,memory="256m",timeout=60000}={}) {
+  return process.env.GITHUB_ACTIONS
     ? run("docker",["run","--rm","--network=none","--read-only","--cap-drop=ALL",
-        "--security-opt=no-new-privileges","--pids-limit=32","--memory=256m",
+        "--security-opt=no-new-privileges","--pids-limit="+pids,"--memory="+memory,
         "--user",String(process.getuid()),"-v",tmp+":/app:ro","-w","/app",
-        "node:22-bookworm-slim","node","verify.cjs"])
+        "node:22-bookworm-slim","node",script],{timeout})
     : run("unshare",["-Urn","bwrap","--unshare-pid","--unshare-ipc","--ro-bind","/usr","/usr",
         "--symlink","usr/lib","/lib","--symlink","usr/lib64","/lib64","--dev","/dev","--proc","/proc",
         "--ro-bind",process.execPath,"/node","--ro-bind",tmp,"/app","--chdir","/app",
-        "--clearenv","/node","verify.cjs"]);
+        "--clearenv","/node",script],{timeout});
+}
+
+// Each example is a child process, so allow the threads and memory of two at once.
+function runExamples(tmp,sources,compile) {
+  prepare(tmp,sources,compile);
+  return JSON.parse(sandbox(tmp,"run-examples.mjs",{pids:96,memory:"1g",timeout:600000}));
+}
+
+function offline(tmp,p) {
+  const {dir,rules,controls,dependency,examples}=p;
+  if (p.sources) return p.keep(runExamples(tmp,p.sources,p.compile));
+  if (examples) return outcomes(p,runExamples(tmp,examples.flatMap(e=>[e.bad,e.good]),p.compile));
+  if (controls) fs.writeFileSync(tmp+"/controls.json",JSON.stringify({dependency,controls}));
+  fs.copyFileSync(controls?"scripts/controls.cjs":dir+"/verify.cjs",tmp+"/verify.cjs");
+  const output = sandbox(tmp,"verify.cjs");
   if(controls){
     const result=JSON.parse(output);
     assert.deepEqual(result.passed,rules);
@@ -78,12 +92,15 @@ function runFixture(tmp,p,version,lock) {
   const installed = read(app+"/node_modules/"+dependency+"/package.json");
   assert.equal(installed.version,version);
   assert.equal(installed.name,dependency);
-  assert.deepEqual(installed.dependencies,lock.packages["node_modules/"+dependency].dependencies);
+  assert.deepEqual(installed.dependencies ?? {},lock.packages["node_modules/"+dependency].dependencies ?? {});
+  // npm checks registry signatures, the certificate chain and the transparency log.
+  if (p.signed) run("npm",["audit","signatures","--registry=https://registry.npmjs.org","--cache",tmp+"/npm-cache"],{cwd:app,timeout:120000});
   return offline(app,p);
 }
 
 async function derivedRuntime(tmp,p,meta){
   const {dependency,version}=p;
+  if(p.examples && !p.compile) p={...p,compile:transpiler(tmp)};
   const baseline=await json("https://registry.npmjs.org/"+dependency+"/"+version);
   assert.equal(baseline.version,version);
   for(const pkg of [baseline,meta]){
@@ -138,9 +155,35 @@ async function smoke(key) {
   console.log("Passed",key,version,p.rules);
 }
 
+// Prefer signed npm provenance. Older releases need an exact tag for their gitHead.
+async function upstream(p,meta,tmp){
+  const {dependency,tagPrefix,base}=p, {version}=meta;
+  if(meta.dist.attestations?.provenance){
+    const doc=await json("https://registry.npmjs.org/-/npm/v1/attestations/"+dependency.replace("/","%2f")+"@"+version);
+    return {ref:provenanceRef(p,meta,doc),signed:true};
+  }
+  if(meta.gitHead) return {ref:releaseRef(p,meta,tmp),signed:false};
+  assert(p.strategy!=="derived","Generated profiles need provenance or gitHead");
+  const tag="refs/tags/"+tagPrefix+version;
+  return {ref:run("git",["ls-remote",base+".git",tag,tag+"^{}"]).split("\n").at(-1).split("\t")[0],signed:false};
+}
+
+// Provenance already binds the package name, version and bytes to the commit.
+// Otherwise the manifest at the commit must name the exact release.
+async function identity(p,meta,ref,signed){
+  const directory=meta.repository?.directory;
+  if(p.packageDirectory) assert.equal(directory,p.packageDirectory);
+  if(signed) return;
+  if(directory) assert.match(directory,/^[\w-][\w.-]*(?:\/[\w-][\w.-]*)*$/);
+  const file=(directory ? directory+"/" : "")+"package.json";
+  const manifest=await json("https://raw.githubusercontent.com/"+p.repository+"/"+ref+"/"+file);
+  assert.equal(manifest.version,meta.version);
+  assert.equal(manifest.name,p.dependency);
+}
+
 export async function verify(key,version) {
   const p = target(key,version);
-  const {line,base,dependency,tagPrefix,repository,name,rules} = p;
+  const {line,dependency,name,rules} = p;
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(),"verify-"));
   let stage = "npm integrity or dependency lock";
   try {
@@ -148,29 +191,14 @@ export async function verify(key,version) {
     assert.equal(meta.version,version);
     const generated=p.strategy==="derived";
     const lock = generated ? null : installPlan(meta,key);
-    stage = "immutable upstream release";
-    let ref;
-    if(generated){
-      stage="npm source and version-only tag comparison";
-      ref=releaseRef(p,meta,tmp);
-    }else{
-      const tag = "refs/tags/"+tagPrefix+version;
-      const refs = run("git",["ls-remote",base+".git",tag,tag+"^{}"]).split("\n");
-      ref = refs.at(-1).split("\t")[0];
-      if (meta.gitHead) {
-        stage = "npm gitHead and upstream tag match";
-        assert.equal(meta.gitHead,ref);
-      }
-    }
+    stage = "npm provenance or release tag comparison";
+    const {ref,signed}=await upstream(p,meta,tmp);
+    p.signed=signed;
     stage = "upstream package identity";
-    if (p.packageDirectory) assert.equal(meta.repository?.directory,p.packageDirectory);
-    const manifest = (p.packageDirectory ? p.packageDirectory+"/" : "")+"package.json";
-    const upstream = await json("https://raw.githubusercontent.com/"+repository+"/"+ref+"/"+manifest);
-    assert.equal(upstream.version,version);
-    assert.equal(upstream.name,dependency);
+    await identity(p,meta,ref,signed);
     stage = "blocking proof remap";
     const ranges=generated ? await contracts(p,tmp+"/cache") : null;
-    const offsets=generated ? await changelogOffsets(p,ref,tmp+"/cache") : {};
+    const offsets=generated ? await proofOffsets(p,ref,tmp+"/cache") : {};
     // Recheck merged files from the reviewed base without overwriting them.
     fs.mkdirSync(tmp+"/"+line,{recursive:true});
     fs.writeFileSync(tmp+"/"+line+"/pack.json",JSON.stringify(p.pack));
@@ -191,6 +219,32 @@ export async function verify(key,version) {
   } finally {
     fs.rmSync(tmp,{recursive:true,force:true});
   }
+}
+
+// Try every catalog example against the published baseline and keep a line only
+// when each blocking rule has evidence and a failing and a working example.
+async function record(line){
+  const pack=read(line+"/pack.json"), cases=read("tests/"+pack.name+".json").filter(c=>typeof c.blocks==="boolean");
+  const p=candidate(line,pack,cases);
+  assert(p,"Package line or evidence is not eligible");
+  const tmp=fs.mkdtempSync(path.join(os.tmpdir(),"record-"));
+  try{
+    await contracts(p,tmp+"/cache");
+    const compile=transpiler(tmp);
+    const usable=cases.filter(c=>p.rules.includes(c.rule) && source(c) && !compile(source(c)).diagnostics?.length);
+    const meta=await json("https://registry.npmjs.org/"+p.dependency+"/"+p.version);
+    const attempts=[];
+    for(const round of ["first","second"]){
+      fs.mkdirSync(tmp+"/"+round);
+      await derivedRuntime(tmp+"/"+round,{...p,compile,sources:usable.map(source),keep:r=>attempts.push(r)},meta);
+    }
+    const stable=attempts[0].map((r,i)=>JSON.stringify(r)===JSON.stringify(attempts[1][i]) ? r : {kind:"unstable"});
+    const {entry,rejected}=select(p.blocking,usable,stable);
+    assert(!rejected.length,"No usable pair for\n  "+rejected.join("\n  "));
+    save(line,entry);
+    console.log("Recorded",line);
+    for(const [id,{error}] of Object.entries(entry)) console.log("  "+id+" — "+error);
+  }finally{ fs.rmSync(tmp,{recursive:true,force:true}); }
 }
 
 // The survey copy is only a hint. The signer compares against verified history.
@@ -226,7 +280,8 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     const offset=(Math.floor(Date.now()/86400000)*size)%(all.length||1);
     for (const p of [...all.slice(offset),...all.slice(0,offset)].slice(0,size)) await smoke(p.key);
   }
+  else if (cmd === "record") await record(key);
   else if (cmd === "recheck") await recheck(read(key));
   else if (cmd === "verify") console.log(await verify(key,v));
-  else throw Error("Expected generated, fixture, verify or recheck");
+  else throw Error("Expected generated, fixture, record, verify or recheck");
 }

@@ -16,10 +16,13 @@ export function release(key,version,ref,proof) {
     if(proof.offsets){
       fields.push("offsets");
       assert(Object.keys(proof.offsets).length);
-      for(const [id,n] of Object.entries(proof.offsets)){
+      for(const [id,moved] of Object.entries(proof.offsets)){
         const rule=blocking.find(r=>r.id===id);
-        assert(rule && /\/changelog\.md#L\d+-L\d+$/i.test(rule.source));
-        assert(Number.isSafeInteger(n) && n>0 && n<=1e7);
+        assert(rule && Object.keys(moved).length);
+        for(const [field,n] of Object.entries(moved)){
+          assert(field==="source" || field===(rule.test?"test":"contract"));
+          assert(Number.isSafeInteger(n) && n!==0 && Math.abs(n)<=1e7);
+        }
       }
     }
     assert.deepEqual(Object.keys(proof).sort(),fields);
@@ -28,16 +31,20 @@ export function release(key,version,ref,proof) {
   } else assert.equal(proof,undefined);
   assert.match(ref,/^[a-f0-9]{40}$/);
   const pin = url => url.replace(/\/blob\/[a-f0-9]{40}\//,"/blob/"+ref+"/");
+  const move = (url,n=0) => url.replace(/#L(\d+)-L(\d+)$/,(_,a,b)=>{
+    assert(+a+n>0);
+    return "#L"+(+a+n)+"-L"+(+b+n);
+  });
   const rules = Object.fromEntries(blocking.map(r=>{
-    const offset=proof?.offsets?.[r.id]??0;
-    const source=pin(r.source).replace(/#L(\d+)-L(\d+)$/,(_,a,b)=>"#L"+(+a+offset)+"-L"+(+b+offset));
-    if(r.test) return [r.id,{source,test:pin(r.test)}];
+    const moved=proof?.offsets?.[r.id]??{};
+    const source=move(pin(r.source),moved.source);
+    if(r.test) return [r.id,{source,test:move(pin(r.test),moved.test)}];
     const range=proof.contracts[r.id];
     assert(Array.isArray(range)&&range.length===3&&range.every(Number.isSafeInteger));
     const [index,start,end]=range;
     const file=filesFor(p,r)[index];
     assert(file && start>0 && end>=start && end-start<=(file.endsWith("package.json")?500:9));
-    const contract=p.base+"/blob/"+ref+"/"+file+"#L"+start+"-L"+end;
+    const contract=move(p.base+"/blob/"+ref+"/"+file+"#L"+start+"-L"+end,moved.contract);
     assert.notEqual(source,contract);
     return [r.id,{source,contract}];
   }));

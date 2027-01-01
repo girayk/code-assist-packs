@@ -14,11 +14,26 @@ The required validation job checks every pack for paired failing and working exa
 
 The daily queue scans pack declarations and paired blocking and nonblocking examples in the catalog. A line needs no verification directory when every blocking selector has a supported call, decorator or import contract. The current generator handles presence, non-nullish values, constructors, arrays, missing public functions and unexported package subpaths. Removed APIs must be unavailable through both CommonJS and ES modules while the package itself loads successfully. The complete upstream exports map supplies the public contract for these rules. It declines unsupported shapes, companion requirements and incomplete evidence. Explicit profiles and fixture-only decisions take precedence.
 
-The runner builds calls from structured selector data. It never executes example source text. It checks each failure and working control on both the original npm package and the candidate under isolation. Error names and messages must agree. Both installs use the same dependency graph except for the package under test. The graph is resolved without scripts, restricted to integrity-pinned npm registry archives and bound to the proposal by digest. Every independent replay must reproduce that digest.
+For these shapes the runner builds calls from structured selector data. It never executes example source text. Other shapes use recorded examples, described below. Both checks compare each failure and working control on the original npm package and the candidate under isolation. Error names and messages must agree. Both installs use the same dependency graph except for the package under test. The graph is resolved without scripts, restricted to integrity-pinned npm registry archives and bound to the proposal by digest. Every independent replay must reproduce that digest.
 
-Without a test link, the verifier searches the original file and cited implementation files for the named API declaration. It requires a distinct contract range and compares both anchors to the release. A missing declaration, changed text or shifted implementation anchor stops publication. A changelog source may move by the exact length of an added prefix only when the complete previous file is an unchanged suffix. The proposal binds this offset and independent replay checks it again. For generated lines an npm source commit may also be the sole parent of a release commit whose only differences are the version fields in package.json and package-lock.json. Other mismatches fail.
+Without a test link, the verifier searches the original file and cited implementation files for the named API declaration. It requires a distinct contract range and compares both anchors to the release. A missing declaration or changed text stops publication. A changelog source may move by the exact length of an added prefix only when the complete previous file is an unchanged suffix. Any other source, test or contract text may move only when the exact block occurs once in the reviewed file and once in the release. Repeated text stays in review. The proposal binds every offset and independent replay checks it again.
+
+Signed npm provenance identifies the source commit when the release has it. The verifier checks that the signed statement names the exact package, version and archive digest, and that the signing certificate names the repository the pack cites. The commit comes from that certificate. `npm audit signatures` then verifies the certificate chain and the public transparency log for the installed package. A release without provenance needs a `gitHead` that matches its release tag, and the manifest in its package directory must have the exact name and version. An npm source commit may also be the sole parent of a release commit whose only differences are the version fields in package.json and package-lock.json. Other mismatches fail.
 
 Use `node scripts/coverage.mjs --json` to find generated keys. Run `node scripts/verify.mjs fixture <key>` for a single baseline or `node scripts/verify.mjs generated` for a rotating sample of up to sixteen. The daily candidate queue always performs its own checks.
+
+### Recorded examples
+
+Most rule shapes need no generator, because the catalog already holds a failing and a working example for each blocking rule. `node scripts/verify.mjs record npm/<package>/v<major>` runs all examples of a line against the published baseline in the sandbox, twice. It adds the line to `scripts/examples.json` only when every blocking rule has upstream evidence, one example that fails and one that works. Nothing is recorded for a partly covered line.
+
+Review the recorded error of each rule before you commit it. It must be the failure that the rule describes. A release passes only when the same example raises exactly that error and the working example still runs. An edit to either example or to the set of blocking rules disables the entry until it is recorded again. The tests report such a line.
+
+- An example is one source file that needs only the package and its dependencies. TypeScript compiles it on the host with the locked version in `scripts/transpiler`. Only the sandbox executes it.
+- Exported functions are called. Parameters receive two unlike placeholders in separate processes, and an error that differs between them is rejected.
+- A working example counts only when every function in it ran.
+- Closed networking, the read-only disk and missing packages count as environment failures, never as rule failures.
+
+To add a line, run the command and read the rejected rules. Usually a working example needs to call its own code. Add such an example to `tests/<pack>.json`.
 
 ### Adding a verification profile
 

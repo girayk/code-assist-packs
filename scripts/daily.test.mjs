@@ -451,6 +451,15 @@ test("upstream declarations must be unique and fixes cannot hide inside version 
   assert.deepEqual(declaration([method],"Api.create"),[1,1]);
   assert.equal(declaration([method,method],"Api.create"),null);
   assert.equal(declaration(["// "+method],"Api.create"),null);
+  for(const text of ["export class Api {","export default class Api extends Base {","export declare abstract class Api<T> {"])
+    assert.deepEqual(declaration([text,"  create() {","  }"],"Api"),[1,1]);
+  for(const text of ["  create(options) {","  async create(options: Config): Promise<void> {","  public create<T>(options: T) {","  create: (options) => {","  create = async (options) => {"])
+    assert.deepEqual(declaration(["class Api {",text,"    return 1;"],"Api.create"),[2,2]);
+  for(const text of ["    create(options);","    this.create(options) {","    return create(options) {","  recreate(options) {","  * create(options) {"])
+    assert.equal(declaration([text],"Api.create"),null);
+  assert.equal(declaration(["  create(a) {","  create(b) {"],"Api.create"),null);
+  assert.deepEqual(declaration(["export class Api {","  static Api = this;"],"Api"),[1,1]);
+  assert.deepEqual(declaration(["  create(a) {",method],"Api.create"),[2,2]);
   const manifests=version=>({"package.json":{name:"demo",version},
     "package-lock.json":{version,packages:{"":{version}}}});
   const before=manifests("1.0.0"),after=manifests("1.0.1");
@@ -547,4 +556,112 @@ test("a fully blocked window reaches new candidates without retrying failed vers
   assert.equal(seen.size,7);
   assert.equal(passed.length,1);
   assert.equal(rows.length,9);
+});
+
+test("provenance binds npm bytes to the certified repository and commit",async()=>{
+  const {provenanceRef}=await import("./automatic.mjs");
+  const {attestation}=await import("./provenance-fixture.mjs");
+  const p={repository:"Example/Demo"}, commit="a".repeat(40);
+  const make=(over={})=>attestation({repository:"https://github.com/example/demo",commit,name:"@example/demo",version:"1.0.1",...over});
+  const {meta,doc}=make();
+  assert.equal(provenanceRef(p,meta,doc),commit);
+  assert.throws(()=>provenanceRef({repository:"example/other"},meta,doc));
+  assert.throws(()=>provenanceRef(p,{...meta,version:"1.0.2"},doc));
+  assert.throws(()=>provenanceRef(p,{...meta,dist:{integrity:"sha512-"+"A".repeat(86)+"=="}},doc));
+  assert.throws(()=>provenanceRef(p,meta,{attestations:[]}));
+  assert.throws(()=>provenanceRef(p,meta,{attestations:[...doc.attestations,...doc.attestations]}));
+  const changed=structuredClone(doc);
+  const envelope=changed.attestations[0].bundle.dsseEnvelope;
+  envelope.payload=Buffer.from(Buffer.from(envelope.payload,"base64").toString()+" ").toString("base64");
+  assert.throws(()=>provenanceRef(p,meta,changed),/signature/);
+  const short=make({commit:"abc"});
+  assert.throws(()=>provenanceRef(p,short.meta,short.doc));
+});
+
+test("proof text may move only when its exact block is unique in both revisions",async()=>{
+  const {uniqueShift}=await import("./automatic.mjs");
+  const old=["a","  throw Error('x');","}","b"];
+  assert.equal(uniqueShift(old,["new",...old],2,3),1);
+  assert.equal(uniqueShift(["new",...old],old,3,4),-1);
+  assert.equal(uniqueShift(old,old,2,3),0);
+  assert.throws(()=>uniqueShift(old,["new",...old,...old],2,3));
+  assert.throws(()=>uniqueShift([...old,...old],["new",...old],2,3));
+  assert.throws(()=>uniqueShift(old,["new","a","throw Error('x');","}"],2,3));
+  assert.throws(()=>uniqueShift(["","x"],["y","","x"],1,1));
+  assert.throws(()=>uniqueShift(old,old,2,9));
+});
+
+test("recorded examples enable unsupported shapes and expire with any input change",async()=>{
+  const {recorded,exampleId}=await import("./examples.mjs");
+  const source="https://github.com/example/demo/blob/"+"a".repeat(40)+"/lib/api.ts#L10-L14";
+  const pack={name:"demo",dependency:"demo",version:"1.2.3",selectors:[{kind:"new",from:"demo",names:["Client"],
+    checks:[{argument:0,fields:["retries"],expect:"number",rule:{id:"DEMO-001",source}}]}]};
+  const cases=[true,false].map(blocks=>({blocks,rule:"DEMO-001",files:{"a.ts":["new Client("+blocks+")"]}}));
+  const entry={"DEMO-001":{bad:exampleId(cases[0]),error:"Error: retries",good:exampleId(cases[1])}};
+  const line="npm/demo/v1";
+  const p=recorded(line,pack,cases,entry);
+  assert.equal(p.strategy,"derived");
+  assert.deepEqual(p.rules,["DEMO-001"]);
+  assert.deepEqual(p.examples.map(e=>[e.id,e.error]),[["DEMO-001","Error: retries"]]);
+  assert(!recorded(line,pack,cases,undefined));
+  assert(!recorded(line,pack,cases,{}));
+  assert(!recorded(line,{...pack,requires:{peer:"1.0.0"}},cases,entry));
+  assert(!recorded(line,pack,cases,{"DEMO-001":{...entry["DEMO-001"],good:entry["DEMO-001"].bad}}));
+  assert(!recorded(line,pack,cases.map(c=>({...c,files:{"a.ts":["changed"]}})),entry));
+  assert(!recorded(line,{...pack,extra:{id:"DEMO-002",source}},cases,entry));
+});
+
+test("generated proof offsets bind every moved link and reject unknown fields",async()=>{
+  const {automatic}=await import("./profiles.mjs");
+  const {release}=await import("./batch.mjs");
+  const p=[...automatic().values()].find(x=>x.blocking.every(r=>!r.test));
+  const id=p.rules[0], version=p.major+".99.9", ref="b".repeat(40);
+  const proof=offsets=>({graph:"c".repeat(64),contracts:Object.fromEntries(p.rules.map(r=>[r,[0,20,21]])),offsets});
+  const lines=url=>url.split("#L")[1].split("-L").map(Number);
+  const before=release(p.key,version,ref,proof({[p.rules.at(-1)]:{source:1}})).rules[id];
+  const after=release(p.key,version,ref,proof({[id]:{source:3,contract:-5}})).rules[id];
+  assert.deepEqual(lines(after.contract),[15,16]);
+  if(p.rules.length>1) assert.equal(lines(after.source)[0]-lines(before.source)[0],3);
+  for(const bad of [{},{[id]:{}},{[id]:{source:0}},{[id]:{source:1.5}},{[id]:{test:1}},{[id]:{other:1}},{"NOPE-001":{source:1}},{[id]:{source:-1e6}}])
+    assert.throws(()=>release(p.key,version,ref,proof(bad)));
+});
+
+test("an error that depends on the placeholder argument proves nothing",async()=>{
+  const {merge}=await import("./run-examples.mjs");
+  const error=text=>({kind:"error",error:text,placeholder:true}), ok={kind:"ok",placeholder:true};
+  assert.deepEqual(merge(error("Error: rule"),error("Error: rule")),{kind:"error",error:"Error: rule"});
+  assert.equal(merge(error("Error: a"),error("Error: b")).kind,"placeholder");
+  assert.equal(merge(error("Error: a"),ok).kind,"ok");
+  assert.equal(merge(ok,error("Error: a")).kind,"ok");
+  assert.equal(merge(error("Error: a"),{kind:"environment",placeholder:true}).kind,"placeholder");
+});
+
+test("the example process reports rule errors, unused code and missing packages",async t=>{
+  const fs=await import("node:fs"), path=await import("node:path"), {tmpdir}=await import("node:os");
+  const {run}=await import("./run-examples.mjs");
+  const dir=fs.mkdtempSync(path.join(tmpdir(),"example-"));
+  t.after(()=>fs.rmSync(dir,{recursive:true}));
+  fs.mkdirSync(dir+"/examples");
+  fs.copyFileSync("scripts/example.mjs",dir+"/example.mjs");
+  const result=async text=>{
+    fs.writeFileSync(dir+"/examples/a.mjs",text);
+    return run("a.mjs",dir);
+  };
+  assert.deepEqual(await result("throw new TypeError('bad option')"),{kind:"error",error:"TypeError: bad option"});
+  assert.deepEqual(await result("export const go=async()=>{throw Error('later')}"),{kind:"error",error:"Error: later"});
+  assert.deepEqual(await result("export const go=()=>1"),{kind:"ok"});
+  assert.equal((await result("const hidden=()=>{throw Error('never')}; export const a=1")).kind,"unused");
+  assert.equal((await result("import 'package-that-is-absent'")).kind,"environment");
+  for(const code of ["ECONNREFUSED","EAI_AGAIN","EROFS","UND_ERR_SOCKET"])
+    assert.equal((await result("throw Object.assign(Error('net'),{code:'"+code+"'})")).kind,"environment");
+  assert.equal((await result("throw Object.assign(Error('argument'),{code:'ERR_INVALID_ARG_TYPE'})")).kind,"error");
+  assert.equal((await result("export const go=value=>{throw Error('got '+typeof value)}")).kind,"placeholder");
+  assert.deepEqual(await result("export const go=value=>{throw Error('always')}"),{kind:"error",error:"Error: always"});
+});
+
+test("every recorded example entry still matches its pack",async()=>{
+  const {automatic}=await import("./profiles.mjs");
+  const {store}=await import("./examples.mjs");
+  const lines=new Set([...automatic().values()].filter(p=>p.examples).map(p=>p.line));
+  assert.deepEqual(Object.keys(store()).sort(),[...lines].sort());
 });

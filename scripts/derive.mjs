@@ -4,9 +4,9 @@ import path from "node:path";
 import {walkRules,packEntries} from "./upstream.mjs";
 
 const sha = bytes=>createHash("sha256").update(bytes).digest("hex");
-const unsafe = new Set(["__proto__","prototype","constructor"]);
+export const unsafe = new Set(["__proto__","prototype","constructor"]);
 const kinds = new Set(["present","nonNullish","constructor","array"]);
-const pin = /^https:\/\/github\.com\/([\w-]+\/[\w.-]+)\/blob\/([a-f0-9]{40})\/([\w./-]+)#L(\d+)(?:-L(\d+))?$/;
+export const pin = /^https:\/\/github\.com\/([\w-]+\/[\w.-]+)\/blob\/([a-f0-9]{40})\/([\w./-]+)#L(\d+)(?:-L(\d+))?$/;
 
 // An absent export must be absent in both module systems. Any other
 // prohibition (for example, a function that exists but throws) fails closed.
@@ -25,9 +25,9 @@ function removed(s,id,dependency){
   return {id,names:s.names,kind:"removed",missing};
 }
 
-// Compile data only. Never evaluate fixture snippets or install project code on the host.
-export function derive(line,pack,cases) {
-  const {name,dependency,version}=pack;
+// Package identity, pinned evidence and paired examples every generated profile needs.
+export function eligible(line,pack,cases) {
+  const {dependency,version}=pack;
   const major=version.split(".")[0];
   if (line!=="npm/"+dependency+"/v"+major || !/^(?:@[\w.-]+\/)?[a-z0-9][\w.-]*$/.test(dependency) ||
       !/^\d+\.\d+\.\d+$/.test(version) || Object.keys(pack.requires??{}).length) return;
@@ -35,7 +35,6 @@ export function derive(line,pack,cases) {
   if(!blocking.length || !Array.isArray(cases)) return;
   const repository=pin.exec(blocking[0].source)?.[1];
   if(!repository) return;
-  const controls=[];
   for(const r of blocking){
     if(r.evidenceVersion || r.contract || [r.source,...(r.test?[r.test]:[])].some(url=>{
       const m=pin.exec(url);
@@ -45,6 +44,26 @@ export function derive(line,pack,cases) {
       if(!cases.some(c=>c.rule===r.id && c.blocks===blocks &&
         Object.values(c.files??{}).some(lines=>Array.isArray(lines)&&lines.length))) return;
     }
+  }
+  return {blocking,repository,major};
+}
+
+export function generated(line,pack,{blocking,repository,major},controls){
+  const {name,dependency,version}=pack;
+  // Candidate remapping always emits explicit inclusive ranges.
+  for(const r of blocking) for(const field of ["source","test"])
+    if(r[field]) r[field]=r[field].replace(/#L(\d+)$/,"#L$1-L$1");
+  return {strategy:"derived",key:"auto-"+sha(line).slice(0,24),line,name,dependency,version,major,
+    base:"https://github.com/"+repository,repository,blocking,pack,controls,rules:blocking.map(r=>r.id)};
+}
+
+// Compile data only. Never evaluate fixture snippets or install project code on the host.
+export function derive(line,pack,cases) {
+  const base=eligible(line,pack,cases);
+  if(!base) return;
+  const {dependency}=pack;
+  const controls=[];
+  for(const r of base.blocking){
     const prohibited=pack.selectors?.find(x=>x.prohibit===r);
     if(prohibited){
       const c=removed(prohibited,r.id,dependency);
@@ -62,14 +81,10 @@ export function derive(line,pack,cases) {
     const options=t.kind==="nonNullish" && Boolean(s.argumentContract.within);
     controls.push({id:r.id,names,kind:t.kind,options});
   }
-  // Candidate remapping always emits explicit inclusive ranges.
-  for(const r of blocking) for(const field of ["source","test"])
-    if(r[field]) r[field]=r[field].replace(/#L(\d+)$/,"#L$1-L$1");
-  return {strategy:"derived",key:"auto-"+sha(line).slice(0,24),line,name,dependency,version,major,
-    base:"https://github.com/"+repository,repository,blocking,pack,controls,rules:blocking.map(r=>r.id)};
+  return generated(line,pack,base,controls);
 }
 
-export function discoverProfiles(existing){
+export function discoverProfiles(existing,fallback=()=>undefined){
   const reserved=new Set(existing.map(p=>p.line));
   const result=[];
   for(const {dir,pack} of packEntries()){
@@ -77,7 +92,8 @@ export function discoverProfiles(existing){
     if(reserved.has(line)||!/^[a-z0-9_-]+$/.test(pack.name)) continue;
     const file="tests/"+pack.name+".json";
     if(!fs.existsSync(file)) continue;
-    const p=derive(line,pack,JSON.parse(fs.readFileSync(file)));
+    const cases=JSON.parse(fs.readFileSync(file));
+    const p=derive(line,pack,cases) ?? fallback(line,pack,cases);
     if(p) result.push(p);
   }
   return result;
@@ -91,20 +107,30 @@ export function filesFor(p,r){
     .map(u=>u.slice(prefix.length).split("/").slice(1).join("/").split("#")[0])
     .filter(f=>/^[\w./-]+\.[jt]sx?$/.test(f)&&!f.includes("..")&&!/test|spec/.test(f));
   const control=p.controls.find(c=>c.id===r.id);
-  if(["subpath","removed"].includes(control?.kind)){
+  const code=[...new Set([primary,...others])].slice(0,12);
+  if(control?.kind==="example" && !control.exported) return code;
+  if(["subpath","removed","example"].includes(control?.kind)){
     const paths=(p.pack.evidence??[]).filter(u=>u.startsWith(prefix))
       .map(u=>u.slice(prefix.length).split("/").slice(1).join("/").split("#")[0])
       .filter(f=>/^(?:[\w-]+\/)*package\.json$/.test(f));
     const src=primary.match(/^((?:[\w-]+\/)*)src\//);
     if(src) paths.push(src[1]+"package.json");
-    return [...new Set([...paths,"package.json"])];
+    const manifests=[...new Set([...paths,"package.json"])];
+    return control.kind==="example" ? [...code,...manifests] : manifests;
   }
-  return [...new Set([primary,...others])].slice(0,12);
+  return code;
 }
 
 export function declaration(lines,name){
   const id=name.split(".").at(-1);
-  const pattern=new RegExp(String.raw`(?:^|\s)(?:static\s+|function\s+|const\s+|var\s+|let\s+)(?:async\s+)?`+id+String.raw`\s*[(<:=]|\.prototype\.`+id+String.raw`\s*=\s*function\b`);
+  const keyword=new RegExp(String.raw`(?:^|\s)(?:static\s+|function\s+|const\s+|var\s+|let\s+)(?:async\s+)?`+id+String.raw`\s*[(<:=]|\.prototype\.`+id+String.raw`\s*=\s*function\b`);
+  // Look for a method only when no function or variable declares the name.
+  const type=new RegExp(String.raw`^\s*(?:export\s+)?(?:default\s+)?(?:declare\s+)?(?:abstract\s+)?class\s+`+id+String.raw`\b`);
+  const member=new RegExp(String.raw`^\s+(?:(?:public|override|async)\s+)*`+id+String.raw`\s*(?:<[^()]*>)?\([^;]*\{\s*$|^\s+(?:(?:public|override|readonly)\s+)*`+id+String.raw`\s*[:=]\s*(?:async\s*)?(?:function\b|\([^;]*=>)`);
+  return unique(lines,type) ?? unique(lines,keyword) ?? (lines.some(l=>keyword.test(l)&&!/^\s*[/\*]/.test(l)) ? null : unique(lines,member));
+}
+
+function unique(lines,pattern){
   const hits=[];
   for(let i=0;i<lines.length;i++){
     if(!pattern.test(lines[i]) || /^\s*[/\*]/.test(lines[i])) continue;
