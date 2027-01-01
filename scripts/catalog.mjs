@@ -1,4 +1,3 @@
-import { dailyGuard, dailyTag } from "./daily.mjs";
 import { execFileSync } from "node:child_process";
 import { createPrivateKey, createPublicKey } from "node:crypto";
 import os from "node:os";
@@ -153,13 +152,12 @@ export function validateTree(
   return { index, history };
 }
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const [mode, requested, commit, stateDir, ...engines] = process.argv.slice(2);
-  let release = requested;
-  if (!["check", "publish", "bootstrap", "daily"].includes(mode))
-    throw Error("Expected check, publish, daily or bootstrap");
+  const [mode, release, commit, stateDir, ...engines] = process.argv.slice(2);
+  if (!["check", "publish", "bootstrap"].includes(mode))
+    throw Error("Expected check, publish or bootstrap");
   if (mode !== "check") checkReaderPin();
   const previous =
-    mode !== "publish" && mode !== "daily"
+    mode !== "publish"
       ? {}
       : verifySnapshot(
           Object.fromEntries(
@@ -177,17 +175,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
           trusted,
         );
 
-  if (mode === "daily") {
-    release = dailyTag(previous.index.release, requested, process.env.RECHECKED_BATCH);
-    if (!release) {
-      console.log("Catalog already published today");
-      if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, "skip=true\n");
-      process.exit(0);
-    }
-  }
   const { index, history } = validateTree(engines, previous, release, commit);
-  if (mode === "daily") dailyGuard(previous.index,index,
-    process.env.RECHECKED_BATCH ? JSON.parse(process.env.RECHECKED_BATCH) : undefined);
   if (mode !== "check") {
     if (
       mode === "bootstrap" &&
@@ -200,8 +188,6 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
       createPrivateKey(process.env.PACKS_SIGNING_KEY),
     );
     verifySnapshot(snapshot, trusted);
-    if (mode === "daily" && process.env.GITHUB_ENV)
-      fs.appendFileSync(process.env.GITHUB_ENV, "TAG="+release+"\n");
     for (const [name, bytes] of Object.entries(snapshot))
       fs.writeFileSync(path.join(stateDir, name), bytes);
   }

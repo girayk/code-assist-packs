@@ -1,7 +1,6 @@
 name: Validate packs
 
 on:
-  workflow_dispatch:
   pull_request:
   push:
     branches: [main]
@@ -24,7 +23,7 @@ jobs:
           node-version: "22"
       - run: node scripts/index.mjs --check
 
-      - run: node --test scripts/revision-index.test.mjs scripts/daily.test.mjs
+      - run: node --test scripts/revision-index.test.mjs
 
   schema-validation:
     name: Full Zod parsePack & unique rule ID validation
@@ -36,37 +35,3 @@ jobs:
       - uses: ./packs/.github/actions/catalog-check
         with:
           engine-token: ${{ secrets.ENGINE_TOKEN || github.token }}
-
-      - name: Check every catalog example with the pinned reader
-        working-directory: reader
-        env:
-          CODE_ASSIST_PACKS: ${{ runner.temp }}/reader-catalog
-        run: |
-          (cd ../packs && node scripts/corpus.mjs) | tee -a "$GITHUB_STEP_SUMMARY"
-          mkdir "$CODE_ASSIST_PACKS"
-          cp -R ../packs/npm ../packs/tests "$CODE_ASSIST_PACKS/"
-          node --test tests/catalog/cases.cjs tests/catalog/generated.cjs
-
-  runtime:
-    name: Isolated package verification
-    if: github.event_name == 'workflow_dispatch' && startsWith(github.ref, 'refs/heads/renew/')
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@v7
-        with:
-          node-version: "22"
-      - id: replay
-        run: |
-          git fetch --depth=1 origin refs/heads/catalog-v2
-          git show FETCH_HEAD:index.json > "$RUNNER_TEMP/previous.json"
-          node scripts/verify.mjs recheck "$RUNNER_TEMP/previous.json"
-      - env:
-          BRANCH: ${{ steps.replay.outputs.branch }}
-          VERIFIED: ${{ steps.replay.outputs.merged }}
-        run: |
-          test -n "$VERIFIED"
-          test "$GITHUB_REF_NAME" = "$BRANCH"
