@@ -8,7 +8,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { execFileSync } from "node:child_process";
 import { isDeepStrictEqual } from "node:util";
-import { packEntries, registry, compare } from "./upstream.mjs";
+import { packEntries, registry, compare, sampleAnchors } from "./upstream.mjs";
 
 const stable = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/;
 const major = v => Number(v.split(".")[0]);
@@ -218,6 +218,15 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const lines = packEntries().filter(p => !only || p.name === only);
   if (command !== "survey" || !lines.length) throw Error("Expected survey [pack]");
   const day = Math.floor(Date.now() / 86400000);
+  if (process.env.SURVEY_PROOFS) {
+    const dir=process.env.SURVEY_PROOFS;
+    fs.mkdirSync(dir,{recursive:true});
+    const before=fs.readdirSync(dir).length;
+    const {count,unavailable}=await sampleAnchors(lines,day,dir);
+    console.error("Public source cache entries before sample:",before,"after:",fs.readdirSync(dir).length);
+    console.error("Available historical anchors:",count-unavailable.length,"of",count);
+    for(const url of unavailable) console.error("Unavailable historical anchor",url);
+  }
   const rows = await discover(lines, async name => (await registry(name,true)).versions,
     inspect, day);
   const verified = await triage(rows);

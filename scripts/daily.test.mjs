@@ -356,3 +356,20 @@ test("all package lines appear in the verification inventory exactly once",async
   assert.equal(new Set(rows.map(r=>r.line)).size,packEntries().length);
   assert.equal(rows.filter(r=>r.profile).length,profiles().length);
 });
+
+test("historical source sampling rotates, ignores mutable tags and isolates unavailable anchors", async()=>{
+  const {sampleAnchors}=await import("./upstream.mjs");
+  const rules=Array.from({length:9},(_,i)=>({id:"DEMO-00"+i,source:"https://github.com/example/demo/blob/"+(i===8?"main":"a".repeat(40))+"/file"+i+"#L1-L2"}));
+  const seen=new Set();
+  for(let day=0;day<2;day++){
+    const result=await sampleAnchors([{pack:{rules}}],day,"dir",async(repo,ref,file)=>{
+      assert(!seen.has(file));
+      seen.add(file);
+      if(file==="file0") throw Error("offline");
+      return ["a","b"];
+    });
+    assert.equal(result.count,4);
+    assert.equal(result.unavailable.length,day===0?1:0);
+  }
+  assert.equal(seen.size,8);
+});
