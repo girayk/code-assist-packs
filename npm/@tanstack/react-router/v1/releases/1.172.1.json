@@ -1,0 +1,42 @@
+{
+  "version": "1.172.1",
+  "requires": {},
+  "rules": {
+    "TQ-ROUTER-001": {
+      "source": "https://github.com/TanStack/router/blob/e3bf9585c83e5367ec7b1ea69315b7539d3e7307/docs/router/api/router/RouteOptionsType.md#L10-L22",
+      "test": "https://github.com/TanStack/router/blob/e3bf9585c83e5367ec7b1ea69315b7539d3e7307/packages/react-router/tests/route.test.tsx#L183-L205"
+    },
+    "TQ-ROUTER-002": {
+      "source": "https://github.com/TanStack/router/blob/e3bf9585c83e5367ec7b1ea69315b7539d3e7307/docs/router/api/router/RouteOptionsType.md#L10-L28",
+      "test": "https://github.com/TanStack/router/blob/e3bf9585c83e5367ec7b1ea69315b7539d3e7307/packages/react-router/tests/issue-5778-router-provider-context-preload.test.tsx#L45-L105"
+    },
+    "TQ-ROUTER-003": {
+      "source": "https://github.com/TanStack/router/blob/e3bf9585c83e5367ec7b1ea69315b7539d3e7307/packages/router-core/src/route.ts#L1763-L1765",
+      "test": "https://github.com/TanStack/router/blob/e3bf9585c83e5367ec7b1ea69315b7539d3e7307/packages/react-router/tests/issue-5778-router-provider-context-preload.test.tsx#L45-L105"
+    },
+    "TQ-ROUTER-005": {
+      "source": "https://github.com/TanStack/router/blob/e3bf9585c83e5367ec7b1ea69315b7539d3e7307/packages/react-router/src/RouterProvider.tsx#L27-L49",
+      "test": "https://github.com/TanStack/router/blob/e3bf9585c83e5367ec7b1ea69315b7539d3e7307/packages/react-router/tests/route.test.tsx#L196-L205"
+    },
+    "TQ-ROUTER-008": {
+      "source": "https://github.com/TanStack/router/blob/e3bf9585c83e5367ec7b1ea69315b7539d3e7307/docs/router/api/router/redirectFunction.md#L8-L18",
+      "test": "https://github.com/TanStack/router/blob/e3bf9585c83e5367ec7b1ea69315b7539d3e7307/packages/react-router/tests/redirect.test.tsx#L352-L411"
+    },
+    "TQ-ROUTER-010": {
+      "source": "https://github.com/TanStack/router/blob/e3bf9585c83e5367ec7b1ea69315b7539d3e7307/docs/router/api/router/createRouterFunction.md#L6-L16",
+      "test": "https://github.com/TanStack/router/blob/e3bf9585c83e5367ec7b1ea69315b7539d3e7307/packages/react-router/tests/route.test.tsx#L196-L205"
+    },
+    "TQ-ROUTER-011": {
+      "source": "https://github.com/TanStack/router/blob/e3bf9585c83e5367ec7b1ea69315b7539d3e7307/docs/router/api/router/createRouteFunction.md#L6-L16",
+      "test": "https://github.com/TanStack/router/blob/e3bf9585c83e5367ec7b1ea69315b7539d3e7307/packages/react-router/tests/route.test.tsx#L183-L205"
+    },
+    "TQ-ROUTER-018": {
+      "source": "https://github.com/TanStack/router/blob/e3bf9585c83e5367ec7b1ea69315b7539d3e7307/packages/router-core/src/router.ts#L1505-L1506",
+      "test": "https://github.com/TanStack/router/blob/e3bf9585c83e5367ec7b1ea69315b7539d3e7307/packages/router-core/tests/public-preload-lane-contract.test.ts#L80-L84"
+    },
+    "TQ-ROUTER-020": {
+      "source": "https://github.com/TanStack/router/blob/e3bf9585c83e5367ec7b1ea69315b7539d3e7307/packages/react-router/src/useParams.tsx#L96-L98",
+      "test": "https://github.com/TanStack/router/blob/e3bf9585c83e5367ec7b1ea69315b7539d3e7307/packages/react-router/tests/link.test.tsx#L972-L974"
+    }
+  }
+}

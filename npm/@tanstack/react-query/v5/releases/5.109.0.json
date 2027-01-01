@@ -1,0 +1,30 @@
+{
+  "version": "5.109.0",
+  "requires": {},
+  "rules": {
+    "TQ-QUERY-001": {
+      "source": "https://github.com/TanStack/query/blob/9d9909666f9da3b25e944b85fac9c3d2d9255546/docs/framework/react/guides/migrating-to-v5.md#L10-L22",
+      "test": "https://github.com/TanStack/query/blob/9d9909666f9da3b25e944b85fac9c3d2d9255546/packages/react-query/src/__tests__/useQuery.test.tsx#L6438-L6454"
+    },
+    "TQ-QUERY-002": {
+      "source": "https://github.com/TanStack/query/blob/9d9909666f9da3b25e944b85fac9c3d2d9255546/docs/framework/react/reference/functions/QueryClientProvider.md#L23-L36",
+      "test": "https://github.com/TanStack/query/blob/9d9909666f9da3b25e944b85fac9c3d2d9255546/packages/react-query/src/__tests__/QueryClientProvider.test.tsx#L21-L50"
+    },
+    "TQ-QUERY-007": {
+      "source": "https://github.com/TanStack/query/blob/9d9909666f9da3b25e944b85fac9c3d2d9255546/docs/framework/react/guides/parallel-queries.md#L31-L45",
+      "test": "https://github.com/TanStack/query/blob/9d9909666f9da3b25e944b85fac9c3d2d9255546/packages/react-query/src/__tests__/useQueries.test.tsx#L508-L526"
+    },
+    "TQ-QUERY-009": {
+      "source": "https://github.com/TanStack/query/blob/9d9909666f9da3b25e944b85fac9c3d2d9255546/docs/framework/react/guides/migrating-to-v5.md#L393-L395",
+      "test": "https://github.com/TanStack/query/blob/9d9909666f9da3b25e944b85fac9c3d2d9255546/packages/query-core/src/__tests__/utils.test.tsx#L607-L612"
+    },
+    "TQ-QUERY-011": {
+      "source": "https://github.com/TanStack/query/blob/9d9909666f9da3b25e944b85fac9c3d2d9255546/docs/framework/react/guides/parallel-queries.md#L31-L45",
+      "test": "https://github.com/TanStack/query/blob/9d9909666f9da3b25e944b85fac9c3d2d9255546/packages/react-query/src/__tests__/useQueries.test.tsx#L508-L526"
+    },
+    "TQ-QUERY-012": {
+      "source": "https://github.com/TanStack/query/blob/9d9909666f9da3b25e944b85fac9c3d2d9255546/packages/query-core/src/queryObserver.ts#L203-L213",
+      "test": "https://github.com/TanStack/query/blob/9d9909666f9da3b25e944b85fac9c3d2d9255546/packages/query-core/src/__tests__/queryObserver.test.tsx#L1107-L1119"
+    }
+  }
+}
