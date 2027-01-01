@@ -1,0 +1,30 @@
+name: Package controls
+on:
+  pull_request:
+    paths: ['verification/**']
+  push:
+    branches: [main]
+    paths: ['verification/**']
+permissions:
+  contents: read
+jobs:
+  fixtures:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+      - name: Run only changed controls in isolation
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          git diff --name-only --no-renames --diff-filter=AM "$BASE" HEAD -- verification/ > "$RUNNER_TEMP/paths"
+          cut -d/ -f2 "$RUNNER_TEMP/paths" | sort -u > "$RUNNER_TEMP/keys"
+          while IFS= read -r key; do
+            node scripts/verify.mjs fixture "$key"
+          done < "$RUNNER_TEMP/keys"

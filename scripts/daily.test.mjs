@@ -373,3 +373,19 @@ test("historical source sampling rotates, ignores mutable tags and isolates unav
   }
   assert.equal(seen.size,8);
 });
+
+test("runtime-only controls never authorize staging or release",async()=>{
+  const {fixtures,profiles,target}=await import("./profiles.mjs");
+  const {release}=await import("./batch.mjs");
+  const enabled=new Set(profiles().map(p=>p.key));
+  for(const p of fixtures()){
+    if(p.strategy==="fixture-only"){
+      assert(!enabled.has(p.key));
+      assert.throws(()=>target(p.key,p.version),/no publication profile/);
+      assert.throws(()=>release(p.key,p.version,"a".repeat(40)),/no publication profile/);
+    } else if(p.packageDirectory){
+      assert.equal(p.tagPrefix,p.dependency+"@");
+      assert(!p.packageDirectory.includes(".."));
+    }
+  }
+});
