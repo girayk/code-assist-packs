@@ -47,6 +47,19 @@ test("scheduled publication requires successful validation at main and isolates 
   assert.match(publish,/git add .*daily/);
 });
 
+test("manual daily recovery shares all daily gates and cannot queue a second unpublished revision", async () => {
+  const wf = (await import("node:fs")).readFileSync(".github/workflows/release.yml","utf8");
+  const [trigger, rest] = wf.split("\n  survey:\n");
+  const [survey, jobs] = rest.split("\n  propose:\n");
+  const [propose, catalog] = jobs.split("\n  catalog:\n");
+  assert.equal((trigger.match(/- cron:/g) ?? []).length,2);
+  assert.match(survey,/github.event_name == 'schedule' \|\| \(github.event_name == 'workflow_dispatch' && inputs.daily\)/);
+  assert.match(catalog,/github.event_name == 'workflow_dispatch' && !inputs.daily[\s\S]*needs.survey.result == 'success'/);
+  assert.doesNotMatch(catalog,/github.event_name == 'schedule'/);
+  assert.match(catalog,/skipped: \$\{\{ steps.sign.outputs.skip \}\}/);
+  assert.match(propose,/needs.survey.outputs.merged == '' \|\| needs.catalog.outputs.skipped != 'true'/);
+});
+
 test("daily log lists only newly published exact pins and revisions since the prior log", async () => {
   const { publishedChanges } = await import("./daily.mjs");
   const before = {id:"npm/demo/v3",version:"3.0.0",releases:["3.1.0"],packVersion:"1.0.0"};

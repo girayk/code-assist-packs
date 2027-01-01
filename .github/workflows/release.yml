@@ -5,11 +5,16 @@ name: Release pack index
 on:
   schedule:
     - cron: '23 4 * * *'
+    - cron: '47 11 * * *' # Recovery window for a missed GitHub schedule
   workflow_dispatch:
     inputs:
+      daily:
+        description: "Run the same full daily renewal as the scheduler"
+        type: boolean
+        default: false
       catalog:
-        description: "Immutable snapshot tag (catalog-YYYY.MM.DD.N)"
-        required: true
+        description: "Reviewed snapshot tag (required only when daily is off)"
+        required: false
         type: string
       bootstrap:
         description: "First verified snapshot only (channel must be absent)"
@@ -98,7 +103,7 @@ jobs:
             --notes "Pack release $TAG. Verify index.json against index.json.sha256 or Ed25519 index.json.sig."
 
   survey:
-    if: github.event_name == 'schedule' && github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.daily))
     permissions:
       contents: read
       actions: read
@@ -121,7 +126,12 @@ jobs:
       - id: date
         env:
           GH_TOKEN: ${{ github.token }}
+          MANUAL_TAG: ${{ inputs.catalog }}
+          BOOTSTRAP: ${{ inputs.bootstrap }}
         run: |
+          set -euo pipefail
+          test -z "$MANUAL_TAG"
+          test "$BOOTSTRAP" != true
           created=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --jq .created_at)
           echo "tag=catalog-$(date -u -d "$created" +%Y.%m.%d).0" >> "$GITHUB_OUTPUT"
       - id: scan
@@ -144,7 +154,8 @@ jobs:
   propose:
     needs: [survey, catalog]
     timeout-minutes: 15
-    if: needs.survey.outputs.version != ''
+    # A repeat on the same catalog day must not stage a second unpublished revision.
+    if: needs.survey.outputs.version != '' && (needs.survey.outputs.merged == '' || needs.catalog.outputs.skipped != 'true')
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -195,16 +206,22 @@ jobs:
     needs: survey
     if: >-
       !cancelled() && github.ref == 'refs/heads/main' &&
-      (github.event_name == 'workflow_dispatch' ||
-       (github.event_name == 'schedule' && needs.survey.result == 'success'))
+      ((github.event_name == 'workflow_dispatch' && !inputs.daily) ||
+       needs.survey.result == 'success')
     permissions:
       contents: write
       actions: read
       pull-requests: read
+    outputs:
+      skipped: ${{ steps.sign.outputs.skip }}
     env:
       TAG: ${{ needs.survey.outputs.tag || inputs.catalog }}
     runs-on: ubuntu-latest
     steps:
+      - name: Require a valid reviewed catalog tag
+        if: needs.survey.result != 'success'
+        run: |
+          [[ "$TAG" =~ ^catalog-[0-9]{4}\.[0-9]{2}\.[0-9]{2}\.[0-9]+$ ]]
       - uses: actions/checkout@v7
         with:
           path: packs
@@ -212,14 +229,14 @@ jobs:
         with:
           engine-token: ${{ secrets.ENGINE_TOKEN || github.token }}
       - name: Require the latest main validation for this exact commit
-        if: github.event_name == 'schedule'
+        if: needs.survey.result == 'success'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           result=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/validate.yml/runs?branch=main&head_sha=$GITHUB_SHA&per_page=1" --jq '.workflow_runs[0] | select(.event=="push" or .event=="workflow_dispatch") | .conclusion')
           test "$result" = success
       - name: Match merged release to its checked PR head
-        if: github.event_name == 'schedule' && needs.survey.outputs.merged != ''
+        if: needs.survey.result == 'success' && needs.survey.outputs.merged != ''
         working-directory: packs
         env:
           GH_TOKEN: ${{ github.token }}
@@ -233,7 +250,7 @@ jobs:
           test "$(gh api "repos/$GITHUB_REPOSITORY/contents/$file?ref=$head" --jq .sha)" = "$(git hash-object "$file")"
           test "$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/validate.yml/runs?head_sha=$head&per_page=1" --jq '.workflow_runs[0].conclusion')" = success
       - uses: actions/download-artifact@v4
-        if: github.event_name == 'schedule'
+        if: needs.survey.result == 'success'
         with:
           name: survey-${{ github.run_id }}
           path: survey
@@ -259,10 +276,10 @@ jobs:
           PACKS_SIGNING_KEY: ${{ secrets.PACKS_SIGNING_KEY }}
           RECHECKED_VERSION: ${{ needs.survey.outputs.merged }}
           RECHECKED_DIGEST: ${{ needs.survey.outputs.digest }}
-          MODE: ${{ github.event_name == 'schedule' && 'daily' || inputs.bootstrap && 'bootstrap' || 'publish' }}
+          MODE: ${{ needs.survey.result == 'success' && 'daily' || inputs.bootstrap && 'bootstrap' || 'publish' }}
         run: node scripts/catalog.mjs "$MODE" "$TAG" "$GITHUB_SHA" ../channel ../engine ../prior-reader ../reader
       - name: Record daily report even after a manual publication
-        if: github.event_name == 'schedule'
+        if: needs.survey.result == 'success'
         working-directory: channel
         env:
           SKIP: ${{ steps.sign.outputs.skip }}
