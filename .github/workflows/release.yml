@@ -260,7 +260,7 @@ jobs:
           RECHECKED_VERSION: ${{ needs.survey.outputs.merged }}
           RECHECKED_DIGEST: ${{ needs.survey.outputs.digest }}
           MODE: ${{ github.event_name == 'schedule' && 'daily' || inputs.bootstrap && 'bootstrap' || 'publish' }}
-        run: node scripts/catalog.mjs "$MODE" "$TAG" "$GITHUB_SHA" ../channel ../engine ../reader
+        run: node scripts/catalog.mjs "$MODE" "$TAG" "$GITHUB_SHA" ../channel ../engine ../prior-reader ../reader
       - name: Record daily report even after a manual publication
         if: github.event_name == 'schedule'
         working-directory: channel

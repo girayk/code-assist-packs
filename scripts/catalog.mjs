@@ -23,7 +23,7 @@ const metadata = json("scripts/compatibility.json");
 // Publication stays disabled until a reviewed, released reader is pinned.
 export function checkReaderPin(reader = metadata.reader) {
   if (
-    reader?.version !== "1.0.0-pre.3" ||
+    reader?.version !== "1.0.0-pre.4" ||
     !/^[0-9a-f]{40}$/.test(reader.commit)
   )
     throw Error("Pin the released reader commit before catalog publication");
