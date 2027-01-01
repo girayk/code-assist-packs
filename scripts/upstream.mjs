@@ -114,15 +114,7 @@ function walkRules(node, out = []) {
     typeof node.source === "string" &&
     /^https:\/\//.test(node.source)
   ) {
-    out.push({
-      id: node.id,
-      advisory: Boolean(node.advisory),
-      source: node.source,
-      test: node.test,
-      contract: node.contract,
-      evidenceVersion: node.evidenceVersion,
-      since: node.since,
-    });
+    out.push(node);
   }
   for (const k of Object.keys(node)) {
     if (k === "bestPractices") continue;
@@ -286,8 +278,10 @@ async function remapLink(url, newRef) {
   if (!oldLines) return { status: "old-missing" };
   if (!newLines) return { status: "file-missing-at-new" };
   if (from === null) return { url: base, status: "no-anchor" };
+  if (from < 1 || to < from || to > oldLines.length) return { status: "invalid-range" };
   const oldBlock = oldLines.slice(from - 1, to).map((l) => l.trim());
-  if (newLines.slice(from - 1, to).map((l) => l.trim()).join("\n") === oldBlock.join("\n")) {
+  if (!oldBlock.some(Boolean)) return { status: "empty-range" };
+  if (to <= newLines.length && newLines.slice(from - 1, to).map((l) => l.trim()).join("\n") === oldBlock.join("\n")) {
     return { url: `${base}#L${from}-L${to}`, status: "same" };
   }
   const matches = [];

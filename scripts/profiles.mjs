@@ -3,12 +3,32 @@ import fs from "node:fs";
 import {createHash} from "node:crypto";
 import {walkRules} from "./upstream.mjs";
 
+// A reviewed anchor may move within its original file. It cannot add
+// rules, change repositories, switch source/test roles or edit pack.json.
+export function applyAnchors(blocking,anchors) {
+  assert(Array.isArray(anchors) && anchors.length);
+  const seen=new Set();
+  for (const anchor of anchors) {
+    const {id,field,ref,start,end}=anchor;
+    assert.deepEqual(anchor,{id,field,ref,start,end});
+    assert.match(ref,/^[a-f0-9]{40}$/);
+    assert(Number.isSafeInteger(start) && Number.isSafeInteger(end) && start>0 && start<=end);
+    assert(["source","test"].includes(field));
+    const rule=blocking.find(r=>r.id===id);
+    assert(rule && !seen.has(id+":"+field));
+    seen.add(id+":"+field);
+    rule[field]=rule[field].replace(/\/blob\/[a-f0-9]{40}\//,"/blob/"+ref+"/")
+      .replace(/#L\d+(?:-L\d+)?$/,"#L"+start+"-L"+end);
+  }
+}
+
 export function profile(key) {
   assert.match(key,/^[a-z0-9][a-z0-9-]{0,62}$/);
   const dir = "verification/"+key;
   const config = JSON.parse(fs.readFileSync(dir+"/manifest.json"));
   const local = config.strategy === "fixture-only";
   const fields = ["line","packSha256","rules","strategy"];
+  if (!local && Object.hasOwn(config,"anchors")) fields.push("anchors");
   if (!local) fields.push("repository","tagPrefix");
   if (!local && Object.hasOwn(config,"packageDirectory")) {
     fields.push("packageDirectory");
@@ -42,7 +62,8 @@ export function profile(key) {
       assert.match(link,/\/blob\/[a-f0-9]{40}\/.+#L\d+(?:-L\d+)?$/);
     }
   }
-  return {...config,dir,key,dependency,major,base,blocking,name:pack.name,version:pack.version};
+  if (Object.hasOwn(config,"anchors")) applyAnchors(blocking,config.anchors);
+  return {...config,dir,key,dependency,major,base,blocking,pack,name:pack.name,version:pack.version};
 }
 
 export function fixtures() {
