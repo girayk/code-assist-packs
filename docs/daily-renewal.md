@@ -21,7 +21,7 @@ Run `node scripts/coverage.mjs` for the current inventory or append `--json` for
 
 Four discovery workers share one fresh npm lookup per dependency. The runtime queue rotates the starting line by UTC day. It considers up to six candidates, reserving a slot for an older gap when available. A failed candidate stays in the report. A batch takes up to three successes, one per line. Its branch is derived from the canonical list of profile keys, versions, source commits and npm integrity values. Require exactly the expected added files. A missing proof or failed replay blocks the entire proposed batch.
 
-Only the survey restores public source files keyed by repository, immutable commit and full path. Mutable refs and missing files are never cached. Never reuse an npm lookup, a test verdict or an installation as evidence. Validation and post-merge replay use private temporary directories. Publication reconstructs and checks every file digest and the full unchanged prefix of signed history.
+Each survey samples up to four rotating historical source anchors even on quiet days. This measures availability without granting release evidence. Only the survey restores public source files keyed by repository, immutable commit and full path. Mutable refs and missing files are never cached. Never reuse an npm lookup, a test verdict or an installation as evidence. Validation and post-merge replay use private temporary directories. Publication reconstructs and checks every file digest and the full unchanged prefix of signed history.
 
 ## Publication
 

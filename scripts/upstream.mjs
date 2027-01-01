@@ -138,16 +138,16 @@ export function proofKey(repo,ref,file) {
   return createHash("sha256").update(JSON.stringify([repo,ref,file])).digest("hex");
 }
 
-async function rawLines(repo, ref, file) {
+async function rawLines(repo, ref, file, directory=cacheDir) {
   const key = proofKey(repo,ref,file);
-  const hit = cacheDir && key && path.join(cacheDir,key);
+  const hit = directory && key && path.join(directory,key);
   if (hit && fs.existsSync(hit)) {
     const text = fs.readFileSync(hit, "utf8");
     return text.startsWith("\u0000missing\u0000") ? null : text.split("\n");
   }
   const url = `https://raw.githubusercontent.com/${repo}/${ref}/${file.split("/").map(encodeURIComponent).join("/")}`;
   for (let attempt = 0; attempt < 4; attempt++) {
-    const res = await fetch(url);
+    const res = await fetch(url,{signal:AbortSignal.timeout(15000)});
     if (res.status === 404) return null;
     if (res.ok) {
       const text = await res.text();
@@ -164,6 +164,33 @@ async function rawLines(repo, ref, file) {
     throw new Error(`${url}: HTTP ${res.status}`);
   }
   throw new Error(`${url}: rate limited after retries`);
+}
+
+// Read a small rotating sample of existing proof anchors, even on quiet days.
+// This reports availability only and never certifies an unpublished version.
+export async function sampleAnchors(lines, day, directory, read=rawLines) {
+  const links = new Set();
+  for (const {pack} of lines) {
+    for (const rule of walkRules(pack)) {
+      if (rule.advisory) continue;
+      for (const url of [rule.source,rule.test]) {
+        const m = url?.match(PERMALINK);
+        if (m?.[4] && proofKey(m[1],m[2],m[3])) links.add(url);
+      }
+    }
+  }
+  const all=[...links].sort();
+  const size=Math.min(4,all.length);
+  const sample=Array.from({length:size},(_,i)=>all[(day*size+i)%all.length]);
+  const results=await Promise.all(sample.map(async url=>{
+    const [,repo,ref,file,a,b]=url.match(PERMALINK);
+    try {
+      const rows=await read(repo,ref,file,directory);
+      if(rows && +a>0 && +(b??a)>=+a && +(b??a)<=rows.length) return null;
+    } catch { /* Report missing or unavailable sources without granting evidence. */ }
+    return url;
+  }));
+  return {count:size,unavailable:results.filter(Boolean)};
 }
 
 // ------------------------------------------------------------------ survey
