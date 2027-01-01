@@ -11,9 +11,15 @@ Only complete proof for an immutable upstream commit, explicit companion version
 Add a directory under `verification/<key>` with a stable lowercase key. Use the existing profiles as examples. No workflow changes are needed for the npm-offline strategy.
 
 - In `manifest.json` set the npm line, SHA-256 of the reviewed pack.json, GitHub repository, tag prefix (v or empty) and sorted blocking rule IDs. The profile is authoring metadata, separate from the signed pack schema.
-- Use one exact dependency in package.json and generate package-lock.json with npm install --package-lock-only --ignore-scripts. Review transitive sources and integrity. A changed dependency graph requires another review.
+- Pin the package and any test harness dependencies to exact versions in package.json and generate package-lock.json with npm install --package-lock-only --ignore-scripts. Review transitive sources and integrity. A changed dependency graph requires another review.
 - Add verify.cjs with passing and failing controls for every blocking rule. Print the comma-separated IDs followed by ` verified` only after all assertions. Run `node scripts/verify.mjs fixture <key>` to exercise the locked package in isolation. This never grants publication evidence.
 - Run `node scripts/verify.mjs verify <key> <version>` on a candidate. The runner checks the reviewed pack fingerprint, exact package, integrity, upstream commit, source and test anchors, and isolated controls. A conflicting npm gitHead, shifted anchor, missing test or companion requirement blocks automatic publication. Unsupported strategies need separate review.
+
+For monorepos with package-scoped tags, use the full npm name followed by `@` as the tag prefix and set `packageDirectory` to the relative package directory. The registry directory must match and the manifest at the resolved commit must have the exact name and version. A changed dependency graph still needs lock review.
+
+Use `strategy: "fixture-only"` with only `line`, `packSha256` and `rules` for runtime controls without a supported proof mapping. Pin the original pack version. These fixtures are excluded from candidate selection and rejected by the publication target resolver. Express spans repositories, Valibot includes unnumbered anchors, and the NestJS MikroORM integration lacks a matching release tag.
+
+The Package controls workflow tests changed fixture directories on pull requests and main. It installs without lifecycle scripts, then runs each control in a read-only container with networking disabled.
 
 ## Discovery, batching and cache
 

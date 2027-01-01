@@ -60,7 +60,10 @@ function runFixture(tmp,p,version,lock) {
   const {dependency} = p;
   const app = tmp+"/runtime";
   fs.mkdirSync(app);
-  fs.writeFileSync(app+"/package.json",JSON.stringify({private:true,dependencies:{[dependency]:version}}));
+  const dependencies=lock.packages[""].dependencies;
+  assert.equal(dependencies[dependency],version);
+  for (const spec of Object.values(dependencies)) assert.match(spec,/^\d+\.\d+\.\d+$/);
+  fs.writeFileSync(app+"/package.json",JSON.stringify({private:true,dependencies}));
   fs.writeFileSync(app+"/package-lock.json",JSON.stringify(lock));
   run("npm",["ci","--ignore-scripts","--no-audit","--no-fund","--cache",tmp+"/npm-cache"],{cwd:app});
   const installed = read(app+"/node_modules/"+dependency+"/package.json");
@@ -75,7 +78,9 @@ function smoke(key) {
   const p=profile(key);
   const lock=read(p.dir+"/package-lock.json");
   const version=lock.packages[""].dependencies[p.dependency];
-  target(key,version);
+  assert.deepEqual(read(p.dir+"/package.json").dependencies,lock.packages[""].dependencies);
+  if (p.strategy==="fixture-only") assert.equal(version,p.version);
+  else target(key,version);
   const tmp=fs.mkdtempSync(path.join(os.tmpdir(),"fixture-"));
   try { runFixture(tmp,p,version,lock); }
   finally { fs.rmSync(tmp,{recursive:true,force:true}); }
@@ -99,9 +104,11 @@ export async function verify(key,version) {
     if (meta.gitHead) {
       stage = "npm gitHead and upstream tag match";
       assert.equal(meta.gitHead,ref);
-      stage = "upstream package identity";
     }
-    const upstream = await json("https://raw.githubusercontent.com/"+repository+"/"+ref+"/package.json");
+    stage = "upstream package identity";
+    if (p.packageDirectory) assert.equal(meta.repository?.directory,p.packageDirectory);
+    const manifest = (p.packageDirectory ? p.packageDirectory+"/" : "")+"package.json";
+    const upstream = await json("https://raw.githubusercontent.com/"+repository+"/"+ref+"/"+manifest);
     assert.equal(upstream.version,version);
     assert.equal(upstream.name,dependency);
     stage = "blocking proof remap";
