@@ -71,16 +71,5 @@
         "export const styles = () => { plugin(({ addUtilities }) => { addUtilities({ '.x': { color: 'red' } }); }); return compile(''); };"
       ]
     }
-  },
-  {
-    "rule": "TAILWIND-003",
-    "blocks": false,
-    "name": "compile from the main entry",
-    "files": {
-      "src/a.ts": [
-        "import { compile } from 'tailwindcss';",
-        "export const styles = () => compile('@theme { --color-brand: red; }');"
-      ]
-    }
   }
 ]

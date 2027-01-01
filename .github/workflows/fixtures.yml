@@ -1,10 +1,10 @@
 name: Package controls
 on:
   pull_request:
-    paths: ['verification/**', 'scripts/derive.mjs', 'scripts/controls.cjs', 'scripts/example*', 'scripts/run-examples.mjs', 'scripts/transpiler/**', 'scripts/automatic.mjs', 'scripts/verify.mjs', 'npm/**/pack.json', 'tests/*.json']
+    paths: ['verification/**', 'scripts/derive.mjs', 'scripts/controls.cjs', 'scripts/automatic.mjs', 'scripts/verify.mjs', 'npm/**/pack.json', 'tests/*.json']
   push:
     branches: [main]
-    paths: ['verification/**', 'scripts/derive.mjs', 'scripts/controls.cjs', 'scripts/example*', 'scripts/run-examples.mjs', 'scripts/transpiler/**', 'scripts/automatic.mjs', 'scripts/verify.mjs', 'npm/**/pack.json', 'tests/*.json']
+    paths: ['verification/**', 'scripts/derive.mjs', 'scripts/controls.cjs', 'scripts/automatic.mjs', 'scripts/verify.mjs', 'npm/**/pack.json', 'tests/*.json']
 permissions:
   contents: read
 jobs:

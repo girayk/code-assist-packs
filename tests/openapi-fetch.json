@@ -20,22 +20,6 @@
     }
   },
   {
-    "rule": "OPENAPI-FETCH-010",
-    "blocks": false,
-    "name": "middleware on createClient runs",
-    "files": {
-      "src/a.ts": [
-        "import createClient from 'openapi-fetch';",
-        "const c = createClient<any>({",
-        "  baseUrl: 'http://localhost',",
-        "  fetch: async () => new Response('{}', { headers: { 'content-type': 'application/json' } }),",
-        "});",
-        "c.use({ onRequest() {} });",
-        "export const load = () => c.GET('/items');"
-      ]
-    }
-  },
-  {
     "rule": "OPENAPI-FETCH-011",
     "blocks": true,
     "files": {

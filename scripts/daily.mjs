@@ -68,9 +68,8 @@ async function inspect({name, dependency}, version) {
     { cache:"no-store", signal:AbortSignal.timeout(10000) });
   if (!res.ok) throw Error();
   const meta = await res.json();
-  if (meta.name !== dependency || meta.version !== version || !(meta.gitHead || meta.dist?.attestations?.provenance))
+  if (meta.name !== dependency || meta.version !== version || !/^[a-f0-9]{40}$/.test(meta.gitHead))
     return "missing immutable upstream ref";
-  if (!/^[a-f0-9]{40}$/.test(meta.gitHead)) return "signed source available, proof and runtime tests required";
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(),"daily-"));
   try {
     const summary = path.join(tmp,"summary.json");

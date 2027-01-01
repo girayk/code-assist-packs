@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import {execFileSync} from "node:child_process";
-import {createHash,X509Certificate,verify as verifySignature} from "node:crypto";
+import {createHash} from "node:crypto";
 import fs from "node:fs";
 import {filesFor,declaration} from "./derive.mjs";
 import {rawLines} from "./upstream.mjs";
@@ -13,11 +13,8 @@ export async function contracts(p,dir){
     for(const [index,file] of filesFor(p,r).entries()){
       const lines=await rawLines(p.repository,ref,file,dir);
       if(!lines) continue;
-      const {names,kind}=p.controls[i];
-      const ranges=file.endsWith("package.json") ? [exportMap(lines,p.dependency)] :
-        names.slice(0,kind==="example" ? 12 : 1).map(name=>declaration(lines,name));
-      const range=ranges.find(x=>x && !r.source.endsWith(file+"#L"+x[0]+"-L"+x[1]));
-      if(!range) continue;
+      const range=file.endsWith("package.json") ? exportMap(lines,p.dependency) : declaration(lines,p.controls[i].names[0]);
+      if(!range || r.source.endsWith(file+"#L"+range[0]+"-L"+range[1])) continue;
       result[r.id]=[index,...range];
       r.contract=p.base+"/blob/"+ref+"/"+file+"#L"+range[0]+"-L"+range[1];
       break;
@@ -95,7 +92,8 @@ export function exportMap(lines,dependency){
   return [start+1,end+1];
 }
 
-// A changelog can grow at the top without changing any prior byte.
+// A changelog can grow at the top without changing any prior byte. Never
+// search for a nearest matching snippet or relocate implementation code.
 export function prefixLength(before,after){
   assert(before?.length && after?.length);
   const delta=after.length-before.length;
@@ -104,74 +102,20 @@ export function prefixLength(before,after){
   return delta;
 }
 
-// Implementation or test text may move only as one exact block that occurs once
-// in the reviewed file and once in the release. Ambiguous text stays in review.
-export function uniqueShift(before,after,start,end){
-  assert(before?.length && after?.length && start>0 && end>=start && end<=before.length);
-  const block=before.slice(start-1,end);
-  assert(block.some(line=>line.trim()));
-  const find=lines=>lines.flatMap((_,i)=>block.every((line,j)=>lines[i+j]===line)?[i+1]:[]);
-  const was=find(before), now=find(after);
-  assert.deepEqual(was,[start]);
-  assert.equal(now.length,1);
-  return now[0]-start;
-}
-
-// Point each link at its text in the release. Links without a proven position
-// keep their old lines, so the candidate check reports them and fails.
-export async function proofOffsets(p,ref,dir){
+export async function changelogOffsets(p,ref,dir){
   const offsets={};
-  for(const r of p.blocking) for(const field of ["source","test","contract"]){
-    const match=r[field]?.match(/\/blob\/([a-f0-9]{40})\/([\w./-]+)#L(\d+)-L(\d+)$/);
+  for(const r of p.blocking){
+    const match=r.source.match(/\/blob\/([a-f0-9]{40})\/((?:[\w.-]+\/)*changelog\.md)#L(\d+)-L(\d+)$/i);
     if(!match) continue;
-    const [,old,file]=match, start=+match[3], end=+match[4];
+    const [,old,file,start,end]=match;
     const before=await rawLines(p.repository,old,file,dir);
     const after=await rawLines(p.repository,ref,file,dir);
-    if(!before || !after) continue;
-    const text=lines=>lines.slice(start-1,end).map(l=>l.trim()).join("\n");
-    if(end<=after.length && text(before)===text(after)) continue;
-    let delta;
-    try{
-      delta=field==="source" && /(?:^|\/)changelog\.md$/i.test(file) ? prefixLength(before,after) : uniqueShift(before,after,start,end);
-      assert(start>0 && end<=before.length);
-    }catch{ continue; }
-    if(!delta) continue;
-    (offsets[r.id]??={})[field]=delta;
-    r[field]=p.base+"/blob/"+ref+"/"+file+"#L"+(start+delta)+"-L"+(end+delta);
+    const delta=prefixLength(before,after);
+    assert(+start>0 && +end>=+start && +end<=before.length);
+    if(delta){
+      offsets[r.id]=delta;
+      r.source=p.base+"/blob/"+ref+"/"+file+"#L"+(+start+delta)+"-L"+(+end+delta);
+    }
   }
   return offsets;
-}
-
-// Fulcio records the source repository and commit in the signing certificate.
-function claim(certificate,n){
-  const id=Buffer.from([6,10,0x2b,6,1,4,1,0x83,0xbf,0x30,1,n]);
-  const at=certificate.indexOf(id);
-  assert(at>0 && certificate.indexOf(id,at+1)<0,"Ambiguous certificate claim");
-  const [octet,size,utf8,length]=certificate.subarray(at+id.length);
-  assert(octet===4 && utf8===0x0c && size===length+2 && length<126);
-  return certificate.subarray(at+id.length+4,at+id.length+4+length).toString();
-}
-
-// Read the source commit from npm provenance. This checks the package bytes, the
-// envelope signature and the certificate claims. The caller must also run
-// npm audit signatures, which verifies the certificate chain and public log.
-export function provenanceRef(p,meta,doc){
-  const type="https://slsa.dev/provenance/v1";
-  const found=doc.attestations.filter(a=>a.predicateType===type);
-  assert.equal(found.length,1);
-  const {dsseEnvelope:envelope,verificationMaterial:material}=found[0].bundle;
-  const raw=(material.certificate ?? material.x509CertificateChain?.certificates[0]).rawBytes;
-  const certificate=new X509Certificate(Buffer.from(raw,"base64"));
-  const payload=Buffer.from(envelope.payload,"base64");
-  const signed=Buffer.concat([Buffer.from("DSSEv1 "+envelope.payloadType.length+" "+envelope.payloadType+" "+payload.length+" "),payload]);
-  assert.equal(envelope.signatures.length,1);
-  assert(verifySignature("sha256",signed,certificate.publicKey,Buffer.from(envelope.signatures[0].sig,"base64")),"Invalid provenance signature");
-  const statement=JSON.parse(payload);
-  assert.equal(statement.predicateType,type);
-  assert.deepEqual(statement.subject,[{name:"pkg:npm/"+meta.name.replace("@","%40")+"@"+meta.version,
-    digest:{sha512:Buffer.from(meta.dist.integrity.replace(/^sha512-/,""),"base64").toString("hex")}}]);
-  assert.equal(claim(certificate.raw,12).toLowerCase(),"https://github.com/"+p.repository.toLowerCase());
-  const ref=claim(certificate.raw,13);
-  assert.match(ref,/^[a-f0-9]{40}$/);
-  return ref;
 }

@@ -3,7 +3,6 @@ import fs from "node:fs";
 import {createHash} from "node:crypto";
 import {discoverProfiles} from "./derive.mjs";
 import {walkRules} from "./upstream.mjs";
-import {recorded,store} from "./examples.mjs";
 
 // A reviewed anchor may move within its original file. It cannot add
 // rules, change repositories, switch source/test roles or edit pack.json.
@@ -81,8 +80,7 @@ export function fixtures() {
 
 let cache;
 export function automatic() {
-  if(!cache) cache=new Map(discoverProfiles(fixtures(),
-    (line,pack,cases)=>recorded(line,pack,cases,store()[line])).map(p=>[p.key,p]));
+  if(!cache) cache=new Map(discoverProfiles(fixtures()).map(p=>[p.key,p]));
   return cache;
 }
 

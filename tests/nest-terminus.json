@@ -282,18 +282,5 @@
         "console.log('=> ' + await f());"
       ]
     }
-  },
-  {
-    "rule": "NEST-HEALTH-003",
-    "blocks": false,
-    "name": "checkStorage reads the disk",
-    "files": {
-      "src/a.ts": [
-        "import { HealthIndicatorService, DiskHealthIndicator } from '@nestjs/terminus';",
-        "const disk = async () => ({ free: 50, size: 100 });",
-        "const ind = new DiskHealthIndicator(disk as any, new HealthIndicatorService());",
-        "export const check = async () => { await disk(); return ind.checkStorage('disk', { path: '/', threshold: '50gb' }); };"
-      ]
-    }
   }
 ]

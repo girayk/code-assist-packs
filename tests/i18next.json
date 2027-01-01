@@ -30,21 +30,6 @@
     }
   },
   {
-    "rule": "I18NEXT-016",
-    "blocks": false,
-    "name": "listener runs on a language change",
-    "files": {
-      "src/a.ts": [
-        "import i18next from 'i18next';",
-        "i18next.on('languageChanged', () => {});",
-        "export const start = async () => {",
-        "  await i18next.init({ lng: 'en', resources: {} });",
-        "  await i18next.changeLanguage('de');",
-        "};"
-      ]
-    }
-  },
-  {
     "rule": "I18NEXT-001",
     "blocks": true,
     "name": "named",
@@ -101,18 +86,6 @@
         "const Dev: any = { type: '3rdParty', init() {} };",
         "if (process.env.NODE_ENV) i18next.use(process.env.X && Dev);",
         "i18next.use(process.env.X ? Dev : { type: '3rdParty', init() {} });"
-      ]
-    }
-  },
-  {
-    "rule": "I18NEXT-001",
-    "blocks": false,
-    "name": "third-party module initialized",
-    "files": {
-      "src/a.ts": [
-        "import i18next from 'i18next';",
-        "i18next.use({ type: '3rdParty', init() {} });",
-        "export const start = () => i18next.init({ lng: 'en', resources: {} });"
       ]
     }
   },

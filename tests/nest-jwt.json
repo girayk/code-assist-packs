@@ -139,19 +139,6 @@
     }
   },
   {
-    "rule": "NEST-JWT-003",
-    "blocks": false,
-    "name": "registerAsync with a factory that runs",
-    "files": {
-      "src/a.ts": [
-        "import { JwtModule } from '@nestjs/jwt';",
-        "const useFactory = () => ({ secret: 'k' });",
-        "export const m = JwtModule.registerAsync({ useFactory });",
-        "export const options = useFactory();"
-      ]
-    }
-  },
-  {
     "rule": "NEST-JWT-001",
     "blocks": true,
     "name": "{ secret: 'k' } sign('', { expiresIn: '1h' })",
