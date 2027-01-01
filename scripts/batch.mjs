@@ -2,16 +2,34 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import {createHash} from "node:crypto";
 import {fileURLToPath} from "node:url";
+import {filesFor} from "./derive.mjs";
 import {target} from "./profiles.mjs";
 
 export const limit = 3;
 const sha = data => createHash("sha256").update(data).digest("hex");
 
-export function release(key,version,ref) {
-  const {blocking} = target(key,version);
+export function release(key,version,ref,proof) {
+  const p=target(key,version);
+  const {blocking}=p;
+  if(p.strategy==="derived"){
+    assert.deepEqual(Object.keys(proof).sort(),["contracts","graph"]);
+    assert.match(proof.graph,/^[a-f0-9]{64}$/);
+    assert.deepEqual(Object.keys(proof.contracts).sort(),blocking.filter(r=>!r.test).map(r=>r.id).sort());
+  } else assert.equal(proof,undefined);
   assert.match(ref,/^[a-f0-9]{40}$/);
   const pin = url => url.replace(/\/blob\/[a-f0-9]{40}\//,"/blob/"+ref+"/");
-  const rules = Object.fromEntries(blocking.map(r=>[r.id,{source:pin(r.source),test:pin(r.test)}]));
+  const rules = Object.fromEntries(blocking.map(r=>{
+    const source=pin(r.source);
+    if(r.test) return [r.id,{source,test:pin(r.test)}];
+    const range=proof.contracts[r.id];
+    assert(Array.isArray(range)&&range.length===3&&range.every(Number.isSafeInteger));
+    const [index,start,end]=range;
+    const file=filesFor(p,r)[index];
+    assert(file && start>0 && end>=start && end-start<10);
+    const contract=p.base+"/blob/"+ref+"/"+file+"#L"+start+"-L"+end;
+    assert.notEqual(source,contract);
+    return [r.id,{source,contract}];
+  }));
   return {version,requires:{},rules};
 }
 
@@ -20,11 +38,13 @@ export function batch(items) {
   assert(Array.isArray(items) && items.length > 0 && items.length <= limit);
   const entries = items.map(item=>{
     const {key,version,ref,integrity} = item;
-    assert.deepEqual(item,{key,version,ref,integrity});
+    const normalized={key,version,ref,integrity};
+    if(item.proof) normalized.proof=item.proof;
+    assert.deepEqual(item,normalized);
     assert.match(integrity,/^sha512-[a-zA-Z0-9+/]{86}==$/);
     const {line,file} = target(key,version);
-    const bytes = JSON.stringify(release(key,version,ref),null,2)+"\n";
-    return {item:{key,version,ref,integrity},line,file,bytes,digest:sha(bytes)};
+    const bytes = JSON.stringify(release(key,version,ref,item.proof),null,2)+"\n";
+    return {item:normalized,line,file,bytes,digest:sha(bytes)};
   }).sort((a,b)=>a.file<b.file?-1:a.file>b.file?1:0);
   assert.equal(new Set(entries.map(e=>e.line)).size,entries.length,"Duplicate line");
   const json=JSON.stringify(entries.map(e=>e.item));

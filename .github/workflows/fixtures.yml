@@ -1,10 +1,10 @@
 name: Package controls
 on:
   pull_request:
-    paths: ['verification/**']
+    paths: ['verification/**', 'scripts/derive.mjs', 'scripts/controls.cjs', 'scripts/automatic.mjs', 'scripts/verify.mjs', 'npm/**/pack.json', 'tests/*.json']
   push:
     branches: [main]
-    paths: ['verification/**']
+    paths: ['verification/**', 'scripts/derive.mjs', 'scripts/controls.cjs', 'scripts/automatic.mjs', 'scripts/verify.mjs', 'npm/**/pack.json', 'tests/*.json']
 permissions:
   contents: read
 jobs:
@@ -28,3 +28,5 @@ jobs:
           while IFS= read -r key; do
             node scripts/verify.mjs fixture "$key"
           done < "$RUNNER_TEMP/keys"
+      - name: Exercise generated controls against published baseline packages
+        run: node scripts/verify.mjs generated

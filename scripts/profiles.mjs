@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import {createHash} from "node:crypto";
+import {discoverProfiles} from "./derive.mjs";
 import {walkRules} from "./upstream.mjs";
 
 // A reviewed anchor may move within its original file. It cannot add
@@ -24,6 +25,11 @@ export function applyAnchors(blocking,anchors) {
 
 export function profile(key) {
   assert.match(key,/^[a-z0-9][a-z0-9-]{0,62}$/);
+  if (/^auto-[a-f0-9]{24}$/.test(key)) {
+    const p=automatic().get(key);
+    assert(p,"Unknown generated profile");
+    return structuredClone(p);
+  }
   const dir = "verification/"+key;
   const config = JSON.parse(fs.readFileSync(dir+"/manifest.json"));
   const local = config.strategy === "fixture-only";
@@ -72,13 +78,19 @@ export function fixtures() {
   return list;
 }
 
+let cache;
+export function automatic() {
+  if(!cache) cache=new Map(discoverProfiles(fixtures()).map(p=>[p.key,p]));
+  return cache;
+}
+
 export function profiles() {
-  return fixtures().filter(p=>p.strategy==="npm-offline");
+  return [...fixtures().filter(p=>p.strategy==="npm-offline"),...automatic().values()];
 }
 
 export function target(key, version) {
   const p = profile(key);
-  assert.equal(p.strategy,"npm-offline","Fixture has no publication profile");
+  assert(["npm-offline","derived"].includes(p.strategy),"Fixture has no publication profile");
   assert.match(version,/^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/);
   assert.equal(version.split(".")[0],p.major);
   return {...p,file:p.line+"/releases/"+version+".json",branch:"renew/"+key+"-"+version};

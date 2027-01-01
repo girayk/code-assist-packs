@@ -130,7 +130,7 @@ export function proofKey(repo,ref,file) {
   return createHash("sha256").update(JSON.stringify([repo,ref,file])).digest("hex");
 }
 
-async function rawLines(repo, ref, file, directory=cacheDir) {
+export async function rawLines(repo, ref, file, directory=cacheDir) {
   const key = proofKey(repo,ref,file);
   const hit = directory && key && path.join(directory,key);
   if (hit && fs.existsSync(hit)) {
