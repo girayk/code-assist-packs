@@ -53,11 +53,11 @@ node scripts/index.mjs --out index.json --release vYYYY.MM.DD --commit "$(git re
 
 When a new version section of `CHANGELOG.md` reaches `main`, the release workflow creates the tag and the release. Every release (`v*`) publishes `index.json` containing SHA-256 digests for every `pack.json` and `releases/*.json` file. The release workflow signs the index (`index.json.sig`, Ed25519). Clients download only the packs matching a workspace's dependencies and verify the signature and digests.
 
-A pack that uses a new schema key needs an engine that knows it. Older engines reject the whole pack. Such a release is not marked as latest on GitHub, and the engine version that knows the key brings it to its users.
+GitHub Latest points to the current signed format 2 catalog. Each pack revision declares its minimum engine version. Compatible readers can select an earlier revision when needed.
 
 ## Using with `code-assist`
 
-Legacy clients take the newest signed release that is marked as latest, or the one it was built with if that is newer, when a project is initialized, and the project keeps that release in `.code-assist/packs-lock.json`.
+Use a revision-aware client such as `v1.0.0-pre.4`. Format 1 clients may reject Latest during initialization. The last legacy release remains available at [v2026.12.28](https://github.com/girayk/code-assist-packs/releases/tag/v2026.12.28). Changing Latest does not rewrite existing project locks.
 
 For local development inside a `code-assist` checkout:
 

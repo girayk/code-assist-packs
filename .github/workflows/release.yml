@@ -301,8 +301,8 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
-          legacy_latest=$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq .tag_name)
-          test -n "$legacy_latest"
+          previous_latest=$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq .tag_name)
+          test -n "$previous_latest"
           # Resume after publication only if both public assets match exactly.
           if ! gh release view "$TAG" >/dev/null 2>&1; then
             gh release create "$TAG" index.json index.json.sig \
@@ -330,6 +330,11 @@ jobs:
           cmp index.json.sig ../published/index.json.sig
           git add channel.json index.json index.json.sig rules.json rules.json.sig
           git -c user.name=github-actions -c user.email=github-actions[bot]@users.noreply.github.com commit -m "Advance catalog to $TAG"
-          test "$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq .tag_name)" = "$legacy_latest"
+          test "$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq .tag_name)" = "$previous_latest"
           test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
           git push origin HEAD:refs/heads/catalog-v2
+
+          # Promote only after the signed channel is live. Never replace assets.
+          gh release edit "$TAG" --prerelease=false --latest
+          test "$(gh release view "$TAG" --json isPrerelease --jq .isPrerelease)" = false
+          test "$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq .tag_name)" = "$TAG"
