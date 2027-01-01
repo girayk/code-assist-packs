@@ -178,7 +178,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
         );
 
   if (mode === "daily") {
-    release = dailyTag(previous.index.release, requested, process.env.RECHECKED_VERSION);
+    release = dailyTag(previous.index.release, requested, process.env.RECHECKED_BATCH);
     if (!release) {
       console.log("Catalog already published today");
       if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, "skip=true\n");
@@ -186,9 +186,8 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     }
   }
   const { index, history } = validateTree(engines, previous, release, commit);
-  if (mode === "daily") dailyGuard(previous.index, index, {
-    key:process.env.RECHECKED_PROFILE, version:process.env.RECHECKED_VERSION, digest:process.env.RECHECKED_DIGEST,
-  });
+  if (mode === "daily") dailyGuard(previous.index,index,
+    process.env.RECHECKED_BATCH ? JSON.parse(process.env.RECHECKED_BATCH) : undefined);
   if (mode !== "check") {
     if (
       mode === "bootstrap" &&

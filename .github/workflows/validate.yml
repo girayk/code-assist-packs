@@ -41,7 +41,7 @@ jobs:
     name: Isolated package verification
     if: github.event_name == 'workflow_dispatch' && startsWith(github.ref, 'refs/heads/renew/')
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
         with:
@@ -55,8 +55,8 @@ jobs:
           git show FETCH_HEAD:index.json > "$RUNNER_TEMP/previous.json"
           node scripts/verify.mjs recheck "$RUNNER_TEMP/previous.json"
       - env:
-          PROFILE: ${{ steps.replay.outputs.profile }}
+          BRANCH: ${{ steps.replay.outputs.branch }}
           VERIFIED: ${{ steps.replay.outputs.merged }}
         run: |
           test -n "$VERIFIED"
-          test "$GITHUB_REF_NAME" = "renew/$PROFILE-$VERIFIED"
+          test "$GITHUB_REF_NAME" = "$BRANCH"

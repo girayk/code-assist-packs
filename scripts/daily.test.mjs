@@ -132,7 +132,7 @@ test("only exact isolated successes move out of review",async()=>{
   assert.match(rows[1].reason,/runtime controls failed/);
   assert.equal(rows.length,3);
   const result = await triage(rows,async (key,version)=>({version,ref:"a".repeat(40),integrity:"pinned"}));
-  assert.equal(result.version,"6.51.3");
+  assert.equal(result[0].version,"6.51.3");
   assert.deepEqual(rows.map(r=>r.version),["6.51.0","7.0.0"]);
   assert.match(report(rows,result),/6.51.3.*RESEND-006/);
 });
@@ -143,18 +143,27 @@ test("only the guarded script can request a PR merge", async()=>{
   assert.doesNotMatch(pr,/--force|gh pr merge|PACKS_SIGNING_KEY|npm ci|docker run/);
 });
 
-test("daily signer admits only the reverified additive Resend file",()=>{
-  const id="npm/resend/v6", version="6.51.3", file=id+"/releases/"+version+".json";
-  const before={id,files:{base:"hash"},releases:[],releaseRequires:{},packVersion:"1.0.0",commit:"a"};
-  const after={...before,files:{...before.files,[file]:"b".repeat(64)},releases:[version],
-    releaseRequires:{[version]:{}},packVersion:"1.0.1",commit:"b"};
-  const old={release:"catalog-2027.01.01.0",packs:[before]};
-  const next={release:"catalog-2027.01.02.0",commit:"b",packs:[before,after]};
-  const proof={key:"resend",version,digest:"b".repeat(64)};
-  assert.throws(()=>dailyGuard(old,next));
-  assert.throws(()=>dailyGuard(old,next,{...proof,digest:"a".repeat(64)}));
+test("batch binds every proof and rejects duplicates, omissions, extra files and drift",async()=>{
+  const {batch}=await import("./batch.mjs");
+  const proof=["resend","mysql2","swagger"].map((key,i)=>({
+    key,version:["6.51.3","3.27.1","12.2.0"][i],ref:"a".repeat(40),integrity:"sha512-"+"A".repeat(86)+"=="
+  }));
+  const {entries,branch}=batch(proof);
+  assert.equal(batch([...proof].reverse()).branch,branch);
+  assert.throws(()=>batch([proof[0],proof[0]]));
+  assert.throws(()=>batch([...proof,proof[0]]));
+  assert.throws(()=>batch([{...proof[0],ref:"HEAD"}]));
+  const before=entries.map(({line:id})=>({id,files:{base:"hash"},releases:[],releaseRequires:{},packVersion:"1.0.0",commit:"a"}));
+  const after=entries.map(({file,item:{version},digest},i)=>({...before[i],files:{base:"hash",[file]:digest},
+    releases:[version],releaseRequires:{[version]:{}},packVersion:"1.0.1",commit:"b"})).reverse();
+  const old={release:"catalog-2027.01.01.0",packs:before};
+  const next={release:"catalog-2027.01.02.0",commit:"b",packs:[...before,...after]};
   assert(dailyGuard(old,next,proof));
-  after.files.base="changed";
+  assert.throws(()=>dailyGuard(old,next));
+  assert.throws(()=>dailyGuard(old,next,proof.slice(1)));
+  assert.throws(()=>dailyGuard(old,{...next,packs:next.packs.slice(0,-1)},proof));
+  assert.throws(()=>dailyGuard(old,next,[{...proof[0],ref:"b".repeat(40)},...proof.slice(1)]));
+  after[0].files.base="changed";
   assert.throws(()=>dailyGuard(old,next,proof));
 });
 
@@ -169,7 +178,7 @@ test("failed newest candidate falls back fairly with at most two attempts per da
       if(version!=="6.0.2") throw Error("failed proof");
       return {version};
     },day);
-    assert.equal(selected?.version,day===1?"6.0.2":undefined);
+    assert.equal(selected[0]?.version,day===1?"6.0.2":undefined);
     assert.equal(rows.at(-1).reason,"failed proof");
   }
   assert.deepEqual(seen,["6.0.4","6.0.1","6.0.4","6.0.2","6.0.4","6.0.3"]);
@@ -180,7 +189,7 @@ test("only a clean bot PR with exact validated head, base, file and protected ch
   const repo="owner/repo", branch="renew/resend-6.51.3", head="a".repeat(40), base="b".repeat(40);
   const file="npm/resend/v6/releases/6.51.3.json";
   const names=["Zero-dependency layout & index check","Full Zod parsePack & unique rule ID validation"];
-  const evidence={repo,branch,head,base,file,
+  const evidence={repo,branch,head,base,expected:[file],
     pr:{state:"open",draft:false,user:{login:"github-actions[bot]"},mergeable:true,mergeable_state:"clean",
       base:{sha:base,ref:"main",repo:{full_name:repo}},head:{sha:head,ref:branch,repo:{full_name:repo}},changed_files:1,commits:1},
     files:[{filename:file,status:"added"}],
@@ -197,7 +206,7 @@ test("only a clean bot PR with exact validated head, base, file and protected ch
     {head_repository:{full_name:"fork"}},{path:"other"},{pull_requests:[{number:23}]}])
     assert.throws(()=>checkPending(evidence,{...pending,...patch},22));
   assert.throws(()=>checkPending({...evidence,jobs:[]},pending,22));
-  for(const patch of [{base:"other"},{head:"other"},{repo:"fork"},{branch:"other"},{file:"other"},
+  for(const patch of [{base:"other"},{head:"other"},{repo:"fork"},{branch:"other"},{expected:["other"]},
     {pr:{...evidence.pr,user:{login:"other"}}},{pr:{...evidence.pr,mergeable_state:"blocked"}},
     {files:[{filename:file,status:"modified"}]},{rules:[]},{jobs:evidence.jobs.slice(0,2)},
     {run:{...evidence.run,head_sha:"other"}},{run:{...evidence.run,conclusion:"failure"}}])
@@ -227,7 +236,8 @@ test("daily publication increments only for same-day reverified additions", asyn
 
 test("reviewed profiles cover distinct lines and cannot escape their package",async()=>{
   const {profiles,target}=await import("./profiles.mjs");
-  const {release,installPlan}=await import("./verify.mjs");
+  const {installPlan}=await import("./verify.mjs");
+  const {release}=await import("./batch.mjs");
   const fs=await import("node:fs");
   const policies=profiles();
   for(const p of policies){
@@ -284,8 +294,65 @@ test("proof failure stays in the report while another line can pass",async()=>{
     if(key==="mysql2") throw Error("changed proof");
     return {version};
   },0);
-  assert.equal(selected.key,"swagger");
+  assert.equal(selected[0].key,"swagger");
   assert.equal(rows.length,1);
   assert.equal(rows[0].reason,"changed proof");
   assert.match(report(rows,selected),/@nestjs\/swagger@12.2.0.*NEST-OAS-002/);
+});
+
+test("batch selection isolates failures and limits each profile to one addition",async()=>{
+  const {triage}=await import("./daily.mjs");
+  const rows=[["mysql2","3.27.1"],["resend","6.51.9"],["multer","2.5.1"],["@nestjs/swagger","12.2.0"],["resend","6.51.4"]]
+    .map(([name,version])=>({name,version}));
+  const result=await triage(rows,async(key,version)=>{
+    if(key==="multer") throw Error("runtime failure");
+    return {key,version};
+  },0);
+  assert.equal(result.length,3);
+  assert.equal(new Set(result.map(p=>p.key)).size,3);
+  assert.deepEqual(rows.map(r=>r.version),["2.5.1","6.51.4"]);
+  assert.equal(rows[0].reason,"runtime failure");
+});
+
+test("proof cache keys separate paths and commits, exclude mutable tags",async()=>{
+  const {proofKey}=await import("./upstream.mjs");
+  const key=(ref,file)=>proofKey("owner/name",ref,file);
+  const ref="a".repeat(40);
+  assert.equal(key("main","src/a"),null);
+  assert.notEqual(key(ref,"src/a"),key(ref,"src_a"));
+  assert.notEqual(key(ref,"src/a"),key("b".repeat(40),"src/a"));
+  const workflow=(await import("node:fs")).readFileSync(".github/workflows/release.yml","utf8");
+  assert.equal(workflow.match(/SURVEY_PROOFS:/g).length,1);
+  assert.doesNotMatch(workflow.split("      - id: recheck")[1],/SURVEY_PROOFS|actions\/cache/);
+});
+
+test("batch CLI stages exactly the scoped and plain paths and refuses overwrite",async t=>{
+  const fs=await import("node:fs"), {execFileSync}=await import("node:child_process");
+  const dir=fs.mkdtempSync("/tmp/stage-renew-");
+  t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
+  fs.symlinkSync(process.cwd()+"/verification",dir+"/verification");
+  const input=["multer","swagger"].map((key,i)=>({key,version:["2.5.1","12.2.0"][i],
+    ref:"c".repeat(40),integrity:"sha512-"+"B".repeat(86)+"=="}));
+  const {batch}=await import("./batch.mjs");
+  for(const line of ["npm/multer/v2","npm/@nestjs/swagger/v12"]){
+    fs.mkdirSync(dir+"/"+line,{recursive:true});
+    fs.copyFileSync(line+"/pack.json",dir+"/"+line+"/pack.json");
+  }
+  const cli=cmd=>execFileSync(process.execPath,[process.cwd()+"/scripts/batch.mjs",cmd],
+    {cwd:dir,env:{BATCH:JSON.stringify(input)},encoding:"utf8",stdio:"pipe"}).trim();
+  const expected=batch(input);
+  cli("stage");
+  assert.equal(cli("branch"),expected.branch);
+  assert.deepEqual(cli("files").split("\n"),expected.files);
+  for(const {file,bytes} of expected.entries) assert.equal(fs.readFileSync(dir+"/"+file,"utf8"),bytes);
+  assert.throws(()=>cli("stage"));
+});
+
+test("all package lines appear in the verification inventory exactly once",async()=>{
+  const {inventory}=await import("./coverage.mjs");
+  const {packEntries}=await import("./upstream.mjs");
+  const {profiles}=await import("./profiles.mjs");
+  const rows=inventory();
+  assert.equal(new Set(rows.map(r=>r.line)).size,packEntries().length);
+  assert.equal(rows.filter(r=>r.profile).length,profiles().length);
 });

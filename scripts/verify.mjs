@@ -1,3 +1,4 @@
+import {batch,limit,release} from "./batch.mjs";
 import {profile,profiles,target} from "./profiles.mjs";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
@@ -33,14 +34,6 @@ export function checkProof(s,count) {
   assert.equal(s.pinned,count);
   assert.deepEqual(s.review,[]);
   assert.deepEqual(s.stats,{same:2*count,shifted:0,external:0,changed:0,missing:0});
-}
-
-export function release(key,version,ref) {
-  const {blocking} = target(key,version);
-  assert.match(ref,/^[a-f0-9]{40}$/);
-  const pin = url => url.replace(/\/blob\/[a-f0-9]{40}\//,"/blob/"+ref+"/");
-  const rules = Object.fromEntries(blocking.map(r=>[r.id,{source:pin(r.source),test:pin(r.test)}]));
-  return {version,requires:{},rules};
 }
 
 async function json(url) {
@@ -116,7 +109,7 @@ export async function verify(key,version) {
     fs.mkdirSync(tmp+"/"+line,{recursive:true});
     fs.copyFileSync(line+"/pack.json",tmp+"/"+line+"/pack.json");
     run(process.execPath,["scripts/upstream.mjs","candidate","--dir",tmp,"--pack",name,"--dependency",dependency,
-      "--version",version,"--ref",ref,"--cache",tmp+"/cache","--summary",tmp+"/summary","--out",tmp+"/release"]);
+      "--version",version,"--ref",ref,"--cache",process.env.SURVEY_PROOFS || tmp+"/cache","--summary",tmp+"/summary","--out",tmp+"/release"]);
     checkProof(read(tmp+"/summary"),rules.length);
     assert.deepEqual(read(tmp+"/release"),expected);
     stage = "exact npm install or isolated runtime controls";
@@ -145,29 +138,19 @@ export async function recheck(index) {
     }
   }
   if (!pending.length) return;
-  assert.equal(pending.length,1);
-  const [{key,version}] = pending;
-  const evidence = await verify(key,version);
-  const bytes = fs.readFileSync(target(key,version).file,"utf8");
-  assert.equal(bytes,JSON.stringify(release(key,version,evidence.ref),null,2)+"\n");
-  const digest = createHash("sha256").update(bytes).digest("hex");
-  console.log("Reverified",key,version,evidence.ref,evidence.integrity,digest);
+  assert(pending.length<=limit && new Set(pending.map(p=>p.key)).size===pending.length);
+  const verified=[];
+  for (const {key,version} of pending) verified.push(await verify(key,version));
+  const {entries,json,branch}=batch(verified);
+  for (const {file,bytes} of entries) assert.equal(fs.readFileSync(file,"utf8"),bytes);
   if (process.env.GITHUB_OUTPUT)
-    fs.appendFileSync(process.env.GITHUB_OUTPUT,"profile="+key+"\nmerged="+version+"\ndigest="+digest+"\n");
+    fs.appendFileSync(process.env.GITHUB_OUTPUT,"merged="+json+"\nbranch="+branch+"\n");
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const [cmd,key,v,ref] = process.argv.slice(2);
+  const [cmd,key,v] = process.argv.slice(2);
   if (cmd === "fixture") smoke(key);
   else if (cmd === "recheck") await recheck(read(key));
   else if (cmd === "verify") console.log(await verify(key,v));
-  else if (cmd === "stage" || cmd === "file") {
-    const {line,file}=target(key,v);
-    if(cmd==="stage"){
-      const data = release(key,v,ref);
-      fs.mkdirSync(line+"/releases",{recursive:true});
-      fs.writeFileSync(file,JSON.stringify(data,null,2)+"\n",{flag:"wx"});
-    }
-    console.log(file);
-  } else throw Error("Expected fixture, verify, file, stage or recheck");
+  else throw Error("Expected fixture, verify or recheck");
 }
