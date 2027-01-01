@@ -37,6 +37,14 @@ jobs:
         with:
           engine-token: ${{ secrets.ENGINE_TOKEN || github.token }}
 
+      - name: Check every catalog example with the pinned reader
+        working-directory: reader
+        env:
+          CODE_ASSIST_PACKS: ${{ github.workspace }}/packs
+        run: |
+          (cd ../packs && node scripts/corpus.mjs) | tee -a "$GITHUB_STEP_SUMMARY"
+          node --test tests/catalog/cases.cjs tests/catalog/generated.cjs
+
   runtime:
     name: Isolated package verification
     if: github.event_name == 'workflow_dispatch' && startsWith(github.ref, 'refs/heads/renew/')

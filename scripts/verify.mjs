@@ -220,8 +220,9 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   if (cmd === "fixture") await smoke(key);
   else if (cmd === "generated") {
     const all=[...automatic().values()];
-    const offset=(Math.floor(Date.now()/86400000)*10)%(all.length||1);
-    for (const p of [...all.slice(offset),...all.slice(0,offset)].slice(0,10)) await smoke(p.key);
+    const size=16;
+    const offset=(Math.floor(Date.now()/86400000)*size)%(all.length||1);
+    for (const p of [...all.slice(offset),...all.slice(0,offset)].slice(0,size)) await smoke(p.key);
   }
   else if (cmd === "recheck") await recheck(read(key));
   else if (cmd === "verify") console.log(await verify(key,v));

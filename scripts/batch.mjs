@@ -25,7 +25,7 @@ export function release(key,version,ref,proof) {
     assert(Array.isArray(range)&&range.length===3&&range.every(Number.isSafeInteger));
     const [index,start,end]=range;
     const file=filesFor(p,r)[index];
-    assert(file && start>0 && end>=start && end-start<10);
+    assert(file && start>0 && end>=start && end-start<=(file.endsWith("package.json")?500:9));
     const contract=p.base+"/blob/"+ref+"/"+file+"#L"+start+"-L"+end;
     assert.notEqual(source,contract);
     return [r.id,{source,contract}];
@@ -62,7 +62,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
       break;
     case "files": console.log(files.join("\n")); break;
     case "branch": console.log(branch); break;
-    case "title": console.log("Verify "+entries.map(({item})=>item.key+" "+item.version).join(", ")); break;
+    case "title": console.log("Verify "+entries.map(({item})=>target(item.key,item.version).dependency+" "+item.version).join(", ")); break;
     default: throw Error("Unknown batch operation");
   }
 }

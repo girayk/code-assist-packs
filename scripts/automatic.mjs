@@ -13,7 +13,7 @@ export async function contracts(p,dir){
     for(const [index,file] of filesFor(p,r).entries()){
       const lines=await rawLines(p.repository,ref,file,dir);
       if(!lines) continue;
-      const range=declaration(lines,p.controls[i].names[0]);
+      const range=file.endsWith("package.json") ? exportMap(lines,p.dependency) : declaration(lines,p.controls[i].names[0]);
       if(!range || r.source.endsWith(file+"#L"+range[0]+"-L"+range[1])) continue;
       result[r.id]=[index,...range];
       r.contract=p.base+"/blob/"+ref+"/"+file+"#L"+range[0]+"-L"+range[1];
@@ -76,4 +76,18 @@ export function graph(lock){
     return [path,e.version,e.resolved,e.integrity];
   });
   return createHash("sha256").update(JSON.stringify(nodes)).digest("hex");
+}
+
+// Pin the package's export contract to the exact upstream manifest.
+export function exportMap(lines,dependency){
+  const pkg=JSON.parse(lines.join("\n"));
+  if(pkg.name!==dependency || !pkg.exports || typeof pkg.exports!=="object") return null;
+  const hits=lines.flatMap((line,i)=>/^  "exports"\s*:/.test(line)?[i]:[]);
+  if(hits.length!==1) return null;
+  const start=hits[0];
+  const end=lines.findIndex((l,i)=>i>start && /^  }[,]?\s*$/.test(l));
+  if(end<=start || end-start>500) return null;
+  const value=lines.slice(start,end+1).join("\n").trim().replace(/,$/,"");
+  assert.deepEqual(JSON.parse("{"+value+"}").exports,pkg.exports);
+  return [start+1,end+1];
 }
