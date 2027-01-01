@@ -532,3 +532,19 @@ test("only a complete unchanged changelog suffix permits prefix relocation",asyn
   assert.throws(()=>prefixLength(old,[...old,"changed"]));
   assert.throws(()=>prefixLength([""],["new",""]));
 });
+
+test("a fully blocked window reaches new candidates without retrying failed versions",async()=>{
+  const {triage}=await import("./daily.mjs");
+  const {profiles}=await import("./profiles.mjs");
+  const rows=profiles().slice(0,10).map(p=>({name:p.dependency,version:p.major+".99.9"}));
+  const seen=new Set();
+  const passed=await triage(rows,async(key,version)=>{
+    assert(!seen.has(key));
+    seen.add(key);
+    if(seen.size<=6) throw Error("missing proof");
+    return {version};
+  },0);
+  assert.equal(seen.size,7);
+  assert.equal(passed.length,1);
+  assert.equal(rows.length,9);
+});

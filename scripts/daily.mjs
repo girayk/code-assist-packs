@@ -152,7 +152,14 @@ export function plan(rows, policies, day, limit = 6) {
 
 export async function triage(rows, run = verify, day = Math.floor(Date.now()/86400000)) {
   const passed=[];
-  for (const {key,row} of plan(rows,profiles(),day)) {
+  const policies=profiles();
+  const first=plan(rows,policies,day);
+  const tried=new Set(first.map(x=>x.row));
+  const spare=first.length===6 ? plan(rows,policies,day+1).filter(x=>!tried.has(x.row)) : [];
+  const deadline=Date.now()+20*60*1000;
+  for (const attempt of [...first,...spare]) {
+    if (Date.now()>=deadline || (passed.length && !tried.has(attempt.row))) break;
+    const {key,row}=attempt;
     if (passed.some(p=>p.key===key)) continue;
     try {
       const result = await run(key,row.version);
