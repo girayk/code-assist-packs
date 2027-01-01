@@ -1,5 +1,6 @@
 import {batch,limit,release} from "./batch.mjs";
-import {profile,profiles,target} from "./profiles.mjs";
+import {contracts,graph,releaseRef} from "./automatic.mjs";
+import {profile,profiles,target,automatic} from "./profiles.mjs";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -42,8 +43,9 @@ async function json(url) {
   return res.json();
 }
 
-function offline(tmp,{dir,rules}) {
-  fs.copyFileSync(dir+"/verify.cjs",tmp+"/verify.cjs");
+function offline(tmp,{dir,rules,controls,dependency}) {
+  if (controls) fs.writeFileSync(tmp+"/controls.json",JSON.stringify({dependency,controls}));
+  fs.copyFileSync(controls?"scripts/controls.cjs":dir+"/verify.cjs",tmp+"/verify.cjs");
   const output = process.env.GITHUB_ACTIONS
     ? run("docker",["run","--rm","--network=none","--read-only","--cap-drop=ALL",
         "--security-opt=no-new-privileges","--pids-limit=32","--memory=256m",
@@ -53,29 +55,78 @@ function offline(tmp,{dir,rules}) {
         "--symlink","usr/lib","/lib","--symlink","usr/lib64","/lib64","--dev","/dev","--proc","/proc",
         "--ro-bind",process.execPath,"/node","--ro-bind",tmp,"/app","--chdir","/app",
         "--clearenv","/node","verify.cjs"]);
+  if(controls){
+    const result=JSON.parse(output);
+    assert.deepEqual(result.passed,rules);
+    const count=controls.reduce((n,c)=>n+c.names.length*(c.kind==="nonNullish"?2:1),0);
+    assert.equal(result.failures.length,count);
+    return result.failures;
+  }
   assert.equal(output,rules.join(",")+" verified");
 }
 
 function runFixture(tmp,p,version,lock) {
   const {dependency} = p;
-  const app = tmp+"/runtime";
+  const app = tmp+"/runtime-"+version;
   fs.mkdirSync(app);
   const dependencies=lock.packages[""].dependencies;
   assert.equal(dependencies[dependency],version);
   for (const spec of Object.values(dependencies)) assert.match(spec,/^\d+\.\d+\.\d+$/);
   fs.writeFileSync(app+"/package.json",JSON.stringify({private:true,dependencies}));
   fs.writeFileSync(app+"/package-lock.json",JSON.stringify(lock));
-  run("npm",["ci","--ignore-scripts","--no-audit","--no-fund","--cache",tmp+"/npm-cache"],{cwd:app});
+  run("npm",["ci","--ignore-scripts","--no-audit","--no-fund","--cache",tmp+"/npm-cache"],{cwd:app,timeout:150000});
   const installed = read(app+"/node_modules/"+dependency+"/package.json");
   assert.equal(installed.version,version);
   assert.equal(installed.name,dependency);
   assert.deepEqual(installed.dependencies,lock.packages["node_modules/"+dependency].dependencies);
-  offline(app,p);
+  return offline(app,p);
+}
+
+async function derivedRuntime(tmp,p,meta){
+  const {dependency,version}=p;
+  const baseline=await json("https://registry.npmjs.org/"+dependency+"/"+version);
+  assert.equal(baseline.version,version);
+  for(const pkg of [baseline,meta]){
+    assert.equal(pkg.name,dependency);
+    assert.equal(pkg.dist.tarball,"https://registry.npmjs.org/"+dependency+"/-/"+dependency.split("/").at(-1)+"-"+pkg.version+".tgz");
+    assert.match(pkg.dist.integrity,/^sha512-[a-zA-Z0-9+/]{86}==$/);
+    assert(!pkg.bundleDependencies && !pkg.bundledDependencies);
+    for(const field of ["dependencies","optionalDependencies","peerDependencies","peerDependenciesMeta"])
+      assert.deepEqual(pkg[field],baseline[field]);
+  }
+  const dir=tmp+"/plan";
+  fs.mkdirSync(dir);
+  fs.writeFileSync(dir+"/package.json",JSON.stringify({private:true,dependencies:{[dependency]:version}}));
+  run("npm",["install","--package-lock-only","--ignore-scripts","--no-audit","--no-fund",
+    "--git=/bin/false","--registry=https://registry.npmjs.org","--cache",tmp+"/npm-cache"],{cwd:dir,timeout:150000});
+  const lock=read(dir+"/package-lock.json");
+  graph(lock);
+  const entry=lock.packages["node_modules/"+dependency];
+  assert.equal(entry.version,version);
+  assert.equal(entry.resolved,baseline.dist.tarball);
+  assert.equal(entry.integrity,baseline.dist.integrity);
+  const failures=runFixture(tmp,p,version,lock);
+  if(meta.version!==version){
+    lock.packages[""].dependencies[dependency]=meta.version;
+    Object.assign(entry,{version:meta.version,resolved:meta.dist.tarball,integrity:meta.dist.integrity});
+    assert.deepEqual(runFixture(tmp,p,meta.version,lock),failures);
+  }
+  return graph(lock);
 }
 
 // Check the reviewed fixture in isolation without granting publication evidence.
-function smoke(key) {
+async function smoke(key) {
   const p=profile(key);
+  if(p.controls){
+    const tmp=fs.mkdtempSync(path.join(os.tmpdir(),"generated-"));
+    try{
+      const meta=await json("https://registry.npmjs.org/"+p.dependency+"/"+p.version);
+      await contracts(p,tmp+"/cache");
+      await derivedRuntime(tmp,p,meta);
+      console.log("Passed",p.dependency,p.version,p.rules);
+    }finally{fs.rmSync(tmp,{recursive:true,force:true});}
+    return;
+  }
   const lock=read(p.dir+"/package-lock.json");
   const version=lock.packages[""].dependencies[p.dependency];
   assert.deepEqual(read(p.dir+"/package.json").dependencies,lock.packages[""].dependencies);
@@ -95,15 +146,21 @@ export async function verify(key,version) {
   try {
     const meta = await json("https://registry.npmjs.org/"+dependency+"/"+version);
     assert.equal(meta.version,version);
-    const lock = installPlan(meta,key);
+    const generated=p.strategy==="derived";
+    const lock = generated ? null : installPlan(meta,key);
     stage = "immutable upstream release";
-    const tag = "refs/tags/"+tagPrefix+version;
-    const refs = run("git",["ls-remote",base+".git",tag,tag+"^{}"]).split("\n");
-    const ref = refs.at(-1).split("\t")[0];
-    const expected = release(key,version,ref);
-    if (meta.gitHead) {
-      stage = "npm gitHead and upstream tag match";
-      assert.equal(meta.gitHead,ref);
+    let ref;
+    if(generated){
+      stage="npm source and version-only tag comparison";
+      ref=releaseRef(p,meta,tmp);
+    }else{
+      const tag = "refs/tags/"+tagPrefix+version;
+      const refs = run("git",["ls-remote",base+".git",tag,tag+"^{}"]).split("\n");
+      ref = refs.at(-1).split("\t")[0];
+      if (meta.gitHead) {
+        stage = "npm gitHead and upstream tag match";
+        assert.equal(meta.gitHead,ref);
+      }
     }
     stage = "upstream package identity";
     if (p.packageDirectory) assert.equal(meta.repository?.directory,p.packageDirectory);
@@ -112,16 +169,20 @@ export async function verify(key,version) {
     assert.equal(upstream.version,version);
     assert.equal(upstream.name,dependency);
     stage = "blocking proof remap";
+    const ranges=generated ? await contracts(p,tmp+"/cache") : null;
     // Recheck merged files from the reviewed base without overwriting them.
     fs.mkdirSync(tmp+"/"+line,{recursive:true});
     fs.writeFileSync(tmp+"/"+line+"/pack.json",JSON.stringify(p.pack));
     run(process.execPath,["scripts/upstream.mjs","candidate","--dir",tmp,"--pack",name,"--dependency",dependency,
       "--version",version,"--ref",ref,"--cache",process.env.SURVEY_PROOFS || tmp+"/cache","--summary",tmp+"/summary","--out",tmp+"/release"]);
     checkProof(read(tmp+"/summary"),rules.length);
-    assert.deepEqual(read(tmp+"/release"),expected);
+
     stage = "exact npm install or isolated runtime controls";
-    runFixture(tmp,p,version,lock);
-    return {key,version,ref,integrity:meta.dist.integrity};
+    const item={key,version,ref,integrity:meta.dist.integrity};
+    if(generated) item.proof={contracts:ranges,graph:await derivedRuntime(tmp,p,meta)};
+    else runFixture(tmp,p,version,lock);
+    assert.deepEqual(read(tmp+"/release"),release(key,version,ref,item.proof));
+    return item;
   } catch (err) {
     if (!process.env.GITHUB_ACTIONS) console.error(err.message.slice(-500));
     throw Error(stage+" failed");
@@ -156,8 +217,13 @@ export async function recheck(index) {
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const [cmd,key,v] = process.argv.slice(2);
-  if (cmd === "fixture") smoke(key);
+  if (cmd === "fixture") await smoke(key);
+  else if (cmd === "generated") {
+    const all=[...automatic().values()];
+    const offset=(Math.floor(Date.now()/86400000)*10)%(all.length||1);
+    for (const p of [...all.slice(offset),...all.slice(0,offset)].slice(0,10)) await smoke(p.key);
+  }
   else if (cmd === "recheck") await recheck(read(key));
   else if (cmd === "verify") console.log(await verify(key,v));
-  else throw Error("Expected fixture, verify or recheck");
+  else throw Error("Expected generated, fixture, verify or recheck");
 }

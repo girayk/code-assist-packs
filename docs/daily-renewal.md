@@ -6,6 +6,16 @@ A UTC run surveys fresh npm version lists once per dependency. Compare stable ex
 
 Only complete proof for an immutable upstream commit, explicit companion versions, successful candidate mapping and reproducible failure and working controls for every blocking rule on the exact published package can qualify a release. Run untrusted packages only in isolated disposable jobs without credentials, write permissions, signing material or shared caches. Never execute their output in privileged jobs.
 
+### Automatic discovery
+
+The daily queue scans pack declarations and paired blocking and nonblocking examples in the catalog. A line needs no verification directory when every blocking selector is a supported first-argument call or decorator contract. The current generator handles presence, non-nullish values, constructors and arrays. It declines unsupported shapes, companion requirements and incomplete evidence. Explicit profiles and fixture-only decisions take precedence.
+
+The runner builds calls from structured selector data. It never executes example source text. It checks each failure and working control on both the original npm package and the candidate under isolation. Error names and messages must agree. Both installs use the same dependency graph except for the package under test. The graph is resolved without scripts, restricted to integrity-pinned npm registry archives and bound to the proposal by digest. Every independent replay must reproduce that digest.
+
+Without a test link, the verifier searches the original file and cited implementation files for the named API declaration. It requires a distinct contract range and compares both anchors to the release. A missing declaration, changed text or shifted anchor stops publication. For generated lines an npm source commit may also be the sole parent of a release commit whose only differences are the version fields in package.json and package-lock.json. Other mismatches fail.
+
+Use `node scripts/coverage.mjs --json` to find generated keys. Run `node scripts/verify.mjs fixture <key>` for a single baseline or `node scripts/verify.mjs generated` for a rotating sample of up to ten. The daily candidate queue always performs its own checks.
+
 ### Adding a verification profile
 
 Add a directory under `verification/<key>` with a stable lowercase key. Use the existing profiles as examples. No workflow changes are needed for the npm-offline strategy.

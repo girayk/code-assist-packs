@@ -239,7 +239,7 @@ test("reviewed profiles cover distinct lines and cannot escape their package",as
   const {installPlan}=await import("./verify.mjs");
   const {release}=await import("./batch.mjs");
   const fs=await import("node:fs");
-  const policies=profiles();
+  const policies=profiles().filter(p=>p.strategy==="npm-offline");
   for(const p of policies){
     const lock=JSON.parse(fs.readFileSync(p.dir+"/package-lock.json"));
     const entry=lock.packages["node_modules/"+p.dependency];
@@ -416,4 +416,69 @@ test("unreviewed shifts cannot pass the publication gate",async()=>{
   const {checkProof}=await import("./verify.mjs");
   assert.throws(()=>checkProof({blocking:1,pinned:1,review:[],
     stats:{same:1,shifted:1,external:0,changed:0,missing:0}},1));
+});
+
+test("unseen npm lines compile from data alone, require every rule and both example polarities",async()=>{
+  const {derive}=await import("./derive.mjs");
+  const source="https://github.com/example/project/blob/"+"a".repeat(40)+"/lib/api.ts#L10-L14";
+  const cases=[true,false].map(blocks=>({blocks,rule:"DEMO-001",files:{"app.ts":["example()"]}}));
+  const pack={name:"demo",version:"1.2.3",selectors:[{kind:"call",names:["Api.create"],
+    argumentContract:{argument:0,test:{kind:"nonNullish"},rule:{id:"DEMO-001",source}}}]};
+  const keys=new Set();
+  for(let i=0;i<1200;i++){
+    pack.dependency=pack.selectors[0].from="@example/pkg-"+i;
+    const profile=derive("npm/"+pack.dependency+"/v1",pack,cases);
+    keys.add(profile.key);
+    assert.deepEqual(profile.rules,["DEMO-001"]);
+  }
+  assert.equal(keys.size,1200);
+  const line="npm/"+pack.dependency+"/v1";
+  assert(!derive(line,pack,cases.slice(1)));
+  assert(!derive(line,{...pack,requires:{peer:"1.0.0"}},cases));
+  assert(!derive(line,{...pack,extra:{id:"DEMO-002",source}},cases));
+  const selector=pack.selectors[0];
+  for(const names of [["constructor"],["x.__proto__"],["f()"]]){
+    assert(!derive(line,{...pack,selectors:[{...selector,names}]},cases));
+  }
+  selector.argumentContract.test.kind="notImplemented";
+  assert(!derive(line,pack,cases));
+});
+
+test("upstream declarations must be unique and fixes cannot hide inside version bumps",async()=>{
+  const {declaration}=await import("./derive.mjs");
+  const {versionOnly,graph}=await import("./automatic.mjs");
+  const method="  static create(options: Config) {";
+  assert.deepEqual(declaration([method],"Api.create"),[1,1]);
+  assert.equal(declaration([method,method],"Api.create"),null);
+  assert.equal(declaration(["// "+method],"Api.create"),null);
+  const manifests=version=>({"package.json":{name:"demo",version},
+    "package-lock.json":{version,packages:{"":{version}}}});
+  const before=manifests("1.0.0"),after=manifests("1.0.1");
+  versionOnly(before,after,"1.0.1");
+  assert.throws(()=>versionOnly(before,{...after,extra:true},"1.0.1"));
+  after["package.json"].scripts={install:"unexpected"};
+  assert.throws(()=>versionOnly(before,after,"1.0.1"));
+  const entry={version:"1.0.0",resolved:"https://registry.npmjs.org/demo/-/demo-1.0.0.tgz",integrity:"sha512-"+"a".repeat(86)+"=="};
+  const hash=patch=>graph({packages:{"node_modules/demo":{...entry,...patch}}});
+  assert.throws(()=>hash({resolved:"file:/tmp/demo"}));
+  assert.throws(()=>hash({integrity:undefined}));
+  assert.notEqual(hash({}),hash({integrity:"sha512-"+"b".repeat(86)+"=="}));
+});
+
+test("generated batch binds contract paths and lock digest across staging and replay",async()=>{
+  const {automatic}=await import("./profiles.mjs");
+  const {batch}=await import("./batch.mjs");
+  const p=[...automatic().values()].find(x=>x.blocking.every(r=>!r.test));
+  const contracts=Object.fromEntries(p.rules.map(id=>[id,[0,1,1]]));
+  const item={key:p.key,version:p.major+".99.9",ref:"b".repeat(40),
+    integrity:"sha512-"+"B".repeat(86)+"==",proof:{contracts,graph:"c".repeat(64)}};
+  const first=batch([item]);
+  const rules=JSON.parse(first.entries[0].bytes).rules;
+  for(const r of p.blocking) assert.equal(rules[r.id].contract.split("#")[0],rules[r.id].source.split("#")[0]);
+  item.proof.graph="d".repeat(64);
+  assert.notEqual(first.branch,batch([item]).branch);
+  contracts[p.rules[0]]=[-1,1,1];
+  assert.throws(()=>batch([item]));
+  delete contracts[p.rules[0]];
+  assert.throws(()=>batch([item]));
 });
