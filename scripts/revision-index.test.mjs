@@ -125,7 +125,7 @@ test("catalog release protects legacy Latest before advancing the channel", asyn
 });
 test("unreleased reader blocks bootstrap and publication", async () => {
   const { checkReaderPin } = await import("./catalog.mjs");
-  const version = "1.0.0-pre.3";
+  const version = "1.0.0-pre.4";
   assert.throws(
     () => checkReaderPin({ version, commit: null }),
     /released reader/,

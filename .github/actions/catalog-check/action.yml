@@ -26,6 +26,20 @@ runs:
         test "$(git rev-parse HEAD)" = c376e050a50e1b968e8703581f777f61c7a48ff7
         npm ci --ignore-scripts
         node_modules/.bin/tsc --outDir .build
+    - uses: actions/checkout@v7
+      with:
+        repository: girayk/code-assist
+        ref: refs/tags/v1.0.0-pre.3
+        path: prior-reader
+        token: ${{ inputs.engine-token }}
+        persist-credentials: false
+    - shell: bash
+      working-directory: prior-reader
+      run: |
+        set -euo pipefail
+        test "$(git rev-parse HEAD)" = 95b90be1315aea1f2f01b885898820281dbe2581
+        npm ci --ignore-scripts
+        node_modules/.bin/tsc --outDir .build
     - id: reader
       shell: bash
       working-directory: packs
@@ -43,7 +57,7 @@ runs:
       if: steps.reader.outputs.commit
       with:
         repository: girayk/code-assist
-        ref: refs/tags/v1.0.0-pre.3
+        ref: refs/tags/v1.0.0-pre.4
         path: reader
         token: ${{ inputs.engine-token }}
         persist-credentials: false
@@ -55,9 +69,9 @@ runs:
         GH_TOKEN: ${{ inputs.engine-token }}
       run: |
         set -euo pipefail
-        test "$(gh api repos/girayk/code-assist/releases/tags/v1.0.0-pre.3 --jq .draft)" = false
+        test "$(gh api repos/girayk/code-assist/releases/tags/v1.0.0-pre.4 --jq .draft)" = false
         test "$(git rev-parse HEAD)" = "$EXPECTED"
-        test "$(node -p "require('./package.json').version")" = 1.0.0-pre.3
+        test "$(node -p "require('./package.json').version")" = 1.0.0-pre.4
         npm ci --ignore-scripts
         node_modules/.bin/tsc --outDir .build
     - shell: bash
@@ -65,9 +79,9 @@ runs:
       env:
         READER: ${{ steps.reader.outputs.commit }}
       run: |
-        parsers=(../engine)
+        parsers=(../engine ../prior-reader)
         if [ -n "$READER" ]; then parsers+=(../reader); fi
         node scripts/catalog.mjs check catalog-2000.01.01.0 "$GITHUB_SHA" - "${parsers[@]}"
     - shell: bash
       working-directory: packs
-      run: node --test scripts/catalog-parser.test.mjs
+      run: node --test scripts/catalog-parser.test.mjs scripts/catalog-defaults.test.mjs

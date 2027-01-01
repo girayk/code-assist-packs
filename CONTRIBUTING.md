@@ -70,9 +70,9 @@ Keep a rule ID for the same meaning across revisions. Assign a fresh ID for a di
 
 ### First reader prerequisite
 
-Bootstrap and every publication are blocked while `reader.commit` in `scripts/compatibility.json` is null. After the engine publishes `v1.0.0-pre.3`, verify the release and record the full peeled tag commit in a reviewed packs change. The catalog action checks the published release, exact checkout SHA and package version, then compiles the reader and validates the index with it. The baseline parser remains pinned for existing content. The reader adds catalog support without changing the pack schema. No prospective tag, branch or local build may stand in for the release.
+Bootstrap and every publication are blocked while `reader.commit` in `scripts/compatibility.json` is null. After a new reader is published, verify the release and record the full peeled tag commit in a reviewed packs change. The catalog action checks the published release, exact checkout SHA and package version, then compiles the reader and validates the index with it. The baseline and prior reader remain pinned for existing content. `v1.0.0-pre.4` adds optional publisher `ruleDefaults`; only a line that uses new schema keys should declare the new minimum engine version. Existing pack revisions and compatibility are preserved. No prospective tag, branch or local build may stand in for the release.
 
-From this repository with the compiled minimum engine in a sibling directory, run the following commands. Append `../reader` to the check command once pinned.
+From this repository with the compiled minimum engine in a sibling directory, run the following commands. Append `../prior-reader ../reader` to the check command once pinned.
 
 ```sh
 node --test scripts/revision-index.test.mjs
