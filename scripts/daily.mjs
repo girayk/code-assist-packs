@@ -1,4 +1,5 @@
-import { verifyResend } from "./resend.mjs";
+import { verify } from "./verify.mjs";
+import { profiles, target } from "./profiles.mjs";
 import { createHash } from "node:crypto";
 import fs from "node:fs";
 import os from "node:os";
@@ -119,18 +120,37 @@ export function writeLog(dir, index, survey) {
   fs.writeFileSync(cursor, JSON.stringify({count:index.packs.length,hash:anchor(index.packs.length)}) + "\n");
 }
 
-// Keep the newest attempt and rotate one older gap per UTC day.
-export async function triageResend(rows, verify = verifyResend, day = Math.floor(Date.now()/86400000)) {
-  const gaps = rows.filter(r => r.name === "resend" && r.version?.startsWith("6."));
-  const newest = gaps.pop();
-  if (!newest) return;
-  const attempts = [newest];
-  if (gaps.length) attempts.push(gaps[day % gaps.length]);
-  for (const row of attempts) {
+// Round-robin between eligible lines. Try newest gaps before rotating backfills.
+export function plan(rows, policies, day, limit = 6) {
+  const byLine = new Map(policies.map(p=>[p.dependency+"@"+p.major,p]));
+  const groups = new Map();
+  for (const row of rows) {
+    if (!stable.test(row.version)) continue;
+    const p = byLine.get(row.name+"@"+major(row.version));
+    if (!p) continue;
+    if (!groups.has(p.key)) groups.set(p.key,[]);
+    groups.get(p.key).push(row);
+  }
+  const work = [...groups.entries()].sort(([a],[b])=>a.localeCompare(b));
+  const start = day % (work.length || 1);
+  const queue = [], fallback = [];
+  for (const [key,gaps] of [...work.slice(start),...work.slice(0,start)]) {
+    gaps.sort((a,b)=>compare(a.version,b.version));
+    queue.push({key,row:gaps.pop()});
+    if (gaps.length) fallback.push({key,row:gaps[day % gaps.length]});
+  }
+  // Reserve one attempt for older gaps even when many lines have updates.
+  if (limit > 1 && queue.length >= limit && fallback.length)
+    return [...queue.slice(0,limit-1),fallback[0]];
+  return queue.concat(fallback).slice(0,limit);
+}
+
+export async function triage(rows, run = verify, day = Math.floor(Date.now()/86400000)) {
+  for (const {key,row} of plan(rows,profiles(),day)) {
     try {
-      const result = await verify(row.version);
+      const result = await run(key,row.version);
       rows.splice(rows.indexOf(row),1);
-      return result;
+      return {...result,key};
     } catch (err) {
       row.reason = err.message;
     }
@@ -138,8 +158,9 @@ export async function triageResend(rows, verify = verifyResend, day = Math.floor
 }
 
 export function report(rows, verified) {
+  const policy = verified && target(verified.key,verified.version);
   return ["## Verified versions and pack revisions", verified
-    ? "- resend@" + verified.version + " — RESEND-006 passed offline at " + verified.ref +
+    ? "- "+policy.dependency+"@" + verified.version + " — "+policy.rules.join(", ")+" passed offline at " + verified.ref +
       " (" + verified.integrity + "). See the published revisions above for publication status."
     : "None from automatic verification.",
     "", "## Needs review / unsupported", "Versions below each line’s earliest pin are unsupported and excluded from forward discovery.", ...(!rows.length ? ["No change detected."] :
@@ -156,13 +177,12 @@ export function dailyTag(previous, requested, verified) {
 
 export function dailyGuard(prior, next, proof) {
   if (!isDeepStrictEqual(prior.packs,next.packs)) {
-    const id = "npm/resend/v6";
+    const {line:id,file} = target(proof?.key,proof?.version);
     const old = prior.packs.findLast(p => p.id === id);
-    if (!old || !proof || !/^6\.\d+\.\d+$/.test(proof.version) ||
+    if (!old || !proof ||
         !/^[a-f0-9]{64}$/.test(proof.digest) || old.releases.includes(proof.version))
       throw Error("Payload drift requires reviewed publication");
     const {version,digest} = proof;
-    const file = id+"/releases/"+version+".json";
     const expected = {...old, commit:next.commit, packVersion:"1.0."+(Number(old.packVersion.split(".")[2])+1),
       files:{...old.files,[file]:digest}, releases:[...old.releases,version].sort(),
       releaseRequires:{...old.releaseRequires,[version]:{}}};
@@ -187,10 +207,10 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const day = Math.floor(Date.now() / 86400000);
   const rows = await discover(lines, async name => (await registry(name,true)).versions,
     inspect, day);
-  const verified = await triageResend(rows);
+  const verified = await triage(rows);
   if (verified && process.env.GITHUB_OUTPUT) {
     fs.appendFileSync(process.env.GITHUB_OUTPUT,
-      "version="+verified.version+"\nref="+verified.ref+"\nintegrity="+verified.integrity+"\n");
+      "profile="+verified.key+"\nversion="+verified.version+"\nref="+verified.ref+"\nintegrity="+verified.integrity+"\n");
   }
   process.stdout.write(report(rows,verified));
 }

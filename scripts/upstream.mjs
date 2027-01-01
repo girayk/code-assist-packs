@@ -424,7 +424,7 @@ async function candidate() {
 
 // ------------------------------------------------------------------ main
 
-export { packEntries, registry, compare };
+export { packEntries, registry, compare, walkRules };
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const command = positional[0];
   if (command === "survey") await survey();
