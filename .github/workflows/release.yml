@@ -152,10 +152,12 @@ jobs:
           retention-days: 7
 
   propose:
-    needs: [survey, catalog]
+    needs: survey
+    outputs:
+      commit: ${{ steps.merge.outputs.commit }}
     timeout-minutes: 15
-    # A repeat on the same catalog day must not stage a second unpublished revision.
-    if: needs.survey.outputs.version != '' && (needs.survey.outputs.merged == '' || needs.catalog.outputs.skipped != 'true')
+    # Recover an unpublished merge before proposing another revision.
+    if: needs.survey.outputs.version != '' && needs.survey.outputs.merged == ''
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -166,7 +168,8 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: "22"
-      - name: Propose only the verified release and request independent checks
+      - id: merge
+        name: Propose only the verified release and request independent checks
         env:
           VERSION: ${{ needs.survey.outputs.version }}
           REF: ${{ needs.survey.outputs.ref }}
@@ -202,19 +205,48 @@ jobs:
           echo "Protected validation for $pr at $head" >> "$GITHUB_STEP_SUMMARY"
           node scripts/protected-merge.mjs "$number" "$head" 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
 
+  replay:
+    needs: [survey, propose]
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      merged: ${{ steps.verify.outputs.merged }}
+      digest: ${{ steps.verify.outputs.digest }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.propose.outputs.commit }}
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+      - id: verify
+        run: |
+          git fetch --depth=1 origin refs/heads/catalog-v2
+          git show FETCH_HEAD:index.json > "$RUNNER_TEMP/previous.json"
+          node scripts/resend.mjs recheck "$RUNNER_TEMP/previous.json"
+      - env:
+          EXPECTED: ${{ needs.survey.outputs.version }}
+          ACTUAL: ${{ steps.verify.outputs.merged }}
+          COMMIT: ${{ needs.propose.outputs.commit }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$COMMIT"
+          test -n "$ACTUAL" && test "$ACTUAL" = "$EXPECTED"
+
   catalog:
-    needs: survey
+    needs: [survey, propose, replay]
     if: >-
       !cancelled() && github.ref == 'refs/heads/main' &&
       ((github.event_name == 'workflow_dispatch' && !inputs.daily) ||
-       needs.survey.result == 'success')
+       (needs.survey.result == 'success' && (needs.propose.result == 'skipped' || needs.replay.result == 'success')))
     permissions:
       contents: write
       actions: read
       pull-requests: read
-    outputs:
-      skipped: ${{ steps.sign.outputs.skip }}
     env:
+      SOURCE_SHA: ${{ needs.propose.outputs.commit || github.sha }}
       TAG: ${{ needs.survey.outputs.tag || inputs.catalog }}
     runs-on: ubuntu-latest
     steps:
@@ -225,6 +257,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           path: packs
+          ref: ${{ env.SOURCE_SHA }}
       - uses: ./packs/.github/actions/catalog-check
         with:
           engine-token: ${{ secrets.ENGINE_TOKEN || github.token }}
@@ -233,14 +266,19 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          result=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/validate.yml/runs?branch=main&head_sha=$GITHUB_SHA&per_page=1" --jq '.workflow_runs[0] | select(.event=="push" or .event=="workflow_dispatch") | .conclusion')
-          test "$result" = success
+          for attempt in {1..40}; do
+            result=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/validate.yml/runs?branch=main&head_sha=$SOURCE_SHA&per_page=1" --jq '.workflow_runs[0] | select(.event=="push" or .event=="workflow_dispatch") | .conclusion // ""')
+            if [ "$result" = success ]; then exit 0; fi
+            test -z "$result"
+            sleep 15
+          done
+          exit 1
       - name: Match merged release to its checked PR head
-        if: needs.survey.result == 'success' && needs.survey.outputs.merged != ''
+        if: needs.survey.result == 'success' && (needs.replay.outputs.merged || needs.survey.outputs.merged) != ''
         working-directory: packs
         env:
           GH_TOKEN: ${{ github.token }}
-          VERSION: ${{ needs.survey.outputs.merged }}
+          VERSION: ${{ (needs.replay.outputs.merged || needs.survey.outputs.merged) }}
         run: |
           set -euo pipefail
           file="npm/resend/v6/releases/$VERSION.json"
@@ -261,7 +299,7 @@ jobs:
         run: |
           set -euo pipefail
           node --input-type=module -e 'import {checkReaderPin} from "./scripts/catalog.mjs"; checkReaderPin()'
-          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$SOURCE_SHA"
           if [ "$BOOTSTRAP" = true ]; then
             test -z "$(git ls-remote --heads origin refs/heads/catalog-v2)"
             git worktree add --orphan -b catalog-v2 ../channel
@@ -274,10 +312,10 @@ jobs:
         working-directory: packs
         env:
           PACKS_SIGNING_KEY: ${{ secrets.PACKS_SIGNING_KEY }}
-          RECHECKED_VERSION: ${{ needs.survey.outputs.merged }}
-          RECHECKED_DIGEST: ${{ needs.survey.outputs.digest }}
+          RECHECKED_VERSION: ${{ (needs.replay.outputs.merged || needs.survey.outputs.merged) }}
+          RECHECKED_DIGEST: ${{ needs.replay.outputs.digest || needs.survey.outputs.digest }}
           MODE: ${{ needs.survey.result == 'success' && 'daily' || inputs.bootstrap && 'bootstrap' || 'publish' }}
-        run: node scripts/catalog.mjs "$MODE" "$TAG" "$GITHUB_SHA" ../channel ../engine ../prior-reader ../reader
+        run: node scripts/catalog.mjs "$MODE" "$TAG" "$SOURCE_SHA" ../channel ../engine ../prior-reader ../reader
       - name: Record daily report even after a manual publication
         if: needs.survey.result == 'success'
         working-directory: channel
@@ -290,7 +328,7 @@ jobs:
           git add daily
           if [ "$SKIP" = true ] && ! git diff --cached --quiet; then
             git -c user.name=github-actions -c user.email=github-actions[bot]@users.noreply.github.com commit -m "Record daily survey for $TAG"
-            test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
+            test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$SOURCE_SHA"
             git push origin HEAD:refs/heads/catalog-v2
           fi
       - name: Publish immutable snapshot before atomic channel update
@@ -300,20 +338,20 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$SOURCE_SHA"
           previous_latest=$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq .tag_name)
           test -n "$previous_latest"
           # Resume after publication only if both public assets match exactly.
           if ! gh release view "$TAG" >/dev/null 2>&1; then
             gh release create "$TAG" index.json index.json.sig \
-              --target "$GITHUB_SHA" --prerelease --latest=false --title "$TAG" --notes "Signed revision catalog"
+              --target "$SOURCE_SHA" --prerelease --latest=false --title "$TAG" --notes "Signed revision catalog"
           fi
           if [ "$(gh release view "$TAG" --json isDraft --jq .isDraft)" = true ]; then
-            trap 'echo "::error::Draft $TAG needs manual recovery. Verify existing tag, target $GITHUB_SHA and both uploaded signed assets. Never replace mismatches."' ERR
-            test "$(gh release view "$TAG" --json targetCommitish --jq .targetCommitish)" = "$GITHUB_SHA"
+            trap 'echo "::error::Draft $TAG needs manual recovery. Verify existing tag, target $SOURCE_SHA and both uploaded signed assets. Never replace mismatches."' ERR
+            test "$(gh release view "$TAG" --json targetCommitish --jq .targetCommitish)" = "$SOURCE_SHA"
             test "$(gh release view "$TAG" --json isPrerelease --jq .isPrerelease)" = true
             git fetch --depth=1 origin "refs/tags/$TAG"
-            test "$(git rev-parse 'FETCH_HEAD^{commit}')" = "$GITHUB_SHA"
+            test "$(git rev-parse 'FETCH_HEAD^{commit}')" = "$SOURCE_SHA"
             test "$(gh release view "$TAG" --json assets --jq '.assets | length')" = 2
             gh release download "$TAG" --dir ../draft -p index.json -p index.json.sig
             cmp index.json ../draft/index.json
@@ -324,14 +362,14 @@ jobs:
           test "$(gh release view "$TAG" --json isDraft --jq .isDraft)" = false
           test "$(gh release view "$TAG" --json isPrerelease --jq .isPrerelease)" = true
           git fetch --depth=1 origin "refs/tags/$TAG"
-          test "$(git rev-parse 'FETCH_HEAD^{commit}')" = "$GITHUB_SHA"
+          test "$(git rev-parse 'FETCH_HEAD^{commit}')" = "$SOURCE_SHA"
           gh release download "$TAG" --dir ../published -p index.json -p index.json.sig
           cmp index.json ../published/index.json
           cmp index.json.sig ../published/index.json.sig
           git add channel.json index.json index.json.sig rules.json rules.json.sig
           git -c user.name=github-actions -c user.email=github-actions[bot]@users.noreply.github.com commit -m "Advance catalog to $TAG"
           test "$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq .tag_name)" = "$previous_latest"
-          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$SOURCE_SHA"
           git push origin HEAD:refs/heads/catalog-v2
 
           # Promote only after the signed channel is live. Never replace assets.

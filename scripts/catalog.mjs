@@ -1,4 +1,4 @@
-import { dailyGuard } from "./daily.mjs";
+import { dailyGuard, dailyTag } from "./daily.mjs";
 import { execFileSync } from "node:child_process";
 import { createPrivateKey, createPublicKey } from "node:crypto";
 import os from "node:os";
@@ -153,7 +153,8 @@ export function validateTree(
   return { index, history };
 }
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const [mode, release, commit, stateDir, ...engines] = process.argv.slice(2);
+  const [mode, requested, commit, stateDir, ...engines] = process.argv.slice(2);
+  let release = requested;
   if (!["check", "publish", "bootstrap", "daily"].includes(mode))
     throw Error("Expected check, publish, daily or bootstrap");
   if (mode !== "check") checkReaderPin();
@@ -177,8 +178,8 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
         );
 
   if (mode === "daily") {
-    if (!/^catalog-\d{4}\.\d{2}\.\d{2}\.0$/.test(release)) throw Error("Invalid daily tag");
-    if (previous.index.release.slice(0,18) === release.slice(0,18)) {
+    release = dailyTag(previous.index.release, requested, process.env.RECHECKED_VERSION);
+    if (!release) {
       console.log("Catalog already published today");
       if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, "skip=true\n");
       process.exit(0);
@@ -200,6 +201,8 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
       createPrivateKey(process.env.PACKS_SIGNING_KEY),
     );
     verifySnapshot(snapshot, trusted);
+    if (mode === "daily" && process.env.GITHUB_ENV)
+      fs.appendFileSync(process.env.GITHUB_ENV, "TAG="+release+"\n");
     for (const [name, bytes] of Object.entries(snapshot))
       fs.writeFileSync(path.join(stateDir, name), bytes);
   }
