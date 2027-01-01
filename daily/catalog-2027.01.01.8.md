@@ -1,0 +1,224 @@
+# catalog-2027.01.01.8
+
+## Published since the last daily report
+- `npm/@nestjs/mongoose/v12@1.0.1` — 12.0.3
+
+## Verified versions and pack revisions
+- @nestjs/mongoose@12.0.3 — NEST-MONGOOSE-001, NEST-MONGOOSE-003, NEST-MONGOOSE-004, NEST-MONGOOSE-006 passed offline at 0e5334c750edc5682ede6b47794eab492ec2e6b6 (sha512-LPEAJW5pjrb1cZrfQ9Q+GDL/hYn0k/etdOkpSF3dwU2BmplLvrCWvs8afBEQvDuYkrBbhY4OARf+EEFHbtlWtQ==). See the published revisions above for publication status.
+
+## Needs review / unsupported
+Versions below each line’s earliest pin are unsupported and excluded from forward discovery.
+- `@anthropic-ai/sdk@1.24.0` — proof review queued, runtime tests required
+- `@anthropic-ai/sdk@1.25.0` — proof review queued, runtime tests required
+- `@aws-sdk/client-s3@3.1190.0` — proof review queued, runtime tests required
+- `@aws-sdk/client-s3@3.1191.0` — proof review queued, runtime tests required
+- `@aws-sdk/client-s3@3.1192.0` — proof review queued, runtime tests required
+- `@aws-sdk/client-s3@3.1193.0` — proof review queued, runtime tests required
+- `@aws-sdk/client-s3@3.1195.0` — proof review queued, runtime tests required
+- `@aws-sdk/client-s3@3.1196.0` — proof review queued, runtime tests required
+- `@aws-sdk/client-s3@3.1197.0` — missing immutable upstream ref
+- `@aws-sdk/client-s3@3.1198.0` — missing immutable upstream ref
+- `@aws-sdk/client-s3@3.1199.0` — missing immutable upstream ref
+- `@aws-sdk/client-s3@3.1200.0` — missing immutable upstream ref
+- `@mikro-orm/core@7.2.14` — incomplete or changed proof
+- `@mikro-orm/core@7.2.16` — incomplete or changed proof
+- `@mikro-orm/core@7.2.17` — proof review queued, runtime tests required
+- `@mikro-orm/postgresql@7.2.14` — explicit companion pins required
+- `@mikro-orm/postgresql@7.2.15` — explicit companion pins required
+- `@mikro-orm/postgresql@7.2.16` — explicit companion pins required
+- `@mikro-orm/postgresql@7.2.17` — explicit companion pins required
+- `@nestjs/bullmq@12.1.0` — explicit companion pins required
+- `@nestjs/cache-manager@12.0.6` — explicit companion pins required
+- `@nestjs/cli@12.1.0` — proof review queued, runtime tests required
+- `@nestjs/config@12.1.2` — proof review queued, runtime tests required
+- `@nestjs/core@12.7.0` — explicit companion pins required
+- `@nestjs/core@12.7.1` — explicit companion pins required
+- `@nestjs/core@12.7.3` — explicit companion pins required
+- `@nestjs/core@12.7.4` — explicit companion pins required
+- `@nestjs/core@12.7.5` — explicit companion pins required
+- `@nestjs/core@12.8.0` — explicit companion pins required
+- `@nestjs/cqrs@12.2.0` — explicit companion pins required
+- `@nestjs/event-emitter@12.0.4` — proof review queued, runtime tests required
+- `@nestjs/graphql@14.3.0` — proof review queued, runtime tests required
+- `@nestjs/graphql@14.3.1` — proof review queued, runtime tests required
+- `@nestjs/graphql@14.3.2` — proof review queued, runtime tests required
+- `@nestjs/jwt@12.0.6` — proof review queued, runtime tests required
+- `@nestjs/microservices@12.7.3` — explicit companion pins required
+- `@nestjs/microservices@12.7.4` — explicit companion pins required
+- `@nestjs/microservices@12.7.5` — explicit companion pins required
+- `@nestjs/microservices@12.7.6` — explicit companion pins required
+- `@nestjs/microservices@12.8.0` — explicit companion pins required
+- `@nestjs/platform-fastify@12.7.3` — proof review queued, runtime tests required
+- `@nestjs/platform-fastify@12.7.4` — proof review queued, runtime tests required
+- `@nestjs/platform-fastify@12.7.5` — proof review queued, runtime tests required
+- `@nestjs/platform-fastify@12.7.6` — proof review queued, runtime tests required
+- `@nestjs/platform-fastify@12.8.0` — proof review queued, runtime tests required
+- `@nestjs/schedule@12.0.5` — explicit companion pins required
+- `@nestjs/swagger@12.2.0` — npm gitHead and upstream tag match failed
+- `@nestjs/testing@12.7.0` — explicit companion pins required
+- `@nestjs/testing@12.7.1` — explicit companion pins required
+- `@nestjs/testing@12.7.3` — explicit companion pins required
+- `@nestjs/testing@12.7.4` — explicit companion pins required
+- `@nestjs/testing@12.7.5` — explicit companion pins required
+- `@nestjs/testing@12.7.6` — explicit companion pins required
+- `@nestjs/testing@12.8.0` — explicit companion pins required
+- `@nestjs/websockets@12.7.3` — explicit companion pins required
+- `@nestjs/websockets@12.7.4` — explicit companion pins required
+- `@nestjs/websockets@12.7.5` — explicit companion pins required
+- `@nestjs/websockets@12.7.6` — explicit companion pins required
+- `@nestjs/websockets@12.8.0` — explicit companion pins required
+- `@reduxjs/toolkit@2.17.0` — proof review queued, runtime tests required
+- `@sentry/node@11.29.0` — proof review queued, runtime tests required
+- `@sentry/node@11.30.0` — proof review queued, runtime tests required
+- `@supabase/supabase-js@2.121.0` — upstream package identity failed
+- `@sveltejs/kit@3.6.0` — proof review queued, runtime tests required
+- `@sveltejs/kit@3.7.0` — proof review queued, runtime tests required
+- `@sveltejs/kit@3.7.1` — proof review queued, runtime tests required
+- `@tanstack/react-query@5.108.8` — proof review queued, runtime tests required
+- `@tanstack/react-query@5.108.9` — proof review queued, runtime tests required
+- `@tanstack/react-query@5.108.10` — npm integrity or dependency lock failed
+- `@tanstack/react-query@5.108.11` — npm integrity or dependency lock failed
+- `@tanstack/react-router@1.172.0` — npm integrity or dependency lock failed
+- `@tanstack/react-table@9.3.3` — proof review queued, runtime tests required
+- `@tanstack/react-table@9.3.4` — proof review queued, runtime tests required
+- `@tanstack/react-table@9.3.5` — proof review queued, runtime tests required
+- `@tanstack/react-table@9.3.6` — proof review queued, runtime tests required
+- `@tanstack/react-table@9.3.7` — proof review queued, runtime tests required
+- `@tanstack/react-table@9.3.8` — proof review queued, runtime tests required
+- `@vitejs/plugin-react@6.4.0` — proof review queued, runtime tests required
+- `ai@7.1.16` — proof review queued, runtime tests required
+- `ai@7.1.17` — proof review queued, runtime tests required
+- `ai@7.1.18` — proof review queued, runtime tests required
+- `ai@7.1.19` — proof review queued, runtime tests required
+- `ai@7.1.20` — proof review queued, runtime tests required
+- `ai@7.1.21` — proof review queued, runtime tests required
+- `ai@7.1.22` — proof review queued, runtime tests required
+- `ai@7.1.23` — proof review queued, runtime tests required
+- `astro@7.5.3` — proof review queued, runtime tests required
+- `astro@7.5.4` — proof review queued, runtime tests required
+- `astro@7.5.5` — proof review queued, runtime tests required
+- `astro@7.5.6` — proof review queued, runtime tests required
+- `astro@7.5.7` — proof review queued, runtime tests required
+- `astro@7.5.8` — proof review queued, runtime tests required
+- `axios@1.23.0` — proof review queued, runtime tests required
+- `better-auth@1.7.32` — proof review queued, runtime tests required
+- `bullmq@6.8.0` — proof review queued, runtime tests required
+- `bullmq@6.9.0` — proof review queued, runtime tests required
+- `bullmq@6.9.1` — proof review queued, runtime tests required
+- `bullmq@6.9.2` — proof review queued, runtime tests required
+- `bullmq@6.9.4` — proof review queued, runtime tests required
+- `bullmq@6.9.5` — proof review queued, runtime tests required
+- `bullmq@6.9.6` — proof review queued, runtime tests required
+- `bullmq@6.9.7` — proof review queued, runtime tests required
+- `bullmq@6.9.8` — proof review queued, runtime tests required
+- `bullmq@6.9.9` — proof review queued, runtime tests required
+- `bullmq@6.9.10` — proof review queued, runtime tests required
+- `bullmq@6.9.11` — proof review queued, runtime tests required
+- `bullmq@6.9.12` — proof review queued, runtime tests required
+- `bullmq@6.9.13` — proof review queued, runtime tests required
+- `elysia@1.4.34` — proof review queued, runtime tests required
+- `graphql@17.2.0` — proof review queued, runtime tests required
+- `hono@5.0.4` — proof review queued, runtime tests required
+- `hono@5.0.5` — proof review queued, runtime tests required
+- `hono@5.0.7` — proof review queued, runtime tests required
+- `hono@5.0.8` — proof review queued, runtime tests required
+- `i18next@27.2.13` — proof review queued, runtime tests required
+- `i18next@27.2.14` — proof review queued, runtime tests required
+- `i18next@27.2.15` — proof review queued, runtime tests required
+- `i18next@27.2.16` — proof review queued, runtime tests required
+- `i18next@27.2.17` — proof review queued, runtime tests required
+- `mongoose@9.13.7` — proof review queued, runtime tests required
+- `mongoose@9.14.0` — proof review queued, runtime tests required
+- `mongoose@9.14.1` — proof review queued, runtime tests required
+- `mongoose@9.14.2` — proof review queued, runtime tests required
+- `next@16.0.0` — proof review queued, runtime tests required
+- `next@16.0.1` — proof review queued, runtime tests required
+- `next@16.0.2` — proof review queued, runtime tests required
+- `next@16.0.3` — proof review queued, runtime tests required
+- `next@16.0.4` — proof review queued, runtime tests required
+- `next@16.0.5` — proof review queued, runtime tests required
+- `next@16.0.6` — proof review queued, runtime tests required
+- `next@16.0.7` — proof review queued, runtime tests required
+- `next@16.0.8` — proof review queued, runtime tests required
+- `next@16.0.9` — proof review queued, runtime tests required
+- `next@16.0.10` — proof review queued, runtime tests required
+- `next@16.0.11` — proof review queued, runtime tests required
+- `next@16.1.0` — proof review queued, runtime tests required
+- `next@16.1.1` — proof review queued, runtime tests required
+- `next@16.1.2` — proof review queued, runtime tests required
+- `next@16.1.3` — proof review queued, runtime tests required
+- `next@16.1.4` — proof review queued, runtime tests required
+- `next@16.1.5` — proof review queued, runtime tests required
+- `next@16.1.6` — proof review queued, runtime tests required
+- `next@16.1.7` — proof review queued, runtime tests required
+- `next@16.2.0` — proof review queued, runtime tests required
+- `next@16.2.1` — proof review queued, runtime tests required
+- `next@16.2.2` — proof review queued, runtime tests required
+- `next@16.2.3` — proof review queued, runtime tests required
+- `next@16.2.4` — proof review queued, runtime tests required
+- `next@16.2.5` — proof review queued, runtime tests required
+- `next@16.2.6` — proof review queued, runtime tests required
+- `next@16.2.7` — proof review queued, runtime tests required
+- `next@16.2.8` — proof review queued, runtime tests required
+- `next@16.2.9` — proof review queued, runtime tests required
+- `next@16.2.10` — proof review queued, runtime tests required
+- `next@16.2.11` — proof review queued, runtime tests required
+- `next@16.2.12` — proof review queued, runtime tests required
+- `next@16.3.0` — proof review queued, runtime tests required
+- `next@16.3.1` — proof review queued, runtime tests required
+- `next@16.3.2` — proof review queued, runtime tests required
+- `next@16.3.3` — proof review queued, runtime tests required
+- `next@16.3.4` — proof review queued, runtime tests required
+- `next@16.3.6` — proof review queued, runtime tests required
+- `next@16.3.7` — proof review queued, runtime tests required
+- `next@16.3.8` — proof review queued, runtime tests required
+- `next@16.4.0` — proof review queued, runtime tests required
+- `next@16.4.1` — proof review queued, runtime tests required
+- `next@16.4.2` — proof review queued, runtime tests required
+- `next@16.4.3` — proof review queued, runtime tests required
+- `next@16.4.4` — proof review queued, runtime tests required
+- `next@16.4.5` — proof review queued, runtime tests required
+- `next@16.4.6` — proof review queued, runtime tests required
+- `next@16.5.0` — proof review queued, runtime tests required
+- `next@16.5.1` — proof review queued, runtime tests required
+- `next@16.5.3` — proof review queued, runtime tests required
+- `nodemailer@10.6.7` — proof review queued, runtime tests required
+- `nodemailer@10.6.8` — proof review queued, runtime tests required
+- `nodemailer@10.6.9` — proof review queued, runtime tests required
+- `nodemailer@10.6.10` — proof review queued, runtime tests required
+- `nodemailer@10.6.11` — proof review queued, runtime tests required
+- `nodemailer@11.0.0` — unsupported major
+- `nodemailer@11.0.1` — unsupported major
+- `nodemailer@11.0.2` — unsupported major
+- `nodemailer@11.1.0` — unsupported major
+- `nodemailer@11.2.0` — unsupported major
+- `nodemailer@11.2.1` — unsupported major
+- `nodemailer@11.3.0` — unsupported major
+- `nodemailer@11.3.1` — unsupported major
+- `nodemailer@11.4.0` — unsupported major
+- `nodemailer@11.4.1` — unsupported major
+- `openai@7.80.0` — proof review queued, runtime tests required
+- `openai@7.81.0` — proof review queued, runtime tests required
+- `openai@7.82.0` — proof review queued, runtime tests required
+- `openai@7.83.0` — proof review queued, runtime tests required
+- `openapi-react-query@1.0.0` — unsupported major
+- `pg-boss@12.42.0` — proof review queued, runtime tests required
+- `pg-boss@12.42.1` — proof review queued, runtime tests required
+- `pg-boss@12.42.2` — proof review queued, runtime tests required
+- `pg-boss@12.43.0` — proof review queued, runtime tests required
+- `pg-boss@12.44.0` — proof review queued, runtime tests required
+- `pg-boss@12.44.1` — proof review queued, runtime tests required
+- `react-hook-form@7.94.0` — proof review queued, runtime tests required
+- `react-hook-form@7.95.0` — proof review queued, runtime tests required
+- `react-i18next@18.0.4` — proof review queued, runtime tests required
+- `react-i18next@18.0.5` — proof review queued, runtime tests required
+- `react-i18next@18.0.6` — proof review queued, runtime tests required
+- `svelte@5.62.0` — proof review queued, runtime tests required
+- `svelte@5.63.0` — proof review queued, runtime tests required
+- `svelte@5.63.1` — proof review queued, runtime tests required
+- `svelte@5.64.0` — proof review queued, runtime tests required
+- `vite@8.4.3` — proof review queued, runtime tests required
+- `vite@8.4.4` — proof review queued, runtime tests required
+- `vite@8.4.5` — proof review queued, runtime tests required
+- `vue@3.5.49` — proof review queued, runtime tests required
+- `zustand@5.1.1` — proof review queued, runtime tests required
