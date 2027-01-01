@@ -107,7 +107,7 @@ test("catalog release promotes the verified snapshot to Latest only after channe
     "\n  catalog:\n",
   )[1];
   const creation = job.indexOf("gh release create");
-  const advance = job.lastIndexOf("git push origin");
+  const advance = job.indexOf("git push origin");
   assert.ok(creation > 0 && advance > creation);
   assert.match(
     job.slice(creation).split("\n          fi")[0],
