@@ -43,7 +43,7 @@ test("scheduled publication requires successful validation at main and isolates 
   const [survey, publish] = readFileSync(".github/workflows/release.yml","utf8").split("\n  catalog:\n");
   assert.match(survey,/survey:[\s\S]*contents: read[\s\S]*persist-credentials: false[\s\S]*node scripts\/daily.mjs survey/);
   assert.doesNotMatch(publish,/daily.mjs survey|git push .*main|--force/);
-  assert.match(publish,/validate.yml\/runs.*head_sha=\$GITHUB_SHA[\s\S]*success[\s\S]*PACKS_SIGNING_KEY/);
+  assert.match(publish,/validate.yml\/runs.*head_sha=\$SOURCE_SHA[\s\S]*success[\s\S]*PACKS_SIGNING_KEY/);
   assert.match(publish,/git add .*daily/);
 });
 
@@ -56,8 +56,11 @@ test("manual daily recovery shares all daily gates and cannot queue a second unp
   assert.match(survey,/github.event_name == 'schedule' \|\| \(github.event_name == 'workflow_dispatch' && inputs.daily\)/);
   assert.match(catalog,/github.event_name == 'workflow_dispatch' && !inputs.daily[\s\S]*needs.survey.result == 'success'/);
   assert.doesNotMatch(catalog,/github.event_name == 'schedule'/);
-  assert.match(catalog,/skipped: \$\{\{ steps.sign.outputs.skip \}\}/);
-  assert.match(propose,/needs.survey.outputs.merged == '' \|\| needs.catalog.outputs.skipped != 'true'/);
+  assert.match(propose,/needs.survey.outputs.merged == ''/);
+  assert.match(catalog,/needs.replay.result == 'success'/);
+  assert.match(catalog,/needs.propose.outputs.commit \|\| github.sha/);
+  assert.doesNotMatch(catalog,/\$GITHUB_SHA/);
+  assert.match(propose,/replay:[\s\S]*persist-credentials: false[\s\S]*resend.mjs recheck/);
 });
 
 test("daily log lists only newly published exact pins and revisions since the prior log", async () => {
@@ -97,6 +100,8 @@ test("manual same-day snapshot gets one report, cursor drift fails visibly", asy
   writeLog(tmp,index,"first");
   writeLog(tmp,index,"retry");
   assert.match(fs.readFileSync(tmp+"/daily/catalog-2027.01.01.2.md","utf8"),/first/);
+  writeLog(tmp,{...index,release:"catalog-2027.01.01.3"},"another");
+  assert.match(fs.readFileSync(tmp+"/daily/catalog-2027.01.01.3.md","utf8"),/another/);
   fs.writeFileSync(tmp+"/daily/count.json","0");
   assert.throws(()=>writeLog(tmp,{...index,release:"catalog-2027.01.02.0"},"next"));
 });
@@ -183,6 +188,15 @@ test("only a clean bot PR with exact validated head, base, file and protected ch
     run:{event:"workflow_dispatch",head_sha:head,head_branch:branch,conclusion:"success"},
     jobs:[...names,"Isolated Resend verification"].map(name=>({name,conclusion:"success",head_sha:head}))};
   eligible(evidence);
+  const {checkPending}=await import("./protected-merge.mjs");
+  const pending={event:"pull_request",path:".github/workflows/validate.yml",head_sha:head,
+    head_branch:branch,head_repository:{full_name:repo},repository:{full_name:repo},
+    actor:{login:"github-actions[bot]"},pull_requests:[{number:22}]};
+  checkPending(evidence,pending,22);
+  for(const patch of [{head_sha:"other"},{event:"push"},{actor:{login:"other"}},
+    {head_repository:{full_name:"fork"}},{path:"other"},{pull_requests:[{number:23}]}])
+    assert.throws(()=>checkPending(evidence,{...pending,...patch},22));
+  assert.throws(()=>checkPending({...evidence,jobs:[]},pending,22));
   for(const patch of [{base:"other"},{head:"other"},{repo:"fork"},{branch:"other"},{file:"other"},
     {pr:{...evidence.pr,user:{login:"other"}}},{pr:{...evidence.pr,mergeable_state:"blocked"}},
     {files:[{filename:file,status:"modified"}]},{rules:[]},{jobs:evidence.jobs.slice(0,2)},
@@ -198,4 +212,15 @@ test("dispatch is independent and a merge is conditioned on the tested SHA", asy
   const guard=readFileSync("scripts/protected-merge.mjs","utf8");
   assert.match(guard,/eligible\(\{repo[\s\S]*api\("branches\/main"\)[\s\S]*"\/merge".*"sha="\+head/);
   assert.doesNotMatch(guard,/--admin|--auto|git push/);
+});
+
+test("daily publication increments only for same-day reverified additions", async()=>{
+  const {dailyTag}=await import("./daily.mjs");
+  const tag="catalog-2027.01.01.0", old="catalog-2027.01.01.9";
+  assert.equal(dailyTag(old,tag,""),null);
+  const release=dailyTag(old,tag,"6.51.3");
+  assert.equal(release,"catalog-2027.01.01.10");
+  assert(dailyGuard({release:old,packs:[]},{release,packs:[]}));
+  assert.equal(dailyTag(old,"catalog-2027.01.02.0",""),"catalog-2027.01.02.0");
+  assert.throws(()=>dailyTag(old,old,"6.51.3"));
 });

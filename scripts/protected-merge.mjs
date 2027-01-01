@@ -1,3 +1,4 @@
+import {appendFileSync} from "node:fs";
 import assert from "node:assert/strict";
 import {execFileSync} from "node:child_process";
 import {fileURLToPath} from "node:url";
@@ -5,7 +6,7 @@ import {setTimeout as delay} from "node:timers/promises";
 
 const checks = ["Zero-dependency layout & index check","Full Zod parsePack & unique rule ID validation"];
 
-export function eligible({repo,branch,head,base,file,pr,files,rules,run,jobs}) {
+function checkedProposal({repo,branch,head,base,file,pr,files,rules,run,jobs}) {
   assert(pr.state==="open" && pr.draft===false && pr.user.login==="github-actions[bot]", "Expected open Actions bot PR");
   assert(pr.base.repo.full_name===repo && pr.head.repo.full_name===repo &&
     pr.head.ref===branch && pr.head.sha===head && pr.base.ref==="main" && pr.base.sha===base,
@@ -23,7 +24,23 @@ export function eligible({repo,branch,head,base,file,pr,files,rules,run,jobs}) {
     assert(matching.length===1 && matching[0].head_sha===head && matching[0].conclusion==="success",
       "Missing or unsuccessful check: "+name);
   }
+}
+
+export function eligible(evidence) {
+  checkedProposal(evidence);
+  const {pr}=evidence;
   assert(pr.mergeable===true && pr.mergeable_state==="clean","GitHub merge state: "+pr.mergeable_state);
+}
+
+// Authorize CI only for the exact generated tree after the independent replay.
+export function checkPending(evidence, pending, number) {
+  checkedProposal(evidence);
+  const {repo, head, branch} = evidence;
+  assert(pending.event === "pull_request" && pending.path === ".github/workflows/validate.yml");
+  assert(pending.head_sha === head && pending.head_branch === branch);
+  assert(pending.head_repository.full_name === repo && pending.repository.full_name === repo);
+  assert(pending.actor.login === "github-actions[bot]" && pending.pull_requests.length === 1);
+  assert.equal(pending.pull_requests[0].number, Number(number));
 }
 
 async function merge() {
@@ -39,6 +56,7 @@ async function merge() {
   const latest=()=>api("actions/workflows/validate.yml/runs?event=workflow_dispatch&head_sha="+head+"&per_page=1").workflow_runs[0];
   const previous=latest()?.id;
   gh("workflow","run","validate.yml","--ref",branch);
+  let approved = false;
   for(let attempt=0;attempt<40;attempt++) {
     await delay(15000);
     const run=latest();
@@ -47,14 +65,32 @@ async function merge() {
     const rules=api("rules/branches/main");
     const files=api(path+"/files");
     const pr=api(path);
-    if (pr.mergeable === null && attempt < 39) continue;
+    const evidence = {repo,branch,head,base,file,pr,files,rules,run,jobs};
+    checkedProposal(evidence);
+    const ci = api("actions/workflows/validate.yml/runs?event=pull_request&head_sha="+head+"&per_page=1").workflow_runs[0];
+    if (!ci) continue;
+    if (ci.conclusion === "action_required") {
+      if (!approved) {
+        checkPending(evidence, api("actions/runs/"+ci.id), number);
+        assert.equal(api("branches/main").commit.sha,base);
+        gh("api","-X","POST","repos/"+repo+"/actions/runs/"+ci.id+"/approve");
+        approved = true;
+      }
+      continue;
+    }
+    if (ci.status !== "completed") continue;
+    assert.equal(ci.conclusion,"success","Required PR validation failed");
+    if (pr.mergeable === null || pr.mergeable_state === "blocked") continue;
     eligible({repo,branch,head,base,file,pr,files,rules,run,jobs});
     assert.equal(api("branches/main").commit.sha,base,"Main advanced during checks");
     // Normal GitHub merge with a head precondition. No bypass or deferred merge.
     const result=api(path+"/merge","-X","PUT","-f","sha="+head,"-f","merge_method=squash");
     assert(result.merged===true,result.message);
     console.log("Merged verified PR",number,result.sha);
-    // Token merges need an explicit validation event for the next catalog cycle.
+    assert.match(result.sha,/^[a-f0-9]{40}$/);
+    assert.equal(api("branches/main").commit.sha,result.sha);
+    appendFileSync(process.env.GITHUB_OUTPUT,"commit="+result.sha+"\n");
+    // Token merges need an explicit validation event before signing.
     try {
       gh("workflow","run","validate.yml","--ref","main");
     } catch (err) {

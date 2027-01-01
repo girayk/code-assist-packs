@@ -107,8 +107,7 @@ export function writeLog(dir, index, survey) {
   const daily = path.join(dir,"daily");
   fs.mkdirSync(daily,{recursive:true});
   const cursor = path.join(daily,"count.json");
-  const day = index.release.slice(0,18);
-  if (fs.readdirSync(daily).some(f => f.startsWith(day+".") && f.endsWith(".md"))) return;
+  if (fs.existsSync(path.join(daily,index.release + ".md"))) return;
   const anchor = n => createHash("sha256").update(JSON.stringify(index.packs.slice(0,n))).digest("hex");
   const prior = fs.existsSync(cursor) ? JSON.parse(fs.readFileSync(cursor)) : undefined;
   if (prior !== undefined && prior?.hash !== anchor(prior?.count)) throw Error("Daily report history mismatch");
@@ -141,10 +140,18 @@ export async function triageResend(rows, verify = verifyResend, day = Math.floor
 export function report(rows, verified) {
   return ["## Verified versions and pack revisions", verified
     ? "- resend@" + verified.version + " — RESEND-006 passed offline at " + verified.ref +
-      " (" + verified.integrity + "). Pending protected checks and publication."
+      " (" + verified.integrity + "). See the published revisions above for publication status."
     : "None from automatic verification.",
     "", "## Needs review / unsupported", "Versions below each line’s earliest pin are unsupported and excluded from forward discovery.", ...(!rows.length ? ["No change detected."] :
       rows.map(r => "- `" + r.name + (r.version ? "@" + r.version : "") + "` — " + r.reason)), ""].join("\n");
+}
+
+export function dailyTag(previous, requested, verified) {
+  if (!/^catalog-\d{4}\.\d{2}\.\d{2}\.0$/.test(requested)) throw Error("Invalid daily tag");
+  const day = requested.slice(0,-2);
+  if (!previous.startsWith(day+".")) return requested;
+  if (!verified) return null;
+  return day+"."+(BigInt(previous.slice(day.length+1))+1n);
 }
 
 export function dailyGuard(prior, next, proof) {
@@ -163,7 +170,7 @@ export function dailyGuard(prior, next, proof) {
       throw Error("Only one reverified release may be added");
   }
   if (prior.release === next.release) return false;
-  if (prior.release > next.release) throw Error("Stale date");
+  if (prior.release.localeCompare(next.release,"en",{numeric:true}) > 0) throw Error("Stale date");
   return true;
 }
 
