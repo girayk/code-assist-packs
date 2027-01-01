@@ -38,8 +38,8 @@ jobs:
           engine-token: ${{ secrets.ENGINE_TOKEN || github.token }}
 
   runtime:
-    name: Isolated Resend verification
-    if: github.event_name == 'workflow_dispatch' && startsWith(github.ref, 'refs/heads/renew/resend-')
+    name: Isolated package verification
+    if: github.event_name == 'workflow_dispatch' && startsWith(github.ref, 'refs/heads/renew/')
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
@@ -53,9 +53,10 @@ jobs:
         run: |
           git fetch --depth=1 origin refs/heads/catalog-v2
           git show FETCH_HEAD:index.json > "$RUNNER_TEMP/previous.json"
-          node scripts/resend.mjs recheck "$RUNNER_TEMP/previous.json"
+          node scripts/verify.mjs recheck "$RUNNER_TEMP/previous.json"
       - env:
+          PROFILE: ${{ steps.replay.outputs.profile }}
           VERIFIED: ${{ steps.replay.outputs.merged }}
         run: |
           test -n "$VERIFIED"
-          test "$GITHUB_REF_NAME" = "renew/resend-$VERIFIED"
+          test "$GITHUB_REF_NAME" = "renew/$PROFILE-$VERIFIED"

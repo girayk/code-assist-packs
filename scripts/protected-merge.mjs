@@ -1,3 +1,4 @@
+import {target} from "./profiles.mjs";
 import {appendFileSync} from "node:fs";
 import assert from "node:assert/strict";
 import {execFileSync} from "node:child_process";
@@ -19,7 +20,7 @@ function checkedProposal({repo,branch,head,base,file,pr,files,rules,run,jobs}) {
   assert(checks.every(name=>required.includes(name)),"Missing required validation rules");
   assert(run.event==="workflow_dispatch" && run.head_sha===head && run.head_branch===branch &&
     run.conclusion==="success","Validation did not succeed at expected head");
-  for(const name of new Set([...required,"Isolated Resend verification"])) {
+  for(const name of new Set([...required,"Isolated package verification"])) {
     const matching=jobs.filter(j=>j.name===name);
     assert(matching.length===1 && matching[0].head_sha===head && matching[0].conclusion==="success",
       "Missing or unsuccessful check: "+name);
@@ -48,8 +49,7 @@ async function merge() {
   const [number,head]=process.argv.slice(2);
   assert.match(number,/^\d+$/);
   assert.match(head,/^[a-f0-9]{40}$/);
-  assert.match(VERSION,/^6\.\d+\.\d+$/);
-  const branch="renew/resend-"+VERSION, file="npm/resend/v6/releases/"+VERSION+".json";
+  const {branch,file}=target(process.env.PROFILE,VERSION);
   const gh=(...args)=>execFileSync("gh",args,{encoding:"utf8",timeout:30000});
   const api=(path,...args)=>JSON.parse(gh("api","repos/"+repo+"/"+path,...args));
   const path="pulls/"+number;

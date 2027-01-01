@@ -60,7 +60,7 @@ test("manual daily recovery shares all daily gates and cannot queue a second unp
   assert.match(catalog,/needs.replay.result == 'success'/);
   assert.match(catalog,/needs.propose.outputs.commit \|\| github.sha/);
   assert.doesNotMatch(catalog,/\$GITHUB_SHA/);
-  assert.match(propose,/replay:[\s\S]*persist-credentials: false[\s\S]*resend.mjs recheck/);
+  assert.match(propose,/replay:[\s\S]*persist-credentials: false[\s\S]*verify.mjs recheck/);
 });
 
 test("daily log lists only newly published exact pins and revisions since the prior log", async () => {
@@ -112,26 +112,26 @@ test("publisher checks final head and stops on an unverifiable draft", async () 
 });
 
 test("Resend proof gate rejects partial coverage, changed links and altered integrity", async () => {
-  const {checkProof,installPlan} = await import("./resend.mjs");
-  const lock = JSON.parse((await import("node:fs")).readFileSync("scripts/resend/package-lock.json"));
+  const {checkProof,installPlan} = await import("./verify.mjs");
+  const lock = JSON.parse((await import("node:fs")).readFileSync("verification/resend/package-lock.json"));
   const meta = {...lock.packages["node_modules/resend"],name:"resend"};
   meta.dist={integrity:meta.integrity,tarball:meta.resolved};
-  assert.equal(installPlan(meta).packages["node_modules/resend"].integrity,meta.integrity);
-  assert.throws(()=>installPlan({...meta,dist:{...meta.dist,integrity:"sha512-"+"A".repeat(86)+"=="}}));
-  assert.throws(()=>installPlan({...meta,dependencies:{}}));
+  assert.equal(installPlan(meta,"resend").packages["node_modules/resend"].integrity,meta.integrity);
+  assert.throws(()=>installPlan({...meta,dist:{...meta.dist,integrity:"sha512-"+"A".repeat(86)+"=="}},"resend"));
+  assert.throws(()=>installPlan({...meta,dependencies:{}},"resend"));
   const s={blocking:1,pinned:1,review:[],stats:{same:2,shifted:0,external:0,changed:0,missing:0}};
-  checkProof(s);
-  assert.throws(()=>checkProof({...s,blocking:2}));
-  assert.throws(()=>checkProof({...s,stats:{...s.stats,changed:1}}));
+  checkProof(s,1);
+  assert.throws(()=>checkProof({...s,blocking:2},1));
+  assert.throws(()=>checkProof({...s,stats:{...s.stats,changed:1}},1));
 });
 
 test("only exact isolated successes move out of review",async()=>{
-  const {triageResend} = await import("./daily.mjs");
+  const {triage} = await import("./daily.mjs");
   const rows = ["6.51.0","6.51.3","7.0.0"].map(version=>({name:"resend",version,reason:"pending"}));
-  await triageResend(rows,async()=>{throw Error("isolated runtime controls failed")});
+  await triage(rows,async()=>{throw Error("isolated runtime controls failed")});
   assert.match(rows[1].reason,/runtime controls failed/);
   assert.equal(rows.length,3);
-  const result = await triageResend(rows,async version=>({version,ref:"a".repeat(40),integrity:"pinned"}));
+  const result = await triage(rows,async (key,version)=>({version,ref:"a".repeat(40),integrity:"pinned"}));
   assert.equal(result.version,"6.51.3");
   assert.deepEqual(rows.map(r=>r.version),["6.51.0","7.0.0"]);
   assert.match(report(rows,result),/6.51.3.*RESEND-006/);
@@ -150,7 +150,7 @@ test("daily signer admits only the reverified additive Resend file",()=>{
     releaseRequires:{[version]:{}},packVersion:"1.0.1",commit:"b"};
   const old={release:"catalog-2027.01.01.0",packs:[before]};
   const next={release:"catalog-2027.01.02.0",commit:"b",packs:[before,after]};
-  const proof={version,digest:"b".repeat(64)};
+  const proof={key:"resend",version,digest:"b".repeat(64)};
   assert.throws(()=>dailyGuard(old,next));
   assert.throws(()=>dailyGuard(old,next,{...proof,digest:"a".repeat(64)}));
   assert(dailyGuard(old,next,proof));
@@ -159,12 +159,12 @@ test("daily signer admits only the reverified additive Resend file",()=>{
 });
 
 test("failed newest candidate falls back fairly with at most two attempts per day",async()=>{
-  const {triageResend}=await import("./daily.mjs");
+  const {triage}=await import("./daily.mjs");
   const list=()=>[1,2,3,4].map(v=>({name:"resend",version:"6.0."+v}));
   const seen=[];
   for(let day=0;day<3;day++) {
     const rows=list();
-    const selected=await triageResend(rows,async version=>{
+    const selected=await triage(rows,async (key,version)=>{
       seen.push(version);
       if(version!=="6.0.2") throw Error("failed proof");
       return {version};
@@ -186,7 +186,7 @@ test("only a clean bot PR with exact validated head, base, file and protected ch
     files:[{filename:file,status:"added"}],
     rules:[{type:"pull_request"},{type:"required_status_checks",parameters:{required_status_checks:names.map(context=>({context}))}}],
     run:{event:"workflow_dispatch",head_sha:head,head_branch:branch,conclusion:"success"},
-    jobs:[...names,"Isolated Resend verification"].map(name=>({name,conclusion:"success",head_sha:head}))};
+    jobs:[...names,"Isolated package verification"].map(name=>({name,conclusion:"success",head_sha:head}))};
   eligible(evidence);
   const {checkPending}=await import("./protected-merge.mjs");
   const pending={event:"pull_request",path:".github/workflows/validate.yml",head_sha:head,
@@ -207,7 +207,7 @@ test("only a clean bot PR with exact validated head, base, file and protected ch
 test("dispatch is independent and a merge is conditioned on the tested SHA", async()=>{
   const {readFileSync}=await import("node:fs");
   const workflow=readFileSync(".github/workflows/validate.yml","utf8").split("\n  runtime:\n")[1];
-  assert.match(workflow,/persist-credentials: false[\s\S]*resend.mjs recheck[\s\S]*test -n "\$VERIFIED"/);
+  assert.match(workflow,/persist-credentials: false[\s\S]*verify.mjs recheck[\s\S]*test -n "\$VERIFIED"/);
   assert.doesNotMatch(workflow,/secrets\.|write|GH_TOKEN/);
   const guard=readFileSync("scripts/protected-merge.mjs","utf8");
   assert.match(guard,/eligible\(\{repo[\s\S]*api\("branches\/main"\)[\s\S]*"\/merge".*"sha="\+head/);
@@ -223,4 +223,69 @@ test("daily publication increments only for same-day reverified additions", asyn
   assert(dailyGuard({release:old,packs:[]},{release,packs:[]}));
   assert.equal(dailyTag(old,"catalog-2027.01.02.0",""),"catalog-2027.01.02.0");
   assert.throws(()=>dailyTag(old,old,"6.51.3"));
+});
+
+test("reviewed profiles cover distinct lines and cannot escape their package",async()=>{
+  const {profiles,target}=await import("./profiles.mjs");
+  const {release,installPlan}=await import("./verify.mjs");
+  const fs=await import("node:fs");
+  const policies=profiles();
+  for(const p of policies){
+    const lock=JSON.parse(fs.readFileSync(p.dir+"/package-lock.json"));
+    const entry=lock.packages["node_modules/"+p.dependency];
+    const meta={...entry,name:p.dependency,dist:{tarball:entry.resolved,integrity:entry.integrity}};
+    assert.deepEqual(installPlan(meta,p.key),lock);
+    assert(fs.statSync(p.dir+"/verify.cjs").isFile());
+    const pin=release(p.key,entry.version,"a".repeat(40));
+    assert.deepEqual(Object.keys(pin.rules),p.rules);
+    for(const links of Object.values(pin.rules))
+      for(const link of Object.values(links)) assert(link.includes("/blob/"+"a".repeat(40)+"/"));
+  }
+  assert.equal(target("swagger","12.2.0").file,"npm/@nestjs/swagger/v12/releases/12.2.0.json");
+  assert.throws(()=>target("../resend","6.51.3"));
+  assert.throws(()=>target("mysql2","6.51.3"));
+  assert.throws(()=>target("swagger","12.2.0/../../other"));
+  assert.throws(()=>target("unknown","1.0.0"));
+  const saved=JSON.parse(fs.readFileSync("npm/resend/v6/releases/6.51.3.json"));
+  assert.deepEqual(release("resend",saved.version,saved.rules["RESEND-006"].source.split("/blob/")[1].slice(0,40)),saved);
+});
+
+test("1200 lines share bounded discovery, skip known versions and rotate fairly",async()=>{
+  const {plan}=await import("./daily.mjs");
+  const lines=Array.from({length:1200},(_,i)=>({key:"p"+i,name:"p"+i,dependency:"p"+i,
+    major:"1",version:"1.0.0",releases:["1.0.1.json"],pack:{}}));
+  let active=0,peak=0,requests=0;
+  const rows=await discover(lines,async()=>{
+    requests++;
+    peak=Math.max(peak,++active);
+    await Promise.resolve();
+    active--;
+    return ["1.0.0","1.0.1","1.0.2","1.1.0","1.2.0-beta"];
+  },async()=>"review");
+  assert.equal(requests,1200);
+  assert.equal(peak,4);
+  assert.equal(rows.length,2400);
+  const batch=plan(rows,lines,0);
+  assert.equal(batch.length,6);
+  assert.equal(batch.at(-1).row.version,"1.0.2");
+  const seen=new Set();
+  for(let day=0;day<1200;day+=60){
+    const window=plan(rows,lines,day,61).slice(0,60);
+    assert(window.every(x=>x.row.version==="1.1.0"));
+    window.forEach(x=>seen.add(x.key));
+  }
+  assert.equal(seen.size,1200);
+});
+
+test("proof failure stays in the report while another line can pass",async()=>{
+  const {triage}=await import("./daily.mjs");
+  const rows=[{name:"mysql2",version:"3.27.1"},{name:"@nestjs/swagger",version:"12.2.0"}];
+  const selected=await triage(rows,async(key,version)=>{
+    if(key==="mysql2") throw Error("changed proof");
+    return {version};
+  },0);
+  assert.equal(selected.key,"swagger");
+  assert.equal(rows.length,1);
+  assert.equal(rows[0].reason,"changed proof");
+  assert.match(report(rows,selected),/@nestjs\/swagger@12.2.0.*NEST-OAS-002/);
 });

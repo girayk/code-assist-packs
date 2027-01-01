@@ -187,7 +187,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   }
   const { index, history } = validateTree(engines, previous, release, commit);
   if (mode === "daily") dailyGuard(previous.index, index, {
-    version:process.env.RECHECKED_VERSION, digest:process.env.RECHECKED_DIGEST,
+    key:process.env.RECHECKED_PROFILE, version:process.env.RECHECKED_VERSION, digest:process.env.RECHECKED_DIGEST,
   });
   if (mode !== "check") {
     if (
