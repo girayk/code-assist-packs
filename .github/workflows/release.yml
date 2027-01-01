@@ -108,16 +108,11 @@ jobs:
       contents: read
       actions: read
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 35
     outputs:
       tag: ${{ steps.date.outputs.tag }}
-      profile: ${{ steps.scan.outputs.profile }}
-      version: ${{ steps.scan.outputs.version }}
-      ref: ${{ steps.scan.outputs.ref }}
-      integrity: ${{ steps.scan.outputs.integrity }}
-      pending: ${{ steps.recheck.outputs.profile }}
+      batch: ${{ steps.scan.outputs.batch }}
       merged: ${{ steps.recheck.outputs.merged }}
-      digest: ${{ steps.recheck.outputs.digest }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -136,10 +131,19 @@ jobs:
           test "$BOOTSTRAP" != true
           created=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --jq .created_at)
           echo "tag=catalog-$(date -u -d "$created" +%Y.%m.%d).0" >> "$GITHUB_OUTPUT"
+      # Immutable public source only. Replay and signing never restore this cache.
+      - uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5
+        with:
+          path: ${{ runner.temp }}/proofs
+          key: proofs-v1-${{ steps.date.outputs.tag }}
+          restore-keys: proofs-v1-
       - id: scan
+        env:
+          SURVEY_PROOFS: ${{ runner.temp }}/proofs
         run: |
           node scripts/daily.mjs survey > report.md
           cat report.md >> "$GITHUB_STEP_SUMMARY"
+          node scripts/coverage.mjs >> "$GITHUB_STEP_SUMMARY"
       - id: recheck
         name: Independently verify any merged package addition
         run: |
@@ -157,9 +161,9 @@ jobs:
     needs: survey
     outputs:
       commit: ${{ steps.merge.outputs.commit }}
-    timeout-minutes: 15
+    timeout-minutes: 25
     # Recover an unpublished merge before proposing another revision.
-    if: needs.survey.outputs.version != '' && needs.survey.outputs.merged == ''
+    if: needs.survey.outputs.batch != '' && needs.survey.outputs.merged == ''
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -173,20 +177,20 @@ jobs:
       - id: merge
         name: Propose only the verified release and request independent checks
         env:
-          PROFILE: ${{ needs.survey.outputs.profile }}
-          VERSION: ${{ needs.survey.outputs.version }}
-          REF: ${{ needs.survey.outputs.ref }}
-          INTEGRITY: ${{ needs.survey.outputs.integrity }}
+          BATCH: ${{ needs.survey.outputs.batch }}
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           trap 'echo "::error::Human review required. Check branch, PR and Validate packs permissions. Never bypass required checks."' ERR
-          file=$(node scripts/verify.mjs stage "$PROFILE" "$VERSION" "$REF")
+          node scripts/batch.mjs stage
           node scripts/index.mjs --check
-          git add -- "$file"
-          test "$(git diff --cached --name-only)" = "$file"
-          git -c user.name=github-actions -c user.email=github-actions[bot]@users.noreply.github.com commit -m "Verify $PROFILE $VERSION"
-          branch="renew/$PROFILE-$VERSION"
+          files=$(node scripts/batch.mjs files)
+          mapfile -t paths <<< "$files"
+          git add -- "${paths[@]}"
+          test "$(git diff --cached --name-only)" = "$files"
+          title=$(node scripts/batch.mjs title)
+          git -c user.name=github-actions -c user.email=github-actions[bot]@users.noreply.github.com commit -m "$title"
+          branch=$(node scripts/batch.mjs branch)
           target="refs/heads/$branch"
           test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
           if [ -n "$(git ls-remote origin "$target")" ]; then
@@ -200,7 +204,7 @@ jobs:
           fi
           pr=$(gh pr list --base main --head "$branch" --state all --json number --jq '.[0].number // empty')
           if [ -z "$pr" ]; then
-            pr=$(gh pr create --base main --head "$branch" --title "Verify $PROFILE $VERSION"               --body "Package fixture passed isolated controls. Commit $REF. Integrity $INTEGRITY. Review evidence and require successful Validate packs at $head before merging.")
+            pr=$(gh pr create --base main --head "$branch" --title "$title" --body "Isolated checks passed. Require independent validation of $head. Evidence: $BATCH")
           fi
           test "$(gh pr view "$pr" --json headRefOid,state --jq '.state + ":" + .headRefOid')" = "OPEN:$head"
           number=$(gh pr view "$pr" --json number --jq .number)
@@ -212,11 +216,9 @@ jobs:
     permissions:
       contents: read
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 18
     outputs:
-      pending: ${{ steps.verify.outputs.profile }}
       merged: ${{ steps.verify.outputs.merged }}
-      digest: ${{ steps.verify.outputs.digest }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -231,14 +233,11 @@ jobs:
           git show FETCH_HEAD:index.json > "$RUNNER_TEMP/previous.json"
           node scripts/verify.mjs recheck "$RUNNER_TEMP/previous.json"
       - env:
-          EXPECTED: ${{ needs.survey.outputs.version }}
-          EXPECTED_PROFILE: ${{ needs.survey.outputs.profile }}
-          ACTUAL_PROFILE: ${{ steps.verify.outputs.profile }}
+          EXPECTED: ${{ needs.survey.outputs.batch }}
           ACTUAL: ${{ steps.verify.outputs.merged }}
           COMMIT: ${{ needs.propose.outputs.commit }}
         run: |
           test "$(git rev-parse HEAD)" = "$COMMIT"
-          test -n "$ACTUAL_PROFILE" && test "$ACTUAL_PROFILE" = "$EXPECTED_PROFILE"
           test -n "$ACTUAL" && test "$ACTUAL" = "$EXPECTED"
 
   catalog:
@@ -284,15 +283,18 @@ jobs:
         working-directory: packs
         env:
           GH_TOKEN: ${{ github.token }}
-          PROFILE: ${{ needs.replay.outputs.pending || needs.survey.outputs.pending }}
-          VERSION: ${{ (needs.replay.outputs.merged || needs.survey.outputs.merged) }}
+          BATCH: ${{ needs.replay.outputs.merged || needs.survey.outputs.merged }}
         run: |
           set -euo pipefail
-          file=$(node scripts/verify.mjs file "$PROFILE" "$VERSION")
-          pr=$(gh pr list --state merged --base main --head "renew/$PROFILE-$VERSION" --json number --jq '.[0].number')
+          files=$(node scripts/batch.mjs files)
+          branch=$(node scripts/batch.mjs branch)
+          pr=$(gh pr list --state merged --base main --head "$branch" --json number --jq '.[0].number')
+          [[ "$pr" =~ ^[0-9]+$ ]]
           head=$(gh pr view "$pr" --json headRefOid --jq .headRefOid)
-          test "$(gh pr view "$pr" --json files --jq '.files[].path')" = "$file"
-          test "$(gh api "repos/$GITHUB_REPOSITORY/contents/$file?ref=$head" --jq .sha)" = "$(git hash-object "$file")"
+          test "$(gh pr view "$pr" --json files --jq '.files[].path' | LC_ALL=C sort)" = "$files"
+          while IFS= read -r file; do
+            test "$(gh api "repos/$GITHUB_REPOSITORY/contents/$file?ref=$head" --jq .sha)" = "$(git hash-object "$file")"
+          done <<< "$files"
           test "$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/validate.yml/runs?head_sha=$head&per_page=1" --jq '.workflow_runs[0].conclusion')" = success
       - uses: actions/download-artifact@v4
         if: needs.survey.result == 'success'
@@ -319,9 +321,7 @@ jobs:
         working-directory: packs
         env:
           PACKS_SIGNING_KEY: ${{ secrets.PACKS_SIGNING_KEY }}
-          RECHECKED_PROFILE: ${{ needs.replay.outputs.pending || needs.survey.outputs.pending }}
-          RECHECKED_VERSION: ${{ (needs.replay.outputs.merged || needs.survey.outputs.merged) }}
-          RECHECKED_DIGEST: ${{ needs.replay.outputs.digest || needs.survey.outputs.digest }}
+          RECHECKED_BATCH: ${{ needs.replay.outputs.merged || needs.survey.outputs.merged }}
           MODE: ${{ needs.survey.result == 'success' && 'daily' || inputs.bootstrap && 'bootstrap' || 'publish' }}
         run: node scripts/catalog.mjs "$MODE" "$TAG" "$SOURCE_SHA" ../channel ../engine ../prior-reader ../reader
       - name: Record daily report even after a manual publication

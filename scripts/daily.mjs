@@ -1,3 +1,4 @@
+import {batch,limit} from "./batch.mjs";
 import { verify } from "./verify.mjs";
 import { profiles, target } from "./profiles.mjs";
 import { createHash } from "node:crypto";
@@ -73,7 +74,7 @@ async function inspect({name, dependency}, version) {
   try {
     const summary = path.join(tmp,"summary.json");
     execFileSync(process.execPath, ["scripts/upstream.mjs","candidate","--pack",name,"--dependency",dependency,
-      "--version",version,"--ref",meta.gitHead,"--summary",summary,"--cache",tmp],
+      "--version",version,"--ref",meta.gitHead,"--summary",summary,"--cache",process.env.SURVEY_PROOFS || tmp],
       {timeout:30000,stdio:"ignore"});
     const s = JSON.parse(fs.readFileSync(summary));
     if (!s.blocking || s.pinned !== s.blocking || s.review.length ||
@@ -146,23 +147,28 @@ export function plan(rows, policies, day, limit = 6) {
 }
 
 export async function triage(rows, run = verify, day = Math.floor(Date.now()/86400000)) {
+  const passed=[];
   for (const {key,row} of plan(rows,profiles(),day)) {
+    if (passed.some(p=>p.key===key)) continue;
     try {
       const result = await run(key,row.version);
       rows.splice(rows.indexOf(row),1);
-      return {...result,key};
+      passed.push({...result,key});
+      if (passed.length===limit) break;
     } catch (err) {
       row.reason = err.message;
     }
   }
+  return passed;
 }
 
-export function report(rows, verified) {
-  const policy = verified && target(verified.key,verified.version);
-  return ["## Verified versions and pack revisions", verified
-    ? "- "+policy.dependency+"@" + verified.version + " — "+policy.rules.join(", ")+" passed offline at " + verified.ref +
-      " (" + verified.integrity + "). See the published revisions above for publication status."
-    : "None from automatic verification.",
+export function report(rows, verified=[]) {
+  const results=verified.map(v=>{
+    const p=target(v.key,v.version);
+    return "- "+p.dependency+"@"+v.version+" — "+p.rules.join(", ")+" passed offline at "+v.ref+
+      " ("+v.integrity+"). See the published revisions above for publication status.";
+  });
+  return ["## Verified versions and pack revisions", results.join("\n") || "None from automatic verification.",
     "", "## Needs review / unsupported", "Versions below each line’s earliest pin are unsupported and excluded from forward discovery.", ...(!rows.length ? ["No change detected."] :
       rows.map(r => "- `" + r.name + (r.version ? "@" + r.version : "") + "` — " + r.reason)), ""].join("\n");
 }
@@ -176,19 +182,26 @@ export function dailyTag(previous, requested, verified) {
 }
 
 export function dailyGuard(prior, next, proof) {
-  if (!isDeepStrictEqual(prior.packs,next.packs)) {
-    const {line:id,file} = target(proof?.key,proof?.version);
-    const old = prior.packs.findLast(p => p.id === id);
-    if (!old || !proof ||
-        !/^[a-f0-9]{64}$/.test(proof.digest) || old.releases.includes(proof.version))
-      throw Error("Payload drift requires reviewed publication");
-    const {version,digest} = proof;
-    const expected = {...old, commit:next.commit, packVersion:"1.0."+(Number(old.packVersion.split(".")[2])+1),
-      files:{...old.files,[file]:digest}, releases:[...old.releases,version].sort(),
-      releaseRequires:{...old.releaseRequires,[version]:{}}};
-    if (!isDeepStrictEqual([...prior.packs,expected],next.packs))
-      throw Error("Only one reverified release may be added");
+  const latest=new Map(prior.packs.map(p=>[p.id,p]));
+  const additions=new Map();
+  if (proof) {
+    for (const {line,file,item:{version},digest} of batch(proof).entries) {
+      const old=latest.get(line);
+      if (!old || old.releases.includes(version) || Object.hasOwn(old.files,file))
+        throw Error("Expected a new verified release");
+      additions.set(line,{...old,commit:next.commit,
+        packVersion:"1.0."+(Number(old.packVersion.split(".")[2])+1),
+        files:{...old.files,[file]:digest},releases:[...old.releases,version].sort(),
+        releaseRequires:{...old.releaseRequires,[version]:{}}});
+    }
   }
+  if (!isDeepStrictEqual(prior.packs,next.packs.slice(0,prior.packs.length)))
+    throw Error("History changed");
+  for (const entry of next.packs.slice(prior.packs.length)) {
+    if (!isDeepStrictEqual(entry,additions.get(entry.id))) throw Error("Unverified revision");
+    additions.delete(entry.id);
+  }
+  if (additions.size) throw Error("Incomplete batch");
   if (prior.release === next.release) return false;
   if (prior.release.localeCompare(next.release,"en",{numeric:true}) > 0) throw Error("Stale date");
   return true;
@@ -208,9 +221,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const rows = await discover(lines, async name => (await registry(name,true)).versions,
     inspect, day);
   const verified = await triage(rows);
-  if (verified && process.env.GITHUB_OUTPUT) {
-    fs.appendFileSync(process.env.GITHUB_OUTPUT,
-      "profile="+verified.key+"\nversion="+verified.version+"\nref="+verified.ref+"\nintegrity="+verified.integrity+"\n");
-  }
+  if (verified.length && process.env.GITHUB_OUTPUT)
+    fs.appendFileSync(process.env.GITHUB_OUTPUT,"batch="+batch(verified).json+"\n");
   process.stdout.write(report(rows,verified));
 }

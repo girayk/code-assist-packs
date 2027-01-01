@@ -1,4 +1,4 @@
-import {target} from "./profiles.mjs";
+import {batch} from "./batch.mjs";
 import {appendFileSync} from "node:fs";
 import assert from "node:assert/strict";
 import {execFileSync} from "node:child_process";
@@ -7,13 +7,14 @@ import {setTimeout as delay} from "node:timers/promises";
 
 const checks = ["Zero-dependency layout & index check","Full Zod parsePack & unique rule ID validation"];
 
-function checkedProposal({repo,branch,head,base,file,pr,files,rules,run,jobs}) {
+function checkedProposal({repo,branch,head,base,expected,pr,files,rules,run,jobs}) {
   assert(pr.state==="open" && pr.draft===false && pr.user.login==="github-actions[bot]", "Expected open Actions bot PR");
   assert(pr.base.repo.full_name===repo && pr.head.repo.full_name===repo &&
     pr.head.ref===branch && pr.head.sha===head && pr.base.ref==="main" && pr.base.sha===base,
     "Repository, head or base changed");
-  assert(pr.commits===1 && pr.changed_files===1 && files.length===1 &&
-    files[0].filename===file && files[0].status==="added","Unexpected PR changes");
+  assert(pr.commits===1 && pr.changed_files===expected.length && files.every(f=>f.status==="added"),
+    "Unexpected PR changes");
+  assert.deepEqual(files.map(f=>f.filename).sort(),expected);
   assert(rules.some(r=>r.type==="pull_request"),"Missing PR protection");
   const required=rules.filter(r=>r.type==="required_status_checks")
     .flatMap(r=>r.parameters.required_status_checks.map(c=>c.context));
@@ -45,11 +46,11 @@ export function checkPending(evidence, pending, number) {
 }
 
 async function merge() {
-  const {GITHUB_REPOSITORY:repo,GITHUB_SHA:base,VERSION}=process.env;
+  const {GITHUB_REPOSITORY:repo,GITHUB_SHA:base,BATCH}=process.env;
   const [number,head]=process.argv.slice(2);
   assert.match(number,/^\d+$/);
   assert.match(head,/^[a-f0-9]{40}$/);
-  const {branch,file}=target(process.env.PROFILE,VERSION);
+  const {branch,files:expected}=batch(JSON.parse(BATCH));
   const gh=(...args)=>execFileSync("gh",args,{encoding:"utf8",timeout:30000});
   const api=(path,...args)=>JSON.parse(gh("api","repos/"+repo+"/"+path,...args));
   const path="pulls/"+number;
@@ -57,7 +58,7 @@ async function merge() {
   const previous=latest()?.id;
   gh("workflow","run","validate.yml","--ref",branch);
   let approved = false;
-  for(let attempt=0;attempt<40;attempt++) {
+  for(let attempt=0;attempt<80;attempt++) {
     await delay(15000);
     const run=latest();
     if(!run || run.id===previous || run.status!=="completed") continue;
@@ -65,7 +66,7 @@ async function merge() {
     const rules=api("rules/branches/main");
     const files=api(path+"/files");
     const pr=api(path);
-    const evidence = {repo,branch,head,base,file,pr,files,rules,run,jobs};
+    const evidence = {repo,branch,head,base,expected,pr,files,rules,run,jobs};
     checkedProposal(evidence);
     const ci = api("actions/workflows/validate.yml/runs?event=pull_request&head_sha="+head+"&per_page=1").workflow_runs[0];
     if (!ci) continue;
@@ -81,7 +82,7 @@ async function merge() {
     if (ci.status !== "completed") continue;
     assert.equal(ci.conclusion,"success","Required PR validation failed");
     if (pr.mergeable === null || pr.mergeable_state === "blocked") continue;
-    eligible({repo,branch,head,base,file,pr,files,rules,run,jobs});
+    eligible({repo,branch,head,base,expected,pr,files,rules,run,jobs});
     assert.equal(api("branches/main").commit.sha,base,"Main advanced during checks");
     // Normal GitHub merge with a head precondition. No bypass or deferred merge.
     const result=api(path+"/merge","-X","PUT","-f","sha="+head,"-f","merge_method=squash");
@@ -98,7 +99,7 @@ async function merge() {
     }
     return;
   }
-  throw Error("No completed dispatch for "+head+" within ten minutes");
+  throw Error("No completed dispatch for "+head+" within twenty minutes");
 }
 
 if(process.argv[1]===fileURLToPath(import.meta.url)) await merge();

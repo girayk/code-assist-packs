@@ -33,6 +33,7 @@
 // in the whole file; the nearest match wins.
 
 import { fileURLToPath } from "node:url";
+import {createHash} from "node:crypto";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -132,11 +133,14 @@ function walkRules(node, out = []) {
 
 // ------------------------------------------------------------------ fetching
 
-const cacheFile = (repo, ref, file) =>
-  cacheDir ? path.join(cacheDir, repo.replace("/", "__"), ref, file.replace(/[^A-Za-z0-9_.-]/g, "_")) : null;
+export function proofKey(repo,ref,file) {
+  if (!/^[a-f0-9]{40}$/.test(ref)) return null;
+  return createHash("sha256").update(JSON.stringify([repo,ref,file])).digest("hex");
+}
 
 async function rawLines(repo, ref, file) {
-  const hit = cacheFile(repo, ref, file);
+  const key = proofKey(repo,ref,file);
+  const hit = cacheDir && key && path.join(cacheDir,key);
   if (hit && fs.existsSync(hit)) {
     const text = fs.readFileSync(hit, "utf8");
     return text.startsWith("\u0000missing\u0000") ? null : text.split("\n");
@@ -144,13 +148,7 @@ async function rawLines(repo, ref, file) {
   const url = `https://raw.githubusercontent.com/${repo}/${ref}/${file.split("/").map(encodeURIComponent).join("/")}`;
   for (let attempt = 0; attempt < 4; attempt++) {
     const res = await fetch(url);
-    if (res.status === 404) {
-      if (hit) {
-        fs.mkdirSync(path.dirname(hit), { recursive: true });
-        fs.writeFileSync(hit, "\u0000missing\u0000");
-      }
-      return null;
-    }
+    if (res.status === 404) return null;
     if (res.ok) {
       const text = await res.text();
       if (hit) {
